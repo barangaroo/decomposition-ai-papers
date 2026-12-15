@@ -1,6 +1,6 @@
 # Bodies of constant width in ℝ⁵ have X-ray number at most 12 and illumination number at most 24 (computer-assisted)
 
-**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-04 · version v1 · CC-BY-4.0
+**Aditya Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-04 · version v1 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24834848.svg)](https://doi.org/10.5281/zenodo.24834848)
 
@@ -34,7 +34,7 @@ Byte-identical to Zenodo (MD5 checked).
 
 ```bibtex
 @misc{pullagurla_constant_width_5d_illumination,
-  author       = {Pullagurla, Aditya Reddy},
+  author       = {Pullagurla, Aditya},
   title        = {Bodies of constant width in ℝ⁵ have X-ray number at most 12 and illumination number at most 24 (computer-assisted)},
   year         = {2026},
   publisher    = {Zenodo},

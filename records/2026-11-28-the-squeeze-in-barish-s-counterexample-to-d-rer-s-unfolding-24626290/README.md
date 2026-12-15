@@ -1,6 +1,6 @@
 # The squeeze in Barish's counterexample to Dürer's unfolding conjecture: independent checks, and a kernel-checked bound 2⁻⁵³⁸ in place of 2⁻³²⁷⁶⁸
 
-**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-11-28 · version v2 · CC-BY-4.0
+**Aditya Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-11-28 · version v2 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24626290.svg)](https://doi.org/10.5281/zenodo.24626290)
 
@@ -37,7 +37,7 @@ Byte-identical to Zenodo (MD5 checked).
 
 ```bibtex
 @misc{pullagurla_durer_squeeze_538,
-  author       = {Pullagurla, Aditya Reddy},
+  author       = {Pullagurla, Aditya},
   title        = {The squeeze in Barish's counterexample to Dürer's unfolding conjecture: independent checks, and a kernel-checked bound 2⁻⁵³⁸ in place of 2⁻³²⁷⁶⁸},
   year         = {2026},
   publisher    = {Zenodo},

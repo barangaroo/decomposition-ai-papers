@@ -1,6 +1,6 @@
 # Tensor-network values for the 49-qubit operator Loschmidt echo at L = 3 and L = 4
 
-**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-11-28 · version v1 · CC-BY-4.0
+**Aditya Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-11-28 · version v1 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24618658.svg)](https://doi.org/10.5281/zenodo.24618658)
 
@@ -34,7 +34,7 @@ Byte-identical to Zenodo (MD5 checked).
 
 ```bibtex
 @misc{pullagurla_f1_ole_49q_l3_l4,
-  author       = {Pullagurla, Aditya Reddy},
+  author       = {Pullagurla, Aditya},
   title        = {Tensor-network values for the 49-qubit operator Loschmidt echo at L = 3 and L = 4},
   year         = {2026},
   publisher    = {Zenodo},

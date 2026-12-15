@@ -1,6 +1,6 @@
 # Twisted seven-point convolution over 𝔽₅ and over 5-adic rings has bilinear rank exactly 14, with notes on Frobenius-closed seven-bit Gold circuits and 𝔽₃[C₃ᵇ]
 
-**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-02 · version v1 · CC-BY-4.0
+**Aditya Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-02 · version v1 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24734188.svg)](https://doi.org/10.5281/zenodo.24734188)
 
@@ -44,7 +44,7 @@ Byte-identical to Zenodo (MD5 checked).
 
 ```bibtex
 @misc{pullagurla_twisted_convolution_rank14,
-  author       = {Pullagurla, Aditya Reddy},
+  author       = {Pullagurla, Aditya},
   title        = {Twisted seven-point convolution over 𝔽₅ and over 5-adic rings has bilinear rank exactly 14, with notes on Frobenius-closed seven-bit Gold circuits and 𝔽₃[C₃ᵇ]},
   year         = {2026},
   publisher    = {Zenodo},

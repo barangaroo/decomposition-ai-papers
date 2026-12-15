@@ -1,6 +1,6 @@
 # Weak Mixing and Ergodicity of Geodesic Flows on Closed Flat Cone Surfaces and Multiply-Connected Polygonal Billiards in ℝ²
 
-**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-13 · version v1 · CC-BY-4.0
+**Aditya Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-13 · version v1 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25152798.svg)](https://doi.org/10.5281/zenodo.25152798)
 
@@ -34,7 +34,7 @@ Byte-identical to Zenodo (MD5 checked).
 
 ```bibtex
 @misc{pullagurla_irrational_polygon_billiards,
-  author       = {Pullagurla, Aditya Reddy},
+  author       = {Pullagurla, Aditya},
   title        = {Weak Mixing and Ergodicity of Geodesic Flows on Closed Flat Cone Surfaces and Multiply-Connected Polygonal Billiards in ℝ²},
   year         = {2026},
   publisher    = {Zenodo},

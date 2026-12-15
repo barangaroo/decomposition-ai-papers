@@ -1,10 +1,10 @@
 # The chromatic number of ℝ⁶ is at most 320
 
-**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-11-25 · version v1.2 · CC-BY-4.0
+**Aditya Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-11-25 · version v1.2 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24521608.svg)](https://doi.org/10.5281/zenodo.24521608)
 
-- **Read:** [chi-R6-320-paper.pdf](chi-R6-320-paper.pdf) · [web page](https://decomposition.ai/papers/chi-r5-r6-kernel-lean/) · [Zenodo record](https://zenodo.org/records/24521608)
+- **Read:** [chi-R6-320-paper.pdf](chi-R6-320-paper.pdf) · [web page](https://decomposition.ai/papers/chi-r6-320/) · [Zenodo record](https://zenodo.org/records/24521608)
 - **Cite:** [doi:10.5281/zenodo.24521608](https://doi.org/10.5281/zenodo.24521608) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
 - **Keywords:** chromatic number, Hadwiger–Nelson problem, Euclidean space, lattice coloring, Voronoi cell, computer-assisted proof
@@ -37,8 +37,8 @@ Byte-identical to Zenodo (MD5 checked).
 ## How to cite
 
 ```bibtex
-@misc{pullagurla_chi_r5_r6_kernel_lean,
-  author       = {Pullagurla, Aditya Reddy},
+@misc{pullagurla_chi_r6_320,
+  author       = {Pullagurla, Aditya},
   title        = {The chromatic number of ℝ⁶ is at most 320},
   year         = {2026},
   publisher    = {Zenodo},

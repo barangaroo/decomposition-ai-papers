@@ -1,6 +1,6 @@
 # Explicit upper bounds for Borsuk numbers: b(6) ≤ 28, b(11) ≤ 551, b(12) ≤ 1105, b(13) ≤ 2137, and b(n) for 14 ≤ n ≤ 24
 
-**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-06 · version v2 · CC-BY-4.0
+**Aditya Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-06 · version v2 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24877819.svg)](https://doi.org/10.5281/zenodo.24877819)
 
@@ -38,7 +38,7 @@ Byte-identical to Zenodo (MD5 checked).
 
 ```bibtex
 @misc{pullagurla_borsuk_explicit_bounds,
-  author       = {Pullagurla, Aditya Reddy},
+  author       = {Pullagurla, Aditya},
   title        = {Explicit upper bounds for Borsuk numbers: b(6) ≤ 28, b(11) ≤ 551, b(12) ≤ 1105, b(13) ≤ 2137, and b(n) for 14 ≤ n ≤ 24},
   year         = {2026},
   publisher    = {Zenodo},

@@ -1,6 +1,6 @@
 # Recovery from local reports on the 31 quinary [12,6,6]₅ supports: crosstab minima 7/9/12 under report loss, and related finite checks
 
-**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-02 · version v1 · CC-BY-4.0
+**Aditya Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-02 · version v1 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24734128.svg)](https://doi.org/10.5281/zenodo.24734128)
 
@@ -38,7 +38,7 @@ Byte-identical to Zenodo (MD5 checked).
 
 ```bibtex
 @misc{pullagurla_recovery_from_local_reports,
-  author       = {Pullagurla, Aditya Reddy},
+  author       = {Pullagurla, Aditya},
   title        = {Recovery from local reports on the 31 quinary [12,6,6]₅ supports: crosstab minima 7/9/12 under report loss, and related finite checks},
   year         = {2026},
   publisher    = {Zenodo},

@@ -1,6 +1,6 @@
 # Tensor rank of the seven-dimensional cross product and of the split octonions
 
-**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-11-25 · version v1 · CC-BY-4.0
+**Aditya Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-11-25 · version v1 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24530921.svg)](https://doi.org/10.5281/zenodo.24530921)
 
@@ -36,7 +36,7 @@ Byte-identical to Zenodo (MD5 checked).
 
 ```bibtex
 @misc{pullagurla_g2_cross_product_octonions,
-  author       = {Pullagurla, Aditya Reddy},
+  author       = {Pullagurla, Aditya},
   title        = {Tensor rank of the seven-dimensional cross product and of the split octonions},
   year         = {2026},
   publisher    = {Zenodo},

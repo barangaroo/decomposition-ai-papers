@@ -1,6 +1,6 @@
 # Existence of Effective Bombieri–Lang Algorithms off Known Exceptional Loci and Automatic Effective Finiteness Without Knowing E(X), Conditional on OpenAI's Effective Truncated Vojta Theorem at Commit 0a7d702ba75d (computer-assisted)
 
-**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-14 · version v1 · CC-BY-4.0
+**Aditya Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-14 · version v1 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25179383.svg)](https://doi.org/10.5281/zenodo.25179383)
 
@@ -34,7 +34,7 @@ Byte-identical to Zenodo (MD5 checked).
 
 ```bibtex
 @misc{pullagurla_effective_bombieri_lang_automatic,
-  author       = {Pullagurla, Aditya Reddy},
+  author       = {Pullagurla, Aditya},
   title        = {Existence of Effective Bombieri–Lang Algorithms off Known Exceptional Loci and Automatic Effective Finiteness Without Knowing E(X), Conditional on OpenAI's Effective Truncated Vojta Theorem at Commit 0a7d702ba75d (computer-assisted)},
   year         = {2026},
   publisher    = {Zenodo},

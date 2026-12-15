@@ -1,6 +1,6 @@
 # A randomized half-exponent algorithm for the lattice isomorphism problem, conditional on string canonization
 
-**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-06 · version v1 · CC-BY-4.0
+**Aditya Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-06 · version v1 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24886380.svg)](https://doi.org/10.5281/zenodo.24886380)
 
@@ -34,7 +34,7 @@ Byte-identical to Zenodo (MD5 checked).
 
 ```bibtex
 @misc{pullagurla_lip_half_exponent,
-  author       = {Pullagurla, Aditya Reddy},
+  author       = {Pullagurla, Aditya},
   title        = {A randomized half-exponent algorithm for the lattice isomorphism problem, conditional on string canonization},
   year         = {2026},
   publisher    = {Zenodo},

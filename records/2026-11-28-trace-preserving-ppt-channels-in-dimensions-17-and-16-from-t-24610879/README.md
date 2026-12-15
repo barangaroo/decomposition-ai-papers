@@ -1,6 +1,6 @@
 # Trace-preserving PPT channels in dimensions 17 and 16 from the dimension-ten pair of OpenAI, with squares that are not entanglement breaking if OpenAI's Theorem 1.2 holds
 
-**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-11-28 · version v1 · CC-BY-4.0
+**Aditya Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-11-28 · version v1 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24610879.svg)](https://doi.org/10.5281/zenodo.24610879)
 
@@ -40,7 +40,7 @@ Byte-identical to Zenodo (MD5 checked).
 
 ```bibtex
 @misc{pullagurla_ppt2_channel_d17_d16,
-  author       = {Pullagurla, Aditya Reddy},
+  author       = {Pullagurla, Aditya},
   title        = {Trace-preserving PPT channels in dimensions 17 and 16 from the dimension-ten pair of OpenAI, with squares that are not entanglement breaking if OpenAI's Theorem 1.2 holds},
   year         = {2026},
   publisher    = {Zenodo},

@@ -1,6 +1,6 @@
 # Weyl-invariant degree spectra for packing–covering cusps on the BCC lattice, E₈ and the Leech lattice Λ₂₄, with smooth polynomial convex bodies (computer-assisted)
 
-**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-06 · version v1 · CC-BY-4.0
+**Aditya Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-06 · version v1 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24889171.svg)](https://doi.org/10.5281/zenodo.24889171)
 
@@ -35,7 +35,7 @@ Byte-identical to Zenodo (MD5 checked).
 
 ```bibtex
 @misc{pullagurla_weyl_cusps_bcc_e8_leech,
-  author       = {Pullagurla, Aditya Reddy},
+  author       = {Pullagurla, Aditya},
   title        = {Weyl-invariant degree spectra for packing–covering cusps on the BCC lattice, E₈ and the Leech lattice Λ₂₄, with smooth polynomial convex bodies (computer-assisted)},
   year         = {2026},
   publisher    = {Zenodo},

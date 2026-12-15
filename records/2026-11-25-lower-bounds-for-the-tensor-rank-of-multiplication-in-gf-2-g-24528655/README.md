@@ -1,10 +1,10 @@
 # Lower bounds for the tensor rank of multiplication in GF(2⁸), GF(3⁶) and GF(4⁶)
 
-**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-11-25 · version v1 · CC-BY-4.0
+**Aditya Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-11-25 · version v1 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24528655.svg)](https://doi.org/10.5281/zenodo.24528655)
 
-- **Read:** [finite-field-rank-lower-bounds-paper.pdf](finite-field-rank-lower-bounds-paper.pdf) · [web page](https://decomposition.ai/papers/f3-6-division-algebra-rank-lb14/) · [Zenodo record](https://zenodo.org/records/24528655)
+- **Read:** [finite-field-rank-lower-bounds-paper.pdf](finite-field-rank-lower-bounds-paper.pdf) · [web page](https://decomposition.ai/papers/finite-field-rank-lower-bounds/) · [Zenodo record](https://zenodo.org/records/24528655)
 - **Cite:** [doi:10.5281/zenodo.24528655](https://doi.org/10.5281/zenodo.24528655) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
 - **Keywords:** bilinear complexity, tensor rank, finite field multiplication, AES, linear codes, Golay code, semifields
@@ -37,8 +37,8 @@ Byte-identical to Zenodo (MD5 checked).
 ## How to cite
 
 ```bibtex
-@misc{pullagurla_f3_6_division_algebra_rank_lb14,
-  author       = {Pullagurla, Aditya Reddy},
+@misc{pullagurla_finite_field_rank_lower_bounds,
+  author       = {Pullagurla, Aditya},
   title        = {Lower bounds for the tensor rank of multiplication in GF(2⁸), GF(3⁶) and GF(4⁶)},
   year         = {2026},
   publisher    = {Zenodo},

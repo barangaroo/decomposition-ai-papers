@@ -1,6 +1,6 @@
 # Certified S₄ × S₄ × S₂ Cayley step graphon for the Ramsey multiplicity of K₆: c₆ < 0.7411769017 · 2⁻¹⁴
 
-**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-11-26 · version v1 · CC-BY-4.0
+**Aditya Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-11-26 · version v1 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24571557.svg)](https://doi.org/10.5281/zenodo.24571557)
 
@@ -35,7 +35,7 @@ Byte-identical to Zenodo (MD5 checked).
 
 ```bibtex
 @misc{pullagurla_ramsey_k6_cayley_graphon,
-  author       = {Pullagurla, Aditya Reddy},
+  author       = {Pullagurla, Aditya},
   title        = {Certified S₄ × S₄ × S₂ Cayley step graphon for the Ramsey multiplicity of K₆: c₆ < 0.7411769017 · 2⁻¹⁴},
   year         = {2026},
   publisher    = {Zenodo},

@@ -1,6 +1,6 @@
 # A second Lean 4 formalization of the optimal enclosing radius for 15 equal circles in a circle, without native_decide
 
-**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-06 · version v1 · MIT-LICENSE
+**Aditya Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-06 · version v1 · MIT-LICENSE
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24889222.svg)](https://doi.org/10.5281/zenodo.24889222)
 
@@ -34,7 +34,7 @@ Byte-identical to Zenodo (MD5 checked).
 
 ```bibtex
 @misc{pullagurla_circles_15_lean,
-  author       = {Pullagurla, Aditya Reddy},
+  author       = {Pullagurla, Aditya},
   title        = {A second Lean 4 formalization of the optimal enclosing radius for 15 equal circles in a circle, without native_decide},
   year         = {2026},
   publisher    = {Zenodo},

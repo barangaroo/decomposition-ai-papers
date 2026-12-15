@@ -1,8 +1,8 @@
-# Mathematics papers by Aditya Reddy Pullagurla: proofs, certificates and verifiers
+# Mathematics papers by Aditya Pullagurla: proofs, certificates and verifiers
 
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0005--2870--4637-a6ce39)](https://orcid.org/0009-0005-2870-4637) ![Papers](https://img.shields.io/badge/papers-144-blue) [![Website](https://img.shields.io/badge/web-decomposition.ai%2Fpapers-black)](https://decomposition.ai/papers/)
 
-144 research papers by Aditya Reddy Pullagurla, each with its full verification package: exact certificates, independent verifier programs (Python, C++) and Lean 4 proofs. Every paper has a permanent DOI on Zenodo and a page at [decomposition.ai/papers](https://decomposition.ai/papers/).
+144 research papers by Aditya Pullagurla, each with its full verification package: exact certificates, independent verifier programs (Python, C++) and Lean 4 proofs. Every paper has a permanent DOI on Zenodo and a page at [decomposition.ai/papers](https://decomposition.ai/papers/).
 
 Topics include: computer-assisted proof, lean 4, tensor rank, bilinear complexity, formal verification, finite fields, interval arithmetic, hadwiger covering problem, exact arithmetic, illumination, exact certificates, voronoi cell, e8 lattice, mathlib, convex bodies, chromatic number, lattice coloring, lattice covering, packing-covering constant, independent verification, illumination problem, discrete geometry, homothetic covering, bodies of constant width, convex geometry, hyperbolic surfaces, teichmüller space, spectral geometry, euclidean space, hadwiger–nelson problem, covering density, linear codes, chromatic number of euclidean space, sat, polynomial multiplication, exact rational arithmetic, shadow boundary, laplace eigenvalue, computer-assisted verification, lattices.
 

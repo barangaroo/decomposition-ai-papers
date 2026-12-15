@@ -1,6 +1,6 @@
 # Premise Audit and Kronecker Interface Reduction for Conditional Subexponential Discrete-Logarithm Preprints
 
-**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-11-28 · version v1 · CC-BY-4.0
+**Aditya Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-11-28 · version v1 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24611927.svg)](https://doi.org/10.5281/zenodo.24611927)
 
@@ -36,7 +36,7 @@ Byte-identical to Zenodo (MD5 checked).
 
 ```bibtex
 @misc{pullagurla_eth_tensor_contraction_dlp_audit,
-  author       = {Pullagurla, Aditya Reddy},
+  author       = {Pullagurla, Aditya},
   title        = {Premise Audit and Kronecker Interface Reduction for Conditional Subexponential Discrete-Logarithm Preprints},
   year         = {2026},
   publisher    = {Zenodo},

@@ -1,10 +1,10 @@
 # The Motzkin density of at most three missing differences generating an infinite subgroup of a compact abelian group equals the character bound κ (discrete core formalized in Lean 4)
 
-**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-11 · version v1 · CC-BY-4.0
+**Aditya Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-11 · version v1 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25078174.svg)](https://doi.org/10.5281/zenodo.25078174)
 
-- **Read:** [motzkin-three-differences-compact-abelian.pdf](motzkin-three-differences-compact-abelian.pdf) · [web page](https://decomposition.ai/papers/motzkin-generic-density/) · [Zenodo record](https://zenodo.org/records/25078174)
+- **Read:** [motzkin-three-differences-compact-abelian.pdf](motzkin-three-differences-compact-abelian.pdf) · [web page](https://decomposition.ai/papers/motzkin-three-differences-compact-abelian/) · [Zenodo record](https://zenodo.org/records/25078174)
 - **Cite:** [doi:10.5281/zenodo.25078174](https://doi.org/10.5281/zenodo.25078174) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
 - **Keywords:** Motzkin problem, sets with missing differences, compact abelian groups, kappa value, distance graphs, Pontryagin duality, Lean 4, Mathlib, formal verification
@@ -33,8 +33,8 @@ Byte-identical to Zenodo (MD5 checked).
 ## How to cite
 
 ```bibtex
-@misc{pullagurla_motzkin_generic_density,
-  author       = {Pullagurla, Aditya Reddy},
+@misc{pullagurla_motzkin_three_differences_compact_abelian,
+  author       = {Pullagurla, Aditya},
   title        = {The Motzkin density of at most three missing differences generating an infinite subgroup of a compact abelian group equals the character bound κ (discrete core formalized in Lean 4)},
   year         = {2026},
   publisher    = {Zenodo},

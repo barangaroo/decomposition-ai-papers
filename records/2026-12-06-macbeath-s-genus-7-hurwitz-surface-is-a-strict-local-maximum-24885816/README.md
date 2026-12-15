@@ -1,6 +1,6 @@
 # Macbeath's genus-7 Hurwitz surface is a strict local maximum of the first Laplace eigenvalue in the Teichmüller space 𝒯₇ (computer-assisted)
 
-**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-06 · version 2 · CC-BY-4.0
+**Aditya Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-06 · version 2 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24885816.svg)](https://doi.org/10.5281/zenodo.24885816)
 
@@ -36,7 +36,7 @@ Byte-identical to Zenodo (MD5 checked).
 
 ```bibtex
 @misc{pullagurla_macbeath_lambda1_local_max,
-  author       = {Pullagurla, Aditya Reddy},
+  author       = {Pullagurla, Aditya},
   title        = {Macbeath's genus-7 Hurwitz surface is a strict local maximum of the first Laplace eigenvalue in the Teichmüller space 𝒯₇ (computer-assisted)},
   year         = {2026},
   publisher    = {Zenodo},

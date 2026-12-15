@@ -1,10 +1,10 @@
 # The chromatic number of ℝ⁷ is at most 832
 
-**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-11-25 · version v1 · CC-BY-4.0
+**Aditya Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-11-25 · version v1 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24523816.svg)](https://doi.org/10.5281/zenodo.24523816)
 
-- **Read:** [chi-R7-832-paper.pdf](chi-R7-832-paper.pdf) · [web page](https://decomposition.ai/papers/chi-r10-31213/) · [Zenodo record](https://zenodo.org/records/24523816)
+- **Read:** [chi-R7-832-paper.pdf](chi-R7-832-paper.pdf) · [web page](https://decomposition.ai/papers/chi-r7-832/) · [Zenodo record](https://zenodo.org/records/24523816)
 - **Cite:** [doi:10.5281/zenodo.24523816](https://doi.org/10.5281/zenodo.24523816) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
 - **Keywords:** chromatic number, Hadwiger–Nelson problem, Euclidean space, lattice coloring, Voronoi cell, computer-assisted proof
@@ -35,8 +35,8 @@ Byte-identical to Zenodo (MD5 checked).
 ## How to cite
 
 ```bibtex
-@misc{pullagurla_chi_r10_31213,
-  author       = {Pullagurla, Aditya Reddy},
+@misc{pullagurla_chi_r7_832,
+  author       = {Pullagurla, Aditya},
   title        = {The chromatic number of ℝ⁷ is at most 832},
   year         = {2026},
   publisher    = {Zenodo},

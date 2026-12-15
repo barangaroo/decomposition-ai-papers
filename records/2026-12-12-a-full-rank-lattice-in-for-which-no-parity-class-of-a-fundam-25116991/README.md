@@ -1,6 +1,6 @@
 # A full-rank lattice in ℤ³ for which no parity class of a fundamental parallelepiped contains a set of optimal Motzkin density (84 versus 86 of 216 vertices; computer-assisted), and the rank-one case
 
-**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-12 · version v1 · CC-BY-4.0
+**Aditya Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-12 · version v1 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25116991.svg)](https://doi.org/10.5281/zenodo.25116991)
 
@@ -34,7 +34,7 @@ Byte-identical to Zenodo (MD5 checked).
 
 ```bibtex
 @misc{pullagurla_motzkin_greedy_parity,
-  author       = {Pullagurla, Aditya Reddy},
+  author       = {Pullagurla, Aditya},
   title        = {A full-rank lattice in ℤ³ for which no parity class of a fundamental parallelepiped contains a set of optimal Motzkin density (84 versus 86 of 216 vertices; computer-assisted), and the rank-one case},
   year         = {2026},
   publisher    = {Zenodo},

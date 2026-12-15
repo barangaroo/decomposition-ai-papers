@@ -1,6 +1,6 @@
 # Thinner lattice coverings in dimensions 11, 12 and 15, and a lattice packing–covering constant in dimension 13
 
-**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-11-25 · version v1 · CC-BY-4.0
+**Aditya Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-11-25 · version v1 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24534207.svg)](https://doi.org/10.5281/zenodo.24534207)
 
@@ -36,7 +36,7 @@ Byte-identical to Zenodo (MD5 checked).
 
 ```bibtex
 @misc{pullagurla_lattice_coverings_11_15,
-  author       = {Pullagurla, Aditya Reddy},
+  author       = {Pullagurla, Aditya},
   title        = {Thinner lattice coverings in dimensions 11, 12 and 15, and a lattice packing–covering constant in dimension 13},
   year         = {2026},
   publisher    = {Zenodo},

@@ -1,6 +1,6 @@
 # Local hidden-variable models for two-qubit Werner states under all nonsequential POVMs above v = 1/2, a bound K_G(3) ≤ 1.453435412225, and a strict GHZ₃–W₃ gap (computer-assisted)
 
-**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-06 · version v1 · CC-BY-4.0
+**Aditya Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-06 · version v1 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24885517.svg)](https://doi.org/10.5281/zenodo.24885517)
 
@@ -34,7 +34,7 @@ Byte-identical to Zenodo (MD5 checked).
 
 ```bibtex
 @misc{pullagurla_quantum_nonlocality_werner_povm,
-  author       = {Pullagurla, Aditya Reddy},
+  author       = {Pullagurla, Aditya},
   title        = {Local hidden-variable models for two-qubit Werner states under all nonsequential POVMs above v = 1/2, a bound K_G(3) ≤ 1.453435412225, and a strict GHZ₃–W₃ gap (computer-assisted)},
   year         = {2026},
   publisher    = {Zenodo},

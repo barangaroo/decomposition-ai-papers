@@ -1,6 +1,6 @@
 # Minimal covering polytopes in ℝ³ with six facets are parallelepipeds, and other special cases of a conjecture of Lian and Xue
 
-**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-02 · version v1 · CC-BY-4.0
+**Aditya Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-02 · version v1 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24734024.svg)](https://doi.org/10.5281/zenodo.24734024)
 
@@ -37,7 +37,7 @@ Byte-identical to Zenodo (MD5 checked).
 
 ```bibtex
 @misc{pullagurla_lian_xue_special_cases,
-  author       = {Pullagurla, Aditya Reddy},
+  author       = {Pullagurla, Aditya},
   title        = {Minimal covering polytopes in ℝ³ with six facets are parallelepipeds, and other special cases of a conjecture of Lian and Xue},
   year         = {2026},
   publisher    = {Zenodo},

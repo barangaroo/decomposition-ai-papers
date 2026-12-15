@@ -1,6 +1,6 @@
 # Rank-24 decompositions of multiplication in 𝔽₂₅₆ in a search corpus: all 322 factor through 𝔽₄ and reduce to 17 block structures
 
-**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-05 · version v1 · CC-BY-4.0
+**Aditya Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-05 · version v1 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24877807.svg)](https://doi.org/10.5281/zenodo.24877807)
 
@@ -37,7 +37,7 @@ Byte-identical to Zenodo (MD5 checked).
 
 ```bibtex
 @misc{pullagurla_aes_scheme_decompilation,
-  author       = {Pullagurla, Aditya Reddy},
+  author       = {Pullagurla, Aditya},
   title        = {Rank-24 decompositions of multiplication in 𝔽₂₅₆ in a search corpus: all 322 factor through 𝔽₄ and reduce to 17 block structures},
   year         = {2026},
   publisher    = {Zenodo},

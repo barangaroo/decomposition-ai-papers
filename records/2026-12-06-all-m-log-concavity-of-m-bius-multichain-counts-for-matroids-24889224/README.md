@@ -1,6 +1,6 @@
 # All-m log-concavity of Möbius multichain counts for matroids of rank ≤ 8, with a sharp rank-9 barrier for convex-hull methods
 
-**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-06 · version v1 · CC-BY-4.0
+**Aditya Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-06 · version v1 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24889224.svg)](https://doi.org/10.5281/zenodo.24889224)
 
@@ -36,7 +36,7 @@ Byte-identical to Zenodo (MD5 checked).
 
 ```bibtex
 @misc{pullagurla_matroid_dual_chow_logconcavity,
-  author       = {Pullagurla, Aditya Reddy},
+  author       = {Pullagurla, Aditya},
   title        = {All-m log-concavity of Möbius multichain counts for matroids of rank ≤ 8, with a sharp rank-9 barrier for convex-hull methods},
   year         = {2026},
   publisher    = {Zenodo},

@@ -1,6 +1,6 @@
 # Covering spheres by sets with nonnegative inner products: K(6,0) ≤ 54 from E₆*, and K(m,0) ≤ 2ᵐ⁻¹ + 2m² for m ≥ 9
 
-**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-06 · version v1 · CC-BY-4.0
+**Aditya Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-06 · version v1 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24883851.svg)](https://doi.org/10.5281/zenodo.24883851)
 
@@ -34,7 +34,7 @@ Byte-identical to Zenodo (MD5 checked).
 
 ```bibtex
 @misc{pullagurla_nonobtuse_spherical_partitions,
-  author       = {Pullagurla, Aditya Reddy},
+  author       = {Pullagurla, Aditya},
   title        = {Covering spheres by sets with nonnegative inner products: K(6,0) ≤ 54 from E₆*, and K(m,0) ≤ 2ᵐ⁻¹ + 2m² for m ≥ 9},
   year         = {2026},
   publisher    = {Zenodo},

@@ -1,10 +1,10 @@
 # New upper bounds for the bilinear complexity of truncated polynomial multiplication over 𝔽₃
 
-**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-11-26 · version v1 · CC-BY-4.0
+**Aditya Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-11-26 · version v1 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24561897.svg)](https://doi.org/10.5281/zenodo.24561897)
 
-- **Read:** [f3-truncated-polynomial-ranks-paper.pdf](f3-truncated-polynomial-ranks-paper.pdf) · [web page](https://decomposition.ai/papers/f3-truncated-crt-jet/) · [Zenodo record](https://zenodo.org/records/24561897)
+- **Read:** [f3-truncated-polynomial-ranks-paper.pdf](f3-truncated-polynomial-ranks-paper.pdf) · [web page](https://decomposition.ai/papers/f3-truncated-polynomial-ranks/) · [Zenodo record](https://zenodo.org/records/24561897)
 - **Cite:** [doi:10.5281/zenodo.24561897](https://doi.org/10.5281/zenodo.24561897) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
 - **Keywords:** bilinear complexity, tensor rank, polynomial multiplication, truncated product, finite fields, cyclic convolution, flip graph, computer-assisted proof
@@ -33,8 +33,8 @@ Byte-identical to Zenodo (MD5 checked).
 ## How to cite
 
 ```bibtex
-@misc{pullagurla_f3_truncated_crt_jet,
-  author       = {Pullagurla, Aditya Reddy},
+@misc{pullagurla_f3_truncated_polynomial_ranks,
+  author       = {Pullagurla, Aditya},
   title        = {New upper bounds for the bilinear complexity of truncated polynomial multiplication over 𝔽₃},
   year         = {2026},
   publisher    = {Zenodo},

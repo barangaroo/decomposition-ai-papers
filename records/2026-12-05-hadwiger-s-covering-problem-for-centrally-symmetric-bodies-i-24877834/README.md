@@ -1,6 +1,6 @@
 # Hadwiger's covering problem for centrally symmetric bodies in ℝ³: parallelepipeds need 8 smaller homothets, every other body needs at most 6 (Lean 4 verified), with an application to six smaller balls in three-dimensional normed spaces
 
-**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-05 · version v5 · CC-BY-4.0
+**Aditya Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-05 · version v5 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24877834.svg)](https://doi.org/10.5281/zenodo.24877834)
 
@@ -36,7 +36,7 @@ Byte-identical to Zenodo (MD5 checked).
 
 ```bibtex
 @misc{pullagurla_three_pairs_symmetric_3d,
-  author       = {Pullagurla, Aditya Reddy},
+  author       = {Pullagurla, Aditya},
   title        = {Hadwiger's covering problem for centrally symmetric bodies in ℝ³: parallelepipeds need 8 smaller homothets, every other body needs at most 6 (Lean 4 verified), with an application to six smaller balls in three-dimensional normed spaces},
   year         = {2026},
   publisher    = {Zenodo},

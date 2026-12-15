@@ -1,6 +1,6 @@
 # Non-parallelepiped polytopes in ℝ³ with at most 10 vertices are illuminated by 7 directions (Lean 4 verified)
 
-**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-03 · version v1 · CC-BY-4.0
+**Aditya Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-03 · version v1 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24763732.svg)](https://doi.org/10.5281/zenodo.24763732)
 
@@ -36,7 +36,7 @@ Byte-identical to Zenodo (MD5 checked).
 
 ```bibtex
 @misc{pullagurla_hadwiger_3d_few_vertices_7,
-  author       = {Pullagurla, Aditya Reddy},
+  author       = {Pullagurla, Aditya},
   title        = {Non-parallelepiped polytopes in ℝ³ with at most 10 vertices are illuminated by 7 directions (Lean 4 verified)},
   year         = {2026},
   publisher    = {Zenodo},
