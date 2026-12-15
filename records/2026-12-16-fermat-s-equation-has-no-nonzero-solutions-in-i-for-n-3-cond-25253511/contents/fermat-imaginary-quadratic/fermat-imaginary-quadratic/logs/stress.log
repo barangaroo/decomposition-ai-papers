@@ -1,0 +1,36 @@
+# cd ../verify && python3 -B stress.py  (fresh unzip, 2026-12-15T22:01Z, arm64)
+[stress] ok  1: main searches reach every bound of Proposition 4 with no relation among non-units
+[beal_indep] qi H=62 kmin=6 twisted_powers=7084 hits=2208 primitive=0
+[stress] ok  2: beal_indep qi H=62: 0 primitive, power count matches main program
+[catalan_indep] qi H=91 kmin=5 bases=945988 twisted_powers=1100568 classes=275142 catalan_hits=0
+[stress] ok  3: catalan_indep qi H=91: 0 relations, power count matches main program
+[beal_indep] q2 H=69 kmin=6 twisted_powers=10422 hits=618 primitive=0
+[stress] ok  4: beal_indep q2 H=69: 0 primitive, power count matches main program
+[catalan_indep] q2 H=101 kmin=5 bases=2675716 twisted_powers=3005342 classes=1502671 catalan_hits=0
+[stress] ok  5: catalan_indep q2 H=101: 0 relations, power count matches main program
+[beal_indep] q7 H=67 kmin=6 twisted_powers=9024 hits=426 primitive=0
+[stress] ok  6: beal_indep q7 H=67: 0 primitive, power count matches main program
+[catalan_indep] q7 H=106 kmin=5 bases=5721030 twisted_powers=6335316 classes=3167658 catalan_hits=0
+[stress] ok  7: catalan_indep q7 H=106: 0 relations, power count matches main program
+[stress] ok  8: indep_q3 Z[omega] H=115: 0 primitive relations, power count matches main program
+[stress] ok  9: indep_q3 and the main program rerun at H=90 in Z[omega]: 0 primitive, power and pair counts agree
+  primitive hit (20, 48) (-20, -21) (0, 27)
+  primitive hit (20, 48) (0, -27) (20, 21)
+  primitive hit (20, 48) (-9, -46) (11, 2)
+[beal_indep] qi H=12 kmin=2 twisted_powers=244 hits=2052 primitive=600
+[stress] ok 10: beal_indep finds primitive sums of squares (control)
+[stress] ok 11: catalan mode control qi H=14 k>=2: 10 relations, equal to the independent count
+[stress] ok 12: catalan mode control q2 H=14 k>=2: 10 relations, equal to the independent count
+[stress] ok 13: catalan mode control q7 H=14 k>=2: 14 relations, equal to the independent count
+[stress] ok 14: M1 (beal search drops a unit twist) is detected by crosscheck_qi.py
+[stress] ok 15: M2 (catalan search drops a unit twist) is detected by the control count
+[stress] ok 16: local_nf.py passes on the real logs (control)
+[stress] ok 17: M3 (searched bound for Z[i] lowered to 2^61) is detected by local_nf.py
+[stress] ok 18: M4 (different exponent at 1+i raised from 1 to 3/2) is detected by local_nf.py
+[stress] ok 19: M5 (Phi perturbed by 0.01 in certified_nf.json) is detected by verify_nf.py
+[stress] ok 20: M6 (gcd test removed from beal_indep.py) makes it report non-primitive sums as solutions
+[stress] ok 21: every Python program refuses python -O
+[stress] ALL 21 STRESS CHECKS PASSED (6 of 6 mutations detected)
+real 107.06
+user 127.72
+sys 0.98

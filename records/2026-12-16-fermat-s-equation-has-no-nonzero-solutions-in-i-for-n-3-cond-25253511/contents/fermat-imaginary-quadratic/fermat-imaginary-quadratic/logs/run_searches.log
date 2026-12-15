@@ -1,0 +1,33 @@
+# cd ../verify && bash run_searches.sh 16  (fresh unzip, 2026-12-15T21:42Z, arm64)
+[selftest] nf_power_search PASSED (all 4 rings canon/gcd + 3^2-2^3=1 + (2+i)^2+(1+i)^5=-1 + 7^2+2^5=3^4 + Z[w] unit + Aigner Q(sqrt(-7))!)
+[PASS] brute-force match beal qi k>=2 H_N=9: powers=22, hit_triples=38
+[PASS] brute-force match beal qi k>=3 H_N=12: powers=21, hit_triples=3
+[PASS] brute-force match beal qi k>=4 H_N=15: powers=23, hit_triples=0
+[PASS] brute-force match flt  qi n=3  H_N=12: powers=11, hit_triples=0
+[PASS] brute-force match beal q2 k>=2 H_N=9: powers=34, hit_triples=35
+[PASS] brute-force match beal q2 k>=3 H_N=12: powers=29, hit_triples=6
+[PASS] brute-force match beal q2 k>=4 H_N=15: powers=33, hit_triples=3
+[PASS] brute-force match flt  q2 n=3  H_N=12: powers=15, hit_triples=3
+[PASS] brute-force match beal q3 k>=2 H_N=9: powers=19, hit_triples=37
+[PASS] brute-force match beal q3 k>=3 H_N=12: powers=16, hit_triples=4
+[PASS] brute-force match beal q3 k>=4 H_N=15: powers=18, hit_triples=1
+[PASS] brute-force match flt  q3 n=3  H_N=12: powers=9, hit_triples=1
+[PASS] brute-force match beal q7 k>=2 H_N=9: powers=35, hit_triples=36
+[PASS] brute-force match beal q7 k>=3 H_N=12: powers=31, hit_triples=12
+[PASS] brute-force match beal q7 k>=4 H_N=15: powers=34, hit_triples=6
+[PASS] brute-force match flt  q7 n=3  H_N=12: powers=16, hit_triples=0
+[PASS] python -O refusal verified
+[ALL PASS] crosscheck_qi.py
+mode=beal ring=qi k>=6 H_N=62 powers=1772 pairs=1570878 unit_hits=0 catalan_hits=0 nonunit_hits=0 time=0.003s
+mode=catalan ring=qi k>=5 H_N=91 powers=275143 unit_hits=0 nonunit_catalan_hits=0 time=0.042s
+mode=beal ring=q2 k>=6 H_N=69 powers=5212 pairs=13585078 unit_hits=0 catalan_hits=0 nonunit_hits=0 time=0.014s
+mode=catalan ring=q2 k>=5 H_N=101 powers=1502672 unit_hits=0 nonunit_catalan_hits=0 time=0.236s
+mode=beal ring=q7 k>=6 H_N=67 powers=4513 pairs=10185841 unit_hits=0 catalan_hits=0 nonunit_hits=0 time=0.010s
+mode=catalan ring=q7 k>=5 H_N=106 powers=3167659 unit_hits=0 nonunit_catalan_hits=0 time=0.535s
+mode=beal ring=q3 k>=6 H_N=115 powers=429279 pairs=92140444560 unit_hits=2 catalan_hits=0 nonunit_hits=0 time=242.911s
+H=115 KMIN=6 bases=355800 canonical_powers=429278
+indep_q3 H=115 kmin=6 bases=355800 canonical_powers=429278 ordered_pairs=92140015281 hits=859065 primitive=0
+ALL SEARCHES COMPLETED
+real 1159.48
+user 13055.07
+sys 30.58

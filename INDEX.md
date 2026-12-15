@@ -1,4 +1,4 @@
-# All 145 papers by field
+# All 146 papers by field
 
 Grouped by field, then by topic, newest first. Every row links to the files here, the DOI and the web page.
 
@@ -9,8 +9,8 @@ Grouped by field, then by topic, newest first. Every row links to the files here
 - [Algebra and Representation Theory](#algebra-and-representation-theory) (12)
 - [Analysis and Spectral Geometry](#analysis-and-spectral-geometry) (11)
 - [Formal Verification](#formal-verification) (9)
+- [Number Theory](#number-theory) (5)
 - [Optimization and Machine Learning](#optimization-and-machine-learning) (5)
-- [Number Theory](#number-theory) (4)
 
 ## Geometry, Lattices and Coverings
 
@@ -297,6 +297,23 @@ Grouped by field, then by topic, newest first. Every row links to the files here
 | 2026-11-28 | [Premise Audit and Kronecker Interface Reduction for Conditional Subexponential Discrete-Logarithm Preprints](records/2026-11-28-premise-audit-and-kronecker-interface-reduction-for-conditio-24611927) | [10.5281/zenodo.24611927](https://doi.org/10.5281/zenodo.24611927) | [page](https://decomposition.ai/papers/eth-tensor-contraction-dlp-audit/) |
 | 2026-11-25 | [Exact Rectangular Matrix Multiplication Exponents and Rigidity Over Every Commutative Ring: An Exposition of the Strong Minimum Principle on Spectral Tripods, Nonscalar Gate Formalization, and Algorithmic Consequences](records/2026-11-25-exact-rectangular-matrix-multiplication-exponents-and-rigidi-24528752) | [10.5281/zenodo.24528752](https://doi.org/10.5281/zenodo.24528752) | [page](https://decomposition.ai/papers/omega-nine-fourths-kit/) |
 
+## Number Theory
+
+### Diophantine Equations (4)
+
+| Published | Title | DOI | Web |
+|---|---|---|---|
+| 2026-12-16 | [Fermat's equation has no nonzero solutions in ℚ(i) for n ≥ 3, conditional on two unrefereed OpenAI preprints and their consequences (computer-assisted)](records/2026-12-16-fermat-s-equation-has-no-nonzero-solutions-in-i-for-n-3-cond-25253511) | [10.5281/zenodo.25253511](https://doi.org/10.5281/zenodo.25253511) | [page](https://decomposition.ai/papers/fermat-imaginary-quadratic/) |
+| 2026-12-16 | [No coprime positive solutions to x²+y⁵=zᵏ (k ≥ 7) or x²+y³=z¹¹, assuming two unrefereed OpenAI preprints of 14 December 2026](records/2026-12-16-no-coprime-positive-solutions-to-x-y-z-k-7-or-x-y-z-assuming-25249813) | [10.5281/zenodo.25249813](https://doi.org/10.5281/zenodo.25249813) | [page](https://decomposition.ai/papers/fermat-catalan-exponent-two-ii/) |
+| 2026-12-16 | [No coprime positive solutions to x² + yʲ = zᵏ (any arrangement) for j, k ≥ 6 or even j ≥ 6, k ≥ 5, or to x² ± y³ = zᵏ with y³ ≤ zᵏ for k ≥ 13, assuming two OpenAI preprints (computer-assisted)](records/2026-12-16-no-coprime-positive-solutions-to-x-y-z-any-arrangement-for-j-25246359) | [10.5281/zenodo.25246359](https://doi.org/10.5281/zenodo.25246359) | [page](https://decomposition.ai/papers/fermat-catalan-exponent-two/) |
+| 2026-12-15 | [Which repunits in a negative base are positive perfect powers? Only 1 − 19 + 19² = 7³](records/2026-12-15-which-repunits-in-a-negative-base-are-positive-perfect-power-25245375) | [10.5281/zenodo.25245375](https://doi.org/10.5281/zenodo.25245375) | [page](https://decomposition.ai/papers/negative-base-repunit-powers/) |
+
+### Diophantine Geometry (1)
+
+| Published | Title | DOI | Web |
+|---|---|---|---|
+| 2026-12-14 | [Existence of Effective Bombieri–Lang Algorithms off Known Exceptional Loci and Automatic Effective Finiteness Without Knowing E(X), Conditional on OpenAI's Effective Truncated Vojta Theorem at Commit 0a7d702ba75d (computer-assisted)](records/2026-12-14-existence-of-effective-bombieri-lang-algorithms-off-known-ex-25179383) | [10.5281/zenodo.25179383](https://doi.org/10.5281/zenodo.25179383) | [page](https://decomposition.ai/papers/effective-bombieri-lang-automatic/) |
+
 ## Optimization and Machine Learning
 
 ### Optimization & Dynamics (3)
@@ -313,19 +330,3 @@ Grouped by field, then by topic, newest first. Every row links to the files here
 |---|---|---|---|
 | 2026-12-07 | [Algebraic, Spectral, Topological, and Continuum Constructions for Generative Neural Compression: 55 Core-Lean 4 Declarations, Task-Period-p RoPE Harmonic Resonance, 2-Unitary Cayley-Dirac Sheaves, and Sub-5-Kilobit Zero-PRNG Decoders](records/2026-12-07-algebraic-spectral-topological-and-continuum-constructions-f-24916027) | [10.5281/zenodo.24916027](https://doi.org/10.5281/zenodo.24916027) | [page](https://decomposition.ai/papers/genomic-neural-compression-phase2/) |
 | 2026-12-07 | [Algebraic-Spectral Generative Neural Compression: Core-Lean 4 Rational Cauchy-Trace Rank Bounds, a 4,094-Byte Zero-PRNG Cross-Architecture Decoder, and RoPE-Commutant Attention](records/2026-12-07-algebraic-spectral-generative-neural-compression-core-lean-4-24910469) | [10.5281/zenodo.24910469](https://doi.org/10.5281/zenodo.24910469) | [page](https://decomposition.ai/papers/genomic-neural-compression/) |
-
-## Number Theory
-
-### Diophantine Equations (3)
-
-| Published | Title | DOI | Web |
-|---|---|---|---|
-| 2026-12-16 | [No coprime positive solutions to x²+y⁵=zᵏ (k ≥ 7) or x²+y³=z¹¹, assuming two unrefereed OpenAI preprints of 14 December 2026](records/2026-12-16-no-coprime-positive-solutions-to-x-y-z-k-7-or-x-y-z-assuming-25249813) | [10.5281/zenodo.25249813](https://doi.org/10.5281/zenodo.25249813) | [page](https://decomposition.ai/papers/fermat-catalan-exponent-two-ii/) |
-| 2026-12-16 | [No coprime positive solutions to x² + yʲ = zᵏ (any arrangement) for j, k ≥ 6 or even j ≥ 6, k ≥ 5, or to x² ± y³ = zᵏ with y³ ≤ zᵏ for k ≥ 13, assuming two OpenAI preprints (computer-assisted)](records/2026-12-16-no-coprime-positive-solutions-to-x-y-z-any-arrangement-for-j-25246359) | [10.5281/zenodo.25246359](https://doi.org/10.5281/zenodo.25246359) | [page](https://decomposition.ai/papers/fermat-catalan-exponent-two/) |
-| 2026-12-15 | [Which repunits in a negative base are positive perfect powers? Only 1 − 19 + 19² = 7³](records/2026-12-15-which-repunits-in-a-negative-base-are-positive-perfect-power-25245375) | [10.5281/zenodo.25245375](https://doi.org/10.5281/zenodo.25245375) | [page](https://decomposition.ai/papers/negative-base-repunit-powers/) |
-
-### Diophantine Geometry (1)
-
-| Published | Title | DOI | Web |
-|---|---|---|---|
-| 2026-12-14 | [Existence of Effective Bombieri–Lang Algorithms off Known Exceptional Loci and Automatic Effective Finiteness Without Knowing E(X), Conditional on OpenAI's Effective Truncated Vojta Theorem at Commit 0a7d702ba75d (computer-assisted)](records/2026-12-14-existence-of-effective-bombieri-lang-algorithms-off-known-ex-25179383) | [10.5281/zenodo.25179383](https://doi.org/10.5281/zenodo.25179383) | [page](https://decomposition.ai/papers/effective-bombieri-lang-automatic/) |

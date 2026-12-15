@@ -1,8 +1,8 @@
 # Mathematics papers by Aditya Reddy Pullagurla: proofs, certificates and verifiers
 
-[![ORCID](https://img.shields.io/badge/ORCID-0009--0005--2870--4637-a6ce39)](https://orcid.org/0009-0005-2870-4637) ![Papers](https://img.shields.io/badge/papers-145-blue) [![Website](https://img.shields.io/badge/web-decomposition.ai%2Fpapers-black)](https://decomposition.ai/papers/)
+[![ORCID](https://img.shields.io/badge/ORCID-0009--0005--2870--4637-a6ce39)](https://orcid.org/0009-0005-2870-4637) ![Papers](https://img.shields.io/badge/papers-146-blue) [![Website](https://img.shields.io/badge/web-decomposition.ai%2Fpapers-black)](https://decomposition.ai/papers/)
 
-145 research papers by Aditya Reddy Pullagurla, each with its full verification package: exact certificates, independent verifier programs (Python, C++) and Lean 4 proofs. Every paper has a permanent DOI on Zenodo and a page at [decomposition.ai/papers](https://decomposition.ai/papers/).
+146 research papers by Aditya Reddy Pullagurla, each with its full verification package: exact certificates, independent verifier programs (Python, C++) and Lean 4 proofs. Every paper has a permanent DOI on Zenodo and a page at [decomposition.ai/papers](https://decomposition.ai/papers/).
 
 Topics include: computer-assisted proof, lean 4, tensor rank, bilinear complexity, formal verification, interval arithmetic, finite fields, hadwiger covering problem, exact arithmetic, illumination, exact certificates, voronoi cell, e8 lattice, mathlib, convex bodies, chromatic number, lattice coloring, lattice covering, packing-covering constant, independent verification, illumination problem, discrete geometry, homothetic covering, bodies of constant width, convex geometry, hyperbolic surfaces, teichmüller space, spectral geometry, euclidean space, hadwiger–nelson problem, covering density, linear codes, chromatic number of euclidean space, sat, polynomial multiplication, exact rational arithmetic, shadow boundary, laplace eigenvalue, computer-assisted verification, lattices.
 
@@ -17,16 +17,17 @@ Topics include: computer-assisted proof, lean 4, tensor rank, bilinear complexit
 | [Algebra and Representation Theory](INDEX.md#algebra-and-representation-theory) | 12 | Algebra & Geometry, Representation Theory, Operator Algebras, Quantum Categories, Universal Algebra |
 | [Analysis and Spectral Geometry](INDEX.md#analysis-and-spectral-geometry) | 11 | Spectral Geometry, Harmonic Analysis & Fuglede, Dynamical Systems |
 | [Formal Verification](INDEX.md#formal-verification) | 9 | Formal Audits & Bridges |
+| [Number Theory](INDEX.md#number-theory) | 5 | Diophantine Equations, Diophantine Geometry |
 | [Optimization and Machine Learning](INDEX.md#optimization-and-machine-learning) | 5 | Optimization & Dynamics, Machine Learning & Formal |
-| [Number Theory](INDEX.md#number-theory) | 4 | Diophantine Equations, Diophantine Geometry |
 
 ## Find a paper
 
-- **[INDEX.md](INDEX.md)**: all 145 papers grouped by field and topic, with DOIs.
+- **[INDEX.md](INDEX.md)**: all 146 papers grouped by field and topic, with DOIs.
 - **records/**: one folder per paper. Each has the files exactly as on Zenodo (MD5 checked), a README with the abstract, BibTeX and links, and any zip archive unpacked under `contents/` so code and proofs can be read here. Unpacked files over 5 MB stay in the zip and are listed in `OMITTED_LARGE_FILES.txt`.
 
 ## Latest papers
 
+- [Fermat's equation has no nonzero solutions in ℚ(i) for n ≥ 3, conditional on two unrefereed OpenAI preprints and their consequences (computer-assisted)](records/2026-12-16-fermat-s-equation-has-no-nonzero-solutions-in-i-for-n-3-cond-25253511) (2026-12-16, [doi:10.5281/zenodo.25253511](https://doi.org/10.5281/zenodo.25253511))
 - [No coprime positive solutions to x²+y⁵=zᵏ (k ≥ 7) or x²+y³=z¹¹, assuming two unrefereed OpenAI preprints of 14 December 2026](records/2026-12-16-no-coprime-positive-solutions-to-x-y-z-k-7-or-x-y-z-assuming-25249813) (2026-12-16, [doi:10.5281/zenodo.25249813](https://doi.org/10.5281/zenodo.25249813))
 - [No coprime positive solutions to x² + yʲ = zᵏ (any arrangement) for j, k ≥ 6 or even j ≥ 6, k ≥ 5, or to x² ± y³ = zᵏ with y³ ≤ zᵏ for k ≥ 13, assuming two OpenAI preprints (computer-assisted)](records/2026-12-16-no-coprime-positive-solutions-to-x-y-z-any-arrangement-for-j-25246359) (2026-12-16, [doi:10.5281/zenodo.25246359](https://doi.org/10.5281/zenodo.25246359))
 - [Which repunits in a negative base are positive perfect powers? Only 1 − 19 + 19² = 7³](records/2026-12-15-which-repunits-in-a-negative-base-are-positive-perfect-power-25245375) (2026-12-15, [doi:10.5281/zenodo.25245375](https://doi.org/10.5281/zenodo.25245375))
@@ -51,9 +52,8 @@ Topics include: computer-assisted proof, lean 4, tensor rank, bilinear complexit
 - [Strong Graded-Locality and Graded-Local Conformal Nets for Simple CFT-Type C₂-Cofinite Unitary Vertex Operator Superalgebras](records/2026-12-13-strong-graded-locality-and-graded-local-conformal-nets-for-s-25152800) (2026-12-13, [doi:10.5281/zenodo.25152800](https://doi.org/10.5281/zenodo.25152800))
 - [Weak Mixing and Ergodicity of Geodesic Flows on Closed Flat Cone Surfaces and Multiply-Connected Polygonal Billiards in ℝ²](records/2026-12-13-weak-mixing-and-ergodicity-of-geodesic-flows-on-closed-flat-25152798) (2026-12-13, [doi:10.5281/zenodo.25152798](https://doi.org/10.5281/zenodo.25152798))
 - [Universal Tensor Squares for All Alternating Groups Aₙ (n ≥ 5), with a Re-Verification of the Sporadic Simple Groups (computer-assisted)](records/2026-12-13-universal-tensor-squares-for-all-alternating-groups-a-n-5-wi-25149199) (2026-12-13, [doi:10.5281/zenodo.25149199](https://doi.org/10.5281/zenodo.25149199))
-- [The minimum flattening rank under a small error and a 2-adically divisible error: exact values in an error window, the limiting law, and simultaneous attainment across cuts](records/2026-12-13-the-minimum-flattening-rank-under-a-small-error-and-a-2-adic-25135691) (2026-12-13, [doi:10.5281/zenodo.25135691](https://doi.org/10.5281/zenodo.25135691))
 
-[All 145 papers →](INDEX.md)
+[All 146 papers →](INDEX.md)
 
 ## Citing
 
