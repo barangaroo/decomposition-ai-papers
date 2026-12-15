@@ -1,0 +1,85 @@
+# cd ../../extensions && bash replay.sh quick  (fresh unzip, 2026-12-15T22:15Z, arm64)
+=== Build ===
+=== UBSan+ASan self-tests (each includes known solutions as positive controls) ===
+[selftest] k11_sieve PASSED (u256 >128b, 13^2+7^3=2^9, 65^7, 113^7, k=11 z<=150!)
+[selftest] fc_25k_sieve PASSED (all 3 orientations: 7^2+2^5=3^4, 38^2+41^2=5^5, 3^5+11^4=122^2, 1^5+2^3=3^2 + k=7 H=45!)
+[selftest] twists_23_search PASSED (180b u256 + minus/plus calibration hits!)
+[selftest] full_2_r_r PASSED (Montgomery, 8+1323=1331, Pass 1/2 == Pass 3/4 on r=3 H=18 and r=6 H=40!)
+=== Independent Python cross-checks (brute force on small ranges) ===
+[PASS] brute-force match k=5 z=[1,35]: eff_pairs=5084, sols=1
+[PASS] brute-force match k=7 z=[1,120]: eff_pairs=2592531, sols=2
+[PASS] brute-force match k=9 z=[1,15]: eff_pairs=14385, sols=1
+[PASS] brute-force match k=11 z=[1,15]: eff_pairs=76656, sols=0
+[PASS] boundary LV5 (z=100, bits=74): eff_pairs=21544346, sols=0
+[PASS] boundary LV7 (z=200, bits=85): eff_pairs=273596151, sols=0
+[PASS] boundary LV9 (z=900, bits=108): eff_pairs=67955174905, sols=0
+[PASS] boundary LV10 (z=2200, bits=123): eff_pairs=1801149781256, sols=0
+[PASS] boundary LV10_u128_max (z=3183, bits=128): eff_pairs=6978054251889, sols=0
+[PASS] boundary LV10_u256_min (z=3184, bits=129): eff_pairs=6986096010812, sols=0
+[PASS] boundary LV10_5040 (z=5040, bits=136): eff_pairs=37633848618374, sols=0
+[PASS] boundary LV10_6135 (z=6135, bits=139): eff_pairs=77384398739337, sols=0
+[PASS] python -O refusal verified
+[ALL PASS] crosscheck_k11.py
+[PASS] brute-force match k=2 H=13: eff_pairs=982, sols=4
+[PASS] brute-force match k=3 H=15: eff_pairs=424, sols=2
+[PASS] brute-force match k=4 H=17: eff_pairs=364, sols=2
+[PASS] brute-force match k=6 H=24: eff_pairs=799, sols=0
+[PASS] brute-force match k=7 H=30: eff_pairs=2354, sols=0
+[PASS] brute-force match k=9 H=32: eff_pairs=1828, sols=0
+[PASS] sweep mode k=[7,29] H=30: sols=0
+[PASS] python -O refusal verified
+[ALL PASS] crosscheck_25k.py
+[PASS] brute-force match minus k=[3,18] H=18: sols=11
+[PASS] brute-force match plus k=[3,18] H=18: sols=11
+[PASS] brute-force match both k=[3,0] H=18: sols=22
+[PASS] brute-force match both k=[13,0] H=50: sols=0
+[PASS] python -O refusal verified
+[ALL PASS] crosscheck_twists.py
+[crosscheck] r=3 H=18 exact match (32 primitive hits across 3 threshold splits)
+[crosscheck] r=4 H=24 exact match (4 primitive hits)
+[crosscheck] r=5 H=32 exact match (0 primitive hits)
+[crosscheck] r=6 H=30 exact match (0 primitive hits)
+[crosscheck] Independent |F_7(2^60)|=6355 and |F_7(2^95)|=358436 VERIFIED EXACT
+[crosscheck] Mutation test (A0^2 * B0^3 < 2^H rejection) PASSED
+ALL EXT4B CROSS-CHECKS PASSED
+[replay] python -O refused by all four cross-checks
+=== Interval certifier (recomputes certified_ext.json and compares) ===
+[replay] certified_ext.json recomputed identically
+=== Independent verifiers ===
+[PASS] 1. Theorem D bound (k=11): Clean-room Phi=-0.376149, 24*Gz=1.201373, H_pos=135.247 <= 135.333 (z<=5053).
+[PASS] 2. Theorem E bounds ({2,5,k}): F_12 identity, non-reality, direct 12-root R_arch, and all 4 regimes (H<=89, 97, 125, 378) independently verified!
+[PASS] 3. Twist bounds, not used in the paper (minus_2pow, minus_LN, full_23_twist; k>=11..19): wild-case values ell3=7/6 and ell2=2 used in all 15 entries (not claimed in the paper)
+[PASS] 4. Subgroup census, not used in the paper (20/20 genus-0 subgroups verified by exact PSL_2(Z/NZ) coset action + non-rational cusps of Gamma(2)nGamma_0(8) + k=7..19 uniqueness (census; not claimed in the paper) + k=18/19 I_3 crossover: k=18 1.3018>1.2952)!
+[PASS] 5. Small-z^k identities, not used in the paper (Hall / small-z^k obstruction) algebraic & discriminant identities verified!
+
+ALL 5 BLOCKS OF verify_covers_ext.py PASSED
+[PASS] 1. Theorem F search (full_2_r_r) verified: QR/CR masks, Thm B cutoff (94.9392<95), log counts, ALL 6 Pass 3/4 branches ({'odd_b': 15, 'pow2_b': 12, 'mixed_b': 4, 'odd_a': 68, 'pow2_a': 0, 'mixed_a': 18}, 86 hits under UBSan As=1,Bs=1), r=7 H=70 dual-split UBSan replay, mutation abort.
+[INFO] Live 138-bit k11_sieve output:
+mode=k4_pos z=[23894024939,23894024939] eff_pairs=68820699660004 crt_steps=199488703337 exact=68108143 sols=1 time=21.607s
+  SOL: 545834462683662111960^2 + 30372916201681^3 = 23894024939^4
+[PASS] 2. Theorem D sieve (k11_sieve.cpp) verified: LIVE 138-bit primitive solution FOUND end-to-end through LV10 + S1..S6 + EXTRA_QR + is_square_u256 + exact z=[1,1000] replay!
+
+ALL ADVERSARIAL VERIFICATIONS IN verify_ext4b_and_k11.py PASSED!
+=== Theorem E search (all four runs) ===
+mode=25k_sweep k=[11,88] H=89 z_cnt=1066 eff_pairs=481920930 crt_steps=12331892 exact=9045 sols=0
+mode=25k_sweep k=[9,10] H=97 z_cnt=2585 eff_pairs=3525703938 crt_steps=52810857 exact=51195 sols=0
+mode=25k_single k=8 H=125 z_cnt=50535 eff_pairs=3335727691260 crt_steps=32916658983 exact=22384210 sols=0
+mode=25k_single k=7 H=125 z_cnt=237430 eff_pairs=15638765261498 crt_steps=94289687725 exact=64128998 sols=0
+=== ext4a_twists search (not used in the paper) ===
+mode=both k=[13,136] H=137 max_z=1487 z_checked=4842 triples=7112217 sols=0
+mode=both k=[11,167] H=168 max_z=39586 z_checked=75806 triples=189670937 sols=0
+mode=both k=[13,176] H=177 max_z=12549 z_checked=30288 triples=81060943 sols=0
+=== Independent Theorem D search at z = 700, 1821, 2000 ===
+[indep] k=7 z=65 y_hi=16987 candidates=3 solutions=[(2213459, 1414)] (0.3s)
+[indep] k=7 z=113 y_hi=61732 candidates=6 solutions=[(15312283, 9262)] (0.1s)
+[indep] k=9 z=2 y_hi=7 candidates=1 solutions=[(13, 7)] (0.1s)
+[indep] k=11 z=700 y_hi=27041211609 candidates=39457 solutions=[] (0.2s)
+[indep] k=11 z=1821 y_hi=900471146135 candidates=5242489 solutions=[] (25.4s)
+[indep] k=11 z=2000 y_hi=1269920841574 candidates=14710580 solutions=[] (30.4s)
+[indep] controls found; no solution of x^2 + y^3 = z^11 for z in [700, 1821, 2000]
+=== Theorem D search, chunk 1 (1 <= z <= 2000) ===
+mode=k11_pos z=[1,2000] eff_pairs=544886943681702 crt_steps=345913461456 exact=104511261 sols=0
+=== ALL REPLAY CHECKS PASSED (quick) ===
+real 345.01
+user 3017.37
+sys 36.27

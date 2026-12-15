@@ -1,4 +1,4 @@
-# All 144 papers by field
+# All 145 papers by field
 
 Grouped by field, then by topic, newest first. Every row links to the files here, the DOI and the web page.
 
@@ -10,7 +10,7 @@ Grouped by field, then by topic, newest first. Every row links to the files here
 - [Analysis and Spectral Geometry](#analysis-and-spectral-geometry) (11)
 - [Formal Verification](#formal-verification) (9)
 - [Optimization and Machine Learning](#optimization-and-machine-learning) (5)
-- [Number Theory](#number-theory) (3)
+- [Number Theory](#number-theory) (4)
 
 ## Geometry, Lattices and Coverings
 
@@ -316,10 +316,11 @@ Grouped by field, then by topic, newest first. Every row links to the files here
 
 ## Number Theory
 
-### Diophantine Equations (2)
+### Diophantine Equations (3)
 
 | Published | Title | DOI | Web |
 |---|---|---|---|
+| 2026-12-16 | [No coprime positive solutions to x²+y⁵=zᵏ (k ≥ 7) or x²+y³=z¹¹, assuming two unrefereed OpenAI preprints of 14 December 2026](records/2026-12-16-no-coprime-positive-solutions-to-x-y-z-k-7-or-x-y-z-assuming-25249813) | [10.5281/zenodo.25249813](https://doi.org/10.5281/zenodo.25249813) | [page](https://decomposition.ai/papers/fermat-catalan-exponent-two-ii/) |
 | 2026-12-16 | [No coprime positive solutions to x² + yʲ = zᵏ (any arrangement) for j, k ≥ 6 or even j ≥ 6, k ≥ 5, or to x² ± y³ = zᵏ with y³ ≤ zᵏ for k ≥ 13, assuming two OpenAI preprints (computer-assisted)](records/2026-12-16-no-coprime-positive-solutions-to-x-y-z-any-arrangement-for-j-25246359) | [10.5281/zenodo.25246359](https://doi.org/10.5281/zenodo.25246359) | [page](https://decomposition.ai/papers/fermat-catalan-exponent-two/) |
 | 2026-12-15 | [Which repunits in a negative base are positive perfect powers? Only 1 − 19 + 19² = 7³](records/2026-12-15-which-repunits-in-a-negative-base-are-positive-perfect-power-25245375) | [10.5281/zenodo.25245375](https://doi.org/10.5281/zenodo.25245375) | [page](https://decomposition.ai/papers/negative-base-repunit-powers/) |
 
