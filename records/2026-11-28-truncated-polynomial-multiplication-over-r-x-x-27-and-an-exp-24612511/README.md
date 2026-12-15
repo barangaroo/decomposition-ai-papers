@@ -7,6 +7,7 @@
 - **Read:** [f3-truncated-crt-jet.pdf](f3-truncated-crt-jet.pdf) · [web page](https://decomposition.ai/papers/f3-truncated-crt-jet/) · [Zenodo record](https://zenodo.org/records/24612511)
 - **Cite:** [doi:10.5281/zenodo.24612511](https://doi.org/10.5281/zenodo.24612511) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Tensor Rank and Algebraic Complexity · Tensor Rank
 - **Keywords:** bilinear complexity, tensor rank, polynomial multiplication, truncated product, short product, finite fields, Chinese remainder theorem, computer-assisted proof
 
 ## Abstract

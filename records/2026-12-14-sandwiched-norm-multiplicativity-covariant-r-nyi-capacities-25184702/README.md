@@ -7,6 +7,7 @@
 - **Read:** [rank-one-reset-block-compression.pdf](rank-one-reset-block-compression.pdf) · [web page](https://decomposition.ai/papers/rank-one-reset-block-compression/) · [Zenodo record](https://zenodo.org/records/25184702)
 - **Cite:** [doi:10.5281/zenodo.25184702](https://doi.org/10.5281/zenodo.25184702) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Quantum Information and Physics · Quantum Information
 - **Keywords:** quantum channel capacity, sandwiched Renyi divergence, strong converse exponent, amplitude-damping channel, rank-one-reset channel, block-matrix norm compression, Schatten norm, Schur product, joint numerical range, computer-assisted proof
 
 ## Abstract

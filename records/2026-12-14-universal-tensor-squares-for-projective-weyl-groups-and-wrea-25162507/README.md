@@ -7,6 +7,7 @@
 - **Read:** [weyl-wreath-universal-tensor-squares.pdf](weyl-wreath-universal-tensor-squares.pdf) · [web page](https://decomposition.ai/papers/weyl-wreath-universal-tensor-squares/) · [Zenodo record](https://zenodo.org/records/25162507)
 - **Cite:** [doi:10.5281/zenodo.25162507](https://doi.org/10.5281/zenodo.25162507) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Algebra and Representation Theory · Representation Theory
 - **Keywords:** Weyl groups, hyperoctahedral groups, wreath products, complex reflection groups, tensor squares, Mackey formula, Littlewood-Richardson coefficients, Saxl conjecture, computer-assisted proof
 
 ## Abstract

@@ -7,6 +7,7 @@
 - **Read:** [efx0-4agents-lean.pdf](efx0-4agents-lean.pdf) · [web page](https://decomposition.ai/papers/efx0-4agents-lean/) · [Zenodo record](https://zenodo.org/records/24615834)
 - **Cite:** [doi:10.5281/zenodo.24615834](https://doi.org/10.5281/zenodo.24615834) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Optimization and Machine Learning · Optimization & Dynamics
 - **Keywords:** EFX, envy-freeness up to any good, fair division, indivisible goods, additive valuations, Lean 4, formal verification, computer-assisted proof
 
 ## Abstract

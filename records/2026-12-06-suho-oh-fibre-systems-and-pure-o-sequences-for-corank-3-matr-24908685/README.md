@@ -7,6 +7,7 @@
 - **Read:** [corank3-fibre-systems.pdf](corank3-fibre-systems.pdf) · [web page](https://decomposition.ai/papers/corank3-fibre-systems/) · [Zenodo record](https://zenodo.org/records/24908685)
 - **Cite:** [doi:10.5281/zenodo.24908685](https://doi.org/10.5281/zenodo.24908685) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Combinatorics · Extremal Combinatorics
 - **Keywords:** Stanley's conjecture, matroid h-vector, pure O-sequence, fibre systems, corank-3 matroids, computer-assisted verification
 
 ## Abstract

@@ -7,6 +7,7 @@
 - **Read:** [f3-truncated-polynomial-ranks-paper.pdf](f3-truncated-polynomial-ranks-paper.pdf) · [web page](https://decomposition.ai/papers/f3-truncated-polynomial-ranks/) · [Zenodo record](https://zenodo.org/records/24561897)
 - **Cite:** [doi:10.5281/zenodo.24561897](https://doi.org/10.5281/zenodo.24561897) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Tensor Rank and Algebraic Complexity · Tensor Rank
 - **Keywords:** bilinear complexity, tensor rank, polynomial multiplication, truncated product, finite fields, cyclic convolution, flip graph, computer-assisted proof
 
 ## Abstract

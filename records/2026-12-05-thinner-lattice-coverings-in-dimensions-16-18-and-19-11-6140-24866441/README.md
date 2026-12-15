@@ -7,6 +7,7 @@
 - **Read:** [lattice-coverings-16-19.pdf](lattice-coverings-16-19.pdf) · [web page](https://decomposition.ai/papers/lattice-coverings-16-19/) · [Zenodo record](https://zenodo.org/records/24866441)
 - **Cite:** [doi:10.5281/zenodo.24866441](https://doi.org/10.5281/zenodo.24866441) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Geometry, Lattices and Coverings · Lattice Coverings
 - **Keywords:** lattice covering, covering density, sphere covering, Delaunay subdivision, computer-assisted proof, exact arithmetic
 
 ## Abstract

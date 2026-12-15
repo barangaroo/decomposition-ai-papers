@@ -7,6 +7,7 @@
 - **Read:** [negative-base-repunit-powers.pdf](negative-base-repunit-powers.pdf) · [web page](https://decomposition.ai/papers/negative-base-repunit-powers/) · [Zenodo record](https://zenodo.org/records/25245375)
 - **Cite:** [doi:10.5281/zenodo.25245375](https://doi.org/10.5281/zenodo.25245375) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Number Theory · Diophantine Equations
 - **Keywords:** Nagell-Ljunggren equation, perfect powers, repunits, negative base, cyclotomic fields, Diophantine equations, Lean 4, computer-assisted proof
 
 ## Abstract

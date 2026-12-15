@@ -7,6 +7,7 @@
 - **Read:** [alternating-universal-tensor-squares.pdf](alternating-universal-tensor-squares.pdf) · [web page](https://decomposition.ai/papers/alternating-universal-tensor-squares/) · [Zenodo record](https://zenodo.org/records/25149199)
 - **Cite:** [doi:10.5281/zenodo.25149199](https://doi.org/10.5281/zenodo.25149199) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Algebra and Representation Theory · Representation Theory
 - **Keywords:** alternating groups, finite simple groups, Kronecker coefficients, tensor squares, Specht modules, Saxl conjecture, sporadic simple groups, computer-assisted proof
 
 ## Abstract

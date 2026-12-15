@@ -7,6 +7,7 @@
 - **Read:** [unitary-vosa-conformal-nets.pdf](unitary-vosa-conformal-nets.pdf) · [web page](https://decomposition.ai/papers/unitary-vosa-conformal-nets/) · [Zenodo record](https://zenodo.org/records/25152800)
 - **Cite:** [doi:10.5281/zenodo.25152800](https://doi.org/10.5281/zenodo.25152800) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Quantum Information and Physics · Mathematical Physics
 - **Keywords:** vertex operator superalgebras, graded-local conformal nets, strong graded-locality, C2-cofinite, unitary VOSA, fermionic energy bounds, holomorphic VOSA, chiral conformal field theory
 
 ## Abstract

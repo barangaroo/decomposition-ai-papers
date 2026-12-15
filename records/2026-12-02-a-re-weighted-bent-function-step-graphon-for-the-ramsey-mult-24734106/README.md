@@ -7,6 +7,7 @@
 - **Read:** [k7-ramsey-multiplicity.pdf](k7-ramsey-multiplicity.pdf) · [web page](https://decomposition.ai/papers/k7-ramsey-multiplicity/) · [Zenodo record](https://zenodo.org/records/24734106)
 - **Cite:** [doi:10.5281/zenodo.24734106](https://doi.org/10.5281/zenodo.24734106) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Combinatorics · Ramsey Theory
 - **Keywords:** Ramsey multiplicity, complete graph K7, graphon, Cayley graph, bent function, computer-assisted proof, exact computation, upper bound
 
 ## Abstract

@@ -7,6 +7,7 @@
 - **Read:** [bring-curve-lambda1-local-max.pdf](bring-curve-lambda1-local-max.pdf) · [web page](https://decomposition.ai/papers/bring-curve-lambda1-local-max/) · [Zenodo record](https://zenodo.org/records/24885815)
 - **Cite:** [doi:10.5281/zenodo.24885815](https://doi.org/10.5281/zenodo.24885815) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Analysis and Spectral Geometry · Spectral Geometry
 - **Keywords:** Bring's curve, Laplace eigenvalue, hyperbolic surfaces, Teichmüller space, spectral geometry, interval arithmetic, computer-assisted proof
 
 ## Abstract

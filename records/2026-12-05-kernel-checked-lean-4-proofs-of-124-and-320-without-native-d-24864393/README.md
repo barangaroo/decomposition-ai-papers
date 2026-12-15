@@ -7,6 +7,7 @@
 - **Read:** [chi-r5-r6-kernel-lean.pdf](chi-r5-r6-kernel-lean.pdf) · [web page](https://decomposition.ai/papers/chi-r5-r6-kernel-lean/) · [Zenodo record](https://zenodo.org/records/24864393)
 - **Cite:** [doi:10.5281/zenodo.24864393](https://doi.org/10.5281/zenodo.24864393) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Geometry, Lattices and Coverings · Chromatic Number
 - **Keywords:** chromatic number of Euclidean space, unit-distance graph, lattice colouring, Lean 4, Mathlib, formal verification, decide +kernel
 
 ## Abstract

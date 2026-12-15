@@ -7,6 +7,7 @@
 - **Read:** [bolza-lambda1-local-max.pdf](bolza-lambda1-local-max.pdf) · [web page](https://decomposition.ai/papers/bolza-lambda1-local-max/) · [Zenodo record](https://zenodo.org/records/24829799)
 - **Cite:** [doi:10.5281/zenodo.24829799](https://doi.org/10.5281/zenodo.24829799) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Analysis and Spectral Geometry · Spectral Geometry
 - **Keywords:** Bolza surface, first eigenvalue, Laplacian, Teichmüller space, hyperbolic surfaces, spectral geometry, interval arithmetic, computer-assisted proof, heat kernel
 
 ## Abstract

@@ -7,6 +7,7 @@
 - **Read:** [eth-tensor-contraction-dlp-audit.pdf](eth-tensor-contraction-dlp-audit.pdf) · [web page](https://decomposition.ai/papers/eth-tensor-contraction-dlp-audit/) · [Zenodo record](https://zenodo.org/records/24611927)
 - **Cite:** [doi:10.5281/zenodo.24611927](https://doi.org/10.5281/zenodo.24611927) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Formal Verification · Formal Audits & Bridges
 - **Keywords:** Exponential Time Hypothesis, tensor network contraction, discrete logarithm problem, Lean 4, formal verification, Kronecker substitution, exact certificates, computational complexity
 
 ## Abstract

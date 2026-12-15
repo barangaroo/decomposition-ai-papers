@@ -7,6 +7,7 @@
 - **Read:** [toric-delsarte-hodge-tate.pdf](toric-delsarte-hodge-tate.pdf) · [web page](https://decomposition.ai/papers/toric-delsarte-hodge-tate/) · [Zenodo record](https://zenodo.org/records/24885484)
 - **Cite:** [doi:10.5281/zenodo.24885484](https://doi.org/10.5281/zenodo.24885484) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Algebra and Representation Theory · Algebra & Geometry
 - **Keywords:** Hodge conjecture, Tate conjecture, Delsarte hypersurfaces, toric varieties, Chow motives, computer-assisted proof, Lean 4
 
 ## Abstract

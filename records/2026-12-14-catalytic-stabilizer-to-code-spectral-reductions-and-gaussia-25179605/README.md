@@ -7,6 +7,7 @@
 - **Read:** [gaussian-cut-stabilizers-groups.pdf](gaussian-cut-stabilizers-groups.pdf) · [web page](https://decomposition.ai/papers/gaussian-cut-stabilizers-groups/) · [Zenodo record](https://zenodo.org/records/25179605)
 - **Cite:** [doi:10.5281/zenodo.25179605](https://doi.org/10.5281/zenodo.25179605) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Quantum Information and Physics · Quantum Information
 - **Keywords:** asymptotic spectrum of tensors, Gaussian cut formula, quantum stabilizer states, catalytic local unitary equivalence, Kempf-Ness theorem, modular group algebras, Iwahori-Hecke algebras, non-abelian subgroup codes, Ingleton inequality, computer-assisted proof
 
 ## Abstract

@@ -7,6 +7,7 @@
 - **Read:** [f3-6-division-algebra-rank-lb14-paper.pdf](f3-6-division-algebra-rank-lb14-paper.pdf) · [web page](https://decomposition.ai/papers/f3-6-division-algebra-rank-lb14/) · [Zenodo record](https://zenodo.org/records/24561056)
 - **Cite:** [doi:10.5281/zenodo.24561056](https://doi.org/10.5281/zenodo.24561056) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Tensor Rank and Algebraic Complexity · Tensor Rank
 - **Keywords:** bilinear complexity, tensor rank, finite fields, multiplication in finite fields, semifields, division algebras, linear codes, mutually intersecting codes, ternary Golay code, computer-assisted proof
 
 ## Abstract

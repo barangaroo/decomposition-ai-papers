@@ -7,6 +7,7 @@
 - **Read:** [hyperbolic-3d-spectral-bounds.pdf](hyperbolic-3d-spectral-bounds.pdf) · [web page](https://decomposition.ai/papers/hyperbolic-3d-spectral-bounds/) · [Zenodo record](https://zenodo.org/records/24829795)
 - **Cite:** [doi:10.5281/zenodo.24829795](https://doi.org/10.5281/zenodo.24829795) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Analysis and Spectral Geometry · Spectral Geometry
 - **Keywords:** spectral gap, Laplace-Beltrami operator, hyperbolic 3-manifolds, hyperbolic orbifolds, Selberg trace formula, conformal bootstrap, Betti number, computer-assisted proof, exact rational arithmetic
 
 ## Abstract

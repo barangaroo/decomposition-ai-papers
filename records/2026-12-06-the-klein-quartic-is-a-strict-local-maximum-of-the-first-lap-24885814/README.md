@@ -7,6 +7,7 @@
 - **Read:** [klein-quartic-lambda1-local-max-v2.pdf](klein-quartic-lambda1-local-max-v2.pdf) · [web page](https://decomposition.ai/papers/klein-quartic-lambda1-local-max/) · [Zenodo record](https://zenodo.org/records/24885814)
 - **Cite:** [doi:10.5281/zenodo.24885814](https://doi.org/10.5281/zenodo.24885814) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Analysis and Spectral Geometry · Spectral Geometry
 - **Keywords:** Klein quartic, Laplace eigenvalue, hyperbolic surfaces, Teichmüller space, spectral geometry, interval arithmetic, computer-assisted proof
 
 ## Abstract

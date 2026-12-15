@@ -6,6 +6,7 @@
 
 - **Read:** [web page](https://decomposition.ai/papers/ramsey-k6-cayley-graphon/) · [Zenodo record](https://zenodo.org/records/24571557)
 - **Cite:** [doi:10.5281/zenodo.24571557](https://doi.org/10.5281/zenodo.24571557) (the Zenodo record is the version of record)
+- **Field:** Combinatorics · Ramsey Theory
 
 ## Abstract
 

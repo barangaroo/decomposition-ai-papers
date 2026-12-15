@@ -7,6 +7,7 @@
 - **Read:** [npt-werner-certificate-d8.pdf](npt-werner-certificate-d8.pdf) · [web page](https://decomposition.ai/papers/npt-werner-certificate-d8/) · [Zenodo record](https://zenodo.org/records/24610109)
 - **Cite:** [doi:10.5281/zenodo.24610109](https://doi.org/10.5281/zenodo.24610109) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Quantum Information and Physics · Quantum Control & Optics
 - **Keywords:** bound entanglement, NPT bound entanglement, Werner states, entanglement distillation, partial transpose, semidefinite programming, exact certificates, computer-assisted proof, quantum information
 
 ## Abstract

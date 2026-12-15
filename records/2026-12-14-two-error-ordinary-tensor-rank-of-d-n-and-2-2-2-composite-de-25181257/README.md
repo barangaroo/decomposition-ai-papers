@@ -7,6 +7,7 @@
 - **Read:** [two-error-ordinary-tensor-rank.pdf](two-error-ordinary-tensor-rank.pdf) · [web page](https://decomposition.ai/papers/two-error-ordinary-tensor-rank/) · [Zenodo record](https://zenodo.org/records/25181257)
 - **Cite:** [doi:10.5281/zenodo.25181257](https://doi.org/10.5281/zenodo.25181257) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Tensor Rank and Algebraic Complexity · Tensor Rank
 - **Keywords:** tensor rank, two-error approximation, flattening rank, matrix multiplication tensor, totally unimodular matrices, Dedekind domains, Steinitz class, multiparty computation, modulo ADC, computer-assisted proof
 
 ## Abstract

@@ -7,6 +7,7 @@
 - **Read:** [genus14-hurwitz-lambda1-dichotomy.pdf](genus14-hurwitz-lambda1-dichotomy.pdf) · [web page](https://decomposition.ai/papers/genus14-hurwitz-lambda1-dichotomy/) · [Zenodo record](https://zenodo.org/records/24834842)
 - **Cite:** [doi:10.5281/zenodo.24834842](https://doi.org/10.5281/zenodo.24834842) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Analysis and Spectral Geometry · Spectral Geometry
 - **Keywords:** Laplace eigenvalue, hyperbolic surfaces, Hurwitz surfaces, genus 14, Teichmüller space, spectral geometry, perturbation theory, interval arithmetic, computer-assisted proof
 
 ## Abstract

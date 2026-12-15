@@ -7,6 +7,7 @@
 - **Read:** [resistance-optimal-stars.pdf](resistance-optimal-stars.pdf) · [web page](https://decomposition.ai/papers/resistance-optimal-stars/) · [Zenodo record](https://zenodo.org/records/25234163)
 - **Cite:** [doi:10.5281/zenodo.25234163](https://doi.org/10.5281/zenodo.25234163) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Combinatorics · Graphs and Networks
 - **Keywords:** effective resistance, Kirchhoff index, optimal transport networks, concave cost, network design, graph Laplacian, star graph, computer-assisted proof
 
 ## Abstract

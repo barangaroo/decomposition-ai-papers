@@ -7,6 +7,7 @@
 - **Read:** [alg2-f13-fuglede-apolarity.pdf](alg2-f13-fuglede-apolarity.pdf) · [web page](https://decomposition.ai/papers/f13-fuglede-apolarity/) · [Zenodo record](https://zenodo.org/records/24889245)
 - **Cite:** [doi:10.5281/zenodo.24889245](https://doi.org/10.5281/zenodo.24889245) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Analysis and Spectral Geometry · Harmonic Analysis & Fuglede
 - **Keywords:** Fuglede's conjecture, spectral sets, finite fields, Macaulay's theorem, apolarity, computer-assisted proof
 
 ## Abstract

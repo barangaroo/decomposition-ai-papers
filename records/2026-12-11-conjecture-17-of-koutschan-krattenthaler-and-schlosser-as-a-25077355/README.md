@@ -7,6 +7,7 @@
 - **Read:** [kks-conjecture-17.pdf](kks-conjecture-17.pdf) · [web page](https://decomposition.ai/papers/kks-conjecture-17-polynomial-recurrence/) · [Zenodo record](https://zenodo.org/records/25077355)
 - **Cite:** [doi:10.5281/zenodo.25077355](https://doi.org/10.5281/zenodo.25077355) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Combinatorics · Symbolic Combinatorics
 - **Keywords:** determinant evaluations, binomial determinants, Koutschan–Krattenthaler–Schlosser determinants, holonomic Ansatz, cofactor recurrences, computer-assisted proof
 
 ## Abstract

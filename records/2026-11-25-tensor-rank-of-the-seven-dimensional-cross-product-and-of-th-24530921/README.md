@@ -7,6 +7,7 @@
 - **Read:** [g2-cross-product-octonions-paper.pdf](g2-cross-product-octonions-paper.pdf) · [web page](https://decomposition.ai/papers/g2-cross-product-octonions/) · [Zenodo record](https://zenodo.org/records/24530921)
 - **Cite:** [doi:10.5281/zenodo.24530921](https://doi.org/10.5281/zenodo.24530921) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Tensor Rank and Algebraic Complexity · Tensor Rank
 - **Keywords:** tensor rank, bilinear complexity, octonions, G2 cross product, split octonions, computer-assisted proof
 
 ## Abstract

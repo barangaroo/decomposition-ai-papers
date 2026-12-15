@@ -7,6 +7,7 @@
 - **Read:** [quantum-wielandt-primitivity-indices.pdf](quantum-wielandt-primitivity-indices.pdf) · [web page](https://decomposition.ai/papers/quantum-wielandt-primitivity-indices/) · [Zenodo record](https://zenodo.org/records/24914421)
 - **Cite:** [doi:10.5281/zenodo.24914421](https://doi.org/10.5281/zenodo.24914421) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Quantum Information and Physics · Quantum Control & Optics
 - **Keywords:** quantum Wielandt inequality, primitive quantum channels, primitivity index, injectivity index, multiplicative domain, bistochastic channels, Lean 4
 
 ## Abstract

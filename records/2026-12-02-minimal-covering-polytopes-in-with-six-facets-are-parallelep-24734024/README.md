@@ -7,6 +7,7 @@
 - **Read:** [lian-xue-special-cases.pdf](lian-xue-special-cases.pdf) · [web page](https://decomposition.ai/papers/lian-xue-special-cases/) · [Zenodo record](https://zenodo.org/records/24734024)
 - **Cite:** [doi:10.5281/zenodo.24734024](https://doi.org/10.5281/zenodo.24734024) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Geometry, Lattices and Coverings · Lattice Coverings
 - **Keywords:** lattice covering, minimal covering body, convex polytopes, parallelepiped, lattice tiling, Lean 4, computer-assisted proof
 
 ## Abstract

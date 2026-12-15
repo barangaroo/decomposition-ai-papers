@@ -7,6 +7,7 @@
 - **Read:** [real-rational-universal-tensor-squares.pdf](real-rational-universal-tensor-squares.pdf) · [web page](https://decomposition.ai/papers/real-rational-universal-tensor-squares/) · [Zenodo record](https://zenodo.org/records/25162603)
 - **Cite:** [doi:10.5281/zenodo.25162603](https://doi.org/10.5281/zenodo.25162603) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Algebra and Representation Theory · Representation Theory
 - **Keywords:** finite simple groups, universal tensor squares, real representations, rational representations, Schur index, unitary groups, Harish-Chandra induction, Steinberg character, sporadic simple groups, computer-assisted proof
 
 ## Abstract

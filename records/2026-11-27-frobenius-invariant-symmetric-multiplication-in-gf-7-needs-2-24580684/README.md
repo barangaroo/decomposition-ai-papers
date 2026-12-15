@@ -7,6 +7,7 @@
 - **Read:** [frobenius-rank-f7-10-paper.pdf](frobenius-rank-f7-10-paper.pdf) · [web page](https://decomposition.ai/papers/frobenius-rank-f7-10/) · [Zenodo record](https://zenodo.org/records/24580684)
 - **Cite:** [doi:10.5281/zenodo.24580684](https://doi.org/10.5281/zenodo.24580684) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Tensor Rank and Algebraic Complexity · Tensor Rank
 - **Keywords:** bilinear complexity, multiplication in finite fields, Frobenius, normal basis, symmetric tensor rank, QR-UOV, computer-assisted proof
 
 ## Abstract

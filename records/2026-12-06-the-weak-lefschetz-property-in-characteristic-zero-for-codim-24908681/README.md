@@ -7,6 +7,7 @@
 - **Read:** [wlp-codim3-gorenstein-socle8.pdf](wlp-codim3-gorenstein-socle8.pdf) · [web page](https://decomposition.ai/papers/wlp-codim3-gorenstein-socle8/) · [Zenodo record](https://zenodo.org/records/24908681)
 - **Cite:** [doi:10.5281/zenodo.24908681](https://doi.org/10.5281/zenodo.24908681) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Algebra and Representation Theory · Algebra & Geometry
 - **Keywords:** Weak Lefschetz Property, Artinian Gorenstein algebras, codimension three, Hilbert functions, syzygy bundles, Pfaffians, Sperner number
 
 ## Abstract

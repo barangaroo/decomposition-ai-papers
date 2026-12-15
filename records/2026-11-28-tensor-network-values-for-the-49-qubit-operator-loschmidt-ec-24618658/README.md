@@ -7,6 +7,7 @@
 - **Read:** [f1-ole-49q-l3-l4.pdf](f1-ole-49q-l3-l4.pdf) · [web page](https://decomposition.ai/papers/f1-ole-49q-l3-l4/) · [Zenodo record](https://zenodo.org/records/24618658)
 - **Cite:** [doi:10.5281/zenodo.24618658](https://doi.org/10.5281/zenodo.24618658) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Formal Verification · Formal Audits & Bridges
 - **Keywords:** operator Loschmidt echo, tensor network contraction, classical simulation of quantum circuits, heavy-hex lattice, quantum advantage tracker, cotengra, GPU
 
 ## Abstract

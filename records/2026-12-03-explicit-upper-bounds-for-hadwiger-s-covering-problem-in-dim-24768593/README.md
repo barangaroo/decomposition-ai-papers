@@ -7,6 +7,7 @@
 - **Read:** [hadwiger-high-dim-bounds.pdf](hadwiger-high-dim-bounds.pdf) · [web page](https://decomposition.ai/papers/hadwiger-high-dim-bounds/) · [Zenodo record](https://zenodo.org/records/24768593)
 - **Cite:** [doi:10.5281/zenodo.24768593](https://doi.org/10.5281/zenodo.24768593) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Geometry, Lattices and Coverings · Hadwiger & Illumination
 - **Keywords:** Hadwiger covering problem, illumination, convex bodies, centrally symmetric, homothetic covering, random covering, Lean 4, formal verification, Mathlib
 
 ## Abstract

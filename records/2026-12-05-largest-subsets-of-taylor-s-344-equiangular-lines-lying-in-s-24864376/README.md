@@ -7,6 +7,7 @@
 - **Read:** [taylor-344-lines-sections.pdf](taylor-344-lines-sections.pdf) · [web page](https://decomposition.ai/papers/taylor-344-lines-sections/) · [Zenodo record](https://zenodo.org/records/24864376)
 - **Cite:** [doi:10.5281/zenodo.24864376](https://doi.org/10.5281/zenodo.24864376) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Geometry, Lattices and Coverings · Discrete Geometry
 - **Keywords:** equiangular lines, two-graphs, Taylor two-graph, generalized Hamming weights, binary codes, computer-assisted proof
 
 ## Abstract

@@ -7,6 +7,7 @@
 - **Read:** [ff-ranks-small-extensions.pdf](ff-ranks-small-extensions.pdf) · [web page](https://decomposition.ai/papers/ff-ranks-small-extensions/) · [Zenodo record](https://zenodo.org/records/24553239)
 - **Cite:** [doi:10.5281/zenodo.24553239](https://doi.org/10.5281/zenodo.24553239) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Tensor Rank and Algebraic Complexity · Tensor Rank
 - **Keywords:** bilinear complexity, tensor rank, finite fields, multiplication in finite fields, semifields, division algebras, linear codes, mutually intersecting codes, AES field, computer-assisted proof, SAT, DRAT
 
 ## Abstract

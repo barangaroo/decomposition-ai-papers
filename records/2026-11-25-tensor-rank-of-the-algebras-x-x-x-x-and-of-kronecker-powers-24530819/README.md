@@ -7,6 +7,7 @@
 - **Read:** [zuiddam-w-state-ranks-paper.pdf](zuiddam-w-state-ranks-paper.pdf) · [web page](https://decomposition.ai/papers/zuiddam-w-state-ranks/) · [Zenodo record](https://zenodo.org/records/24530819)
 - **Cite:** [doi:10.5281/zenodo.24530819](https://doi.org/10.5281/zenodo.24530819) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Tensor Rank and Algebraic Complexity · Tensor Rank
 - **Keywords:** tensor rank, W-state, bilinear complexity, truncated polynomial algebra, Kronecker product, computer-assisted proof
 
 ## Abstract

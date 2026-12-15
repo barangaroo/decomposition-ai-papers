@@ -7,6 +7,7 @@
 - **Read:** [lattice-coverings-7-10-paper.pdf](lattice-coverings-7-10-paper.pdf) · [web page](https://decomposition.ai/papers/lattice-coverings-7-10/) · [Zenodo record](https://zenodo.org/records/24527166)
 - **Cite:** [doi:10.5281/zenodo.24527166](https://doi.org/10.5281/zenodo.24527166) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Geometry, Lattices and Coverings · Lattice Coverings
 - **Keywords:** lattice covering, covering density, packing-covering constant, Delaunay subdivision, E8 lattice, computer-assisted proof
 
 ## Abstract

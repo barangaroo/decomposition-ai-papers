@@ -7,6 +7,7 @@
 - **Read:** [simultaneous-two-error-cuts-composite.pdf](simultaneous-two-error-cuts-composite.pdf) · [web page](https://decomposition.ai/papers/simultaneous-two-error-cuts-composite/) · [Zenodo record](https://zenodo.org/records/25188615)
 - **Cite:** [doi:10.5281/zenodo.25188615](https://doi.org/10.5281/zenodo.25188615) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Tensor Rank and Algebraic Complexity · Tensor Rank
 - **Keywords:** tensor flattening, two-error approximation, simultaneous cut saturation, total unimodularity, cyclotomic companion factorization, partial transpose, CP tensor rank, slice rank, arithmetic tensor geometry, Lean 4
 
 ## Abstract

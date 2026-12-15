@@ -7,6 +7,7 @@
 - **Read:** [integral-bilinear-rank-orders.pdf](integral-bilinear-rank-orders.pdf) · [web page](https://decomposition.ai/papers/integral-bilinear-rank-orders/) · [Zenodo record](https://zenodo.org/records/24910429)
 - **Cite:** [doi:10.5281/zenodo.24910429](https://doi.org/10.5281/zenodo.24910429) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Tensor Rank and Algebraic Complexity · Tensor Rank
 - **Keywords:** bilinear complexity, tensor rank, commutative rings, orders in number fields, Delone-Faddeev cubic rings, local-to-global Hasse defect, 2-adic lifting, computer-assisted proof
 
 ## Abstract

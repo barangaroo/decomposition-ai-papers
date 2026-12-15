@@ -7,6 +7,7 @@
 - **Read:** [motzkin-rank-two-densities.pdf](motzkin-rank-two-densities.pdf) · [web page](https://decomposition.ai/papers/motzkin-rank-two-densities/) · [Zenodo record](https://zenodo.org/records/25118332)
 - **Cite:** [doi:10.5281/zenodo.25118332](https://doi.org/10.5281/zenodo.25118332) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Combinatorics · Additive Combinatorics
 - **Keywords:** Motzkin problem, sets with missing differences, independence ratio, Cayley graphs of abelian groups, character bound, graph homomorphisms, lattices, computer-assisted proof
 
 ## Abstract

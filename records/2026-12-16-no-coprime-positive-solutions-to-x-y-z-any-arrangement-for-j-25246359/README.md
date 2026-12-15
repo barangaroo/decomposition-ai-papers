@@ -7,6 +7,7 @@
 - **Read:** [fermat-catalan-exponent-two.pdf](fermat-catalan-exponent-two.pdf) · [web page](https://decomposition.ai/papers/fermat-catalan-exponent-two/) · [Zenodo record](https://zenodo.org/records/25246359)
 - **Cite:** [doi:10.5281/zenodo.25246359](https://doi.org/10.5281/zenodo.25246359) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Number Theory · Diophantine Equations
 - **Keywords:** generalized Fermat equation, Fermat–Catalan conjecture, Beal conjecture, spectral height inequality, Belyi covers, modular curve X(Γ(2) ∩ Γ₀(3)), interval arithmetic, computer-assisted proof
 
 ## Abstract

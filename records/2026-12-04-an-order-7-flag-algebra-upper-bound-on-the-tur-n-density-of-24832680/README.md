@@ -7,6 +7,7 @@
 - **Read:** [k5-4-turan-order7.pdf](k5-4-turan-order7.pdf) · [web page](https://decomposition.ai/papers/k5-4-turan-order7/) · [Zenodo record](https://zenodo.org/records/24832680)
 - **Cite:** [doi:10.5281/zenodo.24832680](https://doi.org/10.5281/zenodo.24832680) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Combinatorics · Extremal Combinatorics
 - **Keywords:** Turán density, hypergraph Turán problem, complete 4-graph, Turán systems, flag algebras, semidefinite programming, computer-assisted proof, exact integer arithmetic
 
 ## Abstract

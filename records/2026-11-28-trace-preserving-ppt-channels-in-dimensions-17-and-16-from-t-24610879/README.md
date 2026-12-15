@@ -7,6 +7,7 @@
 - **Read:** [ppt2-channel-d17-d16.pdf](ppt2-channel-d17-d16.pdf) · [web page](https://decomposition.ai/papers/ppt2-channel-d17-d16/) · [Zenodo record](https://zenodo.org/records/24610879)
 - **Cite:** [doi:10.5281/zenodo.24610879](https://doi.org/10.5281/zenodo.24610879) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Quantum Information and Physics · Quantum Control & Optics
 - **Keywords:** PPT-squared conjecture, PPT channels, entanglement breaking channels, positive partial transpose, realignment criterion, Choi matrix, exact certificates, computer-assisted proof, quantum information
 
 ## Abstract

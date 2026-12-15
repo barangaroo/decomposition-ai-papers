@@ -7,6 +7,7 @@
 - **Read:** [linear-ryser-all-primes-lean4.pdf](linear-ryser-all-primes-lean4.pdf) · [web page](https://decomposition.ai/papers/linear-ryser-all-primes-lean4/) · [Zenodo record](https://zenodo.org/records/25184607)
 - **Cite:** [doi:10.5281/zenodo.25184607](https://doi.org/10.5281/zenodo.25184607) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Combinatorics · Extremal Combinatorics
 - **Keywords:** Ryser's conjecture, linear intersecting hypergraphs, r-partite hypergraphs, Frobenius map, finite affine planes, cluster edge-coloring, P3-free graphs, monochromatic clique cover, Gyarfas's conjecture, Lean 4, formal verification
 
 ## Abstract

@@ -7,6 +7,7 @@
 - **Read:** [hadwiger-symmetric-3d-v12.pdf](hadwiger-symmetric-3d-v12.pdf) · [web page](https://decomposition.ai/papers/hadwiger-symmetric-3d-v12/) · [Zenodo record](https://zenodo.org/records/24587488)
 - **Cite:** [doi:10.5281/zenodo.24587488](https://doi.org/10.5281/zenodo.24587488) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Geometry, Lattices and Coverings · Hadwiger & Illumination
 - **Keywords:** illumination problem, Hadwiger covering conjecture, Boltyanski illumination, X-ray number, centrally symmetric polytopes, convex polytopes, antipodal sets, discrete geometry, Lean 4, computer-assisted proof
 
 ## Abstract

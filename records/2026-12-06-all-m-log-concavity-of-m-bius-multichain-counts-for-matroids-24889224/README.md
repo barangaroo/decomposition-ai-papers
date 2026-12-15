@@ -7,6 +7,7 @@
 - **Read:** [comb8-dual-chow-logconcavity.pdf](comb8-dual-chow-logconcavity.pdf) · [web page](https://decomposition.ai/papers/matroid-dual-chow-logconcavity/) · [Zenodo record](https://zenodo.org/records/24889224)
 - **Cite:** [doi:10.5281/zenodo.24889224](https://doi.org/10.5281/zenodo.24889224) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Combinatorics · Extremal Combinatorics
 - **Keywords:** matroid, Chow polynomial, dual Chow polynomial, log-concavity, Möbius function, weak Bruhat order, flag h-vector, computer-assisted proof
 
 ## Abstract

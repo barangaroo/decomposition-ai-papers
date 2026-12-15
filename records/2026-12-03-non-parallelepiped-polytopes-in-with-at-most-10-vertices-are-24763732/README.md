@@ -7,6 +7,7 @@
 - **Read:** [hadwiger-3d-few-vertices-7.pdf](hadwiger-3d-few-vertices-7.pdf) · [web page](https://decomposition.ai/papers/hadwiger-3d-few-vertices-7/) · [Zenodo record](https://zenodo.org/records/24763732)
 - **Cite:** [doi:10.5281/zenodo.24763732](https://doi.org/10.5281/zenodo.24763732) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Geometry, Lattices and Coverings · Hadwiger & Illumination
 - **Keywords:** Hadwiger covering problem, illumination, convex polytopes, homothetic covering, shadow boundary, Lean 4, formal verification
 
 ## Abstract

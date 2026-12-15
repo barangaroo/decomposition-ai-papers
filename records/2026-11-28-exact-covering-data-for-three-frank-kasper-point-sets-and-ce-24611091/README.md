@@ -7,6 +7,7 @@
 - **Read:** [foams-3d-and-covering-7d.pdf](foams-3d-and-covering-7d.pdf) · [web page](https://decomposition.ai/papers/foams-3d-and-covering-7d/) · [Zenodo record](https://zenodo.org/records/24611091)
 - **Cite:** [doi:10.5281/zenodo.24611091](https://doi.org/10.5281/zenodo.24611091) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Geometry, Lattices and Coverings · Lattice Coverings
 - **Keywords:** sphere covering, lattice covering, packing-covering constant, Delaunay triangulation, Frank-Kasper phases, A15, secondary cone, exact certificates, computer-assisted proof, discrete geometry
 
 ## Abstract

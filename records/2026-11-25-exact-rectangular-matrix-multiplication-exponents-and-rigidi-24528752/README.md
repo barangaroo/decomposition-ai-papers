@@ -7,6 +7,7 @@
 - **Read:** [exact_rectangular_matrix_multiplication.pdf](exact_rectangular_matrix_multiplication.pdf) · [web page](https://decomposition.ai/papers/omega-nine-fourths-kit/) · [Zenodo record](https://zenodo.org/records/24528752)
 - **Cite:** [doi:10.5281/zenodo.24528752](https://doi.org/10.5281/zenodo.24528752) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Formal Verification · Formal Audits & Bridges
 - **Keywords:** matrix multiplication exponent, rectangular matrix multiplication, algebraic complexity theory, arithmetic circuits, tensor rank, Lean 4, formal verification, fine-grained complexity
 
 ## Abstract

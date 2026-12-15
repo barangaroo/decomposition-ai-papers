@@ -7,6 +7,7 @@
 - **Read:** [irrational-polygon-billiards.pdf](irrational-polygon-billiards.pdf) · [web page](https://decomposition.ai/papers/irrational-polygon-billiards/) · [Zenodo record](https://zenodo.org/records/25152798)
 - **Cite:** [doi:10.5281/zenodo.25152798](https://doi.org/10.5281/zenodo.25152798) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Analysis and Spectral Geometry · Dynamical Systems
 - **Keywords:** polygonal billiards, flat cone surfaces, ergodicity, weak mixing, irrational polygons, geodesic flow, rotational holonomy, multiply-connected domains
 
 ## Abstract

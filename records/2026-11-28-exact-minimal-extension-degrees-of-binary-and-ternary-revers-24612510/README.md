@@ -7,6 +7,7 @@
 - **Read:** [rmfe-exact-small-tables.pdf](rmfe-exact-small-tables.pdf) · [web page](https://decomposition.ai/papers/rmfe-exact-small-tables/) · [Zenodo record](https://zenodo.org/records/24612510)
 - **Cite:** [doi:10.5281/zenodo.24612510](https://doi.org/10.5281/zenodo.24612510) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Tensor Rank and Algebraic Complexity · Tensor Rank
 - **Keywords:** reverse multiplication-friendly embeddings, RMFE, secure multiparty computation, finite fields, binary fields, bilinear complexity, algebraic curves over finite fields, exhaustive search, computer-assisted proof
 
 ## Abstract

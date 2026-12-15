@@ -7,6 +7,7 @@
 - **Read:** [recovery-from-local-reports.pdf](recovery-from-local-reports.pdf) · [web page](https://decomposition.ai/papers/recovery-from-local-reports/) · [Zenodo record](https://zenodo.org/records/24734128)
 - **Cite:** [doi:10.5281/zenodo.24734128](https://doi.org/10.5281/zenodo.24734128) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Tensor Rank and Algebraic Complexity · Rigidity & Complexity
 - **Keywords:** marginal tables, contingency tables, linear codes, blocking sets, quantum marginal problem, k-uniform states, factorial designs, computer-assisted proof
 
 ## Abstract

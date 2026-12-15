@@ -7,6 +7,7 @@
 - **Read:** [hadwiger-illumination-notes.pdf](hadwiger-illumination-notes.pdf) · [web page](https://decomposition.ai/papers/hadwiger-illumination-notes/) · [Zenodo record](https://zenodo.org/records/24829822)
 - **Cite:** [doi:10.5281/zenodo.24829822](https://doi.org/10.5281/zenodo.24829822) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Geometry, Lattices and Coverings · Hadwiger & Illumination
 - **Keywords:** Hadwiger covering problem, illumination, convex bodies, Banach-Mazur distance, John position, line projection, shadow boundary, Lean 4, formal verification, computer-assisted proof, exact rational arithmetic
 
 ## Abstract

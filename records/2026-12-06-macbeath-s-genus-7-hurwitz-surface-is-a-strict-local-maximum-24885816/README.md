@@ -7,6 +7,7 @@
 - **Read:** [macbeath-lambda1-local-max.pdf](macbeath-lambda1-local-max.pdf) · [web page](https://decomposition.ai/papers/macbeath-lambda1-local-max/) · [Zenodo record](https://zenodo.org/records/24885816)
 - **Cite:** [doi:10.5281/zenodo.24885816](https://doi.org/10.5281/zenodo.24885816) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Analysis and Spectral Geometry · Spectral Geometry
 - **Keywords:** Laplace eigenvalue, hyperbolic surfaces, Hurwitz surface, Macbeath surface, Teichmüller space, spectral geometry, perturbation theory, interval arithmetic, computer-assisted proof
 
 ## Abstract

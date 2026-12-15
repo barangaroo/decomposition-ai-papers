@@ -7,6 +7,7 @@
 - **Read:** [smaller-comon.pdf](smaller-comon.pdf) · [web page](https://decomposition.ai/papers/smaller-comon/) · [Zenodo record](https://zenodo.org/records/25157615)
 - **Cite:** [doi:10.5281/zenodo.25157615](https://doi.org/10.5281/zenodo.25157615) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Tensor Rank and Algebraic Complexity · Tensor Rank
 - **Keywords:** tensor rank, symmetric rank, Comon's conjecture, cubic tensors, direct sums, prescribed spans, Lean 4
 
 ## Abstract

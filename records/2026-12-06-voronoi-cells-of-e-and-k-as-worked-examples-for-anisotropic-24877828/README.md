@@ -7,6 +7,7 @@
 - **Read:** [kelvin-wulff-12d-v2.pdf](kelvin-wulff-12d-v2.pdf) · [web page](https://decomposition.ai/papers/kelvin-wulff-12d/) · [Zenodo record](https://zenodo.org/records/24877828)
 - **Cite:** [doi:10.5281/zenodo.24877828](https://doi.org/10.5281/zenodo.24877828) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Geometry, Lattices and Coverings · Lattice Coverings
 - **Keywords:** Voronoi cell, lattice, E8 lattice, Coxeter-Todd lattice, surface area, Wulff shape, anisotropic perimeter, spherical designs, parallelohedra, isoperimetry, computer-assisted verification, root lattices, laminated lattices, Monte Carlo estimation
 
 ## Abstract

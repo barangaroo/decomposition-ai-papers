@@ -7,6 +7,7 @@
 - **Read:** [forbidden-interval-colorings-4-7-paper.pdf](forbidden-interval-colorings-4-7-paper.pdf) · [web page](https://decomposition.ai/papers/forbidden-interval-colorings-4-7/) · [Zenodo record](https://zenodo.org/records/24526911)
 - **Cite:** [doi:10.5281/zenodo.24526911](https://doi.org/10.5281/zenodo.24526911) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Geometry, Lattices and Coverings · Forbidden Intervals
 - **Keywords:** chromatic number, forbidden distance interval, Hadwiger–Nelson problem, lattice coloring, Voronoi cell, computer-assisted proof
 
 ## Abstract

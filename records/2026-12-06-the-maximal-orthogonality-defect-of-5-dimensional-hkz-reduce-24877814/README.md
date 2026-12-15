@@ -7,6 +7,7 @@
 - **Read:** [hkz-d5-exact-orthogonality-defect.pdf](hkz-d5-exact-orthogonality-defect.pdf) · [web page](https://decomposition.ai/papers/hkz-d5-exact-orthogonality-defect/) · [Zenodo record](https://zenodo.org/records/24877814)
 - **Cite:** [doi:10.5281/zenodo.24877814](https://doi.org/10.5281/zenodo.24877814) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Geometry, Lattices and Coverings · Lattice Coverings
 - **Keywords:** HKZ reduction, Korkine-Zolotarev basis, orthogonality defect, lattice basis reduction, geometry of numbers, computer-assisted proof, Lean 4
 
 ## Abstract

@@ -7,6 +7,7 @@
 - **Read:** [alg4-class-group-rank.pdf](alg4-class-group-rank.pdf) · [web page](https://decomposition.ai/papers/class-group-bilinear-rank/) · [Zenodo record](https://zenodo.org/records/24889274)
 - **Cite:** [doi:10.5281/zenodo.24889274](https://doi.org/10.5281/zenodo.24889274) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Tensor Rank and Algebraic Complexity · Tensor Rank
 - **Keywords:** ideal class group, Steinitz class, De Groote equivalence, bilinear complexity, tensor rank, quaternion orders, group algebras, computer-assisted proof
 
 ## Abstract

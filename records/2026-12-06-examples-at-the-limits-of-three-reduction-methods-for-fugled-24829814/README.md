@@ -7,6 +7,7 @@
 - **Read:** [fuglede-f2-9-method-limits.pdf](fuglede-f2-9-method-limits.pdf) · [web page](https://decomposition.ai/papers/fuglede-f2-9-method-limits/) · [Zenodo record](https://zenodo.org/records/24829814)
 - **Cite:** [doi:10.5281/zenodo.24829814](https://doi.org/10.5281/zenodo.24829814) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Analysis and Spectral Geometry · Harmonic Analysis & Fuglede
 - **Keywords:** Fuglede's conjecture, spectral sets, tiling, finite vector spaces, Walsh-Hadamard transform, orthogonal character families, computer-assisted proof, linear programming bound
 
 ## Abstract

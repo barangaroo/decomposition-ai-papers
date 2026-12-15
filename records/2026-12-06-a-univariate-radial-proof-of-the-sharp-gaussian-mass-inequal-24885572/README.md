@@ -7,6 +7,7 @@
 - **Read:** [rsd-radial-sturm-n8.pdf](rsd-radial-sturm-n8.pdf) · [web page](https://decomposition.ai/papers/rsd-radial-sturm-n8/) · [Zenodo record](https://zenodo.org/records/24885572)
 - **Cite:** [doi:10.5281/zenodo.24885572](https://doi.org/10.5281/zenodo.24885572) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Geometry, Lattices and Coverings · Lattice Coverings
 - **Keywords:** reverse Minkowski, Gaussian mass, stable lattices, Sturm sequences, sum of squares, computer-assisted proof
 
 ## Abstract

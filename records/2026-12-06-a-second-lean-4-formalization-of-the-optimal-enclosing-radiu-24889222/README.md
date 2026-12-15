@@ -7,6 +7,7 @@
 - **Read:** [web page](https://decomposition.ai/papers/circles-15-lean/) · [Zenodo record](https://zenodo.org/records/24889222)
 - **Cite:** [doi:10.5281/zenodo.24889222](https://doi.org/10.5281/zenodo.24889222) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Formal Verification · Formal Audits & Bridges
 - **Keywords:** circle packing, equal circles in a circle, Lean 4, Mathlib, formal verification, formal-conjectures, decide, kernel-checked
 
 ## Abstract

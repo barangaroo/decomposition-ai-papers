@@ -7,6 +7,7 @@
 - **Read:** [phonon-mesh-artifact-share.pdf](phonon-mesh-artifact-share.pdf) · [web page](https://decomposition.ai/papers/phonon-mesh-artifact-share/) · [Zenodo record](https://zenodo.org/records/24617291)
 - **Cite:** [doi:10.5281/zenodo.24617291](https://doi.org/10.5281/zenodo.24617291) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Formal Verification · Formal Audits & Bridges
 - **Keywords:** phonons, dynamical stability, imaginary phonon modes, Fourier interpolation, supercell convergence, machine-learned interatomic potentials, Crystoria, GNoME, oxides, high-throughput materials screening
 
 ## Abstract

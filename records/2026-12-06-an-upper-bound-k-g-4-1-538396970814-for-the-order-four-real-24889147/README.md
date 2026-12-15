@@ -7,6 +7,7 @@
 - **Read:** [geo4-kg4-h4.pdf](geo4-kg4-h4.pdf) · [web page](https://decomposition.ai/papers/grothendieck-kg4-h4/) · [Zenodo record](https://zenodo.org/records/24889147)
 - **Cite:** [doi:10.5281/zenodo.24889147](https://doi.org/10.5281/zenodo.24889147) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Quantum Information and Physics · Quantum Control & Optics
 - **Keywords:** Grothendieck constant, Krivine bound, Coxeter group H4, Bell nonlocality, binary space partition, computer-assisted proof, Lean 4
 
 ## Abstract

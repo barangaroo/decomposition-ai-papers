@@ -7,6 +7,7 @@
 - **Read:** [cyclotomic-x6-phi12-exact-ranks-paper.pdf](cyclotomic-x6-phi12-exact-ranks-paper.pdf) · [web page](https://decomposition.ai/papers/cyclotomic-x6-phi12-exact-ranks/) · [Zenodo record](https://zenodo.org/records/24561113)
 - **Cite:** [doi:10.5281/zenodo.24561113](https://doi.org/10.5281/zenodo.24561113) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Tensor Rank and Algebraic Complexity · Tensor Rank
 - **Keywords:** bilinear complexity, tensor rank, polynomial multiplication, cyclotomic integers, cyclic convolution, rank over the integers, mod-4 lifting, Farkas duality, computer-assisted proof
 
 ## Abstract

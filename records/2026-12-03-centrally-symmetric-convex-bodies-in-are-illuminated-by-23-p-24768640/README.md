@@ -7,6 +7,7 @@
 - **Read:** [hadwiger_symmetric_4d_46.pdf](hadwiger_symmetric_4d_46.pdf) · [web page](https://decomposition.ai/papers/hadwiger-symmetric-4d-46/) · [Zenodo record](https://zenodo.org/records/24768640)
 - **Cite:** [doi:10.5281/zenodo.24768640](https://doi.org/10.5281/zenodo.24768640) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Geometry, Lattices and Coverings · Hadwiger & Illumination
 - **Keywords:** Hadwiger covering problem, illumination, convex bodies, centrally symmetric, homothetic covering, John position, interval arithmetic, computer-assisted proof, Lean 4, formal verification
 
 ## Abstract

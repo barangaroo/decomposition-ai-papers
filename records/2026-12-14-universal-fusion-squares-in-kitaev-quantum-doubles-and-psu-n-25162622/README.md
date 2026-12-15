@@ -7,6 +7,7 @@
 - **Read:** [kitaev-universal-anyons.pdf](kitaev-universal-anyons.pdf) · [web page](https://decomposition.ai/papers/kitaev-universal-anyons/) · [Zenodo record](https://zenodo.org/records/25162622)
 - **Cite:** [doi:10.5281/zenodo.25162622](https://doi.org/10.5281/zenodo.25162622) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Algebra and Representation Theory · Quantum Categories
 - **Keywords:** modular tensor categories, fusion categories, Kitaev quantum double, Drinfeld center, twisted quantum double, finite simple groups, alternating groups, sporadic simple groups, affine Lie algebras, Kac-Walton formula, computer-assisted proof
 
 ## Abstract

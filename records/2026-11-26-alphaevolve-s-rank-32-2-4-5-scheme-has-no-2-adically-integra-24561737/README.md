@@ -7,6 +7,7 @@
 - **Read:** [alphaevolve-245-2adic-obstruction-paper.pdf](alphaevolve-245-2adic-obstruction-paper.pdf) · [web page](https://decomposition.ai/papers/alphaevolve-245-2adic-obstruction/) · [Zenodo record](https://zenodo.org/records/24561737)
 - **Cite:** [doi:10.5281/zenodo.24561737](https://doi.org/10.5281/zenodo.24561737) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Tensor Rank and Algebraic Complexity · Rigidity & Complexity
 - **Keywords:** matrix multiplication, tensor rank, de Groote action, integer schemes, 2-adic valuation, AlphaEvolve, independent verification, computer-assisted proof
 
 ## Abstract

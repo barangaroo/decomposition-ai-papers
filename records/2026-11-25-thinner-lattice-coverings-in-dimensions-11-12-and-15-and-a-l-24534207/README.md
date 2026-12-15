@@ -7,6 +7,7 @@
 - **Read:** [lattice-coverings-11-15-paper.pdf](lattice-coverings-11-15-paper.pdf) · [web page](https://decomposition.ai/papers/lattice-coverings-11-15/) · [Zenodo record](https://zenodo.org/records/24534207)
 - **Cite:** [doi:10.5281/zenodo.24534207](https://doi.org/10.5281/zenodo.24534207) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Geometry, Lattices and Coverings · Lattice Coverings
 - **Keywords:** lattice covering, covering density, packing-covering constant, Delaunay subdivision, computer-assisted proof
 
 ## Abstract

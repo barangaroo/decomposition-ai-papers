@@ -7,6 +7,7 @@
 - **Read:** [gd-obsf-local-optimality.pdf](gd-obsf-local-optimality.pdf) · [web page](https://decomposition.ai/papers/gd-obsf-local-optimality/) · [Zenodo record](https://zenodo.org/records/24586801)
 - **Cite:** [doi:10.5281/zenodo.24586801](https://doi.org/10.5281/zenodo.24586801) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Optimization and Machine Learning · Optimization & Dynamics
 - **Keywords:** gradient descent, stepsize schedules, performance estimation problem, smooth convex optimization, worst-case analysis, minimax optimality, local optimality, exact certificates, Lean 4, computer-assisted proof
 
 ## Abstract

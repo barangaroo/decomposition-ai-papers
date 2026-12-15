@@ -7,6 +7,7 @@
 - **Read:** [rsd-unimodular-rank51.pdf](rsd-unimodular-rank51.pdf) · [web page](https://decomposition.ai/papers/rsd-unimodular-rank51/) · [Zenodo record](https://zenodo.org/records/24885574)
 - **Cite:** [doi:10.5281/zenodo.24885574](https://doi.org/10.5281/zenodo.24885574) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Geometry, Lattices and Coverings · Lattice Coverings
 - **Keywords:** unimodular lattices, Gaussian mass, theta series, modular forms, reverse Minkowski, computer-assisted proof
 
 ## Abstract

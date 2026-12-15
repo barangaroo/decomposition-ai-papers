@@ -7,6 +7,7 @@
 - **Read:** [genomic-neural-compression.pdf](genomic-neural-compression.pdf) · [web page](https://decomposition.ai/papers/genomic-neural-compression/) · [Zenodo record](https://zenodo.org/records/24910469)
 - **Cite:** [doi:10.5281/zenodo.24910469](https://doi.org/10.5281/zenodo.24910469) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Optimization and Machine Learning · Machine Learning & Formal
 - **Keywords:** neural network compression, indirect encoding, genomic bottleneck, minimum description length, finite fields, Cauchy matrices, rotary position embedding, neural operators, Lean 4
 
 ## Abstract

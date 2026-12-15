@@ -7,6 +7,7 @@
 - **Read:** [motzkin-greedy-parity.pdf](motzkin-greedy-parity.pdf) · [web page](https://decomposition.ai/papers/motzkin-greedy-parity/) · [Zenodo record](https://zenodo.org/records/25116991)
 - **Cite:** [doi:10.5281/zenodo.25116991](https://doi.org/10.5281/zenodo.25116991) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Combinatorics · Additive Combinatorics
 - **Keywords:** Motzkin problem, sets with missing differences, compact abelian groups, independence number, Cayley graphs, lattices, fundamental parallelepiped, computer-assisted proof
 
 ## Abstract

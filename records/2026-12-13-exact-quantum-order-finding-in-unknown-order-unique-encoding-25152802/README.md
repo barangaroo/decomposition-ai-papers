@@ -7,6 +7,7 @@
 - **Read:** [exact-quantum-order-finding.pdf](exact-quantum-order-finding.pdf) · [web page](https://decomposition.ai/papers/exact-quantum-order-finding/) · [Zenodo record](https://zenodo.org/records/25152802)
 - **Cite:** [doi:10.5281/zenodo.25152802](https://doi.org/10.5281/zenodo.25152802) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Quantum Information and Physics · Quantum Algorithms
 - **Keywords:** exact quantum computation, quantum order finding, black-box groups, fixed finite gate set, amplitude amplification, Bennett uncomputation, Sylow subgroups, dyadic completion
 
 ## Abstract

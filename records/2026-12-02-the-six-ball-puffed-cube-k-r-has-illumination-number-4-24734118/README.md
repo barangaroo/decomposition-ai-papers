@@ -7,6 +7,7 @@
 - **Read:** [illumination-3d-puffed-cube.pdf](illumination-3d-puffed-cube.pdf) · [web page](https://decomposition.ai/papers/illumination-3d-puffed-cube/) · [Zenodo record](https://zenodo.org/records/24734118)
 - **Cite:** [doi:10.5281/zenodo.24734118](https://doi.org/10.5281/zenodo.24734118) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Geometry, Lattices and Coverings · Hadwiger & Illumination
 - **Keywords:** illumination problem, Hadwiger covering conjecture, Boltyanski illumination, ball-polyhedra, convex bodies, discrete geometry, Fourier-Motzkin elimination, computer-assisted proof
 
 ## Abstract

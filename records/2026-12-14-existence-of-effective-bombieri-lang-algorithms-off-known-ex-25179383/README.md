@@ -7,6 +7,7 @@
 - **Read:** [effective-bombieri-lang-automatic.pdf](effective-bombieri-lang-automatic.pdf) · [web page](https://decomposition.ai/papers/effective-bombieri-lang-automatic/) · [Zenodo record](https://zenodo.org/records/25179383)
 - **Cite:** [doi:10.5281/zenodo.25179383](https://doi.org/10.5281/zenodo.25179383) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Number Theory · Diophantine Geometry
 - **Keywords:** Bombieri-Lang conjecture, Vojta conjecture, effective Diophantine geometry, rational points, integral points, general type varieties, pluricanonical maps, Northcott property, quintic surfaces, computer-assisted proof
 
 ## Abstract

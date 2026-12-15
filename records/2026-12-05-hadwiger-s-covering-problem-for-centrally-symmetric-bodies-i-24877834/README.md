@@ -7,6 +7,7 @@
 - **Read:** [three_pairs_symmetric_3d.pdf](three_pairs_symmetric_3d.pdf) · [web page](https://decomposition.ai/papers/three-pairs-symmetric-3d/) · [Zenodo record](https://zenodo.org/records/24877834)
 - **Cite:** [doi:10.5281/zenodo.24877834](https://doi.org/10.5281/zenodo.24877834) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Geometry, Lattices and Coverings · Hadwiger & Illumination
 - **Keywords:** Hadwiger covering problem, illumination, convex bodies, centrally symmetric, homothetic covering, shadow boundary, Lean 4, formal verification, normed spaces, Borsuk partition problem, Boltyanski–Gohberg conjecture
 
 ## Abstract

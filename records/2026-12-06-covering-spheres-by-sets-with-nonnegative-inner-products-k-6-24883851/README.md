@@ -7,6 +7,7 @@
 - **Read:** [nonobtuse-spherical-partitions.pdf](nonobtuse-spherical-partitions.pdf) · [web page](https://decomposition.ai/papers/nonobtuse-spherical-partitions/) · [Zenodo record](https://zenodo.org/records/24883851)
 - **Cite:** [doi:10.5281/zenodo.24883851](https://doi.org/10.5281/zenodo.24883851) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Geometry, Lattices and Coverings · Discrete Geometry
 - **Keywords:** spherical coverings, Borsuk problem, normal cones, E6* lattice, nonobtuse partitions, computer-assisted proof, exact arithmetic
 
 ## Abstract

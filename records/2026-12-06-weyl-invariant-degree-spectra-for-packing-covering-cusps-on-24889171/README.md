@@ -7,6 +7,7 @@
 - **Read:** [weyl-cusps-bcc-e8-leech.pdf](weyl-cusps-bcc-e8-leech.pdf) · [web page](https://decomposition.ai/papers/weyl-cusps-bcc-e8-leech/) · [Zenodo record](https://zenodo.org/records/24889171)
 - **Cite:** [doi:10.5281/zenodo.24889171](https://doi.org/10.5281/zenodo.24889171) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Geometry, Lattices and Coverings · Lattice Coverings
 - **Keywords:** lattice packing-covering constant, body-centred cubic lattice, E8 lattice, Leech lattice, spherical harmonics, Weyl group invariants, computer-assisted verification
 
 ## Abstract

@@ -7,6 +7,7 @@
 - **Read:** [borsuk-diameter-graphs-projections.pdf](borsuk-diameter-graphs-projections.pdf) · [web page](https://decomposition.ai/papers/borsuk-diameter-graphs-projections/) · [Zenodo record](https://zenodo.org/records/24864361)
 - **Cite:** [doi:10.5281/zenodo.24864361](https://doi.org/10.5281/zenodo.24864361) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Geometry, Lattices and Coverings · Discrete Geometry
 - **Keywords:** Borsuk's partition problem, diameter graph, tetrahedral symmetry, real projective space, rank-one projectors, computer-assisted proof
 
 ## Abstract

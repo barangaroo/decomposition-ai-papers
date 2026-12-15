@@ -7,6 +7,7 @@
 - **Read:** [min-perimeter-animal-counts.pdf](min-perimeter-animal-counts.pdf) · [web page](https://decomposition.ai/papers/min-perimeter-animal-counts/) · [Zenodo record](https://zenodo.org/records/25238135)
 - **Cite:** [doi:10.5281/zenodo.25238135](https://doi.org/10.5281/zenodo.25238135) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Combinatorics · Symbolic Combinatorics
 - **Keywords:** lattice animals, polyominoes, polyhexes, site perimeter, minimum perimeter, inflation chains, integer partitions, asymptotic enumeration, isoperimetric problem
 
 ## Abstract

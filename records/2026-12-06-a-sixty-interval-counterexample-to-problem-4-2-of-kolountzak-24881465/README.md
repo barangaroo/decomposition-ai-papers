@@ -7,6 +7,7 @@
 - **Read:** [weak-tiling-problem-4-2.pdf](weak-tiling-problem-4-2.pdf) · [web page](https://decomposition.ai/papers/weak-tiling-problem-4-2/) · [Zenodo record](https://zenodo.org/records/24881465)
 - **Cite:** [doi:10.5281/zenodo.24881465](https://doi.org/10.5281/zenodo.24881465) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Analysis and Spectral Geometry · Harmonic Analysis & Fuglede
 - **Keywords:** weak tiling, Fuglede conjecture, Coven-Meyerowitz conditions, cyclic groups, Lean 4, computer-assisted proof, counterexample
 
 ## Abstract

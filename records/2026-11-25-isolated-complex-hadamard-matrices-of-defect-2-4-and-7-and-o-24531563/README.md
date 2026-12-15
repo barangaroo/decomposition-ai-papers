@@ -7,6 +7,7 @@
 - **Read:** [hadamard-isolated-defect-paper.pdf](hadamard-isolated-defect-paper.pdf) · [web page](https://decomposition.ai/papers/hadamard-isolated-defect/) · [Zenodo record](https://zenodo.org/records/24531563)
 - **Cite:** [doi:10.5281/zenodo.24531563](https://doi.org/10.5281/zenodo.24531563) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Algebra and Representation Theory · Operator Algebras
 - **Keywords:** complex Hadamard matrices, Butson Hadamard matrices, defect, isolated matrices, computer-assisted proof
 
 ## Abstract

@@ -7,6 +7,7 @@
 - **Read:** [prescribed-spans-extra-variables.pdf](prescribed-spans-extra-variables.pdf) · [web page](https://decomposition.ai/papers/prescribed-spans-extra-variables/) · [Zenodo record](https://zenodo.org/records/24864802)
 - **Cite:** [doi:10.5281/zenodo.24864802](https://doi.org/10.5281/zenodo.24864802) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Tensor Rank and Algebraic Complexity · Tensor Rank
 - **Keywords:** tensor rank, Waring decomposition, Segre variety, concision, irredundant decomposition, Comon's conjecture, matroid union, Lean 4
 
 ## Abstract

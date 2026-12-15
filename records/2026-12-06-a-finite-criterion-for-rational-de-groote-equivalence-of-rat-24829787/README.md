@@ -7,6 +7,7 @@
 - **Read:** [msy-rational-degroote-integer.pdf](msy-rational-degroote-integer.pdf) · [web page](https://decomposition.ai/papers/msy-rational-degroote-integer/) · [Zenodo record](https://zenodo.org/records/24829787)
 - **Cite:** [doi:10.5281/zenodo.24829787](https://doi.org/10.5281/zenodo.24829787) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Tensor Rank and Algebraic Complexity · Tensor Rank
 - **Keywords:** fast matrix multiplication, De Groote equivalence, integer schemes, p-adic lattices, bilinear complexity, exact certificates
 
 ## Abstract

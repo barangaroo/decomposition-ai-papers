@@ -7,6 +7,7 @@
 - **Read:** [spiral-dense-forests.pdf](spiral-dense-forests.pdf) · [web page](https://decomposition.ai/papers/spiral-dense-forests/) · [Zenodo record](https://zenodo.org/records/25229758)
 - **Cite:** [doi:10.5281/zenodo.25229758](https://doi.org/10.5281/zenodo.25229758) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Geometry, Lattices and Coverings · Discrete Geometry
 - **Keywords:** dense forests, visibility, Danzer problem, spiral sets, phyllotaxis, lattice points in spherical shells, uniformly discrete sets, discrete geometry
 
 ## Abstract

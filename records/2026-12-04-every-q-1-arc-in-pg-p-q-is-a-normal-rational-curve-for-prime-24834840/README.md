@@ -7,6 +7,7 @@
 - **Read:** [segre-arcs-p-plus-1.pdf](segre-arcs-p-plus-1.pdf) · [web page](https://decomposition.ai/papers/segre-arcs-p-plus-1/) · [Zenodo record](https://zenodo.org/records/24834840)
 - **Cite:** [doi:10.5281/zenodo.24834840](https://doi.org/10.5281/zenodo.24834840) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Tensor Rank and Algebraic Complexity · Rigidity & Complexity
 - **Keywords:** arcs in finite projective spaces, normal rational curve, MDS codes, generalized Reed-Solomon codes, Segre's problem, inclusion matrices, finite geometry, computer-assisted proof
 
 ## Abstract

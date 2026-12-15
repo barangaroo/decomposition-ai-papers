@@ -7,6 +7,7 @@
 - **Read:** [kks-four-step-products.pdf](kks-four-step-products.pdf) · [web page](https://decomposition.ai/papers/kks-four-step-determinant-products/) · [Zenodo record](https://zenodo.org/records/25077353)
 - **Cite:** [doi:10.5281/zenodo.25077353](https://doi.org/10.5281/zenodo.25077353) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Combinatorics · Symbolic Combinatorics
 - **Keywords:** determinant evaluations, binomial determinants, Koutschan–Krattenthaler–Schlosser determinants, octahedral group, harmonic polynomials, Krawtchouk polynomials, Gram determinants, computer-assisted proof
 
 ## Abstract

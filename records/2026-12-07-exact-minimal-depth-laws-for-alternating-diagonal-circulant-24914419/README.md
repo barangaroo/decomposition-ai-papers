@@ -7,6 +7,7 @@
 - **Read:** [dft-circulant-minimal-depth.pdf](dft-circulant-minimal-depth.pdf) · [web page](https://decomposition.ai/papers/dft-circulant-minimal-depth/) · [Zenodo record](https://zenodo.org/records/24914419)
 - **Cite:** [doi:10.5281/zenodo.24914419](https://doi.org/10.5281/zenodo.24914419) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Tensor Rank and Algebraic Complexity · Tensor Rank
 - **Keywords:** circulant matrices, diagonal matrices, discrete Fourier transform, matrix factorization, phase masks, unitary decomposition, Lean 4
 
 ## Abstract

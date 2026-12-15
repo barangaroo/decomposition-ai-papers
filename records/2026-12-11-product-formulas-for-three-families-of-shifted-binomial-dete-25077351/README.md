@@ -7,6 +7,7 @@
 - **Read:** [kks-conjecture-13.pdf](kks-conjecture-13.pdf) · [web page](https://decomposition.ai/papers/kks-conjecture-13-shifted-binomial-determinants/) · [Zenodo record](https://zenodo.org/records/25077351)
 - **Cite:** [doi:10.5281/zenodo.25077351](https://doi.org/10.5281/zenodo.25077351) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Combinatorics · Symbolic Combinatorics
 - **Keywords:** determinant evaluations, binomial determinants, Koutschan–Krattenthaler–Schlosser determinants, Möbius transformations, generating functions, computer-assisted proof
 
 ## Abstract

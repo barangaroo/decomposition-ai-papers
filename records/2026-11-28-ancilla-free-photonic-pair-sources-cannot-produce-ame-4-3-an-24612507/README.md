@@ -7,6 +7,7 @@
 - **Read:** [x46-photonic-ame43-hypergraph-ghz.pdf](x46-photonic-ame43-hypergraph-ghz.pdf) · [web page](https://decomposition.ai/papers/x46-photonic-ame43-hypergraph-ghz/) · [Zenodo record](https://zenodo.org/records/24612507)
 - **Cite:** [doi:10.5281/zenodo.24612507](https://doi.org/10.5281/zenodo.24612507) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Quantum Information and Physics · Quantum Control & Optics
 - **Keywords:** quantum optics, photonic quantum experiments, perfect matchings, absolutely maximally entangled states, AME(4,3), GHZ states, hypergraphs, rigid hypergraphs, border rank, Lean 4, computer-assisted proof, SAT, RUP
 
 ## Abstract

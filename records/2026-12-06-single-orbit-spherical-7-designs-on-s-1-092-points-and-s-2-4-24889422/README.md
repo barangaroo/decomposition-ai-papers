@@ -7,6 +7,7 @@
 - **Read:** [geo2-weil-7designs-s6-s8.pdf](geo2-weil-7designs-s6-s8.pdf) · [web page](https://decomposition.ai/papers/weil-single-orbit-7designs-s6-s8/) · [Zenodo record](https://zenodo.org/records/24889422)
 - **Cite:** [doi:10.5281/zenodo.24889422](https://doi.org/10.5281/zenodo.24889422) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Geometry, Lattices and Coverings · Discrete Geometry
 - **Keywords:** spherical designs, 7-designs, 9-designs, Weil representation, PSL(2,p), Molien series, computer-assisted proof, exact arithmetic
 
 ## Abstract

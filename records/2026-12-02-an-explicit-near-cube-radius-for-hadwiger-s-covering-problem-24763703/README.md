@@ -7,6 +7,7 @@
 - **Read:** [hadwiger-near-cube-explicit.pdf](hadwiger-near-cube-explicit.pdf) · [web page](https://decomposition.ai/papers/hadwiger-near-cube-explicit/) · [Zenodo record](https://zenodo.org/records/24763703)
 - **Cite:** [doi:10.5281/zenodo.24763703](https://doi.org/10.5281/zenodo.24763703) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Geometry, Lattices and Coverings · Hadwiger & Illumination
 - **Keywords:** Hadwiger covering problem, illumination, convex bodies, Banach-Mazur distance, cube, homothetic covering, Lean 4, formal verification
 
 ## Abstract

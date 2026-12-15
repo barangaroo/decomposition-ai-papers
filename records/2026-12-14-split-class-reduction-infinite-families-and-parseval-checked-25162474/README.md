@@ -7,6 +7,7 @@
 - **Read:** [slonim-conj91-split-reduction.pdf](slonim-conj91-split-reduction.pdf) · [web page](https://decomposition.ai/papers/slonim-conj91-split-reduction/) · [Zenodo record](https://zenodo.org/records/25162474)
 - **Cite:** [doi:10.5281/zenodo.25162474](https://doi.org/10.5281/zenodo.25162474) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Algebra and Representation Theory · Representation Theory
 - **Keywords:** alternating groups, Saxl conjecture, Kronecker coefficients, staircase partitions, Murnaghan-Nakayama rule, split conjugacy classes, tensor squares, computer-assisted proof
 
 ## Abstract

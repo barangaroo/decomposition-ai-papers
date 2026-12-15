@@ -7,6 +7,7 @@
 - **Read:** [paper.pdf](paper.pdf) · [web page](https://decomposition.ai/papers/bost-polystability-rank-two/) · [Zenodo record](https://zenodo.org/records/24883810)
 - **Cite:** [doi:10.5281/zenodo.24883810](https://doi.org/10.5281/zenodo.24883810) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Algebra and Representation Theory · Algebra & Geometry
 - **Keywords:** Hermitian vector bundles, Arakelov geometry, semistability, polystability, tensor products, exterior powers, Bost conjecture, slopes
 
 ## Abstract

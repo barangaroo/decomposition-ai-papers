@@ -7,6 +7,7 @@
 - **Read:** [x107-3sat-audit.pdf](x107-3sat-audit.pdf) · [web page](https://decomposition.ai/papers/x107-3sat-audit/) · [Zenodo record](https://zenodo.org/records/24628664)
 - **Cite:** [doi:10.5281/zenodo.24628664](https://doi.org/10.5281/zenodo.24628664) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Formal Verification · Formal Audits & Bridges
 - **Keywords:** random 3-SAT, satisfiability threshold, interpolation method, survey propagation, Lean 4, computer-assisted proof, independent verification
 
 ## Abstract

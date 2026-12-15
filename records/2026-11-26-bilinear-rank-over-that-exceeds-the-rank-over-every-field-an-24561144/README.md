@@ -7,6 +7,7 @@
 - **Read:** [integer-rank-nonlift-v2-paper.pdf](integer-rank-nonlift-v2-paper.pdf) · [web page](https://decomposition.ai/papers/integer-rank-nonlift/) · [Zenodo record](https://zenodo.org/records/24561144)
 - **Cite:** [doi:10.5281/zenodo.24561144](https://doi.org/10.5281/zenodo.24561144) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Tensor Rank and Algebraic Complexity · Rigidity & Complexity
 - **Keywords:** bilinear complexity, tensor rank, matrix multiplication, Hensel lifting, integer rank, polynomial multiplication, Eisenstein polynomials, Farkas duality, computer-assisted proof
 
 ## Abstract

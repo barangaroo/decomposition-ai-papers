@@ -7,6 +7,7 @@
 - **Read:** [motzkin-generic-density.pdf](motzkin-generic-density.pdf) · [web page](https://decomposition.ai/papers/motzkin-generic-density/) · [Zenodo record](https://zenodo.org/records/25127751)
 - **Cite:** [doi:10.5281/zenodo.25127751](https://doi.org/10.5281/zenodo.25127751) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Combinatorics · Additive Combinatorics
 - **Keywords:** Motzkin problem, sets with missing differences, kappa value, character bound, almost all, independence ratio, Cayley graphs of abelian groups
 
 ## Abstract

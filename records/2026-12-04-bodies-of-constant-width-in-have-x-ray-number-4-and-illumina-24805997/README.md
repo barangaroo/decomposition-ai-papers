@@ -7,6 +7,7 @@
 - **Read:** [constant-width-4d-xray-illumination.pdf](constant-width-4d-xray-illumination.pdf) · [web page](https://decomposition.ai/papers/constant-width-4d-xray-illumination/) · [Zenodo record](https://zenodo.org/records/24805997)
 - **Cite:** [doi:10.5281/zenodo.24805997](https://doi.org/10.5281/zenodo.24805997) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Geometry, Lattices and Coverings · Hadwiger & Illumination
 - **Keywords:** illumination problem, X-ray number, Hadwiger covering problem, bodies of constant width, convex geometry, computer-assisted proof, interval arithmetic, Lean 4
 
 ## Abstract

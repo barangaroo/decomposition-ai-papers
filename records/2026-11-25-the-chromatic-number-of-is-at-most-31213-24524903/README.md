@@ -7,6 +7,7 @@
 - **Read:** [chi-R10-31213-paper.pdf](chi-R10-31213-paper.pdf) · [web page](https://decomposition.ai/papers/chi-r10-31213/) · [Zenodo record](https://zenodo.org/records/24524903)
 - **Cite:** [doi:10.5281/zenodo.24524903](https://doi.org/10.5281/zenodo.24524903) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Geometry, Lattices and Coverings · Chromatic Number
 - **Keywords:** chromatic number, Hadwiger–Nelson problem, Euclidean space, lattice coloring, E8 lattice, computer-assisted proof
 
 ## Abstract

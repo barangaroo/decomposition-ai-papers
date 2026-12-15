@@ -7,6 +7,7 @@
 - **Read:** [chi-rn-11-14-paper.pdf](chi-rn-11-14-paper.pdf) · [web page](https://decomposition.ai/papers/chi-rn-11-14/) · [Zenodo record](https://zenodo.org/records/24533701)
 - **Cite:** [doi:10.5281/zenodo.24533701](https://doi.org/10.5281/zenodo.24533701) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Geometry, Lattices and Coverings · Chromatic Number
 - **Keywords:** chromatic number of Euclidean space, Hadwiger-Nelson problem, lattice colorings, forbidden distances, computer-assisted proof
 
 ## Abstract

@@ -7,6 +7,7 @@
 - **Read:** [congruence-lattices-8elem-222.pdf](congruence-lattices-8elem-222.pdf) · [web page](https://decomposition.ai/papers/congruence-lattices-8elem-222/) · [Zenodo record](https://zenodo.org/records/25184800)
 - **Cite:** [doi:10.5281/zenodo.25184800](https://doi.org/10.5281/zenodo.25184800) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Algebra and Representation Theory · Universal Algebra
 - **Keywords:** finite lattice representation problem, congruence lattices, universal algebra, subgroup intervals, eight-element lattices, OEIS A006966, Snow separation, Lampe-DeMeo overalgebras, Kurzweil-Netter duality, computer-assisted proof
 
 ## Abstract

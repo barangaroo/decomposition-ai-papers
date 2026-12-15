@@ -7,6 +7,7 @@
 - **Read:** [weil-7designs-small-primes.pdf](weil-7designs-small-primes.pdf) · [web page](https://decomposition.ai/papers/weil-7designs-small-primes/) · [Zenodo record](https://zenodo.org/records/24625972)
 - **Cite:** [doi:10.5281/zenodo.24625972](https://doi.org/10.5281/zenodo.24625972) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Geometry, Lattices and Coverings · Discrete Geometry
 - **Keywords:** spherical designs, 7-designs, Weil representation, cubature, computer-assisted proof, exact arithmetic
 
 ## Abstract

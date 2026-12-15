@@ -7,6 +7,7 @@
 - **Read:** [two-error-flattening-rank.pdf](two-error-flattening-rank.pdf) · [web page](https://decomposition.ai/papers/two-error-flattening-rank/) · [Zenodo record](https://zenodo.org/records/25135691)
 - **Cite:** [doi:10.5281/zenodo.25135691](https://doi.org/10.5281/zenodo.25135691) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Tensor Rank and Algebraic Complexity · Tensor Rank
 - **Keywords:** matrix rank, tensor flattening, low-rank approximation, 2-adic approximation, Smith normal form, arithmetic tensor geometry, products of shared indices
 
 ## Abstract

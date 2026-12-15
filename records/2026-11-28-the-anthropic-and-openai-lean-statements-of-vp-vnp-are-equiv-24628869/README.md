@@ -7,6 +7,7 @@
 - **Read:** [vp-vnp-statement-bridge.pdf](vp-vnp-statement-bridge.pdf) · [web page](https://decomposition.ai/papers/vp-vnp-statement-bridge/) · [Zenodo record](https://zenodo.org/records/24628869)
 - **Cite:** [doi:10.5281/zenodo.24628869](https://doi.org/10.5281/zenodo.24628869) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Formal Verification · Formal Audits & Bridges
 - **Keywords:** VP vs VNP, algebraic complexity, Valiant's classes, Lean 4, formal verification, independent verification, Mathlib
 
 ## Abstract

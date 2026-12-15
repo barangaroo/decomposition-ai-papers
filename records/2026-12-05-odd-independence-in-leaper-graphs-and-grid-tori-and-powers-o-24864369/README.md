@@ -7,6 +7,7 @@
 - **Read:** [odd-independence-leapers-bishop-powers.pdf](odd-independence-leapers-bishop-powers.pdf) · [web page](https://decomposition.ai/papers/odd-independence-leapers-bishop-powers/) · [Zenodo record](https://zenodo.org/records/24864369)
 - **Cite:** [doi:10.5281/zenodo.24864369](https://doi.org/10.5281/zenodo.24864369) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Combinatorics · Extremal Combinatorics
 - **Keywords:** odd independence, odd independent set, leaper graph, knight graph, bishop graph, graph powers, distance colouring, grid torus, chessboard graphs
 
 ## Abstract

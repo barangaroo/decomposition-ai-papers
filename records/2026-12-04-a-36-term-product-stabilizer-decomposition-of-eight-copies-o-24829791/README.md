@@ -7,6 +7,7 @@
 - **Read:** [qutrit-norrell-stabilizer-rank.pdf](qutrit-norrell-stabilizer-rank.pdf) · [web page](https://decomposition.ai/papers/qutrit-norrell-stabilizer-rank/) · [Zenodo record](https://zenodo.org/records/24829791)
 - **Cite:** [doi:10.5281/zenodo.24829791](https://doi.org/10.5281/zenodo.24829791) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Quantum Information and Physics · Quantum Control & Optics
 - **Keywords:** stabilizer rank, qutrit magic states, Norrell state, classical simulation, exact arithmetic, computer-checked identities
 
 ## Abstract

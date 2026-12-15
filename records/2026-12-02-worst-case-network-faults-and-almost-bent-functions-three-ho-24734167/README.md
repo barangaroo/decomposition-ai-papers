@@ -7,6 +7,7 @@
 - **Read:** [network-faults-apn.pdf](network-faults-apn.pdf) · [web page](https://decomposition.ai/papers/network-faults-apn/) · [Zenodo record](https://zenodo.org/records/24734167)
 - **Cite:** [doi:10.5281/zenodo.24734167](https://doi.org/10.5281/zenodo.24734167) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Tensor Rank and Algebraic Complexity · Rigidity & Complexity
 - **Keywords:** APN functions, almost bent functions, Cayley graphs, fault tolerance, vertex connectivity, bounded-length paths, exclude multiplicity, Kloosterman sums, elliptic curves over finite fields, site percolation
 
 ## Abstract

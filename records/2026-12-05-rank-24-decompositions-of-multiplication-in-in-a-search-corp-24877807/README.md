@@ -7,6 +7,7 @@
 - **Read:** [aes-r24-f4-structure.pdf](aes-r24-f4-structure.pdf) · [web page](https://decomposition.ai/papers/aes-scheme-decompilation/) · [Zenodo record](https://zenodo.org/records/24877807)
 - **Cite:** [doi:10.5281/zenodo.24877807](https://doi.org/10.5281/zenodo.24877807) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Tensor Rank and Algebraic Complexity · Tensor Rank
 - **Keywords:** bilinear complexity, tensor rank, finite field multiplication, AES field, flip graph, subfield structure, semifield isotopy, computer-assisted
 
 ## Abstract

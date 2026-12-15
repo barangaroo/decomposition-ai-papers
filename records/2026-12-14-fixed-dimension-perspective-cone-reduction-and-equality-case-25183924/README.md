@@ -7,6 +7,7 @@
 - **Read:** [functional-mahler-equality.pdf](functional-mahler-equality.pdf) · [web page](https://decomposition.ai/papers/functional-mahler-equality/) · [Zenodo record](https://zenodo.org/records/25183924)
 - **Cite:** [doi:10.5281/zenodo.25183924](https://doi.org/10.5281/zenodo.25183924) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Geometry, Lattices and Coverings · Convex Geometry
 - **Keywords:** functional Mahler inequality, Mahler conjecture, convex geometry, log-concave functions, Fenchel-Legendre conjugate, perspective cone, Prekopa-Leindler inequality, simplicial cones, equality cases
 
 ## Abstract

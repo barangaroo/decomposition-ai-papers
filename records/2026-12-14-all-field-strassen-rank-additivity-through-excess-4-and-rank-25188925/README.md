@@ -7,6 +7,7 @@
 - **Read:** [all-field-strassen-additivity.pdf](all-field-strassen-additivity.pdf) · [web page](https://decomposition.ai/papers/all-field-strassen-additivity/) · [Zenodo record](https://zenodo.org/records/25188925)
 - **Cite:** [doi:10.5281/zenodo.25188925](https://doi.org/10.5281/zenodo.25188925) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Tensor Rank and Algebraic Complexity · Tensor Rank
 - **Keywords:** tensor rank, Strassen additivity, direct sum conjecture, finite fields, matroid union, bilinear complexity, Waring rank, Reed-Muller codes, Lean 4
 
 ## Abstract

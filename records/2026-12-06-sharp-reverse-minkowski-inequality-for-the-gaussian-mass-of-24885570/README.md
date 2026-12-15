@@ -7,6 +7,7 @@
 - **Read:** [rsd-weak-stability-n12.pdf](rsd-weak-stability-n12.pdf) · [web page](https://decomposition.ai/papers/rsd-weak-stability-n12/) · [Zenodo record](https://zenodo.org/records/24885570)
 - **Cite:** [doi:10.5281/zenodo.24885570](https://doi.org/10.5281/zenodo.24885570) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Geometry, Lattices and Coverings · Lattice Coverings
 - **Keywords:** reverse Minkowski, Gaussian mass, stable lattices, theta function, computer-assisted proof, lattices
 
 ## Abstract

@@ -7,6 +7,7 @@
 - **Read:** [genomic-neural-compression-phase2.pdf](genomic-neural-compression-phase2.pdf) · [web page](https://decomposition.ai/papers/genomic-neural-compression-phase2/) · [Zenodo record](https://zenodo.org/records/24916027)
 - **Cite:** [doi:10.5281/zenodo.24916027](https://doi.org/10.5281/zenodo.24916027) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Optimization and Machine Learning · Machine Learning & Formal
 - **Keywords:** neural network compression, indirect encoding, minimum description length, rotary position embedding, multi-unitary matrices, cellular sheaves, predictive coding, neural operators, Lean 4
 
 ## Abstract

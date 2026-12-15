@@ -7,6 +7,7 @@
 - **Read:** [leech-e8-cell-colourings.pdf](leech-e8-cell-colourings.pdf) · [web page](https://decomposition.ai/papers/leech-e8-cell-colourings/) · [Zenodo record](https://zenodo.org/records/24864359)
 - **Cite:** [doi:10.5281/zenodo.24864359](https://doi.org/10.5281/zenodo.24864359) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Geometry, Lattices and Coverings · Chromatic Number
 - **Keywords:** chromatic number of Euclidean space, Leech lattice, E8 lattice, Voronoi cell, sublattice colouring, sphere packing, exact arithmetic
 
 ## Abstract

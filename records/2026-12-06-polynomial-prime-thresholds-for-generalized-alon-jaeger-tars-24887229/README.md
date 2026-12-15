@@ -7,6 +7,7 @@
 - **Read:** [ajt-polynomial-thresholds.pdf](ajt-polynomial-thresholds.pdf) · [web page](https://decomposition.ai/papers/ajt-polynomial-thresholds/) · [Zenodo record](https://zenodo.org/records/24887229)
 - **Cite:** [doi:10.5281/zenodo.24887229](https://doi.org/10.5281/zenodo.24887229) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Combinatorics · Extremal Combinatorics
 - **Keywords:** Alon–Jaeger–Tarsi conjecture, matrix choosability, group ring, finite fields, balanced sets, computer-assisted verification
 
 ## Abstract

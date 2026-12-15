@@ -6,9 +6,23 @@
 
 Topics include: computer-assisted proof, lean 4, tensor rank, bilinear complexity, formal verification, finite fields, interval arithmetic, hadwiger covering problem, exact arithmetic, illumination, exact certificates, voronoi cell, e8 lattice, mathlib, convex bodies, chromatic number, lattice coloring, lattice covering, packing-covering constant, independent verification, illumination problem, discrete geometry, homothetic covering, bodies of constant width, convex geometry, hyperbolic surfaces, teichmüller space, spectral geometry, euclidean space, hadwiger–nelson problem, covering density, linear codes, chromatic number of euclidean space, sat, polynomial multiplication, exact rational arithmetic, shadow boundary, laplace eigenvalue, computer-assisted verification, lattices.
 
+## Browse by field
+
+| Field | Papers | Topics |
+|---|---|---|
+| [Geometry, Lattices and Coverings](INDEX.md#geometry-lattices-and-coverings) | 45 | Lattice Coverings, Hadwiger & Illumination, Discrete Geometry, Chromatic Number, Convex Geometry, Forbidden Intervals |
+| [Tensor Rank and Algebraic Complexity](INDEX.md#tensor-rank-and-algebraic-complexity) | 29 | Tensor Rank, Rigidity & Complexity, SO(3) Kernels |
+| [Combinatorics](INDEX.md#combinatorics) | 17 | Extremal Combinatorics, Additive Combinatorics, Symbolic Combinatorics, Ramsey Theory, Graphs and Networks |
+| [Quantum Information and Physics](INDEX.md#quantum-information-and-physics) | 13 | Quantum Control & Optics, Quantum Information, Mathematical Physics, Quantum Algorithms |
+| [Algebra and Representation Theory](INDEX.md#algebra-and-representation-theory) | 12 | Algebra & Geometry, Representation Theory, Operator Algebras, Quantum Categories, Universal Algebra |
+| [Analysis and Spectral Geometry](INDEX.md#analysis-and-spectral-geometry) | 11 | Spectral Geometry, Harmonic Analysis & Fuglede, Dynamical Systems |
+| [Formal Verification](INDEX.md#formal-verification) | 9 | Formal Audits & Bridges |
+| [Optimization and Machine Learning](INDEX.md#optimization-and-machine-learning) | 5 | Optimization & Dynamics, Machine Learning & Formal |
+| [Number Theory](INDEX.md#number-theory) | 3 | Diophantine Equations, Diophantine Geometry |
+
 ## Find a paper
 
-- **[INDEX.md](INDEX.md)**: all 144 papers, newest first, with DOIs.
+- **[INDEX.md](INDEX.md)**: all 144 papers grouped by field and topic, with DOIs.
 - **records/**: one folder per paper. Each has the files exactly as on Zenodo (MD5 checked), a README with the abstract, BibTeX and links, and any zip archive unpacked under `contents/` so code and proofs can be read here. Unpacked files over 5 MB stay in the zip and are listed in `OMITTED_LARGE_FILES.txt`.
 
 ## Latest papers

@@ -7,6 +7,7 @@
 - **Read:** [twisted-convolution-rank14.pdf](twisted-convolution-rank14.pdf) · [web page](https://decomposition.ai/papers/twisted-convolution-rank14/) · [Zenodo record](https://zenodo.org/records/24734188)
 - **Cite:** [doi:10.5281/zenodo.24734188](https://doi.org/10.5281/zenodo.24734188) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Tensor Rank and Algebraic Complexity · Tensor Rank
 - **Keywords:** bilinear complexity, tensor rank, cyclic convolution, finite fields, Galois rings, Chudnovsky interpolation, multiplicative complexity, almost bent functions, group algebras, computer-assisted proof
 
 ## Abstract

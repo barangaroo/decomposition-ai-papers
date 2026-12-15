@@ -7,6 +7,7 @@
 - **Read:** [borsuk-explicit-bounds-v2.pdf](borsuk-explicit-bounds-v2.pdf) · [web page](https://decomposition.ai/papers/borsuk-explicit-bounds/) · [Zenodo record](https://zenodo.org/records/24877819)
 - **Cite:** [doi:10.5281/zenodo.24877819](https://doi.org/10.5281/zenodo.24877819) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Geometry, Lattices and Coverings · Discrete Geometry
 - **Keywords:** Borsuk problem, Borsuk numbers, illumination, bodies of constant width, spherical coverings, lattice coverings, multiple Borsuk numbers, computer-assisted proof
 
 ## Abstract

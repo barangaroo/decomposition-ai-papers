@@ -7,6 +7,7 @@
 - **Read:** [exact-dn-plus-and-e8-barriers-v2-paper.pdf](exact-dn-plus-and-e8-barriers-v2-paper.pdf) · [web page](https://decomposition.ai/papers/exact-dn-plus-and-e8-barriers/) · [Zenodo record](https://zenodo.org/records/24877826)
 - **Cite:** [doi:10.5281/zenodo.24877826](https://doi.org/10.5281/zenodo.24877826) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Geometry, Lattices and Coverings · Discrete Geometry
 - **Keywords:** packing-covering constant, covering radius, periodic point sets, D_n^+, E8 lattice, Voronoi cells, chromatic number of Euclidean space, sphere packing, computer-assisted proof
 
 ## Abstract

@@ -7,6 +7,7 @@
 - **Read:** [borsuk-4d-low-radius.pdf](borsuk-4d-low-radius.pdf) · [web page](https://decomposition.ai/papers/borsuk-4d-low-radius/) · [Zenodo record](https://zenodo.org/records/24829824)
 - **Cite:** [doi:10.5281/zenodo.24829824](https://doi.org/10.5281/zenodo.24829824) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Geometry, Lattices and Coverings · Discrete Geometry
 - **Keywords:** Borsuk's partition problem, four dimensions, circumradius, regular simplex cones, Jung's theorem, topological chromatic number, exact certificate, computer-assisted proof
 
 ## Abstract

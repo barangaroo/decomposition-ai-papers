@@ -7,6 +7,7 @@
 - **Read:** [durer-squeeze-538.pdf](durer-squeeze-538.pdf) · [web page](https://decomposition.ai/papers/durer-squeeze-538/) · [Zenodo record](https://zenodo.org/records/24626290)
 - **Cite:** [doi:10.5281/zenodo.24626290](https://doi.org/10.5281/zenodo.24626290) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Formal Verification · Formal Audits & Bridges
 - **Keywords:** Dürer's conjecture, edge unfolding, convex polyhedra, nets, Lean 4, computer-assisted proof, SAT, independent verification
 
 ## Abstract

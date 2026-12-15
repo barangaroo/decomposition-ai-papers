@@ -7,6 +7,7 @@
 - **Read:** [rydberg-cz-pontryagin-extremal.pdf](rydberg-cz-pontryagin-extremal.pdf) · [web page](https://decomposition.ai/papers/rydberg-cz-pontryagin-extremal/) · [Zenodo record](https://zenodo.org/records/24587059)
 - **Cite:** [doi:10.5281/zenodo.24587059](https://doi.org/10.5281/zenodo.24587059) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Quantum Information and Physics · Quantum Control & Optics
 - **Keywords:** Rydberg blockade, controlled-Z gate, neutral atoms, quantum optimal control, time-optimal control, Pontryagin maximum principle, computer-assisted proof, interval arithmetic, Krawczyk test, validated numerics
 
 ## Abstract

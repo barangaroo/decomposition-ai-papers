@@ -7,6 +7,7 @@
 - **Read:** [fuglede-fp3-nonspectral.pdf](fuglede-fp3-nonspectral.pdf) · [web page](https://decomposition.ai/papers/fuglede-fp3-nonspectral/) · [Zenodo record](https://zenodo.org/records/24829811)
 - **Cite:** [doi:10.5281/zenodo.24829811](https://doi.org/10.5281/zenodo.24829811) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Analysis and Spectral Geometry · Harmonic Analysis & Fuglede
 - **Keywords:** Fuglede's conjecture, spectral sets, finite fields, projective plane, Weil bound, exponential sums, caps, computer-assisted proof, SAT
 
 ## Abstract

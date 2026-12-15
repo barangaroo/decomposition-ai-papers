@@ -7,6 +7,7 @@
 - **Read:** [jsr-exact-barabanov-certificates.pdf](jsr-exact-barabanov-certificates.pdf) · [web page](https://decomposition.ai/papers/jsr-exact-barabanov-certificates/) · [Zenodo record](https://zenodo.org/records/24586862)
 - **Cite:** [doi:10.5281/zenodo.24586862](https://doi.org/10.5281/zenodo.24586862) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Optimization and Machine Learning · Optimization & Dynamics
 - **Keywords:** joint spectral radius, invariant polytope algorithm, extremal norm, exact arithmetic, algebraic numbers, computer-assisted proof, Lean 4, Mathlib, formal verification, subdivision schemes
 
 ## Abstract

@@ -7,6 +7,7 @@
 - **Read:** [lip_half_exponent.pdf](lip_half_exponent.pdf) · [web page](https://decomposition.ai/papers/lip-half-exponent/) · [Zenodo record](https://zenodo.org/records/24886380)
 - **Cite:** [doi:10.5281/zenodo.24886380](https://doi.org/10.5281/zenodo.24886380) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Geometry, Lattices and Coverings · Lattice Coverings
 - **Keywords:** lattice isomorphism problem, lattices, matroids, birthday collision, quantum QRAM, computer-assisted proof, Lean 4
 
 ## Abstract

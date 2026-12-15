@@ -7,6 +7,7 @@
 - **Read:** [so3-cg-real-rank-v1.2-paper.pdf](so3-cg-real-rank-v1.2-paper.pdf) · [web page](https://decomposition.ai/papers/so3-cg-real-rank/) · [Zenodo record](https://zenodo.org/records/24629394)
 - **Cite:** [doi:10.5281/zenodo.24629394](https://doi.org/10.5281/zenodo.24629394) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Tensor Rank and Algebraic Complexity · SO(3) Kernels
 - **Keywords:** tensor rank, Clebsch–Gordan coefficients, real rank, equivariant neural networks, spherical harmonics, computer-assisted proof
 
 ## Abstract

@@ -7,6 +7,7 @@
 - **Read:** [shadow-boundaries.pdf](shadow-boundaries.pdf) · [web page](https://decomposition.ai/papers/shadow-boundary-borsuk/) · [Zenodo record](https://zenodo.org/records/24853617)
 - **Cite:** [doi:10.5281/zenodo.24853617](https://doi.org/10.5281/zenodo.24853617) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Geometry, Lattices and Coverings · Hadwiger & Illumination
 - **Keywords:** Borsuk number, shadow boundary, bodies of constant width, convex geometry, discrete geometry
 
 ## Abstract

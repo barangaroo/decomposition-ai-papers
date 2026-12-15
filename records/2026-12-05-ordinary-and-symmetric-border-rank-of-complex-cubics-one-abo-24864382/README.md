@@ -7,6 +7,7 @@
 - **Read:** [cubic-border-rank-n-plus-one.pdf](cubic-border-rank-n-plus-one.pdf) · [web page](https://decomposition.ai/papers/cubic-comon-low-rank-border-rank/) · [Zenodo record](https://zenodo.org/records/24864382)
 - **Cite:** [doi:10.5281/zenodo.24864382](https://doi.org/10.5281/zenodo.24864382) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Algebra and Representation Theory · Algebra & Geometry
 - **Keywords:** border rank, symmetric border rank, Waring rank, Comon's conjecture, cubic forms, secant varieties, Frobenius algebras, smoothable algebras
 
 ## Abstract

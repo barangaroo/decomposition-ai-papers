@@ -7,6 +7,7 @@
 - **Read:** [x30-equiangular-replay.pdf](x30-equiangular-replay.pdf) · [web page](https://decomposition.ai/papers/x30-equiangular-replay/) · [Zenodo record](https://zenodo.org/records/24877836)
 - **Cite:** [doi:10.5281/zenodo.24877836](https://doi.org/10.5281/zenodo.24877836) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Formal Verification · Formal Audits & Bridges
 - **Keywords:** equiangular lines, Niemeier lattices, Leech lattice, Golay code, Farkas certificates, computer-assisted proof, independent verification, Type II codes
 
 ## Abstract

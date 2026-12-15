@@ -7,6 +7,7 @@
 - **Read:** [parnas-shraibman-real-rank-5.pdf](parnas-shraibman-real-rank-5.pdf) · [web page](https://decomposition.ai/papers/parnas-shraibman-real-rank-5/) · [Zenodo record](https://zenodo.org/records/24889045)
 - **Cite:** [doi:10.5281/zenodo.24889045](https://doi.org/10.5281/zenodo.24889045) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Tensor Rank and Algebraic Complexity · Rigidity & Complexity
 - **Keywords:** binary rank, Boolean rank, real rank, isolation number, circulant matrices, tournaments, computer-assisted proof, Lean 4
 
 ## Abstract

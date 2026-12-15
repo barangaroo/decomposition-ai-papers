@@ -7,6 +7,7 @@
 - **Read:** [plane-colouring-arithmetic.pdf](plane-colouring-arithmetic.pdf) · [web page](https://decomposition.ai/papers/plane-colouring-arithmetic/) · [Zenodo record](https://zenodo.org/records/24734104)
 - **Cite:** [doi:10.5281/zenodo.24734104](https://doi.org/10.5281/zenodo.24734104) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Geometry, Lattices and Coverings · Chromatic Number
 - **Keywords:** chromatic number of the plane, Hadwiger-Nelson problem, unit-distance graphs, off-diagonal colourings, rational points, number fields, computer-assisted proof, exact arithmetic
 
 ## Abstract

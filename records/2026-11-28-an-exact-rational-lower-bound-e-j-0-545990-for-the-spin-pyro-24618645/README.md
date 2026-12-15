@@ -7,6 +7,7 @@
 - **Read:** [pyrochlore-kagome-lower-bounds.pdf](pyrochlore-kagome-lower-bounds.pdf) · [web page](https://decomposition.ai/papers/pyrochlore-kagome-lower-bounds/) · [Zenodo record](https://zenodo.org/records/24618645)
 - **Cite:** [doi:10.5281/zenodo.24618645](https://doi.org/10.5281/zenodo.24618645) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Quantum Information and Physics · Quantum Control & Optics
 - **Keywords:** pyrochlore antiferromagnet, Heisenberg model, ground-state energy, lower bound, Anderson bound, exact certificates, computer-assisted proof, kagome antiferromagnet
 
 ## Abstract

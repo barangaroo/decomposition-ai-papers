@@ -7,6 +7,7 @@
 - **Read:** [paper.pdf](paper.pdf) · [web page](https://decomposition.ai/papers/quantum-nonlocality-werner-povm/) · [Zenodo record](https://zenodo.org/records/24885517)
 - **Cite:** [doi:10.5281/zenodo.24885517](https://doi.org/10.5281/zenodo.24885517) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Quantum Information and Physics · Quantum Control & Optics
 - **Keywords:** Bell nonlocality, EPR steering, Werner states, POVM, Grothendieck constant, GHZ state, W state, local hidden variable models, computer-assisted proof
 
 ## Abstract

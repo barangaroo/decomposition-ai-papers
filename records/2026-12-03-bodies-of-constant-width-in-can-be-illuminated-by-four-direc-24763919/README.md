@@ -7,6 +7,7 @@
 - **Read:** [constant-width-3d-illumination.pdf](constant-width-3d-illumination.pdf) · [web page](https://decomposition.ai/papers/constant-width-3d-illumination/) · [Zenodo record](https://zenodo.org/records/24763919)
 - **Cite:** [doi:10.5281/zenodo.24763919](https://doi.org/10.5281/zenodo.24763919) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Geometry, Lattices and Coverings · Hadwiger & Illumination
 - **Keywords:** illumination problem, Hadwiger covering problem, bodies of constant width, convex geometry, computer-assisted proof, interval arithmetic, exact integer arithmetic
 
 ## Abstract

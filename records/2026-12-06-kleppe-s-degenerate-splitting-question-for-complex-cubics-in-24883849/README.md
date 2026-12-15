@@ -7,6 +7,7 @@
 - **Read:** [kleppe-cubic-splittings.pdf](kleppe-cubic-splittings.pdf) · [web page](https://decomposition.ai/papers/kleppe-additive-splitting-six-cases/) · [Zenodo record](https://zenodo.org/records/24883849)
 - **Cite:** [doi:10.5281/zenodo.24883849](https://doi.org/10.5281/zenodo.24883849) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
+- **Field:** Algebra and Representation Theory · Algebra & Geometry
 - **Keywords:** additive splitting, direct sum decomposition, limits of direct sums, cubic forms, Koszul flattening, Gorenstein algebras, border rank, computer-assisted proof
 
 ## Abstract
