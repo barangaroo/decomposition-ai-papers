@@ -4,7 +4,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25118332.svg)](https://doi.org/10.5281/zenodo.25118332)
 
-- **Read:** [motzkin-rank-two-densities.pdf](motzkin-rank-two-densities.pdf) · [web page](https://decomposition.ai/papers/motzkin-rank-two-densities/) · [Zenodo record](https://zenodo.org/records/25118332)
+- **Read:** [motzkin-rank-two-densities.pdf](motzkin-rank-two-densities.pdf) · [web page](https://decomposition.ai/papers/motzkin-generic-density/) · [Zenodo record](https://zenodo.org/records/25118332)
 - **Cite:** [doi:10.5281/zenodo.25118332](https://doi.org/10.5281/zenodo.25118332) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
 - **Keywords:** Motzkin problem, sets with missing differences, independence ratio, Cayley graphs of abelian groups, character bound, graph homomorphisms, lattices, computer-assisted proof
@@ -33,7 +33,7 @@ Byte-identical to Zenodo (MD5 checked).
 ## How to cite
 
 ```bibtex
-@misc{pullagurla_motzkin_rank_two_densities,
+@misc{pullagurla_motzkin_generic_density,
   author       = {Pullagurla, Aditya Reddy},
   title        = {Exact Motzkin densities for four missing differences in ℤ²: the set {(1,0), (0,1), (a,a), (a,−a)} gives a/(2a+2), every generating set in [−3,3]² attains the character bound (computer-assisted), and odd dilations of rank-two relation lattices},
   year         = {2026},

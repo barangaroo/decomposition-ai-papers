@@ -4,7 +4,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24883810.svg)](https://doi.org/10.5281/zenodo.24883810)
 
-- **Read:** [paper.pdf](paper.pdf) · [web page](https://decomposition.ai/papers/paper/) · [Zenodo record](https://zenodo.org/records/24883810)
+- **Read:** [paper.pdf](paper.pdf) · [web page](https://decomposition.ai/papers/bost-polystability-rank-two/) · [Zenodo record](https://zenodo.org/records/24883810)
 - **Cite:** [doi:10.5281/zenodo.24883810](https://doi.org/10.5281/zenodo.24883810) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
 - **Keywords:** Hermitian vector bundles, Arakelov geometry, semistability, polystability, tensor products, exterior powers, Bost conjecture, slopes
@@ -33,7 +33,7 @@ Byte-identical to Zenodo (MD5 checked).
 ## How to cite
 
 ```bibtex
-@misc{pullagurla_paper,
+@misc{pullagurla_bost_polystability_rank_two,
   author       = {Pullagurla, Aditya Reddy},
   title        = {Polystability of rank-two tensor products and slope bounds for low-rank subbundles of exterior powers of Hermitian vector bundles},
   year         = {2026},

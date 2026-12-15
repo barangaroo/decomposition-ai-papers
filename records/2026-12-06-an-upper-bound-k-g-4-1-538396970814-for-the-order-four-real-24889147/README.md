@@ -4,7 +4,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24889147.svg)](https://doi.org/10.5281/zenodo.24889147)
 
-- **Read:** [geo4-kg4-h4.pdf](geo4-kg4-h4.pdf) · [web page](https://decomposition.ai/papers/geo4-kg4-h4/) · [Zenodo record](https://zenodo.org/records/24889147)
+- **Read:** [geo4-kg4-h4.pdf](geo4-kg4-h4.pdf) · [web page](https://decomposition.ai/papers/grothendieck-kg4-h4/) · [Zenodo record](https://zenodo.org/records/24889147)
 - **Cite:** [doi:10.5281/zenodo.24889147](https://doi.org/10.5281/zenodo.24889147) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
 - **Keywords:** Grothendieck constant, Krivine bound, Coxeter group H4, Bell nonlocality, binary space partition, computer-assisted proof, Lean 4
@@ -33,7 +33,7 @@ Byte-identical to Zenodo (MD5 checked).
 ## How to cite
 
 ```bibtex
-@misc{pullagurla_geo4_kg4_h4,
+@misc{pullagurla_grothendieck_kg4_h4,
   author       = {Pullagurla, Aditya Reddy},
   title        = {An upper bound K_G(4) ≤ 1.538396970814 for the order-four real Grothendieck constant via H₄-symmetric polytopes (computer-assisted)},
   year         = {2026},

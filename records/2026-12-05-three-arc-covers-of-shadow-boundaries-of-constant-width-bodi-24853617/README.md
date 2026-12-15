@@ -4,7 +4,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24853617.svg)](https://doi.org/10.5281/zenodo.24853617)
 
-- **Read:** [shadow-boundaries.pdf](shadow-boundaries.pdf) · [web page](https://decomposition.ai/papers/shadow-boundaries/) · [Zenodo record](https://zenodo.org/records/24853617)
+- **Read:** [shadow-boundaries.pdf](shadow-boundaries.pdf) · [web page](https://decomposition.ai/papers/shadow-boundary-borsuk/) · [Zenodo record](https://zenodo.org/records/24853617)
 - **Cite:** [doi:10.5281/zenodo.24853617](https://doi.org/10.5281/zenodo.24853617) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
 - **Keywords:** Borsuk number, shadow boundary, bodies of constant width, convex geometry, discrete geometry
@@ -33,7 +33,7 @@ Byte-identical to Zenodo (MD5 checked).
 ## How to cite
 
 ```bibtex
-@misc{pullagurla_shadow_boundaries,
+@misc{pullagurla_shadow_boundary_borsuk,
   author       = {Pullagurla, Aditya Reddy},
   title        = {Three-arc covers of shadow boundaries of constant-width bodies in three dimensions},
   year         = {2026},

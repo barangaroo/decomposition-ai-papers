@@ -4,7 +4,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24889245.svg)](https://doi.org/10.5281/zenodo.24889245)
 
-- **Read:** [alg2-f13-fuglede-apolarity.pdf](alg2-f13-fuglede-apolarity.pdf) · [web page](https://decomposition.ai/papers/alg2-f13-fuglede-apolarity/) · [Zenodo record](https://zenodo.org/records/24889245)
+- **Read:** [alg2-f13-fuglede-apolarity.pdf](alg2-f13-fuglede-apolarity.pdf) · [web page](https://decomposition.ai/papers/f13-fuglede-apolarity/) · [Zenodo record](https://zenodo.org/records/24889245)
 - **Cite:** [doi:10.5281/zenodo.24889245](https://doi.org/10.5281/zenodo.24889245) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
 - **Keywords:** Fuglede's conjecture, spectral sets, finite fields, Macaulay's theorem, apolarity, computer-assisted proof
@@ -33,7 +33,7 @@ Byte-identical to Zenodo (MD5 checked).
 ## How to cite
 
 ```bibtex
-@misc{pullagurla_alg2_f13_fuglede_apolarity,
+@misc{pullagurla_f13_fuglede_apolarity,
   author       = {Pullagurla, Aditya Reddy},
   title        = {No spectral subset of 𝔽₁₃³ has 91 elements, with Macaulay–apolarity compression for 𝔽ₚ³ and structural restrictions at sizes 39 and 78},
   year         = {2026},

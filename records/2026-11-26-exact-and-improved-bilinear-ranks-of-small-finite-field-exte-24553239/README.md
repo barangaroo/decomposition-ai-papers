@@ -4,7 +4,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24553239.svg)](https://doi.org/10.5281/zenodo.24553239)
 
-- **Read:** [ff-ranks-small-extensions.pdf](ff-ranks-small-extensions.pdf) · [web page](https://decomposition.ai/papers/ff-ranks-small-extensions/) · [Zenodo record](https://zenodo.org/records/24553239)
+- **Read:** [ff-ranks-small-extensions.pdf](ff-ranks-small-extensions.pdf) · [web page](https://decomposition.ai/papers/aes-scheme-decompilation/) · [Zenodo record](https://zenodo.org/records/24553239)
 - **Cite:** [doi:10.5281/zenodo.24553239](https://doi.org/10.5281/zenodo.24553239) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
 - **Keywords:** bilinear complexity, tensor rank, finite fields, multiplication in finite fields, semifields, division algebras, linear codes, mutually intersecting codes, AES field, computer-assisted proof, SAT, DRAT
@@ -35,7 +35,7 @@ Byte-identical to Zenodo (MD5 checked).
 ## How to cite
 
 ```bibtex
-@misc{pullagurla_ff_ranks_small_extensions,
+@misc{pullagurla_aes_scheme_decompilation,
   author       = {Pullagurla, Aditya Reddy},
   title        = {Exact and improved bilinear ranks of small finite-field extensions: μ₄(5) = 11, μ₅(6) = 13, μ₂(7) ≥ 19, μ₄(7) ≥ 16, μ₂(8) ≥ 22},
   year         = {2026},

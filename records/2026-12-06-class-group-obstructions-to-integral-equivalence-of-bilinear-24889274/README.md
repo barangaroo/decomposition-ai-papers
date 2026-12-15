@@ -4,7 +4,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24889274.svg)](https://doi.org/10.5281/zenodo.24889274)
 
-- **Read:** [alg4-class-group-rank.pdf](alg4-class-group-rank.pdf) · [web page](https://decomposition.ai/papers/alg4-class-group-rank/) · [Zenodo record](https://zenodo.org/records/24889274)
+- **Read:** [alg4-class-group-rank.pdf](alg4-class-group-rank.pdf) · [web page](https://decomposition.ai/papers/class-group-bilinear-rank/) · [Zenodo record](https://zenodo.org/records/24889274)
 - **Cite:** [doi:10.5281/zenodo.24889274](https://doi.org/10.5281/zenodo.24889274) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
 - **Keywords:** ideal class group, Steinitz class, De Groote equivalence, bilinear complexity, tensor rank, quaternion orders, group algebras, computer-assisted proof
@@ -38,7 +38,7 @@ Byte-identical to Zenodo (MD5 checked).
 ## How to cite
 
 ```bibtex
-@misc{pullagurla_alg4_class_group_rank,
+@misc{pullagurla_class_group_bilinear_rank,
   author       = {Pullagurla, Aditya Reddy},
   title        = {Class-group obstructions to integral equivalence of bilinear schemes over rings of integers 𝒪_K, and integral bilinear rank of non-commutative ℤ-orders (computer-assisted)},
   year         = {2026},

@@ -4,7 +4,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24864382.svg)](https://doi.org/10.5281/zenodo.24864382)
 
-- **Read:** [cubic-border-rank-n-plus-one.pdf](cubic-border-rank-n-plus-one.pdf) · [web page](https://decomposition.ai/papers/cubic-border-rank-n-plus-one/) · [Zenodo record](https://zenodo.org/records/24864382)
+- **Read:** [cubic-border-rank-n-plus-one.pdf](cubic-border-rank-n-plus-one.pdf) · [web page](https://decomposition.ai/papers/cubic-comon-low-rank-border-rank/) · [Zenodo record](https://zenodo.org/records/24864382)
 - **Cite:** [doi:10.5281/zenodo.24864382](https://doi.org/10.5281/zenodo.24864382) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
 - **Keywords:** border rank, symmetric border rank, Waring rank, Comon's conjecture, cubic forms, secant varieties, Frobenius algebras, smoothable algebras
@@ -33,7 +33,7 @@ Byte-identical to Zenodo (MD5 checked).
 ## How to cite
 
 ```bibtex
-@misc{pullagurla_cubic_border_rank_n_plus_one,
+@misc{pullagurla_cubic_comon_low_rank_border_rank,
   author       = {Pullagurla, Aditya Reddy},
   title        = {Ordinary and symmetric border rank of complex cubics one above the flattening bound},
   year         = {2026},

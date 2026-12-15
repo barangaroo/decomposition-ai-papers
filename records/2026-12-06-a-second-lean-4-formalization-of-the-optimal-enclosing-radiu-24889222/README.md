@@ -4,7 +4,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24889222.svg)](https://doi.org/10.5281/zenodo.24889222)
 
-- **Read:** [web page](https://decomposition.ai/papers/a-second-lean-4-formalization-of-the-optimal-enclosing-radiu/) · [Zenodo record](https://zenodo.org/records/24889222)
+- **Read:** [web page](https://decomposition.ai/papers/circles-15-lean/) · [Zenodo record](https://zenodo.org/records/24889222)
 - **Cite:** [doi:10.5281/zenodo.24889222](https://doi.org/10.5281/zenodo.24889222) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
 - **Keywords:** circle packing, equal circles in a circle, Lean 4, Mathlib, formal verification, formal-conjectures, decide, kernel-checked
@@ -33,7 +33,7 @@ Byte-identical to Zenodo (MD5 checked).
 ## How to cite
 
 ```bibtex
-@misc{pullagurla_a_second_lean_4_formalization_of_the_optimal_enclosing_radiu,
+@misc{pullagurla_circles_15_lean,
   author       = {Pullagurla, Aditya Reddy},
   title        = {A second Lean 4 formalization of the optimal enclosing radius for 15 equal circles in a circle, without native_decide},
   year         = {2026},

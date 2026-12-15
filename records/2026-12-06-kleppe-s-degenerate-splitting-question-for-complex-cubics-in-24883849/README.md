@@ -4,7 +4,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24883849.svg)](https://doi.org/10.5281/zenodo.24883849)
 
-- **Read:** [kleppe-cubic-splittings.pdf](kleppe-cubic-splittings.pdf) · [web page](https://decomposition.ai/papers/kleppe-cubic-splittings/) · [Zenodo record](https://zenodo.org/records/24883849)
+- **Read:** [kleppe-cubic-splittings.pdf](kleppe-cubic-splittings.pdf) · [web page](https://decomposition.ai/papers/kleppe-additive-splitting-six-cases/) · [Zenodo record](https://zenodo.org/records/24883849)
 - **Cite:** [doi:10.5281/zenodo.24883849](https://doi.org/10.5281/zenodo.24883849) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
 - **Keywords:** additive splitting, direct sum decomposition, limits of direct sums, cubic forms, Koszul flattening, Gorenstein algebras, border rank, computer-assisted proof
@@ -33,7 +33,7 @@ Byte-identical to Zenodo (MD5 checked).
 ## How to cite
 
 ```bibtex
-@misc{pullagurla_kleppe_cubic_splittings,
+@misc{pullagurla_kleppe_additive_splitting_six_cases,
   author       = {Pullagurla, Aditya Reddy},
   title        = {Kleppe's degenerate-splitting question for complex cubics in five and eight variables (computer-assisted)},
   year         = {2026},

@@ -4,7 +4,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24889224.svg)](https://doi.org/10.5281/zenodo.24889224)
 
-- **Read:** [comb8-dual-chow-logconcavity.pdf](comb8-dual-chow-logconcavity.pdf) · [web page](https://decomposition.ai/papers/comb8-dual-chow-logconcavity/) · [Zenodo record](https://zenodo.org/records/24889224)
+- **Read:** [comb8-dual-chow-logconcavity.pdf](comb8-dual-chow-logconcavity.pdf) · [web page](https://decomposition.ai/papers/matroid-dual-chow-logconcavity/) · [Zenodo record](https://zenodo.org/records/24889224)
 - **Cite:** [doi:10.5281/zenodo.24889224](https://doi.org/10.5281/zenodo.24889224) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
 - **Keywords:** matroid, Chow polynomial, dual Chow polynomial, log-concavity, Möbius function, weak Bruhat order, flag h-vector, computer-assisted proof
@@ -35,7 +35,7 @@ Byte-identical to Zenodo (MD5 checked).
 ## How to cite
 
 ```bibtex
-@misc{pullagurla_comb8_dual_chow_logconcavity,
+@misc{pullagurla_matroid_dual_chow_logconcavity,
   author       = {Pullagurla, Aditya Reddy},
   title        = {All-m log-concavity of Möbius multichain counts for matroids of rank ≤ 8, with a sharp rank-9 barrier for convex-hull methods},
   year         = {2026},

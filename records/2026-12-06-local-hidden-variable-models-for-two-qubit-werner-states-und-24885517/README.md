@@ -4,7 +4,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24885517.svg)](https://doi.org/10.5281/zenodo.24885517)
 
-- **Read:** [paper.pdf](paper.pdf) · [web page](https://decomposition.ai/papers/paper-24885517/) · [Zenodo record](https://zenodo.org/records/24885517)
+- **Read:** [paper.pdf](paper.pdf) · [web page](https://decomposition.ai/papers/quantum-nonlocality-werner-povm/) · [Zenodo record](https://zenodo.org/records/24885517)
 - **Cite:** [doi:10.5281/zenodo.24885517](https://doi.org/10.5281/zenodo.24885517) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
 - **Keywords:** Bell nonlocality, EPR steering, Werner states, POVM, Grothendieck constant, GHZ state, W state, local hidden variable models, computer-assisted proof
@@ -33,7 +33,7 @@ Byte-identical to Zenodo (MD5 checked).
 ## How to cite
 
 ```bibtex
-@misc{pullagurla_paper_24885517,
+@misc{pullagurla_quantum_nonlocality_werner_povm,
   author       = {Pullagurla, Aditya Reddy},
   title        = {Local hidden-variable models for two-qubit Werner states under all nonsequential POVMs above v = 1/2, a bound K_G(3) ≤ 1.453435412225, and a strict GHZ₃–W₃ gap (computer-assisted)},
   year         = {2026},

@@ -4,7 +4,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24889422.svg)](https://doi.org/10.5281/zenodo.24889422)
 
-- **Read:** [geo2-weil-7designs-s6-s8.pdf](geo2-weil-7designs-s6-s8.pdf) · [web page](https://decomposition.ai/papers/geo2-weil-7designs-s6-s8/) · [Zenodo record](https://zenodo.org/records/24889422)
+- **Read:** [geo2-weil-7designs-s6-s8.pdf](geo2-weil-7designs-s6-s8.pdf) · [web page](https://decomposition.ai/papers/weil-single-orbit-7designs-s6-s8/) · [Zenodo record](https://zenodo.org/records/24889422)
 - **Cite:** [doi:10.5281/zenodo.24889422](https://doi.org/10.5281/zenodo.24889422) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
 - **Keywords:** spherical designs, 7-designs, 9-designs, Weil representation, PSL(2,p), Molien series, computer-assisted proof, exact arithmetic
@@ -37,7 +37,7 @@ Byte-identical to Zenodo (MD5 checked).
 ## How to cite
 
 ```bibtex
-@misc{pullagurla_geo2_weil_7designs_s6_s8,
+@misc{pullagurla_weil_single_orbit_7designs_s6_s8,
   author       = {Pullagurla, Aditya Reddy},
   title        = {Single-orbit spherical 7-designs on S⁶ (1,092 points) and S⁸ (2,448 points) and multi-orbit 9-designs from real Weil representations of PSL₂(𝔽ₚ) (computer-assisted)},
   year         = {2026},

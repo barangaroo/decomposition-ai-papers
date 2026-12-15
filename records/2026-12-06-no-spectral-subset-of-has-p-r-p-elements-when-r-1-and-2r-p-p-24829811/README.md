@@ -4,7 +4,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24829811.svg)](https://doi.org/10.5281/zenodo.24829811)
 
-- **Read:** [fuglede-fp3-nonspectral.pdf](fuglede-fp3-nonspectral.pdf) · [web page](https://decomposition.ai/papers/fuglede-fp3-nonspectral/) · [Zenodo record](https://zenodo.org/records/24829811)
+- **Read:** [fuglede-fp3-nonspectral.pdf](fuglede-fp3-nonspectral.pdf) · [web page](https://decomposition.ai/papers/f13-fuglede-apolarity/) · [Zenodo record](https://zenodo.org/records/24829811)
 - **Cite:** [doi:10.5281/zenodo.24829811](https://doi.org/10.5281/zenodo.24829811) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
 - **Keywords:** Fuglede's conjecture, spectral sets, finite fields, projective plane, Weil bound, exponential sums, caps, computer-assisted proof, SAT
@@ -35,7 +35,7 @@ Byte-identical to Zenodo (MD5 checked).
 ## How to cite
 
 ```bibtex
-@misc{pullagurla_fuglede_fp3_nonspectral,
+@misc{pullagurla_f13_fuglede_apolarity,
   author       = {Pullagurla, Aditya Reddy},
   title        = {No spectral subset of 𝔽ₚ³ has (p − r)p elements when r ≥ 1 and 2r³ ≤ p² (p ≥ 7)},
   year         = {2026},

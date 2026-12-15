@@ -4,7 +4,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24527166.svg)](https://doi.org/10.5281/zenodo.24527166)
 
-- **Read:** [lattice-coverings-7-10-paper.pdf](lattice-coverings-7-10-paper.pdf) · [web page](https://decomposition.ai/papers/lattice-coverings-7-10/) · [Zenodo record](https://zenodo.org/records/24527166)
+- **Read:** [lattice-coverings-7-10-paper.pdf](lattice-coverings-7-10-paper.pdf) · [web page](https://decomposition.ai/papers/exact-dn-plus-and-e8-barriers/) · [Zenodo record](https://zenodo.org/records/24527166)
 - **Cite:** [doi:10.5281/zenodo.24527166](https://doi.org/10.5281/zenodo.24527166) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
 - **Keywords:** lattice covering, covering density, packing-covering constant, Delaunay subdivision, E8 lattice, computer-assisted proof
@@ -37,7 +37,7 @@ Byte-identical to Zenodo (MD5 checked).
 ## How to cite
 
 ```bibtex
-@misc{pullagurla_lattice_coverings_7_10,
+@misc{pullagurla_exact_dn_plus_and_e8_barriers,
   author       = {Pullagurla, Aditya Reddy},
   title        = {New thinnest known lattice coverings in dimensions 8, 9, 10 and lattice packing–coverings in dimensions 7–10},
   year         = {2026},

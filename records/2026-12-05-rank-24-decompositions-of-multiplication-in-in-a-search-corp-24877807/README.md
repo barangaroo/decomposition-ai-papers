@@ -4,7 +4,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24877807.svg)](https://doi.org/10.5281/zenodo.24877807)
 
-- **Read:** [aes-r24-f4-structure.pdf](aes-r24-f4-structure.pdf) · [web page](https://decomposition.ai/papers/aes-r24-f4-structure/) · [Zenodo record](https://zenodo.org/records/24877807)
+- **Read:** [aes-r24-f4-structure.pdf](aes-r24-f4-structure.pdf) · [web page](https://decomposition.ai/papers/aes-scheme-decompilation/) · [Zenodo record](https://zenodo.org/records/24877807)
 - **Cite:** [doi:10.5281/zenodo.24877807](https://doi.org/10.5281/zenodo.24877807) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
 - **Keywords:** bilinear complexity, tensor rank, finite field multiplication, AES field, flip graph, subfield structure, semifield isotopy, computer-assisted
@@ -36,7 +36,7 @@ Byte-identical to Zenodo (MD5 checked).
 ## How to cite
 
 ```bibtex
-@misc{pullagurla_aes_r24_f4_structure,
+@misc{pullagurla_aes_scheme_decompilation,
   author       = {Pullagurla, Aditya Reddy},
   title        = {Rank-24 decompositions of multiplication in 𝔽₂₅₆ in a search corpus: all 322 factor through 𝔽₄ and reduce to 17 block structures},
   year         = {2026},

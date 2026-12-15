@@ -4,7 +4,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24571557.svg)](https://doi.org/10.5281/zenodo.24571557)
 
-- **Read:** [web page](https://decomposition.ai/papers/k6-ramsey-multiplicity-step-graphon/) · [Zenodo record](https://zenodo.org/records/24571557)
+- **Read:** [web page](https://decomposition.ai/papers/ramsey-k6-cayley-graphon/) · [Zenodo record](https://zenodo.org/records/24571557)
 - **Cite:** [doi:10.5281/zenodo.24571557](https://doi.org/10.5281/zenodo.24571557) (the Zenodo record is the version of record)
 
 ## Abstract
@@ -34,7 +34,7 @@ Byte-identical to Zenodo (MD5 checked).
 ## How to cite
 
 ```bibtex
-@misc{pullagurla_k6_ramsey_multiplicity_step_graphon,
+@misc{pullagurla_ramsey_k6_cayley_graphon,
   author       = {Pullagurla, Aditya Reddy},
   title        = {Certified S₄ × S₄ × S₂ Cayley step graphon for the Ramsey multiplicity of K₆: c₆ < 0.7411769017 · 2⁻¹⁴},
   year         = {2026},

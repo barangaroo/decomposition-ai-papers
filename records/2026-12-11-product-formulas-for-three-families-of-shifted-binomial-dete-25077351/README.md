@@ -4,7 +4,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25077351.svg)](https://doi.org/10.5281/zenodo.25077351)
 
-- **Read:** [kks-conjecture-13.pdf](kks-conjecture-13.pdf) · [web page](https://decomposition.ai/papers/kks-conjecture-13/) · [Zenodo record](https://zenodo.org/records/25077351)
+- **Read:** [kks-conjecture-13.pdf](kks-conjecture-13.pdf) · [web page](https://decomposition.ai/papers/kks-conjecture-13-shifted-binomial-determinants/) · [Zenodo record](https://zenodo.org/records/25077351)
 - **Cite:** [doi:10.5281/zenodo.25077351](https://doi.org/10.5281/zenodo.25077351) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
 - **Keywords:** determinant evaluations, binomial determinants, Koutschan–Krattenthaler–Schlosser determinants, Möbius transformations, generating functions, computer-assisted proof
@@ -33,7 +33,7 @@ Byte-identical to Zenodo (MD5 checked).
 ## How to cite
 
 ```bibtex
-@misc{pullagurla_kks_conjecture_13,
+@misc{pullagurla_kks_conjecture_13_shifted_binomial_determinants,
   author       = {Pullagurla, Aditya Reddy},
   title        = {Product formulas for three families of shifted binomial determinants: Conjecture 13 of Koutschan, Krattenthaler and Schlosser in the range n ≥ max(1, x) (computer-assisted)},
   year         = {2026},

@@ -4,7 +4,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25077353.svg)](https://doi.org/10.5281/zenodo.25077353)
 
-- **Read:** [kks-four-step-products.pdf](kks-four-step-products.pdf) · [web page](https://decomposition.ai/papers/kks-four-step-products/) · [Zenodo record](https://zenodo.org/records/25077353)
+- **Read:** [kks-four-step-products.pdf](kks-four-step-products.pdf) · [web page](https://decomposition.ai/papers/kks-four-step-determinant-products/) · [Zenodo record](https://zenodo.org/records/25077353)
 - **Cite:** [doi:10.5281/zenodo.25077353](https://doi.org/10.5281/zenodo.25077353) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
 - **Keywords:** determinant evaluations, binomial determinants, Koutschan–Krattenthaler–Schlosser determinants, octahedral group, harmonic polynomials, Krawtchouk polynomials, Gram determinants, computer-assisted proof
@@ -33,7 +33,7 @@ Byte-identical to Zenodo (MD5 checked).
 ## How to cite
 
 ```bibtex
-@misc{pullagurla_kks_four_step_products,
+@misc{pullagurla_kks_four_step_determinant_products,
   author       = {Pullagurla, Aditya Reddy},
   title        = {The four-step binomial determinant products (10.5)–(10.7) of Koutschan, Krattenthaler and Schlosser, by octahedral harmonics (computer-assisted)},
   year         = {2026},

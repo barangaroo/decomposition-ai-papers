@@ -4,7 +4,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24612507.svg)](https://doi.org/10.5281/zenodo.24612507)
 
-- **Read:** [x46-photonic-ame43-hypergraph-ghz.pdf](x46-photonic-ame43-hypergraph-ghz.pdf) · [web page](https://decomposition.ai/papers/photonic-ame43-pair-sources/) · [Zenodo record](https://zenodo.org/records/24612507)
+- **Read:** [x46-photonic-ame43-hypergraph-ghz.pdf](x46-photonic-ame43-hypergraph-ghz.pdf) · [web page](https://decomposition.ai/papers/x46-photonic-ame43-hypergraph-ghz/) · [Zenodo record](https://zenodo.org/records/24612507)
 - **Cite:** [doi:10.5281/zenodo.24612507](https://doi.org/10.5281/zenodo.24612507) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
 - **Keywords:** quantum optics, photonic quantum experiments, perfect matchings, absolutely maximally entangled states, AME(4,3), GHZ states, hypergraphs, rigid hypergraphs, border rank, Lean 4, computer-assisted proof, SAT, RUP
@@ -41,7 +41,7 @@ Byte-identical to Zenodo (MD5 checked).
 ## How to cite
 
 ```bibtex
-@misc{pullagurla_photonic_ame43_pair_sources,
+@misc{pullagurla_x46_photonic_ame43_hypergraph_ghz,
   author       = {Pullagurla, Aditya Reddy},
   title        = {Ancilla-free photonic pair sources cannot produce |AME(4,3)⟩, and complex weights do not raise the three-photon GHZ ceilings},
   year         = {2026},

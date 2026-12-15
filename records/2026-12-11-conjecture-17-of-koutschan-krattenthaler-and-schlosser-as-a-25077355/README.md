@@ -4,7 +4,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25077355.svg)](https://doi.org/10.5281/zenodo.25077355)
 
-- **Read:** [kks-conjecture-17.pdf](kks-conjecture-17.pdf) · [web page](https://decomposition.ai/papers/kks-conjecture-17/) · [Zenodo record](https://zenodo.org/records/25077355)
+- **Read:** [kks-conjecture-17.pdf](kks-conjecture-17.pdf) · [web page](https://decomposition.ai/papers/kks-conjecture-17-polynomial-recurrence/) · [Zenodo record](https://zenodo.org/records/25077355)
 - **Cite:** [doi:10.5281/zenodo.25077355](https://doi.org/10.5281/zenodo.25077355) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
 - **Keywords:** determinant evaluations, binomial determinants, Koutschan–Krattenthaler–Schlosser determinants, holonomic Ansatz, cofactor recurrences, computer-assisted proof
@@ -33,7 +33,7 @@ Byte-identical to Zenodo (MD5 checked).
 ## How to cite
 
 ```bibtex
-@misc{pullagurla_kks_conjecture_17,
+@misc{pullagurla_kks_conjecture_17_polynomial_recurrence,
   author       = {Pullagurla, Aditya Reddy},
   title        = {Conjecture 17 of Koutschan, Krattenthaler and Schlosser as a corollary of the proof of their Theorem 15: the recurrence for the polynomial factor in their Theorem 16 (computer-assisted)},
   year         = {2026},
