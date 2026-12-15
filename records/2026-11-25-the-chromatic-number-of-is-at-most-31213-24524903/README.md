@@ -1,20 +1,15 @@
 # The chromatic number of ℝ¹⁰ is at most 31213
 
-**DOI:** [10.5281/zenodo.24524903](https://doi.org/10.5281/zenodo.24524903)  
-**Zenodo record:** https://zenodo.org/records/24524903  
-**Authors:** Pullagurla, Aditya Reddy  
-**Published:** 2026-11-25  
-**Version:** v1  
-**License:** cc-by-4.0
+**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-11-25 · version v1 · CC-BY-4.0
 
-The Zenodo record is the version of record; cite the DOI. Files here are byte-identical copies (MD5 checked against Zenodo).
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24524903.svg)](https://doi.org/10.5281/zenodo.24524903)
 
-## Files
+- **Read:** [chi-R10-31213-paper.pdf](chi-R10-31213-paper.pdf) · [web page](https://decomposition.ai/papers/chi-r10-31213/) · [Zenodo record](https://zenodo.org/records/24524903)
+- **Cite:** [doi:10.5281/zenodo.24524903](https://doi.org/10.5281/zenodo.24524903) (the Zenodo record is the version of record)
+- [Unpacked archive contents](contents/)
+- **Keywords:** chromatic number, Hadwiger–Nelson problem, Euclidean space, lattice coloring, E8 lattice, computer-assisted proof
 
-- [chi-R10-31213-paper.pdf](chi-R10-31213-paper.pdf) (93,105 bytes, md5 `ae2539115ec8f6f52d4dbd558f3e5e39`)
-- [chi-R10-31213-certificate-and-verifier.zip](chi-R10-31213-certificate-and-verifier.zip) (145,628 bytes, md5 `4cc3d20b4dee4b40c3547922a1991870`)
-
-## Description
+## Abstract
 
 We give an explicit coloring of 10-dimensional Euclidean space with $31213 = 13 \cdot 7^4$ colors in which no two points at distance 1 receive the same color, proving $\chi(\mathbb{R}^{10}) \le 31213$. This improves the bound $\chi(\mathbb{R}^{10}) \le 45619 = 19 \cdot 7^4$ of Ivanov and Glushkova (arXiv:2609.20436, 2026).
 
@@ -27,3 +22,26 @@ Files:
 • chi-R10-31213-certificate-and-verifier.zip — exact certificates for both colorings and a verifier using only the Python standard library (verify/verify_fib.py; under a second); the output of a separately written exact verifier (highd_exact_verify.py) that agrees exactly; the certificate export script; the LaTeX source; and the original candidate files (data/committed/).
 
 The construction was found by an AI-assisted computer search; correctness rests only on the certificates, which can be checked independently. Code in the zip is MIT-licensed. Companion record: $\chi(\mathbb{R}^7) \le 832$, doi:10.5281/zenodo.24523816.
+
+## Files
+
+Byte-identical to Zenodo (MD5 checked).
+
+| File | Bytes | MD5 |
+|---|---|---|
+| [chi-R10-31213-paper.pdf](chi-R10-31213-paper.pdf) | 93,105 | `ae2539115ec8f6f52d4dbd558f3e5e39` |
+| [chi-R10-31213-certificate-and-verifier.zip](chi-R10-31213-certificate-and-verifier.zip) | 145,628 | `4cc3d20b4dee4b40c3547922a1991870` |
+
+## How to cite
+
+```bibtex
+@misc{pullagurla_chi_r10_31213,
+  author       = {Pullagurla, Aditya Reddy},
+  title        = {The chromatic number of ℝ¹⁰ is at most 31213},
+  year         = {2026},
+  publisher    = {Zenodo},
+  version      = {v1},
+  doi          = {10.5281/zenodo.24524903},
+  url          = {https://doi.org/10.5281/zenodo.24524903}
+}
+```

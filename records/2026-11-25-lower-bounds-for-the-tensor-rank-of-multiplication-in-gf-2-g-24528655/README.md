@@ -1,20 +1,15 @@
 # Lower bounds for the tensor rank of multiplication in GF(2⁸), GF(3⁶) and GF(4⁶)
 
-**DOI:** [10.5281/zenodo.24528655](https://doi.org/10.5281/zenodo.24528655)  
-**Zenodo record:** https://zenodo.org/records/24528655  
-**Authors:** Pullagurla, Aditya Reddy  
-**Published:** 2026-11-25  
-**Version:** v1  
-**License:** cc-by-4.0
+**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-11-25 · version v1 · CC-BY-4.0
 
-The Zenodo record is the version of record; cite the DOI. Files here are byte-identical copies (MD5 checked against Zenodo).
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24528655.svg)](https://doi.org/10.5281/zenodo.24528655)
 
-## Files
+- **Read:** [finite-field-rank-lower-bounds-paper.pdf](finite-field-rank-lower-bounds-paper.pdf) · [web page](https://decomposition.ai/papers/finite-field-rank-lower-bounds/) · [Zenodo record](https://zenodo.org/records/24528655)
+- **Cite:** [doi:10.5281/zenodo.24528655](https://doi.org/10.5281/zenodo.24528655) (the Zenodo record is the version of record)
+- [Unpacked archive contents](contents/)
+- **Keywords:** bilinear complexity, tensor rank, finite field multiplication, AES, linear codes, Golay code, semifields
 
-- [finite-field-rank-lower-bounds-paper.pdf](finite-field-rank-lower-bounds-paper.pdf) (102,047 bytes, md5 `20b1cd87545a277b2c5f766d56d2c5fb`)
-- [finite-field-rank-lower-bounds-verifiers.zip](finite-field-rank-lower-bounds-verifiers.zip) (140,032 bytes, md5 `67788bbe7e67e1216a9f5a5843f987d4`)
-
-## Description
+## Abstract
 
 We prove that every $8$-dimensional division algebra over $\mathbb{F}_2$, in particular the field $\mathbb{F}_{2^8}$ used in AES, has tensor rank (bilinear complexity) at least $21$ over $\mathbb{F}_2$, improving the lower bound $20$; the rank of $\mathbb{F}_{2^8}$ now lies in $[21,24]$. The proof is short and computer-free.
 
@@ -29,3 +24,26 @@ Files:
 • finite-field-rank-lower-bounds-verifiers.zip — two independently written sets of exact verifiers (Python standard library; one C++ program), their outputs, and the LaTeX source. See README.md.
 
 The proofs were found and the code was written with substantial AI assistance; correctness rests on the arguments in the paper and the exact checks. Code in the zip is MIT-licensed.
+
+## Files
+
+Byte-identical to Zenodo (MD5 checked).
+
+| File | Bytes | MD5 |
+|---|---|---|
+| [finite-field-rank-lower-bounds-paper.pdf](finite-field-rank-lower-bounds-paper.pdf) | 102,047 | `20b1cd87545a277b2c5f766d56d2c5fb` |
+| [finite-field-rank-lower-bounds-verifiers.zip](finite-field-rank-lower-bounds-verifiers.zip) | 140,032 | `67788bbe7e67e1216a9f5a5843f987d4` |
+
+## How to cite
+
+```bibtex
+@misc{pullagurla_finite_field_rank_lower_bounds,
+  author       = {Pullagurla, Aditya Reddy},
+  title        = {Lower bounds for the tensor rank of multiplication in GF(2⁸), GF(3⁶) and GF(4⁶)},
+  year         = {2026},
+  publisher    = {Zenodo},
+  version      = {v1},
+  doi          = {10.5281/zenodo.24528655},
+  url          = {https://doi.org/10.5281/zenodo.24528655}
+}
+```
