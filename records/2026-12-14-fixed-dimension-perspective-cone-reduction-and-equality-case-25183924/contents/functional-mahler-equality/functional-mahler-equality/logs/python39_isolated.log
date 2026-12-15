@@ -1,0 +1,53 @@
+# /usr/bin/python3 -B -I verify.py (Python 3.9.6)
+[1] Exact rational extremizer cone & slice simplex verified for n = 1..10
+[2] Exact rational affine-extremizer & barycenter checks verified (6 cases)
+[3] Exact rational 2D polygon polar-volume recomputations verified (5 cases):
+    - 1D extremizer (triangle): 3 verts, |K|=1/2, |K^o|=27/2, (4/27)|K||K^o|=1
+    - 1D shifted extremizer a=-1/2 (triangle): 3 verts, |K|=1/8, |K^o|=54, (4/27)|K||K^o|=1
+    - 1D |x| (triangle): 3 verts, |K|=1, |K^o|=27/4, (4/27)|K||K^o|=1
+    - 1D asymmetric V (non-centered triangle): 3 verts, |K|=3/4, |K^o|=81/8, (4/27)|K||K^o|=9/8
+    - 1D (|x|-1)_+ (4-vertex trapezoid, exact rational): 4 verts, |K|=3/4, |K^o|=27/2, (4/27)|K||K^o|=3/2
+[4] Exact rational 3D non-simplicial square-pyramid cone verified: M/e^3 = 32/27
+[5] High-precision 3-step inequality chain verified (19 cases, n=1..4):
+    - n=1 1D extremizer               : s=1.00000 | 1 <= 1.000000 <= 1.000000 <= 1.000000
+    - n=1 1D extremizer + 10 (p=-9)   : s=1.00000 | 1 <= 1.000000 <= 1.000000 <= 1.000000
+    - n=1 1D extremizer - 10 (q=-10)  : s=1.00000 | 1 <= 1.000000 <= 1.000000 <= 1.000000
+    - n=1 1D shifted a=-0.5           : s=0.50000 | 1 <= 1.000000 <= 1.000000 <= 1.213061
+    - n=1 1D shifted a=1.0            : s=2.00000 | 1 <= 1.000000 <= 1.000000 <= 1.359141
+    - n=1 1D Gaussian x^2/2           : s=1.00000 | 1 <= 1.462164 <= 2.311455 <= 2.311455
+    - n=1 1D Gaussian + 5 (p=-4.5)    : s=1.00000 | 1 <= 1.462164 <= 2.311455 <= 2.311455
+    - n=1 1D |x|                      : s=1.00000 | 1 <= 1.000000 <= 1.471518 <= 1.471518
+    - n=1 1D (|x|-1)_+                : s=1.08198 | 1 <= 1.179229 <= 1.854434 <= 1.860353
+    - n=1 1D perturbed x + 0.05x^2    : s=1.20220 | 1 <= 1.175360 <= 1.360214 <= 1.384985
+    - n=1 1D e^x - x                  : s=0.96993 | 1 <= 1.625575 <= 2.353273 <= 2.354359
+    - n=2 2D extremizer               : s=2.00000 | 1 <= 1.000000 <= 1.000000 <= 1.000000
+    - n=2 2D simplex norm h_Delta2    : s=2.00000 | 1 <= 1.000000 <= 1.827026 <= 1.827026
+    - n=2 2D Euclidean norm |x|_2     : s=2.00000 | 1 <= 1.462164 <= 2.671411 <= 2.671411
+    - n=3 3D extremizer               : s=3.00000 | 1 <= 1.000000 <= 1.000000 <= 1.000000
+    - n=3 3D square-pyramid cone exp  : s=3.00000 | 1 <= 1.185185 <= 1.185185 <= 1.185185
+    - n=3 3D Lorentz cone exp         : s=3.00000 | 1 <= 1.462164 <= 1.462164 <= 1.462164
+    - n=4 4D extremizer               : s=4.00000 | 1 <= 1.000000 <= 1.000000 <= 1.000000
+    - n=4 4D simplex norm h_Delta4    : s=4.00000 | 1 <= 1.000000 <= 2.384849 <= 2.384849
+ALL VERIFICATION CHECKS SUCCEEDED in 0.896s
+real 0.97
+user 0.95
+sys 0.01
+# /usr/bin/python3 -B -I stress.py (Python 3.9.6)
+[1] Independent recomputations (Gram volumes, degree counts) & shifted-extremizer Santaló check succeeded
+[1D] Independent non-polyhedral geometric slice-identity checks (2 cases):
+    - e^x - x               :  483-gon (4/27)|K||K^o|=1.625509 vs direct quadrature=1.625574
+    - x^2/2 + x on [-1,inf) : 2821-gon (4/27)|K||K^o|=1.348751 vs direct quadrature=1.348760
+[2] Boundary & excluded cases (non-convex counterexample, shift divergence, k-gons, local perturbations) succeeded
+[3] Live mutation tests: 7/7 corruptions rejected:
+    - REJECTED: M1: corrupted ray breaks V^T R = I
+    - REJECTED: M2: wrong homogeneity exponent rejected
+    - REJECTED: M3: shifted extremizer fails M = e^n
+    - REJECTED: M4: dropped vertex from trapezoid rejected
+    - REJECTED: M5: non-interior origin polygon rejected
+    - REJECTED: M6: multi-facet epigraph fails degree-1 check
+    - REJECTED: M7: corrupted Mahler constant rejected
+[4] Python -O refusal verified for both verify.py and stress.py
+ALL STRESS AND MUTATION CHECKS SUCCEEDED in 0.221s
+real 0.31
+user 0.27
+sys 0.02

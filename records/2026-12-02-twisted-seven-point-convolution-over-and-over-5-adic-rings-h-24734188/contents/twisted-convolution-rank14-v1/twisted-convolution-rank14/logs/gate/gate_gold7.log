@@ -1,0 +1,11 @@
+1. normal basis from beta=9 mod z^7+z+1: OK
+2. one_layer: 11 AND gates; conventions matching x^5 on all 128 inputs: [(False, False)]
+2. frobenius_cyclic: 14 AND gates; conventions matching x^5 on all 128 inputs: [(False, False)]
+3. 14-gate circuit: gate set closed under rotation (two 7-cycles), output masks rotate: OK
+4. x^5: all 127 components have Walsh |values| in {0,16} (almost bent), polar rank 6: OK
+5. r<=10 excluded by Hamming bound and by exhaustive systematic [10,7,3] search; r=11 Hamming-feasible: OK
+6. 2667 planes, none rotation-invariant -> every plane orbit has size 7 (381 orbits): OK
+7. outside targets 16256, all with 21 triples; with a nonzero pair: 8001, without: 8255
+   -> cut values 3*21-1=62 on 8001 targets and 63 on 8255 (given the cited cut formula)
+8. valid unordered orbit pairs (x^3, x^5, x^9): 215 268 239
+ALL GOLD7 GATE CHECKS PASSED

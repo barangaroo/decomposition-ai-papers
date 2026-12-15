@@ -1,0 +1,26 @@
+# cd ../verify && python3 -I stress.py  (fresh unzip, 2026-12-13T14:49Z, arm64)
+=== S1: Recomputation Checks ===
+  [OK] Naive vs O(1)-piece progression Gaussian sum agreed on 2915 (d,j,t) triples at Q=512.
+  [OK] totientFoldNat on zero-padded P(max(d,2)) matched literal coprime counts for all d = 1..200.
+  [OK] Exact rational 3-mode bounds and algebraic identity verified across all 94 reduced (n',r,j) triples at n' in {2,3,4}.
+  [OK] Fraction IE-doubling vs closed-form equalization verified across all 56 orders for n' in {2,3,4,5}.
+  [OK] Exact IsOrder(a, d) certificate verified on S_4 across 128 (a, d) pairs (incl. d=0,1,multiples).
+  [OK] Closed-form ||A_Q|odd x>||^2 = (2Q^2 + 16)/(3Q^2) verified for Q in {4,8,16,32,64,128}.
+  [OK] Fixed-schedule Corollary 2 verified on trivial group and Z_8xZ_4xZ_9xZ_7 (|G|=2016, 48 fixed slots).
+  S1 verified: 3407 recomputation assertions.
+
+=== S2: Boundary & Excluded Cases ===
+  [OK] Verified n >= 1 guard (2 < 2^{n'}) and necessity of n' = n + 1 for r = 2^n.
+  [OK] Verified telescoping + exact rational s(r) > 1/2 across all 9 primorials p_1#..p_9#=223092870.
+  [OK] Confirmed unguarded d=0 and d=1 both leak Bennett garbage when guard d'=max(d,2) is omitted.
+  [OK] Trapped S_4 3-pass domain-invariance verified across b in {1,2,3,6} (78 sequences, b=1 uses 2 queries).
+  S2 verified: 100 boundary and excluded-case assertions.
+
+=== S3: Adversarial Mutation Suite (14/14 Must Be Rejected) ===
+  [OK] Rejected 14/14 adversarial mutations (5 equalization + 3 oracle-trap + 6 certificate/threshold/trial).
+  S3 verified: 14/14 mutations rejected.
+
+all stress checks completed with 0 failures (recomputation=3407, boundaries=100, mutations_rejected=14/14)
+real 20.22
+user 20.09
+sys 0.10

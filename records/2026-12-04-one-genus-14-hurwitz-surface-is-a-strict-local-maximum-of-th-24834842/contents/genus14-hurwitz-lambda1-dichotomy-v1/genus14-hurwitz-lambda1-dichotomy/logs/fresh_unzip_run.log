@@ -1,0 +1,142 @@
+=== 1. Build the integer-only C99 certifier ===
+=== 2. Static checks: no floating-point types or libm in the C certifier ===
+source scan: 0 matches for float|double|math.h|fenv.h
+symbol scan: 0 libm symbols
+=== 3. Main verifier (inputs of Theorems 1-5) + 12 mutation tests ===
+==========================================================================
+FIRST HURWITZ TRIPLET DICHOTOMY AT GENUS 14 (78D TEICHMULLER SPACE T_14)
+Rigorous SymPy + mpmath.iv (dps=35) + Pure-Integer __int128 C99 Verifier
+==========================================================================
+  [PASS] C99 source has 0 float/double/math.h tokens; clang -Werror clean; 0 libm symbols.
+
+=== THEOREM 1: EXACT ARITHMETIC, SYSTOLES, CLOSED-FORM REPS, CG & GEOMETRY ===
+  [PASS] Thm 1A (Hurwitz O_H, mod-p_r M_2(F_13), BFS & systoles): 64-assoc, Sylvester minors, SL_2(2184)/PGL(2184)/PSL(1092) BFS, torsion-free box [8, 17, 9]; X1 min trace 3+14eta+7eta^2 -> ell_sys >= 6.887905 (r_inj >= 3.443952); X3 min trace 3+11eta+5eta^2 -> ell_sys >= 6.393315 (r_inj >= 3.196657).
+  [PASS] Thm 1B (Closed-form reps & Eichler): 15 PGL & 9 PSL irreps exact (FS=+1, <1e-22); X1 T_14 = 53D 1st-order + 25D 2nd-order; X3 Sym^2_0(7_a-) = 13+ + 14_1+ (27D iso), 12_3+ x 7_a- = 7 mult-free channels (all orth to 1+, 7_a-).
+  [PASS] Thm 1C (Exact Bruhat CG tensors in mpmath.iv): 4+13 (X1) and 2+7 (X3) certified G-invariant (<1e-22); exact 84x84 Parseval completeness sum_e C_e C_e^T = I_84 PASS.
+  [PASS] Thm 1D (SymPy Brioschi curvature): K(g_tilde_t) = -(1 - t^2 |mu|^2)^{-1} EXACT.
+  [PASS] Thm 1E (7-gon 1-ring & 1+/- bounds): d_ring2 >= 1.732202 > 1.573034 >= 2*R_out; lam(1+) >= 2.165211, lam(1-) >= 119.8836.
+  [PASS] D_7 exact projection & 2^56 C99 input written (10.26s).
+
+=== PURE-INTEGER C99 CORE COMPLETE (80.02s, 14060 L_+ Jet3 boxes, 36x36 Jet2 quad) ===
+  [PASS] Independent Python mpmath.iv cross-check: 24/24 sample integrands overlap & agree (<1e-10)!
+  Phase A: max_tau0 <= 0.0912982 < 0.10, min_tau_other >= 0.1786578 > 0.14
+           sum|grad0 chi| <= 22.1074, sum|lap0 chi| <= 783.5408, sum|gradE chi| <= 46.0857, sum||D2E chi|| <= 3384.3761
+
+=== THEOREM 2A / 3A / 4 (SURFACE 1: X_14^(1), eta=7, PGL_2(F_13), 78D T_14) ===
+  X1 eig 12_c1  (d=12): lam in [0.9097659, 0.9106417], eps <= 4.3785e-4, beta <= 0.910259
+  X1 eig 12_c5  (d=12): lam in [1.5881614, 1.5895716], eps <= 7.0509e-4, beta <= 1.588998
+  X1 eig 14_k2  (d=14): lam in [3.1534160, 3.1567510], eps <= 1.6675e-3, beta <= 3.155545
+  X1 eig 12_c3  (d=12): lam in [3.7850795, 3.7887616], eps <= 1.8411e-3, beta <= 3.787495
+  X1 eig 14_k3  (d=14): lam in [4.1993585, 4.2029001], eps <= 1.7708e-3, beta <= 4.201801
+  X1 eig 13-    (d=13): lam in [6.4819213, 6.4883011], eps <= 3.1899e-3, beta <= 6.486955
+  X1 eig 14_k1  (d=14): lam in [7.8317292, 7.8448165], eps <= 6.5437e-3, beta <= 7.841264
+  X1 eig 14_k4  (d=14): lam in [7.8414610, 7.8546965], eps <= 6.6178e-3, beta <= 7.851153
+  [PASS] Thm 2A (X1 heat trace @ t=1.20): Z_ub <= 7.459439, rem <= 0.654563 -> lam_other(d>=12) >= 2.42391, lam_other(all) >= 2.16521 > lam_2 >= 1.588161 > lam_1!
+         Exact m_1(X1) = 12 (12_c1), lam_1 in [0.9097659, 0.9106417], d_gap >= 0.677957.
+         X1 eigenfunction bounds: Delta_0 <= 9.1344e-4, Delta_1 <= 8.2405e-4
+  X1 QD  13-    (d=13): ||mu - mu0||_inf <= 3.1757e-5, ||mu||_inf <= 0.284415
+  X1 QD  14_k2  (d=14): ||mu - mu0||_inf <= 3.3789e-5, ||mu||_inf <= 0.294502
+  X1 QD  14_k4  (d=14): ||mu - mu0||_inf <= 3.3789e-5, ||mu||_inf <= 0.294502
+  X1 QD  12_c5  (d=12): ||mu - mu0||_inf <= 3.0687e-5, ||mu||_inf <= 0.272491
+  X1 QD  13+    (d=13): ||mu - mu0||_inf <= 3.1757e-5, ||mu||_inf <= 0.284415
+  X1 QD  12_c2  (d=12): ||mu - mu0||_inf <= 3.0687e-5, ||mu||_inf <= 0.272491
+  [Theorem 4A] X1 53D first-order conical splitting constants:
+    13-   : |c_AB| in [0.1411140, 0.1597838]  (E_ent <= 9.5226e-4)
+    14_k2 : |c_AB| in [0.1486923, 0.1567635]  (E_ent <= 9.8768e-4)
+    14_k4 : |c_AB| in [0.2637229, 0.2720902]  (E_ent <= 9.8768e-4)
+    12_c5 : |c_AB| in [0.0661436, 0.0743543]  (E_ent <= 9.1281e-4)
+  [PASS] Thm 4A: 53D linear cone lambda_min(M(v)) <= -0.0057570 ||v||_2 < 0!
+  [Theorem 4B] X1 25D second-order parabolic traces:
+    13+   : T1 <= +0.0111672, |T2| <= 1.2368e-5, Tres <= -0.0117872 ==> tau <= -0.0006077 < 0!
+    12_c2 : T1 <= +0.0111669, |T2| <= 1.2304e-5, Tres <= -0.0119058 ==> tau <= -0.0007267 < 0!
+  [PASS] Thm 4 (X_14^(1)): first-order cone on Q1 and negative second-order traces on Q2 certified.
+
+=== THEOREM 2B / 3B / 5 (SURFACE 3: X_14^(3), eta=10, PSL_2(F_13) x C_2, 78D T_14) ===
+  X3 eig 7_a-   (d= 7): lam in [0.7467653, 0.7473788], eps <= 3.0668e-4, beta <= 0.747111
+  X3 eig 14_1+  (d=14): lam in [1.4164534, 1.4178661], eps <= 7.0630e-4, beta <= 1.417275
+  [PASS] Thm 2B (X3 heat trace @ t=1.15): Z_ub <= 7.994112, rem <= 1.288936 -> lam_other(d>=7) >= 1.47138, lam_other(all) >= 1.47138 > lam_2 >= 1.416453 > lam_1!
+         Exact m_1(X3) = 7 (7_a-), lam_1 in [0.7467653, 0.7473788], d_gap >= 0.669381, d_gap(PDE channels) >= 0.724006.
+         X3 eigenfunction bounds: Delta_0 <= 6.4802e-4, Delta_1 <= 5.5246e-4 (proj_H1 <= 5.4527e-4)
+  X3 QD  13+    (d=13): ||mu - mu0||_inf <= 3.0418e-5, ||mu||_inf <= 0.285348
+  X3 QD  14_1+  (d=14): ||mu - mu0||_inf <= 3.2147e-5, ||mu||_inf <= 0.294700
+  X3 QD  12_3+  (d=12): ||mu - mu0||_inf <= 3.0686e-5, ||mu||_inf <= 0.272125
+  [Theorem 5A] X3 27D first-order isomorphism constants:
+    13+   : |c_AB| in [0.1662211, 0.1731268] > 0
+    14_1+ : |c_AB| in [0.0520052, 0.0548402] > 0
+  [PASS] Thm 5A: M: Q_1st (13+ + 14_1+) -> Sym^2_0(7_a-) is a certified 27D linear isomorphism!
+  [Theorem 5B] X3 7-channel multiplicity-free complementary variational PDE bounds:
+    ch 7_b-  (d= 7): -<f0,psi0>/84 = -0.0007153, ||r_loc||_inf <= 1.6288e-4, ||D_psi||_inf <= 9.8565e-9, r_ch_L2 <= 2.7506e-3
+    ch 13-   (d=13): -<f0,psi0>/84 = -0.0000343, ||r_loc||_inf <= 3.9288e-4, ||D_psi||_inf <= 1.3433e-8, r_ch_L2 <= 5.3278e-3
+    ch 14_1- (d=14): -<f0,psi0>/84 = -0.0000065, ||r_loc||_inf <= 1.9276e-4, ||D_psi||_inf <= 1.3940e-8, r_ch_L2 <= 2.9198e-3
+    ch 14_2- (d=14): -<f0,psi0>/84 = -0.0011146, ||r_loc||_inf <= 2.0066e-4, ||D_psi||_inf <= 1.3940e-8, r_ch_L2 <= 3.3127e-3
+    ch 12_1- (d=12): -<f0,psi0>/84 = -0.0009236, ||r_loc||_inf <= 1.9578e-4, ||D_psi||_inf <= 1.2906e-8, r_ch_L2 <= 3.3289e-3
+    ch 12_2- (d=12): -<f0,psi0>/84 = -0.0042320, ||r_loc||_inf <= 1.9848e-4, ||D_psi||_inf <= 1.2906e-8, r_ch_L2 <= 3.4486e-3
+    ch 12_3- (d=12): -<f0,psi0>/84 = -0.0001900, ||r_loc||_inf <= 1.7334e-4, ||D_psi||_inf <= 1.2906e-8, r_ch_L2 <= 2.6930e-3
+  Complementary variational error budget (divided by 84):
+    main <f0,psi0>/84       <= 0.0072160
+    f_glue*psi + f0*dpsi/84 <= 8.1524e-5
+    2|r_pert(psi)|/84       <= 1.9824e-5
+    |<r_PDE,psi>|/84        <= 2.2038e-4
+    ||r||^2_{A^-1}/84       <= 2.2081e-5
+  ==> X3 T1 >= +0.0091310, |T2| <= 7.9640e-6, Tres >= -0.0075598
+  ==> X3 CERTIFIED tau(12_3+) >= +0.0015633 > 0!!
+  [PASS] Thm 5 (X_14^(3)): first-order isomorphism on Q_1st and positive second-order trace on 12_3+ certified.
+
+=== RUNNING 12 TARGETED NON-VACUOUS ADVERSARIAL MUTATION TESTS ===
+  [CAUGHT] 01_D7_X1_phi1_corrupt          -> AssertionError: D7 equivariance assertion
+  [CAUGHT] 02_D7_X1_Q13m_corrupt          -> AssertionError: D7 equivariance assertion
+  [CAUGHT] 03_D7_X3_pde_7bm_corrupt       -> AssertionError: D7 equivariance assertion
+  [CAUGHT] 04_C99_Py_crosscheck_corrupt   -> AssertionError: Disjoint sample (9,9)[5]: C=[0.03638955193464928072888397991846431978047, 0.036389551
+  [CAUGHT] 05_Thm2A_X1_shrink_rinj        -> AssertionError: theorem assertion
+  [CAUGHT] 06_Thm2A_X1_inflate_D_phi1     -> AssertionError: theorem assertion
+  [CAUGHT] 07_Thm4A_X1_zero_cAB_12c5      -> AssertionError: X1 1st-order 12_c5 not bounded away from 0: [0.0, 0.004069801336795444557945113150174
+  [CAUGHT] 08_Thm4B_X1_zero_gamma_13p     -> AssertionError: X1 tau(13+) not strictly negative: [0.01117949826636610088619818638884720300187, 0.01
+  [CAUGHT] 09_Thm4B_X1_flip_gamma_12c2    -> AssertionError: X1 tau(12_c2) not strictly negative: [0.04778057491280656237187683348740001468156, 0.
+  [CAUGHT] 10_Thm2B_X3_shrink_rinj        -> AssertionError: theorem assertion
+  [CAUGHT] 11_Thm5A_X3_zero_iso_141p      -> AssertionError: X3 1st-order 14_1+ not nonzero: [0.0, 0.00140244128961130276164016571549641196125]
+  [CAUGHT] 12_Thm5B_X3_inflate_pde_res    -> AssertionError: X3 tau(12_3+) not strictly positive: [-0.0004592227799402623743649713360293813085957,
+  [PASS] 12/12 targeted non-vacuous adversarial mutations REJECTED!
+
+ALL THEOREMS (1-5) + CROSS-CHECKS + MUTATIONS VERIFIED IN 170.48s!
+main verifier wall time: 171 s
+=== 4. Second, independently written checker (algebra, systoles, group theory, 1+/- bounds, heat trace) ===
+=== PART 1: SYMBOLIC O_H, MOD-p_r ISO, TORSION-FREENESS & SYSTOLES ===
+  [OK] O_H associativity (64 triples), S^2=T_7^7=(ST_7)^3=-I, nrd=1, Sylvester minors = (4, 4 - 4*eta, 4*eta**2 - 8*eta + 4).
+  [OK] r= 7 (xi=3 mod 13): O_H / p_r O_H ~= M_2(F_13) (rank 4, 16/16 products exact), <S,T_7> = SL_2(F_13) (|G|=2184).
+  [OK] r= 8 (xi=6 mod 13): O_H / p_r O_H ~= M_2(F_13) (rank 4, 16/16 products exact), <S,T_7> = SL_2(F_13) (|G|=2184).
+  [OK] r=10 (xi=5 mod 13): O_H / p_r O_H ~= M_2(F_13) (rank 4, 16/16 products exact), <S,T_7> = SL_2(F_13) (|G|=2184).
+  [OK] Exact inverse-Vandermonde box bounds for |t1|<=35, |t2|,|t3|<=2: |a|<=7, |b|<=16, |c|<=8.
+  [OK] Unique Hensel lifts of roots mod 169 (Z[eta]/p_r^2 ~= Z/169Z): {7: 163, 8: 34, 10: 140}
+  [OK] r= 7: 0 non-central elliptic/parabolic elements (TORSION-FREE PROVED!); min trace = -3+-14*eta+-7*eta^2 -> ell_sys in [[6.887905935453075441848989545136061381093872739781117389, 6.887905935453075441848989545136061381093872739781117389], [6.887905935453075441848989545136061381093872739781160154, 6.887905935453075441848989545136061381093872739781160154]]
+  [OK] r= 8: 0 non-central elliptic/parabolic elements (TORSION-FREE PROVED!); min trace = -3+-8*eta+-4*eta^2 -> ell_sys in [[5.903919373245493235870562467259481183794748062669533773, 5.903919373245493235870562467259481183794748062669533773], [5.903919373245493235870562467259481183794748062669565846, 5.903919373245493235870562467259481183794748062669565846]]
+  [OK] r=10: 0 non-central elliptic/parabolic elements (TORSION-FREE PROVED!); min trace = -3+-11*eta+-5*eta^2 -> ell_sys in [[6.393315042351152367335755305088767300639944189554103425, 6.393315042351152367335755305088767300639944189554103425], [6.393315042351152367335755305088767300639944189554135498, 6.393315042351152367335755305088767300639944189554135498]]
+
+=== PART 2: INDEPENDENT PGL_2(F_13)/PSL_2(F_13), GENS & EICHLER ===
+  [OK] X1 (r=7): (2,3,7) relations exact, tr^2/det(r2*r1)=9==r+2 mod 13, <r1,r2,r3> has size 2184, <r1r3, r2r1> = PSL_2(F_13) (size 1092).
+  [OK] X3 (r=10): (2,3,7) relations exact, tr^2/det(r2*r1)=12==r+2 mod 13, <r1,r2,r3> has size 1092, <r1r3, r2r1> = PSL_2(F_13) (size 1092).
+  [OK] Independent Atiyah-Bott / Eichler trace check on PSL_2(F_13): 78 + 546 + 0 - 624 = 0 EXACT!
+  [OK] Exact Eichler decomposition of 78D T_X14 over PSL_2(F_13): {'13': 2, '14_1': 2, '12_1': 2}
+  [OK] Exact Sym^2_0(7_a) over PSL_2(F_13): {'13': 1, '14_1': 1} (dim 27)
+  [OK] Exact 12_k x 7_a over PSL_2(F_13): {'7_b': 1, '13': 1, '14_1': 1, '14_2': 1, '12_1': 1, '12_2': 1, '12_3': 1} (dim 84, 7 mult-free channels, NO 1 or 7_a!)
+  [OK] Exact Sym^2_0(12_1) over PSL_2(F_13): {'13': 1, '14_1': 2, '12_1': 1, '12_2': 1, '12_3': 1} (dim 77)
+
+=== PART 3: CURVATURE, 1-RING, 1+/- BOUNDS & HEAT TRACE (dps=50) ===
+  [OK] SymPy Brioschi curvature identity K(g_tilde_t) = 16/(a0**2*t**2 + b0**2*t**2 - 16) == -(1 - t^2 |mu|^2)^(-1) EXACT.
+  [OK] 1-ring isolation: d_ring2 >= [1.807599781848086495603451386014116116767098723944134105, 1.807599781848086495603451386014116116767098723944134105] > [1.573033025360011103074896903560790172234908807382952625, 1.573033025360011103074896903560790172234908807382952625] >= 2*R_out.
+  [OK] Elementary triangle bounds: lam(1+) >= [2.165211258549476673465224229608668438011577310357397147, 2.165211258549476673465224229608668438011577310357397147], lam(1-) >= [118.3462441608154035514555564259355114486815285307766531, 118.3462441608154035514555564259355114486815285307766531] (Fermi) / [119.8836371813890842637178015546631335797389368700206491, 119.8836371813890842637178015546631335797389368700206491] (Euclidean Wirtinger).
+  [OK] Independent heat trace (dps=50): Z_X1(1.20) <= [7.452761783448745314759940827512588136514662222295142192, 7.452761783448745314759940827512588136514662222295142192], Z_X3(1.15) <= [7.986566833496963740984606417337010443967057155515393538, 7.986566833496963740984606417337010443967057155515393538].
+
+=== PART 4: CERTIFICATE INSPECTION ===
+  [OK] X1 res_channels verified disjoint from 12_c1 and duplicate-free: {'13+': ['12_c5', '14_k2', '12_c3', '14_k3', '13-', '14_k1', '14_k4'], '12_c2': ['12_c5', '14_k2', '14_k3', '13-', '14_k1', '14_k4']}
+  [OK] X3 pde_channels (7): ['7_b-', '13-', '14_1-', '14_2-', '12_1-', '12_2-', '12_3-']
+
+ALL INDEPENDENT CLEAN-ROOM CHECKS COMPLETED.
+second checker wall time: 1 s
+=== 5. SHA-256 of verified inputs ===
+86382314a73f8ef76f82260527caecdfe213e4c5aef466fa9fe3107011c53fc0  verify/certify_hurwitz14_core.c
+d19177f95c4005122448668b529efa6ea4dd692d713195aba2024138d06b6935  verify/hurwitz14_reps.py
+4d78da593b77a86ebf80c0ab71f78d7dcc12dc96d2b46c7afe24aef8546b3025  verify/verify_hurwitz14_dichotomy.py
+da60c3139c83c33ccba7d76dded3eaa78cecdb14e955b613f88b2b5becd8e4b9  verify/cleanroom/cleanroom_hurwitz14.py
+c3bc97f5523d43d9ad4f39bd0b3662adec4f60461e9191c240fe955d4f8ae937  data/hurwitz14_certificates.json
+ALL STEPS EXITED 0
+exit=0 total_wall=174 s

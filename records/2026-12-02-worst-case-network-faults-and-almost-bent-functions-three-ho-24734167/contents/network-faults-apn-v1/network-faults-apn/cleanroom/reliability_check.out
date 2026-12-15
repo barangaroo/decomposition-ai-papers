@@ -1,0 +1,26 @@
+{"physical_n3_3": {"tests": 112, "mismatches": 0, "max_component_vertices": 6}}
+{"physical_n3_inv": {"tests": 112, "mismatches": 0, "max_component_vertices": 6}}
+{"physical_n5_3": {"tests": 1984, "mismatches": 0, "max_component_vertices": 6}}
+{"physical_n5_inv": {"tests": 1984, "mismatches": 0, "max_component_vertices": 6}}
+{"n": 3, "cubic": 0.26953125, "inverse": 0.26953125, "ratio": 1.0}
+{"n": 5, "cubic": 0.0016681412234902382, "inverse": 0.0050230307097081095, "ratio": 3.011154354904355}
+{"n": 7, "cubic": 2.54987302260083e-12, "inverse": 1.5039375726121555e-11, "ratio": 5.898088098042478}
+{"n": 7, "EX_f_half": 8.489110703185735e-05, "union_bound_prob": 0.9999151088929682}
+{"n": 7, "EX_c0": 24.34590264022428}
+{"n": 9, "EX_c0": 21.567759559509913}
+{"n": 11, "EX_c0": 12.86334087350223}
+{"n": 15, "EX_c0": 4.232310881150043}
+{"n": 31, "EX_c0": 1.5900178472854287}
+Traceback (most recent call last):
+  File "<gate>/cleanroom/reliability_check.py", line 121, in <module>
+    print(json.dumps(dict(n=n, EX_c0=EX_AB(n))), flush=True)
+  File "<gate>/cleanroom/reliability_check.py", line 117, in EX_AB
+    return math.exp(2 * math.log(q) - math.log(2) + 2 * math.log(v) + log_sum)
+OverflowError: math range error
+{"n": 7, "EX_c0_stable": 24.34590264022441}
+{"n": 15, "EX_c0_stable": 4.232310881161275}
+{"n": 31, "EX_c0_stable": 1.5900183706393438}
+{"n": 63, "EX_c0_stable": 1.5432429602600615}
+{"n": 127, "EX_c0_stable": 1.5254327492671367}
+{"n": 255, "EX_c0_stable": 1.5146384060076452}
+{"n": 1023, "EX_c0_stable": NaN}

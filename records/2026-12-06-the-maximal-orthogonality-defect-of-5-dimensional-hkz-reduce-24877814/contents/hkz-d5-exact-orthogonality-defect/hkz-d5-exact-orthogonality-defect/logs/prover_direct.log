@@ -1,0 +1,26 @@
+# date: 2026-12-04T01:30:56Z
+# host: Apple M5 Max, 18 cores; Apple clang version 21.0.0 (clang-2100.4.1.1); Python 3.9.6
+# run in a fresh folder <fresh>/hkz-d5-exact-orthogonality-defect unzipped from the package
+# command: <fresh>/build/prove --threads 18 --local-amp --prove 328125/32768
+C++20 Exact Zero-Float 9D->13D Hierarchical B&B Prover for D_5
+Config: Q = 15 * 2^18 (3932160), P = 2^30, threads = 18, icp=1, pr=1, lag=1, ZERO floats
+
+=== D_5 Exact 9D->13D Certification: target 328125/32768 (10.0135803222) ===
+Tails (< target): PASS | Status: CERTIFIED | elapsed: 12103 ms | leaves: 834814 | unresolved: 0
+9D: infeas4=934, psi9+=28115, psi9++=8071, loc9=107, lifted13=8881 | maxD=(34,54)
+13D: psi13=523362, mono=32464, vec=0, PR=177661, conv=49431, lag=14243, loc13=426, big=0
+  orth |   infeas4 |    psi9++ |      loc9 |  lifted13 |   13d_obj |   lag_13d |     loc13 | unres | maxD
+  -----+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-------+------
+   --- |       310 |      1724 |        26 |      2030 |    185512 |      4540 |       114 |     0 | 34/54
+   --+ |         2 |       440 |         0 |       326 |     27646 |         0 |         0 |     0 | 34/35
+   -+- |       261 |      1811 |        21 |      2161 |    184467 |      3839 |       114 |     0 | 34/54
+   -++ |         0 |       275 |         0 |       276 |     22297 |         0 |         0 |     0 | 34/35
+   +-- |       174 |      1569 |        30 |      1819 |    161121 |      2910 |        99 |     0 | 34/54
+   +-+ |         0 |       264 |         0 |       233 |     19483 |         0 |         0 |     0 | 34/32
+   ++- |       186 |      1553 |        30 |      1759 |    158782 |      2954 |        99 |     0 | 34/54
+   +++ |         1 |       435 |         0 |       277 |     23610 |         0 |         0 |     0 | 34/33
+
+real 12.10
+user 44.42
+sys 0.16
+exit code: 0

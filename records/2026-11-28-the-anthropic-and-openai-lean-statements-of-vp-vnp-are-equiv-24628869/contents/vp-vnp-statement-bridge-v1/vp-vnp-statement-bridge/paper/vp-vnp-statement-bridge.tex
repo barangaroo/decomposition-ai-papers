@@ -1,0 +1,97 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{definition}
+\newtheorem*{remark}{Remark}
+\newcommand{\VP}{\mathsf{VP}}
+\newcommand{\VNP}{\mathsf{VNP}}
+\title{The Anthropic and OpenAI Lean statements of $\VP \neq \VNP$ are equivalent: a kernel-checked bridge}
+\author{Aditya Reddy Pullagurla\\ \small Independent Researcher}
+\date{28 November 2026}
+\begin{document}
+\sloppy
+\maketitle
+
+\begin{abstract}
+On 23--24 November 2026 Anthropic and OpenAI each published a Lean~4 proof that $\VP \neq \VNP$, with different definitions of arithmetic circuits, $\VP$ and $\VNP$, and differently worded headline statements. Against unmodified copies of both statement files we prove in Lean that the two definitions of $\VP$ agree, that the two definitions of $\VNP$ agree, over every field, and that the two headline statements are equivalent. The direction from Anthropic's statement to OpenAI's uses a padding argument, since OpenAI fixes the $n$-th variable set to $\mathrm{Fin}\,n \times \mathrm{Bool}$. Composed with Anthropic's unmodified proof, this gives a Lean proof of OpenAI's statement exactly as OpenAI states it. Everything uses only the axioms \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}. The class equivalences were proved earlier by others; we found no earlier Lean proof linking the headline statements (search of 28 November 2026, Section~\ref{sec:prior}).
+\end{abstract}
+
+\section{The two statements}
+Valiant's classes~\cite{valiant} are formalised in two places.
+\begin{itemize}
+\item Anthropic, \texttt{anthropics/formal-math}, folder \texttt{vp-vnp}, commit \texttt{11b6c7e}~\cite{anthropic}, file \texttt{Statement.lean}. A circuit of size $s$ is a list of $s$ polynomials, each a variable, a constant, or the sum or product of two earlier entries; variables and constants count. $\VP$ is the set of families $(f_n)$ with variables $V_n$ such that for some $a$ and every $n$ the number of variables, the total degree and the circuit size of $f_n$ are at most $n^a+a$. $\VNP$ is the set of families $f_n=\sum_{e\in\{0,1\}^{r(n)}} g_n(x,e)$ with $(g_n)\in\VP$. The headline is \texttt{Statement.Separation}: for every field $F$, $\VP\,F \subsetneq \VNP\,F$. Its proof is \texttt{Solution.separation}.
+\item OpenAI, \texttt{openai/math}, commit \texttt{0e87537}~\cite{openai}, file \texttt{lean/}\allowbreak\texttt{ComparatorChallenges/}\allowbreak\texttt{VPVNP.lean}. A circuit of size $s$ is a table of $s$ binary gates $+,-,\times$ over previously available values; variables and constants are free. Bounds are of the form ``eventually at most $A n^d$''. $\VNP$ witnesses are arbitrary finite types. The headline is \texttt{vp\_ne\_vnp}: for every field $F$, $\mathrm{IsVP} \neq \mathrm{IsVNP}$ as predicates on families whose $n$-th variable set is $\mathrm{Fin}\,n\times\mathrm{Bool}$. Its proof is in \texttt{OAI.}\allowbreak\texttt{Computability.}\allowbreak\texttt{VPVNP.}\allowbreak\texttt{ClassSeparation}.
+\end{itemize}
+Both files import only Mathlib. We use them byte for byte (SHA-256 in the package README), on Anthropic's pin: Lean \texttt{v4.33.1}, Mathlib \texttt{0df444a}.
+
+\section{Results}
+All statements below are Lean theorems in the attached package (namespace \texttt{VPVNPBridge}); $F$ ranges over all fields in universe $u$.
+
+\begin{theorem}[gate counts]\label{gates}
+An Anthropic circuit of size $s$ for $f$ gives an OpenAI table of $s$ binary gates for $f$ (\texttt{computes\_A\_to\_O}). An OpenAI table of $s$ binary gates gives an Anthropic circuit of size at most $5s+1$ (\texttt{computes\_O\_to\_A}).
+\end{theorem}
+The factor covers leaves, which Anthropic counts, and subtraction, which Anthropic lacks ($a-b$ is built as $a+(-1)\cdot b$). We do not claim the bound is tight.
+
+\begin{theorem}[same classes]\label{classes}
+For every field $F$, every sequence of finite types $\sigma_n$ and every family $p_n \in F[\sigma_n]$: $p$ is in OpenAI's $\VP$ iff it is in Anthropic's $\VP\,F$ (\texttt{isVP\_iff}), and the same for $\VNP$ (\texttt{isVNP\_iff}). Every Anthropic family is of this form, so the two formalisations define the same $\VP$ and the same $\VNP$ over every field.
+\end{theorem}
+
+\begin{theorem}[same headline]\label{headline}
+Anthropic's \texttt{Statement.Separation} holds iff OpenAI's \texttt{vp\_ne\_vnp} statement holds (\texttt{separation\_iff\_openai}). The direction from OpenAI's to Anthropic's is \texttt{separation\_of\_openai}; the converse is \texttt{openai\_of\_separation}.
+\end{theorem}
+The right-hand side of \texttt{separation\_iff\_openai} is the same Lean term as the type of OpenAI's declaration (checked by \texttt{Expr} equality).
+
+\emph{Proof of the converse.} Given a family $p$ in $\VNP\setminus\VP$ with arbitrary variable sets $\sigma_n$, Theorem~\ref{classes} moves it to OpenAI's classes. Let $|\sigma_n|\le n^a+a$ for all $n$ and $k(n)=(n+1)^{a+1}+a$, which is strictly increasing with $k(n)\ge n^a+a$ and $k(n)\ge n$. Let $j(m)$ be the largest $n\le m$ with $k(n)\le m$, so $j(k(n))=n$ and $j(m)\le m$. The padded family $q$ has, at index $m$, the polynomial $p_{j(m)}$ with its variables renamed injectively into $\mathrm{Fin}\,m\times\mathrm{Bool}$ when they fit, and $0$ otherwise; the $\VNP$ witness is padded the same way. All bounds for $q$ at $m$ come from bounds for $p$ at $j(m)\le m$, so $q\in\VNP$. If $q\in\VP$ with sizes $s(m)$, then $p_n$ is obtained from $q_{k(n)}$ by setting the unused variables to $0$, which does not increase circuit size, and $n\mapsto s(k(n))$ is polynomially bounded, so $p\in\VP$, a contradiction. Hence $\mathrm{IsVNP}\,q$ and not $\mathrm{IsVP}\,q$, so $\mathrm{IsVP}\ne\mathrm{IsVNP}$. This padding is a standard argument; the point is that it is now checked against both labs' definitions.
+
+\begin{theorem}[composed with Anthropic's proof]\label{composed}
+With Anthropic's \texttt{vp-vnp} development built unmodified ($324$ files), the theorem
+\[\texttt{openai\_statement\_from\_anthropic} := \texttt{openai\_of\_separation}\ \texttt{Solution.separation}\]
+proves OpenAI's \texttt{vp\_ne\_vnp} statement; its type is the same term as OpenAI's declaration.
+\end{theorem}
+
+\section{How to verify}
+In the package: \texttt{./reproduce.sh} rebuilds the bridge, prints the two file hashes, prints the axioms of the seven theorems (expected: \texttt{[propext, Classical.choice, Quot.sound]} for each) and checks that the bridge sources contain no \texttt{sorry}, \texttt{native\_decide}, \texttt{axiom} declaration or \texttt{implemented\_by}. With Mathlib already built: about $4.5$ minutes on an Apple M5 Max. In \texttt{compose/}: \texttt{lake build} builds Anthropic's development and Theorem~\ref{composed} and prints its axioms (6~min~3~s on the same machine).
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Check & Result (28 Nov 2026) \\
+\midrule
+Lean \texttt{v4.33.1} kernel, \texttt{\#print axioms} & 7 theorems, standard axioms only \\
+con-ron \texttt{--verified}, port to Lean \texttt{v4.35.0-rc2} & accepted $20{,}364$ declarations \\
+NanoDa, same export, three axioms permitted & checked $21{,}619$ declarations, no errors \\
+Theorem~\ref{composed}, Lean \texttt{v4.33.1} kernel & standard axioms only \\
+\bottomrule
+\end{tabular}
+\end{center}
+The external checkers ship only with Lean $\ge 4.35$, so they ran on a port built on Mathlib \texttt{0653561}. The port changes one line of Anthropic's file (inside \texttt{Approximates}, which the bridge does not use) and two lines of one bridge proof, because Mathlib renamed the coefficient accessor; the diffs are in the package.
+
+\section{Prior work}\label{sec:prior}
+Searched on 28 November 2026: GitHub (issues and pull requests of both repositories, code search), \texttt{cslib-frontier}, the Palomar registry (latest 200 entries), arXiv, and the blogs of Aaronson, Fortnow and Kalai (posts only). Lean Zulip and X could not be reached.
+\begin{itemize}
+\item The class equivalences of Theorem~\ref{classes} are proved in \texttt{MoralityLabAI/EvalMath}, ``CPF-02''~\cite{cpf02} (24--25 November 2026), with a sharper gate bound ($\le 4s+2$). We did not rebuild it. Its write-up states that its bridges prove neither headline statement.
+\item OpenAI's \texttt{ComplexityLib} relates OpenAI's classes to those of \texttt{cslib-frontier}, and \texttt{cslib-frontier} pull request \#7974~\cite{cslib} relates those to Anthropic's. The two halves have not been composed in one build.
+\item We found no earlier Lean proof relating the two headline statements in either direction.
+\end{itemize}
+
+\section{What this note does not show}
+\begin{itemize}
+\item It does not prove $\VP\neq\VNP$. Theorem~\ref{headline} relates two hypotheses; Theorem~\ref{composed} transfers Anthropic's proof and inherits anything wrong with it.
+\item It does not check OpenAI's proof, which was not rebuilt. OpenAI's statement is elaborated on Anthropic's pin, not on OpenAI's (Lean \texttt{v4.34.1}, Mathlib \texttt{d13f23b}).
+\item Theorem~\ref{composed} was checked by the Lean kernel only, not by con-ron or NanoDa.
+\item It does not compare the quantitative lower bounds of the two papers, or the approximate classes ($\overline{\VP}$, \texttt{SeparationClosure}).
+\item The equivalence is stated for ``every field'' on both sides; the field-by-field version holds by the same proofs but is not stated as a theorem.
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{valiant} L.~G. Valiant, Completeness classes in algebra, \emph{Proc.\ 11th ACM STOC} (1979). doi:10.1145/800135.804419.
+\bibitem{anthropic} Anthropic, \texttt{formal-math}, folder \texttt{vp-vnp}, commit \texttt{11b6c7e}, \url{https://github.com/anthropics/formal-math/tree/main/vp-vnp} (accessed 28 Nov 2026).
+\bibitem{openai} OpenAI, \texttt{math}, commit \texttt{0e87537}, \url{https://github.com/openai/math} (accessed 28 Nov 2026).
+\bibitem{cpf02} MoralityLabAI, \texttt{EvalMath}, CPF-02, \url{https://github.com/MoralityLabAI/EvalMath/tree/main/lean/FeedbackChannel/CPF02} (commits \texttt{0bf8eff2}--\texttt{4c3859e6}, accessed 28 Nov 2026).
+\bibitem{cslib} \texttt{cslib-community/cslib-frontier}, pull request \#7974, \url{https://github.com/cslib-community/cslib-frontier/pull/7974} (merged 26 Nov 2026).
+\end{thebibliography}
+
+\noindent\small Computer-assisted. The Lean code and this text were produced with substantial help from AI assistants, including Claude (Anthropic); the author directed the work.
+\end{document}

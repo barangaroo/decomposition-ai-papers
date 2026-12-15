@@ -1,0 +1,10 @@
+unmutated verify/independent_check.py: exit 0
+unmutated verify/verify_all.py: exit 0
+unmutated verify/witnesses_consistency.py: exit 0
+mutation 1: Q* element 30 -> 31 in verify_all.py (Theorem 2) -> verify/verify_all.py exit 1 (caught): AssertionError: Q* not triply-even
+mutation 2: coset-bound basis vector 144 -> 128 in verify_all.py (Theorem 2, maximum family) -> verify/verify_all.py exit 1 (caught): AssertionError: coset bound inside H is 8, expected 4
+mutation 3: fiber A_3 element 63 -> 62 of Lambda** in independent_check.py (Theorem 1) -> verify/independent_check.py exit 1 (caught): AssertionError
+mutation 4: h_min plane element 217 -> 216 in independent_check.py (Theorem 2, dual function) -> verify/independent_check.py exit 1 (caught): AssertionError
+mutation 5: f_7 sequence last entry 15 -> 3 in independent_check.py (Theorem 3(a)) -> verify/independent_check.py exit 1 (caught): AssertionError
+mutation 6: Q* element 23 -> 24 in data/witnesses.json -> verify/witnesses_consistency.py exit 1 (caught): AssertionError: witness file disagrees with verify_all.py
+[OK] all 6 mutations made the affected program exit nonzero.

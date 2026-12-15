@@ -1,0 +1,224 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,amsmath}
+\usepackage[margin=1.0in]{geometry}
+\usepackage{hyperref}
+\usepackage{url}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+
+\title[Lattice coverings and packing--coverings in dimensions 7--10]{New thinnest known lattice coverings in dimensions $8$, $9$, $10$\\ and lattice packing--coverings in dimensions $7$--$10$}
+\author{Aditya Reddy Pullagurla}
+\address{Independent Researcher}
+\email{aditya@outlook.com.au}
+\date{\today}
+
+\begin{document}
+
+\begin{abstract}
+We give explicit lattices whose sphere-covering densities are
+$\Theta_8\le 3.120678$, $\Theta_9\le 4.076691$ and $\Theta_{10}\le 4.760449$, below the
+values $3.142202$, $4.268575$ and $5.154463$ of the least dense lattice coverings listed by
+Dutour Sikiri\'c, Sch\"urmann and Vallentin. We also give lattices with packing--covering
+constants $\gamma_7\le 1.4949577$, $\gamma_8\le 1.4140967$, $\gamma_9\le\sqrt{7/3}$ and
+$\gamma_{10}\le\sqrt{12/5}$; the last two improve the values $1.5798227$ and $1.5634767$
+of Li and Zong, while the first two are small improvements. Each bound is proved by an
+exact Delaunay-subdivision certificate, checked in exact rational arithmetic by two
+independently written verifiers that use only the Python standard library.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+For a lattice $\Lambda\subset\R^n$ let $\mu(\Lambda)$ be its covering radius and
+$\lambda_1(\Lambda)$ its minimal distance. The covering density and the
+packing--covering constant are
+\[
+\Theta(\Lambda)=\frac{\kappa_n\,\mu(\Lambda)^n}{\det\Lambda},\qquad
+\gamma(\Lambda)=\frac{\mu(\Lambda)}{\lambda_1(\Lambda)/2}=\frac{2\mu(\Lambda)}{\lambda_1(\Lambda)},
+\]
+where $\kappa_n=\pi^{n/2}/\Gamma(n/2+1)$ is the volume of the unit ball. Write $\Theta_n$
+and $\gamma_n$ for the infima over $n$-dimensional lattices. Upper bounds come from
+explicit lattices; see \cite{CS} and, for the current tables, \cite{SV06,DSV08}. Recently
+Li and Zong \cite{LZ} gave new lattices with small $\gamma$ in dimensions $7$--$10$, and
+Ahrend and Dutour Sikiri\'c \cite{AD} improved several values in dimensions $5$--$7$ using
+non-lattice periodic sets. All results below are for lattices.
+
+\begin{theorem}\label{thm:cov}
+There are lattices $\Lambda_8,\Lambda_9,\Lambda_{10}$ (given in Section~\ref{sec:lat}) with
+\[
+\Theta(\Lambda_8)=3.1206784037\ldots,\qquad
+\Theta(\Lambda_9)=4.0766907485\ldots,\qquad
+\Theta(\Lambda_{10})=4.7604485219\ldots .
+\]
+\end{theorem}
+
+The previous least dense known lattice coverings in these dimensions have
+$\Theta=3.142202$, $4.268575$ and $5.154463$ \cite[Table~2]{DSV08}; the new values are
+$0.7\%$, $4.5\%$ and $7.6\%$ lower.
+
+\begin{theorem}\label{thm:pc}
+There are lattices $\Gamma_7,\Gamma_8,\Gamma_9,\Gamma_{10}$ (Section~\ref{sec:lat}) with
+\[
+\gamma(\Gamma_7)=1.49495773817\ldots,\quad
+\gamma(\Gamma_8)=1.41409673198\ldots,\quad
+\gamma(\Gamma_9)=\sqrt{7/3},\quad
+\gamma(\Gamma_{10})=\sqrt{12/5}.
+\]
+\end{theorem}
+
+For comparison: in dimension $7$, $\gamma(E_7^*)=\sqrt{7/3}=1.527525$, Dutour Sikiri\'c,
+Sch\"urmann and Vallentin found $1.499399$ \cite[\S9.4]{DSV08}, Li and Zong
+$1.51582801$ \cite{LZ}, and \cite[Table~4]{AD} quotes $1.494983$ from Sch\"urmann
+\cite{Sch}, which our value improves by only $2.5\cdot10^{-5}$. (The non-lattice set of
+\cite{AD} has $\gamma=1.411081$.) In dimension $8$, Li and Zong \cite{LZ} found
+$1.41413038<\sqrt2=\gamma(E_8)$; ours is lower by $3.4\cdot10^{-5}$. In dimensions $9$
+and $10$, Li and Zong \cite{LZ} found $1.57982271$ and $1.56347674$, improving
+$\gamma(\Lambda_9)=\sqrt{5/2}$ and $\gamma(\Lambda_{10})=\sqrt{8/3}$; our closed-form
+values $\sqrt{7/3}=1.527525$ and $\sqrt{12/5}=1.549193$ are lower.
+
+\section{The lattices}\label{sec:lat}
+
+Each lattice is given by its Gram matrix $G$ with respect to a basis, so
+$\det\Lambda=\sqrt{\det G}$. Exact matrices are in the accompanying files
+(Section~\ref{sec:proof}); the small ones are printed here. We write $J$ for the all-ones
+matrix and $\mathbf 1$ for an all-ones vector.
+
+\subsection*{Covering lattices}
+$\Lambda_9$ and $\Lambda_{10}$ were found in a family of lattices
+$\Z^n+\Z\,\tfrac15(1,\dots,1,2)$ with symmetric quadratic forms (Section~4). In the bases
+used by the certificates,
+\[
+2500\,G_9=\begin{pmatrix}2500I_7+925J & 675\,\mathbf 1 & 2250\,\mathbf 1\\
+675\,\mathbf 1^{T} & 2875 & 2230\\ 2250\,\mathbf 1^{T} & 2230 & 4492\end{pmatrix},
+\]
+\[
+2500\,G_{10}=\begin{pmatrix}2500I_8+1075J & 1125\,\mathbf 1 & 2885\,\mathbf 1\\
+1125\,\mathbf 1^{T} & 4225 & 3715\\ 2885\,\mathbf 1^{T} & 3715 & 6679\end{pmatrix}.
+\]
+Here $\det G_9=0.158832$ and $\mu(\Lambda_9)^2=1067991/1250000$; also
+$\det G_{10}=0.256312$ and
+\[
+\mu(\Lambda_{10})^2=\frac{1979939021}{2002437500}.
+\]
+$\Lambda_8$ was found by breaking the symmetry of a lattice in the same family. Its Gram
+matrix, with denominator $50000$, is in the file
+\path{d8_theta_E8_S6xZ2_3p1205_orbit_cert.json}, and
+\[
+\mu(\Lambda_8)^2=\frac{1923377221954081860152819}{549454297572654672000000}.
+\]
+
+\subsection*{Packing--covering lattices}
+$\Gamma_9$ and $\Gamma_{10}$ are laminations over $E_8$ with Gram matrices
+\[
+3G=\begin{pmatrix}
+6&0&0&0&0&3&0&0&2\\ 0&6&-3&0&0&0&0&0&0\\ 0&-3&6&-3&0&0&0&0&0\\
+0&0&-3&6&-3&0&0&0&0\\ 0&0&0&-3&6&-3&0&0&0\\ 3&0&0&0&-3&6&-3&0&0\\
+0&0&0&0&0&-3&6&-3&0\\ 0&0&0&0&0&0&-3&6&3\\ 2&0&0&0&0&0&0&3&6\end{pmatrix}
+\]
+for $\Gamma_9$, and for $\Gamma_{10}$ the same matrix bordered by the row and column
+$(-2,0,0,0,0,0,0,-3,-1,6)$. The leading $8\times8$ block is $E_8$ with minimal norm $2$.
+Both have $\lambda_1^2=2$, with $\mu^2=7/6$ and $\mu^2=6/5$ respectively, so
+$\gamma^2=4\mu^2/\lambda_1^2=7/3$ and $12/5$.
+$\Gamma_7$ (Gram denominator $2520$, a deformation of $E_7^*$ outside Voronoi's first kind)
+and $\Gamma_8$ (denominator $10^6$, a deformation of $E_8$ with $\lambda_1^2=499997/500000$)
+are given in the files \path{d7_gamma_full_E7_star_p.json} and
+\path{d8_gamma_E8_tabu_1p41409.json}.
+
+\section{The proofs}\label{sec:proof}
+
+The covering radius of a lattice is the largest circumradius of its Delaunay polytopes.
+Each certificate lists Delaunay polytopes in integer coordinates, and the verifiers check
+the following in exact rational arithmetic.
+
+\begin{enumerate}
+\item $G$ is symmetric and positive definite (exact $LDL^{T}$), and $\det G$.
+\item \emph{Empty spheres.} For each listed polytope $P$, the circumcenter $c$ and
+radius $\rho$ are computed exactly, and an exact Fincke--Pohst enumeration shows that no
+lattice point lies strictly inside the sphere. For polytopes listed up to symmetry, it
+also shows that the lattice points on the sphere are exactly the vertices of $P$.
+\item \emph{Completeness.}
+\begin{itemize}
+\item For $\Gamma_7$ and $\Gamma_8$ the certificate is a triangulation modulo $\Z^n$
+($4998$ and $19200$ simplices). The simplices are positively oriented and distinct
+modulo $\Z^n$. Every oriented facet is cancelled by exactly one facet of opposite
+orientation, and the volumes sum to $\det G^{1/2}$ (that is, the integer determinants
+sum to $n!$). Hence the simplices tile $\R^n$ exactly once. Each has an empty
+circumsphere, so this is a Delaunay triangulation.
+\item For the other lattices the polytopes are listed up to the group generated by
+automorphisms $U$ of $G$ ($U\in GL_n(\Z)$, $U^{T}GU=G$) and translations
+($7$ to $171$ orbits). For each polytope the boundary of a given triangulation is shown
+to consist of facets on supporting hyperplanes, which determines the facets of $P$. For
+each facet $F$, a listed polytope is mapped by some $(U,t)$ onto the other side of $F$,
+meeting its hyperplane exactly in $F$. So the listed set is closed under crossing facets,
+and by connectedness of the Delaunay subdivision every Delaunay polytope is equivalent to
+a listed one.
+\end{itemize}
+\end{enumerate}
+
+Then $\mu^2$ is the largest $\rho^2$. $\lambda_1^2$ is found by exact enumeration, and
+$\Theta$, $\gamma$ follow.
+
+The certificates were produced and first checked by the verifiers of the search
+(\path{verify_covering.py} and \path{verify_covering_orbit.py}). The author then wrote a
+second verifier from scratch (\path{indep_delaunay_verify.py}, about 300 lines),
+which shares no code with the first. It reproduces every value in
+Theorems~\ref{thm:cov} and~\ref{thm:pc} in under $15$ seconds per lattice, except
+$\Gamma_7$ and $\Gamma_8$ (about $1$ and $10$ minutes). It rejected all $13$ tampered
+certificates we tried, among them a removed or repeated simplex, a moved vertex, a
+changed Gram entry, a removed facet, and a wrong witness map. As a third, floating-point
+check, local maximization of the distance to the lattice from $200$ random starts
+reaches the certified $\mu^2$ to $10$ digits for five of the seven lattices, comes within a relative $2\cdot10^{-5}$ for the other two, and never exceeds it.
+
+\begin{remark}
+A simpler lattice $L_{9}$ from the same search, with Gram matrix
+\[
+54\,G=\begin{pmatrix}54I_8+19J & 45\,\mathbf 1\\ 45\,\mathbf 1^{T} & 81\end{pmatrix}
+\]
+has $\det G=1/6$, $\mu^2=5027/5832$, and a Delaunay subdivision with only $7$ orbits. So
+\[
+\Theta(L_9)=\frac{32\pi^4\sqrt6}{945}\Bigl(\frac{5027}{5832}\Bigr)^{9/2}=4.1409925618\ldots,
+\]
+which is also below $4.268575$. It is a simple closed-form example; $\Lambda_9$ is better.
+\end{remark}
+
+\section{How the lattices were found}
+
+By an AI-assisted computer search; the proofs do not depend on it. The covering lattices
+were found by optimizing over $S_{n-1}\times S_1$-invariant quadratic forms on
+$\Z^n+\Z\frac1m(1,\dots,1,r)$ and then following the covering density across Delaunay
+cone walls with exact local linear programs. The same family reconstructs the
+Sch\"urmann--Vallentin lattice $L_7^c$ ($m=3$, Gram matrix $11I_7+J_7$) to all printed
+digits, but we found nothing better in dimension $7$.
+
+\subsection*{Use of AI}
+The search code, certificates and the first verifier were written with substantial help
+from AI assistants. The author directed the work, checked the results, and takes full
+responsibility for the paper. Correctness rests only on the exact certificates.
+
+\begin{thebibliography}{9}
+\bibitem{AD} S.~Ahrend, M.~Dutour Sikiri\'c,
+\emph{New best-known coverings, packing-coverings and quantizers in low dimensions},
+arXiv:2609.30513 (2026).
+\bibitem{CS} J.~H.~Conway, N.~J.~A.~Sloane,
+\emph{Sphere Packings, Lattices and Groups}, 3rd ed., Springer, 1999.
+\bibitem{DSV08} M.~Dutour Sikiri\'c, A.~Sch\"urmann, F.~Vallentin,
+\emph{A generalization of Voronoi's reduction theory and its application},
+Duke Math. J. \textbf{142} (2008), 127--164; arXiv:math/0601084.
+\bibitem{LZ} Y.~Li, C.~Zong,
+\emph{New lattices with unexpected shallow deep holes}, arXiv:2609.22887 (2026).
+\bibitem{Sch} A.~Sch\"urmann,
+\emph{Computational Geometry of Positive Definite Quadratic Forms},
+University Lecture Series \textbf{48}, Amer. Math. Soc., 2009.
+\bibitem{SV06} A.~Sch\"urmann, F.~Vallentin,
+\emph{Computational approaches to lattice packing and covering problems},
+Discrete Comput. Geom. \textbf{35} (2006), 73--116.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,60 @@
+warning: belyi: repository '<local> has local changes
+warning: formal-schemes: repository '<local> has local changes
+warning: elliptic-curves: repository '<local> has local changes
+warning: tempered-fundamental-groups: repository '<local> has local changes
+warning: oka: repository '<local> has local changes
+warning: orbicurve-cores: repository '<local> has local changes
+warning: pi1: repository '<local> has local changes
+warning: heights: repository '<local> has local changes
+warning: genl: repository '<local> has local changes
+warning: tate-curves-theta: repository '<local> has local changes
+warning: iut: repository '<local> has local changes
+@OAI.StronglyRationalVOA.CFTTypeVOA.UnitaryStructure.source_main_clause_one : ∀ {V : Type u_1}
+  [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℂ V] {A : OAI.StronglyRationalVOA.CFTTypeVOA V}
+  (U : A.UnitaryStructure),
+  A.IsSimple →
+    ∀ (hSR : A.IsStronglyRational),
+      A.PolynomialEnergyBounds ∧
+        U.CKLWStrongLocal ⋯ ∧ Nonempty (OAI.StronglyRationalVOA.IrreducibleConformalNetStructure (U.intervalAlgebra ⋯))
+@OAI.StronglyRationalVOA.CFTTypeVOA.UnitaryStructure.cklwStrongLocal_and_conformalNet : ∀ {V : Type u_1}
+  [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℂ V] {A : OAI.StronglyRationalVOA.CFTTypeVOA V}
+  (U : A.UnitaryStructure) (hc : A.C2Cofinite),
+  U.CKLWStrongLocal hc ∧ Nonempty (OAI.StronglyRationalVOA.IrreducibleConformalNetStructure (U.intervalAlgebra hc))
+@OAI.StronglyRationalVOA.CFTTypeVOA.GradingRestrictedModule.UnitaryStructure.optimal_quasiPrimary_energyBound : ∀
+  {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℂ V]
+  {A : OAI.StronglyRationalVOA.CFTTypeVOA V} {U : A.UnitaryStructure} {W : Type u_2} [inst_2 : NormedAddCommGroup W]
+  [inst_3 : InnerProductSpace ℂ W] {M : A.GradingRestrictedModule W},
+  OAI.StronglyRationalVOA.CFTTypeVOA.GradingRestrictedModule.UnitaryStructure U M →
+    A.C2Cofinite →
+      ∀ {a : V} {d : ℕ},
+        a ∈ A.grade d →
+          A.IsQuasiPrimary a →
+            U.IsHermitian d a →
+              2 ≤ d →
+                ∃ C,
+                  0 < C ∧
+                    ∀ (m : ℤ) (v : W),
+                      ‖(M.physicalMode a d m) v‖ ≤ C * (1 + |↑m|) ^ (2 * d) * ‖(M.energyShift ^ (d - 1)) v‖
+@OAI.StronglyRationalVOA.CFTTypeVOA.GradingRestrictedModule.UnitaryStructure.current_linear_energyBound : ∀
+  {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℂ V]
+  {A : OAI.StronglyRationalVOA.CFTTypeVOA V} {U : A.UnitaryStructure} {W : Type u_2} [inst_2 : NormedAddCommGroup W]
+  [inst_3 : InnerProductSpace ℂ W] {M : A.GradingRestrictedModule W},
+  OAI.StronglyRationalVOA.CFTTypeVOA.GradingRestrictedModule.UnitaryStructure U M →
+    A.C2Cofinite →
+      ∀ {a : V},
+        a ∈ A.grade 1 →
+          A.IsQuasiPrimary a →
+            U.IsHermitian 1 a →
+              ∃ C, 0 < C ∧ ∀ (m : ℤ) (v : W), ‖(M.physicalMode a 1 m) v‖ ≤ C * (1 + |↑m|) * ‖M.energyShift v‖
+'OAI.StronglyRationalVOA.CFTTypeVOA.UnitaryStructure.source_main_clause_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.StronglyRationalVOA.CFTTypeVOA.UnitaryStructure.cklwStrongLocal_and_conformalNet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.StronglyRationalVOA.CFTTypeVOA.GradingRestrictedModule.UnitaryStructure.optimal_quasiPrimary_energyBound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.StronglyRationalVOA.CFTTypeVOA.GradingRestrictedModule.UnitaryStructure.current_linear_energyBound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

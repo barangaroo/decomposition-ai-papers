@@ -1,0 +1,439 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.86in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\fall}[2]{#1^{\underline{#2}}}
+\newcommand{\ind}[1]{\mathbf 1_{\{#1\}}}
+\title{Product formulas for three families of shifted binomial determinants:\\
+Conjecture 13 of Koutschan, Krattenthaler and Schlosser in the range $n\ge\max(1,x)$\\
+(computer-assisted)}
+\author{Aditya Reddy Pullagurla (decomposition.ai)}
+\date{11 December 2026 \quad\textperiodcentered\quad doi:\href{https://doi.org/10.5281/zenodo.25077351}{10.5281/zenodo.25077351} \quad\textperiodcentered\quad Preprint, not peer reviewed}
+\begin{document}
+\setlength{\abovedisplayskip}{9pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{9pt plus 2pt minus 3pt}
+\maketitle
+\begin{abstract}
+Koutschan, Krattenthaler and Schlosser conjectured closed product formulas for the three families of
+determinants $\det_{0\le i,j<n}\bigl(3^{i+x}\binom{i+3j+a-x}{3j+a}+\binom{-i+3j+a-3x}{3j+a}\bigr)$,
+$a\in\{0,1,2\}$, for all integers $x\ge0$ and $n\ge x$ (their Conjecture~13, equations (7.19)--(7.21)).
+The shift-$0$ determinants are evaluated by Theorem~12 of the same authors, which they proved with
+computer algebra (the holonomic Ansatz) and which we use as published. Using it, we prove that for
+every $x\ge1$ and $n\ge x$ the ratio of the determinant with shift $x$ to the determinant with shift
+$0$ is the explicit product that the conjecture predicts. This gives (7.19)--(7.21) for all $x\ge0$
+and $n\ge\max(1,x)$. Only the case $n=x$ is independent of Theorem~12. The printed conjecture also includes $n=x=0$, where its right-hand sides
+differ from the empty determinant. Before this work the formulas were known for $x\le2$ ($a=0$) and
+$x\le3$ ($a=1,2$) when $n\ge3$, by the same Theorem~12. For the proof, a generating-function calculation
+shows that the ratio does not depend on $n$ once $n\ge x$. For $n=x$, polynomial interpolation turns the
+correction factor into a sum over a Klein four-group of M\"obius transformations, and a triangular
+calculation with an invariant rational function evaluates it as a signed power of two. The proof is
+written out, except for one identity between rational functions of $x$ in the final normalisation
+step, which is checked by computer algebra. The attached programs also test the statement and both
+lemmas in exact arithmetic on finite ranges; they do not check the proof. This preprint is not peer
+reviewed.
+\end{abstract}
+
+\section{Introduction and prior work}
+
+Throughout, $\binom{b}{k}=b(b-1)\cdots(b-k+1)/k!$ for an integer $b$ and $k\ge0$, and $\binom bk=0$ for
+$k<0$; this is convention (1.2) of \cite{KKS}. Koutschan, Krattenthaler and Schlosser \cite[\S7]{KKS}
+study the determinants
+\[
+E_{\alpha,\beta,\gamma,\delta}(n)=\det_{0\leq i,j\leq n-1}
+ \left(3^{i+\beta}\binom{i+3j+\gamma}{3j+\alpha}+\binom{-i+3j+\delta}{3j+\alpha}\right).
+\]
+Their Theorem~12 gives product formulas for eight of these determinants, equations (7.1)--(7.8), and
+relations among others, equations (7.9)--(7.18); the proofs of (7.1)--(7.11) use the holonomic Ansatz.
+Their Conjecture~13 states that, with
+\[
+\Xi(x)=\prod_{i=2}^{x}\frac{3\,\Gamma(i)\,\Gamma(4i-3)\,\Gamma(4i-2)}{2\,\Gamma(3i-2)^2\,\Gamma(3i-1)},
+\qquad
+\mu_m(x)=\begin{cases}2,&3\mid(x-m),\\1,&\text{otherwise,}\end{cases}
+\]
+for all non-negative integers $x$ and all $n\ge x$,
+\begin{align}
+E_{0,x,-x,-3x}(n)&=2\mu_1(x)\,\Xi(x)\,(-1)^{\lfloor x/3\rfloor}
+ \prod_{i=1}^{n}\frac{2^{i-1}\,\Gamma(4i-3)\,\Gamma\bigl(\frac{i+1}{3}\bigr)}{\Gamma(3i-2)\,\Gamma\bigl(\frac{4i-2}{3}\bigr)},
+ \tag{7.19}\\
+E_{1,x,1-x,1-3x}(n)&=2\mu_2(x)\,\Xi(x)\,(-1)^{\lfloor (x+2)/3\rfloor}
+ \prod_{i=1}^{n}\frac{2^{i-2}\,\Gamma(4i-1)\,\Gamma\bigl(\frac{i}{3}\bigr)}{3\,\Gamma(3i-1)\,\Gamma\bigl(\frac{4i}{3}\bigr)},
+ \tag{7.20}\\
+E_{2,x,2-x,2-3x}(n)&=\frac{\mu_0(x)}{n}\,\Xi(x)\,(-1)^{\lfloor (x+1)/3\rfloor}
+ \prod_{i=2}^{n}\frac{2^{i-3}\,\Gamma(4i+1)\,\Gamma\bigl(\frac{i-1}{3}\bigr)}{9\,\Gamma(3i)\,\Gamma\bigl(\frac{4i+2}{3}\bigr)}.
+ \tag{7.21}
+\end{align}
+The equation numbers are those of \cite{KKS}. In \cite[\S11]{KKS} the determinants of Conjecture~13 are
+listed among those the authors were not able to prove.
+
+\paragraph{What was known.}
+For $x=0$ the three statements follow from \cite[Theorem~12]{KKS}: the determinants $E_{1,0,1,1}(n)$ and
+$E_{2,0,2,2}(n)$ are evaluated in (7.7) and (7.8), and $E_{0,0,0,0}(n)$ follows for $n\ge3$ from (7.9),
+(7.13) and (7.6), as the remark after Conjecture~13 in \cite{KKS} points out. The relations in the same
+theorem, which are stated for $n\ge3$, also give some cases with $x\ge1$: $x=1,2$ for $a=0$ by (7.9);
+$x=1,2,3$ for $a=1$ by (7.10), (7.14) and (7.15); and $x=1,2,3$ for $a=2$ by (7.11), (7.16), (7.17) and
+(7.18). The same remark notes these overlaps. What is added here is every $x\ge3$ for $a=0$, every
+$x\ge4$ for $a=1,2$, and the sizes $n=1,2$ with $n\ge x$ in the cases above. Chen, Chern and Yoshida
+\cite[Theorem~5.1]{CCY} proved two other conjectured evaluations of \cite{KKS}, equations (10.8) and
+(10.9) of its Conjecture~23, which concern determinants with $2^i$ and $4j$ in place of $3^i$ and $3j$.
+
+\paragraph{Search statement.}
+We found no earlier proof of (7.19)--(7.21) beyond the cases listed above. We searched arXiv, OpenAlex
+(including the seven works it lists as citing \cite{KKS}, and later works of its first author), Zenodo,
+GitHub (repositories, code, issues and pull requests), the web, and three public problem lists that
+carry statements from \cite{KKS}: trureturing, Lean4Human and MathDB. On 11~December~2026 the first two
+listed other statements of \cite{KKS} and not Conjecture~13, and the MathDB entry for these determinants
+listed no solution. This is not a claim of priority.
+
+\paragraph{The range of $n$.}
+For $x=0$ the range $n\ge x$ of the conjecture includes $n=0$. There the right-hand sides of (7.19) and
+(7.20) equal $2$ and the right-hand side of (7.21) is undefined, while the empty determinant is $1$ by
+the usual convention. So the conjecture as printed fails at $n=x=0$, and we prove it in the range
+$n\ge\max(1,x)$; Theorem~12 of \cite{KKS} is stated for $n\ge1$. The condition $n\ge x$ is needed: for
+$1\le n<x\le12$ the printed formula fails in 187 of the 198 cases (Section~6).
+
+\section{The product identities}
+
+Use the falling-factorial convention for $\binom{b}{k}$ with $b\in\mathbb Z$ and $k\geq 0$. For $a\in\{0,1,2\}$ and nonnegative integers $x$, set
+\[
+D_a(n,x)=\det_{0\leq i,j<n}
+ \left(3^{i+x}\binom{i+3j+a-x}{3j+a}+\binom{-i+3j+a-3x}{3j+a}\right).
+\]
+This is $E_{a,x,a-x,a-3x}(n)$ in the notation of \cite[\S7]{KKS}. Write
+\[
+\Xi(x)=\prod_{i=2}^x
+  \frac{3(i-1)!(4i-4)!(4i-3)!}{2((3i-3)!)^2(3i-2)!},
+\qquad (d_0,d_1,d_2)=(0,2,1).
+\]
+
+\begin{theorem}
+For $a\in\{0,1,2\}$ and all integers $x\geq0$ and $n\geq\max(1,x)$,
+\[
+\frac{D_a(n,x)}{D_a(n,0)}
+ =
+ (-1)^{\lfloor(x+d_a)/3\rfloor}
+ 2^{\ind{x-a\equiv1\ (3)}-\ind{a=2}}\Xi(x).
+\]
+\end{theorem}
+
+\begin{corollary}
+Equations \textup{(7.19)}--\textup{(7.21)} hold for all integers $x\geq0$ and $n\geq\max(1,x)$.
+\end{corollary}
+
+For $x=0$ the two sides of Theorem~1 are equal to $1$, so the theorem has content for $x\geq1$. The
+corollary follows from Theorem~1 and the product evaluations of the unshifted determinants $D_a(n,0)$,
+$a=0,1,2$, which are positive and follow from \cite[Theorem~12]{KKS}; Section~5 compares the
+normalizations. Theorem~12 of \cite{KKS} is proved there with computer algebra, by the holonomic Ansatz.
+We use it as published and do not re-prove it. It enters in three places: the proof of Lemma~1 uses
+$D_a(x,0)\neq0$; the proof of Theorem~1 uses the value of $D_a(x,0)$, to turn the diagonal value
+$D_a(x,x)$ given by Lemma~2 into a ratio; and the corollary uses the values of $D_a(n,0)$. The case
+$n=x$ of (7.19)--(7.21) is independent of Theorem~12: there Lemma~2 gives the determinant in closed
+form and Section~5 identifies it with the printed right-hand side. The proof of Theorem~1 uses two
+lemmas.
+
+\section{Reduction to the diagonal}
+
+\begin{lemma}
+For $n\geq x\geq1$ and $a\in\{0,1,2\}$,
+\[
+D_a(n,x)D_a(x,0)=D_a(x,x)D_a(n,0).
+\]
+\end{lemma}
+
+\begin{proof}
+Encode the rows by $s$ and the full column index $k$ by $z$, then retain $k=3j+a$. With $u=1-z$ the generating function is
+\[
+K_x(s,z)=\frac{3^xu^x}{u-3s}+\frac{u^{3x-1}}{1-su}.
+\]
+Indeed, $\binom{b+k}{k}=[z^k](1-z)^{-b-1}$. Put $q=1-3s+3s^2$ and $I=1-z^3$. The coefficient matrices $\mathcal C$ and $\mathcal B$ of $q^xK_x$ and $I^xK_0$, on the same retained columns, are related to the original matrices by unitriangular row and column operations, respectively. Their difference comes from
+\[
+ \frac{(3uq)^x-I^x}{u-3s}
+ +\frac{u^{3x}q^x-I^x}{u(1-su)}.
+\]
+The identities
+\[
+3uq-I=u(u-3s)(3-u-3s),\qquad
+u^2q-I/u=3(1-su)(u-1-su)
+\]
+give the required divisibilities after cancelling $u$ in the second term. Explicitly, a difference of $x$-th powers is the difference of the bases times a sum of $x$ products, and $I/u=1+z+z^2$, so the two quotients are
+\[
+u(3-u-3s)\sum_{k=0}^{x-1}(3uq)^kI^{x-1-k}
+\qquad\text{and}\qquad
+3u^{x-1}(u-1-su)\sum_{k=0}^{x-1}(u^2q)^k(1+z+z^2)^{x-1-k}.
+\]
+Since $q$ has degree $2$ in $s$, both have degree at most $1+2(x-1)$ in $s$. In $z$ the first has degree at most $2+3(x-1)$ and the second at most $(x-1)+1+2(x-1)$. Hence both quotients have degree at most $2x-1$ in $s$ and $3x-1$ in $z$. In particular the columns with $j\geq x$ are common to $\mathcal B$ and $\mathcal C$.
+
+To compare the first $x$ columns, set
+\[
+t=(1-3s)^{-1},\qquad \phi(t)=\frac{1-t}{1+2t},\qquad w=\phi(t),\qquad \beta=a+1.
+\]
+Here $w=-s/(1-s)$, and $\phi$ is an involution. A combination of the untransformed base columns with coefficient polynomial $p$ has row series
+\[
+F_p=p(1)+f(t)-f(w),\qquad f(v)=v^\beta p(v^3).
+\]
+This follows from $1/(u(1-su))=1/u+s/(1-su)$. The first $x$ columns of $\mathcal B$ give precisely the series $F_p$ with $\deg p<x$, since the original column operation is unitriangular. Column $j\geq x$ of $\mathcal B$ corresponds to $p(Y)=Y^{j-x}(Y-1)^x$. Modulo $s^x$, each of these common columns belongs to the subspace $\mathcal W$ spanned by $w^{\beta+3h}$ of degree less than $x$, with $h\geq0$. In fact $f(t)$ vanishes to order at least $x$ at $s=0$ for these $p$, and $f(w)$ belongs to $\mathcal W$ modulo $w^x$.
+
+Consider the same coefficient vector on the first $x$ columns of $\mathcal B$ and $\mathcal C$, giving series $F_p$ and $G$. Then $F_p-G$ is a polynomial in $s$ of degree less than $2x$. The series $G$ vanishes to order at least $x$ at the two roots of $q$, because the columns of $K_x$ have poles only at $s=1/3$ and $s=1$. We show that $F_p$ has the same vanishing if its reduction modulo $s^x$ lies in $\mathcal W$.
+
+Since $F_p(0)=2p(1)$, the condition implies $p(1)=0$. It then implies that $f(\phi(w))$ belongs to $\mathcal W$ modulo $w^x$. Let $\omega$ be a primitive cube root of unity and write $\rho(t)=\omega t$. Direct substitution shows
+\[
+\theta=\rho\phi\rho=\phi\rho^{-1}\phi.
+\]
+Thus the M\"obius map $\theta$ fixes $t=1$ and sends the local coordinate $w$ to $\omega^{-1}w$. The exponents defining $\mathcal W$ give
+\[
+f(\theta(t))\equiv\omega^{-\beta}f(t)\pmod{(t-1)^x}.
+\]
+Because $\phi\rho=\rho^{-1}\theta$ and $f(\rho(t))=\omega^\beta f(t)$, we have
+\[
+F_p(\rho(t))=\omega^\beta f(t)-\omega^{2\beta}f(\theta(t))
+ \equiv0\pmod{(t-1)^x},
+\]
+where $F_p$ is written in the $t$ coordinate. The coefficients of $p$ may be taken rational, so conjugation proves the same order of vanishing at $t=\omega^2$. These are the two roots of $q$ in the $t$ coordinate, since $q=(t^2+t+1)/(3t^2)$. Therefore $F_p-G$ has two zeros of multiplicity at least $x$ and is identically zero.
+
+The leading $x$-by-$x$ block of $\mathcal B$ is invertible: its determinant is $D_a(x,0)$, which is nonzero by the evaluations that follow from \cite[Theorem~12]{KKS}. For each common column choose the unique combination of the first $x$ columns of $\mathcal B$ matching it on the initial $x$ rows. Its jet lies in $\mathcal W$, so the identical combination of the first $x$ columns of $\mathcal C$ gives the same full series. Subtract these combinations from the common columns in both matrices. The upper-right blocks are now zero and the lower-right blocks still agree. Taking determinants gives the identity, with no invertibility assumption on the leading block of $\mathcal C$.
+\end{proof}
+
+\section{A signed power of two on the diagonal}
+
+\begin{lemma}
+Let $x\geq1$ and $0\leq a\leq x+1$ be integers. Set $d=4x-2$, $k_j=3j+a$ and $r=x-1-i$ for $0\leq i,j<x$, and define
+\[
+ B_{ij}=\binom{d-r}{k_j},\qquad
+ C_{ij}=3^{d/2-r}\binom{r}{k_j}.
+\]
+With $N=x-a$ and $\mathcal K=\{k:0\leq k<N,\ k\equiv N-1\pmod 3\}$,
+\[
+ \frac{\det(B+C)}{\det B}=4^{\ind{0\in\mathcal K}}\prod_{k\in\mathcal K}(-8)^k.
+\]
+Moreover,
+\[
+\det B=3^{\binom{x}{2}}
+ \frac{\prod_{i=0}^{x-1}i!(3x-1+i)!}
+ {\prod_{j=0}^{x-1}k_j!(d-k_j)!}.
+\]
+\end{lemma}
+
+\begin{proof}
+With $t_j=d-k_j$, extract the row and column factors in
+\[
+ B_{ij}=\frac{(d-r)!}{k_j!t_j!}\fall{t_j}{r}.
+\]
+The remaining determinant is the Vandermonde in the $t_j$. The decreasing degrees $r$ cancel the sign from decreasing nodes, and their spacing is $3$. This gives the formula for $\det B$.
+
+For $N\leq0$ we have $C=0$ and $\mathcal K$ empty. Otherwise put $m=\lfloor(N+2)/3\rfloor$. Only the first $m$ columns of $C$ can be nonzero, so the determinant ratio is $\det(I_m+X)$ for the leading $m$-by-$m$ block $X$ of $B^{-1}C$.
+
+\paragraph{Interpolation.}
+Let $L_j(T)=\prod_{h\ne j}(T-t_h)$ and
+\[
+ H_j=L_j(t_j)=3^{x-1}(-1)^j j!(x-1-j)!.
+\]
+If $E$ denotes the shift $T\mapsto T+1$, the diagonal similarity of $X$ by the entries $k_j!t_j!/H_j$ gives the matrix
+\begin{equation}
+ S_{jb}=\frac{3^{-2x+1}}{H_b}
+ \big[(E+2)^{t_b}(E-1)^{k_b}L_j\big](0).
+ \label{eq:shift}
+\end{equation}
+To see this, write $c_r=[\fall{T}{r}]L_j(T)$ for the falling-factorial coefficient. Lagrange interpolation at the $t_j$ and the displayed factorization of $B_{ij}$ give
+\[
+ S_{jb}=\frac{t_b!}{H_b}
+ \sum_{r=k_b}^{x-1}
+ \frac{3^{d/2-r}r!c_r}{(r-k_b)!(d-r)!}.
+\]
+Newton's formula gives $r!c_r=[(E-1)^rL_j](0)$. Extending the sum through $d$ by zero terms and applying the binomial theorem gives \eqref{eq:shift}.
+
+Since $t_h=N+1+3(x-1-h)$, division in the falling-factorial basis gives
+\[
+ 3^{1-x}L_j(T)=
+ \sum_{\ell=0}^j(-1)^\ell\fall{j}{\ell}
+ \fall{((T-N-1)/3)}{x-1-\ell}.
+\]
+This follows by multiplication by $(T-N-1)/3-(x-1-j)$ and cancellation of adjacent terms. Write $\lambda=(1+w)^{1/3}$ for the power series in $w$ with constant term $1$, and express the last falling factorial as $(x-1-\ell)![w^{x-1-\ell}]\lambda^{T-N-1}$. Applying the shift operator in \eqref{eq:shift} leaves the coefficient
+\[
+ [w^{x-1-\ell}]\lambda^{-N-1}(\lambda+2)^{d-k_b}(\lambda-1)^{k_b}.
+\]
+Under the substitution $\lambda=(1+2y)/(1-y)$ we have $w=\lambda^3-1=9y(1-y^3)/(1-y)^4$ and $dw/dy=9\lambda^2/(1-y)^2$. Here $w=9y+O(y^2)$, so $y\mapsto w$ is an invertible change of the formal variable, and $(1+2y)/(1-y)$ is the cube root of $1+w$ with constant term $1$. For a formal Laurent series $F$ in $w$ and an integer $e$, the coefficient $[w^{e}]F$ is the residue of $F\,w^{-e-1}\,dw$, and a formal residue does not change under such a change of variable: $[w^{e}]F=[y^{-1}]\bigl(F\,w^{-e-1}\,dw/dy\bigr)$. With $\lambda+2=3/(1-y)$, $\lambda-1=3y/(1-y)$ and $e=x-1-\ell$, the coefficient becomes
+\[
+ 3^{2x}9^\ell[y^{N-1-3b-\ell}]
+ (1-y)^{N-1-4\ell}(1+2y)^{1-N}(1-y^3)^{-x+\ell}.
+\]
+
+For indices between $0$ and $m-1$, let
+\[
+ P_{j\ell}=\binom j\ell,\quad
+ A_{jj}=9^j,\quad V_{jj}=(-1)^j\binom{x-1}{j},
+ \quad U_{jb}=[z^{j-b}](1-z)^{-x},
+\]
+with $A,V$ diagonal and negative coefficient indices interpreted as zero. Set
+\[
+ M_{\ell b}=[y^{N-1-3b-\ell}]
+ (1-y)^{N-1-4\ell}(1+2y)^{1-N}(1-y^3)^\ell.
+\]
+The coefficient formula above gives $S=3(PAV^{-1})MUV$. Also
+\[
+ (UVP)_{jb}=V_{bb}[z^{j-b}](1-z)^{-x}(1-z)^{x-1-b}
+ =V_{bb}\binom jb.
+\]
+Hence $UVP=PV$, and with $R=PAV^{-1}$ this gives $R^{-1}SR=3MPA$.
+
+\paragraph{The group sum.}
+Put $v=(1+2y)/(1-y)$. Summing $\sum_{b\geq j}\binom bj y^{3b}=y^{3j}/(1-y^3)^{j+1}$ in the expression for $MPA$ gives its entries, including the factor $3$, as
+\[
+3[y^{N-1}]v^{1-N}\left(\frac{v^3-1}{9}\right)^\ell
+\left(\frac{9y^3}{1-y^3}\right)^j\frac1{1-y^3}.
+\]
+Conjugate by the diagonal matrix with entries $9^{-j}$ to remove the powers of $9$. Next multiply on the left by $P$ and on the right by $P^{-1}$. On the left this replaces $(v^3-1)^\ell$ by $v^{3\ell}$. On the right use
+\[
+ \sum_{h\geq j}(-1)^{h-j}\binom hj b^h
+ =\frac{b^j}{(1+b)^{j+1}},\qquad b=\frac{y^3}{1-y^3}.
+\]
+After multiplication by $1/(1-y^3)$ this is $y^{3j}$. The sums may be extended to infinity because $3m>N-1$. Thus $S$ is similar to
+\[
+ Z_{\ell j}=3[y^{b_j}]\phi(y)^{b_\ell},\qquad b_j=N-1-3j,
+ \qquad \phi(y)=\frac{1-y}{1+2y}.
+\]
+This $\phi$ is the involution used in the proof of Lemma~1, now in the variable $y$.
+
+For $\rho(y)=\omega y$, as in the proof of Lemma~1, let $G$ consist of the identity and the three conjugates $\rho^h\phi\rho^{-h}$, $h=0,1,2$. They act on $\{0,1,\omega,\omega^2\}$ as the identity and the three double transpositions. The action is faithful, so $G$ is a Klein four group. For each $k\in\mathcal K$ put $J_k(y)=\sum_{g\in G}g(y)^k$. Since all $b_j$ are congruent modulo $3$, the three conjugates contribute the same coefficient of $y^{b_j}$. Thus $(I_m+Z)_{\ell j}=[y^{b_j}]J_{b_\ell}(y)$.
+
+The rational function
+\[
+ \eta(y)=\frac{y(y^3-1)}{1+8y^3}
+\]
+satisfies $\eta(\phi(y))=\eta(y)$ and $\eta(\rho(y))=\omega\eta(y)$. It has simple poles at $\infty,-1/2,-\omega/2,-\omega^2/2$, the orbit of $\infty$ under $G$. At infinity its leading term is $y/8$, and at zero its leading term is $-y$.
+
+For $k>0$, only the identity summand of $J_k$ has a pole at infinity, so $J_k(y)=y^k+O(1)$ there. Its poles are confined to the orbit of infinity. Subtract $8^k\eta^k$ to lower the pole order at infinity and, by invariance, at every point on that orbit. Repeating this step shows that $J_k$ is a polynomial in $\eta$ of degree $k$ with leading coefficient $8^k$. For $k=0$ we have $J_0=4$. Since $\rho$ normalizes $G$, $J_k(\rho(y))=\omega^k J_k(y)$. Hence the powers in that polynomial have exponents congruent to $k$ modulo $3$. The change of basis from the $J_k$ to the $\eta^k$, restricted to $k\in\mathcal K$, is triangular. The selected Taylor coefficients of $\eta^k$ form an oppositely triangular matrix with diagonal $(-1)^k$. Their determinant product gives the claimed ratio.
+\end{proof}
+
+\section{Comparison with the conjectured product}
+
+At $n=x$ the entries of the original matrix are $(-1)^{k_j}(B_{ij}+C_{ij})$, with $B$ and $C$ as in Lemma~2, by the binomial identity $\binom{b+k}{k}=(-1)^k\binom{-b-1}{k}$. Thus the preceding lemma gives the exact value of $D_a(x,x)$.
+
+Here are details for matching the normalization in the theorem. At fixed $a$, increasing $x$ by three changes the sign $(-1)^{\sum\mathcal K+3x(x-1)/2+ax}$ by a factor $-1$, since $\sum\mathcal K$ increases by $x-a+2$. The conjectured sign changes by the same factor. The power of two in the diagonal correction is
+$N(N+1)/2+\ind{N\equiv1\ (3)}$, where $N=x-a\geq-1$. Its three-step multiplier is $2^{3N+6}$.
+
+For the absolute value, the three-step quotient of the Vandermonde factor is
+\[
+3^{3x+3}\,
+\frac{(x+1-a)!\ \prod_{h=0}^{2}(x+h)!\ \prod_{h=-1}^{10}(4x+h)!}
+{\prod_{h=-1}^{7}(3x+h)!\ \prod_{h=0}^{2}(3x+a+3h)!\ 
+ \prod_{h=0}^{3}(4x+1-a+3h)!}.
+\]
+On the conjectured side the corresponding quotient uses the next three factors of $\Xi$ and the unshifted base product. The latter products follow from \cite[(7.6), (7.9), (7.13)]{KKS} for $a=0$, and from \cite[(7.7), (7.8)]{KKS} for $a=1,2$, respectively. At $n=1,2$ the $a=0$ values are $2,16$ by direct calculation. For $a=2$ the factors of (7.21) at $x=0$ differ from those of (7.8) for $i\geq2$ by $i/(i-1)$, whose product cancels the $1/n$.
+
+Write $\sigma=x+1+(1,0,2)_a$ and $\tau=4x+2+2a$. The fractional gamma factors in the three-step quotient of the unshifted product reduce by the recurrence $\Gamma(z+1)=z\Gamma(z)$ \cite[(5.5.1)]{DLMF} and Gauss's multiplication formula with multiplier three \cite[(5.5.6)]{DLMF} to
+\[
+ \frac{3^{\tau-\sigma+3}\Gamma(\sigma)}
+ {\Gamma(\tau)(\tau+1)(\tau+2)(\tau+5)}.
+\]
+It remains to compare the two three-step quotients, each of which is now a power of $2$, a power of $3$, and a quotient of factorials of linear functions of $x$. The quotient of the factorial parts, in the order diagonal over conjectured and without the three linear factors involving $\tau$, is
+\[
+\begin{array}{c|c}
+a&\text{factorial quotient}\\ \hline
+0&27/[256(x+1)(4x+3)(4x+7)]\\[2pt]
+1&27/[128(2x+3)(4x+5)(4x+9)]\\[2pt]
+2&729/[256(x+2)(4x+7)(4x+11)] .
+\end{array}
+\]
+Each row is an identity between rational functions of $x$, obtained by applying $(r+1)!=(r+1)\,r!$ to terms of the same slope in $x$. Collecting the remaining powers of $2$ and $3$ leaves the factors $64(\tau+1)(\tau+2)(\tau+5)$ and $3^{-3}$, $3^{-3}$, $3^{-6}$, respectively, and the product of each row with these factors is one. We do not write out this bookkeeping. It is a finite verification, and it was carried out by computer algebra in two independent ways: the program \texttt{product\_check.py} performs the cancellation slope by slope, and the program \texttt{normalisation\_check.py} takes the three-step quotients as displayed in this section (the Vandermonde quotient, the power $2^{3N+6}$, and the gamma factors after the multiplication formula; for $a=2$ the gamma factors are taken in the equivalent form printed in (7.21)), compares each display with exact values computed from the closed form of Lemma~2 and from the printed right-hand sides of (7.19)--(7.21) for $1\le x\le57$, and checks that the quotient of the displayed expressions simplifies to $1$ as a function of $x$ (Section~6). The two expressions therefore have the same three-step quotient. At $x=1,2,3$ the signed diagonal values are
+\[
+ \begin{array}{c|rrr}
+ a\backslash x&1&2&3\\ \hline
+ 0&4&80&-96768\\
+ 1&-2&-180&-120960\\
+ 2&1&-45&-122472
+ \end{array}
+\]
+from both expressions. This proves the diagonal product for $x\geq1$. The size-independence lemma gives the theorem for $n\geq x$. The case $x=0$ follows directly from the unshifted normalization.
+
+
+\section{Verification}
+
+The proof above is a proof on paper, with one exception: the identity between rational functions of
+$x$ at the end of Section~5 is verified by the programs \texttt{normalisation\_check.py} and
+\texttt{product\_check.py}. The archive published with this preprint contains four programs. They work
+in exact integer and rational arithmetic and in symbolic algebra, with no floating point. Apart from
+that one identity they do not check the proof, and a finite range proves nothing about larger
+parameters. Every line that reports agreement is printed after the corresponding check has passed;
+a failed check stops the program with a nonzero exit status.
+
+\begin{itemize}
+\item \texttt{verify/check\_conjecture13\_statement.py} (Python standard library only), run as
+\texttt{python3 check\_conjecture13\_statement.py --max-x 12 --extra 8}. For $a\in\{0,1,2\}$,
+$0\le x\le 12$ and $\max(1,x)\le n\le x+8$ it builds the matrix of $E_{a,x,a-x,a-3x}(n)$ from the
+definition, computes the determinant exactly, and compares it with the right-hand sides of
+(7.19)--(7.21) as printed in \cite{KKS}: 348 determinants, 0 mismatches. A deliberately altered sign
+exponent is rejected in 42 of 42 comparisons. It also tests Lemma~1 directly (324 cases with
+$1\le x\le12$, $x\le n\le x+8$) and Lemma~2 directly (250 cases with $1\le x\le20$, $0\le a\le x+1$),
+with 0 mismatches, and counts the failures of the printed formula below the range: 187 of the 198
+cases with $1\le n<x\le12$. Runtime: about 3 seconds.
+\item \texttt{verify/normalisation\_check.py} (needs SymPy), run as
+\texttt{python3 normalisation\_check.py}. For $a=0,1,2$ it compares the diagonal value given by
+Lemma~2, including its sign, with the printed right-hand sides at $n=x$, exactly, for
+$1\le x\le60$; it compares the displays of Section~5 with exact values for $1\le x\le57$; and it
+checks that the quotient of the two displayed three-step ratios simplifies to $1$ as a function of
+$x$. The sign for all $x$ is the argument at the start of Section~5; the program checks it only in
+the finite range. A deliberately altered
+power of two gives the quotient $1/2$ and is rejected. This step relies on SymPy's simplification of
+gamma functions of integer-linear arguments. Runtime: under one second.
+\item \texttt{verify/product\_check.py} (needs SymPy), run as \texttt{python3 product\_check.py}. An
+independent implementation of the same three-step identity, which cancels the factorials slope by
+slope, and of the nine values in the table of Section~5. Runtime: under one second.
+\item \texttt{verify/verify.py} (needs SymPy), run as \texttt{python3 verify.py --max-shift 24}. For
+each shift $1\le x\le 24$ and each $a$ it checks, on a finite window of rows and columns, the diagonal
+value $D_a(x,x)/D_a(x,0)$ against the product and the column relations used in the proof of Lemma~1.
+It computes no determinant with $n>x$; that these finite checks cover every $n\ge x$ is the content of
+Lemma~1 and is not checked by the program. Runtime: about 40 seconds (between 40 and 44 seconds in four runs).
+\end{itemize}
+Runtimes were measured on an Apple M5 Max (one thread) with Python 3.9.6 and SymPy 1.14.0. The logs of
+these runs are in the archive under \texttt{logs/}.
+
+\section{Scope and limits}
+
+\begin{itemize}
+\item The theorem covers $n\ge\max(1,x)$. For $1\le n<x$ the printed formulas fail in most cases
+(Section~6), and we have no formula there.
+\item The case $x=0$ is not proved here; it is taken from \cite[Theorem~12]{KKS}, whose proof uses
+computer algebra (the holonomic Ansatz) and which we did not re-check beyond comparing the three
+shift-$0$ evaluations with direct determinants for $1\le n\le8$. For $a=0$ and $n=1,2$, which the relations (7.9) and (7.13) of
+\cite{KKS} do not cover, the values $2$ and $16$ are computed directly. The invertibility of the
+leading block in the proof of Lemma~1 also rests on those evaluations.
+\item Section, theorem and equation numbers of \cite{KKS} were read in the arXiv version v1. The
+journal version was not available to us and was not compared.
+\item One step, the rational-function identity at the end of Section~5, is verified by computer
+algebra and not written out.
+\item The proof has not been formalised in a proof assistant and has not been checked by a specialist
+in determinant evaluations. It was reviewed step by step by a separate AI system that was given the
+files and not the author's conclusions.
+\item The programs test finite ranges only.
+\end{itemize}
+
+\section{AI disclosure}
+
+Text and code were produced with substantial help from AI systems; the author directed the work.
+The proof was found and written with OpenAI Codex, and it was reviewed and prepared for release with
+Anthropic Claude.
+
+\begin{thebibliography}{9}
+\bibitem{KKS}
+C.~Koutschan, C.~Krattenthaler and M.~J.~Schlosser,
+Determinant evaluations inspired by Di Francesco's determinant for twenty-vertex configurations,
+\emph{J.\ Symbolic Comput.} 127 (2025), 102352,
+\href{https://doi.org/10.1016/j.jsc.2024.102352}{doi:10.1016/j.jsc.2024.102352};
+\href{https://arxiv.org/abs/2401.08481v1}{arXiv:2401.08481v1}. Section, theorem and equation numbers
+refer to the arXiv version~v1.
+\bibitem{CCY}
+Q.~Chen, S.~Chern and A.~Yoshida,
+Domino tilings, nonintersecting lattice paths and subclasses of Koutschan--Krattenthaler--Schlosser determinants,
+\emph{J.\ Combin.\ Theory Ser.\ A} 221 (2026), 106159,
+\href{https://doi.org/10.1016/j.jcta.2026.106159}{doi:10.1016/j.jcta.2026.106159};
+\href{https://arxiv.org/abs/2507.15665v2}{arXiv:2507.15665v2}. The theorem number refers to the arXiv
+version~v2.
+\bibitem{DLMF}
+NIST Digital Library of Mathematical Functions,
+\S5.5, Functional Relations (Chapter~5, Gamma Function), equations (5.5.1) and (5.5.6),
+\url{https://dlmf.nist.gov/5.5}, read on 11~December~2026.
+\end{thebibliography}
+\end{document}

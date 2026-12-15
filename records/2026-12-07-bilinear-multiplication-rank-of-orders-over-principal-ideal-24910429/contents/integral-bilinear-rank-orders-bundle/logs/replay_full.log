@@ -1,0 +1,233 @@
+# Fresh run from the unpacked bundle, 2026-12-05, Apple M5 Max, macOS, Python 3.12.13 + SymPy 1.14.0, Apple clang
+Unified Exact Verification Suite — Python 3.12.13 on Darwin (arm64)
+
+>>> Running Pillar 1 & 3 (Connected-Component LB & Sharp Linear Hasse Defects) [verify/pillar1_connected_and_hasse.py]
+=== Pillar 1 & 3: Connected-Component Lower Bound & Sharp Linear Hasse Defects ===
+  [OK] 1.1 Matroid splitting, Lemma 4 idempotent recovery (2+2, fake-split, Galois), and universal R=2n-1 sharpness (F_2 & Q, n=2..5).
+  [OK] 1.2 Multiquadratic maximal orders O_{K_m} (m=2..5): prime tuples, exact trace-Gram discriminants, and local schemes (O_{K_2} mod p^3, O_{K_3} mod p^2).
+  [OK] 1.3 Glued orders O_n(p_1..p_{n-1}) (n=3..8 symbolic global, n=3..6 local; Delta_Z=n-2) and E_k (k=1..4; R_Z=3k, local 2k+1).
+  [SKIP-OPTIONAL] 1.4 python-sat not installed; skipping optional F_2 (n=4, R=5) SAT stress check.
+  [OK] 1.5 Tamper / mutation tests: 4/4 corrupted witnesses rejected.
+=== Pillar 1 & 3 COMPLETE in 1.24s ===
+
+
+>>> Running Pillar 2 (All Rank-3 Commutative Rings: Pure, Monogenic, Delone-Faddeev) [verify/pillar2_cubic_rings.py]
+=== Pillar 2: Complete Classification of All Rank-3 Commutative Rings ===
+  [OK] 2.1 Pure cubics y^3 - m: all 4 linear Z[k] families verified symbolically + 151 direct m in [-100, 100].
+  [OK] 2.2 General monic cubics: symbolic Families A/B/C, all 1,728 mod-12 classes (760 R<=5, 968 R=6), 5-arcs, and Hasse failures A1 & A2.
+  [OK] 2.3 Delone-Faddeev rings: associativity, GL_2(D) isomorphisms, linear DF-A/B/C, all 20,736 mod-12 forms, and R(0,3,1,2).
+  [OK] 2.4 Tamper / mutation tests: 3/3 corrupted witnesses rejected.
+=== Pillar 2 COMPLETE in 1.17s ===
+
+
+>>> Running Pillar 4 (Universal Minimum Order Rank & Suborder Rank Drops) [verify/pillar4_min_order_rank.py]
+=== SUITE 1: Theorem 1 Symbolic Polynomial Verification over Z[p_0..p_{n-1}, m] ===
+  [PASS] n=2: 8/8 symbolic identities over Z[p_0..p_1, m], L_2=1, index=(m*1)^1*1 (+ nilpotent P(t)=t^2 verified)
+  [PASS] n=3: 27/27 symbolic identities over Z[p_0..p_2, m], L_3=6, index=(m*6)^2*1 (+ nilpotent P(t)=t^3 verified)
+  [PASS] n=4: 64/64 symbolic identities over Z[p_0..p_3, m], L_4=120, index=(m*120)^3*2 (+ nilpotent P(t)=t^4 verified)
+  [PASS] n=5: 125/125 symbolic identities over Z[p_0..p_4, m], L_5=2520, index=(m*2520)^4*12 (+ nilpotent P(t)=t^5 verified)
+
+=== SUITE 2: Theorems 1 & 2 — Inert-at-2 Fields (n=2..10) & Non-Monogenic Orders ===
+  [PASS] n= 2: irred mod 2, Griesmer R_Z(O_K)>= 3 (>= 3), R_Z(O_{P,1})= 3, drop>= 0 (8/8 exact)
+  [PASS] n= 3: irred mod 2, Griesmer R_Z(O_K)>= 6 (>= 5), R_Z(O_{P,1})= 5, drop>= 1 (27/27 exact)
+  [PASS] n= 4: irred mod 2, Griesmer R_Z(O_K)>= 8 (>= 8), R_Z(O_{P,1})= 7, drop>= 1 (64/64 exact)
+  [PASS] n= 5: irred mod 2, Griesmer R_Z(O_K)>=12 (>=10), R_Z(O_{P,1})= 9, drop>= 3 (125/125 exact)
+  [PASS] n= 6: irred mod 2, Griesmer R_Z(O_K)>=14 (>=13), R_Z(O_{P,1})=11, drop>= 3 (216/216 exact)
+  [PASS] n= 7: irred mod 2, Griesmer R_Z(O_K)>=17 (>=16), R_Z(O_{P,1})=13, drop>= 4 (343/343 exact)
+  [PASS] n= 8: irred mod 2, Griesmer R_Z(O_K)>=19 (>=19), R_Z(O_{P,1})=15, drop>= 4 (512/512 exact)
+  [PASS] n= 9: irred mod 2, Griesmer R_Z(O_K)>=24 (>=21), R_Z(O_{P,1})=17, drop>= 7 (729/729 exact)
+  [PASS] n=10: irred mod 2, Griesmer R_Z(O_K)>=26 (>=24), R_Z(O_{P,1})=19, drop>= 7 (1000/1000 exact)
+  [PASS] Dedekind non-monogenic cubic (x^3-x^2-2x-8): suborder in Z[x] subset O_K has R_Z=5, [Z[x]:O]=36
+  [PASS] Quartic x^4+x^3+2x^2-4x+3: suborder in Z[x] subset O_K has R_Z=7, [Z[x]:O]=3456000
+
+=== SUITE 3: Theorem 3 — Degree-4 Scalar Suborders, Q(zeta_8), Q_16, & F_2[y]/(y^4) ===
+  [PASS] Theorem 3(a): 64/64 symbolic identities verified over Z[a,b,c,d,m] for Z + 60m*Z[t]
+  [PASS] Theorem 3(b): 64/64 exact integer verification on Z + 30*Z[zeta_8] (hence Z_2 + 2*Z_2[zeta_8])
+  [PASS] Theorem 3(b) lower bound: all 40 rank-5 decomps of F_2[y]/(y^3) checked -> 0/1280 upper-right I_2 hits (proving R_{F_2}(F_2[y]/(y^4)) = 8)
+  [PASS] Theorem 3(c): 64/64 exact Z_(2) verification of SYMMETRIC rank-7 index-16 suborder of Z_16
+  [PASS] Theorem 3(c) mod-4 dichotomy: J-rank=52/64, 12/12 rooted quartics lift, 4/4 rootless quartics have 0/168 GL_3(F_2) lifts
+  [PASS] Rank-3 Symmetric Hyperbola Families & Suborder Drops (Z+2*O_K disc=-239, Dedekind Z+3*O_K disc=-503, disc=-23, Z[cbrt(2)])
+
+=== SUITE 4: Theorem 4 — Moduli Characterization Extraction Checks ===
+  [PASS] Theorem 4 extraction on Q(zeta_8) x^4+1 (n=4): 4 finite d_i + 2 finite poles + inf = 7 distinct points in P^1(Q)
+  [PASS] Theorem 4 extraction on Q_16 x^4+x+1 (n=4): 4 finite d_i + 2 finite poles + inf = 7 distinct points in P^1(Q)
+  [PASS] Theorem 4 extraction on Q_32 x^5+x^2+1 (n=5): 5 finite d_i + 3 finite poles + inf = 9 distinct points in P^1(Q)
+
+=== SUITE 5: Explicit Mutation Tests ===
+  [PASS] All 4/4 mutation tests caught as expected!
+
+ALL 5 SUITES PASSED (0 floats, 4/4 mutations caught) in 4.89s!
+
+>>> Running Pillar 5 (Moduli Space M_{2n-1}(K) & Ideal Factorization Rigidity) [verify/pillar5_moduli.py]
+=== Pillar 5: Moduli Characterization M_{2n-1}(K) & Ideal Factorization Rigidity ===
+  [OK] 5.1 Degree-3 moduli extraction verified on 5 cubic orders (y^3-3, y^3-12, y^3-20, Z+2*O_K, non-monogenic disc=-1759: pts=[(-6, 1), (-4, 1), (-2, 1), (1, 0), (0, 1)]).
+  [OK] 5.2 Degree-4 moduli extraction on Q(zeta_8) x^4+1: 4 finite d_i + 2 finite poles + oo = 7 distinct points in P^1(Q).
+  [OK] 5.2 Degree-4 moduli extraction on Q_16 x^4+x+1: 4 finite d_i + 2 finite poles + oo = 7 distinct points in P^1(Q).
+  [OK] 5.2 Degree-5 moduli extraction on Q_32 x^5+x^2+1: 5 finite d_i + 3 finite poles + oo = 9 distinct points in P^1(Q).
+  [OK] 5.3 Tamper / mutation tests: 2/2 corrupted moduli inputs rejected.
+=== Pillar 5 COMPLETE in 0.72s ===
+
+
+>>> Running Pillar 6 (Degree >= 4 Lifting, Quartics, Quintics, x^8+1) [verify/pillar6_deg4_higher.py]
+==============================================================================
+MASTER EXACT VERIFICATION SUITE (DEGREE >= 4 LOCAL & GLOBAL BILINEAR RANK)
+==============================================================================
+[Suite 1] Theorem 1 — Universal Non-Eisenstein Double-y-Shift (Z_2, Z_3, Z_5)...
+  PASS: 60 Z_2 cubics (symmetric 5-product schemes), 168 Z_2 quartics (symmetric 8-product schemes), Z_3 (8-product) & Z_5 (symmetric 7-product) + tamper.
+[Suite 2] Theorem 2 — Universal Root-Factorization Formula (symbolic schemes with 5, 8 and 11 products for n=3, 4, 5)...
+  PASS: Symbolic 64/64 over Z[r0,r1,r2] (8-product scheme, y^4-1 max|c|=8) & 125/125 over Z[r0..r3] (11-product scheme) + tamper.
+[Suite 3] Theorems 3 & 4 — Complete Z_2, Z_p, and All-Moduli Z/N*Z Classification...
+  3a) Self-contained T_3 mod-4 dichotomy (40 bases: [40,0]*4) & 11-orbit R_{F_2}((y^2+y+1)^2)=9 PASS (1.70s).
+  3b-c) PASS: Exact Legendre table (7<=p<=37) & ALL 819 finite-moduli pairs (2<=N<=40, 0<=m<N) 64/64 verified + tamper!
+[Suite 4] Theorem 5 — Infinite Integral Rank-8 Quartic Families (symbolic Z[s2,s3] & Z[k])...
+  PASS: All 4 2-param Z[s2,s3] families (64/64), Family A Z[k] (64/64, y^4-4 max|c|=17), Z[y]/(y^4-13), & 10 Z[1/3] sym witnesses + tamper!
+[Suite 5] Theorem 6 — Universal (y, y^2)-Shift Eisenstein Theorem (n=5..8)...
+  PASS: Symbolic Z[s1..s4] Eisenstein quintics (12-product scheme, i.e. R<=12; =12 is conditional on the F_2 census, y^5-2 max|c|=141), 64 Z_2 quintics, y^6-2 (R<=16 over Z, max|c|=133), y^7-2 (R<=20 over Z, max|c|=1582), x^8+1 (R<=26 over Z & R<=24 over Z_2/Z[1/13]) + tampers!
+==============================================================================
+ALL 5 SUITES + MUTATION/TAMPER TESTS PASSED (elapsed 3.00s, ZERO FLOATS).
+==============================================================================
+[OK] Data integrity verified (SHA-256 matched for y4_K8.txt and orbits_658_hlift.txt).
+
+>>> Compiling & executing all 6 C++17 exhaustive verifiers using clang++
+
+--- Building & running verify/cpp/deg3_df_mod4_mod8.cpp ---
+  pure y^3 - 0 (mod 8): rank_F2=5, F2_decomps=40, mod4_lifts=40, mod8_lifts=40
+  pure y^3 - 1 (mod 8): rank_F2=4, F2_decomps=3, mod4_lifts=3, mod8_lifts=3
+  pure y^3 - 2 (mod 8): rank_F2=5, F2_decomps=40, mod4_lifts=0, mod8_lifts=0
+  pure y^3 - 3 (mod 8): rank_F2=4, F2_decomps=3, mod4_lifts=3, mod8_lifts=3
+  pure y^3 - 4 (mod 8): rank_F2=5, F2_decomps=40, mod4_lifts=40, mod8_lifts=24
+  pure y^3 - 5 (mod 8): rank_F2=4, F2_decomps=3, mod4_lifts=3, mod8_lifts=3
+  pure y^3 - 6 (mod 8): rank_F2=5, F2_decomps=40, mod4_lifts=0, mod8_lifts=0
+  pure y^3 - 7 (mod 8): rank_F2=4, F2_decomps=3, mod4_lifts=3, mod8_lifts=3
+  Delone-Faddeev (0,1,1,0) [split F_2^3]: rank_F2=3, F2_decomps=1, mod4_lifts=1, mod8_lifts=1
+[PASS] deg3_df_mod4_mod8 self-test passed (all assertions & mutation tests) in 0.0169132s
+[PASS] deg3_df_mod4_mod8 --all-df256 verified all 256 Delone-Faddeev forms in 0.0228304s:
+  R_{Z/4Z} histogram: rank3=16, rank4=144, rank5=40, rank6=56 (32 irred mod 2 + 24 2-Eisenstein Farkas-certified 0/40 lifts)
+  Mod-8 stabilization: 200/200 mod-4-liftable forms verified mod 8.
+
+--- Building & running verify/cpp/deg4_analyze.cpp ---
+F2[y]/(y^4) rank-7 count = 0
+F2[y]/(y^4) rank-8 count = 9248
+F2[y]/(y^4) distinct 8D subspaces = 1440
+
+=== dim(coker J) distribution across all 9248 rank-8 F2[y]/(y^4) decomps ===
+  dim(coker J) = 5 : 2688 decompositions
+  dim(coker J) = 6 : 96 decompositions
+  dim(coker J) = 7 : 2080 decompositions
+  dim(coker J) = 8 : 2592 decompositions
+  dim(coker J) = 10 : 1728 decompositions
+  dim(coker J) = 11 : 64 decompositions
+
+=== Mod-4 lift counts across all 16 classes y^4 = 2*(g0 + g1 y + g2 y^2 + g3 y^3) (mod 4) ===
+  g=(0,0,0,0) [mask  0]: 9248 / 9248 lift to Z/4
+  g=(1,0,0,0) [mask  1]:    0 / 9248 lift to Z/4
+  g=(0,1,0,0) [mask  2]: 9248 / 9248 lift to Z/4
+  g=(1,1,0,0) [mask  3]:    0 / 9248 lift to Z/4
+  g=(0,0,1,0) [mask  4]: 9248 / 9248 lift to Z/4
+  g=(1,0,1,0) [mask  5]:    0 / 9248 lift to Z/4
+  g=(0,1,1,0) [mask  6]: 9248 / 9248 lift to Z/4
+  g=(1,1,1,0) [mask  7]:    0 / 9248 lift to Z/4
+  g=(0,0,0,1) [mask  8]: 9248 / 9248 lift to Z/4
+  g=(1,0,0,1) [mask  9]:    0 / 9248 lift to Z/4
+  g=(0,1,0,1) [mask 10]: 9248 / 9248 lift to Z/4
+  g=(1,1,0,1) [mask 11]:    0 / 9248 lift to Z/4
+  g=(0,0,1,1) [mask 12]: 9248 / 9248 lift to Z/4
+  g=(1,0,1,1) [mask 13]:    0 / 9248 lift to Z/4
+  g=(0,1,1,1) [mask 14]: 9248 / 9248 lift to Z/4
+  g=(1,1,1,1) [mask 15]:    0 / 9248 lift to Z/4
+
+=== Inspecting mod-8 quadratic form structure on first 10 decomps (for y^4 = 4 mod 8) ===
+  dec  0: dim(coker)=10, dim(ker)=42 | polar ranks: [c=1,l=1,rk=2] [c=1,l=3,rk=4] [c=0,l=0,rk=2] [c=1,l=0,rk=6] [c=1,l=1,rk=2] [c=0,l=1,rk=4] [c=0,l=1,rk=2] [c=0,l=0,rk=2] [c=0,l=0,rk=4] [c=1,l=0,rk=2]
+  dec  1: dim(coker)=10, dim(ker)=42 | polar ranks: [c=1,l=1,rk=2] [c=1,l=1,rk=4] [c=0,l=0,rk=2] [c=1,l=0,rk=6] [c=1,l=1,rk=2] [c=0,l=1,rk=4] [c=0,l=0,rk=2] [c=0,l=0,rk=2] [c=0,l=0,rk=4] [c=1,l=0,rk=2]
+  dec  2: dim(coker)=10, dim(ker)=42 | polar ranks: [c=1,l=1,rk=2] [c=1,l=1,rk=2] [c=0,l=0,rk=0] [c=1,l=0,rk=2] [c=1,l=1,rk=2] [c=1,l=0,rk=2] [c=0,l=1,rk=2] [c=0,l=0,rk=2] [c=0,l=0,rk=4] [c=1,l=0,rk=2]
+  dec  3: dim(coker)=10, dim(ker)=42 | polar ranks: [c=1,l=1,rk=2] [c=1,l=1,rk=2] [c=0,l=0,rk=0] [c=1,l=0,rk=2] [c=1,l=1,rk=2] [c=1,l=0,rk=2] [c=0,l=1,rk=2] [c=0,l=0,rk=2] [c=0,l=0,rk=4] [c=1,l=0,rk=2]
+  dec  4: dim(coker)=10, dim(ker)=42 | polar ranks: [c=1,l=1,rk=4] [c=1,l=2,rk=4] [c=0,l=0,rk=2] [c=1,l=0,rk=6] [c=1,l=1,rk=2] [c=0,l=0,rk=4] [c=0,l=1,rk=2] [c=0,l=0,rk=2] [c=0,l=0,rk=4] [c=1,l=0,rk=4]
+  dec  5: dim(coker)=10, dim(ker)=42 | polar ranks: [c=1,l=1,rk=4] [c=1,l=0,rk=4] [c=0,l=0,rk=2] [c=1,l=0,rk=6] [c=1,l=1,rk=2] [c=0,l=1,rk=4] [c=0,l=0,rk=2] [c=0,l=0,rk=2] [c=0,l=0,rk=4] [c=1,l=0,rk=4]
+  dec  6: dim(coker)=10, dim(ker)=42 | polar ranks: [c=1,l=0,rk=4] [c=1,l=1,rk=2] [c=0,l=0,rk=0] [c=1,l=0,rk=2] [c=1,l=1,rk=2] [c=1,l=1,rk=2] [c=0,l=0,rk=2] [c=0,l=0,rk=2] [c=0,l=0,rk=4] [c=1,l=0,rk=4]
+  dec  7: dim(coker)=10, dim(ker)=42 | polar ranks: [c=1,l=0,rk=4] [c=1,l=1,rk=2] [c=0,l=0,rk=0] [c=1,l=0,rk=2] [c=1,l=1,rk=2] [c=1,l=1,rk=2] [c=0,l=1,rk=2] [c=0,l=0,rk=2] [c=0,l=0,rk=4] [c=1,l=0,rk=4]
+  dec  8: dim(coker)=10, dim(ker)=42 | polar ranks: [c=1,l=1,rk=4] [c=0,l=16,rk=4] [c=0,l=0,rk=2] [c=1,l=1,rk=4] [c=1,l=1,rk=2] [c=0,l=1,rk=2] [c=0,l=1,rk=2] [c=0,l=0,rk=2] [c=0,l=0,rk=2] [c=1,l=0,rk=4]
+  dec  9: dim(coker)=10, dim(ker)=42 | polar ranks: [c=1,l=1,rk=4] [c=0,l=15,rk=4] [c=0,l=0,rk=2] [c=1,l=1,rk=4] [c=1,l=1,rk=2] [c=0,l=1,rk=2] [c=0,l=1,rk=2] [c=0,l=0,rk=2] [c=0,l=0,rk=2] [c=1,l=0,rk=4]
+[OK] Regenerated y4_K8.txt matches verify/data/y4_K8.txt byte-for-byte (SHA-256 identical).
+
+--- Building & running verify/cpp/deg4_mod8_structure.cpp ---
+=== dim(V_eff) distribution across all 9248 decompositions (max = 12) ===
+  dim(V_eff) =  0 : 1536 decompositions
+  dim(V_eff) =  2 : 1152 decompositions
+  dim(V_eff) =  4 :   96 decompositions
+  dim(V_eff) =  5 : 2080 decompositions
+  dim(V_eff) =  7 : 2496 decompositions
+  dim(V_eff) =  8 :   96 decompositions
+  dim(V_eff) =  9 : 1728 decompositions
+  dim(V_eff) = 12 :   64 decompositions
+
+=== EXACT MOD-8 LIFTABILITY ACROSS ALL 128 MOD-4-LIFTABLE QUARTICS ===
+Format: y^4 = 2*(g1 y + g2 y^2 + g3 y^3) + 4*(h0 + h1 y + h2 y^2 + h3 y^3) mod 8
+  g=(0,0,0,0) h=(0,0,0,0): SAT=9248  UNSAT=   0  UNK=   0
+  g=(0,0,0,0) h=(1,0,0,0): SAT=5664  UNSAT=3584  UNK=   0
+  g=(0,0,1,0) h=(0,1,0,1): SAT=9248  UNSAT=   0  UNK=   0
+  g=(0,0,1,0) h=(1,1,0,1): SAT=5664  UNSAT=3584  UNK=   0
+
+SUMMARY OF ALL 128 CLASSES:
+  (SAT=5664, UNSAT=3584, UNK=   0) :  32 classes
+  (SAT=9248, UNSAT=   0, UNK=   0) :  96 classes
+Total classes with SAT=0 and UNK=0 (PROVABLY MOD-8 RANK JUMP!): 0 / 128
+
+=== PURE QUARTICS y^4 - m (mod 8) ===
+  m=0 (y^4 = 0 mod 8): SAT=9248 UNSAT=0 UNK=0
+  m=4 (y^4 = 4 mod 8): SAT=5664 UNSAT=3584 UNK=0
+  m=1 (y^4 = 1 mod 8, shifted z^4=4z+2z^2+4z^3): SAT=9248 UNSAT=0 UNK=0
+  m=5 (y^4 = 5 mod 8, shifted z^4=4+4z+2z^2+4z^3): SAT=5664 UNSAT=3584 UNK=0
+
+--- Building & running verify/cpp/deg4_probe_mod16.cpp ---
+  y^4 = 0 (control)     : checked=   5  mod8_sat=   5  mod16_FOUND=   5 (first=0, samples=5)
+  y^4 = 4               : checked= 133  mod8_sat=   5  mod16_FOUND=   5 (first=128, samples=5)
+  y^4 = 8               : checked=  10  mod8_sat=  10  mod16_FOUND=   5 (first=4, samples=1685)
+  y^4 = 12              : checked= 133  mod8_sat=   5  mod16_FOUND=   5 (first=128, samples=5)
+  y^4 = 1 (shifted)     : checked=   5  mod8_sat=   5  mod16_FOUND=   5 (first=0, samples=41)
+  y^4 = 5 (shifted)     : checked= 133  mod8_sat=   5  mod16_FOUND=   5 (first=128, samples=5)
+  y^4 = 9 (shifted)     : checked=   5  mod8_sat=   5  mod16_FOUND=   5 (first=0, samples=270)
+  y^4 = 13 (shifted)    : checked= 133  mod8_sat=   5  mod16_FOUND=   5 (first=128, samples=5)
+  y^4 = 2y              : checked=   5  mod8_sat=   5  mod16_FOUND=   5 (first=0, samples=6)
+  y^4 = 2y + 4          : checked=   5  mod8_sat=   5  mod16_FOUND=   5 (first=0, samples=8)
+  y^4 = 2y + 8          : checked=   5  mod8_sat=   5  mod16_FOUND=   5 (first=0, samples=8)
+  y^4 = 2y^2            : checked=   5  mod8_sat=   5  mod16_FOUND=   5 (first=0, samples=19)
+  y^4 = 2y^2 + 4        : checked= 133  mod8_sat=   5  mod16_FOUND=   5 (first=128, samples=5)
+  y^4 = 2y^2 + 8        : checked=   5  mod8_sat=   5  mod16_FOUND=   5 (first=0, samples=19)
+  y^4 = 2y^3 + 4        : checked= 133  mod8_sat=   5  mod16_FOUND=   5 (first=128, samples=5)
+
+--- Building & running verify/cpp/deg5_all_mod8.cpp ---
+2-EISENSTEIN MOD-4 QUINTICS (16 classes, f0=1): 0 / 246944 rank-11 lifts (assert == 0 PASS)
+=== COMPLETE SUMMARY ACROSS ALL 512 MOD-4-LIFTABLE MOD-8 QUINTICS ===
+  (SAT= 1379, UNSAT=14055, UNK=    0) :  64 classes
+  (SAT= 5379, UNSAT=10055, UNK=    0) :  64 classes
+  (SAT= 5427, UNSAT=10007, UNK=    0) : 256 classes
+  (SAT=13951, UNSAT= 1483, UNK=    0) :  16 classes
+  (SAT=14858, UNSAT=  576, UNK=    0) :  16 classes
+  (SAT=15434, UNSAT=    0, UNK=    0) :  96 classes
+
+TOTAL MOD-8 RANK-JUMP CLASSES (SAT=0, UNK=0): 0 / 512
+
+--- Building & running verify/cpp/deg5_y5m4_mod16.cpp ---
+y^5 - 4 across all 15,434 H_lift-orbit bases:
+  mod8_EXACTLY_VERIFIED (125/125 mod 8)  = 1379 / 15434
+  mod16_EXACTLY_VERIFIED (125/125 mod 16)= 1379 / 15434 (first=1696)
+
+============================================================
+VERIFICATION SUMMARY (all exact assertions & tamper checks exited 0):
+  verify/pillar1_connected_and_hasse.py             1.50s
+  verify/pillar2_cubic_rings.py                     1.40s
+  verify/pillar4_min_order_rank.py                  5.19s
+  verify/pillar5_moduli.py                          0.92s
+  verify/pillar6_deg4_higher.py                     3.04s
+  verify/cpp/deg3_df_mod4_mod8.cpp                  1.41s
+  verify/cpp/deg4_analyze.cpp                      94.95s
+  verify/cpp/deg4_mod8_structure.cpp                6.29s
+  verify/cpp/deg4_probe_mod16.cpp                   1.71s
+  verify/cpp/deg5_all_mod8.cpp                     17.59s
+  verify/cpp/deg5_y5m4_mod16.cpp                   49.28s
+  TOTAL                                           183.28s
+============================================================
+real 183.31
+user 145.31
+sys 0.92
+EXIT 0

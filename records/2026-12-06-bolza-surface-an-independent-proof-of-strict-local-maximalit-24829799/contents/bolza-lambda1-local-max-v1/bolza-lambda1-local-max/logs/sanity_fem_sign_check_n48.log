@@ -1,0 +1,15 @@
+$ python3 -I verify/sanity_fem_sign_check.py 48
+Non-rigorous floating-point sanity check (P1 finite elements); NOT part of the proof.
+
+[n=48] cosets=96, dofs=110590, area=12.566431 (4*pi=12.566371)
+  rep fit residuals ['2.5e-16', '1.3e-15', '1.9e-14'], rounding error 2.8e-13, coset consistency 0.0e+00
+  fitted Q_- reflection matrices (rounded): [[[1, 0, 0], [0, -1, 0], [0, 0, 1]], [[0, 1, 0], [1, 0, 0], [0, 0, -1]], [[0, 0, 1], [0, -1, 0], [1, 0, 0]]]
+  t=0: cluster [3.8391763 3.8391763 3.8391763]
+  Q_- t=+-0.04: mean(+t)-mean(0)=-3.316e-04, mean(-t)-mean(0)=-3.316e-04, (alpha+beta/3)_FD=-0.20727
+  Q_- t=+-0.08: mean(+t)-mean(0)=-1.312e-03, mean(-t)-mean(0)=-1.312e-03, (alpha+beta/3)_FD=-0.20494
+  Richardson (alpha+beta/3) ~ -0.20805
+  Q_+ direction mu_1^+, t=+-0.01: cluster slopes [-2.0009  0.      2.0009] (first-order prediction c_1*(-1, 0, 1))
+  time 55.2s
+
+SANITY CHECK DONE (floating point, not part of the proof): mean second derivative of the lambda_1 cluster
+along Q_- is negative at every mesh; first-order slopes along Q_+ are close to -c_1, 0, +c_1.

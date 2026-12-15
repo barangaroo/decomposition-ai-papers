@@ -1,0 +1,61 @@
+# fresh unzip run, 2026-12-04T12:01Z, Apple M5 Max, Python 3.9.6
+## Run A: archive as shipped (FMM-catalogue files absent)
+$ python3 verify/verify_msy_certificates.py
+exit=3
+[SKIPPED] Suite 4 entry ref_2x4x5_R32_Q_alphaevolve: third-party file schemes/2x4x5_tensor.mpl not present (see data/schemes/DOWNLOAD.md)
+[SKIPPED] Suite 4 entry ref_3x3x6_R40_Q_smirnov: third-party file schemes/3x3x6_tensor.mpl not present (see data/schemes/DOWNLOAD.md)
+[SKIPPED] Suite 4 entry ref_4x4x4_R48_Q_dps: third-party file schemes/4x4x4_tensor.mpl not present (see data/schemes/DOWNLOAD.md)
+[SKIPPED] Suite 4 entry fmm_4x4x9_R104_Q: third-party file schemes/4x4x9_tensor.mpl not present (see data/schemes/DOWNLOAD.md)
+[PARTIAL] Suite 4: 2 of 6 schemes checked (4 prime obstructions); 4 SKIPPED
+INCOMPLETE: 4 Suite 4 entries SKIPPED (not verified) because third-party files are absent: schemes/2x4x5_tensor.mpl, schemes/3x3x6_tensor.mpl, schemes/4x4x4_tensor.mpl, schemes/4x4x9_tensor.mpl. All other suites and tamper tests passed. Exit status 3.
+real 3.72
+user 2.80
+sys 0.02
+$ python3 verify/cleanroom_verify_msy.py
+exit=3
+  [SKIPPED] ref_2x4x5_R32_Q_alphaevolve: third-party file schemes/2x4x5_tensor.mpl absent (see data/schemes/DOWNLOAD.md)
+  [SKIPPED] ref_3x3x6_R40_Q_smirnov: third-party file schemes/3x3x6_tensor.mpl absent (see data/schemes/DOWNLOAD.md)
+  [SKIPPED] ref_4x4x4_R48_Q_dps: third-party file schemes/4x4x4_tensor.mpl absent (see data/schemes/DOWNLOAD.md)
+  [SKIPPED] fmm_4x4x9_R104_Q: third-party file schemes/4x4x9_tensor.mpl absent (see data/schemes/DOWNLOAD.md)
+[CLEANROOM PARTIAL] Suite 4: 4 of 10 prime obstructions checked; entries using absent files SKIPPED
+[TAMPER SKIPPED] Corrupted total_valuation in FMM 4x4x9 p=5 (needs absent third-party file)
+CLEAN-ROOM MSY AUDIT INCOMPLETE in 4.30s: SKIPPED (not verified) entries needing schemes/2x4x5_tensor.mpl, schemes/3x3x6_tensor.mpl, schemes/4x4x4_tensor.mpl, schemes/4x4x9_tensor.mpl. Exit status 3.
+real 4.41
+user 3.57
+sys 0.03
+## Download per data/schemes/DOWNLOAD.md
+e03c7743a60f53ae21a3413af4a5f019600a12befc8ed22ffdf2baa8b0f7dd4b  2x4x5_tensor.mpl
+3e79357c5d2540e5c54c2a5f484f17009f70799b10bd45ed8e4bf893b5e223ab  3x3x6_tensor.mpl
+4aa4f7bc77259ca853bbd1074ae37dcd8b6272d58053b8992392fb4344320068  4x4x4_tensor.mpl
+53a672c53aff46a8fec76b8f3135e928a26756fb7764b242eccc371e6e737404  4x4x9_tensor.mpl
+## Run B: all source files present (full suite)
+$ python3 verify/verify_msy_certificates.py
+exit=0
+ALL SUITES AND TAMPER TESTS PASSED (ZERO FLOATS).
+real 2.97
+user 2.90
+sys 0.03
+$ python3 verify/cleanroom_verify_msy.py
+exit=0
+CLEAN-ROOM MSY AUDIT COMPLETE in 4.57s.
+real 4.61
+user 4.51
+sys 0.04
+## Run C: one catalogue file altered by one byte (must fail)
+$ python3 verify/verify_msy_certificates.py
+exit=1
+AssertionError: SHA-256 mismatch for schemes/3x3x6_tensor.mpl: 074a4cbaa55f486543f8f82b13a9bc090a8802a4e35e7f13b0d1e48697c8d738 != 3e79357c5d2540e5c54c2a5f484f17009f70799b10bd45ed8e4bf893b5e223ab
+$ python3 verify/cleanroom_verify_msy.py
+exit=1
+AssertionError: SHA-256 mismatch for schemes/3x3x6_tensor.mpl
+
+# Rerun 2026-12-06 after the docstring of tools/msy_engine.py was changed (no other file of the archive changed), fresh copy, python3 -I, Apple M5 Max, Python 3.9.6
+# Run A (catalogue files absent): author exit=3 (real 2.06 s), clean-room exit=3 (real 2.80 s)
+# Run B (four catalogue files present, SHA-256 equal to DOWNLOAD.md; copied from local files with identical hashes): author exit=0 (real 2.60 s), clean-room exit=0 (real 4.45 s)
+# Run C (2x4x5 file altered by one byte): author exit=1, clean-room exit=1 (SHA-256 assertion)
+# Full output of the three runs: logs/A_*.log, B_*.log, C_*.log
+
+# Rerun 2026-12-06 (second, after fresh-referee wording changes; only docstrings/comments of verify/cleanroom_verify_msy.py changed in code), fresh copy, python3 -I, Apple M5 Max, Python 3.9.6
+# Run A (catalogue absent): author exit=3 (2.48 s), clean-room exit=3 (3.19 s)
+# Run B (four SHA-matching local catalogue files, nothing downloaded): author exit=0 (2.94 s), clean-room exit=0 (4.72 s), 10/10 tampers rejected
+# Run C (one byte changed in 2x4x5): both exit=1

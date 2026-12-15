@@ -1,0 +1,48 @@
+# cd ../verify && bash small_sizes.sh  (fresh unzip, 2026-12-15T20:08+0800, arm64, Python 3.12.13, python-flint 0.9.0, Apple clang version 21.0.0 (clang-2100.5.3.3))
+n=4 tree=81 cycle=80 difference=1
+n=5 tree=256 cycle=250 difference=6
+== order-clean
+4 4 2 15 15 3 4 -14
+5 5 5 222 222 12 18 -132
+5 6 5 205 1230 60 90 -132
+6 6 13 3660 3660 60 96 -372
+6 7 19 5700 39900 660 1290 -2184
+6 8 22 6165 345240 5280 10320 -2184
+== independent
+begin 4 4 15 120 bound 34960
+done 4 4 15 fresh <t>
+begin 5 5 222 715 bound 1350408
+done 5 5 222 fresh <t>
+begin 5 6 1230 2002 bound 9785876
+done 5 6 1230 fresh <t>
+begin 6 6 3660 4368 bound 61994222
+done 6 6 3660 fresh <t>
+begin 6 7 39900 12376 bound 533859024
+done 6 7 39900 fresh <t>
+begin 6 8 345240 31824 bound 3105529884
+done 6 8 345240 fresh <t>
+== stability
+graph 4 4 CN 12 5126912 137438953472
+graph 4 4 Cl 3 0 0
+stability 4 4 15 165
+graph 5 5 D@{ 30 6554584 42949672960000
+graph 5 5 Dx_ 60 6620120 53687091200000
+graph 5 5 DJc 60 7645312 75161927680000
+graph 5 5 DbW 60 7484928 32212254720000
+graph 5 5 Dhc 12 0 0
+stability 5 5 222 1001
+graph 5 6 DjW 360 5290528 262748919300096
+graph 5 6 Db[ 360 6432448 307279140225024
+graph 5 6 D`{ 90 5856772 253845452095488
+graph 5 6 Dlc 360 5295244 169243186298880
+graph 5 6 D]o 60 5231280 115809498169344
+stability 5 6 1230 3003
+== minors
+minors 4 4 15 3
+minors 5 5 222 12
+minors 5 6 1230 0
+orders=390267 stability=1467 rational_inputs=396 rejected=16 opt_refusals=6
+SMALL SIZES: ALL CHECKS SUCCEEDED
+real 76.74
+user 806.96
+sys 3.58

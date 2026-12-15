@@ -1,0 +1,27 @@
+$ lake env lean --run AuditAxioms.lean
+Axiom audit (Lean 4.34.1)
+  ChiLean.fin_coloring_of_kernel_parts -> axioms: [Classical.choice, Quot.sound, propext]
+  ChiLean.kernel5_header_ok -> axioms: []
+  ChiLean.kernel5_verts_ok -> axioms: []
+  ChiLean.kernel5_halfspaces_ok -> axioms: []
+  ChiLean.kernel5_sublattice_ok -> axioms: [propext]
+  ChiLean.chi_R5_le_124_kernel -> axioms: [Classical.choice, Quot.sound, propext]
+  ChiLean.chromaticNumber_R5_le_124_kernel -> axioms: [Classical.choice, Quot.sound, propext]
+  ChiLean.kernel6_header_ok -> axioms: []
+  ChiLean.kernel6_verts_ok -> axioms: [propext]
+  ChiLean.kernel6_halfspaces_ok -> axioms: [propext]
+  ChiLean.kernel6_sublattice_ok -> axioms: [propext]
+  ChiLean.chi_R6_le_320_kernel -> axioms: [Classical.choice, Quot.sound, propext]
+  ChiLean.chromaticNumber_R6_le_320_kernel -> axioms: [Classical.choice, Quot.sound, propext]
+  ChiLean.tamper5_drop_sep_rejected -> axioms: [propext]
+  ChiLean.tamper5_drop_root_vertex_rejected -> axioms: []
+  ChiLean.tamper5_bad_modulus_rejected -> axioms: [propext]
+  ChiLean.tamper5_small_box_rejected -> axioms: []
+  ChiLean.tamper5_wrong_k_rejected -> axioms: []
+Statements of the main theorems, as stored in the environment:
+  ChiLean.chi_R5_le_124_kernel : Exists fun f => ∀ (p q : EuclideanSpace Real (Fin 5)), Eq ((PiLp.instDist 2 fun x => Real).dist p q) 1 → Ne (f p) (f q)
+  ChiLean.chromaticNumber_R5_le_124_kernel : instLEENat.le (ChiLean.unitDistGraph 5).chromaticNumber 124
+  ChiLean.chi_R6_le_320_kernel : Exists fun f => ∀ (p q : EuclideanSpace Real (Fin 6)), Eq ((PiLp.instDist 2 fun x => Real).dist p q) 1 → Ne (f p) (f q)
+  ChiLean.chromaticNumber_R6_le_320_kernel : instLEENat.le (ChiLean.unitDistGraph 6).chromaticNumber 320
+AUDIT OK: all targets present; only propext, Classical.choice, Quot.sound
+# exit code 0; wall time 30 s

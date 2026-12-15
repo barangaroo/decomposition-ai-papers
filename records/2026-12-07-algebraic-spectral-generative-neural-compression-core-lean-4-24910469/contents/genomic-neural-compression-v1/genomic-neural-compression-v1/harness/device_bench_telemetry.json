@@ -1,0 +1,160 @@
+{
+  "status": "PASS",
+  "device": "mps",
+  "mps_available": true,
+  "mps_built": true,
+  "cuda_available": false,
+  "mps_fallback_env": "0",
+  "hardware": {
+    "cpu_brand": "Apple M5 Max",
+    "physical_cpus": "18",
+    "logical_cpus": "18",
+    "memsize_gb": 128.0,
+    "pagesize_bytes": "16384",
+    "platform": "macOS-27.2.1-arm64-arm-64bit"
+  },
+  "versions": {
+    "python": "3.12.13",
+    "torch": "2.15.0",
+    "numpy": "2.5.5",
+    "torchvision": "0.29.2",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "sklearn": "1.9.1",
+    "einops": "0.8.2",
+    "matplotlib": "3.11.2"
+  },
+  "benchmarks": [
+    {
+      "op": "matmul",
+      "shape": [
+        4096,
+        4096
+      ],
+      "dtype": "float32",
+      "ms_per_iter": 10.279,
+      "tflops": 13.371,
+      "finite": true,
+      "native_no_fallback": true
+    },
+    {
+      "op": "matmul",
+      "shape": [
+        4096,
+        4096
+      ],
+      "dtype": "bfloat16",
+      "ms_per_iter": 3.087,
+      "tflops": 44.522,
+      "finite": true,
+      "native_no_fallback": true
+    },
+    {
+      "op": "conv2d",
+      "shape": [
+        256,
+        64,
+        32,
+        32
+      ],
+      "kernel": [
+        64,
+        64,
+        3,
+        3
+      ],
+      "dtype": "float32",
+      "ms_per_iter": 1.341,
+      "tflops": 14.407,
+      "samples_per_sec": 190832.1,
+      "finite": true,
+      "native_no_fallback": true
+    },
+    {
+      "op": "conv2d",
+      "shape": [
+        256,
+        64,
+        32,
+        32
+      ],
+      "kernel": [
+        64,
+        64,
+        3,
+        3
+      ],
+      "dtype": "bfloat16",
+      "ms_per_iter": 0.561,
+      "tflops": 34.448,
+      "samples_per_sec": 456283.3,
+      "finite": true,
+      "native_no_fallback": true
+    },
+    {
+      "op": "sdpa_causal",
+      "shape": [
+        64,
+        8,
+        256,
+        64
+      ],
+      "dtype": "float32",
+      "ms_per_iter": 0.736,
+      "tflops": 5.834,
+      "tokens_per_sec": 22253310.8,
+      "finite": true,
+      "native_no_fallback": true
+    },
+    {
+      "op": "sdpa_causal",
+      "shape": [
+        64,
+        8,
+        256,
+        64
+      ],
+      "dtype": "bfloat16",
+      "ms_per_iter": 0.199,
+      "tflops": 21.613,
+      "tokens_per_sec": 82448360.7,
+      "finite": true,
+      "native_no_fallback": true
+    },
+    {
+      "op": "fft_rfft1d_rfft2d",
+      "dtype": "float32",
+      "native_no_fallback": true,
+      "rfft1d_ms": 0.312,
+      "rfft1d_samples_per_sec": 821768.3,
+      "rfft1d_roundtrip_max_err": 3.814697265625e-06,
+      "rfft2d_ms": 3.965,
+      "rfft2d_samples_per_sec": 64566.4,
+      "rfft2d_roundtrip_max_err": 2.384185791015625e-06,
+      "finite": true
+    }
+  ],
+  "grad_audit": {
+    "fp32": {
+      "loss": 0.614427,
+      "grad_norm": 0.278157,
+      "finite": true
+    },
+    "bf16_autocast": {
+      "loss": 0.617293,
+      "grad_norm": 0.27864,
+      "finite": true
+    }
+  },
+  "memory_before_mb": {
+    "current_allocated_mb": 0.0,
+    "driver_allocated_mb": 0.44
+  },
+  "peak_memory_mb": {
+    "current_allocated_mb": 0.0,
+    "driver_allocated_mb": 1582.81
+  },
+  "wall_time_sec": 2.289,
+  "all_native_no_fallback": true,
+  "all_finite": true
+}

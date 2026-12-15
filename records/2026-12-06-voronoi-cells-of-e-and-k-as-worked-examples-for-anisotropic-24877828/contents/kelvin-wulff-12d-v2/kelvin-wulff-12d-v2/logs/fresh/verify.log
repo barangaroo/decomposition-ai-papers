@@ -1,0 +1,47 @@
+=== Part A: quartic Wulff convexity window in R^12 ===
+PASS exact Hessian at 3 rational orthonormal frames: H(u)u = 0 and v^T H(u) v = 1 + eps*Q(u,v)
+PASS Q(u,v) in [-45/14, 30/7] at all 396 ordered pairs of columns of those frames
+PASS the two polynomial identities for g(a,b) behind the bound Q <= 9/2 - 3/14 = 30/7 (200 random rational points; both sides are quadratics, so agreement at 200 points is an identity)
+PASS Q(e1, e2) = -45/14 (lower endpoint attained)
+PASS Q((e1+e2)/sqrt2, (e1-e2)/sqrt2) = 30/7 (upper endpoint attained)
+PASS window {eps : 1 + eps*Q >= 0 for Q in [-45/14, 30/7]} = [-7/30, 14/45]
+PASS midpoint-convexity violation at eps = -7/15: Phi(m) - (Phi(x+)+Phi(x-))/2 = 4414207079441/166075188270 > 0
+PASS midpoint-convexity violation at eps = -4/15: Phi(m) - (Phi(x+)+Phi(x-))/2 = 1604143469137/581263158945 > 0
+PASS Karma-Rappel form 1 - 3e + 4e*sum n_i^4: the window is exactly |e| <= 1/15 for every n = 2..40
+=== Part B: Vor(E8) ===
+PASS E8 basis lies in E8 and has Gram determinant 1 (unimodular)
+PASS E8 vectors of norm <= 4 enumerated: {2: 240, 4: 2160} (240 roots, 2160 of norm 4)
+PASS E8: all 255 nonzero classes of E8/2E8 are hit; (min norm, #minimal vectors) -> count: {(4, 16): 135, (2, 2): 120}
+PASS E8: Voronoi-relevant vectors = exactly the 240 roots
+PASS E8 roots: antipodal, so all odd moments vanish
+PASS E8 roots: degree-2 moment identity holds exactly (36 monomials; kappa = 60, sphere value 60)
+PASS E8 roots: degree-4 moment identity holds exactly (330 monomials; kappa = 36, sphere value 36)
+PASS E8 roots: degree-6 moment identity holds exactly (1716 monomials; kappa = 30, sphere value 30)
+PASS E8 roots: degree-8 moment identity FAILS exactly (6435 monomials; kappa = 57/2, sphere value 30)  [control: failure expected]
+PASS E8: the 240 roots form one orbit under 40 root reflections
+PASS E8: all 240 facet heights equal |r|/2 with |r|^2 = 2, so Per(Vor(E8)) = n*vol/h = 8*sqrt2 exactly
+     Per = 8*sqrt2 = 11.313708498985;  facet 7-volume = sqrt2/30 = 0.047140452079;  R_surf = (384/pi^4)^(1/8) = 1.187043042019
+=== Part C: Vor(K12) ===
+PASS K12 vectors of norm <= 8 enumerated: {'4': 756, '6': 4032, '8': 20412} (expect 756, 4032, 20412)
+PASS K12: [E^6 : K] = 729 (residues mod 3E^6 that pass the membership test)
+PASS K12: 12 minimal vectors with Gram determinant 729 = det K12, hence a Z-basis of K12
+PASS K12: det(E^6 in the K-metric) * [E^6:K]^2 = 1/729 * 729^2 = 729 = det K12
+PASS K12: all 4095 nonzero classes of K/2K are hit; (min norm, #minimal vectors) -> count: {('6', 2): 2016, ('4', 2): 378, ('8', 12): 1701}
+PASS K12: Voronoi-relevant vectors = all 756 of norm 4 and all 4032 of norm 6 (4788 facets)
+PASS K12 norm-4 shell: antipodal, so all odd moments vanish
+PASS K12 norm-6 shell: antipodal, so all odd moments vanish
+PASS K12 norm-4 shell (756): degree-2 moment identity holds exactly (78 monomials; kappa = 252, sphere value 252)
+PASS K12 norm-6 shell (4032): degree-2 moment identity holds exactly (78 monomials; kappa = 2016, sphere value 2016)
+PASS K12 norm-4 shell (756): degree-4 moment identity holds exactly (1365 monomials; kappa = 216, sphere value 216)
+PASS K12 norm-6 shell (4032): degree-4 moment identity holds exactly (1365 monomials; kappa = 2592, sphere value 2592)
+PASS K12 norm-4 shell (756): degree-6 moment identity FAILS exactly (12376 monomials; kappa = 288, sphere value 270)  [control: failure expected]
+PASS K12: 4 automorphisms found (a Z-basis mapped to 12 vectors with the same Gram matrix)
+PASS K12: the norm-4 shell is 1 orbit and the norm-6 shell is 1 orbit under these automorphisms
+=== Part D: closed-form values of R_surf = Per / (n * omega_n^(1/n)) at unit covolume ===
+     A2 (12/pi^2)^(1/4)                       = 1.050075135809
+     BCC 3^(1/3)(1+2sqrt3)/(4 pi^(1/3))       = 1.099000460627
+     D4 2/sqrt(pi)                            = 1.128379167096
+     E8 (384/pi^4)^(1/8)                      = 1.187043042019
+PASS E8: 8*sqrt2 / (8 * omega_8^(1/8)) equals (384/pi^4)^(1/8)
+
+ALL CHECKS PASSED in 21.3 s

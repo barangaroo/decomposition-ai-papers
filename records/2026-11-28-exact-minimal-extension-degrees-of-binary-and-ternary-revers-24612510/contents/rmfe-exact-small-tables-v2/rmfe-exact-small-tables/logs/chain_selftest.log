@@ -1,0 +1,30 @@
+[T1] checker vs brute force
+  (2,2)_2: 0 solutions with u1=1 (expected none), checker mismatches=0
+  (2,3)_2: 6 solutions with u1=1 (expected some), checker mismatches=0
+  (3,4)_2: 0 solutions with u1=1 (expected none), checker mismatches=0
+  (3,5)_2: 15 solutions with u1=1 (expected some), checker mismatches=0
+  (4,7)_2: 0 solutions with u1=1 (expected none), checker mismatches=0
+  (4,8)_2: 1272 solutions with u1=1 (expected some), checker mismatches=0
+[T2] chain lemma, exhaustive in F_2^7
+  dim X=3 (k=5 shape): subspaces=11811, (a,X) pairs with dim(X n aX)>=1: 464058, not chain-form: 0
+  dim X=4 (k=6 shape): subspaces=11811, (a,X) pairs with dim(X n aX)>=2: 464058, not chain-form: 0
+  dim X=5 (k=7 shape): subspaces=2667, (a,X) pairs with dim(X n aX)>=3: 336042, not chain-form: 0
+[T3] candidate generator vs brute force over y, (7,14)
+  cases=152 (with survivors: 152, total surviving y: 1184128), mismatches=0
+[T3] candidate generator vs brute force over y, (6,12)
+  cases=116 (with survivors: 116, total surviving y: 150860), mismatches=0
+[T3] candidate generator vs brute force over y, (5,10)
+  cases=52 (with survivors: 52, total surviving y: 13204), mismatches=0
+[T4] full pipeline vs brute force, (4,8)
+  chain method: 497 solution subspaces (a,X); brute force: 497; stats sols=2982 / noF1 sols=2982
+[T4] full pipeline vs brute force, (4,7)
+  chain method: 0 solution subspaces (a,X); brute force: 0; stats sols=0 / noF1 sols=0
+[T5] controls
+  (5,10)_2 poly 0x409: reps=105 (a,z,family)=107415 candidates=5005980 passU=3173520 passW=3173520 passSq=3042432 passF1=6884 brute_branches=210 SOLUTIONS=1344
+  witness u = [ 1 6 282 353 965 ] full 4^k check: PASS
+  F1 on/off: 336 / 336 solution subspaces
+  symmetry closure: 6720 transformed solutions checked, 0 missing
+  (6,12)_2 poly 0x1009: reps=344 (a,z,family)=2817360 candidates=286437792 passU=167726144 passW=167726144 passSq=164219240 passF1=36180 brute_branches=2064 SOLUTIONS=0
+[T6] filter F1 on the (7,16)_2 witness
+  42 normalisations tested, 0 violate the filter
+SELFTEST: ALL PASS

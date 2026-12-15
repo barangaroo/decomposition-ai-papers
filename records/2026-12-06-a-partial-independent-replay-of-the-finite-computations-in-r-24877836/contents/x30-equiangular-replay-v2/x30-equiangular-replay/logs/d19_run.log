@@ -1,0 +1,278 @@
+=== 1. Lower bound witness (Asche 72 lines) ===
+upstream inputs: <upstream>/dimension-19/reproduction/EL19_Certificates.zip
+  zip SHA-256 ca70a54357a533dba21e47b0d71a3cad2218b7a94ea86eea9bba4e61ca002e25 (equals the audited archive); 1 member(s) match their audited SHA-256
+vectors: 72 ambient length: 24
+squared norms: {80} off-diagonal values: [-16, 16]
+cosine = 1/5
+exact rank over Q of vectors: 19  of Gram: 19
+exact LDL^T PSD check: True
+LOWER BOUND WITNESS PASS
+=== 2. Root-type coverage (Table 6) ===
+Part 1 (from scratch): rank | all | allowed
+11 128 124 
+12 193 185 
+13 276 263 
+14 403 380 
+15 570 533 
+16 815 754 
+17 1137 1042 
+18 1599 1449 
+19 2207 1979 
+totals: all 7328 allowed 6709
+ENUMERATION PASS
+upstream inputs: <upstream>/dimension-19/reproduction/EL19_Certificates.zip
+  zip SHA-256 ca70a54357a533dba21e47b0d71a3cad2218b7a94ea86eea9bba4e61ca002e25 (equals the audited archive); 2 member(s) match their audited SHA-256
+Part 2 (against the authors' type lists)
+certificate lines: mixed file 6571 (distinct types 6565), complementary file 140 (distinct 140)
+types with >1 certificate in mixed file: ['A1^2+A3^4+D4^1'] [7]
+rank | mixed-cert types
+11 118 
+12 172 
+13 254 
+14 366 
+15 519 
+16 735 
+17 1025 
+18 1422 
+19 1954 
+homogeneous allowed types: 44 ; complementary file == homogeneous minus 4 exceptional: False (informational)
+6709 = 6565 + 140 + 4 disjoint & complete: True
+COVERAGE PASS
+=== 3. Arithmetic audit (Tables 7, 8, A2^7) ===
+PASS q^2 <= 76/3 from 73 <= 19(1+72/q^2)
+PASS odd q>=3 with q^2<=76/3 are {3,5}
+PASS tr F = 365, tr F^2 = 7081
+PASS ||F-19I||^2 = 70
+PASS rank >= 365^2/7081 = 1825/97 > 18
+PASS B(d) values: B(18)=59,B(17)=48,B(16)=40,B(15)=36,B(14)=28,B(19)=76
+PASS Lemma 3.4: 73-B(18)=14, 73-B(17)=25
+PASS ||F-(365/19)I||^2 = 70-16/19
+PASS r(80-8r) > 70 for 1<=r<=9
+PASS r=10: r(80-8r)=0 (needs refinement)
+PASS r=10: min over real T of (T-170)^2/10+(194-T)^2/9 = 576/19 and 40+576/19 > 70
+PASS D_d (d>=11): spin w=d/2>5 and (19d-146)^2/d > 70
+PASS (restated) T_j <= 73*2 = 146 for vector weights
+PASS r=13: (21) impossible
+PASS r=12: (21) forces t>=68, and t=68 forces d=5,o=0
+PASS r=12, t=68,d=5: 28+(214-204)^2/12+(232-214)^2/7 > 70
+PASS 19 triples: >=108 intersecting pairs; tr T=38, tr T^2<=202, 38^2 > 7*202
+PASS 18 triples: >=96 pairs; tr T^2<=186; 36^2 <= 7*186 and 36^2 > 7*184 (even => =186); 36^2 > 6*186
+PASS P=T-5I: tr P = 1, tr P^2 = 1, tr(PT) = 6 (from tr T=36, tr T^2=186, dim 7)
+PASS (restated) k>=2 eigenvalues, sum sq 1: |prod| <= k^{-k/2} < 1
+PASS r=11: (21) forces t>=59 (>=15 distinct triples)
+PASS (restated) r=11: dim U <= 10 from 2dimU-12<=8
+PASS a<=4: (19a - 8C(a,2))^2/a > 70
+PASS combined bounds a=5..11 = 14,17,13,13,8,5,0
+PASS packing numbers P(b) used are >= true packing numbers for b=0..6
+PASS matching-size vectors with sum>=13, entries<=3 are the four listed
+PASS Table 7 recomputed, every entry EQUAL to the paper (min over allowed sign-word sets); mismatches: {}
+PASS Table 7 quintet row equals -8*C(m,2) (counted, not assumed)
+PASS Table 7: multiplicity caps 2,4,5 for sizes 2,3,5 (no valid set of size cap+1)
+   Table 8 (11, 1) ours: 454/5  paper: 454/5
+   Table 8 (11, 2) ours: 280  paper: 280
+   Table 8 (12, 1) ours: 2578/35  paper: 2578/35
+   Table 8 (12, 2) ours: 2014/21  paper: 2014/21
+   Table 8 (12, 3) ours: None  paper: None
+   Table 8 (13, 1) ours: 2002/15  paper: 2002/15
+   Table 8 (13, 2) ours: 287/4  paper: 287/4
+   Table 8 (13, 3) ours: 1648/9  paper: 1648/9
+   Table 8 (13, 4) ours: 239/3  paper: 239/3
+PASS Table 8 reproduced exactly
+PASS Table 8: all finite minima > 70
+PASS A2^7: energy forces J>=190
+PASS A2^7: J<=136+9p => p>=6
+PASS A2^7 p=6: tr S = 335/3, tr S^2 <= 147559/63, (trS)^2-5trS^2 >= 47780/63 > 0
+PASS A2^7 p=7: stated polynomial equals our expansion on the domain and is <0 (max -2372/7)
+ARITHMETIC AUDIT PASS
+=== 4. Stage B/C algebraic audit (pure A1^11, glue codes, two poset widths) ===
+PASS Pure A1^11 (3, 3, 3, 3, 3) matching records == 2 (got 2)
+PASS Pure A1^11 (3, 3, 3, 3, 3) signed matrices == 128 (got 128), min rank_F3 >= 9 (got 9)
+PASS Pure A1^11 (3, 3, 3, 3, 2) matching records == 24 (got 24)
+PASS Pure A1^11 (3, 3, 3, 3, 2) signed matrices == 768 (got 768), min rank_F3 >= 9 (got 9)
+PASS Pure A1^11 (3, 3, 3, 3, 1) matching records == 24 (got 24)
+PASS Pure A1^11 (3, 3, 3, 3, 1) signed matrices == 384 (got 384), min rank_F3 >= 9 (got 9)
+PASS Pure A1^11 (3, 3, 3, 2, 2) matching records == 288 (got 288)
+PASS Pure A1^11 (3, 3, 3, 2, 2) signed matrices == 13248 (got 13248), min rank_F3 >= 9 (got 9)
+PASS A3^8 glue code: |C|=256, all min norms even, nonzero min >= 4
+PASS A2^12 ternary Golay code: |C|=729, weights {0,6,9,12}, even min norms >= 4
+PASS Analytic A2^12: max antichain in [2]x[3]x[3] == 5 and [2]x[3] == 2
+STAGE B/C ALGEBRAIC AUDIT PASS
+=== 5. Stage A: exact solver-free verification of certs/ (6,705 types) ===
+certificate directory: <package>/independent/d19/certs
+certificate files: 8; records read: 6705; row variant: grouped
+Enumerated: 6705, Certified and verified: 6705, Missing: 0, Extra: 0, Failed: 0, File errors: 0
+  single exact Farkas certificate (c != 1):        4764
+  zero columns after filter (5), no variable left:  492
+  c = 1, certified branch by branch:                1449  (15797 branches: 15797 Farkas, 0 zero-column)
+verification time: 120.0s with 8 worker process(es)
+STAGE A CERTIFICATES PASS (6705/6705 types, exact arithmetic, no solver)
+=== 6. Sections 3.6.2-3.6.3: marked Niemeier sections, computed live ===
+PASS type lists: the twenty types of Table 10 and the two small glue models
+PASS Table 10 comparison lists cover the twenty types
+PASS Table 10 second-pass records sum to 540 as the text says
+(computations finished after 402s)
+
+=== Section 3.6.2: A3^8 and A2^12 (Table 9) ===
+PASS A3^8: glue code of 256 words gives an even unimodular lattice with exactly the roots of A3^8; |P_4| = 196560 - 576h; the 1432 dominant w account for all 16797312 = 16773120 + 6048h vectors of norm 6
+PASS A3^8: Weyl-normalized marking records 13192 (paper Table 9: 13192)
+PASS A3^8: classes of markings under 12 verified isometries: 29 (paper: 29 verified subgroup orbits)
+PASS A3^8: computed bound at most 72 axes for 29 of 29 classes (paper: 29); largest bound 70
+PASS A3^8: a marking with 472 signed candidates has clique-sum bound 68 axes (paper: 472 -> 68 and 600 -> 67)
+PASS A3^8: a marking with 600 signed candidates has clique-sum bound 67 axes (paper: 472 -> 68 and 600 -> 67)
+NOTE A3^8: the Lemma 3.4 deletions (which use the literature bound B(18) = 59) are needed for 1 class(es), 112 records; 0 class(es), 0 records, have bound exactly 72.
+PASS A3^8: the classes partition all 13192 marking records (every record is covered)
+PASS A2^12: glue code of 729 words gives an even unimodular lattice with exactly the roots of A2^12; |P_4| = 196560 - 576h; the 3852 dominant w account for all 16791264 = 16773120 + 6048h vectors of norm 6
+PASS A2^12: Weyl-normalized marking records 43980 (paper Table 9: 43980)
+PASS A2^12: 10 classes of markings under 12 verified isometries; the classes above 72 axes are exactly the classes of the analytic shape (marked factor 8/3, five factors 2/3, six factors 0): 1 class(es), clique sums [79]
+PASS A2^12: 42396 marking records (9 classes) have computed bound at most 72 axes; the other 1584 records (1 class) are exactly the records of the analytic shape, which the paper excludes by a written argument
+PASS A2^12: the analytic class has one cell of 16 axes with clique number 4 and fifteen cells of 18 axes with clique number 5, as in the paper's argument (n_0 <= 4, n_E <= 5, fifteen pair cells)
+NOTE A2^12: the orbit rows of Table 9 are NOT reproduced: 10 classes here (9 computed, 1 analytic); the paper reports 88 orbits (81 computed, 7 analytic) under its own list of isometries.
+NOTE A2^12: the Lemma 3.4 deletions (which use the literature bound B(18) = 59) are needed for 5 class(es), 30228 records; 2 class(es), 5280 records, have bound exactly 72.
+PASS A2^12: the classes partition all 43980 marking records (every record is covered)
+
+=== Section 3.6.3: the twenty other types (Table 10) ===
+PASS D24: certified model; |P_4| = 170064 = 196560 - 576h and the 3 dominant w account for all 17051328 = 16773120 + 6048h vectors of norm 6
+PASS D24: every marking is bounded by 144 signed points (largest bound 40 with exact cliques, 40 with the paper's rule)
+PASS D24: signed-point bound 40 with the paper's rule (paper Table 10: 40)
+PASS D24: second-pass records 2 (paper Table 10: 2)
+PASS D24: all 2 second-pass sections have clique-sum bound at most 72 axes
+PASS D16E8: certified model; |P_4| = 179280 = 196560 - 576h and the 8 dominant w account for all 16954560 = 16773120 + 6048h vectors of norm 6
+PASS D16E8: every marking is bounded by 144 signed points (largest bound 90 with exact cliques, 90 with the paper's rule)
+PASS D16E8: signed-point bound 90 with the paper's rule (paper Table 10: 90)
+PASS D16E8: second-pass records 3 (paper Table 10: 3)
+PASS D16E8: all 3 second-pass sections have clique-sum bound at most 72 axes
+PASS E8^3: certified model; |P_4| = 179280 = 196560 - 576h and the 10 dominant w account for all 16954560 = 16773120 + 6048h vectors of norm 6
+PASS E8^3: every marking is bounded by 144 signed points (largest bound 52 with exact cliques, 55 with the paper's rule)
+NOTE E8^3: Table 10 bound NOT reproduced: 52 with exact cliques, 55 with the paper's rule in our colouring order, paper 59 (cause unknown).
+PASS E8^3: second-pass records 0 (paper Table 10: 0)
+PASS E8^3: all 0 second-pass sections have clique-sum bound at most 72 axes
+PASS A24: certified model; |P_4| = 182160 = 196560 - 576h and the 9 dominant w account for all 16924320 = 16773120 + 6048h vectors of norm 6
+PASS A24: every marking is bounded by 144 signed points (largest bound 56 with exact cliques, 56 with the paper's rule)
+PASS A24: signed-point bound 56 with the paper's rule (paper Table 10: 56)
+PASS A24: second-pass records 4 (paper Table 10: 4)
+PASS A24: all 4 second-pass sections have clique-sum bound at most 72 axes
+PASS D12^2: certified model; |P_4| = 183888 = 196560 - 576h and the 13 dominant w account for all 16906176 = 16773120 + 6048h vectors of norm 6
+PASS D12^2: every marking is bounded by 144 signed points (largest bound 86 with exact cliques, 89 with the paper's rule)
+NOTE D12^2: Table 10 bound NOT reproduced: 86 with exact cliques, 89 with the paper's rule in our colouring order, paper 88 (cause unknown).
+PASS D12^2: second-pass records 4, forming 2 classes under the exchange of the two equal factors (verified to preserve the glue group); Table 10 lists 2, and the paper says it reduces by such exchanges
+PASS D12^2: all 4 second-pass sections have clique-sum bound at most 72 axes
+PASS A17E7: certified model; |P_4| = 186192 = 196560 - 576h and the 20 dominant w account for all 16881984 = 16773120 + 6048h vectors of norm 6
+PASS A17E7: every marking is bounded by 144 signed points (largest bound 72 with exact cliques, 78 with the paper's rule)
+PASS A17E7: signed-point bound 78 with the paper's rule (paper Table 10: 78)
+PASS A17E7: second-pass records 2 (paper Table 10: 2)
+PASS A17E7: all 2 second-pass sections have clique-sum bound at most 72 axes
+PASS D10E7^2: certified model; |P_4| = 186192 = 196560 - 576h and the 24 dominant w account for all 16881984 = 16773120 + 6048h vectors of norm 6
+PASS D10E7^2: every marking is bounded by 144 signed points (largest bound 90 with exact cliques, 90 with the paper's rule)
+PASS D10E7^2: signed-point bound 90 with the paper's rule (paper Table 10: 90)
+PASS D10E7^2: second-pass records 4 (paper Table 10: 4)
+PASS D10E7^2: all 4 second-pass sections have clique-sum bound at most 72 axes
+PASS A15D9: certified model; |P_4| = 187344 = 196560 - 576h and the 25 dominant w account for all 16869888 = 16773120 + 6048h vectors of norm 6
+PASS A15D9: every marking is bounded by 144 signed points (largest bound 82 with exact cliques, 87 with the paper's rule)
+NOTE A15D9: Table 10 bound NOT reproduced: 82 with exact cliques, 87 with the paper's rule in our colouring order, paper 82 (cause unknown).
+PASS A15D9: second-pass records 0 (paper Table 10: 0)
+PASS A15D9: all 0 second-pass sections have clique-sum bound at most 72 axes
+PASS D8^3: certified model; |P_4| = 188496 = 196560 - 576h and the 38 dominant w account for all 16857792 = 16773120 + 6048h vectors of norm 6
+PASS D8^3: every marking is bounded by 144 signed points (largest bound 108 with exact cliques, 116 with the paper's rule)
+PASS D8^3: signed-point bound 116 with the paper's rule (paper Table 10: 116)
+PASS D8^3: second-pass records 0 (paper Table 10: 0)
+PASS D8^3: all 0 second-pass sections have clique-sum bound at most 72 axes
+PASS A12^2: certified model; |P_4| = 189072 = 196560 - 576h and the 40 dominant w account for all 16851744 = 16773120 + 6048h vectors of norm 6
+PASS A12^2: every marking is bounded by 144 signed points (largest bound 80 with exact cliques, 85 with the paper's rule)
+NOTE A12^2: Table 10 bound NOT reproduced: 80 with exact cliques, 85 with the paper's rule in our colouring order, paper 83 (cause unknown).
+PASS A12^2: second-pass records 0 (paper Table 10: 0)
+PASS A12^2: all 0 second-pass sections have clique-sum bound at most 72 axes
+PASS A11D7E6: certified model; |P_4| = 189648 = 196560 - 576h and the 51 dominant w account for all 16845696 = 16773120 + 6048h vectors of norm 6
+PASS A11D7E6: every marking is bounded by 144 signed points (largest bound 108 with exact cliques, 108 with the paper's rule)
+PASS A11D7E6: signed-point bound 108 with the paper's rule (paper Table 10: 108)
+PASS A11D7E6: second-pass records 0 (paper Table 10: 0)
+PASS A11D7E6: all 0 second-pass sections have clique-sum bound at most 72 axes
+PASS E6^4: certified model; |P_4| = 189648 = 196560 - 576h and the 52 dominant w account for all 16845696 = 16773120 + 6048h vectors of norm 6
+PASS E6^4: every marking is bounded by 144 signed points (largest bound 104 with exact cliques, 104 with the paper's rule)
+PASS E6^4: signed-point bound 104 with the paper's rule (paper Table 10: 104)
+PASS E6^4: second-pass records 0 (paper Table 10: 0)
+PASS E6^4: all 0 second-pass sections have clique-sum bound at most 72 axes
+PASS A9^2D6: certified model; |P_4| = 190800 = 196560 - 576h and the 83 dominant w account for all 16833600 = 16773120 + 6048h vectors of norm 6
+PASS A9^2D6: every marking is bounded by 144 signed points (largest bound 108 with exact cliques, 115 with the paper's rule)
+NOTE A9^2D6: Table 10 bound NOT reproduced: 108 with exact cliques, 115 with the paper's rule in our colouring order, paper 113 (cause unknown).
+PASS A9^2D6: second-pass records 0 (paper Table 10: 0)
+PASS A9^2D6: all 0 second-pass sections have clique-sum bound at most 72 axes
+PASS D6^4: certified model; |P_4| = 190800 = 196560 - 576h and the 94 dominant w account for all 16833600 = 16773120 + 6048h vectors of norm 6
+PASS D6^4: every marking is bounded by 144 signed points (largest bound 130 with exact cliques, 130 with the paper's rule)
+PASS D6^4: signed-point bound 130 with the paper's rule (paper Table 10: 130)
+PASS D6^4: second-pass records 0 (paper Table 10: 0)
+PASS D6^4: all 0 second-pass sections have clique-sum bound at most 72 axes
+PASS A8^3: certified model; |P_4| = 191376 = 196560 - 576h and the 108 dominant w account for all 16827552 = 16773120 + 6048h vectors of norm 6
+PASS A8^3: every marking is bounded by 144 signed points (largest bound 100 with exact cliques, 100 with the paper's rule)
+PASS A8^3: signed-point bound 100 with the paper's rule (paper Table 10: 100)
+PASS A8^3: second-pass records 0 (paper Table 10: 0)
+PASS A8^3: all 0 second-pass sections have clique-sum bound at most 72 axes
+PASS A7^2D5^2: certified model; |P_4| = 191952 = 196560 - 576h and the 154 dominant w account for all 16821504 = 16773120 + 6048h vectors of norm 6
+PASS A7^2D5^2: every marking is bounded by 144 signed points (largest bound 136 with exact cliques, 136 with the paper's rule)
+PASS A7^2D5^2: signed-point bound 136 with the paper's rule (paper Table 10: 136)
+PASS A7^2D5^2: second-pass records 0 (paper Table 10: 0)
+PASS A7^2D5^2: all 0 second-pass sections have clique-sum bound at most 72 axes
+PASS A6^4: certified model; |P_4| = 192528 = 196560 - 576h and the 228 dominant w account for all 16815456 = 16773120 + 6048h vectors of norm 6
+PASS A6^4: every marking is bounded by 144 signed points (largest bound 132 with exact cliques, 132 with the paper's rule)
+PASS A6^4: signed-point bound 132 with the paper's rule (paper Table 10: 132)
+PASS A6^4: second-pass records 0 (paper Table 10: 0)
+PASS A6^4: all 0 second-pass sections have clique-sum bound at most 72 axes
+PASS D4^6: certified model; |P_4| = 193104 = 196560 - 576h and the 404 dominant w account for all 16809408 = 16773120 + 6048h vectors of norm 6
+PASS D4^6: every marking is bounded by 144 signed points (largest bound 144 with exact cliques, 144 with the paper's rule)
+PASS D4^6: signed-point bound 144 with the paper's rule (paper Table 10: 144)
+PASS D4^6: second-pass records 510 (paper Table 10: 510)
+PASS D4^6: all 510 second-pass sections have clique-sum bound at most 72 axes
+PASS A5^4D4: certified model; |P_4| = 193104 = 196560 - 576h and the 374 dominant w account for all 16809408 = 16773120 + 6048h vectors of norm 6
+PASS A5^4D4: every marking is bounded by 144 signed points (largest bound 144 with exact cliques, 144 with the paper's rule)
+PASS A5^4D4: signed-point bound 144 with the paper's rule (paper Table 10: 144)
+PASS A5^4D4: second-pass records 1 (paper Table 10: 1)
+PASS A5^4D4: all 1 second-pass sections have clique-sum bound at most 72 axes
+PASS A4^6: certified model; |P_4| = 193680 = 196560 - 576h and the 666 dominant w account for all 16803360 = 16773120 + 6048h vectors of norm 6
+PASS A4^6: every marking is bounded by 144 signed points (largest bound 142 with exact cliques, 142 with the paper's rule)
+PASS A4^6: signed-point bound 142 with the paper's rule (paper Table 10: 142)
+PASS A4^6: second-pass records 12 (paper Table 10: 12)
+PASS A4^6: all 12 second-pass sections have clique-sum bound at most 72 axes
+PASS second-pass records in total: 542 without reduction, 540 after the exchange reduction where the paper's count needs it (paper: 540)
+
+results written to <package>/independent/d19/results36
+runtime 402s
+SECTIONS 3.6.2-3.6.3 FINITE CHECKS PASSED (computed live)
+=== 7. Section 3.6.2: separate verifier in the integer model ===
+PASS A3^8: own count 1432 dominant w and 13192 marking records (Table 9: 13192); 29 stored representatives recomputed in the integer model: signed candidates, axes, cell sizes and clique sums equal; 29 confirmed at most 72 axes, 0 of the analytic shape.  The grouping of the records into classes (stored class sizes sum to 13192) is NOT re-derived here: it is established by sec36_run.py, and record by record by its --all-records mode
+PASS A2^12: own count 3852 dominant w and 43980 marking records (Table 9: 43980); 10 stored representatives recomputed in the integer model: signed candidates, axes, cell sizes and clique sums equal; 9 confirmed at most 72 axes, 1 of the analytic shape.  The grouping of the records into classes (stored class sizes sum to 43980) is NOT re-derived here: it is established by sec36_run.py, and record by record by its --all-records mode
+SECTION 3.6.2 REPRESENTATIVES CONFIRMED BY THE SEPARATE VERIFIER
+=== 8. Section 3.6.3: second implementation, all rows and sections ===
+PASS D24: 7 first-pass rows and 2 second-pass sections recomputed by the second implementation, all equal; signed-point bound 40 (31.2s)
+PASS D16E8: 14 first-pass rows and 3 second-pass sections recomputed by the second implementation, all equal; signed-point bound 90 (71.0s)
+PASS E8^3: 10 first-pass rows and 0 second-pass sections recomputed by the second implementation, all equal; signed-point bound 52 (3.0s)
+PASS A24: 17 first-pass rows and 4 second-pass sections recomputed by the second implementation, all equal; signed-point bound 56 (68.4s)
+PASS D12^2: 19 first-pass rows and 4 second-pass sections recomputed by the second implementation, all equal; signed-point bound 86 (24.8s)
+PASS A17E7: 22 first-pass rows and 2 second-pass sections recomputed by the second implementation, all equal; signed-point bound 72 (86.0s)
+PASS D10E7^2: 30 first-pass rows and 4 second-pass sections recomputed by the second implementation, all equal; signed-point bound 90 (25.6s)
+PASS A15D9: 25 first-pass rows and 0 second-pass sections recomputed by the second implementation, all equal; signed-point bound 82 (24.0s)
+PASS D8^3: 38 first-pass rows and 0 second-pass sections recomputed by the second implementation, all equal; signed-point bound 108 (6.7s)
+PASS A12^2: 40 first-pass rows and 0 second-pass sections recomputed by the second implementation, all equal; signed-point bound 80 (17.9s)
+PASS A11D7E6: 51 first-pass rows and 0 second-pass sections recomputed by the second implementation, all equal; signed-point bound 108 (10.7s)
+PASS E6^4: 52 first-pass rows and 0 second-pass sections recomputed by the second implementation, all equal; signed-point bound 104 (4.8s)
+PASS A9^2D6: 83 first-pass rows and 0 second-pass sections recomputed by the second implementation, all equal; signed-point bound 108 (13.6s)
+PASS D6^4: 94 first-pass rows and 0 second-pass sections recomputed by the second implementation, all equal; signed-point bound 130 (7.7s)
+PASS A8^3: 108 first-pass rows and 0 second-pass sections recomputed by the second implementation, all equal; signed-point bound 100 (14.4s)
+PASS A7^2D5^2: 154 first-pass rows and 0 second-pass sections recomputed by the second implementation, all equal; signed-point bound 136 (11.4s)
+PASS A6^4: 228 first-pass rows and 0 second-pass sections recomputed by the second implementation, all equal; signed-point bound 132 (14.8s)
+PASS D4^6: 2444 first-pass rows and 510 second-pass sections recomputed by the second implementation, all equal; signed-point bound 144 (480.3s)
+PASS A5^4D4: 383 first-pass rows and 1 second-pass sections recomputed by the second implementation, all equal; signed-point bound 144 (14.3s)
+PASS A4^6: 1920 first-pass rows and 12 second-pass sections recomputed by the second implementation, all equal; signed-point bound 142 (47.3s)
+SECTION 3.6.3 CONFIRMED BY THE SECOND IMPLEMENTATION (5739 first-pass rows, 542 second-pass sections, twenty types)
+
+=== Summary ===
+PASS     1. Lower bound witness (Asche 72 lines)  [exit 0, 0.3s]
+PASS     2. Root-type coverage (Table 6)  [exit 0, 0.3s]
+PASS     3. Arithmetic audit (Tables 7, 8, A2^7)  [exit 0, 14.9s]
+PASS     4. Stage B/C algebraic audit (pure A1^11, glue codes, two poset widths)  [exit 0, 1.5s]
+PASS     5. Stage A: exact solver-free verification of certs/ (6,705 types)  [exit 0, 120.1s]
+PASS     6. Sections 3.6.2-3.6.3: marked Niemeier sections, computed live  [exit 0, 402.0s]
+PASS     7. Section 3.6.2: separate verifier in the integer model  [exit 0, 17.0s]
+PASS     8. Section 3.6.3: second implementation, all rows and sections  [exit 0, 481.4s]
+total wall time: 1037.6s
+
+ALL D=19 INDEPENDENT CHECKS PASSED
+EXIT=0 (wall 1038 s, 2026-12-06, three runners in parallel on a loaded 18-core Apple M5 Max)

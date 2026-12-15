@@ -1,0 +1,26 @@
+== Mutation 1 (fresh copy): index 0 of taylor-rank39-witness.txt replaced by 1 (an index outside the set)
+    assert computed == rank, (name, computed)
+AssertionError: ('taylor-rank39-witness.txt', 40)
+exit code (Python exact rank): 1
+bash: line 16: 44779 Abort trap: 6           ./trf --check-section taylor-rank39-witness.txt 152 39 > o2.txt 2>&1
+Assertion failed: (modular_rank(indexes, matrix, prime) == expected_rank), function check_section, file taylor_rank_four.cpp, line 110.
+exit code (C++ modular rank): 134
+== Mutation 2 (fresh copy): sign of M[0,1] and M[1,0] flipped in taylor.py gram()
+    assert np.array_equal(matrix @ matrix, 56 * matrix)
+AssertionError
+exit code: 1
+== Mutation 3 (fresh copy): one index of taylor-rank42-witness.txt replaced; taylor_witness.py zero-set assertion
+AssertionError
+exit code: 1
+== Mutation 4 (fresh copy): expected weight-104 count 1064 changed to 1065 in taylor_sections.cpp
+bash: line 12: 67115 Abort trap: 6           ./ts > o.txt 2>&1
+singleton fibers 4, rank 25, compatible 2401, lifts 629407744, minimum weight 96 (1694 instances)
+exit code: 134
+== Mutation 5 (fresh copy): expected fourth-word match count 346503 changed to 346504 in taylor_rank_four_direct.cpp
+subprocess.CalledProcessError: Command '['./d']' died with <Signals.SIGABRT: 6>.
+exit code: 1
+== Mutation 4b (fresh copy, pass-2 code with print after asserts): expected weight-104 count 1064 changed to 1065 in taylor_sections.cpp
+Assertion failed: (histogram[104] == (first_orbit ? 1065u : 1050u)), function enumerate, file taylor_sections.cpp, line 178.
+singleton fibers 7, rank 37, compatible 5040, lifts 322560, minimum weight 120 (294 instances)
+singleton fibers 5, rank 31, compatible 16807, lifts 68841472, minimum weight 96 (840 instances)
+exit code: 134 (no line for the failing orbit is printed)

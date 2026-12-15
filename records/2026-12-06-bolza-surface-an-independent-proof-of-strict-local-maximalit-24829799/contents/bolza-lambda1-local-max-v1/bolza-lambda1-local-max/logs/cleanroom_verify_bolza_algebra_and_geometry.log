@@ -1,0 +1,28 @@
+$ python3 -I verify/cleanroom_verify_bolza_algebra_and_geometry.py
+--- [1] Group structure, Gamma normality, iota vs J, and rho(Gamma) == I ---
+  J^2 = (g2^-1 g1) * iota (so J^2 == iota in Isom(X_0) = Delta*/Gamma!)
+  r3 g_1 r3 = g1 g0^-1
+  r3 g_2 r3 = g1 g2^-1 g3
+  r3 g_3 r3 = g0 g3
+[PASS] Gamma <| Delta*(2,3,8), rho(Gamma) == I for all 6 reps, J^2 == iota, iota = +I on Q_+ and Q_-!
+
+--- [2] Direct Riemannian metric-tensor verification of Ahlfors K(g~_t) & Dirichlet energy ---
+[PASS] Direct Christoffel curvature K(g~_t) == -1/(1-t^2|mu|^2) == -389286202528125000000000/389038953076163844609763; conformal PDE verified: Delta u + e^(2u) = -K(g~)!
+
+--- [3] Exact vertex coordinates of Omega_{m0} & 1-ring Weierstrass isolation ---
+  d(0,v1)=1.5877461, d(0,v2)=2.1092124, arg(v2)=0.22278063 < pi/8=0.39269908
+  d_M25_lo + r_inj/2 = 2.2213032 > 2*R_out = 2.0897711
+[PASS] Exact octagon Omega_{m0} geometry & 1-ring Weierstrass isolation verified!
+
+--- [4] Independent 40-digit mpmath.iv heat-kernel trace replay at t = 7/20 ---
+  Clean-room 40-dps heat trace: tr <= [2.62919556910440203046699684505186044591762604, 2.62919556910440203046699684505186044591762604], known >= [2.50719251911535019178199083034960491312978036, 2.50719251911535019178199083034960491312978036], lam_other > [6.01059781328889162687482423552279838420543108, 6.01059781328889162687482423552279838420543108]
+[PASS] Independent 40-digit heat-kernel completeness bound strictly confirms lam_other > 5.95 > lam2_hi!
+
+--- [5] Exhaustive random edge-case test of C99 256-bit div & mul_scale_bounds ---
+[PASS] 1,000 random 256-bit division & signed scale-bound edge cases exact!
+
+--- [6] Triangle area == pi/24 & pointwise G-invariance of c_1, beta_0 integrands ---
+  Area(T) = 0.13089969389957471827, pi/24 = 0.13089969389957471827 (diff < 1e-25)
+[PASS] Triangle area == pi/24, exact Wirtinger derivatives, and pointwise r1/r2/r3 invariance of c_1 & beta_0 verified!
+
+ALL CLEAN-ROOM ALGEBRAIC & GEOMETRIC CHECKS PASSED!

@@ -1,0 +1,255 @@
+=== tree lean lean files: 61
+counts: {'Decidable': 1, 'DecidableEq': 1, 'Fintype': 90, 'decide': 6, 'decide +kernel': 2, 'instance': 17, 'omit': 3, 'scoped': 22, 'set_option': 6, 'variable': 25}
+set_option: {('maxRecDepth', '100000'): 3, ('maxHeartbeats', '0'): 3} files: 3
+--- instance (17)
+    SatUpper/Direct/Finite.lean:21: instance (A : Type*) [Fintype A] [Nonempty A] [MeasurableSpace A] :
+    SatUpper/Direct/Finite.lean:35: instance (n : ℕ) [NeZero n] : IsProbabilityMeasure (seedLaw n) := by unfold seedLaw; infer_instance
+    SatUpper/Direct/Finite.lean:40: instance (n : ℕ) [NeZero n] : IsProbabilityMeasure (freshLaw n) := by unfold freshLaw; infer_instance
+    SatUpper/Direct/Finite.lean:44: instance {n : ℕ} (x : Seed n) : IsProbabilityMeasure (innerLaw x) := by unfold innerLaw; infer_instance
+    SatUpper/Direct/Finite.lean:49: instance {n : ℕ} (x : Fresh n) : IsProbabilityMeasure (rowLaw x) := by unfold rowLaw; infer_instance
+    SatUpper/Direct/Finite.lean:54: instance {n L : ℕ} (s : Fin L → Fresh n) : IsProbabilityMeasure (fieldLaw s) := by
+    SatUpper/FiniteUniformLaw.lean:22: instance [Nonempty A] : IsProbabilityMeasure (law A) := by
+    SatUpper/Ground/Clause.lean:10: instance (n : ℕ) [NeZero n] : IsProbabilityMeasure (ClauseEndpoint.clauseLaw n) := by
+    SatUpper/Ground/Finite.lean:56: instance {n K L : ℕ} (y : ℝ) (c : Fin K → Fresh n) (s : Fin L → Fresh n) :
+    SatUpper/InterpolationLaw.lean:13: instance (n : ℕ) [NeZero n] : IsProbabilityMeasure (signedVariableLaw n) := by
+    SatUpper/PoissonConfiguration.lean:45: instance (p : PMF ℕ) (ν : Measure α) [IsProbabilityMeasure ν] :
+    SatUpper/PoissonConfiguration.lean:48: instance (r : ℝ≥0) (ν : Measure α) [IsProbabilityMeasure ν] :
+    SatUpper/TrialFields.lean:18: instance (i : Fin 4) : IsProbabilityMeasure (stateLaw i) := by
+    SatUpper/TrialFields.lean:32: instance (a : WitnessVertex.Mark) : IsProbabilityMeasure (messageLaw a) := by
+    SatUpper/TrialVertex.lean:21: instance (a : ι → Mark) : IsProbabilityMeasure (sideLaw a) := by
+    SatUpper/TrialVertex.lean:40: instance (a : ι → Mark) (b : κ → Mark) :
+    SatUpper/WitnessVertex.lean:16: instance : IsProbabilityMeasure markLaw := by
+--- scoped (22)
+    SatUpper/BinomialPoisson.lean:13: open scoped NNReal
+    SatUpper/Campbell.lean:8: open scoped ENNReal NNReal
+    SatUpper/CompoundPoissonMoments.lean:7: open scoped NNReal
+    SatUpper/Direct/Finite.lean:9: open scoped ENNReal
+    SatUpper/Direct/Poisson.lean:6: open scoped NNReal
+    SatUpper/Direct/Product.lean:8: open scoped ENNReal
+    SatUpper/Direct/SiteProducts.lean:9: open scoped NNReal
+    SatUpper/FiniteUniformLaw.lean:9: open scoped ENNReal
+    SatUpper/Ground/Bound.lean:7: open scoped NNReal
+    SatUpper/Ground/Comparison.lean:13: open scoped NNReal
+    SatUpper/Ground/SiteBound.lean:10: open scoped NNReal
+    SatUpper/InterpolationLaw.lean:6: open scoped ENNReal NNReal
+    SatUpper/ModelTransfer.lean:9: open scoped Topology
+    SatUpper/PoissonConfiguration.lean:11: open scoped ENNReal NNReal
+    SatUpper/PoissonCountMoments.lean:8: open scoped NNReal ENNReal
+    SatUpper/PoissonExpectation.lean:7: open scoped Topology NNReal ENNReal
+    SatUpper/PoissonFunctional.lean:10: open scoped ENNReal NNReal
+    SatUpper/PoissonMixture.lean:7: open scoped ENNReal NNReal
+    SatUpper/PoissonPair.lean:9: open scoped NNReal
+    SatUpper/ReplacementAsymptotic.lean:6: open scoped Topology
+    SatUpper/ReplacementPoissonMean.lean:8: open scoped NNReal
+    SatUpper/WitnessVertex.lean:8: open scoped ENNReal NNReal
+--- omit (3)
+    SatUpper/Direct/SiteProducts.lean:84: omit [NeZero n] in
+    SatUpper/PoissonFunctional.lean:24: omit [MeasurableSpace α] in
+    SatUpper/TrialVertex.lean:67: omit [Fintype ι] [Fintype κ] in
+--- Decidable (1)
+    SatUpper/Ground/Finite.lean:32: have h (P : Prop) [Decidable P] : (if P then 1 else 0 : ℕ) ≤ 1 := by split <;> omega
+--- Fintype (90)
+    SatUpper/Concentration.lean:12: noncomputable def uniformAverage {Ω : Type*} [Fintype Ω] (X : Ω → ℝ) : ℝ :=
+    SatUpper/Concentration.lean:13: (∑ ω, X ω) / (Fintype.card Ω : ℝ)
+    SatUpper/Concentration.lean:15: noncomputable def uniformVariance {Ω : Type*} [Fintype Ω] (X : Ω → ℝ) : ℝ :=
+    SatUpper/Concentration.lean:18: theorem finite_event_chebyshev {Ω : Type*} [Fintype Ω] [Nonempty Ω]
+    SatUpper/Concentration.lean:21: (event.card : ℝ) / (Fintype.card Ω : ℝ) ≤
+    SatUpper/Concentration.lean:24: have hcard : (0 : ℝ) < Fintype.card Ω := by
+    SatUpper/Concentration.lean:25: exact_mod_cast Fintype.card_pos
+    SatUpper/ConditionalArrays.lean:9: variable {J : Type*} [Fintype J]
+    SatUpper/Direct/Finite.lean:18: noncomputable def uniform (A : Type*) [Fintype A] [Nonempty A] [MeasurableSpace A] : Measure A :=
+    SatUpper/Direct/Finite.lean:21: instance (A : Type*) [Fintype A] [Nonempty A] [MeasurableSpace A] :
+    SatUpper/Direct/Finite.lean:24: theorem integral_uniform {A : Type*} [Fintype A] [Nonempty A] [MeasurableSpace A]
+    SatUpper/Direct/Finite.lean:26: (∫ a, f a ∂uniform A) = (∑ a, f a) / Fintype.card A := by
+    SatUpper/Direct/Product.lean:12: variable {A : Type*} [Fintype A] [MeasurableSpace A] [MeasurableSingletonClass A]
+    SatUpper/Direct/Product.lean:43: theorem uniform_eq_count (A : Type*) [Fintype A] [Nonempty A] [MeasurableSpace A]
+    SatUpper/Direct/Product.lean:45: DirectFinite.uniform A = (Fintype.card A : ℝ≥0∞)⁻¹ • Measure.count := by
+    SatUpper/FiniteCoordinateSelection.lean:11: variable {I J B : Type*} [Fintype I] [Fintype J] [MeasurableSpace B]
+    SatUpper/FiniteCoordinateSelection.lean:11: variable {I J B : Type*} [Fintype I] [Fintype J] [MeasurableSpace B]
+    SatUpper/FiniteUniformLaw.lean:13: variable (A : Type*) [Fintype A] [MeasurableSpace A] [MeasurableSingletonClass A]
+    SatUpper/FiniteUniformLaw.lean:15: noncomputable def law : Measure A := (Fintype.card A : ℝ≥0∞)⁻¹ • Measure.count
+    SatUpper/FiniteUniformLaw.lean:28: (show (Fintype.card A : ℝ≥0∞) ≠ 0 by simp [Fintype.card_ne_zero])
+    SatUpper/FiniteUniformLaw.lean:28: (show (Fintype.card A : ℝ≥0∞) ≠ 0 by simp [Fintype.card_ne_zero])
+    SatUpper/FiniteUniformLaw.lean:29: (show (Fintype.card A : ℝ≥0∞) ≠ ∞ by simp)
+    SatUpper/FiniteUniformLaw.lean:32: theorem pi_law [Nonempty A] (I : Type*) [Fintype I] [DecidableEq I] :
+    SatUpper/FiniteVariance.lean:8: variable {Ω Λ : Type*} [Fintype Ω] [Fintype Λ]
+    SatUpper/FiniteVariance.lean:8: variable {Ω Λ : Type*} [Fintype Ω] [Fintype Λ]
+    SatUpper/FiniteVariance.lean:11: simp [uniformAverage, Fintype.card_ne_zero]
+    SatUpper/FiniteVariance.lean:33: rw [Fintype.card_congr e, e.sum_comp f]
+    SatUpper/FiniteVariance.lean:37: simp only [uniformAverage, Fintype.sum_prod_type, Fintype.card_prod, Nat.cast_mul,
+    SatUpper/FiniteVariance.lean:37: simp only [uniformAverage, Fintype.sum_prod_type, Fintype.card_prod, Nat.cast_mul,
+    SatUpper/Ground/Edge.lean:31: simp_rw [integral_prod _ Integrable.of_finite, integral_uniform, Fintype.card_fin,
+    SatUpper/Ground/Finite.lean:95: simp only [Fintype.card_fun, Fintype.card_bool, Fintype.card_fin, Nat.cast_pow,
+    SatUpper/Ground/Finite.lean:95: simp only [Fintype.card_fun, Fintype.card_bool, Fintype.card_fin, Nat.cast_pow,
+    SatUpper/Ground/Finite.lean:95: simp only [Fintype.card_fun, Fintype.card_bool, Fintype.card_fin, Nat.cast_pow,
+    SatUpper/Ground/Minimum.lean:10: variable {Ω : Type*} [Fintype Ω] [Nonempty Ω]
+    SatUpper/Ground/Minimum.lean:61: Real.log (∑ x, Real.exp (-β * H x)) ≤ -β * value H + Real.log (Fintype.card Ω) := by
+    SatUpper/Ground/Minimum.lean:67: have hu : (∑ x, Real.exp (-β * H x)) ≤ Fintype.card Ω * Real.exp (-β * value H) := by
+    SatUpper/Ground/Minimum.lean:71: have hcard : (0 : ℝ) < Fintype.card Ω := Nat.cast_pos.mpr Fintype.card_pos
+    SatUpper/Ground/Minimum.lean:71: have hcard : (0 : ℝ) < Fintype.card Ω := Nat.cast_pos.mpr Fintype.card_pos
+    SatUpper/Ground/Site.lean:17: noncomputable def conflict {ι κ : Type*} [Fintype ι] [Fintype κ]
+    SatUpper/Ground/Site.lean:17: noncomputable def conflict {ι κ : Type*} [Fintype ι] [Fintype κ]
+    SatUpper/Ground/Site.lean:64: theorem vertex_moment {ι κ : Type*} [Fintype ι] [Fintype κ]
+    SatUpper/Ground/Site.lean:64: theorem vertex_moment {ι κ : Type*} [Fintype ι] [Fintype κ]
+    SatUpper/Ground/SiteBound.lean:76: simp only [integral_upper r hr, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at h
+    SatUpper/InterpolationLaw.lean:11: ((Fintype.card (Fin n × Bool) : ℝ≥0∞))⁻¹ • Measure.count
+    SatUpper/LegalConditioning.lean:9: theorem card_clause (n : ℕ) : Fintype.card (Clause n) = n.descFactorial 3 * 8 := by
+    SatUpper/LegalConditioning.lean:12: simp only [Clause, Fintype.card_prod, Fintype.card_congr e,
+    SatUpper/LegalConditioning.lean:12: simp only [Clause, Fintype.card_prod, Fintype.card_congr e,
+    SatUpper/LegalConditioning.lean:13: Fintype.card_embedding_eq, Fintype.card_fin, Fintype.card_fun, Fintype.card_bool]
+    SatUpper/LegalConditioning.lean:13: Fintype.card_embedding_eq, Fintype.card_fin, Fintype.card_fun, Fintype.card_bool]
+    SatUpper/LegalConditioning.lean:13: Fintype.card_embedding_eq, Fintype.card_fin, Fintype.card_fun, Fintype.card_bool]
+    SatUpper/LegalConditioning.lean:13: Fintype.card_embedding_eq, Fintype.card_fin, Fintype.card_fun, Fintype.card_bool]
+    SatUpper/LegalConditioning.lean:17: (Fintype.card (ClauseEndpoint.Clause n) : ℝ) / Fintype.card (Clause n) =
+    SatUpper/LegalConditioning.lean:17: (Fintype.card (ClauseEndpoint.Clause n) : ℝ) / Fintype.card (Clause n) =
+    SatUpper/LegalConditioning.lean:23: simp only [ClauseEndpoint.Clause, Fintype.card_fun, Fintype.card_prod,
+    SatUpper/LegalConditioning.lean:23: simp only [ClauseEndpoint.Clause, Fintype.card_fun, Fintype.card_prod,
+    SatUpper/LegalConditioning.lean:24: Fintype.card_fin, Fintype.card_bool, Nat.descFactorial_succ, Nat.descFactorial_zero,
+    SatUpper/LegalConditioning.lean:24: Fintype.card_fin, Fintype.card_bool, Nat.descFactorial_succ, Nat.descFactorial_zero,
+    SatUpper/LegalConditioning.lean:33: (Fintype.card (ClauseEndpoint.Clause n) : ℝ) / Fintype.card (Clause n) ≤
+    SatUpper/LegalConditioning.lean:33: (Fintype.card (ClauseEndpoint.Clause n) : ℝ) / Fintype.card (Clause n) ≤
+    SatUpper/LegalConditioning.lean:50: (Fintype.card (GroundFormula.Formula n M) : ℝ) / Fintype.card (Formula n M) ≤
+--- DecidableEq (1)
+    SatUpper/FiniteUniformLaw.lean:32: theorem pi_law [Nonempty A] (I : Type*) [Fintype I] [DecidableEq I] :
+=== tree bound-4266785/lean lean files: 166
+counts: {'Decidable': 3, 'DecidableEq': 2, 'Fintype': 125, 'attribute': 1, 'decide': 91, 'decide +kernel': 89, 'deriving': 1, 'include': 1, 'instance': 29, 'omit': 7, 'scoped': 28, 'set_option': 162, 'variable': 36}
+set_option: {('maxRecDepth', '100000'): 81, ('maxHeartbeats', '0'): 81} files: 81
+--- instance (29)
+    SatFinal/Quadratic.lean:54: instance measure_probability : IsProbabilityMeasure measure := by
+    SatKUpper/Ground.lean:64: instance {t r n K L : ℕ} (law : CoinLaw t) (y : ℝ)
+    SatKUpper/Model.lean:51: instance (k n : ℕ) [NeZero n] : IsProbabilityMeasure (clauseLaw k n) := by
+    SatKUpper/Sampling.lean:19: attribute [instance] CoinLaw.probability
+    SatKUpper/Sampling.lean:29: instance {t : ℕ} (law : CoinLaw t) (n : ℕ) [NeZero n] :
+    SatKUpper/Sampling.lean:35: instance {t : ℕ} (law : CoinLaw t) (r n : ℕ) [NeZero n] :
+    SatKUpper/Sampling.lean:41: instance {t : ℕ} (law : CoinLaw t) (i : Fin t) :
+    SatKUpper/Sampling.lean:52: instance {t r n : ℕ} (law : CoinLaw t) (x : Fresh t r n) :
+    SatKUpper/Sampling.lean:58: instance {t r n L : ℕ} (law : CoinLaw t) (s : Fin L → Fresh t r n) :
+    SatKUpper/SiteProducts.lean:18: instance (law : CoinLaw t) (r : ℕ) : IsProbabilityMeasure (markLaw law r) := by
+    SatKUpper/SiteVertex.lean:26: instance {t r : ℕ} (law : CoinLaw t) (a : Mark t r) :
+    SatKUpper/SiteVertex.lean:46: instance (law : CoinLaw t) (a : ι → Mark t r) : IsProbabilityMeasure (sideLaw law a) := by
+    SatKUpper/SiteVertex.lean:64: instance (law : CoinLaw t) (a : ι → Mark t r) (b : κ → Mark t r) :
+    SatUpper/Direct/Finite.lean:21: instance (A : Type*) [Fintype A] [Nonempty A] [MeasurableSpace A] :
+    SatUpper/Direct/Finite.lean:35: instance (n : ℕ) [NeZero n] : IsProbabilityMeasure (seedLaw n) := by unfold seedLaw; infer_instance
+    SatUpper/Direct/Finite.lean:40: instance (n : ℕ) [NeZero n] : IsProbabilityMeasure (freshLaw n) := by unfold freshLaw; infer_instance
+    SatUpper/Direct/Finite.lean:44: instance {n : ℕ} (x : Seed n) : IsProbabilityMeasure (innerLaw x) := by unfold innerLaw; infer_instance
+    SatUpper/Direct/Finite.lean:49: instance {n : ℕ} (x : Fresh n) : IsProbabilityMeasure (rowLaw x) := by unfold rowLaw; infer_instance
+    SatUpper/Direct/Finite.lean:54: instance {n L : ℕ} (s : Fin L → Fresh n) : IsProbabilityMeasure (fieldLaw s) := by
+    SatUpper/FiniteUniformLaw.lean:22: instance [Nonempty A] : IsProbabilityMeasure (law A) := by
+    SatUpper/Ground/Finite.lean:56: instance {n K L : ℕ} (y : ℝ) (c : Fin K → Fresh n) (s : Fin L → Fresh n) :
+    SatUpper/InterpolationLaw.lean:13: instance (n : ℕ) [NeZero n] : IsProbabilityMeasure (signedVariableLaw n) := by
+    SatUpper/PoissonConfiguration.lean:45: instance (p : PMF ℕ) (ν : Measure α) [IsProbabilityMeasure ν] :
+    SatUpper/PoissonConfiguration.lean:48: instance (r : ℝ≥0) (ν : Measure α) [IsProbabilityMeasure ν] :
+    SatUpper/TrialFields.lean:18: instance (i : Fin 8) : IsProbabilityMeasure (stateLaw i) := by
+    SatUpper/TrialFields.lean:32: instance (a : WitnessVertex.Mark) : IsProbabilityMeasure (messageLaw a) := by
+    SatUpper/TrialVertex.lean:21: instance (a : ι → Mark) : IsProbabilityMeasure (sideLaw a) := by
+    SatUpper/TrialVertex.lean:40: instance (a : ι → Mark) (b : κ → Mark) :
+    SatUpper/WitnessVertex.lean:16: instance : IsProbabilityMeasure markLaw := by
+--- attribute (1)
+    SatKUpper/Sampling.lean:19: attribute [instance] CoinLaw.probability
+--- scoped (28)
+    SatFinal/PolynomialCriterion.lean:8: open scoped NNReal
+    SatFinal/Quadratic.lean:5: open scoped NNReal
+    SatKUpper/BetaCertificate.lean:8: open scoped NNReal
+    SatKUpper/BinomialPoisson.lean:14: open scoped NNReal
+    SatKUpper/CertificateBounds.lean:9: open scoped NNReal
+    SatKUpper/ClauseEndpoint.lean:7: open scoped NNReal
+    SatKUpper/ContinuousCriterion.lean:7: open scoped NNReal
+    SatKUpper/Criterion.lean:9: open scoped NNReal
+    SatKUpper/DePoissonization.lean:8: open scoped NNReal
+    SatKUpper/MeanComparison.lean:7: open scoped NNReal
+    SatKUpper/PoissonComparison.lean:8: open scoped NNReal
+    SatKUpper/SiteBound.lean:10: open scoped NNReal
+    SatKUpper/SiteProducts.lean:9: open scoped NNReal
+    SatUpper/BinomialPoisson.lean:13: open scoped NNReal
+    SatUpper/Campbell.lean:8: open scoped ENNReal NNReal
+    SatUpper/CompoundPoissonMoments.lean:7: open scoped NNReal
+    SatUpper/Direct/Finite.lean:9: open scoped ENNReal
+    SatUpper/Direct/Poisson.lean:6: open scoped NNReal
+    SatUpper/Direct/Product.lean:8: open scoped ENNReal
+    SatUpper/FiniteUniformLaw.lean:9: open scoped ENNReal
+    SatUpper/InterpolationLaw.lean:6: open scoped ENNReal NNReal
+    SatUpper/PoissonConfiguration.lean:11: open scoped ENNReal NNReal
+    SatUpper/PoissonCountMoments.lean:8: open scoped NNReal ENNReal
+    SatUpper/PoissonExpectation.lean:7: open scoped Topology NNReal ENNReal
+    SatUpper/PoissonFunctional.lean:10: open scoped ENNReal NNReal
+    SatUpper/PoissonMixture.lean:7: open scoped ENNReal NNReal
+    SatUpper/PoissonPair.lean:9: open scoped NNReal
+    SatUpper/WitnessVertex.lean:8: open scoped ENNReal NNReal
+--- deriving (1)
+    SatKUpper/TaylorExponential.lean:16: deriving DecidableEq, Repr
+--- omit (7)
+    SatFinal/PolynomialCriterion.lean:83: omit [NeZero n] in
+    SatFinal/PolynomialCriterion.lean:143: omit [NeZero n] in
+    SatKUpper/ContinuousCriterion.lean:44: omit [IsProbabilityMeasure μ] in
+    SatKUpper/SiteProducts.lean:92: omit [NeZero n] in
+    SatKUpper/SiteVertex.lean:92: omit [Fintype ι] [Fintype κ] in
+    SatUpper/PoissonFunctional.lean:24: omit [MeasurableSpace α] in
+    SatUpper/TrialVertex.lean:67: omit [Fintype ι] [Fintype κ] in
+--- Decidable (3)
+    SatKUpper/Ground.lean:35: have h (P : Prop) [Decidable P] : (if P then 1 else 0 : ℕ) ≤ 1 := by split <;> omega
+    SatKUpper/Insertion.lean:11: [Decidable (∀ i, P i)] :
+    SatUpper/Ground/Finite.lean:32: have h (P : Prop) [Decidable P] : (if P then 1 else 0 : ℕ) ≤ 1 := by split <;> omega
+--- Fintype (125)
+    SatFinal/PolynomialCriterion.lean:114: simp only [integral_upper, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at h
+    SatKUpper/Insertion.lean:10: theorem indicator_forall {ι : Type*} [Fintype ι] (P : ι → Prop) [DecidablePred P]
+    SatKUpper/LegalCounting.lean:9: Fintype.card (Model.LegalClause k n) = n.descFactorial k * 2^k := by
+    SatKUpper/LegalCounting.lean:21: rw [Fintype.card_congr e]
+    SatKUpper/LegalCounting.lean:22: simp only [Fintype.card_prod, Fintype.card_embedding_eq, Fintype.card_fin,
+    SatKUpper/LegalCounting.lean:22: simp only [Fintype.card_prod, Fintype.card_embedding_eq, Fintype.card_fin,
+    SatKUpper/LegalCounting.lean:22: simp only [Fintype.card_prod, Fintype.card_embedding_eq, Fintype.card_fin,
+    SatKUpper/LegalCounting.lean:23: Fintype.card_fun, Fintype.card_bool]
+    SatKUpper/LegalCounting.lean:23: Fintype.card_fun, Fintype.card_bool]
+    SatKUpper/LegalCounting.lean:26: (Fintype.card (Model.Clause k n) : ℝ) / Fintype.card (Model.LegalClause k n) ≤
+    SatKUpper/LegalCounting.lean:26: (Fintype.card (Model.Clause k n) : ℝ) / Fintype.card (Model.LegalClause k n) ≤
+    SatKUpper/LegalCounting.lean:39: simp only [Model.Clause, Fintype.card_fun, Fintype.card_prod, Fintype.card_fin,
+    SatKUpper/LegalCounting.lean:39: simp only [Model.Clause, Fintype.card_fun, Fintype.card_prod, Fintype.card_fin,
+    SatKUpper/LegalCounting.lean:39: simp only [Model.Clause, Fintype.card_fun, Fintype.card_prod, Fintype.card_fin,
+    SatKUpper/LegalCounting.lean:40: Fintype.card_bool, Nat.cast_mul, Nat.cast_pow, Nat.cast_ofNat, mul_pow]
+    SatKUpper/LegalCounting.lean:50: (Fintype.card (Model.Clause k n) : ℝ) / Fintype.card (Model.LegalClause k n) ≤
+    SatKUpper/LegalCounting.lean:50: (Fintype.card (Model.Clause k n) : ℝ) / Fintype.card (Model.LegalClause k n) ≤
+    SatKUpper/LegalCounting.lean:72: (Fintype.card (Model.Formula k n M) : ℝ) / Fintype.card (Model.LegalFormula k n M) ≤
+    SatKUpper/LegalCounting.lean:72: (Fintype.card (Model.Formula k n M) : ℝ) / Fintype.card (Model.LegalFormula k n M) ≤
+    SatKUpper/LegalCounting.lean:77: _ = ((Fintype.card (Model.Clause k n) : ℝ) / Fintype.card (Model.LegalClause k n))^M := by
+    SatKUpper/LegalCounting.lean:77: _ = ((Fintype.card (Model.Clause k n) : ℝ) / Fintype.card (Model.LegalClause k n))^M := by
+    SatKUpper/LegalCounting.lean:78: simp only [Model.Formula, Model.LegalFormula, Fintype.card_fun, Fintype.card_fin,
+    SatKUpper/LegalCounting.lean:78: simp only [Model.Formula, Model.LegalFormula, Fintype.card_fun, Fintype.card_fin,
+    SatKUpper/Model.lean:30: (Fintype.card (LegalFormula k n M) : ℝ)
+    SatKUpper/ModelTransfer.lean:34: have hnonneg : 0 ≤ (zero.card : ℝ) / Fintype.card (Model.Formula k n M) := by positivity
+    SatKUpper/ModelTransfer.lean:36: Model.satisfiabilityProbability k n M ≤ (zero.card : ℝ) / Fintype.card (Model.LegalFormula k n M) :=
+    SatKUpper/ModelTransfer.lean:38: _ = ((Fintype.card (Model.Formula k n M) : ℝ) / Fintype.card (Model.LegalFormula k n M)) *
+    SatKUpper/ModelTransfer.lean:38: _ = ((Fintype.card (Model.Formula k n M) : ℝ) / Fintype.card (Model.LegalFormula k n M)) *
+    SatKUpper/ModelTransfer.lean:39: ((zero.card : ℝ) / Fintype.card (Model.Formula k n M)) := by
+    SatKUpper/ModelTransfer.lean:40: have hc : (Fintype.card (Model.Formula k n M) : ℝ) ≠ 0 := by
+    SatKUpper/ModelTransfer.lean:41: exact_mod_cast Fintype.card_ne_zero
+    SatKUpper/ModelTransfer.lean:43: _ ≤ Real.exp (2*(k : ℝ)^2*α) * ((zero.card : ℝ) / Fintype.card (Model.Formula k n M)) :=
+    SatKUpper/ReplicaPower.lean:23: simpa only [Finset.prod_const, Finset.card_univ, Fintype.card_fin] using h
+    SatKUpper/SiteBound.lean:79: simp only [integral_upper, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at h
+    SatKUpper/SiteVertex.lean:41: variable {t r : ℕ} {ι κ : Type*} [Fintype ι] [Fintype κ]
+    SatKUpper/SiteVertex.lean:41: variable {t r : ℕ} {ι κ : Type*} [Fintype ι] [Fintype κ]
+    SatKUpper/SiteVertex.lean:52: theorem measurable_noWarning (r : ℕ) (ι : Type*) [Fintype ι] :
+    SatKUpper/SiteVertex.lean:70: theorem measurable_goodEvent (r : ℕ) (ι κ : Type*) [Fintype ι] [Fintype κ] :
+    SatKUpper/SiteVertex.lean:70: theorem measurable_goodEvent (r : ℕ) (ι κ : Type*) [Fintype ι] [Fintype κ] :
+    SatKUpper/SiteVertex.lean:92: omit [Fintype ι] [Fintype κ] in
+    SatKUpper/SiteVertex.lean:92: omit [Fintype ι] [Fintype κ] in
+    SatUpper/Concentration.lean:12: noncomputable def uniformAverage {Ω : Type*} [Fintype Ω] (X : Ω → ℝ) : ℝ :=
+    SatUpper/Concentration.lean:13: (∑ ω, X ω) / (Fintype.card Ω : ℝ)
+    SatUpper/Concentration.lean:15: noncomputable def uniformVariance {Ω : Type*} [Fintype Ω] (X : Ω → ℝ) : ℝ :=
+    SatUpper/Concentration.lean:18: theorem finite_event_chebyshev {Ω : Type*} [Fintype Ω] [Nonempty Ω]
+    SatUpper/Concentration.lean:21: (event.card : ℝ) / (Fintype.card Ω : ℝ) ≤
+    SatUpper/Concentration.lean:24: have hcard : (0 : ℝ) < Fintype.card Ω := by
+    SatUpper/Concentration.lean:25: exact_mod_cast Fintype.card_pos
+    SatUpper/ConditionalArrays.lean:9: variable {J : Type*} [Fintype J]
+    SatUpper/Direct/Finite.lean:18: noncomputable def uniform (A : Type*) [Fintype A] [Nonempty A] [MeasurableSpace A] : Measure A :=
+    SatUpper/Direct/Finite.lean:21: instance (A : Type*) [Fintype A] [Nonempty A] [MeasurableSpace A] :
+    SatUpper/Direct/Finite.lean:24: theorem integral_uniform {A : Type*} [Fintype A] [Nonempty A] [MeasurableSpace A]
+    SatUpper/Direct/Finite.lean:26: (∫ a, f a ∂uniform A) = (∑ a, f a) / Fintype.card A := by
+    SatUpper/Direct/Product.lean:12: variable {A : Type*} [Fintype A] [MeasurableSpace A] [MeasurableSingletonClass A]
+    SatUpper/Direct/Product.lean:43: theorem uniform_eq_count (A : Type*) [Fintype A] [Nonempty A] [MeasurableSpace A]
+    SatUpper/Direct/Product.lean:45: DirectFinite.uniform A = (Fintype.card A : ℝ≥0∞)⁻¹ • Measure.count := by
+    SatUpper/FiniteCoordinateSelection.lean:11: variable {I J B : Type*} [Fintype I] [Fintype J] [MeasurableSpace B]
+    SatUpper/FiniteCoordinateSelection.lean:11: variable {I J B : Type*} [Fintype I] [Fintype J] [MeasurableSpace B]
+    SatUpper/FiniteUniformLaw.lean:13: variable (A : Type*) [Fintype A] [MeasurableSpace A] [MeasurableSingletonClass A]
+    SatUpper/FiniteUniformLaw.lean:15: noncomputable def law : Measure A := (Fintype.card A : ℝ≥0∞)⁻¹ • Measure.count
+--- DecidableEq (2)
+    SatKUpper/TaylorExponential.lean:16: deriving DecidableEq, Repr
+    SatUpper/FiniteUniformLaw.lean:32: theorem pi_law [Nonempty A] (I : Type*) [Fintype I] [DecidableEq I] :

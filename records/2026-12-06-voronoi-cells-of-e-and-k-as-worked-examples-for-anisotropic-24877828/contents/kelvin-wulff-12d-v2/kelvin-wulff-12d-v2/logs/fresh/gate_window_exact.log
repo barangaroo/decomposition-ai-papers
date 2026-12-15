@@ -1,0 +1,17 @@
+PASS Hessian formula vs finite differences (max abs err 7.29e-08)
+PASS exact: H(u) u = 0 and v^T H v = 1 + eps*Q(u,v) at rational orthonormal (u,v)
+PASS Q(e1,e2) = -45/14 = -3 - c = -45/14
+PASS Q((e1+e2)/v2,(e1-e2)/v2) = 30/7 = 9/2 - c = 30/7
+PASS numerical max Q = 4.285714285714 <= 30/7 = 4.285714285714
+PASS numerical min Q = -3.214285714286 >= -45/14 = -3.214285714286
+PASS window = [-7/30, 14/45]
+PASS Jensen gap at eps=-7/15: 4414207079441/166075188270 (lab claims 4414207079441/166075188270)
+PASS Jensen gap at eps=-4/15: 1604143469137/581263158945 (lab claims 1604143469137/581263158945)
+PASS no Jensen violation at eps=-7/30 (gap -1.210215 <= 0)
+PASS no Jensen violation at eps=14/45 (gap -66.053047 <= 0)
+PASS no Jensen violation at eps=0 (gap -29.000000 <= 0)
+PASS Karma form 1-3e+4e*sum n_i^4: window maps to |e| <= 1/15 for all n = 2..40
+n=2 window: -4/15 4/15 (eps*H4 = (eps/4) cos 4theta, so |eps/4| <= 1/15)
+n=3 window: -10/39 5/18
+
+OVERALL: PASS

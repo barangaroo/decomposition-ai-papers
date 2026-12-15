@@ -1,0 +1,16 @@
+python: Python 3.9.6
+platform: Darwin arm64
+pysat: 1.9.dev24
+1 verify_all.py (verifier 1, standard library): exit 0, 0.06 s wall
+2 AST audit of verify_all.py (no float literals, no /, standard-library imports only): exit 0, 0.05 s wall
+3 independent_check.py (verifier 2, PySAT): exit 0, 0.19 s wall
+4 witnesses_consistency.py (data/witnesses.json vs verifier literals): exit 0, 0.05 s wall
+5 mutation_test.py (6 source mutations, each must exit nonzero): exit 0, 0.73 s wall
+6 refusal under python -O (each program must exit nonzero): exit 0, 0.20 s wall
+--- last line of logs/verify_all.log: [OK] ALL 4 CHECKS COMPLETED (exact integer arithmetic, standard library only); summary written to verify/summary.json.
+--- last line of logs/ast_audit.log: [OK] AST audit: no float literals, no / operator, no float math names, standard-library imports only in verify/verify_all.py.
+--- last line of logs/independent_check.log: [OK] ALL INDEPENDENT CHECKS COMPLETED.
+--- last line of logs/witnesses_consistency.log: [OK] data/witnesses.json matches the literals used by both verifiers.
+--- last line of logs/mutation_test.log: [OK] all 6 mutations made the affected program exit nonzero.
+--- last line of logs/optimize_refusal.log: [OK] all four programs refuse to run under python -O.
+ALL SIX STEPS EXITED 0

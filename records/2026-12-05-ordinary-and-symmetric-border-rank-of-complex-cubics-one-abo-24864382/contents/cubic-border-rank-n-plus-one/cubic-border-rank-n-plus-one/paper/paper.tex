@@ -1,0 +1,322 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,amsmath,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\brk}{\underline{\mathrm{R}}}
+\newcommand{\sbrk}{\underline{\mathrm{R}}_{S}}
+\newcommand{\Sym}{\mathrm{Sym}}
+
+\title[Border ranks of cubics one above the flattening bound]{Ordinary and symmetric border rank of complex cubics one above the flattening bound}
+\author{Aditya Reddy Pullagurla}
+\address{decomposition.ai (independent researcher), Sydney, Australia}
+\urladdr{https://orcid.org/0009-0005-2870-4637}
+\date{5 December 2026. Preprint, not peer reviewed.}
+
+\begin{document}
+
+\begin{abstract}
+Let $F$ be a concise complex cubic form in $n$ variables, so that its ordinary tensor border rank is at least $n$. We study the first value above this bound. Suppose the ordinary border rank of $F$ is $n+1$. We prove that its symmetric (Waring) border rank is also $n+1$ in three cases: (i) $F$ has a nonsingular polar $T(e,\cdot,\cdot)$ and the commutator two-forms built from that polar have no common linear factor, in any number of variables; (ii) $F$ has a nonsingular polar and $n\le 11$; (iii) $n\le 7$, with no further hypothesis. Combined with Koide's theorem for ordinary border rank $n$ in at most seven variables, (iii) shows that ordinary and symmetric border rank agree for every concise complex cubic in at most seven variables whose ordinary border rank is at most $n+1$. This covers the complex cubic instances of Friedland's Conjecture~8.2 in at most seven essential variables. Earlier, Li proved border-rank equality for all complex cubics in at most five variables, with a commuting-extension argument that ours extends, and Seigal did so in at most four variables. The proofs are written out in full; they use Strassen's normal form for an approximating decomposition, the classification of cubics with vanishing Hessian in at most seven variables by Gondim and Russo, and published smoothability results for finite algebras. Exact rational-arithmetic scripts check the explicit degenerations and illustrate the construction on examples; they are not needed for the proofs.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $V$ be a complex vector space of dimension $n$ and let $F\in \Sym^3 V^*$ be a cubic form, identified with the symmetric trilinear form $T$ with $F(v)=T(v,v,v)$. The \emph{ordinary border rank} $\brk(F)$ is the least $r$ such that $T$ is a limit of sums of $r$ products $\alpha\otimes\beta\otimes\gamma$ of linear forms; the \emph{symmetric border rank} $\sbrk(F)$ is the least $r$ such that $F$ is a limit of sums of $r$ cubes of linear forms. Always $\brk(F)\le\sbrk(F)$. The \emph{border Comon problem} asks whether equality always holds; see Friedland \cite{Friedland} (Section~8) and Ma\'ndziuk--Ventura \cite{MV}. The rank version of Comon's question has counterexamples \cite{Shitov,Lovitz}; the border version is open.
+
+The form $F$ is \emph{concise} if it cannot be written in fewer than $n$ variables after a linear change of coordinates; equivalently its first partial derivatives are linearly independent. Then every flattening of $T$ has rank $n$, so $\brk(F)\ge n$. Friedland stated the following conjecture.
+
+\medskip\noindent\textbf{Friedland's Conjecture 8.2} \cite[Conjecture 8.2]{Friedland} (arXiv v4). \emph{Let $d\ge 3$, $\mathbb F=\mathbb R,\C$ and $S\in S^d\mathbb F^n$. Suppose that $\mathrm{brank}_{\mathbb F} S<\mathrm{rank}\, S$ and $\mathrm{brank}_{\mathbb F}S\le \mathrm{rank}\,A(S)+1$. Then $\mathrm{sbrank}_{\mathbb F}S=\mathrm{brank}_{\mathbb F}S$.}
+
+\medskip
+Here $A(S)$ is the unfolding of $S$ as a matrix; for a cubic form its rank is the number of essential variables. Friedland proved the conjecture when the border rank is two \cite[Theorem 8.3]{Friedland}. For complex cubics, the case $\brk(F)=n$ (minimal border rank) has been studied intensively. Ma\'ndziuk and Ventura prove equality for large classes of concise tensors of minimal border rank, including all \emph{sharp} ones \cite[Theorem 5.13]{MV}; Koide deduced from this, together with a polar-defect argument, that equality holds for every concise complex cubic of minimal border rank in at most seven variables \cite[Corollary 1.3]{Koide}. Seigal proved equality for all cubics in at most four variables and whenever the symmetric border rank is at most five \cite[Theorem 1.5 and Corollary 1.6]{Seigal}. Ma\'ndziuk and Ventura also prove equality for concise cubics of minimal border rank in at most five variables \cite[Proposition 5.14]{MV} and whenever the symmetric border rank is at most six \cite[Corollary 5.15]{MV}. Li proved equality for every complex cubic with at most five essential variables, at every rank \cite[Theorem 2.7(ii)]{LiHankel}.
+
+This note treats the first nonminimal value $\brk(F)=n+1$.
+
+\begin{theorem}\label{thm:main}
+Let $F$ be a concise complex cubic form in $n$ variables with $\brk(F)=n+1$.
+\begin{enumerate}
+\item[(i)] If $F$ has a nonsingular polar at some $e\in V$ and the two-forms $R_e(x,y)$ of Definition~\ref{def:R} have no common linear factor, then $\sbrk(F)=n+1$. There is no bound on $n$.
+\item[(ii)] If $F$ has a nonsingular polar and $n\le 11$, then $\sbrk(F)=n+1$.
+\item[(iii)] If $n\le 7$, then $\sbrk(F)=n+1$.
+\end{enumerate}
+\end{theorem}
+
+A polar $T(e,\cdot,\cdot)$ is nonsingular for some $e$ exactly when the Hessian determinant of $F$ is not identically zero. Part~(i) is Theorem~\ref{thm:arc}, part~(ii) is Theorem~\ref{thm:eleven}, and part~(iii) is Theorem~\ref{thm:seven}.
+
+\begin{corollary}\label{cor:seven}
+Let $F$ be a concise complex cubic in $n\le 7$ variables with $\brk(F)\le n+1$. Then $\sbrk(F)=\brk(F)$. In particular, Friedland's Conjecture~8.2 holds for complex cubic forms with at most seven essential variables.
+\end{corollary}
+
+\begin{proof}
+If $\brk(F)=n$ this is Koide's Corollary 1.3 \cite{Koide}; if $\brk(F)=n+1$ it is Theorem~\ref{thm:main}(iii). A non-concise cubic is a concise cubic in its essential variables, and both border ranks are unchanged by passing to the essential variables. For Friedland's conjecture, $d=3$ and $\mathrm{rank}\,A(S)$ equals the number $n$ of essential variables, so the hypothesis gives $\brk\le n+1$.
+\end{proof}
+
+\subsection*{What is new and what is not}
+\begin{itemize}
+\item The case $\brk(F)=n$ is not ours: for $n\le 7$ it is Koide's Corollary 1.3 \cite{Koide}, which rests on \cite{MV}. Corollary~\ref{cor:seven} uses it as an input. Koide's record is a Zenodo preprint that, like this one, has not been peer reviewed.
+\item For $n\le 5$, Theorem~\ref{thm:main} and Corollary~\ref{cor:seven} follow from Li's Theorem 2.7(ii) \cite{LiHankel} (a preprint), and for $n\le4$ from Seigal \cite{Seigal}.
+\item The method is the one Li uses for five variables \cite[Section 9.2, Proposition 9.3]{LiHankel}: extend the commuting multiplication operators of a nonsingular polar by one dimension to obtain a Frobenius algebra, or find a hyperplane on which they commute. Li controls the commutator map $\Lambda^2 U\to\Lambda^2 U$ in dimension four through Chow's theorem on the Grassmannian of lines. We replace that step by a direct analysis of an approximating decomposition in Strassen's normal form (Section~\ref{sec:arc}), which works in every dimension. The smoothability needed in that branch then comes from the decomposition itself, with no bound on $n$. The bound $n\le 11$ in (ii) comes only from the smoothability results we use in the hyperplane branch.
+\item The new content is therefore: (i) in all dimensions; (ii) for $6\le n\le 11$; (iii) for $n=6,7$; and the consequence for Friedland's conjecture in six and seven variables.
+\end{itemize}
+
+\subsection*{Prior-work search}
+On 5 December 2026 we searched the web (several queries on border Comon, symmetric border rank of cubics, and Friedland's conjecture), Zenodo (queries ``border rank'', ``Waring rank'', ``symmetric rank'', ``minimal border rank'', ``111-sharp'' and all records of A.~Koide), and the Semantic Scholar citation lists of Friedland \cite{Friedland}, Seigal \cite{Seigal}, Ma\'ndziuk--Ventura \cite{MV}, Gondim--Russo \cite{GR} and Li \cite{LiHankel}, checking the border-rank statements of every citing paper from 2025--2026. The arXiv listing API and the OpenAlex citing-works endpoint refused our queries that day (rate limits), so those two searches are incomplete; the Semantic Scholar lists include the arXiv preprints that cite these papers. We found no earlier proof of the statements marked new above. This is not a claim of priority.
+
+\section{Preliminaries}
+
+Throughout, $V$ is a complex vector space of dimension $n$, $F\in\Sym^3V^*$ is concise with polarization $T$, and $K$ denotes an algebraic closure of the Laurent series field $\C((s))$. For $r\ge1$ let $\sigma_r\subset\Sym^3V^*$ be the Zariski closure of the set of sums of at most $r$ cubes of linear forms, and $\Sigma_r\subset (V^*)^{\otimes3}$ the closure of the sums of at most $r$ products. These are closed cones defined by polynomial equations with complex coefficients, and $\sbrk(F)\le r\iff F\in\sigma_r$, $\brk(F)\le r\iff T\in\Sigma_r$ (Zariski and Euclidean closures agree for these constructible sets).
+
+\begin{lemma}[Specialization]\label{lem:spec}
+Let $G\in\Sym^3V^*\otimes\C[[s]]$. If over $K$ the form $G$ is a sum $\sum_{i=1}^a \ell_i^3+H$ with $\ell_i\in V^*\otimes K$ and $H$ a $K$-point of $\sigma_b$, then $G(0)\in\sigma_{a+b}$.
+\end{lemma}
+
+\begin{proof}
+The addition map $\sigma_a\times\sigma_b\to\Sym^3V^*$ has image in $\sigma_{a+b}$, because it maps the dense subset of pairs of honest sums into $\sigma_{a+b}$ and the preimage of a closed set is closed. This holds for points over any field containing $\C$, since $\sigma_{a+b}$ is cut out by polynomials over $\C$. So every equation $\phi$ of $\sigma_{a+b}$ vanishes at $G$. As $G$ has coefficients in $\C[[s]]$, $\phi(G)\in\C[[s]]$ is zero, and setting $s=0$ gives $\phi(G(0))=0$.
+\end{proof}
+
+We use two standard degenerations. If $\ell,m$ are linear forms then $\ell^2 m=\lim_{t\to0}\big((\ell+tm)^3-\ell^3\big)/(3t)$, so $\ell^2m\in\sigma_2$. Every ternary cubic lies in $\sigma_4$ and every quaternary cubic lies in $\sigma_5$: the differential of $(l_1,\dots,l_k)\mapsto\sum l_i^3$ has image spanned by the products $l_i^2 y$; at $l=(y_1,y_2,y_3,y_1+y_2+y_3)$ these span all ternary cubics, and at $l=(y_1,y_2,y_3,y_4,y_1+2y_2+3y_3+5y_4)$ all quaternary cubics (both checked exactly in \texttt{verify\_singular\_hessian.py}), so the sum maps are dominant and their image closures are everything. A cubic that depends on at most $m$ linear forms has the same border rank bound as a cubic in $m$ variables.
+
+\begin{lemma}[Arcs]\label{lem:arc}
+Suppose $\brk(F)\le r$ and let $U\subset ((V^*)^{3})^{r}$ be a nonempty Zariski open subset. There exist $\alpha_i,\beta_i,\gamma_i\in V^*\otimes\C((s))$, $1\le i\le r$, forming a $\C((s))$-point of $U$, such that $T(s)=\sum_i\alpha_i\otimes\beta_i\otimes\gamma_i$ has coefficients in $\C[[s]]$ and $T(0)=T$.
+\end{lemma}
+
+\begin{proof}
+Let $\mu:((V^*)^3)^r\to(V^*)^{\otimes3}$ be the sum-of-products map. Its source is irreducible, so $\overline{\mu(U)}=\Sigma_r\ni T$. Let $\Gamma\subset \overline{U}\times\Sigma_r$, with $\overline U$ a projective compactification of $U$, be the closure of the graph of $\mu|_U$; its projection to $\Sigma_r$ is proper with image $\Sigma_r$, so some point $(u_0,T)\in\Gamma$. Choose an irreducible curve $C\subset\Gamma$ through $(u_0,T)$ that meets the dense open graph of $\mu|_U$ (cut $\Gamma$ by general hypersurfaces through $(u_0,T)$). Let $\tilde C\to C$ be the normalization and $c$ a point over $(u_0,T)$; the completed local ring of $\tilde C$ at $c$ is $\C[[s]]$. The generic point of $\tilde C$ lies in the graph of $\mu|_U$, giving a $\C((s))$-point of $U$; the coordinates of $\mu$ are regular functions on $\Sigma_r$, hence lie in $\C[[s]]$ and take the value $T$ at $s=0$.
+\end{proof}
+
+\subsection{Polars, products and commutators}
+
+Suppose the polar $B=T(e,\cdot,\cdot)$ is nonsingular. Define a product on $V$ by $B(xy,w)=T(x,y,w)$. It is commutative, $e$ is a unit ($B(ey,w)=T(e,y,w)=B(y,w)$), and $B$ is invariant: $B(xy,w)=B(x,yw)$. Write $L_x$ for multiplication by $x$; each $L_x$ is self-adjoint for $B$, and $T(x,y,w)=B(L_xy,w)$. Commutators $[L_x,L_y]$ are skew-adjoint and kill $e$.
+
+\begin{definition}\label{def:R}
+$R_e(x,y)(u,w)=B([L_x,L_y]u,w)$. For fixed $x,y$ this is an alternating bilinear form in $(u,w)$, which we call a \emph{commutator two-form}. A covector $\ell$ is a \emph{common linear factor} if every $R_e(x,y)$ lies in $\ell\wedge V^*$.
+\end{definition}
+
+$R_e$ is alternating in $(x,y)$, and it is symmetric under exchange of the pairs: $R_e(x,y)(u,w)=R_e(u,w)(x,y)$. Indeed, by invariance and commutativity both sides equal $B(xu,yw)-B(yu,xw)$. If all commutators vanish, then the product is associative: $(xy)w=L_wL_xy=L_xL_wy=x(yw)$.
+
+A commutative associative unital algebra $A$ with a linear functional $\lambda$ is \emph{Frobenius} if $(a,b)\mapsto\lambda(ab)$ is nondegenerate. Its \emph{trace cubic} is $a\mapsto\lambda(a^3)$. A finite commutative $\C$-algebra $A$ of length $m$ is \emph{smoothable} if there is a family of commutative associative unital multiplications $\mu_s$ on $\C^m$, with structure constants in $\C[[s]]$, such that $\mu_0\cong A$ and $\mu_s\otimes K\cong K^m$ (reduced). This follows from smoothability in the Hilbert-scheme sense used in \cite{GKS,CJN,CEVV} (the point $\mathrm{Spec}\,A$ of $\mathrm{Hilb}_m(\mathbb A^N)$ lies in the closure of the locus of reduced subschemes): the curve-selection argument of Lemma~\ref{lem:arc} gives a $\C[[s]]$-point of the Hilbert scheme with special fiber $\mathrm{Spec}\,A$ and reduced generic fiber, the corresponding coordinate ring is a flat, hence free, $\C[[s]]$-module of rank $m$, and a basis lifting a basis of $A$ gives the structure constants $\mu_s$ (the generic fiber is reduced, so it splits over $K$). Only this direction is used. Products of smoothable algebras are smoothable.
+
+\begin{lemma}\label{lem:trace}
+Let $(A,\lambda)$ be a commutative unital algebra of length $m$ that is smoothable. Then the cubic $a\mapsto\lambda(a^3)$, and its restriction to any subspace of $A$, has symmetric border rank at most $m$.
+\end{lemma}
+
+\begin{proof}
+Use a family $\mu_s$ as above and keep $\lambda$ fixed in the coordinates of $\C^m$. Then $G_s(a)=\lambda(\mu_s(a,\mu_s(a,a)))$ has coefficients in $\C[[s]]$ and $G_0$ is the given cubic. Over $K$ the algebra has primitive idempotents $\varepsilon_1,\dots,\varepsilon_m$; writing $a=\sum a_i\varepsilon_i$ gives $G_s(a)=\sum_i\lambda(\varepsilon_i)a_i^3$, a sum of $m$ cubes over $K$ ($K$ contains cube roots). Lemma~\ref{lem:spec} applies. Restriction to a subspace restricts every linear form.
+\end{proof}
+
+We use the following smoothability results, each as stated in the work of Ga\l\k{a}zka, Keneshlou and \v{S}ivic \cite{GKS} (arXiv v1): \textbf{(S1)} every Gorenstein (socle dimension one) finite algebra of length at most 13 is smoothable (Casnati--Jelisiejew--Notari \cite{CJN}, stated as \cite[Theorem 1.10]{GKS}); \textbf{(S2)} every local algebra of length at most 8 and socle dimension 2 is smoothable (from Cartwright--Erman--Velasco--Viray \cite{CEVV}, as stated in \cite[Section 5]{GKS}); \textbf{(S3)} every local algebra of length 9 or 10 and socle dimension 2 is smoothable \cite[Theorem 4.15]{GKS}. A Frobenius algebra is a product of local Gorenstein algebras, so by (S1) every Frobenius algebra of length at most 13 is smoothable.
+
+\begin{lemma}\label{lem:frob}
+If $F$ has a nonsingular polar at $e$, $n\le 13$ and all commutators $[L_x,L_y]$ vanish, then $\sbrk(F)\le n$.
+\end{lemma}
+
+\begin{proof}
+The product is associative, so $(V,\cdot,\lambda)$ with $\lambda=B(e,\cdot)$ is a Frobenius algebra: $\lambda(xy)=B(e,xy)=B(x,y)$. Its trace cubic is $\lambda(v^3)=B(e,v(vv))=B(v,vv)=T(v,v,v)=F(v)$. Apply (S1) and Lemma~\ref{lem:trace}.
+\end{proof}
+
+\section{Strassen's normal form of an approximating decomposition}\label{sec:arc}
+
+Assume $F$ is concise with a nonsingular polar $B=T(e,\cdot,\cdot)$, and $\brk(F)= n+1$. Apply Lemma~\ref{lem:arc} with $r=n+1$ and $U$ the open set where every $\alpha_i(e)\neq0$. For $x\in V$ let $M_x(s)$ be the matrix of the bilinear form $T(s)(x,\cdot,\cdot)=\sum_i\alpha_i(x)\beta_i\gamma_i^{\top}$. Let $\mathcal B$ be the $n\times(n+1)$ matrix with columns $\beta_i$, $\Gamma$ the $(n+1)\times n$ matrix with rows $\gamma_i$, and $D_x=\mathrm{diag}(\alpha_i(x))$. Then $M_x(s)=\mathcal BD_x\Gamma$ and $M_e(s)\to B$, so $M_e(s)$ is invertible over $\C[[s]]$. Put
+\[
+P=M_e^{-1}\mathcal B D_e,\qquad Q=\Gamma,\qquad \Delta_x=D_e^{-1}D_x .
+\]
+Then $PQ=M_e^{-1}M_e=I_n$ and
+\[
+L_x(s):=M_e(s)^{-1}M_x(s)=P\Delta_xQ\ \longrightarrow\ L_x\quad(s\to0),
+\]
+because $T(x,u,w)=u^{\top}M_xw$ and $B(L_xu,w)=T(x,u,w)$. The $(n+1)\times(n+1)$ matrix $QP$ is idempotent of rank $n$, so $I-QP=kg$ for a column $k$ and a row $g$ with $gk=1$, $Pk=0$ and $gQ=0$. Since the $\Delta_x$ commute,
+\begin{equation}\label{eq:comm}
+[L_x(s),L_y(s)]=P\Delta_x(I-kg)\Delta_yQ-P\Delta_y(I-kg)\Delta_xQ=-\pi_s(x)\,g\Delta_yQ+\pi_s(y)\,g\Delta_xQ,
+\end{equation}
+where $\pi_s(x)=P\Delta_xk\in V\otimes\C((s))$ is linear in $x$. This is Strassen's commutator argument (see \cite[Theorem 3.1]{LM}): the commutators of an $(n+1)$-term decomposition have rank at most two. Replacing $k$ by $s^{m}k$ and $g$ by $s^{-m}g$ does not change \eqref{eq:comm}; choose $m$ so that $\pi_s$ has coefficients in $\C[[s]]$ with nonzero constant term $\pi:V\to V$, the \emph{leading column map}. (If $\pi_s=0$ all commutators vanish for $s\neq 0$, hence at $s=0$.)
+
+\begin{lemma}\label{lem:column}
+Assume some commutator $[L_x,L_y]$ is nonzero. For $x,y$ in a nonempty Zariski open subset of $V\times V$, the limit $C_0=[L_x,L_y]$ is a nonzero skew-adjoint map of rank exactly two, $\pi(x),\pi(y)\in\mathrm{im}\,C_0$, and $B(e,\pi(x))=0$. Consequently $B(e,\pi(x))=0$ for all $x$.
+\end{lemma}
+
+\begin{proof}
+$C_0$ is skew-adjoint for the nondegenerate symmetric form $B$, so $B(C_0\cdot,\cdot)$ is alternating and $C_0$ has even rank; it is a limit of maps of rank at most two by \eqref{eq:comm}, and it is nonzero for general $x,y$. So it has rank two. Then $C(s)=[L_x(s),L_y(s)]$ has rank exactly two over $\C((s))$, so $\pi_s(x),\pi_s(y)$ are independent and span $\Pi=\mathrm{im}\,C(s)$. The module $M=\Pi\cap(V\otimes\C[[s]])$ is a direct summand of $V\otimes\C[[s]]$ of rank two, so its reduction modulo $s$ is a plane; it contains the reductions of the columns of $C(s)$, which span $\mathrm{im}\,C_0$. Hence the reduction of $M$ is $\mathrm{im}\,C_0$, and it contains the reductions $\pi(x),\pi(y)$ of $\pi_s(x),\pi_s(y)\in M$. Finally $B(C_0u,e)=-B(u,C_0e)=0$ because $C_0e=xy-yx=0$, so $\mathrm{im}\,C_0\perp_B e$. The last claim holds on a dense set and is linear in $x$.
+\end{proof}
+
+\begin{proposition}\label{prop:factor}
+In the setting of Lemma~\ref{lem:column}, if $\mathrm{rank}\,\pi\le 2$ then the commutator two-forms $R_e(x,y)$ have a common linear factor $\ell$, and $\ell(e)=0$.
+\end{proposition}
+
+\begin{proof}
+For general $x,y$ the alternating form $R_e(x,y)=B(C_0\cdot,\cdot)$ has rank two and its image $\{R_e(x,y)(u,\cdot)\}$ is $B(\mathrm{im}\,C_0,\cdot)$; an alternating form of rank two with image $\langle\phi,\psi\rangle$ is a multiple of $\phi\wedge\psi$. If $\mathrm{rank}\,\pi=1$ with image $\langle w\rangle$, Lemma~\ref{lem:column} puts $w$ in $\mathrm{im}\,C_0$ for general $x,y$, so $R_e(x,y)\in\ell\wedge V^*$ with $\ell=B(w,\cdot)$. If $\mathrm{rank}\,\pi=2$, then $\mathrm{im}\,C_0=\mathrm{im}\,\pi$ for general $x,y$, so $R_e(x,y)\in\C\,\ell\wedge\ell'$ with $\mathrm{im}\,\pi=B^{-1}\langle\ell,\ell'\rangle$. The condition $R_e(x,y)\in\ell\wedge V^*$ is closed and linear, so it extends to all $x,y$. Finally $e$ lies in the radical of every $R_e(x,y)$ (as $[L_x,L_y]e=0$), and the radical of a nonzero form $\ell\wedge\mu$ is $\ker\ell\cap\ker\mu$; since some $R_e(x,y)\neq0$, $\ell(e)=0$.
+\end{proof}
+
+\begin{theorem}\label{thm:arc}
+Let $F$ be concise in $n$ variables with $\brk(F)=n+1$ and a nonsingular polar at $e$, and suppose some commutator $[L_x,L_y]$ is nonzero. If for some approximating decomposition as above the leading column map has $\mathrm{rank}\,\pi\ge 2$, then $\sbrk(F)=n+1$. In particular this holds whenever the two-forms $R_e(x,y)$ have no common linear factor; this proves Theorem~\ref{thm:main}(i).
+\end{theorem}
+
+\begin{proof}
+Let $S=[\,Q\mid k\,]$, an $(n+1)\times(n+1)$ matrix; its inverse has rows $\binom{P}{g}$ because $PQ=I$, $Pk=0$, $gQ=0$, $gk=1$. Conjugating,
+\[
+\mathcal D_x(s):=S^{-1}\Delta_xS=\begin{pmatrix}L_x(s)&\pi_s(x)\\ q_s(x)&g_s(x)\end{pmatrix},\qquad q_s(x)=g\Delta_xQ,\quad g_s(x)=g\Delta_xk .
+\]
+These matrices commute. We show that $q_s$ and $g_s$ have coefficients in $\C[[s]]$. The upper-left block of $[\mathcal D_x,\mathcal D_y]=0$ reads $\pi_s(x)q_s(y)-\pi_s(y)q_s(x)=-[L_x(s),L_y(s)]$, which is regular. Given $y$ with $\pi(y)\neq0$, choose $x$ with $\pi(x),\pi(y)$ independent (possible as $\mathrm{rank}\,\pi\ge2$). The $n\times2$ matrix $[\pi_s(x)\ \pi_s(y)]$ has a $2\times2$ minor that is a unit in $\C[[s]]$, hence a left inverse over $\C[[s]]$, which extracts $q_s(y)$ and $q_s(x)$ as regular rows. The $y$ with $\pi(y)\ne0$ span $V$, so $q_s$ is regular. The upper-right block gives $\pi_s(x)g_s(y)-\pi_s(y)g_s(x)=L_y(s)\pi_s(x)-L_x(s)\pi_s(y)$, regular, and the same minor shows $g_s$ is regular. Let $\mathcal D_x=\begin{pmatrix}L_x&\pi(x)\\ q(x)&g(x)\end{pmatrix}$ be the limits.
+
+Applying the limiting upper-left equation $[L_x,L_y]+\pi(x)q(y)-\pi(y)q(x)=0$ to $e$ gives $\pi(x)\,q(y)e=\pi(y)\,q(x)e$; choosing $x,y$ with $\pi(x),\pi(y)$ independent shows $q(x)e=0$ on a spanning set, so $q(x)e=0$ for all $x$. Hence $\mathcal D_v\binom{e}{0}=\binom{v}{0}$, $\mathcal D_v\binom{v}{0}=\binom{vv}{q(v)v}$ and
+\[
+\mathcal D_v^3\binom{e}{0}=\binom{v(vv)+\pi(v)\,q(v)v}{\ast}.
+\]
+Let $\Lambda\binom{u}{c}=B(e,u)$. By Lemma~\ref{lem:column}, $B(e,\pi(v))=0$, so $\Lambda(\mathcal D_v^3\binom e0)=B(e,v(vv))=T(v,v,v)=F(v)$.
+
+Now set $G_s(v)=\Lambda\big(\mathcal D_v(s)^3\binom e0\big)$. It is a cubic form with coefficients in $\C[[s]]$, and $G_0=F$. For $s\ne0$, $\mathcal D_v(s)^3=S^{-1}\Delta_v^3S$ with $\Delta_v=\mathrm{diag}(\delta_i(v))$, $\delta_i=\alpha_i/\alpha_i(e)$, so $G_s(v)=\sum_{i=1}^{n+1}c_i\,\delta_i(v)^3$ with $c_i=(\Lambda S^{-1})_i\,(S\binom e0)_i\in\C((s))$, a sum of $n+1$ cubes over $K$. Lemma~\ref{lem:spec} gives $\sbrk(F)\le n+1$, and $\sbrk\ge\brk=n+1$.
+
+For the last statement: if the two-forms have no common factor then they are not all zero, so some commutator is nonzero, and by Proposition~\ref{prop:factor} every approximating decomposition has $\mathrm{rank}\,\pi\ge3$.
+\end{proof}
+
+\begin{remark}
+The proof also shows that $\mathcal D_x$ are commuting operators on $V\oplus\C$ with cyclic vector $\binom e0$ (the $q$-block is nonzero, since otherwise the limiting commutators would vanish), so the cubic is the restriction to $V$ of the trace cubic of a Frobenius algebra of length $n+1$ that is a limit of reduced algebras. Li builds such a one-dimensional extension in five variables from the commutator data alone \cite[Proposition 9.3]{LiHankel}; here the approximating decomposition provides both the extension and its smoothing.
+\end{remark}
+
+\section{The common-factor branch: a commuting hyperplane}\label{sec:hyper}
+
+\begin{proposition}\label{prop:hyper}
+Let $F$ be concise in $n$ variables with a nonsingular polar at $e$, and suppose some commutator is nonzero and all two-forms $R_e(x,y)$ lie in $\ell\wedge V^*$ for a covector $\ell\neq 0$. Put $H=\ker\ell$.
+\begin{enumerate}
+\item If $H\cdot H\not\subset H$ and $n\le 13$, then $\sbrk(F)\le n+1$.
+\item If $H\cdot H\subset H$ and $n\le 11$, then $\sbrk(F)\le n+1$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+As in Proposition~\ref{prop:factor}, $e\in H$. By pair symmetry, $R_e(h,k)(u,w)=R_e(u,w)(h,k)=0$ for $h,k\in H$, since each $R_e(u,w)=\ell\wedge\mu$ vanishes on $H\times H$. Thus $[L_h,L_k]=0$ for all $h,k\in H$.
+
+(1) Let $\mathcal C$ be the (commutative) algebra of operators generated by the $L_h$, $h\in H$. Its orbit $\mathcal Ce$ contains $L_he=h$ for $h\in H$ and some $L_hL_ke=hk\notin H$, so $\mathcal Ce=V$. Evaluation $c\mapsto ce$ is injective (if $ce=0$ then $c(c'e)=c'(ce)=0$ for all $c'$), hence an isomorphism. Transport the product: $(ce)*(c'e)=cc'e$. The operators are $B$-self-adjoint, so $B(a*b,c)=B(a,b*c)$ and $\lambda=B(e,\cdot)$ satisfies $\lambda(a*b)=B(a,b)$: $(V,*,\lambda)$ is Frobenius of length $n\le 13$. For $h\in H$ and $b\in V$, $h*b=L_hb=hb$, so the trilinear forms $\lambda(a*b*c)$ and $T(a,b,c)$ agree whenever one argument lies in $H$. Their difference is a symmetric trilinear form vanishing whenever an argument is in $H=\ker\ell$, hence equals $c\,\ell^{\otimes3}$. Thus $F(v)=\lambda(v*v*v)+c\,\ell(v)^3$. By (S1) and Lemma~\ref{lem:trace}, $\lambda(v^{*3})\in\sigma_n$, so $F\in\sigma_{n+1}$.
+
+(2) Now $H$ is a commutative unital subalgebra, and it is associative: for $h,k,m\in H$, $(hk)m=m(hk)=L_mL_hk=L_hL_mk=h(km)$. The restriction of $B$ to $H$ is invariant, and its radical $J=H\cap H^{\perp}$ has dimension at most one (as $H^\perp$ is a line). $J$ is an ideal: $B(hj,m)=B(j,hm)=0$. So $H/J$ carries a nondegenerate invariant form and is Frobenius; its local factors are Gorenstein. Write $H=\prod_iH_i$ with $H_i$ local. The ideal $J$ lies in one factor, say $H_1$, and $H_i\cong (H/J)_i$ for $i\ge 2$ is Gorenstein. The socle of $H_1$ maps into the socle of $H_1/J$ (dimension at most one) with kernel inside $J$, so $\dim\mathrm{soc}(H_1)\le2$ (if $H_1=J$ it has length one). All factors have length at most $n-1\le 10$, so by (S1)--(S3) $H$ is smoothable.
+
+Choose $z\notin H$ and write $v=h+tz$ with $h\in H$, $t\in\C$. Put $\lambda_0=B(e,\cdot)|_H$, $\lambda_1=B(z,\cdot)|_H$, $\psi(h)=T(h,z,z)$, $d=T(z,z,z)$. For $h,k,m\in H$, $T(h,k,m)=B(hk,m)=B(e,(hk)m)=\lambda_0(hkm)$ and $T(h,k,z)=B(hk,z)=\lambda_1(hk)$, so
+\[
+F(h+tz)=\lambda_0(h^3)+3t\lambda_1(h^2)+3t^2\psi(h)+dt^3 .
+\]
+Take a smoothing $\mu_s$ of $H$ on $\C^{n-1}$ (coordinates of $H$) and keep $\lambda_1,\psi,d$ fixed. Replace $\lambda_0$ by $\lambda_0+s\nu$ for a fixed $\nu\in(\C^{n-1})^*$ chosen so that $(\lambda_0+s\nu)(\varepsilon_i)\neq0$ for every primitive idempotent $\varepsilon_i$ of $\mu_s\otimes K$ (each condition excludes a proper affine subspace of $\nu$'s, and finitely many proper subspaces do not cover $\C^{n-1}$). Let $G_s(h+tz)$ be the displayed expression with $\mu_s$ and $\lambda_0+s\nu$; it has coefficients in $\C[[s]]$ and $G_0=F$. Over $K$, put $b=\sum_i\frac{\lambda_1(\varepsilon_i)}{(\lambda_0+s\nu)(\varepsilon_i)}\varepsilon_i$, so that $\lambda_1(a)=(\lambda_0+s\nu)(ba)$. Then
+\[
+G_s(h+tz)=(\lambda_0+s\nu)\big((h+tb)^3\big)+3t^2\big(\psi(h)-(\lambda_0+s\nu)(b^2h)\big)+t^3\big(d-(\lambda_0+s\nu)(b^3)\big).
+\]
+The first term is $\sum_i(\lambda_0+s\nu)(\varepsilon_i)(h_i+tb_i)^3$, a sum of $n-1$ cubes of linear forms in $(h,t)$. The rest is $t^2\,m(h,t)$ for a linear form $m$, which lies in $\sigma_2$ (it is $c\,t^3$ or a tangent $t^2m$). Lemma~\ref{lem:spec} gives $F\in\sigma_{n+1}$.
+\end{proof}
+
+\begin{theorem}\label{thm:eleven}
+Let $F$ be concise in $n\le 11$ variables with a nonsingular polar and $\brk(F)=n+1$. Then $\sbrk(F)=n+1$. This is Theorem~\ref{thm:main}(ii).
+\end{theorem}
+
+\begin{proof}
+If all commutators vanished, Lemma~\ref{lem:frob} would give $\sbrk(F)\le n<\brk(F)$, which is impossible. Take an approximating decomposition as in Section~\ref{sec:arc}. If $\mathrm{rank}\,\pi\ge2$, apply Theorem~\ref{thm:arc}. If $\mathrm{rank}\,\pi=1$, Proposition~\ref{prop:factor} gives a common factor and Proposition~\ref{prop:hyper} gives $\sbrk(F)\le n+1$. In both cases $\sbrk(F)=n+1$.
+\end{proof}
+
+\section{Vanishing Hessian in at most seven variables}\label{sec:seven}
+
+A concise cubic has no nonsingular polar exactly when its Hessian determinant vanishes identically. Such cubics in few variables were classified by Gondim and Russo \cite{GR} (arXiv v3, over an algebraically closed field of characteristic zero). Write $P=xu^2+yuv+zv^2$ (the Perazzo cubic, up to rescaling $y$).
+
+\begin{lemma}\label{lem:GR}
+Let $F$ be a concise complex cubic with identically vanishing Hessian in $n$ variables. Then $n\ge 5$. If $n=6$, then after a linear change of variables $F=P+D(a,u,v)$ with $D$ a cubic form. If $n=7$, then after a linear change of variables either $F=P+D(a,b,u,v)$, or $F=\sum_{i=0}^3x_iC_i(y_1,y_2,y_3)+D(y_1,y_2,y_3)$ with quadrics $C_i$ and a cubic $D$.
+\end{lemma}
+
+\begin{proof}
+Concise means $V(F)$ is not a cone. Gondim and Russo work with reduced hypersurfaces (fixed in their Section 1.2), and their results on cubics with vanishing Hessian pass through Special Perazzo hypersurfaces, which are irreducible by definition, so we first note that $F$ is irreducible when $n\ge4$. This is Koide's Lemma 2.2 \cite{Koide}; we include his short argument. If $F=LQ$ with $Q$ reducible, $F$ is a product of three linear forms and depends on at most three variables. Otherwise take $L=x_0$, $z=(x_1,\dots,x_{n-1})$ and $Q=ax_0^2+2x_0b^{\top}z+z^{\top}Cz$ with $C$ symmetric. A nonzero $u\in\ker C\cap b^{\perp}$ would make the derivative of $F$ in direction $(0,u)$ vanish, so concision gives $\dim\ker C\le1$. If $C$ is invertible, the Schur complement of the block $2x_0C$ of the Hessian matrix gives $\det\mathrm{Hess}(F)=(2x_0)^{n-1}\det C\,\big[x_0(6a-8b^{\top}C^{-1}b)-4b^{\top}z-\tfrac{2}{x_0}z^{\top}Cz\big]$, which is not identically zero because $z^{\top}Cz\neq0$. If $\mathrm{rank}\,C=n-2$, write $C=\mathrm{diag}(C',0)$ and $b=(b',\beta)$; concision forces $\beta\ne0$, and at $x_0=1,z=0$ the Hessian determinant is a nonzero multiple of $\beta^2\det C'$. So a concise cubic with vanishing Hessian in $n\ge4$ variables is irreducible, hence reduced, and the results of \cite{GR} apply. Gondim and Russo recall in Section~4, just before Section~4.1, that a cubic with vanishing Hessian in $\mathbb P^N$, $N\le 3$, is a cone, so $n\ge5$. For $n=6$ this is \cite[Theorem 4.3(ii)]{GR}, after rescaling $x_1$. For $n=7$, Gondim and Russo show at the start of their Section 4.3 that the polar image $Z$ has codimension one, so $\dim Z^*\le 2$; $Z$ is not a hyperplane (that would be a linear relation among the partial derivatives, i.e.\ a cone), so $\dim Z^*\ge1$. If $\dim Z^*=1$, \cite[Theorem 4.1(5)]{GR} gives the first form; if $\dim Z^*=2$, \cite[Theorem 4.7(ii)]{GR} gives the second.
+\end{proof}
+
+\begin{proposition}\label{prop:sing}
+Every concise complex cubic with identically vanishing Hessian in $n=6$ (resp.\ $n=7$) variables has symmetric border rank at most $7$ (resp.\ $8$).
+\end{proposition}
+
+\begin{proof}
+\emph{Absorption.} In $F=P+D$ with $D$ a cubic in $u,v$ and other variables, every monomial of $D$ of degree at least two in $(u,v)$ is $u^2m$, $uvm$ or $v^2m$ with $m$ linear and free of $x,y,z$; replacing $x,y,z$ by $x+\alpha$, $y+\beta$, $z+\gamma$ (an invertible change of variables) absorbs these terms into $P$. So we may assume $F=P+g+uq_1+vq_2$ with $g,q_1,q_2$ forms in the remaining variables ($a$, or $a,b$).
+
+\emph{Five-term Perazzo degeneration.} The construction follows Huang, Micha\l{}ek and Ventura \cite[Lemma 6.1]{HMV}. Let $L_1=u$, $L_2=v$, $L_3=u+v$, $L_4=u+2v$, $L_5=u-v$. Five binary cubes satisfy a unique linear relation $\sum c_iL_i^3=0$; all $c_i\neq0$ because any four cubes of pairwise independent binary forms are independent (here $c=(-3,6,3,-1,1)$). The squares $L_i^2$ span the binary quadrics, so there are linear forms $H_i$ in $x,y,z$ with $3\sum_ic_iL_i^2H_i=P$. Then $\sum_i\frac{c_i}{\epsilon}(L_i+\epsilon H_i)^3=P+O(\epsilon)$. Put $w_1=u+\epsilon H_1$, $w_2=v+\epsilon H_2$, and
+\[
+\Phi_\epsilon=\sum_{i=3}^5\tfrac{c_i}{\epsilon}(L_i+\epsilon H_i)^3+\Big[\tfrac{c_1}{\epsilon}w_1^3+\tfrac{c_2}{\epsilon}w_2^3+g+w_1q_1+w_2q_2\Big].
+\]
+Then $\Phi_\epsilon=P+g+uq_1+vq_2+O(\epsilon)$. The bracket is a cubic in the linear forms $a,(b),w_1,w_2$: at most three of them for $n=6$ and four for $n=7$, so it lies in $\sigma_4$, resp.\ $\sigma_5$. Hence $\Phi_\epsilon\in\sigma_7$, resp.\ $\sigma_8$, and so is its limit.
+
+\emph{Second form for $n=7$.} Concision forces $C_0,\dots,C_3$ to be independent. Let $W=\langle C_0,\dots,C_3\rangle$, a four-dimensional space of ternary quadrics. Suppose first that the pencil $W^\perp$ of apolar conics has four distinct base points $p_1,\dots,p_4$ and that the quadrics through them form exactly that pencil (true for a general pencil, for example $\langle Y_1^2-Y_3^2,Y_2^2-Y_3^2\rangle$ with base points $(\pm1,\pm1,1)$). With $l_j=\langle p_j,y\rangle$, the squares $l_j^2$ are independent and apolar to $W^\perp$, so they span $W$, and $F=\sum_jM_j(x)l_j^2+D(y)$ with linear forms $M_j$ in the $x_i$. Then
+\[
+\sum_{j=1}^4\frac{(l_j+\epsilon M_j)^3}{3\epsilon}+\Big[D(y)-\sum_j\frac{l_j^3}{3\epsilon}\Big]=F+O(\epsilon),
+\]
+four cubes plus a ternary cubic, so $F\in\sigma_8$. A general four-dimensional $W$ has this property, so these $F$ (for all $D$) form a dense subset of the irreducible family of cubics of the second form with independent $C_i$; since $\sigma_8$ is closed, every cubic of the second form lies in $\sigma_8$.
+\end{proof}
+
+\begin{theorem}\label{thm:seven}
+Let $F$ be a concise complex cubic in $n\le 7$ variables with $\brk(F)=n+1$. Then $\sbrk(F)=n+1$. This is Theorem~\ref{thm:main}(iii).
+\end{theorem}
+
+\begin{proof}
+If $n\le5$, this is a case of Li's Theorem 2.7(ii) \cite{LiHankel}. Let $n\in\{6,7\}$. If $F$ has a nonsingular polar, apply Theorem~\ref{thm:eleven}. Otherwise its Hessian vanishes identically and Proposition~\ref{prop:sing} gives $\sbrk(F)\le n+1$.
+\end{proof}
+
+For $n\le 5$ the argument of this note also applies: with a nonsingular polar by Theorem~\ref{thm:eleven}, and with vanishing Hessian by Lemma~\ref{lem:GR} and \cite[Theorem 4.2]{GR}, which identify $F$ with the Perazzo cubic in five variables. The five-term degeneration above gives $\sbrk(P)\le5=n$, so $\brk(F)=n$ and this branch does not occur at border rank $n+1$; there is no reducible case by the irreducibility argument in Lemma~\ref{lem:GR}. We cite \cite{LiHankel} for $n\le5$ because it appeared earlier (October 2026).
+
+\section{Examples}\label{sec:examples}
+
+\begin{example}[No common factor]\label{ex:A}
+Let $N=n+1$, take the split algebra $\C^N$ with the dot product and unit $\mathbf 1$, and let $V=z^\perp$ with $z=(1,\dots,1,-n)$, a hyperplane containing $\mathbf 1$ on which the dot product is nondegenerate. Let $F$ be the restriction of $t_0^3+\dots+t_n^3$ to $V$. The coordinate functionals give an exact $(n+1)$-term decomposition. For $n=4$ and $n=6$ the script \texttt{verify\_border\_examples.py} builds $P,Q,k,g,\pi,q,g$ of Section~\ref{sec:arc} exactly and checks: $\mathrm{rank}\,\pi=n-1$; the two-forms $R_e$ have no common factor; $q(x)e=0$; $B(e,\pi(x))=0$; the $\mathcal D_x$ commute; and $\Lambda(\mathcal D_v^3\binom e0)=F(v)$ identically.
+\end{example}
+
+\begin{example}[A common factor]\label{ex:B}
+Let $F=x_1^3+x_2^3+x_3^3+z^2(x_1+x_2+x_3)$ and $e=(1,1,1,0)$. The polar at $e$ has determinant $1$, some commutator is nonzero (so $\brk(F)\ge5$ by Strassen's bound), all $R_e(x,y)$ lie in $dz\wedge V^*$ and no other covector is a common factor, and $H=\{z=0\}$ is a subalgebra: this is the case of Proposition~\ref{prop:hyper}(2). Explicitly $x_1^3+x_2^3+x_3^3+\big((z+s\sigma)^3-z^3\big)/(3s)=F+O(s)$ with $\sigma=x_1+x_2+x_3$, so $\brk(F)=\sbrk(F)=5$. All these statements are checked exactly by the script.
+\end{example}
+
+\section{Verification}
+
+The archive contains three Python 3 files using only the standard library and exact rational arithmetic (\texttt{fractions.Fraction}); no floating point is used.
+\begin{itemize}
+\item \texttt{exact.py}: polynomials with rational coefficients, exact rank, nullspace, inverse and determinant.
+\item \texttt{verify\_singular\_hessian.py}: the two Terracini ranks (10 of 10 and 20 of 20) used in Section~2; the five-term Perazzo degeneration of Proposition~\ref{prop:sing} (the dependence $c$, the $H_i$, and the $\epsilon$-expansion for six and seven variables); the absorption step on an explicit $D$; and the four-square construction for the second form.
+\item \texttt{verify\_border\_examples.py}: Examples~\ref{ex:A} and~\ref{ex:B}.
+\end{itemize}
+Commands, run inside \texttt{verify/}:
+\begin{verbatim}
+python3 verify_singular_hessian.py
+python3 verify_border_examples.py
+\end{verbatim}
+Each prints one line per check and ends with \texttt{DONE: every assertion held}; every printed line comes from an assertion that raises on failure, and the scripts read no saved results. On an Apple M-series laptop each takes under one second. With \texttt{--mutate}, the first script changes one dependence coefficient and the second changes one bordered corner $g(x)$; both then stop with an assertion error (logs in the archive).
+
+What the scripts do not check: they do not check any proof. Theorems~\ref{thm:arc} and~\ref{thm:eleven} and Proposition~\ref{prop:hyper} are proved for all cubics in the text, and the examples only illustrate the objects. The scripts check the identities in Proposition~\ref{prop:sing} on the explicit instances displayed there; the general forms follow from those identities by the linear algebra in the proof.
+
+\section{Scope and limits}
+\begin{itemize}
+\item Only the first nonminimal border rank $n+1$ is treated. Corollary~\ref{cor:seven} uses Koide's minimal-rank theorem \cite{Koide} and, for $n\le5$, Li's Theorem 2.7(ii) \cite{LiHankel}; both are preprints that have not been peer reviewed, and we did not recheck their proofs.
+\item For $n=8$ with identically vanishing Hessian, and for $n\ge 12$ with a nonsingular polar and a common factor, the case $\brk(F)=n+1$ is not covered here.
+\item The smoothability inputs (S1)--(S3) are used as stated in \cite{GKS}; we read \cite{GKS} (arXiv v1) but not the original papers \cite{CJN,CEVV}.
+\item The normal forms in Lemma~\ref{lem:GR} are taken from \cite{GR}; we did not re-derive the classification.
+\item The real case of Friedland's conjecture and orders $d\ge4$ are not addressed.
+\item The proofs have been checked only within our own process, by independent AI reviews, and not by specialists.
+\end{itemize}
+
+\section*{AI disclosure}
+Text and code were produced with substantial help from AI systems (Anthropic Claude, OpenAI ChatGPT, Google Gemini); the author directed the work.
+
+\begin{thebibliography}{99}
+\bibitem{CEVV} D.~A. Cartwright, D.~Erman, M.~Velasco and B.~Viray, \emph{Hilbert schemes of 8 points}, Algebra Number Theory (2009). arXiv:0803.0341. Not read; used as stated in \cite{GKS}.
+\bibitem{CJN} G.~Casnati, J.~Jelisiejew and R.~Notari, \emph{Irreducibility of the Gorenstein loci of Hilbert schemes via ray families}, Algebra Number Theory (2015). doi:10.2140/ant.2015.9.1525. Not read; used as stated in \cite{GKS}.
+\bibitem{Friedland} S.~Friedland, \emph{Remarks on the symmetric rank of symmetric tensors}, arXiv:1505.00860v4 (2016).
+\bibitem{GKS} M.~Ga\l\k{a}zka, H.~Keneshlou and K.~\v{S}ivic, \emph{Components of Hilbert schemes of low degree and smoothable algebras}, arXiv:2512.09428v1 (2025).
+\bibitem{GR} R.~Gondim and F.~Russo, \emph{On cubic hypersurfaces with vanishing Hessian}, J. Pure Appl. Algebra (2015). doi:10.1016/j.jpaa.2014.04.030; arXiv:1312.1618v3.
+\bibitem{HMV} H.~Huang, M.~Micha\l{}ek and E.~Ventura, \emph{Vanishing Hessian, wild forms and their border VSP}, Math. Ann. (2020). doi:10.1007/s00208-020-02080-8; arXiv:1912.13174.
+\bibitem{Koide} A.~Koide, \emph{Polar Defect and 111-Sharpness of Symmetric Cubics through Seven Variables, with the Six-Variable Orbit Classification}, Zenodo (2026). doi:10.5281/zenodo.24102154.
+\bibitem{LM} J.~M. Landsberg and L.~Manivel, \emph{Generalizations of Strassen's equations for secant varieties of Segre varieties}, arXiv:math/0601097v1 (2006).
+\bibitem{LiHankel} J.~Li, \emph{Rank and border rank additivity of complex tensors with a Hankel summand}, arXiv:2610.24982v1 (2026).
+\bibitem{Lovitz} B.~Lovitz, \emph{A $27\times27\times27$ counterexample to Comon's conjecture}, arXiv:2609.28292 (2026).
+\bibitem{MV} T.~Ma\'ndziuk and E.~Ventura, \emph{Symmetrization maps and minimal border rank Comon's conjecture}, arXiv:2411.05721v2; Selecta Math. (2026). doi:10.1007/s00029-026-01182-6.
+\bibitem{Seigal} A.~Seigal, \emph{Ranks and symmetric ranks of cubic surfaces}, J. Symbolic Comput. (2020). doi:10.1016/j.jsc.2019.10.001; arXiv:1801.05377v1.
+\bibitem{Shitov} Y.~Shitov, \emph{A counterexample to Comon's conjecture}, arXiv:1705.08740.
+\end{thebibliography}
+
+\end{document}

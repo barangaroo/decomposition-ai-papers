@@ -1,0 +1,57 @@
+=== Clean-Room V2 Verifier: X-46a (Photonic Pair Sources, K_8 Blueprint & Border Separation) ===
+[PASS] Opened X-46a certificate bundle: x46a/certificates/x46a_certificates.json
+[PASS] Strict zero-float JSON parser ingested x46a_certificates.json (0 float tokens)
+[PASS] Model A (K_4 pair) Jacobian rank at d=2 equals 16 (mod 101 & 65537)
+[PASS] Model A (K_4 pair) Jacobian rank at d=3 equals 51 (mod 101 & 65537)
+[PASS] Model A (K_4 pair) Jacobian rank at d=4 equals 93 (mod 101 & 65537)
+[PASS] Model A (K_4 pair) Jacobian rank at d=5 equals 147 (mod 101 & 65537)
+[PASS] Model B (K_4 loop-Hafnian) Jacobian rank at d=2 equals 16 (mod 101 & 65537)
+[PASS] Model B (K_4 loop-Hafnian) Jacobian rank at d=3 equals 60 (mod 101 & 65537)
+[PASS] Model B (K_4 loop-Hafnian) Jacobian rank at d=4 equals 106 (mod 101 & 65537)
+[PASS] Exact Loop-Hafnian collapse identity lhaf(W,V) = omega(W + V^V) - 2 V^{x4} verified over Q (81/81 entries)
+[PASS] Model C1 ((3+1)-hypergraph) Jacobian rank at d=2 equals 16 (mod 101 & 65537)
+[PASS] Model C1 ((3+1)-hypergraph) Jacobian rank at d=3 equals 73 (mod 101 & 65537)
+[PASS] Model C1 ((3+1)-hypergraph) Jacobian rank at d=4 equals 187 (mod 101 & 65537)
+[PASS] Model C2 (<=3-photon hypergraph) Jacobian rank at d=3 equals 81/81 (full)
+[PASS] Model C3 (6-vertex 3-uniform 2-herald) Jacobian rank at d=3 equals 81/81 (full)
+[PASS] Model D (K_6 15-PM 2-herald pair) Jacobian rank at d=3 equals 71/81 (mod 101 & 65537)
+[PASS] Model D (K_8 105-PM 4-herald pair) Jacobian rank at d=3 equals 81/81 (full, mod 101 & 65537)
+[PASS] JSON witness 'ghz_4_2' verified exact (16/16 amplitudes)
+[PASS] JSON witness 'dicke_4_2_half' verified exact over Q (16/16 amplitudes)
+[PASS] JSON witness 'dicke_4_2_int' verified exact over {0,1} (16/16 amplitudes)
+[PASS] JSON witness 'ghz_4_3' verified exact (81/81 amplitudes)
+[PASS] JSON witness 'w2_tensor_2' (|W_2>^{x2}) verified exact (81/81 amplitudes)
+[PASS] JSON witness 'w4' (7-entry {0,1} realization) verified exact (81/81 amplitudes)
+[PASS] JSON witness 'dicke_4_2200_int' verified exact (81/81 amplitudes)
+[PASS] Monochromatic Z[omega_3] realization of |D_4^(2)> verified (81/81 amplitudes)
+[PASS] Exhaustive F_2 census: |M_{4,2}(F_2)| = 64,240 / 65,536 (missing orbit 1,296) and T_miss not in M_{4,2}(F_2)
+[PASS] Cubic lambda^3 + 3*lambda^2 - 1 has no root in F_2 (irreducible over F_2)
+[PASS] JSON witness 'f2_missing_4qubit_zlam' realizes T_miss exact over Z[lambda]/(lambda^3+3*lambda^2-1) (16/16 amplitudes)
+[PASS] Standard 9-term AME(4,3) target verified
+[PASS] Theorem 1 Step 2 verified across all 216 S_3^3 permutation triples (6 one-hot survivors, 6/6 killed by constructive witness)
+[PASS] Constructive rank-2 determinant separator separates 200/200 random & adversarial monomial K_4 graphs from |AME(4,3)>
+[PASS] Enumerated all 7!! = 105 perfect matchings of K_8 from scratch
+[PASS] Closed-form Theorem 2b Q(zeta_8) formulas match JSON 'qzeta8' witness entry-for-entry
+[PASS] 4-Herald K_8 Q(zeta_8) blueprint verified across all 105 matchings & 81 basis kets (0/81 mismatches)
+[PASS] 4-Herald K_8 F_65537 witness verified across all 105 matchings & 81 basis kets (z=16, 0/81 mismatches)
+[PASS] 4-Herald K_8 F_101 witness verified across all 105 matchings & 81 basis kets (0/81 mismatches)
+[PASS] Model C1 (3+1)-hypergraph {0,1} witness realizes |AME(4,3)> exact over Z (81/81 amplitudes)
+[PASS] Laurent border witness 'qutrit_exc_sum2' verified: poles eps^-2, eps^-1 vanish & O(eps^0) == |Psi_{exc,2}> (81/81)
+[PASS] Laurent border witness 'qutrit_dicke_2100' verified: poles eps^-2, eps^-1 vanish & O(eps^0) == |D_4^(2,1,0,0)> (81/81)
+[PASS] Laurent border witness 'w4_kronecker_sq' verified: poles eps^-2, eps^-1 vanish & O(eps^0) == |W_4>^{boxtimes 2} (256/256)
+[PASS] Laurent border witness 'ame43_6ket_f23' verified: poles eps^-2, eps^-1 vanish & O(eps^0) == X_0 (81/81)
+[PASS] Exact border-approximation metrics for X_0 verified: ||Psi_AME - X_0||_2^2 = 3, F = 2/3
+[PASS] Corollary 3c local contractions L^{x4}(|W_4>^{boxtimes 2}) = 2|Psi_{exc,2}> and L'^{x4} = |D_4^(2,1,0,0)> verified
+[PASS] Tamper 1 rejected: +1/1000 edge perturbation on |GHZ(4,3)> caught
+[PASS] Tamper 2 rejected: dropping 3rd-matching |0001> term in |W_4> caught
+[PASS] Tamper 3 rejected: sign flip on Bogdanov disjoint edge in |D_4^(2)> caught
+[PASS] Tamper 4 rejected: cyclotomic conjugation error (omega vs omega^2) in |D_4^(2)> caught
+[PASS] Tamper 5 rejected: dropping 1 of 9 support terms of |AME(4,3)> caught
+[PASS] Tamper 6 rejected: unauthorized phase flip on |AME(4,3)> target caught
+[PASS] Tamper 7 rejected: 10^-6 mode-2 leakage on |W_2>^{x2} caught
+[PASS] Tamper 8 rejected: zero global scalar c=0 rejected by projective separator check
+[PASS] Tamper 9 rejected: +z/1000 perturbation in K_8 Q(zeta_8) blueprint caught across 105 matchings
+[PASS] Tamper 10 rejected: +1 mod 101 perturbation in K_8 F_101 signal-herald edge caught
+[PASS] Tamper 11 rejected: broken eps^-1 pole cancellation in |W_4>^{boxtimes 2} Laurent certificate caught
+[PASS] Tamper 12 rejected: float literal in JSON & +lambda perturbation in Z[lambda] witness both caught
+=== ALL 55/55 CLEAN-ROOM V2 CHECKS PASSED FOR X-46a ===

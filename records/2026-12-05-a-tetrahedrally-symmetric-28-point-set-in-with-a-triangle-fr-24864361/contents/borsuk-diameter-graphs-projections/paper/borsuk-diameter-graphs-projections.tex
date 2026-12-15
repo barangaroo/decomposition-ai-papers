@@ -1,0 +1,187 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\title{A tetrahedrally symmetric 28-point set in $\mathbb{R}^3$ with a triangle-free\\ 4-chromatic diameter graph, and covers of the hyperplane\\ projections of the real projector set in $\mathbb{R}^9$ by nine sets\\ of smaller diameter\\[4pt] \large(computer-assisted in part)}
+\author{Aditya Reddy Pullagurla\\ \small decomposition.ai (independent researcher, Sydney, Australia)\\ \small ORCID 0009-0005-2870-4637}
+\date{5 December 2026 \quad$\cdot$\quad Preprint, not peer reviewed}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a bounded set $S\subset\R^n$ of positive diameter, let $a(S)$ be the least number of sets of smaller diameter that cover $S$. We give two constructions about this number.
+(1) A 28-point set $S\subset\R^3$, invariant under the full symmetry group of a regular tetrahedron, whose diameter graph is triangle-free and has chromatic number four, so $a(S)=4$. This answers Problem~2 of Hujter and L\'angi (Israel J.\ Math.\ 2014) in the negative: there the authors ask whether every finite $S\subset\R^3$ with tetrahedral symmetry and $a(S)=4$ has four mutually diametral points.
+(2) Let $X=\{uu^{T}: u\in S^3\}$ be the set of rank-one real projectors in the nine-dimensional space of trace-one symmetric $4\times4$ matrices, which by a 2026 preprint of OpenAI cannot be covered by ten sets of smaller diameter. We prove that every orthogonal projection of $X$ onto an eight-dimensional affine hyperplane of that space can be covered by nine compact sets of smaller diameter, so none of these projections is a counterexample to Borsuk's conjecture in $\R^8$. We also prove that every nonconstant affine image in $\R^4$ of the analogous set of $3\times3$ projectors can be covered by five compact sets of smaller diameter.
+The proof of (1) uses a cubical model of the diameter graph and a height-function argument for the lower bound; the strict distance inequalities are checked by two independent exact-arithmetic programs. The proof of (2) is by hand except for one case, which reduces to vertex enumeration of an explicit rational polytope and a strip estimate, each checked by two independent exact programs. The results are narrow: they concern these specific sets, not the Borsuk numbers of $\R^4,\dots,\R^8$.
+\end{abstract}
+
+\section{Introduction and prior work}
+
+Borsuk asked in 1933 whether every bounded set in $\R^n$ of positive diameter $d$ is the union of $n+1$ sets of diameter less than $d$ (statement as in \cite{HL}). Kahn and Kalai \cite{KK} showed that the answer is negative in high dimensions. For a finite set $S$, a subset has smaller diameter exactly when it contains no pair at distance $\operatorname{diam} S$, so $a(S)=\chi(G_S)$, where the \emph{diameter graph} $G_S$ joins pairs at distance $\operatorname{diam} S$.
+
+\paragraph{Symmetric finite sets in $\R^3$.} Hujter and L\'angi \cite{HL} study $a(S)$ and its multiple-cover versions for finite $S\subset\R^3$. Writing $T_4$ for the symmetry group of a regular tetrahedron and $\operatorname{Sym}(S)$ for the symmetry group of $S$, they prove (\cite[Theorem~7]{HL}, numbering of arXiv:1206.0892v2) that if $T_4\subseteq\operatorname{Sym}(S)$ and $G_S$ has girth three, then $G_S$ contains $K_4$. They then pose \cite[Problem~2]{HL}: \emph{prove or disprove that if $S\subset\R^3$ is finite with $T_4\subseteq\operatorname{Sym}(S)$ and $a(S)=4$, then $G_S$ contains $K_4$.} Theorem~\ref{thm:tetra} below gives a counterexample.
+
+Diameter graphs of finite sets in $\R^3$ embed in the projective plane (as recalled in \cite{HL}, after Remark~5), and finite sets in $\R^3$ with $a(S)=4$ were characterized by L\'opez-Campos, Oliveros and Ram\'irez Alfons\'in \cite{LOR} through Reuleaux polyhedra: by \cite[Theorem~1]{LOR} (arXiv v2 numbering), a finite set $V\subset\R^3$ of unit diameter with $|V|\ge4$ has $a(V)=4$ if and only if $V$ contains an extremal configuration for V\'azsonyi's problem, i.e.\ a subset of $m$ points with $2m-2$ diameter pairs. Problem~2 therefore asks for a $T_4$-invariant finite set containing such an extremal configuration but no $K_4$ in its diameter graph; Theorem~\ref{thm:tetra} gives one explicitly (the whole set is extremal). Dam\'asdi \cite[Theorem~1.6]{Dam} proves that every simple non-bipartite quadrangulation of the projective plane is the diameter quadrangulation of an extremal set in $\R^3$; such quadrangulations are 4-chromatic by a theorem of Youngs (as stated in \cite[Theorem~6.3]{Dam}; Youngs' paper was not read). The abstract graph in Theorem~\ref{thm:tetra} is such a quadrangulation, so Dam\'asdi's theorem already gives a triangle-free 4-chromatic diameter graph in $\R^3$; it does not give a realization with prescribed isometric symmetry. Dam\'asdi conjectures \cite[Conjecture~11.1]{Dam} that the realization can be chosen so that the whole automorphism group of the quadrangulation acts by isometries. Our set realizes the tetrahedral subgroup only, so it does not prove that conjecture for this graph. The new point of Theorem~\ref{thm:tetra} is the explicit realization with the full tetrahedral symmetry required in Problem~2.
+
+\paragraph{The projector set.} Let $\mathcal S_n$ be the space of real symmetric $n\times n$ matrices with the Frobenius inner product $\langle A,B\rangle=\operatorname{tr}(AB)$, and $\mathcal H_n=\{A\in\mathcal S_n:\operatorname{tr}A=1\}$, an affine space of dimension $n(n+1)/2-1$. Put $X_n=\{uu^T:u\in\R^n,\ \|u\|=1\}\subset\mathcal H_n$ and $X=X_4\subset\mathcal H_4\cong\R^9$. A 2026 preprint attributed to OpenAI \cite[Theorem~1.1]{OAI} proves that $X$ has diameter $\sqrt2$ and cannot be covered by ten subsets of smaller diameter, so Borsuk's conjecture fails in $\R^9$. The preprint describes the projector embedding as classical, citing Kalai's account \cite{Kal} and Conway, Hardin and Sloane \cite{CHS}; its contribution is the covering obstruction. Two Zenodo records \cite{Kang,Li} treat the complex analogue, the rank-one Hermitian projectors of $\mathbb C^3$ in an eight-dimensional space, and state that its Borsuk number is nine, i.e.\ it is not a counterexample in $\R^8$. An informal online note \cite{acprk} argues heuristically that eight-dimensional sections or subsets of $X$ are unlikely to give counterexamples; it does not treat projections and contains no proof of such a statement.
+
+A natural way to look for a counterexample in $\R^8$ is to project $X$ onto a hyperplane. Theorem~\ref{thm:shadow} shows that no orthogonal projection onto a hyperplane of $\mathcal H_4$ works. Theorem~\ref{thm:affine} is the analogous statement for all affine images of $X_3$ in $\R^4$.
+
+\paragraph{Search statement.} On 5 December 2026 we searched arXiv (API queries combining ``Borsuk'' with ``projector'', ``projection'', ``nine'', ``tetrahedron'', and ``Hujter'' with ``L\'angi''), Zenodo (``Borsuk tetrahedral'', ``Hujter Langi'', ``Borsuk projectors'', ``Borsuk eight-dimensional'', ``real projective Borsuk'', ``diameter graph tetrahedral''), the web, and the list of works citing \cite{HL} on L\'angi's citation page (eight entries, including \cite{LOR,Dam}). OpenAlex's citing-works query was rate-limited on that date; instead we used Semantic Scholar, which lists nine works citing \cite{HL} (including \cite{LOR,Dam} and Kalai's survey \cite{Kal}); none of them answers Problem~2. We found no earlier answer to \cite[Problem~2]{HL} and no earlier statement about hyperplane projections of $X$. This is not a claim of priority.
+
+\section{Results}
+
+\begin{theorem}\label{thm:tetra}
+There is a set $S\subset\R^3$ of $28$ points and diameter $1$, invariant under the full symmetry group of a regular tetrahedron (order $24$, reflections included), whose diameter graph has $54$ edges, contains no triangle, and has chromatic number $4$. In particular $a(S)=4$ and $G_S$ contains no $K_4$, so the answer to \cite[Problem~2]{HL} is negative.
+\end{theorem}
+
+\begin{theorem}\label{thm:shadow}
+Let $\pi$ be the orthogonal projection of $\mathcal H_4$ onto an eight-dimensional affine hyperplane $W\subset\mathcal H_4$. Then $\pi(X)$ has diameter $\sqrt2$ and is the union of nine compact sets, each of diameter less than $\sqrt2$.
+\end{theorem}
+
+Any subset $Y\subseteq\pi(X)$ that is closed and has diameter $\sqrt2$ is then also covered by nine compact sets of smaller diameter (intersect with the nine pieces). Theorem~\ref{thm:shadow} says nothing about subsets of smaller diameter, other projections (e.g.\ non-orthogonal ones), or other sets.
+
+\begin{theorem}\label{thm:affine}
+Let $\phi:\mathcal H_3\to\R^4$ be an affine map that is not constant on $X_3$. Then $\phi(X_3)$ is the union of five compact sets, each of diameter less than $\operatorname{diam}\phi(X_3)$.
+\end{theorem}
+
+\section{Proof of Theorem~\ref{thm:tetra}}
+
+\paragraph{The set.} Let $G$ be the group of the $24$ maps of $\R^3$ that permute the coordinates and change an even number of signs. It preserves the regular tetrahedron with vertices $(1,1,1),(1,-1,-1),(-1,1,-1),(-1,-1,1)$, and since that tetrahedron's symmetry group has order $24$, $G$ is that full group. Put
+\[
+ b=1/\sqrt8,\quad d=12/25,\quad e=7/50,\quad c=\sqrt{1-(b+d)^2-(b+e)^2}-e,
+\]
+and let $a>0$ be the root of $2(a+b)^2+(a+c)^2=1$ (the left side increases for $a\ge0$). Numerically $a\in(0.29388,0.29389)$, $b\in(0.35355,0.35356)$, $c\in(0.10818,0.10819)$. Let $S$ be the union of the $G$-orbits of $A=(a,a,a)$, $B=(-b,-b,-c)$ and $C=(d,e,e)$, of sizes $4,12,12$. Since $a,b,c,d,e$ are distinct and positive, $|S|=28$, and $S$ is $G$-invariant by construction.
+
+\paragraph{Distances.} By the definitions,
+\[
+ 2(a+b)^2+(a+c)^2=8b^2=(b+d)^2+(b+e)^2+(c+e)^2=4(d^2+e^2)=1 .
+\]
+Each of the $378$ unordered pairs in $S$ has coordinate differences that are signed sums of two of $a,\dots,e$. Exactly $54$ pairs have squared distance equal, as a formal sum of squares of these linear forms, to one of the four expressions above: $12$ of type $AB$, $6$ of type $BB$, $24$ of type $BC$ and $12$ of type $CC$. For the other $324$ pairs, rational enclosures of $a,b,c$ give squared distance at most $0.8331704233<1$. Hence $\operatorname{diam}S=1$ and $G_S$ has exactly these $54$ edges. These two finite checks are done in exact integer arithmetic by \texttt{tetra\_verify.py}, and independently, with a different enumeration and different (coarser) enclosures giving the bound $0.839721$, by \texttt{tetra\_cube\_check.py} (Section~\ref{sec:verif}). This is the computer-assisted part of the proof.
+
+\paragraph{A cubical model.} Let $H$ be the graph of the unit-square subdivision of the boundary of $[0,3]^3$: its $56$ vertices are the points of $\{0,1,2,3\}^3$ with some coordinate in $\{0,3\}$, and edges join points at distance $1$. Let $Jx=(3,3,3)-x$. Each antipodal pair $\{x,Jx\}$ contains exactly one point of odd coordinate sum, since $J$ changes the parity of the sum. Let $G'$ be the graph on these $28$ odd representatives with $x\sim y$ iff $\|x-Jy\|_1=1$; this is the quotient $H/J$ (there is no edge $\|x-y\|_1=1$ between two odd points).
+
+Map a representative $x$ to $S$ as follows. Put $v=2x-(3,3,3)\in\{\pm1,\pm3\}^3$ and keep the signs of $v$. Replace magnitudes $(3,3,3)$ by $(a,a,a)$; in the pattern $\{3,3,1\}$ replace $3$ by $b$ and $1$ by $c$; in the pattern $\{3,1,1\}$ replace $3$ by $d$ and $1$ by $e$. Coordinate permutations and changes of two signs of $v$ preserve the odd-sum condition, and $(3,3,3)$, $(-3,-3,-1)$ and $(3,1,1)$ are odd representatives, so this is a bijection from the $28$ representatives onto $S$ taking corners, edge points and face points of the cube to the orbits of $A$, $B$, $C$. The program \texttt{tetra\_cube\_check.py} builds $G'$ from cube coordinates, and checks for each of its $54$ edges that the squared distance of the image points, expanded as a polynomial in $a,\dots,e$, is one of the four unit expressions, and that all other pairs have squared distance below $1$. So the map is an isomorphism $G'\cong G_S$, and we can argue in $H$.
+
+\paragraph{Four colours are necessary.} Suppose $G_S$, hence $G'$, has a proper colouring with colours in $\mathbb Z/3$. Pull it back to a $J$-invariant proper colouring $f$ of $H$. For an oriented edge $x\to y$ let $w(x,y)\in\{1,-1\}$ be the representative of $f(y)-f(x)\in\{1,2\}\pmod 3$; then $w(y,x)=-w(x,y)$. Around a unit square the four weights sum to an even integer of absolute value at most $4$ that is divisible by $3$, hence to $0$. The boundary of $[0,3]^3$ is a sphere tiled by these squares; any simple cycle in $H$ bounds a union of squares (Jordan curve theorem), and the boundary contributions of the interior edges cancel, so every simple cycle has weight $0$. A closed walk splits at repeated vertices into simple cycles and edges traversed back and forth, so every closed walk has weight $0$. Therefore there is an integer function $h$ on $V(H)$ with $h(y)-h(x)=w(x,y)$ on every edge. Since $f\circ J=f$, $J$ preserves the weights, so $h(Jx)-h(x)$ is constant on the connected graph $H$; applying $J$ twice shows the constant is $0$. But $x$ and $Jx$ have coordinate sums of opposite parity, so every path between them has odd length and odd total weight, a contradiction. Hence $\chi(G_S)\ge4$.
+
+\paragraph{Four colours suffice; no triangles.} Colour $x\in V(H)$ by its parity vector $(x_1,x_2,x_3)\bmod 2$ up to complementing all three bits. Neighbours differ in exactly one bit, so get different colours, and $Jx$ has the complementary parity vector, so the colouring descends to $G'$: it is a proper $4$-colouring. (\texttt{tetra\_cube\_check.py} checks it edge by edge; \texttt{tetra\_verify.py} independently finds by exhaustive search that no $3$-colouring exists and that a $4$-colouring exists.) A triangle in $G'$ would lift to a walk of three edges in $H$ from $x$ to $x$ or to $Jx$. The first is impossible because $H$ is bipartite. For the second, $x$ lies on the boundary, so some coordinate satisfies $|x_i-(Jx)_i|=3$, and the other two coordinates differ by odd numbers, so $\|x-Jx\|_1\ge5>3$. Both programs also check directly that adjacent vertices have disjoint neighbourhoods. This proves Theorem~\ref{thm:tetra}. \qed
+
+\begin{remark}
+$|E(G_S)|=54=2|S|-2$, the maximum number of diameter pairs among $28$ points in $\R^3$ by V\'azsonyi's conjecture, proved independently by Gr\"unbaum, Heppes and Straszewicz (as recalled in \cite[Section~1]{LOR}, arXiv v2; the original papers were not read), so $S$ is an extremal set in the sense of \cite{Dam}, and $G'$ is a non-bipartite quadrangulation of the projective plane (the quotient of the cube-surface quadrangulation by the antipodal map). The four-colour lower bound also follows from Youngs' theorem as stated in \cite[Theorem~6.3]{Dam}; the argument above is self-contained.
+\end{remark}
+
+\section{Proof of Theorem~\ref{thm:shadow}}
+
+\subsection{Reduction to a covering condition on levels}
+For unit $u,v\in\R^4$ write $P_u=uu^T$. Then $\|P_u-P_v\|^2=2-2(u\cdot v)^2$, so $\operatorname{diam}X=\sqrt2$, attained exactly when $u\perp v$. Let $A\ne0$ be a trace-zero symmetric matrix normal to $W$ (the direction space of $\mathcal H_4$ is the trace-zero matrices). Put $q(u)=u^TAu=\langle A,P_u\rangle$. Then
+\[
+ \|\pi(P_u)-\pi(P_v)\|^2=2-2(u\cdot v)^2-\frac{(q(u)-q(v))^2}{\|A\|^2}.
+\]
+For an orthonormal eigenbasis $f_1,\dots,f_4$ of $A$, the vectors $u=(f_1+f_2)/\sqrt2$ and $v=(f_1-f_2)/\sqrt2$ are orthogonal with $q(u)=q(v)$, so $\operatorname{diam}\pi(X)=\sqrt2$, and a pair attains it iff $u\perp v$ and $q(u)=q(v)$.
+
+\begin{lemma}\label{lem:reduce}
+Let $I=q(S^3)$. Suppose there are continuous maps $c_1,\dots,c_9:I\to\R^4$ with $\|c_j(t)\|\le1$ such that every unit $u$ satisfies $|u\cdot c_j(q(u))|>1/\sqrt2$ for some $j$. Then $\pi(X)$ is the union of nine compact sets of diameter less than $\sqrt2$.
+\end{lemma}
+\begin{proof}
+The function $m(u)=\max_j|u\cdot c_j(q(u))|$ is continuous on $S^3$ and exceeds $1/\sqrt2$, so its minimum $m_0$ exceeds $1/\sqrt2$. Let $K_j=\{u\in S^3:|u\cdot c_j(q(u))|\ge m_0\}$, a compact set; the $K_j$ cover $S^3$, so the compact sets $\pi(\{P_u:u\in K_j\})$ cover $\pi(X)$. If $u,v\in K_j$ attain distance $\sqrt2$ after projection, then $u\perp v$ and $q(u)=q(v)=t$, so by Bessel's inequality $(u\cdot c_j(t))^2+(v\cdot c_j(t))^2\le\|c_j(t)\|^2\le1$, contradicting $2m_0^2>1$. A compact set attains its diameter, so each piece has diameter less than $\sqrt2$.
+\end{proof}
+
+Replacing $A$ by $\alpha A+\beta I$ with $\alpha>0$ does not change the level sets of $q$ on $S^3$, and the construction below uses only the level sets. So we may assume the eigenvalues of $A$ are $0=\lambda_1\le l=\lambda_2\le h=\lambda_3\le\lambda_4=1$ ($A\ne0$ and trace zero, so $\lambda_1<\lambda_4$). Fix an orthonormal eigenbasis and write vectors in it. We distinguish $h-l\ge1/3$ and $h-l\le1/3$.
+
+\subsection{Large middle gap: $h-l\ge1/3$}
+Here $g_1=l$ and $g_3=1-h$ are both at most $1-(h-l)\le2(h-l)$. Split $u=(u_{\rm hi},u_{\rm lo})$ with $u_{\rm hi}$ in the span of $f_3,f_4$ and $u_{\rm lo}$ in the span of $f_1,f_2$, and let $a=\|u_{\rm hi}\|^2$. Rescale the level as $t=(q(u)-l)/(h-l)$. In this scale the eigenvalues of the high plane lie in $[1,3]$ and those of the low plane in $[-2,0]$, so $3a-2\le t\le 3a$, i.e.\ $a\in[\ell(t),\hbar(t)]$ with $\ell=\max(0,t/3)$ and $\hbar=\min(1,(t+2)/3)$, an interval of length at most $2/3$. Put $b(t)=(\ell+\hbar)/2$; then $|a-b(t)|\le1/3$ for every $u$ at level $t$.
+
+Let $(p_j,r_j)\in\R^2\times\R^2$, $j=1,\dots,9$, be the nine rational row pairs in \texttt{rows.json} (key \texttt{planar}, denominator $10^6$), each block of norm at most $1$, and set
+\[
+ c_j(t)=\big(\sqrt{b}\,p_j,\ \sqrt{1-b}\,r_j\big),\qquad \|c_j\|^2=b\|p_j\|^2+(1-b)\|r_j\|^2\le1 .
+\]
+Suppose every score is at most $1/\sqrt2$. Then $z=\sqrt2(\sqrt b\,u_{\rm hi},\sqrt{1-b}\,u_{\rm lo})$ lies in the polytope $Q=\{z\in\R^4:|(p_j,r_j)\cdot z|\le1,\ j=1,\dots,9\}$, and $\|z_{1:2}\|=\sqrt{2ab}$, $\|z_{3:4}\|=\sqrt{2(1-a)(1-b)}$.
+
+\begin{proposition}[computer-assisted]\label{prop:polar}
+(i) For each of the eight triples $(\alpha,\beta,M)$ listed in \texttt{rows.json} (key \texttt{planar\_bounds}, $M$ in units of $10^{-3}$), every $z\in Q$ satisfies $\alpha\|z_{1:2}\|+\beta\|z_{3:4}\|\le M$.
+(ii) For every $(a,b)\in[0,1]^2$ with $|a-b|\le1/3$, some listed triple satisfies $\alpha\sqrt{2ab}+\beta\sqrt{2(1-a)(1-b)}>M$.
+\end{proposition}
+
+Together these contradict the block lengths of $z$, so some score exceeds $1/\sqrt2$, and Lemma~\ref{lem:reduce} applies.
+
+\emph{Proof of Proposition~\ref{prop:polar}.} (i) The rows span $\R^4$, so $Q$ is a bounded centrally symmetric polytope, and the convex function $\alpha\|z_{1:2}\|+\beta\|z_{3:4}\|$ attains its maximum at a vertex. Every vertex is the solution of four linearly independent equations $(p_j,r_j)\cdot z=\pm1$. \texttt{proj\_replay.py} enumerates all $4$-subsets of rows and sign vectors by Cramer's rule in integers, keeps the feasible solutions ($72$ distinct vertices), and checks the bound with integer square roots rounded up. \texttt{proj\_independent.py} repeats this with Gauss--Jordan elimination over $\mathbb Q$ and decides each inequality $\sqrt x+\sqrt y\le M$ exactly by squaring. (ii) The function $F(a,b)=\alpha\sqrt{2ab}+\beta\sqrt{2(1-a)(1-b)}$ is concave (a nonnegative combination of geometric means of affine functions). \texttt{proj\_independent.py} triangulates the strip with a $12\times12$ grid, whose diagonals contain the strip boundaries $|a-b|=1/3$, and checks for each of the $160$ triangles that one triple separates all three corners strictly; concavity then gives strict separation on the triangle. \texttt{proj\_replay.py} checks the same statement on $375$ dyadic squares of $[0,1]^2$, using that $\sqrt{ab}$ is increasing and $\sqrt{(1-a)(1-b)}$ decreasing in each variable, with square roots rounded down, and discarding squares disjoint from the strip. \qed
+
+\subsection{Small middle gap: $h-l\le1/3$}
+Split $u=(z,w)$ with $z$ in the middle eigenplane (eigenvalues $l,h$) and $w$ in the extreme eigenplane (eigenvalues $0,1$), and let $R=\|w\|^2$. Let $d_1,d_2,d_3$ be unit vectors in the middle plane at angles $0,2\pi/3,4\pi/3$; then $\sum_i d_i=0$ and $\sum_i d_id_i^T=\tfrac32 I_2$, and the three lines $\R d_i$ are $\pi/3$ apart, so some $|d_i\cdot z|\ge\tfrac{\sqrt3}2\|z\|$. The first three centres are $(d_i,0)$. If $R<1/3$, some score is at least $\tfrac{\sqrt3}2\sqrt{1-R}>\tfrac{\sqrt3}2\sqrt{2/3}=1/\sqrt2$.
+
+Let $R\ge1/3$ and write $w=\sqrt R(\sqrt{1-\gamma},\pm\sqrt\gamma)$ in the basis $(f_1,f_4)$ up to the sign of $w$, so $\gamma\in[0,1]$ is the fraction of $w$ on the eigenvalue-$1$ axis. At level $t$ we have $t=R\gamma+(1-R)\delta$ for some $\delta\in[l,h]$ (the Rayleigh quotient of $z$; any $\delta$ if $z=0$). With $k=1/R-1\in[0,2]$, $\gamma=t+k(t-\delta)$, so
+\[
+ L(t):=\max\big(0,\min(t,3t-2h)\big)\le\gamma\le U(t):=\min\big(1,\max(t,3t-2l)\big).
+\]
+If $l\le t\le h$ then $U-L\le(3t-2l)-(3t-2h)=2(h-l)\le2/3$. If $t<l$ then $U=t$ and $U-L\le\min(t,2h-2t)\le\min(t,2(1-t))\le2/3$; the case $t>h$ is symmetric. Let $\theta(\gamma)=\arcsin\sqrt\gamma\in[0,\pi/2]$. For $0\le\phi\le\psi\le\pi/2$, $\sin^2\psi-\sin^2\phi=\sin(\psi+\phi)\sin(\psi-\phi)\ge\sin^2(\psi-\phi)$, since $\psi-\phi\le\psi+\phi\le\pi-(\psi-\phi)$. Hence $\theta(U)-\theta(L)\le\arcsin\sqrt{2/3}<\pi/3$. Let $\mu(t)=(\theta(L)+\theta(U))/2$ and $e_\pm(t)=(\cos\mu,\pm\sin\mu)$ in the basis $(f_1,f_4)$. The line of $w$ makes angle $\theta(\gamma)\in[\theta(L),\theta(U)]$ with the $f_1$-axis on one side or the other, so it is within $\delta_0=\tfrac12\arcsin\sqrt{2/3}<\pi/6$ of the line of $e_+$ or of $e_-$. The remaining six centres are $(d_i/2,\ \tfrac{\sqrt3}2e_\pm)$, unit vectors depending continuously on $t$.
+
+Suppose all nine scores are at most $1/\sqrt2$. Let $e\in\{e_+,e_-\}$ be the closer line and choose the sign of $u$ with $w\cdot e\ge\|w\|\cos\delta_0$. Put $s=\sqrt2\|w\|$ and let $X\ge Y\ge Z$ be the numbers $\sqrt2\,d_i\cdot z$ in decreasing order. They sum to $0$ and lie in $[-1,1]$ by the first three scores. The centre $(d_i/2,\tfrac{\sqrt3}2e)$ for the index $i$ giving $X$ has score $\tfrac{1}{\sqrt2}\big(\tfrac X2+Cs\big)$ with $C=\tfrac{\sqrt3}2\cos\delta_0>\tfrac34$ (as $\cos\delta_0>\cos(\pi/6)$), so $X/2+Cs\le1$. The feasible $(X,Y,Z)$ form the quadrilateral with vertices $(0,0,0)$, $(1,0,-1)$, $(1,-\tfrac12,-\tfrac12)$, $(\tfrac12,\tfrac12,-1)$ (sides on $X=1$, $Z=-1$, $X=Y$, $Y=Z$). From $\sum_i d_id_i^T=\tfrac32I_2$ we get $X^2+Y^2+Z^2=3\|z\|^2$, and $\|z\|^2+\|w\|^2=1$ gives
+\[
+ 2=\tfrac23(X^2+Y^2+Z^2)+s^2\le\tfrac23(X^2+Y^2+Z^2)+\frac{(1-X/2)^2}{C^2}.
+\]
+The right side is convex in $(X,Y,Z)$. With $C$ replaced by $3/4$ its values at the four vertices are $16/9,16/9,13/9,2$, and since $C>3/4$ and $1-X/2>0$ the true values are strictly smaller. So the right side is less than $2$ on the quadrilateral, a contradiction. Lemma~\ref{lem:reduce} applies, which proves Theorem~\ref{thm:shadow}. \qed
+
+\begin{remark}\label{rem:spatial}
+The verifiers also check a second polytope bound (key \texttt{spatial} in \texttt{rows.json}: nine rows $(p_j,1)$ with $p_j\in\R^3$, $\|p_j\|\le1$, whose polar satisfies $\|z_{1:3}\|+|z_4|\le7/5$ at all $40$ vertices). It belongs to an alternative argument for normals with one extreme eigenvalue separated from the other three by a gap at least $15$ times their range. The proof above does not use it.
+\end{remark}
+
+\section{Proof of Theorem~\ref{thm:affine}}
+Write $\phi(P)=L(P)+\text{const}$ with $L$ linear on the trace-zero matrices. For unit $u,v\in\R^3$ with distinct lines, $P_u-P_v$ is trace-zero, supported on $\operatorname{span}(u,v)$, with $\|P_u-P_v\|^2=2s^2$, $s=\sqrt{1-(u\cdot v)^2}$; so its eigenvalues are $s,-s,0$ and $P_u-P_v=s(P_x-P_y)$ for an orthonormal pair $x,y$. Hence $D:=\operatorname{diam}\phi(X_3)=\max\{\|L(P_x-P_y)\|:x\perp y\}$, and $\|\phi(P_u)-\phi(P_v)\|=D$ forces $s=1$, i.e.\ $u\perp v$. The differences $P_u-P_v$ span the trace-zero matrices, so $D>0$ because $\phi$ is not constant on $X_3$.
+
+For an orthonormal frame $F=(f_1,f_2,f_3)$ and $i<j$ let $\Phi_{ij}(F)=\|L(P_{f_i}-P_{f_j})\|^2$, a real-analytic function on the connected manifold $SO(3)$ with maximum $D^2$. If $\Phi_{12}\equiv D^2$, then every orthogonal pair has image distance $D$, and by the identity above $\|\phi(P_u)-\phi(P_v)\|=\tfrac{D}{\sqrt2}\|P_u-P_v\|$ for all $u,v$. The six projectors onto the lines of $e_1,e_2,e_3,(e_1+e_2)/\sqrt2,(e_1+e_3)/\sqrt2,(e_2+e_3)/\sqrt2$ are affinely independent (compare the three off-diagonal entries, then the diagonal), so they span a $5$-simplex, and $\phi$ would map it to a scaled copy of the same $5$-simplex in $\R^4$, which is impossible because the Gram matrix of a $5$-simplex has rank $5$. So $\Phi_{12}\not\equiv D^2$, and by the identity theorem its maximum set $M_{12}$ is a closed set with empty interior; the same holds for $M_{13},M_{23}$. A finite union of closed sets with empty interior has empty interior, so there is a frame $F$ with $\Phi_{ij}(F)<D^2$ for all $i<j$.
+
+Take $N$ to be the union of small closed neighbourhoods (in $\mathbb{RP}^2$) of the three lines $\R f_i$. By continuity and compactness, if the neighbourhoods are small enough then $\phi(\{P_u:u\in N\})$ has diameter less than $D$. For the other four pieces, take the four closed coordinate octants of $\mathbb{RP}^2$ with respect to $F$ (octants modulo $\pm$), minus the interior of $N$. Two lines in the same closed octant have representatives with $u_iv_i\ge0$ for all $i$; if $u\perp v$ then every $u_iv_i=0$, so the supports are disjoint. Outside the interior of $N$ every line has at least two nonzero coordinates, and two disjoint subsets of $\{1,2,3\}$ cannot both have two elements. So no piece contains an orthogonal pair, and each piece, being compact, has image diameter less than $D$. The five pieces cover $X_3$. \qed
+
+\section{Verification}\label{sec:verif}
+The archive's \texttt{verify/} folder contains four verifiers and one data file; all use only the Python standard library and exact integer or rational arithmetic. Run \texttt{sh verify/run\_all.sh} (each script refuses to run with assertions disabled). Expected output and runtimes on an Apple M5 Max laptop, Python 3, one thread, from a fresh unzip (log in \texttt{logs/}):
+\begin{center}\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lll@{}}\toprule
+Script & Checks & Output (time)\\\midrule
+\texttt{tetra\_verify.py} & orbits, enclosures, 54 unit pairs, & 54 edges $(12,6,24,12)$; others $\le 0.8331704233$;\\
+& 324 strict bounds, no triangle, $\chi=4$ & ``Exact chromatic number 4'' (0.07 s)\\
+\texttt{tetra\_cube\_check.py} & cube model, edges by polynomial identity, & edges $[12,6,24,12]$; others $\le0.839721$;\\
+& strict bounds, 4-colouring, no triangle & (0.06 s)\\
+\texttt{proj\_replay.py} & Prop.~\ref{prop:polar}(i) by Cramer; (ii) on & 72 planar, 40 spatial vertices;\\
+& dyadic squares; Remark~\ref{rem:spatial} bound & 375 squares (0.17 s)\\
+\texttt{proj\_independent.py} & Prop.~\ref{prop:polar}(i) by Gauss--Jordan; (ii) by & 72, 40 vertices; 160 triangles,\\
+& concavity on triangles & mesh 12 (0.28 s)\\\bottomrule
+\end{tabular}
+\end{center}
+Every success line is printed only after the assertions it reports have passed; no saved verdicts are read. The stored data are the nine rational row pairs, the nine spatial rows and the eight weight triples; vertices, bounds and the strip cover are recomputed on every run. \texttt{mutation\_test.py} runs corrupted copies in a temporary directory: lowering the first planar bound from $1.052$ to $1.000$ makes both projector verifiers fail, and changing $d$ from $12/25$ to $47/100$ makes both tetrahedral verifiers fail.
+
+What the code does not check: the hand arguments, namely the three-colour obstruction and the triangle argument in the cube model (the search in \texttt{tetra\_verify.py} is an independent check of $\chi=4$), Lemma~\ref{lem:reduce}, the small-middle-gap case, the reduction of the large-gap case to Proposition~\ref{prop:polar}, and all of Theorem~\ref{thm:affine}.
+
+\section{Scope and limits}
+\begin{itemize}\itemsep0pt
+\item Theorem~\ref{thm:tetra} concerns one explicit set. It realizes the tetrahedral group, not the full automorphism group of its diameter graph, so it does not prove \cite[Conjecture~11.1]{Dam} for this graph.
+\item Theorems~\ref{thm:shadow} and \ref{thm:affine} exclude only the stated images of the specific sets $X$ and $X_3$. They say nothing about the Borsuk numbers of $\R^4,\dots,\R^8$, about subsets of $\pi(X)$ of smaller diameter, or about non-orthogonal or nonlinear images of $X$. We do not determine the minimal number of pieces for $\pi(X)$.
+\item Theorem~\ref{thm:shadow} is stated for hyperplanes inside the nine-dimensional affine hull $\mathcal H_4$ of $X$.
+\item Youngs' paper was not read; it is cited only as stated in \cite{Dam}. The results of \cite{Dam} were read in the arXiv HTML version (v1). The forward-citation search for \cite{HL} used Semantic Scholar (nine citers) and L\'angi's citation page; OpenAlex was rate-limited. The original papers of Gr\"unbaum, Heppes and Straszewicz were not read; the $2m-2$ bound is cited as recalled in \cite[Section~1]{LOR}.
+\item The proofs have been checked by internal reviewers only; they have not been refereed by specialists.
+\end{itemize}
+
+\section{AI disclosure}
+Text and code were produced with substantial help from AI systems (Anthropic Claude, OpenAI ChatGPT, Google Gemini); the author directed the work.
+
+\begin{thebibliography}{9}
+\bibitem{acprk} acprk (GitHub user), \emph{openai-math-followups}, note \texttt{results/03-borsuk.md}, \url{https://github.com/acprk/openai-math-followups/blob/main/results/03-borsuk.md} (accessed 5 December 2026). Informal note, not peer reviewed.
+\bibitem{CHS} J.~H.~Conway, R.~H.~Hardin and N.~J.~A.~Sloane, Packing lines, planes, etc.: packings in Grassmannian spaces, \emph{Experiment.\ Math.} \textbf{5} (1996), 139--159, doi:10.1080/10586458.1996.10504585.
+\bibitem{Dam} G.~Dam\'asdi, Geometric realizations with strong self-duality Part II: diameter graphs, Reuleaux polyhedra, and thrackles, arXiv:2610.06340v1 (2026).
+\bibitem{HL} M.~Hujter and Z.~L\'angi, On the multiple Borsuk numbers of sets, \emph{Israel J.\ Math.} \textbf{199} (2014), 219--239, doi:10.1007/s11856-013-0048-1; arXiv:1206.0892v2.
+\bibitem{Kal} G.~Kalai, Some old and new problems in combinatorial geometry I: around Borsuk's problem, in \emph{Surveys in Combinatorics 2015}, London Math.\ Soc.\ Lecture Note Ser.\ \textbf{424}, Cambridge Univ.\ Press, 2015, 147--174; arXiv:1505.04952v1.
+\bibitem{KK} J.~Kahn and G.~Kalai, A counterexample to Borsuk's conjecture, \emph{Bull.\ Amer.\ Math.\ Soc.} \textbf{29} (1993), 60--62, doi:10.1090/S0273-0979-1993-00398-7; arXiv:math/9307229.
+\bibitem{Kang} M.~Kang, The Borsuk number of the complex projective plane is nine, Zenodo (2026), doi:10.5281/zenodo.23432031. Not peer reviewed.
+\bibitem{Li} A.~C.~Li, The Borsuk number of the complex projective plane projector set, Zenodo (2026), doi:10.5281/zenodo.24791487. Not peer reviewed.
+\bibitem{LOR} G.~L\'opez-Campos, D.~Oliveros and J.~L.~Ram\'irez Alfons\'in, Borsuk and V\'azsonyi problems through Reuleaux polyhedra, \emph{European J.\ Combin.} \textbf{130} (2025), 104215, doi:10.1016/j.ejc.2025.104215; arXiv:2308.03889.
+\bibitem{OAI} OpenAI, A nine-dimensional counterexample to Borsuk's covering assertion, preprint dated 23 September 2026, \url{https://github.com/openai/math/tree/main/preprints/A-nine-dimensional-counterexample-to-Borsuks-covering-assertion-September-23-2026}. Not peer reviewed.
+\end{thebibliography}
+\end{document}

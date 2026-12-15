@@ -1,0 +1,12 @@
+# cd ../verify && python3 -B -I stress.py  (fresh unzip, 2026-12-14T15:34+0800, arm64, Python 3.12.13)
+[OK] Stress 1 (independent stabilizer projector rebuild): AME(4,3) 81/81, |C_5>_2 32/32.
+[OK] Stress 2 (independent F_2 linear algebra for I_sigma): alternating rank 14/20 with q(k)=1 witness; T_S parity rank 34/40 -> 2^6 = 64.
+[OK] Stress 3 (independent Hecke determinant evaluations): S_3 matched at 5 Q-points (deg 8); D_4 matched over F_32 (val=10 != 0).
+[OK] Stress 4 (exhaustive Ingleton on normal lattices): D_4 x C_2 (19 normals, 3876 4-tuples), S_3 x S_3 (10 normals, 210 4-tuples).
+[OK] Stress 5 (boundary & excluded cases): mod-4 sols=0, F_4[Q_8] zero-sq lifts=0, S_3 mult non-subgroup, B_2 collinear (8, 9), |C_4>_2 Tier-1 split (4, 4).
+[OK] Stress 6 (15/15 live non-tautological mutations all caught): M1_ame43_phase_flip: caught AssertionError; M2_odd_invalid_ab: caught AssertionError; M3_catalytic_d4_phase_flip: caught AssertionError; M4_hamilton_bad_quad: caught AssertionError; ...
+[OK] Stress 7 (-O refusal): both verify.py and stress.py exit non-zero under -O.
+All independent stress, boundary, and mutation checks succeeded.
+real 7.71
+user 6.25
+sys 0.03

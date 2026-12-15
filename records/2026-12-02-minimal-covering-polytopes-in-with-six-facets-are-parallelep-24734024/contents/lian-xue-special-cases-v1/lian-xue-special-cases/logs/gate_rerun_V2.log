@@ -1,0 +1,64 @@
+Wed Dec  2 06:32:22 +07 2026
+CMD: clang++ -O3 -std=c++20 -Wall -Wextra verify_x58_cpp.cpp -o ./verify_x58_cpp_runner && ./verify_x58_cpp_runner certs/x58_certificates.json
+=================================================================
+X-58 Clean-Room Exact Rational Verifier V2 (`verify_x58_cpp.cpp`)
+Arithmetic: Custom Arbitrary-Precision `BigInt` / `BigRat` ONLY
+Algorithms: Two-Phase Bland Simplex LP + (n-1)-Facet RREF Lines
+=================================================================
+
+[1/3] Running Positive & Mandatory Negative Controls...
+  [PASS] Control 1: Mandatory Fary 2D triangle covers Z^2, embeds unimodular simplex w/ interior vertex, and is REJECTED (Open ray fails strict separation from nonzero translate K + z)
+  [PASS] Control 2: 3D Fary prism T x [-1/3,1] covers Z^3, embeds 3D unimodular simplex w/ interior vertex, and is REJECTED
+  [PASS] Control 3: Over-inflated 6-facet 2D hexagon (area 4/3) rejected (Open ray fails strict separation from nonzero translate K + z)
+  [PASS] Control 4: Unbounded half-cylinder [0,1]^2 x [0,+inf) rejected by recession-cone LP (Polytope is unbounded (recession cone is nontrivial))
+  [PASS] Control 5: Positive Control: 2D tiling hexagon passes Simplex covering, U_0(K) minimality, and Conj. 3.3
+  [PASS] Control 6: Positive Control: 3D unit cube [0,1]^3 passes Simplex covering, U_0(K) minimality, and Conj. 3.3
+
+[2/3] Loading & Verifying Benchmark Certificates from certs/x58_certificates.json...
+  [PASS] Cert #01 `reeve3d_m1` (dim=3, |F|=8, |V|=8, |u|=2, max_simul_dim=1 < 3)
+  [PASS] Cert #02 `reeve3d_m2` (dim=3, |F|=8, |V|=8, |u|=2, max_simul_dim=1 < 3)
+  [PASS] Cert #03 `reeve3d_m3` (dim=3, |F|=8, |V|=8, |u|=4, max_simul_dim=1 < 3)
+  [PASS] Cert #04 `hex_wiggly_3d_1` (dim=3, |F|=14, |V|=12, |u|=6, max_simul_dim=1 < 3)
+  [PASS] Cert #05 `hex_wiggly_3d_2` (dim=3, |F|=14, |V|=12, |u|=4, max_simul_dim=1 < 3)
+  [PASS] Cert #06 `hex_wiggly_3d_3` (dim=3, |F|=13, |V|=12, |u|=6, max_simul_dim=1 < 3)
+  [PASS] Cert #07 `lian_xue_prop22_L84` (dim=3, |F|=14, |V|=12, |u|=16, max_simul_dim=2 < 3)
+  [PASS] Cert #08 `cayley_hex_3d_1` (dim=3, |F|=8, |V|=12, |u|=0, max_simul_dim=0 < 3)
+  [PASS] Cert #09 `cayley_hex_3d_2` (dim=3, |F|=12, |V|=10, |u|=6, max_simul_dim=1 < 3)
+  [PASS] Cert #10 `fedorov_voronoi_3d_F6_m0` (dim=3, |F|=6, |V|=8, |u|=0, max_simul_dim=0 < 3)
+  [PASS] Cert #11 `fedorov_voronoi_3d_F8_m1` (dim=3, |F|=8, |V|=12, |u|=0, max_simul_dim=0 < 3)
+  [PASS] Cert #12 `fedorov_voronoi_3d_F12_m2` (dim=3, |F|=12, |V|=14, |u|=0, max_simul_dim=0 < 3)
+  [PASS] Cert #13 `fedorov_voronoi_3d_F14_m4` (dim=3, |F|=14, |V|=24, |u|=0, max_simul_dim=0 < 3)
+  [PASS] Cert #14 `irreducible_3d_nontile_1` (dim=3, |F|=25, |V|=16, |u|=10, max_simul_dim=2 < 3)
+  [PASS] Cert #15 `irreducible_3d_nontile_2` (dim=3, |F|=14, |V|=12, |u|=6, max_simul_dim=1 < 3)
+  [PASS] Cert #16 `irreducible_3d_nontile_3` (dim=3, |F|=17, |V|=12, |u|=10, max_simul_dim=2 < 3)
+  [PASS] Cert #17 `irreducible_3d_nontile_4` (dim=3, |F|=17, |V|=12, |u|=8, max_simul_dim=2 < 3)
+  [PASS] Cert #18 `irreducible_3d_nontile_5` (dim=3, |F|=21, |V|=16, |u|=10, max_simul_dim=2 < 3)
+  [PASS] Cert #19 `irreducible_3d_nontile_6` (dim=3, |F|=17, |V|=12, |u|=8, max_simul_dim=2 < 3)
+  [PASS] Cert #20 `reeve4d_sym_m1` (dim=4, |F|=16, |V|=16, |u|=2, max_simul_dim=1 < 4)
+  [PASS] Cert #21 `reeve4d_sym_m2` (dim=4, |F|=16, |V|=16, |u|=2, max_simul_dim=1 < 4)
+  [PASS] Cert #22 `reeve4d_sym_m3` (dim=4, |F|=16, |V|=16, |u|=4, max_simul_dim=1 < 4)
+  [PASS] Cert #23 `voronoi4d_m1_1` (dim=4, |F|=10, |V|=24, |u|=0, max_simul_dim=0 < 4)
+  [PASS] Cert #24 `voronoi4d_m2_2` (dim=4, |F|=22, |V|=46, |u|=0, max_simul_dim=0 < 4)
+  [PASS] Cert #25 `nontile4d_lift_1` (dim=4, |F|=10, |V|=16, |u|=2, max_simul_dim=1 < 4)
+  [PASS] Cert #26 `nontile4d_lift_2` (dim=4, |F|=10, |V|=16, |u|=2, max_simul_dim=1 < 4)
+  [PASS] Cert #27 `nontile4d_lift_3` (dim=4, |F|=10, |V|=16, |u|=4, max_simul_dim=1 < 4)
+
+[3/3] Running Adversarial Tamper-Rejection Suite...
+  [PASS] Tamper 1 rejected (Shrunk facet RHS breaking Z^n covering): Uncovered interior point in [0,1]^3: (1/20, 1/20, 1/20)
+  [PASS] Tamper 2 rejected (Inflated non-minimal covering body): Open ray fails strict separation from nonzero translate K + z
+  [PASS] Tamper 3 rejected (Zero ray direction u = 0): Zero ray direction u
+  [PASS] Tamper 4 rejected (Zero ray length t_max = 0): Non-positive t_max
+  [PASS] Tamper 5 rejected (Negative ray length t_max = -1/4): Non-positive t_max
+  [PASS] Tamper 6 rejected (Oversized t_max = 100 exiting U_0(K)): Ray endpoint w + t_max*u exits K
+  [PASS] Tamper 7 rejected (Flipped outward ray -u): Ray endpoint w + t_max*u exits K
+  [PASS] Tamper 8 rejected (Dropped extreme vertex in certificate): Extreme vertex set mismatch vs certificate
+  [PASS] Tamper 9 rejected (Decimal string literal '0.5' in rational field)
+  [PASS] Tamper 10 rejected (Raw JSON decimal token 0.25)
+
+=================================================================
+VERIFIER V2 RESULT: PASS (6/6 controls, 27/27 certificates, 10/10 tampers rejected in 944508 ms)
+=================================================================
+real 944.80
+user 406.42
+sys 2.16
+EXIT=0

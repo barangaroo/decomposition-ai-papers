@@ -1,0 +1,60 @@
+=== FULL ASYMMETRIC R_{F_3}(D) >= 14 COMPLETE EXHAUSTIVE PROOF ENGINE ===
+[STEP 0A POS CTRL] [10,5,5]_3 (G10, G10, pi3(G10)): FOUND 12 / 512 valid projective scalings yielding rank-10 5D division algebras over F_3!
+[STEP 0B SELF-CONTAINED GOLAY LB13] Checked all 7! = 5,040 M_12-cosets in S_12: 144 MI cosets of (G_12, pi(G_12)) exist!
+[STEP 0B SELF-CONTAINED GOLAY LB13] MI pairs among those cosets (3-mode MI triples): 0 -> PROVES R_{F_3}(D) >= 13 (so d_perp = 1 class C9 is 100% excluded)!
+
+=== STEP 2: EXACT 2-MODE DOUBLE-COSET ENUMERATION (ALL 45 UNORDERED PAIRS) ===
+  (C0, C0): exact_double_cosets=  76 | full_S13_perms=  13685760
+  (C0, C1): exact_double_cosets=  44 | full_S13_perms=  13685760
+  (C0, C2): exact_double_cosets=   1 | full_S13_perms=     11232
+  (C0, C6): exact_double_cosets=   4 | full_S13_perms=  27371520
+  (C1, C1): exact_double_cosets=  40 | full_S13_perms=  15759360
+  (C1, C3): exact_double_cosets=  12 | full_S13_perms=   1244160
+  (C1, C6): exact_double_cosets=   4 | full_S13_perms=  27371520
+  (C1, C8): exact_double_cosets=   4 | full_S13_perms=    414720
+  (C2, C2): exact_double_cosets=  20 | full_S13_perms=     58890
+  (C2, C7): exact_double_cosets=   1 | full_S13_perms=     11232
+  (C3, C3): exact_double_cosets=  12 | full_S13_perms=   1244160
+  (C3, C6): exact_double_cosets=   1 | full_S13_perms=   2280960
+  (C3, C8): exact_double_cosets=   2 | full_S13_perms=    207360
+  (C4, C6): exact_double_cosets=   2 | full_S13_perms=   2280960
+  (C5, C6): exact_double_cosets=   4 | full_S13_perms=   2280960
+  (C6, C6): exact_double_cosets=   2 | full_S13_perms=  52462080
+  (C6, C8): exact_double_cosets=   2 | full_S13_perms=   4561920
+  (C8, C8): exact_double_cosets=   4 | full_S13_perms=    414720
+[STEP 2 COMPLETE] Total exact 2-mode double cosets across all 45 pairs = 235 (total S_13 MI perms = 165347274, t=8.42s)
+
+=== STEPS 3 & 4: EXHAUSTIVE 3-MODE SEARCH & 4,096-SCALING DET CHECK (701 (dc, C_k) tasks, 4 threads) ===
+
+--- PER-CLASS-TRIPLE BREAKDOWN (non-empty 3-mode MI triples) ---
+  (C0, C1, C1): 3mode_triples=    4224 | scalings=    17301504 | w7_surv=       0 | div_alg_surv=0
+  (C0, C2, C2): 3mode_triples=       1 | scalings=        4096 | w7_surv=       0 | div_alg_surv=0
+  (C1, C1, C1): 3mode_triples=   10728 | scalings=    43941888 | w7_surv=       2 | div_alg_surv=0
+  (C1, C1, C3): 3mode_triples=    1152 | scalings=     4718592 | w7_surv=     384 | div_alg_surv=0
+  (C1, C1, C6): 3mode_triples=     416 | scalings=     1703936 | w7_surv=      14 | div_alg_surv=0
+  (C1, C1, C8): 3mode_triples=     128 | scalings=      524288 | w7_surv=  393216 | div_alg_surv=0
+  (C1, C3, C3): 3mode_triples=    1152 | scalings=     4718592 | w7_surv=     384 | div_alg_surv=0
+  (C1, C3, C6): 3mode_triples=      32 | scalings=      131072 | w7_surv=       6 | div_alg_surv=0
+  (C1, C3, C8): 3mode_triples=      64 | scalings=      262144 | w7_surv=  196608 | div_alg_surv=0
+  (C2, C2, C2): 3mode_triples=     655 | scalings=     2682880 | w7_surv=      65 | div_alg_surv=0
+  (C2, C2, C7): 3mode_triples=       2 | scalings=        8192 | w7_surv=    8192 | div_alg_surv=0
+  (C3, C3, C3): 3mode_triples=    1152 | scalings=     4718592 | w7_surv=     384 | div_alg_surv=0
+  (C3, C3, C6): 3mode_triples=      16 | scalings=       65536 | w7_surv=       4 | div_alg_surv=0
+  (C3, C3, C8): 3mode_triples=      32 | scalings=      131072 | w7_surv=   98304 | div_alg_surv=0
+  (C6, C6, C6): 3mode_triples=       8 | scalings=       32768 | w7_surv=       4 | div_alg_surv=0
+  (C6, C6, C8): 3mode_triples=      16 | scalings=       65536 | w7_surv=   65536 | div_alg_surv=0
+  (C6, C8, C8): 3mode_triples=      32 | scalings=      131072 | w7_surv=  131072 | div_alg_surv=0
+  (C8, C8, C8): 3mode_triples=      64 | scalings=      262144 | w7_surv=  262144 | div_alg_surv=0
+
+===================================================================
+GRAND TOTAL 2-mode double cosets: 235
+GRAND TOTAL 3-mode MI triples   : 19874
+GRAND TOTAL projective scalings : 81403904
+GRAND TOTAL Weight-7 survivors  : 1156319
+GRAND TOTAL 6D div-alg survivors: 0
+Total wall time                 : 231.02 s
+*** BREAKTHROUGH THEOREM PROVED (C++20 VERIFIER A): ***
+*** R_{F_3}(D) >= 14 FOR EVERY 6-DIMENSIONAL DIVISION ALGEBRA D / F_3! ***
+*** COROLLARY 1: mu_3(6) in [14, 15] (gap 1)! ***
+*** COROLLARY 2: R_{F_3}(C_7) >= 15 and R_{F_3}(C_7^-) >= 15 (gap 1: [15, 16])! ***
+===================================================================

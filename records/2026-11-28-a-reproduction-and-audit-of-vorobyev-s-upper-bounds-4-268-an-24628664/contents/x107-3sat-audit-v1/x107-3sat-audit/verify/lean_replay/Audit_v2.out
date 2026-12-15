@@ -1,0 +1,6 @@
+def SatKUpper.Model.satisfiabilityProbability : ℕ → ℕ → ℕ → ℝ :=
+fun k n M => ↑{F | Satisfiable (forget F)}.card / ↑(Fintype.card (LegalFormula k n M))
+SatFinal.satisfiabilityProbability_tendsto_zero : Filter.Tendsto
+  (fun n => SatKUpper.Model.satisfiabilityProbability 3 n (853357 * n / 200000)) Filter.atTop (nhds 0)
+'SatFinal.satisfiabilityProbability_tendsto_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SatFinal.Numerics.upperBound_4266785' depends on axioms: [propext, Classical.choice, Quot.sound]

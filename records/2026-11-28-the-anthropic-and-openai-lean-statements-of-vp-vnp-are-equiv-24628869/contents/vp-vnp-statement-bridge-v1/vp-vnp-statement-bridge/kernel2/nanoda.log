@@ -1,0 +1,53 @@
+theorem VPVNPBridge.separation_iff_openai.{u} :
+  Iff Statement.Separation
+    (forall (F : Type u) [inst._@.VPVNPBridge.Separation.1201195023._hygCtx._hyg.9 : Field F],
+    Ne OAI.Computability.VPVNP.Valiant.Project.IsVP OAI.Computability.VPVNP.Valiant.Project.IsVNP) :=
+  _
+
+theorem VPVNPBridge.openai_of_separation.{u} (h : Statement.Separation) (F : Type u) :
+  forall [inst._@.VPVNPBridge.Separation.1201195023._hygCtx._hyg.9 : Field F],
+  Ne OAI.Computability.VPVNP.Valiant.Project.IsVP OAI.Computability.VPVNP.Valiant.Project.IsVNP :=
+  _
+
+theorem VPVNPBridge.separation_of_openai.{u} (h :
+    (forall (F : Type u) [inst._@.VPVNPBridge.Separation.1201195023._hygCtx._hyg.9 : Field F],
+    Ne OAI.Computability.VPVNP.Valiant.Project.IsVP OAI.Computability.VPVNP.Valiant.Project.IsVNP)) :
+  Statement.Separation :=
+  _
+
+theorem VPVNPBridge.isVP_iff.{u} :
+  forall {F : Type u} [inst._@.VPVNPBridge.VP.2859849716._hygCtx._hyg.3 : Field F] (σ : Nat → Type 0)
+    [inst._@.VPVNPBridge.VP.2859849716._hygCtx._hyg.12 : (forall (n : Nat), Fintype (σ n))]
+    (p : OAI.Computability.VPVNP.Valiant.Project.Family F σ),
+  Iff (OAI.Computability.VPVNP.Valiant.Project.IsVP p) (Membership.mem (Statement.VP F) (VPVNPBridge.bundle σ p)) :=
+  _
+
+theorem VPVNPBridge.isVNP_iff.{u} :
+  forall {F : Type u} [inst._@.VPVNPBridge.VNP.2120631120._hygCtx._hyg.3 : Field F] (σ : Nat → Type 0)
+    [inst._@.VPVNPBridge.VNP.2120631120._hygCtx._hyg.11 : (forall (n : Nat), Fintype (σ n))]
+    (p : OAI.Computability.VPVNP.Valiant.Project.Family F σ),
+  Iff (OAI.Computability.VPVNP.Valiant.Project.IsVNP p) (Membership.mem (Statement.VNP F) (VPVNPBridge.bundle σ p)) :=
+  _
+
+theorem VPVNPBridge.computes_O_to_A.{u} :
+  forall {F : Type u} [inst._@.VPVNPBridge.Gates.3682803556._hygCtx._hyg.3 : Field F] {σ : Type 0}
+    (f : MvPolynomial σ F) (s : Nat),
+  OAI.Computability.VPVNP.Valiant.Project.Computes s f → Statement.Computes f
+    (HAdd.hAdd (HMul.hMul (OfNat.ofNat 5) s) (OfNat.ofNat 1)) :=
+  _
+
+theorem VPVNPBridge.computes_A_to_O.{u} :
+  forall {F : Type u} [inst._@.VPVNPBridge.Gates.777247278._hygCtx._hyg.3 : Field F] {σ : Type 0}
+    (f : MvPolynomial σ F) (s : Nat),
+  Statement.Computes f s → OAI.Computability.VPVNP.Valiant.Project.Computes s f :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 21619 declarations with no errors
+$B/nanoda_bin nanoda.json  5.04s user 0.04s system 99% cpu 5.099 total
+EXIT 0

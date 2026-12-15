@@ -1,0 +1,347 @@
+{
+  "status": "PASS",
+  "device": "mps",
+  "reference_env": {
+    "reference": {
+      "python_version": "3.12.13",
+      "torch_version": "2.15.0",
+      "device_family": "Apple M5 Max MPS",
+      "archive_format": "GMDL02",
+      "mps_fallback_expected": "0"
+    },
+    "observed": {
+      "python_version": "3.12.13",
+      "torch_version": "2.15.0",
+      "mps_available": true,
+      "mps_fallback_env": "0",
+      "machine": "arm64",
+      "platform": "macOS-27.2.1-arm64-arm-64bit"
+    },
+    "matches_reference_env": true,
+    "mps_fallback_disabled": true
+  },
+  "peak_mps_memory_mb": 1077.81,
+  "timings_sec": {
+    "accounting_selftest": 1.945,
+    "stage1_exact": 0.153,
+    "stage2_continuous_scaling": 0.149,
+    "stage3_heldout_adaptation": 0.802,
+    "total": 3.204
+  },
+  "accounting": {
+    "status": "PASS",
+    "exact_parity_report": {
+      "passed": true,
+      "shared_decoder_code_bits": 2136,
+      "marginal_genome_total_bits": 8,
+      "total_executable_bits": 2920,
+      "reconstruct_ms": 4.107,
+      "infer_ms": 0.085
+    },
+    "non_conflation_guard_blocked": true,
+    "learning_rule_report": {
+      "passed": true,
+      "shared_decoder_code_bits": 2184,
+      "marginal_genome_total_bits": 8,
+      "total_executable_bits": 2944,
+      "reconstruct_ms": 1.129,
+      "infer_ms": 0.015
+    },
+    "e11_dual_ast_blocked": true
+  },
+  "stage1": {
+    "boolean": {
+      "parity": {
+        "all_exact": true,
+        "n8_exhaustive": true
+      },
+      "majority": {
+        "all_exact": true,
+        "n8_exhaustive": true
+      },
+      "inner_product": {
+        "all_exact": true,
+        "n8_exhaustive": true
+      },
+      "threshold_k": {
+        "all_exact": true,
+        "n8_exhaustive": true
+      }
+    },
+    "algorithmic": {
+      "z_p_add": {
+        "order": 31,
+        "n_train": 673,
+        "n_test": 144
+      },
+      "z_p_mul": {
+        "order": 31,
+        "n_train": 673,
+        "n_test": 144
+      },
+      "d_n": {
+        "order": 16,
+        "n_train": 179,
+        "n_test": 39
+      },
+      "s_4": {
+        "order": 24,
+        "n_train": 403,
+        "n_test": 87
+      },
+      "dyck1": {
+        "vocab": 2,
+        "eval_lengths": [
+          16,
+          32,
+          64,
+          128
+        ],
+        "label_integrity_ok": true
+      },
+      "dyck2": {
+        "vocab": 4,
+        "eval_lengths": [
+          16,
+          32,
+          64,
+          128
+        ],
+        "label_integrity_ok": true
+      },
+      "associative_recall_V64": {
+        "L16": {
+          "seq_total": 18,
+          "ambiguous_rows": 0
+        },
+        "L32": {
+          "seq_total": 34,
+          "ambiguous_rows": 0
+        },
+        "L64": {
+          "seq_total": 66,
+          "ambiguous_rows": 0
+        },
+        "L128": {
+          "seq_total": 130,
+          "ambiguous_rows": 0
+        },
+        "L256": {
+          "seq_total": 258,
+          "ambiguous_rows": 0
+        }
+      }
+    },
+    "transforms": {
+      "dft": {
+        "size": 128,
+        "rel_l2": 0.0,
+        "max_abs_err": 0.0
+      },
+      "wht": {
+        "size": 128,
+        "rel_l2": 0.0,
+        "max_abs_err": 0.0
+      },
+      "conv1d": {
+        "size": 128,
+        "rel_l2": 0.0,
+        "max_abs_err": 0.0
+      },
+      "wavelet1d": {
+        "size": 128,
+        "rel_l2": 0.0,
+        "max_abs_err": 0.0
+      },
+      "conv2d": {
+        "size": 64,
+        "rel_l2": 0.0,
+        "max_abs_err": 0.0
+      },
+      "wavelet2d": {
+        "size": 64,
+        "rel_l2": 0.0,
+        "max_abs_err": 0.0
+      }
+    }
+  },
+  "stage2": {
+    "functions": {
+      "runge": {
+        "in_dim": 1,
+        "n_train": 2048,
+        "oracle_mse": 0.0
+      },
+      "chebyshev_sobolev": {
+        "in_dim": 1,
+        "n_train": 2048,
+        "oracle_mse": 0.0
+      },
+      "compositional_poly": {
+        "in_dim": 4,
+        "n_train": 2048,
+        "oracle_mse": 0.0
+      }
+    },
+    "pde": {
+      "burgers_1d": {
+        "id": [
+          64,
+          1,
+          32
+        ],
+        "ood_res64": [
+          64,
+          1,
+          64
+        ],
+        "ood_res128": [
+          64,
+          1,
+          128
+        ],
+        "ood_res256": [
+          64,
+          1,
+          256
+        ],
+        "ood_highfreq": [
+          64,
+          1,
+          32
+        ]
+      },
+      "rd_2d": {
+        "id": [
+          16,
+          1,
+          32,
+          32
+        ],
+        "ood_res64": [
+          16,
+          1,
+          64,
+          64
+        ],
+        "ood_res128": [
+          16,
+          1,
+          128,
+          128
+        ],
+        "ood_highfreq": [
+          16,
+          1,
+          32,
+          32
+        ]
+      }
+    },
+    "width_scaling": {
+      "widths": [
+        16,
+        32,
+        64,
+        128,
+        256,
+        512
+      ],
+      "empirical_alpha": 2.0917,
+      "H32_vs_H512_drift": 0.0004,
+      "no_collapse": true
+    }
+  },
+  "stage3_adaptation": {
+    "vision_permuted_rotated": {
+      "task": "vision_permuted_rotated",
+      "split": "held_out_test",
+      "n_episodes": 4,
+      "metric_name": "query_acc",
+      "mean": 0.2,
+      "std_ddof1": 0.0,
+      "min": 0.2,
+      "max": 0.2
+    },
+    "nonlinear_regression": {
+      "task": "nonlinear_regression",
+      "split": "held_out_test",
+      "n_episodes": 4,
+      "metric_name": "query_r2",
+      "mean": 0.50007,
+      "std_ddof1": 0.20015,
+      "min": 0.28988,
+      "max": 0.68429
+    },
+    "control_inverted_perturbed": {
+      "task": "control_inverted_perturbed",
+      "split": "held_out_test",
+      "n_episodes": 4,
+      "metric_name": "episode_return",
+      "mean": -1254.08513,
+      "std_ddof1": 168.92235,
+      "min": -1500.6288,
+      "max": -1128.085
+    },
+    "seq_remapped_recall": {
+      "task": "seq_remapped_recall",
+      "split": "held_out_test",
+      "n_episodes": 4,
+      "metric_name": "query_tok_acc",
+      "mean": 0.0,
+      "std_ddof1": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    }
+  },
+  "lab_engines": {
+    "engine_kit_exists": true,
+    "modules": {
+      "gpu_search": {
+        "available": true,
+        "n_exports": 14,
+        "sample_exports": [
+          "TORCH_AVAILABLE",
+          "SphericalSearchResult",
+          "DiscretePTResult",
+          "get_device_info",
+          "select_torch_device",
+          "gpu_spherical_search",
+          "gpu_parallel_tempering_indep_set",
+          "gpu_parallel_tempering_graphon"
+        ]
+      },
+      "algebraic_lift": {
+        "available": true,
+        "n_exports": 23,
+        "sample_exports": [
+          "mpmath_available",
+          "lll_reduce",
+          "lll_reduce_with_transform",
+          "is_lll_reduced",
+          "integer_relation",
+          "recover_quadratic_field",
+          "recover_algebraic_number",
+          "snap_vectors_to_integer_grid"
+        ]
+      },
+      "exact_alg": {
+        "available": true,
+        "n_exports": 119,
+        "sample_exports": [
+          "GF",
+          "is_prime",
+          "factor_prime_power",
+          "is_irreducible_poly",
+          "find_irreducible_poly",
+          "pgl2_apply",
+          "pgl2_canonical_mask",
+          "pgl2_canonical_subset"
+        ]
+      }
+    },
+    "lll_smoke_ok": true,
+    "f2_rank_smoke_ok": true,
+    "rational_snap_smoke_ok": true
+  }
+}

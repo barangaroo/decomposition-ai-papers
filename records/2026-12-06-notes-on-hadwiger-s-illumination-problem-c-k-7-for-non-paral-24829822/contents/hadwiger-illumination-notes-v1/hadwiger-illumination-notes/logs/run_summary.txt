@@ -1,0 +1,36 @@
+Run summary for this archive (paths shortened). Host: Apple M5 Max, macOS 27.2.1; Python 3.9.6.
+Python checks: fresh unzip of an archive identical to this one except logs/, 2026-12-05T17:08Z:
+check_lean_sources: exit=0 time=0.06s | Scanned 22 Lean files (challenge file excluded): no sorry/admit/axiom/native_decide/implemented_by/extern/unsa
+verify_hadwiger_3d_c7_exact: exit=0 time=0.07s |   ALL EXACT INTEGER & RATIONAL CHECKS VERIFIED (ZERO FLOATING-POINT ARITHMETIC).
+  mutation 1 (expect exit 1): exit=1 time=0.06s | AssertionError: Contraction failed: gamma=347301/330625
+  mutation 2 (expect exit 1): exit=1 time=0.06s | AssertionError: Cap lower bound 2189/135148005000 not > 17/1000000000
+  mutation 3 (expect exit 1): exit=1 time=0.06s | AssertionError: Facet 0 not tight at incident vertex 3: 120723 != 120722
+  mutation 4 (expect exit 1): exit=1 time=0.06s | AssertionError: Facet 0 has non-positive orientation -10546305
+  mutation 5 (expect exit 1): exit=1 time=0.06s | AssertionError: 2-arc (0,1) not illuminated on facet 2
+  mutation 6 (expect exit 1): exit=1 time=0.07s | AssertionError: 3-arc 0 Farkas sum nonzero: (-1829, 2438, 2241)
+  mutation 7 (expect exit 1): exit=1 time=0.06s | AssertionError
+  mutation 8 (expect exit 1): exit=1 time=0.06s | AssertionError: L_S = 459761098735827699050439663685241/58663075704293726072537434070970 not < 783/100
+cleanroom_k7star: exit=0 time=0.10s | ALL CLEAN-ROOM INDEPENDENT VERIFICATION CHECKS PASSED (ZERO FLOATS).
+verify_p13_facets: exit=0 time=0.07s | ALL CHECKS PASSED (exact integer arithmetic): I(P13) >= 13 and lower-endpoint cost >= 9
+verify_p13_lp: exit=0 time=13.76s | ALL CHECKS PASSED (exact rational LP): maximum tangent-cone depth of P13 is 4
+verify_section_example: exit=0 time=0.13s | ALL CHECKS PASSED (exact rational arithmetic)
+  verify_p13_facets --mutate (expect exit 1): exit=1 time=0.08s | AssertionError: some direction admits weak steps from more than 4 vertices
+  verify_p13_lp --mutate (expect exit 1): exit=1 time=0.11s | AssertionError: 5 vertices share a weak-step direction: (0, 1, ((Fraction(0, 1), Fraction(0, 1), Fraction(0, 1
+  verify_section_example --mutate (expect exit 1): exit=1 time=0.13s | AssertionError: top step: lost radius not below the inradius of d T
+
+Lean: fresh unzip of an earlier build of this archive with byte-identical lean/ files, 2026-12-05T16:06Z (lean_build.log, lean_audit.log):
+Mathlib: .lake/packages copied (cp -c) from a local build of the same Mathlib v4.33.1 project; lake-manifest.json byte-identical: yes. Every file of the archive is compiled from source.
+lean build: exit=0 time=225s; Build completed successfully (8728 jobs).
+warning: Hadwiger3DC7Challenge.lean:25:8: declaration uses `sorry`
+warning: Hadwiger3DC7Challenge.lean:48:8: declaration uses `sorry`
+warning: Hadwiger3DC7Challenge.lean:72:8: declaration uses `sorry`
+warning: Hadwiger3DC7Challenge.lean:94:8: declaration uses `sorry`
+warning: Hadwiger3DC7Challenge.lean:117:8: declaration uses `sorry`
+warning: Hadwiger3DC7Challenge.lean:151:8: declaration uses `sorry`
+info: Hadwiger3DC7Solution.lean:173:0: 'hadwiger_3d_near_cube_4_5_c7' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Hadwiger3DC7Solution.lean:174:0: 'hadwiger_3d_near_cube_4_5_illumination' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Hadwiger3DC7Solution.lean:175:0: 'hadwiger_3d_diff_body_9_10_c7' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Hadwiger3DC7Solution.lean:176:0: 'hadwiger_3d_diff_body_9_10_illumination' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Hadwiger3DC7Solution.lean:177:0: 'hadwiger_3d_high_mean_width_sharp_c7' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Hadwiger3DC7Solution.lean:178:0: 'hadwiger_3d_high_mean_width_sharp_illumination' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean audit: exit=0 time=33s; VERIFIED lines: 6

@@ -1,0 +1,618 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,amsmath}
+\usepackage[margin=1.0in]{geometry}
+\usepackage{hyperref}
+\usepackage{url}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem*{interp}{Interpolation theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\renewcommand{\UrlBreaks}{\do\/\do\_\do\.}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\st}{\star}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ninf}[1]{\lVert #1\rVert_\infty}
+
+\title[Local optimality of the Grimmer--Shu--Wang stepsizes for $N=3,4,5$]{Strict local optimality of the
+Grimmer--Shu--Wang stepsize schedules for gradient descent with $3$, $4$ and $5$ steps: a
+computer-assisted proof}
+\author{Aditya Reddy Pullagurla}
+\address{Independent Researcher}
+\email{aditya@outlook.com.au}
+\date{Version 1 --- November 27, 2026}
+
+\begin{document}
+\sloppy\emergencystretch=3em
+
+\begin{abstract}
+Grimmer, Shu and Wang constructed stepsize schedules for gradient descent on smooth convex
+functions (their OBS-F schedules) and conjectured that they minimise the worst-case final
+objective gap among all schedules of the same length. We study the schedules with $N\le 5$
+steps. First, we re-certify their known worst-case rates in exact arithmetic; the upper
+bounds are also checked in Lean~4. This part contains no new rate. Second, and this is the
+new result, we give a computer-assisted proof that the schedules with $N=3$, $N=4$ (two
+schedules with the same rate) and $N=5$ are strict local minimisers of the worst-case rate:
+every other schedule within $\ell_\infty$-distance $1/256$ (for $N=3$) or $1/512$ (for
+$N=4,5$) has a strictly larger worst-case rate. The proof uses $32$ explicit certificates,
+one for each coordinate-sign cone around each schedule, checked in exact arithmetic by two
+separately written programs, together with the interpolation theorem of Taylor, Hendrickx and
+Glineur. We also report evidence, which is not a proof, that at $N=4$ one-dimensional
+functions alone do not make the schedule locally optimal. Global optimality remains open.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection*{The problem}
+Let $\cF_1(\R^d)$ be the set of convex differentiable functions $f\colon\R^d\to\R$ whose
+gradient is $1$-Lipschitz and which have a minimiser. Fix $N\ge1$ and a \emph{stepsize
+schedule} $h=(h_0,\dots,h_{N-1})\in\R^N$. Gradient descent with this schedule is
+\[
+  x_{k+1}=x_k-h_k\nabla f(x_k),\qquad k=0,\dots,N-1 .
+\]
+For $f\in\cF_1(\R^d)$, a minimiser $x_\st$ of $f$ and a starting point $x_0\ne x_\st$, put
+\[
+  R_N(h;f,x_0,x_\st)=\frac{f(x_N)-f(x_\st)}{\norm{x_0-x_\st}^2},
+  \qquad
+  \Phi_N^{(d)}(h)=\sup_{f,\,x_0,\,x_\st}R_N(h;f,x_0,x_\st),
+  \qquad
+  \Phi_N(h)=\sup_{d\ge1}\Phi_N^{(d)}(h).
+\]
+Here $\norm{\cdot}$ is the Euclidean norm. Since a function on $\R^d$ extends to $\R^{d+1}$
+by ignoring the last coordinate, $\Phi_N^{(d)}$ is nondecreasing in $d$. The general
+$L$-smooth case follows by scaling: $f(x_N)-f(x_\st)\le \Phi_N(h)\,L\,\norm{x_0-x_\st}^2$
+for the schedule $h/L$. The question is which schedule minimises $\Phi_N$.
+
+\subsection*{Background}
+Drori and Teboulle~\cite{DT} introduced the performance estimation problem (PEP), which
+writes a worst-case rate such as $\Phi_N(h)$ as an optimisation problem. Taylor, Hendrickx
+and Glineur~\cite{THG} proved the interpolation theorem that makes this formulation exact
+(stated in Section~\ref{sec:notation}). Tight bounds for gradient-type methods were also obtained by
+elementary arguments by Teboulle and Vaisbourd~\cite{TV}. Altschuler and
+Parrilo~\cite{AP} showed that the silver stepsize schedule, which contains long steps,
+gives a rate $O(N^{-\log_2(1+\sqrt2)})$, faster than any constant stepsize. Das Gupta, Van
+Parys and Ryu~\cite{BnB} introduced BnB-PEP, which searches for optimal methods by solving a
+nonconvex quadratically constrained problem with branch-and-bound.
+
+Grimmer, Shu and Wang~\cite{GSW} gave a general way of composing schedules. Among other
+things they define, for every $N$, an ``Optimized Basic f-composable Schedule'' (OBS-F) by
+a recursion and prove its worst-case rate. They report that numerically minimax optimal
+schedules of length up to $25$, computed with the branch-and-bound technique of~\cite{BnB},
+agree with basic f-composable schedules up to numerical accuracy, and they conjecture
+\cite[Conjecture~1]{GSW} that every minimax optimal schedule is basic and f-composable. We
+found no proof of optimality for any $N$ in~\cite{GSW}.
+
+\subsection*{What this note does}
+\begin{itemize}
+\item \emph{Known rates, re-certified} (Theorem~\ref{thm:rates}). For $N=1,2,3,5$ and for two
+  schedules $h_A,h_B$ with $N=4$ we give exact dual certificates over number fields for the
+  rates of~\cite{GSW}. The rates are theirs. What we add is an exact-arithmetic check, with
+  the upper bounds formalised in Lean~4.
+\item \emph{Local optimality} (Theorem~\ref{thm:local}). This is the new result. For
+  $N=3$, for both schedules with $N=4$, and for $N=5$, every schedule $h\neq h^*$ in an
+  explicit $\ell_\infty$-ball around the schedule $h^*$ satisfies $\Phi_N(h)>\Phi_N(h^*)$.
+  The proof is computer-assisted. Section~\ref{sec:local} states the certificate that is
+  checked and proves that it implies the theorem.
+\item \emph{Evidence about one-dimensional functions} (Section~\ref{sec:1d}). Not a
+  theorem.
+\item \emph{What is open} (Section~\ref{sec:open}). Global optimality is not proved for any
+  of these $N$.
+\end{itemize}
+
+\subsection*{Related work on optimality}
+We searched for earlier proofs of local or global optimality of non-constant schedules and
+found none; we may have missed some. The closest results we know are the following. For
+\emph{constant} stepsizes, Zhang~\cite{Zhang} proves that the certificate proposed by
+Grimmer, Shu and Wang for the Drori--Teboulle constant-stepsize bound exists for every
+$N\ge3$, with one-dimensional quadratic and Huber examples for the lower bound; that paper
+does not treat non-constant schedules. Ye and Liu~\cite{YL} prove a lower bound
+$\Omega(N^{-\log_2(1+\sqrt2)-o(1)})$ on the rate of every schedule, which fixes the optimal
+exponent but not the optimal schedule for a given $N$. Grimmer and Shen~\cite{GS} find the
+minimax optimal schedule for \emph{stochastic} gradient descent when the noise variance is
+large enough; their result does not cover the noiseless problem studied here.
+
+\section{Notation and the schedules}\label{sec:notation}
+
+\subsection*{Gram matrix notation}
+Let $I=\{\st,0,1,\dots,N\}$. Given $f$, $x_\st$, $x_0$ and the iterates $x_1,\dots,x_N$, write
+$g_k=\nabla f(x_k)$, $f_k=f(x_k)-f(x_\st)$, and $g_\st=0$, $f_\st=0$. All vectors
+$x_i-x_\st$ and $g_i$ are combinations of the $N+2$ vectors
+\[
+  b=(x_0-x_\st,\ g_0,\ g_1,\ \dots,\ g_N).
+\]
+Let $e_0,\dots,e_{N+1}$ be the standard basis of $\R^{N+2}$ and define coordinate vectors
+\[
+  \bar x_\st=0,\qquad \bar x_k=e_0-\sum_{m<k}h_m e_{m+1},\qquad
+  \bar g_\st=0,\qquad \bar g_k=e_{k+1}\qquad(0\le k\le N),
+\]
+so that $x_i-x_\st=\sum_a(\bar x_i)_a b_a$ and $g_i=\sum_a(\bar g_i)_a b_a$. Let
+$G=(\ip{b_a}{b_c})_{a,c}$ be the Gram matrix of $b$; it is positive semidefinite and
+$G_{00}=\norm{x_0-x_\st}^2$. For $i\ne j$ in $I$ let
+\[
+  M_{ij}(h)=\tfrac12\Bigl(\bar g_j(\bar x_i-\bar x_j)^{\!\top}+(\bar x_i-\bar x_j)\bar g_j^{\top}
+  +(\bar g_i-\bar g_j)(\bar g_i-\bar g_j)^{\!\top}\Bigr),
+\]
+a symmetric matrix whose entries are affine functions of $h$. With
+$\ip{A}{B}=\operatorname{tr}(AB)$ we have
+$\ip{M_{ij}(h)}{G}=\ip{g_j}{x_i-x_j}+\tfrac12\norm{g_i-g_j}^2$.
+
+\begin{interp}[Taylor--Hendrickx--Glineur {\cite[Theorem~4 and Corollary~1]{THG}}]
+Let $x_i,g_i\in\R^d$ and $f_i\in\R$ for $i$ in a finite set $I$. There is a convex
+function $f\colon\R^d\to\R$ with $1$-Lipschitz gradient such that $f(x_i)=f_i$ and
+$\nabla f(x_i)=g_i$ for all $i\in I$ if and only if
+\begin{equation}\label{eq:interp}
+  f_i-f_j-\ip{g_j}{x_i-x_j}-\tfrac12\norm{g_i-g_j}^2\ \ge\ 0\qquad\text{for all } i\ne j\in I .
+\end{equation}
+\end{interp}
+In the notation above, \eqref{eq:interp} reads $f_i-f_j-\ip{M_{ij}(h)}{G}\ge0$. We use both
+directions of the interpolation theorem: ``only if'' for upper bounds on $\Phi_N$ and ``if'' for
+lower bounds. We do not reprove it.
+
+\subsection*{The schedules}
+For $N\in\{2,3,4,5\}$ let $\theta_N$ be the unique real root, in the stated interval, of
+\[
+\begin{array}{lll}
+P_2(\theta)=\theta^4+10\theta^2-47, & \theta_2\in[1.86689083,\,1.86689084],\\
+P_3(\theta)=\theta^2-2, & \theta_3=\sqrt2,\\
+P_4(\theta)=\theta^8+22\theta^4-7, & \theta_4\in[0.74839619,\,0.74839620],\\
+P_5(\theta)=\theta^4-46\theta^2+17, & \theta_5\in[0.61039577,\,0.61039578].
+\end{array}
+\]
+The schedules and constants are
+\begin{align*}
+h^{(1)}&=\bigl(\tfrac32\bigr), & C_1&=\tfrac18,\\
+h^{(2)}&=\Bigl(\tfrac{5+\theta_2^2}{6},\ \tfrac{18+11\theta_2+\theta_2^3}{24}\Bigr), &
+  C_2&=\tfrac{4+\theta_2+2\theta_2^2-\theta_2^3}{96}\approx 0.0659459764,\\
+h^{(3)}&=\bigl(\sqrt2,\ 1+\sqrt2,\ \tfrac32\bigr), & C_3&=\tfrac{3-2\sqrt2}{4}\approx0.0428932188,\\
+h_A&=\bigl(a,\ b,\ c,\ \tfrac32\bigr),\quad h_B=\bigl(b,\ a,\ c,\ \tfrac32\bigr), &
+  C_4&\approx 0.0311697790,\\
+h^{(5)}&=\bigl(s,\ 2,\ s,\ \tfrac{47\theta_5-\theta_5^3}{8},\ \tfrac32\bigr),\quad
+  s=\tfrac{23-\theta_5^2}{16}=\sqrt2, &
+  C_5&=\tfrac{-1-\theta_5+7\theta_5^2-\theta_5^3}{32}\approx0.0240706922,
+\end{align*}
+where, with $\theta=\theta_4$,
+\begin{gather*}
+a=\tfrac{-11+65\theta^2-\theta^4+3\theta^6}{16}\approx1.601231826,\qquad
+b=\tfrac{11+\theta^4}{8}=\sqrt2,\qquad
+c=\tfrac{27\theta+65\theta^3+\theta^5+3\theta^7}{16}\approx3.005144053,\\
+C_4=\tfrac{11+11\theta-11\theta^2-27\theta^3+\theta^4+\theta^5-\theta^6-\theta^7}{64}.
+\end{gather*}
+Numerically,
+\[
+h^{(2)}\approx(1.414213562,\,1.876768291),\qquad
+h^{(5)}\approx(1.414213562,\,2,\,1.414213562,\,3.557647291,\,1.5).
+\]
+In every case $C_N=\tfrac12\prod_k(h_k-1)^2$; this identity is part of what the programs
+check.
+
+\begin{remark}[Relation to~\cite{GSW}]\label{rem:gsw}
+In~\cite{GSW} the rate of an f-composable schedule is the number $\eta$ in
+$f(x_N)-f(x_\st)\le\eta\,\tfrac L2\norm{x_0-x_\st}^2$, so $\eta=2C_N$. Their table of basic
+f-composable schedules lists the rates $0.25$, $0.13189$, $0.08579$, $0.06234$, $0.04814$ for
+$N=1,\dots,5$, which agree with $2C_N$ to the digits printed, and gives $h^{(1)},h^{(2)},
+h^{(3)}$ explicitly. We did not find the stepsizes for $N=4,5$ printed in~\cite{GSW}. We
+checked numerically that $h_A$, $h_B$ and $h^{(5)}$ are produced by their join formulas:
+$h^{(5)}$ joins the silver schedule $(\sqrt2,2,\sqrt2)$ with $(\tfrac32)$, and $h_A$, $h_B$
+join $(a,\sqrt2)$, respectively $(\sqrt2,a)$, with $(\tfrac32)$. The two orders tie, and the
+recursion in~\cite{GSW} allows any minimising choice. This identification is a numerical
+check on our side and is not part of the theorems below, which are statements about the
+explicit schedules listed above.
+\end{remark}
+
+\section{The known rates, re-certified}\label{sec:rates}
+
+\begin{theorem}[rates of Grimmer--Shu--Wang~\cite{GSW}; exact re-certification]\label{thm:rates}
+Let $(h^*,C)$ be one of $(h^{(1)},C_1)$, $(h^{(2)},C_2)$, $(h^{(3)},C_3)$, $(h_A,C_4)$,
+$(h_B,C_4)$, $(h^{(5)},C_5)$, with $N$ the length of $h^*$. Then $\Phi_N^{(d)}(h^*)=C$ for
+every $d\ge1$. Hence $\Phi_N(h^*)=C$.
+\end{theorem}
+
+The upper bound comes from a dual certificate of the following standard form.
+
+\begin{lemma}[dual certificate]\label{lem:dual}
+Let $h\in\R^N$ and $C\in\R$. Suppose there are numbers $\lambda_{ij}\ge0$ for $i\ne j\in I$
+and a vector $w\in\R^{N+2}$ such that
+\begin{enumerate}
+\item[(i)] $\sum_{j}(\lambda_{vj}-\lambda_{jv})=[v=\st]-[v=N]$ for every $v\in I$, and
+\item[(ii)] $C\,e_0e_0^{\top}+\sum_{i\ne j}\lambda_{ij}M_{ij}(h)=\tfrac12\,ww^{\top}$.
+\end{enumerate}
+Then $\Phi_N^{(d)}(h)\le C$ for every $d\ge1$. More precisely, for every $f\in\cF_1(\R^d)$,
+$f(x_N)-f(x_\st)\le C\norm{x_0-x_\st}^2-\tfrac12\norm{\sum_a w_ab_a}^2$.
+\end{lemma}
+\begin{proof}
+By the interpolation theorem (``only if''), $f_i-f_j-\ip{M_{ij}(h)}{G}\ge0$ for all $i\ne j$.
+Multiply by $\lambda_{ij}$ and add. By (i), $\sum\lambda_{ij}(f_i-f_j)=f_\st-f_N=-f_N$. By
+(ii), $\sum\lambda_{ij}\ip{M_{ij}(h)}{G}=\tfrac12\ip{ww^\top}{G}-CG_{00}$, and
+$\ip{ww^\top}{G}=\norm{\sum_aw_ab_a}^2$. So $0\le -f_N+CG_{00}-\tfrac12\norm{\sum_aw_ab_a}^2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rates}]
+\emph{Upper bound.} The file \path{data/obsf_exact_gram_certificates.json} contains, for
+each of the six schedules, multipliers $\lambda_{ij}>0$ on
+a set of $3$, $6$, $9$, $13$, $12$ and $16$ pairs respectively (and $\lambda_{ij}=0$
+elsewhere) and a vector $w$, all with entries in $\Q[\theta_N]$. Conditions (i) and (ii) of
+Lemma~\ref{lem:dual} are polynomial identities and sign conditions in $\theta_N$. They are
+checked exactly by the Lean development and by both verifier programs (Section~\ref{sec:mc}).
+
+\emph{Lower bound.} For $f(x)=\tfrac12x^2$ on $\R$, $x_\st=0$, $x_0=1$ we get
+$x_N=\prod_k(1-h_k)$ and $R_N=\tfrac12\prod_k(1-h_k)^2$, which equals $C$ by the identity
+noted in Section~\ref{sec:notation}. So $\Phi_N^{(1)}(h^*)\ge C$, and $\Phi_N^{(d)}$ is
+nondecreasing in $d$.
+\end{proof}
+
+\section{Local optimality}\label{sec:local}
+
+\begin{theorem}[strict local optimality]\label{thm:local}
+Let $(N,h^*,C,\rho)$ be one of
+\[
+(3,\ h^{(3)},\ C_3,\ \tfrac1{256}),\qquad(4,\ h_A,\ C_4,\ \tfrac1{512}),\qquad
+(4,\ h_B,\ C_4,\ \tfrac1{512}),\qquad(5,\ h^{(5)},\ C_5,\ \tfrac1{512}).
+\]
+Then for every $h\in\R^N$ with $0<\ninf{h-h^*}\le\rho$ and every $d\ge N+1$,
+\[
+  \Phi_N^{(d)}(h)\ >\ C\ =\ \Phi_N^{(d)}(h^*).
+\]
+In particular $\Phi_N(h)>\Phi_N(h^*)$ for all such $h$: the schedule $h^*$ is a strict local
+minimiser of the worst-case rate $\Phi_N$.
+\end{theorem}
+
+All stepsizes in these balls are positive, so the statement is the same whether one
+minimises over $\R^N$ as in~\cite{GSW} or over nonnegative schedules. The theorem says
+nothing about $\Phi_N^{(d)}$ for $d\le N$, and nothing about schedules outside the balls.
+
+The proof is computer-assisted. It rests on three things: Theorem~\ref{thm:rates} for the
+value at $h^*$; the interpolation theorem, which is cited; and
+Proposition~\ref{prop:cone} below, proved here, which reduces the claim on one cone to
+finitely many sign conditions on explicit algebraic numbers. Those sign conditions are
+checked by two programs in exact arithmetic. They are not checked in Lean.
+
+\subsection*{Cones}
+Fix $(N,h^*,C,\rho)$. For $j\in\{0,\dots,N-1\}$ and $\sigma\in\{+1,-1\}$ let
+\[
+  K_{j,\sigma}=\bigl\{\delta\in\R^N:\ 0<\sigma\delta_j=\ninf{\delta}\le\rho\bigr\}.
+\]
+Every $\delta\ne0$ with $\ninf\delta\le\rho$ lies in at least one of these $2N$ sets: take
+$j$ with $|\delta_j|=\ninf\delta$ and $\sigma$ the sign of $\delta_j$.
+
+\subsection*{The certificate}
+The idea is to write down, for each cone, a family of worst-case instances depending
+polynomially on $\delta$: function values that are affine in $\delta$, and a Gram matrix
+$P(\delta)$ that is positive semidefinite by construction because it is given in factored
+form.
+
+\begin{definition}[cone certificate]\label{def:cert}
+A \emph{cone certificate} for $(N,h^*,C,\rho,j,\sigma)$ consists of
+\begin{itemize}
+\item a vector $\varphi=(\varphi_i)_{i\in I}$ with $\varphi_\st=0$ and $\varphi_N=C$;
+\item a matrix $\Gamma=(\Gamma_{k,m})$ with rows $k=0,\dots,N$ and columns $m=0,\dots,N-1$;
+\item a matrix $W_0\in\R^{(N+2)\times(N+1)}$ whose first row is $(1,0,\dots,0)$;
+\item a diagonal matrix $D=\operatorname{diag}(d_0,\dots,d_N)$ with $d_0=1$ and all $d_k>0$;
+\item matrices $\Delta_0,\dots,\Delta_{N-1}\in\R^{(N+2)\times(N+1)}$ whose first rows are zero.
+\end{itemize}
+For $\delta\in\R^N$ put
+\[
+F_\st(\delta)=0,\quad F_k(\delta)=\varphi_k+\sum_m\Gamma_{k,m}\delta_m,\quad
+W(\delta)=W_0+\sum_m\delta_m\Delta_m,\quad P(\delta)=W(\delta)\,D\,W(\delta)^{\top},
+\]
+and, for $i\ne i'$ in $I$, the \emph{slack}
+$s_{ii'}(\delta)=F_i(\delta)-F_{i'}(\delta)-\ip{M_{ii'}(h^*+\delta)}{P(\delta)}$.
+Since $M_{ii'}$ is affine in $h$ and $P$ is quadratic in $\delta$, each slack is a polynomial
+of degree at most $3$:
+\[
+  s_{ii'}(\delta)=c^{(0)}+\sum_m c^{(1)}_m\delta_m+\sum_{m,m'}c^{(2)}_{mm'}\delta_m\delta_{m'}
+  +\sum_{m,m',m''}c^{(3)}_{mm'm''}\delta_m\delta_{m'}\delta_{m''} .
+\]
+Explicitly, with $P_0=W_0DW_0^\top$, $P^{(1)}_m=W_0D\Delta_m^\top+\Delta_mDW_0^\top$,
+$P^{(2)}_{mm'}=\tfrac12(\Delta_mD\Delta_{m'}^\top+\Delta_{m'}D\Delta_m^\top)$,
+$M=M_{ii'}(h^*)$, $\partial_mM=\partial M_{ii'}/\partial h_m$ and $\Gamma_{\st,m}=0$,
+\begin{align*}
+c^{(0)}&=\varphi_i-\varphi_{i'}-\ip{M}{P_0}, &
+c^{(1)}_m&=\Gamma_{i,m}-\Gamma_{i',m}-\ip{M}{P^{(1)}_m}-\ip{\partial_mM}{P_0},\\
+c^{(2)}_{mm'}&=-\ip{M}{P^{(2)}_{mm'}}-\ip{\partial_mM}{P^{(1)}_{m'}}, &
+c^{(3)}_{mm'm''}&=-\ip{\partial_mM}{P^{(2)}_{m'm''}} .
+\end{align*}
+Let $A_1=\sum_m|c^{(1)}_m|$, $A_2=\sum_{m,m'}|c^{(2)}_{mm'}|$ and
+$A_3=\sum_{m,m',m''}|c^{(3)}_{mm'm''}|$. The certificate must satisfy:
+\begin{enumerate}
+\item[(a)] \emph{objective:} $\kappa:=\sigma\,\Gamma_{N,j}-\sum_{k\ne j}|\Gamma_{N,k}|>0$;
+\item[(b)] \emph{every pair $i\ne i'$:} $c^{(0)}\ge0$, and
+  \begin{itemize}
+  \item if $c^{(0)}=0$ (a \emph{tight} pair):
+    $\ \sigma\,c^{(1)}_j-\sum_{k\ne j}|c^{(1)}_k|-\rho A_2-\rho^2A_3>0$;
+  \item if $c^{(0)}>0$ (a \emph{slack} pair):
+    $\ c^{(0)}-\rho A_1-\rho^2A_2-\rho^3A_3>0$.
+  \end{itemize}
+\end{enumerate}
+\end{definition}
+
+\begin{proposition}[a cone certificate gives a lower bound]\label{prop:cone}
+Suppose a cone certificate for $(N,h^*,C,\rho,j,\sigma)$ exists. Then for every
+$\delta\in K_{j,\sigma}$ and every $d\ge N+1$,
+\[
+  \Phi_N^{(d)}(h^*+\delta)\ \ge\ C+\kappa\,\ninf\delta\ >\ C .
+\]
+\end{proposition}
+\begin{proof}
+Fix $\delta\in K_{j,\sigma}$ and put $r=\ninf\delta\in(0,\rho]$ and $h=h^*+\delta$. Then
+$\delta_j=\sigma r$ and $|\delta_k|\le r$ for all $k$.
+
+\emph{Step 1: the Gram matrix.} $P(\delta)=W(\delta)DW(\delta)^\top$ is positive
+semidefinite of rank at most $N+1$ because $D$ has positive diagonal. The first row of
+$W(\delta)$ is $(1,0,\dots,0)$ for every $\delta$, and $d_0=1$, so $P(\delta)_{00}=1$.
+
+\emph{Step 2: all slacks are nonnegative.} Take a pair $i\ne i'$. For a linear form,
+$\sum_mc_m\delta_m\ge r\bigl(\sigma c_j-\sum_{k\ne j}|c_k|\bigr)$ and
+$\bigl|\sum_mc_m\delta_m\bigr|\le r\sum_m|c_m|$. The quadratic and cubic parts of
+$s_{ii'}$ are bounded in absolute value by $A_2r^2$ and $A_3r^3$. If the pair is tight, then
+\[
+  s_{ii'}(\delta)\ \ge\ r\Bigl(\sigma c^{(1)}_j-\sum_{k\ne j}|c^{(1)}_k|-rA_2-r^2A_3\Bigr)
+  \ \ge\ r\Bigl(\sigma c^{(1)}_j-\sum_{k\ne j}|c^{(1)}_k|-\rho A_2-\rho^2A_3\Bigr)\ >\ 0 .
+\]
+If the pair is slack, then
+$s_{ii'}(\delta)\ge c^{(0)}-rA_1-r^2A_2-r^3A_3\ge c^{(0)}-\rho A_1-\rho^2A_2-\rho^3A_3>0$.
+
+\emph{Step 3: an actual function.} Let $b_0,\dots,b_{N+1}\in\R^{N+1}$ be the rows of
+$W(\delta)D^{1/2}$, so their Gram matrix is $P(\delta)$. Put $x_\st=0$, $x_0=b_0$,
+$g_k=b_{k+1}$ and $x_{k+1}=x_k-h_kg_k$ for $0\le k\le N$, and $g_\st=0$. By the definition
+of $M_{ii'}$, $\ip{M_{ii'}(h)}{P(\delta)}=\ip{g_{i'}}{x_i-x_{i'}}+\tfrac12\norm{g_i-g_{i'}}^2$.
+So Step~2 says that the points $x_i$, vectors $g_i$ and values $F_i(\delta)$, $i\in I$,
+satisfy~\eqref{eq:interp}. By the interpolation theorem (``if'') there is $f\in\cF_1(\R^{N+1})$
+with $f(x_i)=F_i(\delta)$ and $\nabla f(x_i)=g_i$ for all $i\in I$. Since
+$\nabla f(x_\st)=0$ and $f$ is convex, $x_\st$ is a minimiser, with $f(x_\st)=F_\st=0$.
+Gradient descent from $x_0$ with schedule $h$ produces exactly $x_1,\dots,x_N$, and
+$\norm{x_0-x_\st}^2=P(\delta)_{00}=1$. Hence
+\[
+  R_N(h;f,x_0,x_\st)=F_N(\delta)=C+\sum_m\Gamma_{N,m}\delta_m\ \ge\ C+\kappa r
+\]
+by condition (a). This gives the claim for $d=N+1$, and $\Phi_N^{(d)}$ is nondecreasing in $d$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:local}]
+The file \path{data/obsf_local_cone_collars.json} contains, for each of the four
+schedules and each of the $2N$ pairs $(j,\sigma)$, the data $\varphi$, $\Gamma$, $W_0$, $D$,
+$\Delta_m$ of Definition~\ref{def:cert}. That is $6+8+8+10=32$ certificates. The entries
+of $\varphi$, $W_0$ and $D$ are elements of $\Q[\theta_N]$, and the entries of $\Gamma$ and
+$\Delta_m$ are rationals with denominator $2^{24}$. For each certificate the two programs
+form the matrices $M_{ii'}(h^*)$ and $\partial_mM_{ii'}$ from their definition, compute
+$c^{(0)},c^{(1)},c^{(2)},c^{(3)}$ for all $(N+2)(N+1)$ ordered pairs exactly in
+$\Q[\theta]/(P_N)$, and check the structural requirements and conditions (a), (b). An element
+is declared zero only if it is zero in $\Q[\theta]/(P_N)$; the sign of a nonzero element is
+found by refining a rational interval around $\theta_N$, whose uniqueness in the starting
+interval is checked with a Sturm sequence. Both programs accept all $32$ certificates.
+By Proposition~\ref{prop:cone} and the covering of the punctured ball by the cones,
+$\Phi_N^{(d)}(h)>C$ for $0<\ninf{h-h^*}\le\rho$ and $d\ge N+1$. By Theorem~\ref{thm:rates},
+$\Phi_N^{(d)}(h^*)=C$.
+\end{proof}
+
+\begin{remark}
+Proposition~\ref{prop:cone} gives linear growth: $\Phi_N(h)\ge C+\kappa_{\min}\ninf{h-h^*}$ on
+the ball, where $\kappa_{\min}>0$ is the smallest $\kappa$ among the $2N$ certificates. So the
+minimum is sharp (a corner of $\Phi_N$), not a smooth one. We do not tabulate $\kappa_{\min}$.
+The radii $\rho$ are those at which the stored certificates pass; we did not try to maximise
+them. We have no certificates of this kind for $N=1$ and $N=2$.
+\end{remark}
+
+\begin{remark}[$\Phi_4$ is not quasiconvex]\label{rem:mid}
+At the midpoint $\tfrac12(h_A+h_B)$ the function $f(x)=\tfrac12x^2$ already gives a rate
+larger than $\tfrac{3339}{100000}>C_4$ (checked in Lean and by both programs). Since
+$\Phi_4(h_A)=\Phi_4(h_B)=C_4$, the function $\Phi_4$ is not quasiconvex, and $h_A$, $h_B$ are
+two separate local minimisers with the same value.
+\end{remark}
+
+\section{One-dimensional functions at $N=4$: evidence, not a theorem}\label{sec:1d}
+
+For constant stepsizes the lower-bound examples are one-dimensional (quadratic and Huber
+functions), see~\cite{Zhang}, and the same two functions attain the rate of an f-composable
+schedule~\cite{GSW}. The certificates of Section~\ref{sec:local} use functions on
+$\R^{N+1}$. It is natural to ask whether one-dimensional functions would have been enough,
+that is, whether $h_A$ is also a local minimiser of $\Phi_4^{(1)}$. We have evidence that it
+is not. \textbf{What follows is not proved.}
+
+\emph{What was computed.} A one-dimensional worst-case instance at $h_A$ corresponds to a
+rank-one Gram matrix $P=uu^\top$ with $u_0=1$ and values $f_i$ satisfying all $30$
+inequalities~\eqref{eq:interp} with $f_4=C_4$. The file
+\path{data/obsf_n4_1d_gap_and_barrier.json} lists three such instances with entries in
+$\Q[\theta_4]$. Both programs check that each of them satisfies all $30$ inequalities.
+(According to the notes of the search they are the quadratic $\tfrac12x^2$, a symmetric
+Huber function and a third piecewise function; the programs do not check this description.)
+Let $\lambda$ be the multipliers of the dual certificate for $h_A$ and let
+$v=(1,\,-1,\,0.1116,\,0.3338)$. For a rank-one instance $u$ define
+\[
+  D(u)=-\sum_{i\ne j}\lambda_{ij}\,u^{\top}\Bigl(\sum_mv_m\,\partial_mM_{ij}\Bigr)u .
+\]
+For the three instances both programs find, exactly, that $D(u)<0$; the three values lie
+between $-0.0017327$ and $-0.0017271$. (The file uses the integer direction $10^4v$, so the
+stored numbers are $10^4$ times larger.) The number $D(u)$ is the first-order change of the
+value along $v$ predicted by the Lagrangian with multipliers $\lambda$. So to first order
+each of the three known one-dimensional worst cases gets \emph{better} for the algorithm
+when $h$ moves from $h_A$ in the direction $v$. In addition, a floating-point multistart
+search over one-dimensional instances, done during an independent audit of this work and
+not included in the package, found a one-dimensional worst case of about
+$C_4-3.46\times10^{-6}$ at $h_A+0.002\,v$ and $C_4+3.46\times10^{-6}$ at $h_A-0.002\,v$
+(with $v$ scaled as here, as we read the audit note), which matches the slope above.
+
+\emph{Why this is not a proof.} There are two gaps.
+\begin{enumerate}
+\item \emph{One multiplier vector.} The slope is computed with a single multiplier vector,
+  the dual solution $\lambda$ of the full-dimensional problem. The one-dimensional problem
+  has more active constraints than variables, so its multipliers are not unique, and a
+  rigorous statement about the directional derivative of $\Phi_4^{(1)}$ needs an argument
+  covering all of them, or a different argument.
+\item \emph{Completeness.} The three instances were found on eight one-parameter families
+  of candidate rank-one solutions. These eight families are hard-coded, identically, in
+  both programs. Neither program checks that every one-dimensional worst-case instance at
+  $h_A$ lies on one of them. (One program prints ``Complete 8-branch \dots\
+  classification''; that wording is too strong.)
+\end{enumerate}
+We note one thing about the first gap without claiming it is closed. The proof of
+Lemma~\ref{lem:dual}, applied at $h_A+\varepsilon v$ with the certificate of $h_A$, shows
+that every one-dimensional instance $u$ at $h_A+\varepsilon v$ with $u_0=1$ has value at most
+$C_4-\tfrac12(w^\top u)^2+\varepsilon D(u)$. This is an upper bound that uses only the one
+vector $\lambda$. Together with a complete list of the one-dimensional worst cases at
+$h_A$ and a compactness argument it might give $\Phi_4^{(1)}(h_A+\varepsilon v)<C_4$ for
+small $\varepsilon>0$. We have not written out or checked such an argument. The computation
+was done at $h_A$ only, not at $h_B$ or for other $N$.
+
+If the statement is true, it means that functions of more than one variable are needed to
+see that $h_A$ is locally optimal. It would not contradict Theorem~\ref{thm:local}, which
+concerns $d\ge5$ when $N=4$.
+
+\section{What is open}\label{sec:open}
+
+\emph{Global optimality.} We do not prove that any of the schedules minimises $\Phi_N$ over
+all schedules, for any $N$. The conjecture of~\cite{GSW} is open as far as we know.
+
+\emph{Partial information for $N=4$.} Both programs also check a further certificate
+file, \path{data/obsf_n4_compact_cover.json}. We describe what it
+contains but do not state it as a theorem, because the derivations of the per-box bounds
+are implemented in the programs and not written out in this note.
+\begin{itemize}
+\item If some $h_m\ge4096$ then one of five quadratics $\tfrac\mu2x^2$,
+  $\mu\in\{1,\tfrac23,\tfrac12,\tfrac25,\tfrac13\}$, gives a rate at least $\tfrac1{10}>C_4$.
+  This is proved in Lean (\path{exterior_4096_excluded}).
+\item The cube $[0,4096]^4$ is partitioned into $5679+2230$ dyadic boxes. On each of the
+  $5679$ boxes a one-dimensional quadratic or Huber-type function gives a rate of at least
+  $\tfrac{155851}{5000000}=0.0311702>C_4$ for every $h$ in the box.
+\item The remaining $2230$ boxes have side $\tfrac18$ and total volume
+  $\tfrac{1115}{2048}\approx0.544$. They surround $h_A$ and $h_B$. Nothing is certified on
+  them except inside the two balls of Theorem~\ref{thm:local}.
+\end{itemize}
+So, granting those checks, a nonnegative schedule with $N=4$ and worst-case rate at most $C_4$
+other than $h_A,h_B$ would have to lie in these $2230$ boxes and outside the two balls of
+radius $\tfrac1{512}$. Closing this region is open. We have no such cover for $N=3$ or $N=5$.
+
+\emph{Other open points.} Whether $h_A$ fails to be a local minimiser of $\Phi_4^{(1)}$
+(Section~\ref{sec:1d}); the smallest $d$ for which Theorem~\ref{thm:local} holds; local
+certificates for larger $N$.
+
+\section{What is and is not machine-checked}\label{sec:mc}
+
+\subsection*{Checked in Lean 4}
+The Lean development (Lean~4.34.1 with Mathlib; no \texttt{sorry}, no
+\path{native_decide}; axioms \texttt{propext}, \texttt{Classical.choice},
+\texttt{Quot.sound} only) proves:
+\begin{itemize}
+\item Lemma~\ref{lem:dual} for functions on $\R^d$ with $d$ a natural number
+  (\path{pep_rank1_upper_bound}), and the soundness of a Boolean certificate checker
+  (\path{obsf_upper_bound_of_certBool});
+\item that the six certificates pass the checker, by kernel evaluation
+  (\path{cert_N1_valid}, \dots, \path{cert_N5_valid});
+\item the upper bounds $f(x_N)-f(x_\st)\le C_N\norm{x_0-x_\st}^2$ for the six schedules
+  (theorems \path{obsf_n1_upper_bound}, \path{obsf_n2_upper_bound},
+  \path{obsf_n3_upper_bound}, \path{obsf_n4_twin_upper_bounds},
+  \path{obsf_n5_upper_bound}), for any real root $\theta_N$ of $P_N$ in the stated
+  interval, and the existence of such roots for $N=4,5$;
+\item the midpoint statement of Remark~\ref{rem:mid} and the exterior statement of
+  Section~\ref{sec:open}.
+\end{itemize}
+Limits of the Lean part: the statements are for finite dimension $d$, not for a general
+Hilbert space. ``Smooth convex'' is encoded as a pair $(f,g)$ satisfying
+inequality~\eqref{eq:interp} for all pairs of points, with $g(x_\st)=0$; that the gradient
+of every $f\in\cF_1(\R^d)$ satisfies this inequality is the ``only if'' part of the
+interpolation theorem, which is cited and not formalised. Two module docstrings in the Lean
+sources mention theorem names that do not exist (\path{pep_primal_witness_lower_bound},
+\path{exterior_Q4_bound}); the list above, which is the list audited in the build log, is
+the correct one.
+
+\subsection*{Checked by the two programs only}
+The lower bound in Theorem~\ref{thm:rates} (the identity $C_N=\tfrac12\prod(h_k-1)^2$); all
+of Theorem~\ref{thm:local}, that is, the $32$ cone certificates; the computations of
+Section~\ref{sec:1d}; and the box cover of Section~\ref{sec:open}. The programs also re-check
+the six dual certificates. One program is in Python and uses only the standard library
+(\texttt{fractions}); the other is in C++20 with its own big-integer and number-field
+arithmetic. Neither uses floating point. They share no code, and each includes tamper tests
+in which modified certificates must be rejected. They are not independent in a stronger
+sense: they were written in the same project, read the same certificate files, and
+implement the same mathematical model (the same matrices $M_{ij}$ and the same conditions).
+A modelling error common to both would not be detected by running them.
+
+\subsection*{Not machine-checked}
+The interpolation theorem (cited from~\cite{THG}); Proposition~\ref{prop:cone} and the
+covering of the punctured ball by the cones, which are proved above by hand; and the identification with the schedules
+of~\cite{GSW} in Remark~\ref{rem:gsw}.
+
+\section{Reproducibility}\label{sec:repro}
+
+The package archived with this note contains:
+\begin{itemize}
+\item \path{data/}: four JSON certificate files (dual certificates; cone certificates;
+  the $N=4$ one-dimensional computation and midpoint; the $N=4$ box cover). All numbers are
+  integers or pairs of integers.
+\item \path{verify/verify_obsf_py.py} and \path{verify/verify_obsf_cpp.cpp}: the two
+  programs. \path{verify/run_verify.sh} runs both; it needs only Python~3 and a C++20
+  compiler. From the package folder:
+  \begin{center}\texttt{bash verify/run\_verify.sh}\end{center}
+  The run takes about two and a half minutes on a laptop, almost all of it in the Python
+  program. The Lean step is run only if Lean and Mathlib are already available, and is
+  skipped with a message otherwise.
+\item \path{lean/}: the Lean sources, with the toolchain and Mathlib revision pinned
+  (\texttt{lean-toolchain}, \texttt{lake-manifest.json}).
+\item \path{logs/}: the output of a run of \path{run_verify.sh} and the output of a Lean
+  build with the axiom audit.
+\end{itemize}
+The search code that produced the certificates is not needed to check them and is not
+included.
+
+\subsection*{Use of AI assistance}
+The certificates, the programs, the Lean development and the draft of this note were
+produced with substantial AI assistance. Correctness rests on the arguments above, on the
+cited interpolation theorem and on the exact checks, not on the way the certificates were
+found.
+
+\begin{thebibliography}{9}
+
+\bibitem{AP}
+J.~M.~Altschuler and P.~A.~Parrilo, \emph{Acceleration by stepsize hedging II: Silver
+stepsize schedule for smooth convex optimization}, Math.\ Program.\ (2024),
+doi:10.1007/s10107-024-02164-2; arXiv:2309.16530.
+
+\bibitem{BnB}
+S.~Das~Gupta, B.~P.~G.~Van~Parys and E.~K.~Ryu, \emph{Branch-and-bound performance
+estimation programming: a unified methodology for constructing optimal optimization
+methods}, Math.\ Program.\ Ser.~A; arXiv:2203.07305.
+
+\bibitem{DT}
+Y.~Drori and M.~Teboulle, \emph{Performance of first-order methods for smooth convex
+minimization: a novel approach}, Math.\ Program.\ \textbf{145} (2014), 451--482;
+arXiv:1206.3209.
+
+\bibitem{GS}
+B.~Grimmer and Q.~Shen, \emph{Exact theory and optimal stepsizes for stochastic gradient
+descent in smooth convex minimization}, arXiv:2610.42048 (2026).
+
+\bibitem{GSW}
+B.~Grimmer, K.~Shu and A.~L.~Wang, \emph{Composing optimized stepsize schedules for
+gradient descent}, arXiv:2410.16249 (2024; v2, 2025); journal version
+doi:10.1287/moor.2024.0764.
+
+\bibitem{THG}
+A.~B.~Taylor, J.~M.~Hendrickx and F.~Glineur, \emph{Smooth strongly convex interpolation
+and exact worst-case performance of first-order methods}, Math.\ Program.\ \textbf{161}
+(2017), 307--345, doi:10.1007/s10107-016-1009-3; arXiv:1502.05666.
+
+\bibitem{TV}
+M.~Teboulle and Y.~Vaisbourd, \emph{An elementary approach to tight worst case complexity
+analysis of gradient based methods}, Math.\ Program.\ \textbf{201} (2023), 63--96,
+doi:10.1007/s10107-022-01899-0.
+
+\bibitem{YL}
+Y.~Ye and K.~Liu, \emph{Silver rate is (almost) optimal for gradient descent},
+arXiv:2609.09152 (2026).
+
+\bibitem{Zhang}
+L.~Zhang, \emph{The Grimmer--Shu--Wang certificate and the Drori--Teboulle minimax
+constant-stepsize bound for $N\ge3$}, arXiv:2605.11421 (2026).
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,237 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,amsmath}
+\usepackage[margin=1.0in]{geometry}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\M}{\mathcal{M}}
+
+\title[Rank of the algebras $A_{d,n}$ and of $W^{\boxtimes n}$]{Tensor rank of the algebras $\mathbb{F}[x_1,\dots,x_n]/(x_1^d,\dots,x_n^d)$ and of Kronecker powers of the W-state}
+\author{Aditya Reddy Pullagurla}
+\address{Independent Researcher}
+\email{aditya@outlook.com.au}
+\date{\today}
+
+\begin{document}
+
+\begin{abstract}
+Let $A_{d,n}=\F[x_1,\dots,x_n]/(x_1^d,\dots,x_n^d)$; its multiplication tensor for
+$d=2$ is the $n$-th Kronecker power $W^{\boxtimes n}$ of the W-state tensor. We give new
+lower and upper bounds for the tensor rank of these tensors. On the lower side, a
+refinement of Bl\"aser's substitution bound, combined with the Clements--Lindstr\"om
+theorem, improves most entries of Zuiddam's table of lower bounds, over every field;
+for example $R(A_{3,3})\ge60$, $R(A_{4,2})\ge34$ and $R(W^{\boxtimes4})\ge34$. On the
+upper side we give explicit decompositions showing $R(W^{\boxtimes4})\le43$ over $\mathbb{R}$
+(the previous bound was $48$), and $R(A_{3,2})\le21$, $R(A_{4,2})\le47$, $R(A_{3,3})\le102$
+over $\Q$ (previously $25$, $49$, $125$). All decompositions are checked in exact
+arithmetic.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+For a finite-dimensional algebra $A$ over a field $\F$, $R_\F(A)$ denotes the tensor rank
+of its multiplication map $A\times A\to A$. We study
+\[
+A_{d,n}=\F[x_1,\dots,x_n]/(x_1^d,\dots,x_n^d)=A_{d,1}^{\otimes n}.
+\]
+For $d=2$, the multiplication tensor of $A_{2,1}=\F[x]/(x^2)$ is the W-state tensor
+$W=e_0e_0e_1+e_0e_1e_0+e_1e_0e_0$ (after identifying the output with its dual), so the
+multiplication tensor of $A_{2,n}$ is the Kronecker power $W^{\boxtimes n}$. Chen,
+Chitambar, Duan, Ji and Winter \cite{CCDJW} showed $R(W^{\boxtimes2})=7$ and
+$R(W^{\boxtimes3})\le16$; Zuiddam \cite{Z} proved $R(W^{\boxtimes3})=16$ and tabulated
+lower bounds for $R(A_{d,n})$ obtained from Bl\"aser's method \cite{B}. Since
+$R(\F[x]/(x^d))=2d-1$ over large fields, $R(A_{d,n})\le(2d-1)^n$, and submultiplicativity
+gives $R(W^{\boxtimes4})\le 3\cdot16=48$, which also follows from the recent general
+bound of Canino, Casarotti and Santarsiero \cite{CCS}.
+
+\begin{theorem}[upper bounds]\label{thm:ub}
+\[
+R_{\mathbb{R}}(W^{\boxtimes4})\le43,\qquad R_\Q(A_{3,2})\le21,\qquad R_\Q(A_{4,2})\le47,\qquad
+R_\Q(A_{3,3})\le102 .
+\]
+The first decomposition is defined over $\Q(\sqrt{1213})$, the others over $\Q$.
+\end{theorem}
+
+The previous upper bounds were $48$, $25=5^2$, $49=7^2$ and $125=5^3$. Together with the
+lower bounds below, $R(W^{\boxtimes4})\in[34,43]$, $R(A_{3,2})\in[18,21]$,
+$R(A_{4,2})\in[34,47]$ and $R(A_{3,3})\in[60,102]$ over the reals.
+
+\begin{theorem}[lower bounds]\label{thm:lb}
+Over every field, the lower bounds in Table~\ref{tab:lb} hold. In particular
+$R(A_{3,3})\ge60$, $R(A_{4,2})\ge34$, and $R(W^{\boxtimes n})\ge 16,34,71,148$ for
+$n=3,4,5,6$.
+\end{theorem}
+
+For $n=3$ the value $16$ is Zuiddam's theorem \cite[Thm.~12]{Z}, which was proved over
+$\mathbb{C}$; our argument gives it over every field.
+
+\section{Lower bounds}
+
+Let $A=\bigoplus_{k=0}^DA_k$ be a \emph{standard graded} algebra: commutative and
+associative with unit, $A_0=\F$, and $A_aA_b=A_{a+b}$ for all $a,b$. Write
+$N=\bigoplus_{k\ge1}A_k$, so $N^m=\bigoplus_{k\ge m}A_k$, and let
+$\mu_{a,b}\colon A_a\times A_b\to A_{a+b}$ be the graded piece of the multiplication.
+
+\begin{theorem}\label{thm:peel}
+For all $a,b\ge0$ with $a+b\le D$,
+\[
+R(A)\ \ge\ \dim N^{a+1}+\dim N^{b+1}+\dim A/N^{a+b}+R(\mu_{a,b}).
+\]
+\end{theorem}
+
+With $R(\mu_{a,b})$ replaced by $\dim A_{a+b}$ (the trivial bound), this is Bl\"aser's
+bound \cite[Thm.~7.4]{B} in the asymmetric form.
+
+\begin{proof}
+Let $xy=\sum_{\rho=1}^ru_\rho(x)v_\rho(y)w_\rho$ be a decomposition with $r=R(A)$.
+
+\emph{(1)} Since $x=x\cdot1$ for $x\in N^{a+1}$, the forms $u_\rho$ span
+$(N^{a+1})^*$; choose $I_1$ with $\{u_\rho|_{N^{a+1}}\}_{\rho\in I_1}$ a basis.
+
+\emph{(2)} There is $n_1\in N^{a+1}$ with $u_\rho(1+n_1)=0$ for $\rho\in I_1$, and $1+n_1$
+is a unit. For $y\in N^{b+1}$, $(1+n_1)y=\sum_{\rho\notin I_1}u_\rho(1+n_1)v_\rho(y)w_\rho$,
+so the $v_\rho$ with $\rho\notin I_1$ span $(N^{b+1})^*$; choose $I_2$ disjoint from $I_1$
+with $\{v_\rho|_{N^{b+1}}\}_{\rho\in I_2}$ a basis.
+
+\emph{(3)} Let $V_1=\bigcap_{I_1}\ker u_\rho$ and $V_2=\bigcap_{I_2}\ker v_\rho$; then
+$A=V_1\oplus N^{a+1}=V_2\oplus N^{b+1}$. With $S_1=\bigoplus_{j\le a}A_j$ and
+$S_2=\bigoplus_{j\le b}A_j$, write the inverse projections $S_i\to V_i$ as
+$s\mapsto s+\phi_1(s)$ and $t\mapsto t+\phi_2(t)$ with $\phi_1(s)\in N^{a+1}$ and
+$\phi_2(t)\in N^{b+1}$. The bilinear map
+\[
+\Phi\colon S_1\times S_2\to A/N^{a+b+1},\qquad \Phi(s,t)=(s+\phi_1(s))(t+\phi_2(t))\bmod N^{a+b+1}
+\]
+has rank at most $r-|I_1|-|I_2|=r-\dim N^{a+1}-\dim N^{b+1}$, because the terms in
+$I_1\cup I_2$ vanish on $V_1\times V_2$.
+
+\emph{(4)} For $s\in A_u$, $t\in A_v$ with $u\le a$, $v\le b$, $u+v=k$, we have
+$\Phi(s,t)\equiv st\pmod{N^{k+1}}$, and $A_uA_v=A_k$. By downward induction on $k$, $\Phi$
+is onto $A/N^{a+b+1}$, so its output slices are linearly independent.
+
+\emph{(5)} On $A_a\times A_b$ we get $\Phi(s,t)=st\in A_{a+b}$, so the
+$\dim A/N^{a+b}$ output slices belonging to degrees $<a+b$ vanish there. Removing them by
+the substitution method costs at least one each and changes the remaining slices only by
+combinations of the removed ones; restricted to $A_a\times A_b$ what remains is exactly
+$\mu_{a,b}$. Hence $R(\Phi)\ge\dim A/N^{a+b}+R(\mu_{a,b})$.
+\end{proof}
+
+Now let $A=A_{d,n}$, and let $\M_s\subset\{0,\dots,d-1\}^n$ be the exponent vectors of degree
+$s$, $h_s=|\M_s|$. Order vectors componentwise ($I\le K$). For $x+y\le n(d-1)$ and
+$1\le k\le h_{x+y}$ put
+\[
+U(x,y;k)=\min_{\mathcal F\subseteq\M_{x+y},\,|\mathcal F|=k}\Bigl|\{I\in\M_x:\ I\le K\text{ for some }K\in\mathcal F\}\Bigr|.
+\]
+By the Clements--Lindstr\"om theorem \cite{CL} (Kruskal--Katona for $d=2$) the minimum is
+attained by an initial segment in colexicographic order, so $U$ is easy to compute.
+
+\begin{theorem}\label{thm:mu}
+Let $a+b+c=n(d-1)$. For every permutation $(x,y,z)$ of $(a,b,c)$ and every
+$1\le k\le h_z$,
+\[
+R(\mu_{a,b})\ \ge\ h_z-k+U(x,y;k).
+\]
+\end{theorem}
+
+\begin{proof}
+Replacing $K\in\M_{a+b}$ by $(d-1)\mathbf 1-K\in\M_c$ identifies $\mu_{a,b}$ with the tensor
+$\sum_{I+J+K'=(d-1)\mathbf1}e_I\otimes e_J\otimes e_{K'}$ over $\M_a\times\M_b\times\M_c$,
+which is symmetric in the three modes; so it suffices to take $(x,y,z)=(a,b,c)$, with the
+slices $M_K$ ($K\in\M_{a+b}$, $(M_K)_{I,J}=1$ iff $I+J=K$). Removing $h_z-k$ slices by
+substitution leaves a tensor whose slices span some $k$-dimensional space of combinations
+$\sum_K\lambda_KM_K$; we show every such space has rank at least $U(a,b;k)$.
+
+Bring the $k$ coefficient vectors into reduced row echelon form with respect to
+decreasing lexicographic order, with pivots $K_1\succ\dots\succ K_k$. Let
+$\mathcal R=\{I\in\M_a: I\le K_r\text{ for some }r\}$, so $|\mathcal R|\ge U(a,b;k)$. We claim
+the rows indexed by $\mathcal R$ of the flattening are linearly independent. Suppose
+$\sum_{I\in\mathcal R}\alpha_I\,\mathrm{row}_I=0$ in every slice, with $\alpha\ne0$; let $I^*$
+be the lexicographically smallest $I$ with $\alpha_I\ne0$, choose $r$ with $I^*\le K_r$, and
+let $J^*=K_r-I^*$. In slice $r$, column $J^*$, the entry of row $I^*$ is the pivot
+coefficient $1$. For any other $I'$ with $\alpha_{I'}\ne0$ we have $I'\succ I^*$, so
+$I'+J^*=K_r+(I'-I^*)$ is either not an exponent vector or lexicographically larger than
+$K_r$; in both cases the entry is $0$ by the echelon form. So $\alpha_{I^*}=0$, a
+contradiction. Hence the rank is at least $|\mathcal R|$.
+\end{proof}
+
+Theorems~\ref{thm:peel} and~\ref{thm:mu}, maximized over $(a,b,c)$, $(x,y,z)$ and $k$, give
+Table~\ref{tab:lb}. For example, for $W^{\boxtimes3}=A_{2,3}$ take $a=b=c=1$, $k=1$:
+$4+4+4+(3-1+2)=16$.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{c|ccccc}
+\toprule
+$n\backslash d$ & $2$ & $3$ & $4$ & $5$ & $6$\\
+\midrule
+$2$ & $7$ & $18$ & $33\to\mathbf{34}$ & $53\to\mathbf{54}$ & $78\to\mathbf{79}$\\
+$3$ & $15\to\mathbf{16}$ & $57\to\mathbf{60}$ & $142\to\mathbf{147}$ & $285\to\mathbf{293}$ & $501\to\mathbf{512}$\\
+$4$ & $33\to\mathbf{34}$ & $182\to\mathbf{189}$ & $601\to\mathbf{617}$ & $1509\to\mathbf{1531}$ & $3166\to\mathbf{3216}$\\
+$5$ & $68\to\mathbf{71}$ & $576\to\mathbf{586}$ & $2507\to\mathbf{2559}$ & $7824\to\mathbf{7948}$ & ---\\
+$6$ & $141\to\mathbf{148}$ & $1773\to\mathbf{1822}$ & --- & --- & ---\\
+\bottomrule
+\end{tabular}
+\caption{Lower bounds for $R(A_{d,n})$ over every field: Zuiddam's value \cite[Table~1]{Z}
+$\to$ the bound of Theorems~\ref{thm:peel} and~\ref{thm:mu} (bold where it improves).
+Column $d=2$ is $R(W^{\boxtimes n})$. For $n=1$ and $(n,d)\in\{(2,2),(2,3)\}$ the old values
+are not improved. Entries marked --- were not recomputed independently and are omitted.}
+\label{tab:lb}
+\end{table}
+
+\begin{remark}
+For $k\ge4$, Chen et al.\ \cite{CCDJW} show $R(W_k^{\boxtimes n})\ge R(W_3^{\boxtimes n})+(k-3)(2^n-1)$
+over $\mathbb{C}$, so the $d=2$ column also improves the corresponding entries of
+\cite[Table~2]{Z} over $\mathbb{C}$.
+\end{remark}
+
+\section{Upper bounds}
+
+Each bound in Theorem~\ref{thm:ub} is given by an explicit list of rank-one terms
+$(\alpha_\rho,\beta_\rho,\gamma_\rho)$ with
+$\sum_\rho\alpha_\rho(x)\beta_\rho(y)\gamma_\rho=xy$ in the monomial basis. The
+decompositions were found by numerical and finite-field search and then lifted to exact
+coefficients: over $\Q$ for $A_{3,2}$, $A_{4,2}$, $A_{3,3}$, and over $\Q(\sqrt{1213})$ for $W^{\boxtimes4}$, where $359$ coefficients
+have a nonzero $\sqrt{1213}$ part. The accompanying verifier rebuilds each multiplication
+tensor from the definition $T_{I,J,K}=1$ iff $I+J=K$ and checks every entry of the
+expanded sum exactly, implementing arithmetic in $\Q(\sqrt{1213})$ itself.
+
+\begin{remark}
+The search also produced decompositions with all coefficients in $\{-1,0,1\}$, valid over
+every commutative ring: $R(A_{3,2})\le24$, $R(A_{4,2})\le63$ and $R(A_{3,3})\le117$ over
+$\mathbb{Z}$. Over $\Q$ these are weaker than Theorem~\ref{thm:ub}; we include them because
+over $\mathbb{Z}$ the obvious bounds are $25$, $64$ and $125$.
+\end{remark}
+
+\subsection*{Use of AI}
+The search, the certificates and the code were produced with substantial help from AI
+assistants. The author directed the work, checked the arguments, and takes full
+responsibility for the paper. The upper bounds rest only on the exact certificates.
+
+\begin{thebibliography}{9}
+\bibitem{B} M.~Bl\"aser,
+\emph{Lower bounds for the bilinear complexity of associative algebras},
+Comput. Complexity \textbf{9} (2000), 73--112.
+\bibitem{CCS} S.~Canino, A.~Casarotti, P.~Santarsiero,
+\emph{A new bound on the rank of tensor product of W-states}, arXiv:2512.05828 (2025).
+\bibitem{CCDJW} L.~Chen, E.~Chitambar, R.~Duan, Z.~Ji, A.~Winter,
+\emph{Tensor rank and stochastic entanglement catalysis for multipartite pure states},
+Phys. Rev. Lett. \textbf{105} (2010), 200501; arXiv:1003.3059.
+\bibitem{CL} G.~F.~Clements, B.~Lindstr\"om,
+\emph{A generalization of a combinatorial theorem of Macaulay},
+J. Combin. Theory \textbf{7} (1969), 230--238.
+\bibitem{Z} J.~Zuiddam,
+\emph{A note on the gap between rank and border rank}, Linear Algebra Appl. \textbf{525}
+(2017); arXiv:1504.05597.
+\end{thebibliography}
+
+\end{document}

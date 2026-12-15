@@ -1,0 +1,1430 @@
+==============================================================================
+CLEAN-ROOM EXACT PYTHON VERIFICATION LOG (verify_py/verify_hkz.py)
+Date (UTC): 2026-12-03T19:31:09Z
+Python:     Python 3.9.6
+Platform:   Darwin 27.2.0 arm64
+==============================================================================
+
+--- SECTION 0: AST ZERO-FLOAT / STDLIB-ONLY AUDIT & SHA-256 CHECKSUMS ---
+IMPORTS: ['__future__:annotations', 'fractions:Fraction', 'math:isqrt', 'json', 'pathlib:Path', 'sys']
+FLOAT_LITERALS: []
+FORBIDDEN_CALLS: []
+AST AUDIT: PASS (0 floats, 0 sqrt, stdlib only)
+94f73b0fc0e0f2e8e88d405fa58779c3604938c4743a474787b6be6bbc67b387  verify_py/verify_hkz.py
+36c2ea68d8af4bfc05ca59c731b52c7a9689cee70dad3a174920fa38e56dcc23  theory/witness_d5_exact.json
+bbbf6d913bbea8e213ef5ea8ba424a4244c7ef4bee7f07e0b0be495db7bcd93a  theory/controls_and_tampers.json
+5dcfa5f5ffdb08cd9b611e3dec51661ce3cc1c6f279c66ab5d5429c631e6326a  theory/family_d6_d8_witnesses.json
+1c34ec16249c423106909ab68a1ec768ecc41f140e81320ea1bd093ff99c47ec  theory/family_a_n4_to_n12.json
+
+--- SECTION 1: BUILT-IN POSITIVE & TAMPER SELF-TEST (--self-test) ---
+==============================================================================
+WITNESS: builtin_D2_exact  |  dim=2  |  VERDICT: PASS (EXACT HKZ VERIFIED)
+==============================================================================
+r  = [1, 3/4]
+mu = {mu[2,1]=-1/2}
+Delta(B) [exact]       = 4/3 (~1.333333333333333)
+Claimed Delta          = 4/3 (~1.333333333333333) [MATCH]
+det(G) == prod(r)      = 3/4 [EXACT CROSS-CHECK OK]
+G diag (||b_i||^2)     = [1, 1]
+Delta factors (i>=2)   = [4/3]
+Baseline comparisons:
+  Delta == D2_exact             (4/3 (~1.3333333333)) | diff = 0 (= 0)
+Search totals (primary Q_k <= r_k): nodes=5, leaves=10, violations=0, nontrivial_tight_pairs=2
+  Level k=1: r_1=1 | root|x_n|<=1 | max|x|=[1, 1] | nodes=4 | leaves=7 | viol=0 | tight_nontriv_pairs=2 | min_all_ratio=1
+    tight nontrivial: +/-(0, 1), +/-(1, 1)
+    min nontrivial Q_1/r_1 = 1 (= 1) (slack = 0, vec = +/-(-1, -1))
+  Level k=2: r_2=3/4 | root|x_n|<=1 | max|x|=[1] | nodes=1 | leaves=3 | viol=0 | tight_nontriv_pairs=0 | min_all_ratio=1
+    min nontrivial Q_2/r_2 = 4 (= 4) (slack = 9/4, vec = +/-(2,))
+
+==============================================================================
+WITNESS: builtin_D3_exact  |  dim=3  |  VERDICT: PASS (EXACT HKZ VERIFIED)
+==============================================================================
+r  = [1, 1, 3/4]
+mu = {mu[2,1]=-1/2, mu[3,1]=1/2, mu[3,2]=1/2}
+Delta(B) [exact]       = 25/12 (~2.083333333333333)
+Claimed Delta          = 25/12 (~2.083333333333333) [MATCH]
+det(G) == prod(r)      = 3/4 [EXACT CROSS-CHECK OK]
+G diag (||b_i||^2)     = [1, 5/4, 5/4]
+Delta factors (i>=2)   = [5/4, 5/3]
+Baseline comparisons:
+  Delta  > gamma_3^3            (2 (= 2)) | diff = 1/12 (~0.0833333333)
+  Delta == D3_exact             (25/12 (~2.0833333333)) | diff = 0 (= 0)
+Search totals (primary Q_k <= r_k): nodes=16, leaves=15, violations=0, nontrivial_tight_pairs=3
+  Level k=1: r_1=1 | root|x_n|<=1 | max|x|=[1, 1, 1] | nodes=11 | leaves=5 | viol=0 | tight_nontriv_pairs=1 | min_all_ratio=1
+    tight nontrivial: +/-(1, 1, -1)
+    min nontrivial Q_1/r_1 = 1 (= 1) (slack = 0, vec = +/-(1, 1, -1))
+  Level k=2: r_2=1 | root|x_n|<=1 | max|x|=[1, 1] | nodes=4 | leaves=7 | viol=0 | tight_nontriv_pairs=2 | min_all_ratio=1
+    tight nontrivial: +/-(0, 1), +/-(1, -1)
+    min nontrivial Q_2/r_2 = 1 (= 1) (slack = 0, vec = +/-(0, -1))
+  Level k=3: r_3=3/4 | root|x_n|<=1 | max|x|=[1] | nodes=1 | leaves=3 | viol=0 | tight_nontriv_pairs=0 | min_all_ratio=1
+    min nontrivial Q_3/r_3 = 4 (= 4) (slack = 9/4, vec = +/-(2,))
+
+==============================================================================
+WITNESS: builtin_D4_li_exact  |  dim=4  |  VERDICT: PASS (EXACT HKZ VERIFIED)
+==============================================================================
+r  = [20, 16, 16, 12]
+mu = {mu[2,1]=-1/2, mu[3,1]=1/2, mu[3,2]=-1/2, mu[4,1]=-1/2, mu[4,2]=1/2, mu[4,3]=1/2}
+Delta(B) [exact]       = 4375/1024 (= 4.2724609375)
+Claimed Delta          = 4375/1024 (= 4.2724609375) [MATCH]
+det(G) == prod(r)      = 61440 [EXACT CROSS-CHECK OK]
+G diag (||b_i||^2)     = [20, 21, 25, 25]
+Delta factors (i>=2)   = [21/16, 25/16, 25/12]
+Baseline comparisons:
+  Delta  > gamma_4^4            (4 (= 4)) | diff = 279/1024 (= 0.2724609375)
+  Delta == D4_li_exact          (4375/1024 (= 4.2724609375)) | diff = 0 (= 0)
+Search totals (primary Q_k <= r_k): nodes=40, leaves=22, violations=0, nontrivial_tight_pairs=5
+  Level k=1: r_1=20 | root|x_n|<=1 | max|x|=[1, 1, 1, 1] | nodes=24 | leaves=7 | viol=0 | tight_nontriv_pairs=2 | min_all_ratio=1
+    tight nontrivial: +/-(0, 1, 0, -1), +/-(0, 1, 1, 0)
+    min nontrivial Q_1/r_1 = 1 (= 1) (slack = 0, vec = +/-(0, 1, 0, -1))
+  Level k=2: r_2=16 | root|x_n|<=1 | max|x|=[1, 1, 1] | nodes=11 | leaves=5 | viol=0 | tight_nontriv_pairs=1 | min_all_ratio=1
+    tight nontrivial: +/-(1, 1, -1)
+    min nontrivial Q_2/r_2 = 1 (= 1) (slack = 0, vec = +/-(1, 1, -1))
+  Level k=3: r_3=16 | root|x_n|<=1 | max|x|=[1, 1] | nodes=4 | leaves=7 | viol=0 | tight_nontriv_pairs=2 | min_all_ratio=1
+    tight nontrivial: +/-(0, 1), +/-(1, -1)
+    min nontrivial Q_3/r_3 = 1 (= 1) (slack = 0, vec = +/-(0, -1))
+  Level k=4: r_4=12 | root|x_n|<=1 | max|x|=[1] | nodes=1 | leaves=3 | viol=0 | tight_nontriv_pairs=0 | min_all_ratio=1
+    min nontrivial Q_4/r_4 = 4 (= 4) (slack = 36, vec = +/-(2,))
+
+==============================================================================
+WITNESS: builtin_D5_star_exact  |  dim=5  |  VERDICT: PASS (EXACT HKZ VERIFIED)
+==============================================================================
+r  = [1, 1, 3/4, 2/3, 1/2]
+mu = {mu[2,1]=1/2, mu[3,1]=1/2, mu[3,2]=1/2, mu[4,1]=1/2, mu[4,2]=1/2, mu[4,3]=-1/3, mu[5,1]=1/2, mu[5,2]=1/2, mu[5,3]=-1/3, mu[5,4]=-1/2}
+Delta(B) [exact]       = 625/64 (= 9.765625)
+Claimed Delta          = 625/64 (= 9.765625) [MATCH]
+det(G) == prod(r)      = 1/4 [EXACT CROSS-CHECK OK]
+G diag (||b_i||^2)     = [1, 5/4, 5/4, 5/4, 5/4]
+Delta factors (i>=2)   = [5/4, 5/3, 15/8, 5/2]
+Baseline comparisons:
+  Delta  > Li_Prop3.4_F5(4)     (105/16 (= 6.5625)) | diff = 205/64 (= 3.203125)
+  Delta  > D5_root_gamma5^5     (8 (= 8)) | diff = 113/64 (= 1.765625)
+  Delta == D5_star_HKZ          (625/64 (= 9.765625)) | diff = 0 (= 0)
+  Delta  < Porter2024_upper     (78175/5184 (~15.0800540123)) | diff = -13775/2592 (~-5.3144290123)
+Search totals (primary Q_k <= r_k): nodes=93, leaves=55, violations=0, nontrivial_tight_pairs=20
+  Level k=1: r_1=1 | root|x_n|<=1 | max|x|=[1, 2, 1, 1, 1] | nodes=51 | leaves=11 | viol=0 | tight_nontriv_pairs=4 | min_all_ratio=1
+    tight nontrivial: +/-(0, 1, -1, 0, 0), +/-(0, 1, 0, -1, 0), +/-(0, 1, 0, 0, -1), +/-(1, 1, -1, -1, -1)
+    min nontrivial Q_1/r_1 = 1 (= 1) (slack = 0, vec = +/-(1, 1, -1, -1, -1))
+  Level k=2: r_2=1 | root|x_n|<=1 | max|x|=[2, 1, 1, 1] | nodes=26 | leaves=25 | viol=0 | tight_nontriv_pairs=11 | min_all_ratio=1
+    tight nontrivial: +/-(0, 0, 0, 1), +/-(0, 0, 1, 0), +/-(0, 1, 0, 0), +/-(1, -1, -1, -1), +/-(1, -1, -1, 0), +/-(1, -1, 0, -1), +/-(1, -1, 0, 0), +/-(1, 0, -1, -1), +/-(1, 0, -1, 0), +/-(1, 0, 0, -1), +/-(2, -1, -1, -1)
+    min nontrivial Q_2/r_2 = 1 (= 1) (slack = 0, vec = +/-(1, -1, -1, -1))
+  Level k=3: r_3=3/4 | root|x_n|<=1 | max|x|=[1, 1, 1] | nodes=11 | leaves=9 | viol=0 | tight_nontriv_pairs=3 | min_all_ratio=1
+    tight nontrivial: +/-(0, 0, 1), +/-(0, 1, 0), +/-(1, 1, 1)
+    min nontrivial Q_3/r_3 = 1 (= 1) (slack = 0, vec = +/-(-1, -1, -1))
+  Level k=4: r_4=2/3 | root|x_n|<=1 | max|x|=[1, 1] | nodes=4 | leaves=7 | viol=0 | tight_nontriv_pairs=2 | min_all_ratio=1
+    tight nontrivial: +/-(0, 1), +/-(1, 1)
+    min nontrivial Q_4/r_4 = 1 (= 1) (slack = 0, vec = +/-(-1, -1))
+  Level k=5: r_5=1/2 | root|x_n|<=1 | max|x|=[1] | nodes=1 | leaves=3 | viol=0 | tight_nontriv_pairs=0 | min_all_ratio=1
+    min nontrivial Q_5/r_5 = 4 (= 4) (slack = 3/2, vec = +/-(2,))
+
+==============================================================================
+WITNESS: builtin_D4_tamper_r4_minus_1e12  |  dim=4  |  VERDICT: FAIL (NOT HKZ)
+==============================================================================
+r  = [20, 16, 16, 11999999999999/1000000000000]
+mu = {mu[2,1]=-1/2, mu[3,1]=1/2, mu[3,2]=-1/2, mu[4,1]=-1/2, mu[4,2]=1/2, mu[4,3]=1/2}
+Delta(B) [exact]       = 13124999999999475/3071999999999744 (~4.272460937500185)
+det(G) == prod(r)      = 11999999999999/195312500 [EXACT CROSS-CHECK OK]
+G diag (||b_i||^2)     = [20, 21, 25, 24999999999999/1000000000000]
+Delta factors (i>=2)   = [21/16, 25/16, 24999999999999/11999999999999]
+Baseline comparisons:
+  Delta  > gamma_4^4            (4 (= 4)) | diff = 837000000000499/3071999999999744 (~0.2724609375)
+  Delta  > D4_li_exact          (4375/1024 (= 4.2724609375)) | diff = 2275/12287999999998976 (~0.0000000000)
+Search totals (primary Q_k <= r_k): nodes=40, leaves=22, violations=8, nontrivial_tight_pairs=1
+  Level k=1: r_1=20 | root|x_n|<=1 | max|x|=[1, 1, 1, 1] | nodes=24 | leaves=7 | viol=2 | tight_nontriv_pairs=1 | min_all_ratio=19999999999999/20000000000000
+    tight nontrivial: +/-(0, 1, 1, 0)
+    VIOLATION x=(0, 1, 0, -1): Q_1(x)=19999999999999/1000000000000 < r_1=20 (diff=-1/1000000000000, ratio=19999999999999/20000000000000 (~0.999999999999))
+    VIOLATION x=(0, -1, 0, 1): Q_1(x)=19999999999999/1000000000000 < r_1=20 (diff=-1/1000000000000, ratio=19999999999999/20000000000000 (~0.999999999999))
+  Level k=2: r_2=16 | root|x_n|<=1 | max|x|=[1, 1, 1] | nodes=11 | leaves=5 | viol=2 | tight_nontriv_pairs=0 | min_all_ratio=15999999999999/16000000000000
+    VIOLATION x=(1, 1, -1): Q_2(x)=15999999999999/1000000000000 < r_2=16 (diff=-1/1000000000000, ratio=15999999999999/16000000000000 (~0.999999999999))
+    VIOLATION x=(-1, -1, 1): Q_2(x)=15999999999999/1000000000000 < r_2=16 (diff=-1/1000000000000, ratio=15999999999999/16000000000000 (~0.999999999999))
+  Level k=3: r_3=16 | root|x_n|<=1 | max|x|=[1, 1] | nodes=4 | leaves=7 | viol=4 | tight_nontriv_pairs=0 | min_all_ratio=15999999999999/16000000000000
+    VIOLATION x=(0, -1): Q_3(x)=15999999999999/1000000000000 < r_3=16 (diff=-1/1000000000000, ratio=15999999999999/16000000000000 (~0.999999999999))
+    VIOLATION x=(1, -1): Q_3(x)=15999999999999/1000000000000 < r_3=16 (diff=-1/1000000000000, ratio=15999999999999/16000000000000 (~0.999999999999))
+    VIOLATION x=(-1, 1): Q_3(x)=15999999999999/1000000000000 < r_3=16 (diff=-1/1000000000000, ratio=15999999999999/16000000000000 (~0.999999999999))
+    VIOLATION x=(0, 1): Q_3(x)=15999999999999/1000000000000 < r_3=16 (diff=-1/1000000000000, ratio=15999999999999/16000000000000 (~0.999999999999))
+  Level k=4: r_4=11999999999999/1000000000000 | root|x_n|<=1 | max|x|=[1] | nodes=1 | leaves=3 | viol=0 | tight_nontriv_pairs=0 | min_all_ratio=1
+    min nontrivial Q_4/r_4 = 4 (= 4) (slack = 35999999999997/1000000000000, vec = +/-(2,))
+FAILURE REASONS:
+  - Projected-SVP violated at level k=1 (0-idx 0): x=(0, 1, 0, -1) gives Q_1(x)=19999999999999/1000000000000 < r_1=20 (diff=-1/1000000000000, ratio=19999999999999/20000000000000)
+  - Projected-SVP violated at level k=2 (0-idx 1): x=(1, 1, -1) gives Q_2(x)=15999999999999/1000000000000 < r_2=16 (diff=-1/1000000000000, ratio=15999999999999/16000000000000)
+  - Projected-SVP violated at level k=3 (0-idx 2): x=(0, -1) gives Q_3(x)=15999999999999/1000000000000 < r_3=16 (diff=-1/1000000000000, ratio=15999999999999/16000000000000)
+
+==============================================================================
+WITNESS: builtin_D4_tamper_mu43_minus_1e12_svp  |  dim=4  |  VERDICT: FAIL (NOT HKZ)
+==============================================================================
+r  = [20, 16, 16, 12]
+mu = {mu[2,1]=-1/2, mu[3,1]=1/2, mu[3,2]=-1/2, mu[4,1]=-1/2, mu[4,2]=1/2, mu[4,3]=499999999999/1000000000000}
+Delta(B) [exact]       = 10937499999993000000000007/2560000000000000000000000 (~4.272460937497265)
+det(G) == prod(r)      = 61440 [EXACT CROSS-CHECK OK]
+G diag (||b_i||^2)     = [20, 21, 25, 1562499999999000000000001/62500000000000000000000]
+Delta factors (i>=2)   = [21/16, 25/16, 1562499999999000000000001/750000000000000000000000]
+Baseline comparisons:
+  Delta  > gamma_4^4            (4 (= 4)) | diff = 697499999993000000000007/2560000000000000000000000 (~0.2724609374)
+  Delta  < D4_li_exact          (4375/1024 (= 4.2724609375)) | diff = -6999999999993/2560000000000000000000000 (~-0.0000000000)
+Search totals (primary Q_k <= r_k): nodes=38, leaves=18, violations=4, nontrivial_tight_pairs=1
+  Level k=1: r_1=20 | root|x_n|<=1 | max|x|=[1, 1, 1, 1] | nodes=24 | leaves=7 | viol=2 | tight_nontriv_pairs=1 | min_all_ratio=1249999999999000000000001/1250000000000000000000000
+    tight nontrivial: +/-(0, 1, 1, 0)
+    VIOLATION x=(0, 1, 0, -1): Q_1(x)=1249999999999000000000001/62500000000000000000000 < r_1=20 (diff=-999999999999/62500000000000000000000, ratio=1249999999999000000000001/1250000000000000000000000 (~0.999999999999))
+    VIOLATION x=(0, -1, 0, 1): Q_1(x)=1249999999999000000000001/62500000000000000000000 < r_1=20 (diff=-999999999999/62500000000000000000000, ratio=1249999999999000000000001/1250000000000000000000000 (~0.999999999999))
+  Level k=2: r_2=16 | root|x_n|<=1 | max|x|=[1, 1, 1] | nodes=9 | leaves=3 | viol=0 | tight_nontriv_pairs=0 | min_all_ratio=1
+    min nontrivial Q_2/r_2 = 1000000000001000000000001/1000000000000000000000000 (~1.000000000001) (slack = 1000000000001/62500000000000000000000, vec = +/-(1, 1, -1))
+  Level k=3: r_3=16 | root|x_n|<=1 | max|x|=[1, 1] | nodes=4 | leaves=5 | viol=2 | tight_nontriv_pairs=0 | min_all_ratio=999999999999000000000001/1000000000000000000000000
+    VIOLATION x=(0, -1): Q_3(x)=999999999999000000000001/62500000000000000000000 < r_3=16 (diff=-999999999999/62500000000000000000000, ratio=999999999999000000000001/1000000000000000000000000 (~0.999999999999))
+    VIOLATION x=(0, 1): Q_3(x)=999999999999000000000001/62500000000000000000000 < r_3=16 (diff=-999999999999/62500000000000000000000, ratio=999999999999000000000001/1000000000000000000000000 (~0.999999999999))
+  Level k=4: r_4=12 | root|x_n|<=1 | max|x|=[1] | nodes=1 | leaves=3 | viol=0 | tight_nontriv_pairs=0 | min_all_ratio=1
+    min nontrivial Q_4/r_4 = 4 (= 4) (slack = 36, vec = +/-(2,))
+FAILURE REASONS:
+  - Projected-SVP violated at level k=1 (0-idx 0): x=(0, 1, 0, -1) gives Q_1(x)=1249999999999000000000001/62500000000000000000000 < r_1=20 (diff=-999999999999/62500000000000000000000, ratio=1249999999999000000000001/1250000000000000000000000)
+  - Projected-SVP violated at level k=3 (0-idx 2): x=(0, -1) gives Q_3(x)=999999999999000000000001/62500000000000000000000 < r_3=16 (diff=-999999999999/62500000000000000000000, ratio=999999999999000000000001/1000000000000000000000000)
+
+==============================================================================
+WITNESS: builtin_D5_star_tamper_r5_minus_1e12  |  dim=5  |  VERDICT: FAIL (NOT HKZ)
+==============================================================================
+r  = [1, 1, 3/4, 2/3, 499999999999/1000000000000]
+mu = {mu[2,1]=1/2, mu[3,1]=1/2, mu[3,2]=1/2, mu[4,1]=1/2, mu[4,2]=1/2, mu[4,3]=-1/3, mu[5,1]=1/2, mu[5,2]=1/2, mu[5,3]=-1/3, mu[5,4]=-1/2}
+Delta(B) [exact]       = 156249999999875/15999999999968 (~9.765625000011718)
+det(G) == prod(r)      = 499999999999/2000000000000 [EXACT CROSS-CHECK OK]
+G diag (||b_i||^2)     = [1, 5/4, 5/4, 5/4, 1249999999999/1000000000000]
+Delta factors (i>=2)   = [5/4, 5/3, 15/8, 1249999999999/499999999999]
+Baseline comparisons:
+  Delta  > Li_Prop3.4_F5(4)     (105/16 (= 6.5625)) | diff = 51250000000085/15999999999968 (~3.2031250000)
+  Delta  > D5_root_gamma5^5     (8 (= 8)) | diff = 28250000000131/15999999999968 (~1.7656250000)
+  Delta  > D5_star_HKZ          (625/64 (= 9.765625)) | diff = 375/31999999999936 (~0.0000000000)
+  Delta  < Porter2024_upper     (78175/5184 (~15.0800540123)) | diff = -13774999999942075/2591999999994816 (~-5.3144290123)
+Search totals (primary Q_k <= r_k): nodes=93, leaves=55, violations=24, nontrivial_tight_pairs=8
+  Level k=1: r_1=1 | root|x_n|<=1 | max|x|=[1, 2, 1, 1, 1] | nodes=51 | leaves=11 | viol=4 | tight_nontriv_pairs=2 | min_all_ratio=999999999999/1000000000000
+    tight nontrivial: +/-(0, 1, -1, 0, 0), +/-(0, 1, 0, -1, 0)
+    VIOLATION x=(1, 1, -1, -1, -1): Q_1(x)=999999999999/1000000000000 < r_1=1 (diff=-1/1000000000000, ratio=999999999999/1000000000000 (= 0.999999999999))
+    VIOLATION x=(0, 1, 0, 0, -1): Q_1(x)=999999999999/1000000000000 < r_1=1 (diff=-1/1000000000000, ratio=999999999999/1000000000000 (= 0.999999999999))
+    VIOLATION x=(0, -1, 0, 0, 1): Q_1(x)=999999999999/1000000000000 < r_1=1 (diff=-1/1000000000000, ratio=999999999999/1000000000000 (= 0.999999999999))
+    VIOLATION x=(-1, -1, 1, 1, 1): Q_1(x)=999999999999/1000000000000 < r_1=1 (diff=-1/1000000000000, ratio=999999999999/1000000000000 (= 0.999999999999))
+  Level k=2: r_2=1 | root|x_n|<=1 | max|x|=[2, 1, 1, 1] | nodes=26 | leaves=25 | viol=12 | tight_nontriv_pairs=5 | min_all_ratio=999999999999/1000000000000
+    tight nontrivial: +/-(0, 0, 1, 0), +/-(0, 1, 0, 0), +/-(1, -1, -1, 0), +/-(1, -1, 0, 0), +/-(1, 0, -1, 0)
+    VIOLATION x=(1, -1, -1, -1): Q_2(x)=999999999999/1000000000000 < r_2=1 (diff=-1/1000000000000, ratio=999999999999/1000000000000 (= 0.999999999999))
+    VIOLATION x=(2, -1, -1, -1): Q_2(x)=999999999999/1000000000000 < r_2=1 (diff=-1/1000000000000, ratio=999999999999/1000000000000 (= 0.999999999999))
+    VIOLATION x=(1, 0, -1, -1): Q_2(x)=999999999999/1000000000000 < r_2=1 (diff=-1/1000000000000, ratio=999999999999/1000000000000 (= 0.999999999999))
+    VIOLATION x=(1, -1, 0, -1): Q_2(x)=999999999999/1000000000000 < r_2=1 (diff=-1/1000000000000, ratio=999999999999/1000000000000 (= 0.999999999999))
+    VIOLATION x=(0, 0, 0, -1): Q_2(x)=999999999999/1000000000000 < r_2=1 (diff=-1/1000000000000, ratio=999999999999/1000000000000 (= 0.999999999999))
+    VIOLATION x=(1, 0, 0, -1): Q_2(x)=999999999999/1000000000000 < r_2=1 (diff=-1/1000000000000, ratio=999999999999/1000000000000 (= 0.999999999999))
+    ... (+6 more violations)
+  Level k=3: r_3=3/4 | root|x_n|<=1 | max|x|=[1, 1, 1] | nodes=11 | leaves=9 | viol=4 | tight_nontriv_pairs=1 | min_all_ratio=749999999999/750000000000
+    tight nontrivial: +/-(0, 1, 0)
+    VIOLATION x=(-1, -1, -1): Q_3(x)=749999999999/1000000000000 < r_3=3/4 (diff=-1/1000000000000, ratio=749999999999/750000000000 (~0.999999999998))
+    VIOLATION x=(0, 0, -1): Q_3(x)=749999999999/1000000000000 < r_3=3/4 (diff=-1/1000000000000, ratio=749999999999/750000000000 (~0.999999999998))
+    VIOLATION x=(0, 0, 1): Q_3(x)=749999999999/1000000000000 < r_3=3/4 (diff=-1/1000000000000, ratio=749999999999/750000000000 (~0.999999999998))
+    VIOLATION x=(1, 1, 1): Q_3(x)=749999999999/1000000000000 < r_3=3/4 (diff=-1/1000000000000, ratio=749999999999/750000000000 (~0.999999999998))
+  Level k=4: r_4=2/3 | root|x_n|<=1 | max|x|=[1, 1] | nodes=4 | leaves=7 | viol=4 | tight_nontriv_pairs=0 | min_all_ratio=1999999999997/2000000000000
+    VIOLATION x=(-1, -1): Q_4(x)=1999999999997/3000000000000 < r_4=2/3 (diff=-1/1000000000000, ratio=1999999999997/2000000000000 (~0.999999999998))
+    VIOLATION x=(0, -1): Q_4(x)=1999999999997/3000000000000 < r_4=2/3 (diff=-1/1000000000000, ratio=1999999999997/2000000000000 (~0.999999999998))
+    VIOLATION x=(0, 1): Q_4(x)=1999999999997/3000000000000 < r_4=2/3 (diff=-1/1000000000000, ratio=1999999999997/2000000000000 (~0.999999999998))
+    VIOLATION x=(1, 1): Q_4(x)=1999999999997/3000000000000 < r_4=2/3 (diff=-1/1000000000000, ratio=1999999999997/2000000000000 (~0.999999999998))
+  Level k=5: r_5=499999999999/1000000000000 | root|x_n|<=1 | max|x|=[1] | nodes=1 | leaves=3 | viol=0 | tight_nontriv_pairs=0 | min_all_ratio=1
+    min nontrivial Q_5/r_5 = 4 (= 4) (slack = 1499999999997/1000000000000, vec = +/-(2,))
+FAILURE REASONS:
+  - Projected-SVP violated at level k=1 (0-idx 0): x=(1, 1, -1, -1, -1) gives Q_1(x)=999999999999/1000000000000 < r_1=1 (diff=-1/1000000000000, ratio=999999999999/1000000000000)
+  - Projected-SVP violated at level k=2 (0-idx 1): x=(1, -1, -1, -1) gives Q_2(x)=999999999999/1000000000000 < r_2=1 (diff=-1/1000000000000, ratio=999999999999/1000000000000)
+  - Projected-SVP violated at level k=3 (0-idx 2): x=(-1, -1, -1) gives Q_3(x)=749999999999/1000000000000 < r_3=3/4 (diff=-1/1000000000000, ratio=749999999999/750000000000)
+  - Projected-SVP violated at level k=4 (0-idx 3): x=(-1, -1) gives Q_4(x)=1999999999997/3000000000000 < r_4=2/3 (diff=-1/1000000000000, ratio=1999999999997/2000000000000)
+
+==============================================================================
+WITNESS: builtin_D5_star_tamper_mu21_plus_1e12_size  |  dim=5  |  VERDICT: FAIL (NOT HKZ)
+==============================================================================
+r  = [1, 1, 3/4, 2/3, 1/2]
+mu = {mu[2,1]=500000000001/1000000000000, mu[3,1]=1/2, mu[3,2]=1/2, mu[4,1]=1/2, mu[4,2]=1/2, mu[4,3]=-1/3, mu[5,1]=1/2, mu[5,2]=1/2, mu[5,3]=-1/3, mu[5,4]=-1/2}
+Delta(B) [exact]       = 1250000000001000000000001/128000000000000000000000 (~9.765625000007812)
+det(G) == prod(r)      = 1/4 [EXACT CROSS-CHECK OK]
+G diag (||b_i||^2)     = [1, 1250000000001000000000001/1000000000000000000000000, 5/4, 5/4, 5/4]
+Delta factors (i>=2)   = [1250000000001000000000001/1000000000000000000000000, 5/3, 15/8, 5/2]
+Baseline comparisons:
+  Delta  > Li_Prop3.4_F5(4)     (105/16 (= 6.5625)) | diff = 410000000001000000000001/128000000000000000000000 (~3.2031250000)
+  Delta  > D5_root_gamma5^5     (8 (= 8)) | diff = 226000000001000000000001/128000000000000000000000 (~1.7656250000)
+  Delta  > D5_star_HKZ          (625/64 (= 9.765625)) | diff = 1000000000001/128000000000000000000000 (~0.0000000000)
+  Delta  < Porter2024_upper     (78175/5184 (~15.0800540123)) | diff = -55099999999918999999999919/10368000000000000000000000 (~-5.3144290123)
+Search totals (primary Q_k <= r_k): nodes=93, leaves=47, violations=0, nontrivial_tight_pairs=16
+  Level k=1: r_1=1 | root|x_n|<=1 | max|x|=[1, 2, 1, 1, 1] | nodes=51 | leaves=3 | viol=0 | tight_nontriv_pairs=0 | min_all_ratio=1
+    min nontrivial Q_1/r_1 = 1000000000000000000000001/1000000000000000000000000 (~1.000000000000) (slack = 1/1000000000000000000000000, vec = +/-(1, 1, -1, -1, -1))
+  Level k=2: r_2=1 | root|x_n|<=1 | max|x|=[2, 1, 1, 1] | nodes=26 | leaves=25 | viol=0 | tight_nontriv_pairs=11 | min_all_ratio=1
+    tight nontrivial: +/-(0, 0, 0, 1), +/-(0, 0, 1, 0), +/-(0, 1, 0, 0), +/-(1, -1, -1, -1), +/-(1, -1, -1, 0), +/-(1, -1, 0, -1), +/-(1, -1, 0, 0), +/-(1, 0, -1, -1), +/-(1, 0, -1, 0), +/-(1, 0, 0, -1), +/-(2, -1, -1, -1)
+    min nontrivial Q_2/r_2 = 1 (= 1) (slack = 0, vec = +/-(1, -1, -1, -1))
+  Level k=3: r_3=3/4 | root|x_n|<=1 | max|x|=[1, 1, 1] | nodes=11 | leaves=9 | viol=0 | tight_nontriv_pairs=3 | min_all_ratio=1
+    tight nontrivial: +/-(0, 0, 1), +/-(0, 1, 0), +/-(1, 1, 1)
+    min nontrivial Q_3/r_3 = 1 (= 1) (slack = 0, vec = +/-(-1, -1, -1))
+  Level k=4: r_4=2/3 | root|x_n|<=1 | max|x|=[1, 1] | nodes=4 | leaves=7 | viol=0 | tight_nontriv_pairs=2 | min_all_ratio=1
+    tight nontrivial: +/-(0, 1), +/-(1, 1)
+    min nontrivial Q_4/r_4 = 1 (= 1) (slack = 0, vec = +/-(-1, -1))
+  Level k=5: r_5=1/2 | root|x_n|<=1 | max|x|=[1] | nodes=1 | leaves=3 | viol=0 | tight_nontriv_pairs=0 | min_all_ratio=1
+    min nontrivial Q_5/r_5 = 4 (= 4) (slack = 3/2, vec = +/-(2,))
+FAILURE REASONS:
+  - Size-reduction violated: |mu[1][0]| = 500000000001/1000000000000 > 1/2 (mu[1][0] = 500000000001/1000000000000, excess = 1/1000000000000)
+
+==============================================================================
+SUMMARY
+==============================================================================
+  builtin_D2_exact                           dim=2  hkz=True   delta=4/3                   nodes=5       [OK (expected PASS -> PASS)]
+  builtin_D3_exact                           dim=3  hkz=True   delta=25/12                 nodes=16      [OK (expected PASS -> PASS)]
+  builtin_D4_li_exact                        dim=4  hkz=True   delta=4375/1024             nodes=40      [OK (expected PASS -> PASS)]
+  builtin_D5_star_exact                      dim=5  hkz=True   delta=625/64                nodes=93      [OK (expected PASS -> PASS)]
+  builtin_D4_tamper_r4_minus_1e12            dim=4  hkz=False  delta=13124999999999475/3071999999999744  nodes=40      [OK (expected FAIL -> FAIL)]
+  builtin_D4_tamper_mu43_minus_1e12_svp      dim=4  hkz=False  delta=10937499999993000000000007/2560000000000000000000000  nodes=38      [OK (expected FAIL -> FAIL)]
+  builtin_D5_star_tamper_r5_minus_1e12       dim=5  hkz=False  delta=156249999999875/15999999999968  nodes=93      [OK (expected FAIL -> FAIL)]
+  builtin_D5_star_tamper_mu21_plus_1e12_size dim=5  hkz=False  delta=1250000000001000000000001/128000000000000000000000  nodes=93      [OK (expected FAIL -> FAIL)]
+==============================================================================
+OVERALL EXIT STATUS: 0 (ALL CHECKS MATCHED)
+EXIT_CODE = 0
+
+--- SECTION 2: 5D EXACT CHAMPION (theory/witness_d5_exact.json) ---
+==============================================================================
+WITNESS: D5_exact_champion_328125_32768  |  dim=5  |  VERDICT: PASS (EXACT HKZ VERIFIED)
+==============================================================================
+r  = [1, 4/5, 4/5, 3/5, 8/15]
+mu = {mu[2,1]=-1/2, mu[3,1]=-1/2, mu[3,2]=-1/2, mu[4,1]=-1/2, mu[4,2]=-1/2, mu[4,3]=-1/2, mu[5,1]=-1/2, mu[5,2]=-1/2, mu[5,3]=-1/2, mu[5,4]=-1/3}
+Delta(B) [exact]       = 328125/32768 (= 10.013580322265625)
+Claimed Delta          = 328125/32768 (= 10.013580322265625) [MATCH]
+det(G) == prod(r)      = 128/625 [EXACT CROSS-CHECK OK]
+G diag (||b_i||^2)     = [1, 21/20, 5/4, 5/4, 5/4]
+Delta factors (i>=2)   = [21/16, 25/16, 25/12, 75/32]
+Baseline comparisons:
+  Delta  > Li_Prop3.4_F5(4)     (105/16 (= 6.5625)) | diff = 113085/32768 (~3.4510803222)
+  Delta  > D5_root_gamma5^5     (8 (= 8)) | diff = 65981/32768 (~2.0135803222)
+  Delta  > D5_star_HKZ          (625/64 (= 9.765625)) | diff = 8125/32768 (~0.2479553222)
+  Delta  < Porter2024_upper     (78175/5184 (~15.0800540123)) | diff = -13447475/2654208 (~-5.0664736900)
+Search totals (primary Q_k <= r_k): nodes=87, leaves=39, violations=0, nontrivial_tight_pairs=12
+  Level k=1: r_1=1 | root|x_n|<=1 | max|x|=[2, 2, 1, 1, 1] | nodes=47 | leaves=11 | viol=0 | tight_nontriv_pairs=4 | min_all_ratio=1
+    tight nontrivial: +/-(1, 1, 0, 0, 1), +/-(1, 1, 0, 1, 0), +/-(1, 1, 1, 0, 0), +/-(2, 1, 1, 1, 1)
+    min nontrivial Q_1/r_1 = 1 (= 1) (slack = 0, vec = +/-(-2, -1, -1, -1, -1))
+  Level k=2: r_2=4/5 | root|x_n|<=1 | max|x|=[1, 1, 1, 1] | nodes=24 | leaves=7 | viol=0 | tight_nontriv_pairs=2 | min_all_ratio=1
+    tight nontrivial: +/-(1, 1, 0, 1), +/-(1, 1, 1, 0)
+    min nontrivial Q_2/r_2 = 1 (= 1) (slack = 0, vec = +/-(-1, -1, 0, -1))
+  Level k=3: r_3=4/5 | root|x_n|<=1 | max|x|=[1, 1, 1] | nodes=11 | leaves=13 | viol=0 | tight_nontriv_pairs=5 | min_all_ratio=1
+    tight nontrivial: +/-(0, 0, 1), +/-(0, 1, 0), +/-(1, 0, 1), +/-(1, 1, 0), +/-(1, 1, 1)
+    min nontrivial Q_3/r_3 = 1 (= 1) (slack = 0, vec = +/-(-1, -1, -1))
+  Level k=4: r_4=3/5 | root|x_n|<=1 | max|x|=[1, 1] | nodes=4 | leaves=5 | viol=0 | tight_nontriv_pairs=1 | min_all_ratio=1
+    tight nontrivial: +/-(0, 1)
+    min nontrivial Q_4/r_4 = 1 (= 1) (slack = 0, vec = +/-(0, -1))
+  Level k=5: r_5=8/15 | root|x_n|<=1 | max|x|=[1] | nodes=1 | leaves=3 | viol=0 | tight_nontriv_pairs=0 | min_all_ratio=1
+    min nontrivial Q_5/r_5 = 4 (= 4) (slack = 8/5, vec = +/-(2,))
+
+==============================================================================
+SUMMARY
+==============================================================================
+  D5_exact_champion_328125_32768             dim=5  hkz=True   delta=328125/32768          nodes=87      [PASS]
+==============================================================================
+OVERALL EXIT STATUS: 0 (ALL CHECKS MATCHED)
+EXIT_CODE = 0
+
+--- SECTION 3: CONTROLS & TAMPERS SUITE (theory/controls_and_tampers.json) ---
+==============================================================================
+WITNESS: D2_exact  |  dim=2  |  VERDICT: PASS (EXACT HKZ VERIFIED)
+==============================================================================
+r  = [1, 3/4]
+mu = {mu[2,1]=-1/2}
+Delta(B) [exact]       = 4/3 (~1.333333333333333)
+Claimed Delta          = 4/3 (~1.333333333333333) [MATCH]
+det(G) == prod(r)      = 3/4 [EXACT CROSS-CHECK OK]
+G diag (||b_i||^2)     = [1, 1]
+Delta factors (i>=2)   = [4/3]
+Baseline comparisons:
+  Delta == D2_exact             (4/3 (~1.3333333333)) | diff = 0 (= 0)
+Search totals (primary Q_k <= r_k): nodes=5, leaves=10, violations=0, nontrivial_tight_pairs=2
+  Level k=1: r_1=1 | root|x_n|<=1 | max|x|=[1, 1] | nodes=4 | leaves=7 | viol=0 | tight_nontriv_pairs=2 | min_all_ratio=1
+    tight nontrivial: +/-(0, 1), +/-(1, 1)
+    min nontrivial Q_1/r_1 = 1 (= 1) (slack = 0, vec = +/-(-1, -1))
+  Level k=2: r_2=3/4 | root|x_n|<=1 | max|x|=[1] | nodes=1 | leaves=3 | viol=0 | tight_nontriv_pairs=0 | min_all_ratio=1
+    min nontrivial Q_2/r_2 = 4 (= 4) (slack = 9/4, vec = +/-(2,))
+
+==============================================================================
+WITNESS: D3_exact  |  dim=3  |  VERDICT: PASS (EXACT HKZ VERIFIED)
+==============================================================================
+r  = [1, 1, 3/4]
+mu = {mu[2,1]=-1/2, mu[3,1]=-1/2, mu[3,2]=-1/2}
+Delta(B) [exact]       = 25/12 (~2.083333333333333)
+Claimed Delta          = 25/12 (~2.083333333333333) [MATCH]
+det(G) == prod(r)      = 3/4 [EXACT CROSS-CHECK OK]
+G diag (||b_i||^2)     = [1, 5/4, 5/4]
+Delta factors (i>=2)   = [5/4, 5/3]
+Baseline comparisons:
+  Delta  > gamma_3^3            (2 (= 2)) | diff = 1/12 (~0.0833333333)
+  Delta == D3_exact             (25/12 (~2.0833333333)) | diff = 0 (= 0)
+Search totals (primary Q_k <= r_k): nodes=16, leaves=15, violations=0, nontrivial_tight_pairs=3
+  Level k=1: r_1=1 | root|x_n|<=1 | max|x|=[1, 1, 1] | nodes=11 | leaves=5 | viol=0 | tight_nontriv_pairs=1 | min_all_ratio=1
+    tight nontrivial: +/-(1, 1, 1)
+    min nontrivial Q_1/r_1 = 1 (= 1) (slack = 0, vec = +/-(-1, -1, -1))
+  Level k=2: r_2=1 | root|x_n|<=1 | max|x|=[1, 1] | nodes=4 | leaves=7 | viol=0 | tight_nontriv_pairs=2 | min_all_ratio=1
+    tight nontrivial: +/-(0, 1), +/-(1, 1)
+    min nontrivial Q_2/r_2 = 1 (= 1) (slack = 0, vec = +/-(-1, -1))
+  Level k=3: r_3=3/4 | root|x_n|<=1 | max|x|=[1] | nodes=1 | leaves=3 | viol=0 | tight_nontriv_pairs=0 | min_all_ratio=1
+    min nontrivial Q_3/r_3 = 4 (= 4) (slack = 9/4, vec = +/-(2,))
+
+==============================================================================
+WITNESS: D4_li_exact  |  dim=4  |  VERDICT: PASS (EXACT HKZ VERIFIED)
+==============================================================================
+r  = [1, 4/5, 4/5, 3/5]
+mu = {mu[2,1]=-1/2, mu[3,1]=1/2, mu[3,2]=-1/2, mu[4,1]=1/2, mu[4,2]=-1/2, mu[4,3]=-1/2}
+Delta(B) [exact]       = 4375/1024 (= 4.2724609375)
+Claimed Delta          = 4375/1024 (= 4.2724609375) [MATCH]
+det(G) == prod(r)      = 48/125 [EXACT CROSS-CHECK OK]
+G diag (||b_i||^2)     = [1, 21/20, 5/4, 5/4]
+Delta factors (i>=2)   = [21/16, 25/16, 25/12]
+Baseline comparisons:
+  Delta  > gamma_4^4            (4 (= 4)) | diff = 279/1024 (= 0.2724609375)
+  Delta == D4_li_exact          (4375/1024 (= 4.2724609375)) | diff = 0 (= 0)
+Search totals (primary Q_k <= r_k): nodes=40, leaves=22, violations=0, nontrivial_tight_pairs=5
+  Level k=1: r_1=1 | root|x_n|<=1 | max|x|=[1, 1, 1, 1] | nodes=24 | leaves=7 | viol=0 | tight_nontriv_pairs=2 | min_all_ratio=1
+    tight nontrivial: +/-(0, 1, 0, 1), +/-(0, 1, 1, 0)
+    min nontrivial Q_1/r_1 = 1 (= 1) (slack = 0, vec = +/-(0, -1, 0, -1))
+  Level k=2: r_2=4/5 | root|x_n|<=1 | max|x|=[1, 1, 1] | nodes=11 | leaves=5 | viol=0 | tight_nontriv_pairs=1 | min_all_ratio=1
+    tight nontrivial: +/-(1, 1, 1)
+    min nontrivial Q_2/r_2 = 1 (= 1) (slack = 0, vec = +/-(-1, -1, -1))
+  Level k=3: r_3=4/5 | root|x_n|<=1 | max|x|=[1, 1] | nodes=4 | leaves=7 | viol=0 | tight_nontriv_pairs=2 | min_all_ratio=1
+    tight nontrivial: +/-(0, 1), +/-(1, 1)
+    min nontrivial Q_3/r_3 = 1 (= 1) (slack = 0, vec = +/-(-1, -1))
+  Level k=4: r_4=3/5 | root|x_n|<=1 | max|x|=[1] | nodes=1 | leaves=3 | viol=0 | tight_nontriv_pairs=0 | min_all_ratio=1
+    min nontrivial Q_4/r_4 = 4 (= 4) (slack = 9/5, vec = +/-(2,))
+
+==============================================================================
+WITNESS: D5_star_baseline  |  dim=5  |  VERDICT: PASS (EXACT HKZ VERIFIED)
+==============================================================================
+r  = [1, 1, 3/4, 2/3, 1/2]
+mu = {mu[2,1]=1/2, mu[3,1]=1/2, mu[3,2]=1/2, mu[4,1]=1/2, mu[4,2]=1/2, mu[4,3]=-1/3, mu[5,1]=1/2, mu[5,2]=1/2, mu[5,3]=-1/3, mu[5,4]=-1/2}
+Delta(B) [exact]       = 625/64 (= 9.765625)
+Claimed Delta          = 625/64 (= 9.765625) [MATCH]
+det(G) == prod(r)      = 1/4 [EXACT CROSS-CHECK OK]
+G diag (||b_i||^2)     = [1, 5/4, 5/4, 5/4, 5/4]
+Delta factors (i>=2)   = [5/4, 5/3, 15/8, 5/2]
+Baseline comparisons:
+  Delta  > Li_Prop3.4_F5(4)     (105/16 (= 6.5625)) | diff = 205/64 (= 3.203125)
+  Delta  > D5_root_gamma5^5     (8 (= 8)) | diff = 113/64 (= 1.765625)
+  Delta == D5_star_HKZ          (625/64 (= 9.765625)) | diff = 0 (= 0)
+  Delta  < Porter2024_upper     (78175/5184 (~15.0800540123)) | diff = -13775/2592 (~-5.3144290123)
+Search totals (primary Q_k <= r_k): nodes=93, leaves=55, violations=0, nontrivial_tight_pairs=20
+  Level k=1: r_1=1 | root|x_n|<=1 | max|x|=[1, 2, 1, 1, 1] | nodes=51 | leaves=11 | viol=0 | tight_nontriv_pairs=4 | min_all_ratio=1
+    tight nontrivial: +/-(0, 1, -1, 0, 0), +/-(0, 1, 0, -1, 0), +/-(0, 1, 0, 0, -1), +/-(1, 1, -1, -1, -1)
+    min nontrivial Q_1/r_1 = 1 (= 1) (slack = 0, vec = +/-(1, 1, -1, -1, -1))
+  Level k=2: r_2=1 | root|x_n|<=1 | max|x|=[2, 1, 1, 1] | nodes=26 | leaves=25 | viol=0 | tight_nontriv_pairs=11 | min_all_ratio=1
+    tight nontrivial: +/-(0, 0, 0, 1), +/-(0, 0, 1, 0), +/-(0, 1, 0, 0), +/-(1, -1, -1, -1), +/-(1, -1, -1, 0), +/-(1, -1, 0, -1), +/-(1, -1, 0, 0), +/-(1, 0, -1, -1), +/-(1, 0, -1, 0), +/-(1, 0, 0, -1), +/-(2, -1, -1, -1)
+    min nontrivial Q_2/r_2 = 1 (= 1) (slack = 0, vec = +/-(1, -1, -1, -1))
+  Level k=3: r_3=3/4 | root|x_n|<=1 | max|x|=[1, 1, 1] | nodes=11 | leaves=9 | viol=0 | tight_nontriv_pairs=3 | min_all_ratio=1
+    tight nontrivial: +/-(0, 0, 1), +/-(0, 1, 0), +/-(1, 1, 1)
+    min nontrivial Q_3/r_3 = 1 (= 1) (slack = 0, vec = +/-(-1, -1, -1))
+  Level k=4: r_4=2/3 | root|x_n|<=1 | max|x|=[1, 1] | nodes=4 | leaves=7 | viol=0 | tight_nontriv_pairs=2 | min_all_ratio=1
+    tight nontrivial: +/-(0, 1), +/-(1, 1)
+    min nontrivial Q_4/r_4 = 1 (= 1) (slack = 0, vec = +/-(-1, -1))
+  Level k=5: r_5=1/2 | root|x_n|<=1 | max|x|=[1] | nodes=1 | leaves=3 | viol=0 | tight_nontriv_pairs=0 | min_all_ratio=1
+    min nontrivial Q_5/r_5 = 4 (= 4) (slack = 3/2, vec = +/-(2,))
+
+==============================================================================
+WITNESS: D5_tamper_r5_minus_1e12  |  dim=5  |  VERDICT: FAIL (NOT HKZ)
+==============================================================================
+r  = [1, 1, 3/4, 2/3, 499999999999/1000000000000]
+mu = {mu[2,1]=1/2, mu[3,1]=1/2, mu[3,2]=1/2, mu[4,1]=1/2, mu[4,2]=1/2, mu[4,3]=-1/3, mu[5,1]=1/2, mu[5,2]=1/2, mu[5,3]=-1/3, mu[5,4]=-1/2}
+Delta(B) [exact]       = 156249999999875/15999999999968 (~9.765625000011718)
+Claimed Delta          = 156249999999875/15999999999968 (~9.765625000011718) [MATCH]
+det(G) == prod(r)      = 499999999999/2000000000000 [EXACT CROSS-CHECK OK]
+G diag (||b_i||^2)     = [1, 5/4, 5/4, 5/4, 1249999999999/1000000000000]
+Delta factors (i>=2)   = [5/4, 5/3, 15/8, 1249999999999/499999999999]
+Baseline comparisons:
+  Delta  > Li_Prop3.4_F5(4)     (105/16 (= 6.5625)) | diff = 51250000000085/15999999999968 (~3.2031250000)
+  Delta  > D5_root_gamma5^5     (8 (= 8)) | diff = 28250000000131/15999999999968 (~1.7656250000)
+  Delta  > D5_star_HKZ          (625/64 (= 9.765625)) | diff = 375/31999999999936 (~0.0000000000)
+  Delta  < Porter2024_upper     (78175/5184 (~15.0800540123)) | diff = -13774999999942075/2591999999994816 (~-5.3144290123)
+Search totals (primary Q_k <= r_k): nodes=93, leaves=55, violations=24, nontrivial_tight_pairs=8
+  Level k=1: r_1=1 | root|x_n|<=1 | max|x|=[1, 2, 1, 1, 1] | nodes=51 | leaves=11 | viol=4 | tight_nontriv_pairs=2 | min_all_ratio=999999999999/1000000000000
+    tight nontrivial: +/-(0, 1, -1, 0, 0), +/-(0, 1, 0, -1, 0)
+    VIOLATION x=(1, 1, -1, -1, -1): Q_1(x)=999999999999/1000000000000 < r_1=1 (diff=-1/1000000000000, ratio=999999999999/1000000000000 (= 0.999999999999))
+    VIOLATION x=(0, 1, 0, 0, -1): Q_1(x)=999999999999/1000000000000 < r_1=1 (diff=-1/1000000000000, ratio=999999999999/1000000000000 (= 0.999999999999))
+    VIOLATION x=(0, -1, 0, 0, 1): Q_1(x)=999999999999/1000000000000 < r_1=1 (diff=-1/1000000000000, ratio=999999999999/1000000000000 (= 0.999999999999))
+    VIOLATION x=(-1, -1, 1, 1, 1): Q_1(x)=999999999999/1000000000000 < r_1=1 (diff=-1/1000000000000, ratio=999999999999/1000000000000 (= 0.999999999999))
+  Level k=2: r_2=1 | root|x_n|<=1 | max|x|=[2, 1, 1, 1] | nodes=26 | leaves=25 | viol=12 | tight_nontriv_pairs=5 | min_all_ratio=999999999999/1000000000000
+    tight nontrivial: +/-(0, 0, 1, 0), +/-(0, 1, 0, 0), +/-(1, -1, -1, 0), +/-(1, -1, 0, 0), +/-(1, 0, -1, 0)
+    VIOLATION x=(1, -1, -1, -1): Q_2(x)=999999999999/1000000000000 < r_2=1 (diff=-1/1000000000000, ratio=999999999999/1000000000000 (= 0.999999999999))
+    VIOLATION x=(2, -1, -1, -1): Q_2(x)=999999999999/1000000000000 < r_2=1 (diff=-1/1000000000000, ratio=999999999999/1000000000000 (= 0.999999999999))
+    VIOLATION x=(1, 0, -1, -1): Q_2(x)=999999999999/1000000000000 < r_2=1 (diff=-1/1000000000000, ratio=999999999999/1000000000000 (= 0.999999999999))
+    VIOLATION x=(1, -1, 0, -1): Q_2(x)=999999999999/1000000000000 < r_2=1 (diff=-1/1000000000000, ratio=999999999999/1000000000000 (= 0.999999999999))
+    VIOLATION x=(0, 0, 0, -1): Q_2(x)=999999999999/1000000000000 < r_2=1 (diff=-1/1000000000000, ratio=999999999999/1000000000000 (= 0.999999999999))
+    VIOLATION x=(1, 0, 0, -1): Q_2(x)=999999999999/1000000000000 < r_2=1 (diff=-1/1000000000000, ratio=999999999999/1000000000000 (= 0.999999999999))
+    ... (+6 more violations)
+  Level k=3: r_3=3/4 | root|x_n|<=1 | max|x|=[1, 1, 1] | nodes=11 | leaves=9 | viol=4 | tight_nontriv_pairs=1 | min_all_ratio=749999999999/750000000000
+    tight nontrivial: +/-(0, 1, 0)
+    VIOLATION x=(-1, -1, -1): Q_3(x)=749999999999/1000000000000 < r_3=3/4 (diff=-1/1000000000000, ratio=749999999999/750000000000 (~0.999999999998))
+    VIOLATION x=(0, 0, -1): Q_3(x)=749999999999/1000000000000 < r_3=3/4 (diff=-1/1000000000000, ratio=749999999999/750000000000 (~0.999999999998))
+    VIOLATION x=(0, 0, 1): Q_3(x)=749999999999/1000000000000 < r_3=3/4 (diff=-1/1000000000000, ratio=749999999999/750000000000 (~0.999999999998))
+    VIOLATION x=(1, 1, 1): Q_3(x)=749999999999/1000000000000 < r_3=3/4 (diff=-1/1000000000000, ratio=749999999999/750000000000 (~0.999999999998))
+  Level k=4: r_4=2/3 | root|x_n|<=1 | max|x|=[1, 1] | nodes=4 | leaves=7 | viol=4 | tight_nontriv_pairs=0 | min_all_ratio=1999999999997/2000000000000
+    VIOLATION x=(-1, -1): Q_4(x)=1999999999997/3000000000000 < r_4=2/3 (diff=-1/1000000000000, ratio=1999999999997/2000000000000 (~0.999999999998))
+    VIOLATION x=(0, -1): Q_4(x)=1999999999997/3000000000000 < r_4=2/3 (diff=-1/1000000000000, ratio=1999999999997/2000000000000 (~0.999999999998))
+    VIOLATION x=(0, 1): Q_4(x)=1999999999997/3000000000000 < r_4=2/3 (diff=-1/1000000000000, ratio=1999999999997/2000000000000 (~0.999999999998))
+    VIOLATION x=(1, 1): Q_4(x)=1999999999997/3000000000000 < r_4=2/3 (diff=-1/1000000000000, ratio=1999999999997/2000000000000 (~0.999999999998))
+  Level k=5: r_5=499999999999/1000000000000 | root|x_n|<=1 | max|x|=[1] | nodes=1 | leaves=3 | viol=0 | tight_nontriv_pairs=0 | min_all_ratio=1
+    min nontrivial Q_5/r_5 = 4 (= 4) (slack = 1499999999997/1000000000000, vec = +/-(2,))
+FAILURE REASONS:
+  - Projected-SVP violated at level k=1 (0-idx 0): x=(1, 1, -1, -1, -1) gives Q_1(x)=999999999999/1000000000000 < r_1=1 (diff=-1/1000000000000, ratio=999999999999/1000000000000)
+  - Projected-SVP violated at level k=2 (0-idx 1): x=(1, -1, -1, -1) gives Q_2(x)=999999999999/1000000000000 < r_2=1 (diff=-1/1000000000000, ratio=999999999999/1000000000000)
+  - Projected-SVP violated at level k=3 (0-idx 2): x=(-1, -1, -1) gives Q_3(x)=749999999999/1000000000000 < r_3=3/4 (diff=-1/1000000000000, ratio=749999999999/750000000000)
+  - Projected-SVP violated at level k=4 (0-idx 3): x=(-1, -1) gives Q_4(x)=1999999999997/3000000000000 < r_4=2/3 (diff=-1/1000000000000, ratio=1999999999997/2000000000000)
+
+==============================================================================
+WITNESS: D5_tamper_r2_plus_1e12  |  dim=5  |  VERDICT: FAIL (NOT HKZ)
+==============================================================================
+r  = [1, 1000000000001/1000000000000, 3/4, 2/3, 1/2]
+mu = {mu[2,1]=1/2, mu[3,1]=1/2, mu[3,2]=1/2, mu[4,1]=1/2, mu[4,2]=1/2, mu[4,3]=-1/3, mu[5,1]=1/2, mu[5,2]=1/2, mu[5,3]=-1/3, mu[5,4]=-1/2}
+Delta(B) [exact]       = 156250000000218750000000093750000000016250000000001/16000000000016000000000000000000000000000000000000 (~9.765625000003906)
+Claimed Delta          = 156250000000218750000000093750000000016250000000001/16000000000016000000000000000000000000000000000000 (~9.765625000003906) [MATCH]
+det(G) == prod(r)      = 1000000000001/4000000000000 [EXACT CROSS-CHECK OK]
+G diag (||b_i||^2)     = [1, 1250000000001/1000000000000, 5000000000001/4000000000000, 5000000000001/4000000000000, 5000000000001/4000000000000]
+Delta factors (i>=2)   = [1250000000001/1000000000001, 1666666666667/1000000000000, 15000000000003/8000000000000, 5000000000001/2000000000000]
+Baseline comparisons:
+  Delta  > Li_Prop3.4_F5(4)     (105/16 (= 6.5625)) | diff = 51250000000113750000000093750000000016250000000001/16000000000016000000000000000000000000000000000000 (~3.2031250000)
+  Delta  > D5_root_gamma5^5     (8 (= 8)) | diff = 28250000000090750000000093750000000016250000000001/16000000000016000000000000000000000000000000000000 (~1.7656250000)
+  Delta  > D5_star_HKZ          (625/64 (= 9.765625)) | diff = 62500000000093750000000016250000000001/16000000000016000000000000000000000000000000000000 (~0.0000000000)
+  Delta  < Porter2024_upper     (78175/5184 (~15.0800540123)) | diff = -6887500000001824999999992406249999998683749999999919/1296000000001296000000000000000000000000000000000000 (~-5.3144290123)
+Search totals (primary Q_k <= r_k): nodes=75, leaves=47, violations=22, nontrivial_tight_pairs=5
+  Level k=1: r_1=1 | root|x_n|<=1 | max|x|=[1, 1, 1, 1, 1] | nodes=33 | leaves=3 | viol=0 | tight_nontriv_pairs=0 | min_all_ratio=1
+    min nontrivial Q_1/r_1 = 4000000000001/4000000000000 (~1.000000000000) (slack = 1/4000000000000, vec = +/-(1, 1, -1, -1, -1))
+  Level k=2: r_2=1000000000001/1000000000000 | root|x_n|<=1 | max|x|=[2, 1, 1, 1] | nodes=26 | leaves=25 | viol=22 | tight_nontriv_pairs=0 | min_all_ratio=1000000000000/1000000000001
+    VIOLATION x=(1, -1, -1, -1): Q_2(x)=4000000000001/4000000000000 < r_2=1000000000001/1000000000000 (diff=-3/4000000000000, ratio=4000000000001/4000000000004 (~0.999999999999))
+    VIOLATION x=(2, -1, -1, -1): Q_2(x)=4000000000001/4000000000000 < r_2=1000000000001/1000000000000 (diff=-3/4000000000000, ratio=4000000000001/4000000000004 (~0.999999999999))
+    VIOLATION x=(1, 0, -1, -1): Q_2(x)=1 < r_2=1000000000001/1000000000000 (diff=-1/1000000000000, ratio=1000000000000/1000000000001 (~0.999999999999))
+    VIOLATION x=(1, -1, 0, -1): Q_2(x)=1 < r_2=1000000000001/1000000000000 (diff=-1/1000000000000, ratio=1000000000000/1000000000001 (~0.999999999999))
+    VIOLATION x=(0, 0, 0, -1): Q_2(x)=4000000000001/4000000000000 < r_2=1000000000001/1000000000000 (diff=-3/4000000000000, ratio=4000000000001/4000000000004 (~0.999999999999))
+    VIOLATION x=(1, 0, 0, -1): Q_2(x)=4000000000001/4000000000000 < r_2=1000000000001/1000000000000 (diff=-3/4000000000000, ratio=4000000000001/4000000000004 (~0.999999999999))
+    ... (+16 more violations)
+  Level k=3: r_3=3/4 | root|x_n|<=1 | max|x|=[1, 1, 1] | nodes=11 | leaves=9 | viol=0 | tight_nontriv_pairs=3 | min_all_ratio=1
+    tight nontrivial: +/-(0, 0, 1), +/-(0, 1, 0), +/-(1, 1, 1)
+    min nontrivial Q_3/r_3 = 1 (= 1) (slack = 0, vec = +/-(-1, -1, -1))
+  Level k=4: r_4=2/3 | root|x_n|<=1 | max|x|=[1, 1] | nodes=4 | leaves=7 | viol=0 | tight_nontriv_pairs=2 | min_all_ratio=1
+    tight nontrivial: +/-(0, 1), +/-(1, 1)
+    min nontrivial Q_4/r_4 = 1 (= 1) (slack = 0, vec = +/-(-1, -1))
+  Level k=5: r_5=1/2 | root|x_n|<=1 | max|x|=[1] | nodes=1 | leaves=3 | viol=0 | tight_nontriv_pairs=0 | min_all_ratio=1
+    min nontrivial Q_5/r_5 = 4 (= 4) (slack = 3/2, vec = +/-(2,))
+FAILURE REASONS:
+  - Projected-SVP violated at level k=2 (0-idx 1): x=(1, 0, -1, -1) gives Q_2(x)=1 < r_2=1000000000001/1000000000000 (diff=-1/1000000000000, ratio=1000000000000/1000000000001)
+
+==============================================================================
+WITNESS: D5_tamper_mu21_gt_half  |  dim=5  |  VERDICT: FAIL (NOT HKZ)
+==============================================================================
+r  = [1, 1, 3/4, 2/3, 1/2]
+mu = {mu[2,1]=500000000001/1000000000000, mu[3,1]=1/2, mu[3,2]=1/2, mu[4,1]=1/2, mu[4,2]=1/2, mu[4,3]=-1/3, mu[5,1]=1/2, mu[5,2]=1/2, mu[5,3]=-1/3, mu[5,4]=-1/2}
+Delta(B) [exact]       = 1250000000001000000000001/128000000000000000000000 (~9.765625000007812)
+Claimed Delta          = 1250000000001000000000001/128000000000000000000000 (~9.765625000007812) [MATCH]
+det(G) == prod(r)      = 1/4 [EXACT CROSS-CHECK OK]
+G diag (||b_i||^2)     = [1, 1250000000001000000000001/1000000000000000000000000, 5/4, 5/4, 5/4]
+Delta factors (i>=2)   = [1250000000001000000000001/1000000000000000000000000, 5/3, 15/8, 5/2]
+Baseline comparisons:
+  Delta  > Li_Prop3.4_F5(4)     (105/16 (= 6.5625)) | diff = 410000000001000000000001/128000000000000000000000 (~3.2031250000)
+  Delta  > D5_root_gamma5^5     (8 (= 8)) | diff = 226000000001000000000001/128000000000000000000000 (~1.7656250000)
+  Delta  > D5_star_HKZ          (625/64 (= 9.765625)) | diff = 1000000000001/128000000000000000000000 (~0.0000000000)
+  Delta  < Porter2024_upper     (78175/5184 (~15.0800540123)) | diff = -55099999999918999999999919/10368000000000000000000000 (~-5.3144290123)
+Search totals (primary Q_k <= r_k): nodes=93, leaves=47, violations=0, nontrivial_tight_pairs=16
+  Level k=1: r_1=1 | root|x_n|<=1 | max|x|=[1, 2, 1, 1, 1] | nodes=51 | leaves=3 | viol=0 | tight_nontriv_pairs=0 | min_all_ratio=1
+    min nontrivial Q_1/r_1 = 1000000000000000000000001/1000000000000000000000000 (~1.000000000000) (slack = 1/1000000000000000000000000, vec = +/-(1, 1, -1, -1, -1))
+  Level k=2: r_2=1 | root|x_n|<=1 | max|x|=[2, 1, 1, 1] | nodes=26 | leaves=25 | viol=0 | tight_nontriv_pairs=11 | min_all_ratio=1
+    tight nontrivial: +/-(0, 0, 0, 1), +/-(0, 0, 1, 0), +/-(0, 1, 0, 0), +/-(1, -1, -1, -1), +/-(1, -1, -1, 0), +/-(1, -1, 0, -1), +/-(1, -1, 0, 0), +/-(1, 0, -1, -1), +/-(1, 0, -1, 0), +/-(1, 0, 0, -1), +/-(2, -1, -1, -1)
+    min nontrivial Q_2/r_2 = 1 (= 1) (slack = 0, vec = +/-(1, -1, -1, -1))
+  Level k=3: r_3=3/4 | root|x_n|<=1 | max|x|=[1, 1, 1] | nodes=11 | leaves=9 | viol=0 | tight_nontriv_pairs=3 | min_all_ratio=1
+    tight nontrivial: +/-(0, 0, 1), +/-(0, 1, 0), +/-(1, 1, 1)
+    min nontrivial Q_3/r_3 = 1 (= 1) (slack = 0, vec = +/-(-1, -1, -1))
+  Level k=4: r_4=2/3 | root|x_n|<=1 | max|x|=[1, 1] | nodes=4 | leaves=7 | viol=0 | tight_nontriv_pairs=2 | min_all_ratio=1
+    tight nontrivial: +/-(0, 1), +/-(1, 1)
+    min nontrivial Q_4/r_4 = 1 (= 1) (slack = 0, vec = +/-(-1, -1))
+  Level k=5: r_5=1/2 | root|x_n|<=1 | max|x|=[1] | nodes=1 | leaves=3 | viol=0 | tight_nontriv_pairs=0 | min_all_ratio=1
+    min nontrivial Q_5/r_5 = 4 (= 4) (slack = 3/2, vec = +/-(2,))
+FAILURE REASONS:
+  - Size-reduction violated: |mu[1][0]| = 500000000001/1000000000000 > 1/2 (mu[1][0] = 500000000001/1000000000000, excess = 1/1000000000000)
+
+==============================================================================
+WITNESS: D4_tamper_r4_minus_1e12  |  dim=4  |  VERDICT: FAIL (NOT HKZ)
+==============================================================================
+r  = [1, 4/5, 4/5, 599999999999/1000000000000]
+mu = {mu[2,1]=-1/2, mu[3,1]=1/2, mu[3,2]=-1/2, mu[4,1]=1/2, mu[4,2]=-1/2, mu[4,3]=-1/2}
+Delta(B) [exact]       = 656249999999475/153599999999744 (~4.272460937503702)
+Claimed Delta          = 656249999999475/153599999999744 (~4.272460937503702) [MATCH]
+det(G) == prod(r)      = 599999999999/1562500000000 [EXACT CROSS-CHECK OK]
+G diag (||b_i||^2)     = [1, 21/20, 5/4, 1249999999999/1000000000000]
+Delta factors (i>=2)   = [21/16, 25/16, 1249999999999/599999999999]
+Baseline comparisons:
+  Delta  > gamma_4^4            (4 (= 4)) | diff = 41850000000499/153599999999744 (~0.2724609375)
+  Delta  > D4_li_exact          (4375/1024 (= 4.2724609375)) | diff = 2275/614399999998976 (~0.0000000000)
+Search totals (primary Q_k <= r_k): nodes=40, leaves=22, violations=8, nontrivial_tight_pairs=1
+  Level k=1: r_1=1 | root|x_n|<=1 | max|x|=[1, 1, 1, 1] | nodes=24 | leaves=7 | viol=2 | tight_nontriv_pairs=1 | min_all_ratio=999999999999/1000000000000
+    tight nontrivial: +/-(0, 1, 1, 0)
+    VIOLATION x=(0, -1, 0, -1): Q_1(x)=999999999999/1000000000000 < r_1=1 (diff=-1/1000000000000, ratio=999999999999/1000000000000 (= 0.999999999999))
+    VIOLATION x=(0, 1, 0, 1): Q_1(x)=999999999999/1000000000000 < r_1=1 (diff=-1/1000000000000, ratio=999999999999/1000000000000 (= 0.999999999999))
+  Level k=2: r_2=4/5 | root|x_n|<=1 | max|x|=[1, 1, 1] | nodes=11 | leaves=5 | viol=2 | tight_nontriv_pairs=0 | min_all_ratio=799999999999/800000000000
+    VIOLATION x=(-1, -1, -1): Q_2(x)=799999999999/1000000000000 < r_2=4/5 (diff=-1/1000000000000, ratio=799999999999/800000000000 (~0.999999999998))
+    VIOLATION x=(1, 1, 1): Q_2(x)=799999999999/1000000000000 < r_2=4/5 (diff=-1/1000000000000, ratio=799999999999/800000000000 (~0.999999999998))
+  Level k=3: r_3=4/5 | root|x_n|<=1 | max|x|=[1, 1] | nodes=4 | leaves=7 | viol=4 | tight_nontriv_pairs=0 | min_all_ratio=799999999999/800000000000
+    VIOLATION x=(-1, -1): Q_3(x)=799999999999/1000000000000 < r_3=4/5 (diff=-1/1000000000000, ratio=799999999999/800000000000 (~0.999999999998))
+    VIOLATION x=(0, -1): Q_3(x)=799999999999/1000000000000 < r_3=4/5 (diff=-1/1000000000000, ratio=799999999999/800000000000 (~0.999999999998))
+    VIOLATION x=(0, 1): Q_3(x)=799999999999/1000000000000 < r_3=4/5 (diff=-1/1000000000000, ratio=799999999999/800000000000 (~0.999999999998))
+    VIOLATION x=(1, 1): Q_3(x)=799999999999/1000000000000 < r_3=4/5 (diff=-1/1000000000000, ratio=799999999999/800000000000 (~0.999999999998))
+  Level k=4: r_4=599999999999/1000000000000 | root|x_n|<=1 | max|x|=[1] | nodes=1 | leaves=3 | viol=0 | tight_nontriv_pairs=0 | min_all_ratio=1
+    min nontrivial Q_4/r_4 = 4 (= 4) (slack = 1799999999997/1000000000000, vec = +/-(2,))
+FAILURE REASONS:
+  - Projected-SVP violated at level k=1 (0-idx 0): x=(0, -1, 0, -1) gives Q_1(x)=999999999999/1000000000000 < r_1=1 (diff=-1/1000000000000, ratio=999999999999/1000000000000)
+  - Projected-SVP violated at level k=2 (0-idx 1): x=(-1, -1, -1) gives Q_2(x)=799999999999/1000000000000 < r_2=4/5 (diff=-1/1000000000000, ratio=799999999999/800000000000)
+  - Projected-SVP violated at level k=3 (0-idx 2): x=(-1, -1) gives Q_3(x)=799999999999/1000000000000 < r_3=4/5 (diff=-1/1000000000000, ratio=799999999999/800000000000)
+
+==============================================================================
+WITNESS: D5_champion_tamper_r5_minus_1e12  |  dim=5  |  VERDICT: FAIL (NOT HKZ)
+==============================================================================
+r  = [1, 4/5, 4/5, 3/5, 1599999999997/3000000000000]
+mu = {mu[2,1]=-1/2, mu[3,1]=-1/2, mu[3,2]=-1/2, mu[4,1]=-1/2, mu[4,2]=-1/2, mu[4,3]=-1/2, mu[5,1]=-1/2, mu[5,2]=-1/2, mu[5,3]=-1/2, mu[5,4]=-1/3}
+Delta(B) [exact]       = 2343749999998125/234057142856704 (~10.013580322276389)
+Claimed Delta          = 2343749999998125/234057142856704 (~10.013580322276389) [MATCH]
+det(G) == prod(r)      = 1599999999997/7812500000000 [EXACT CROSS-CHECK OK]
+G diag (||b_i||^2)     = [1, 21/20, 5/4, 5/4, 1249999999999/1000000000000]
+Delta factors (i>=2)   = [21/16, 25/16, 25/12, 3749999999997/1599999999997]
+Baseline comparisons:
+  Delta  > Li_Prop3.4_F5(4)     (105/16 (= 6.5625)) | diff = 807750000001005/234057142856704 (~3.4510803222)
+  Delta  > D5_root_gamma5^5     (8 (= 8)) | diff = 471292857144493/234057142856704 (~2.0135803222)
+  Delta  > D5_star_HKZ          (625/64 (= 9.765625)) | diff = 58035714288125/234057142856704 (~0.2479553222)
+  Delta  < Porter2024_upper     (78175/5184 (~15.0800540123)) | diff = -96053392856758675/18958628571393024 (~-5.0664736900)
+Search totals (primary Q_k <= r_k): nodes=87, leaves=39, violations=14, nontrivial_tight_pairs=5
+  Level k=1: r_1=1 | root|x_n|<=1 | max|x|=[2, 2, 1, 1, 1] | nodes=47 | leaves=11 | viol=4 | tight_nontriv_pairs=2 | min_all_ratio=999999999999/1000000000000
+    tight nontrivial: +/-(1, 1, 0, 1, 0), +/-(1, 1, 1, 0, 0)
+    VIOLATION x=(-2, -1, -1, -1, -1): Q_1(x)=999999999999/1000000000000 < r_1=1 (diff=-1/1000000000000, ratio=999999999999/1000000000000 (= 0.999999999999))
+    VIOLATION x=(-1, -1, 0, 0, -1): Q_1(x)=999999999999/1000000000000 < r_1=1 (diff=-1/1000000000000, ratio=999999999999/1000000000000 (= 0.999999999999))
+    VIOLATION x=(1, 1, 0, 0, 1): Q_1(x)=999999999999/1000000000000 < r_1=1 (diff=-1/1000000000000, ratio=999999999999/1000000000000 (= 0.999999999999))
+    VIOLATION x=(2, 1, 1, 1, 1): Q_1(x)=999999999999/1000000000000 < r_1=1 (diff=-1/1000000000000, ratio=999999999999/1000000000000 (= 0.999999999999))
+  Level k=2: r_2=4/5 | root|x_n|<=1 | max|x|=[1, 1, 1, 1] | nodes=24 | leaves=7 | viol=2 | tight_nontriv_pairs=1 | min_all_ratio=799999999999/800000000000
+    tight nontrivial: +/-(1, 1, 1, 0)
+    VIOLATION x=(-1, -1, 0, -1): Q_2(x)=799999999999/1000000000000 < r_2=4/5 (diff=-1/1000000000000, ratio=799999999999/800000000000 (~0.999999999998))
+    VIOLATION x=(1, 1, 0, 1): Q_2(x)=799999999999/1000000000000 < r_2=4/5 (diff=-1/1000000000000, ratio=799999999999/800000000000 (~0.999999999998))
+  Level k=3: r_3=4/5 | root|x_n|<=1 | max|x|=[1, 1, 1] | nodes=11 | leaves=13 | viol=6 | tight_nontriv_pairs=2 | min_all_ratio=799999999999/800000000000
+    tight nontrivial: +/-(0, 1, 0), +/-(1, 1, 0)
+    VIOLATION x=(-1, -1, -1): Q_3(x)=799999999999/1000000000000 < r_3=4/5 (diff=-1/1000000000000, ratio=799999999999/800000000000 (~0.999999999998))
+    VIOLATION x=(-1, 0, -1): Q_3(x)=799999999999/1000000000000 < r_3=4/5 (diff=-1/1000000000000, ratio=799999999999/800000000000 (~0.999999999998))
+    VIOLATION x=(0, 0, -1): Q_3(x)=799999999999/1000000000000 < r_3=4/5 (diff=-1/1000000000000, ratio=799999999999/800000000000 (~0.999999999998))
+    VIOLATION x=(0, 0, 1): Q_3(x)=799999999999/1000000000000 < r_3=4/5 (diff=-1/1000000000000, ratio=799999999999/800000000000 (~0.999999999998))
+    VIOLATION x=(1, 0, 1): Q_3(x)=799999999999/1000000000000 < r_3=4/5 (diff=-1/1000000000000, ratio=799999999999/800000000000 (~0.999999999998))
+    VIOLATION x=(1, 1, 1): Q_3(x)=799999999999/1000000000000 < r_3=4/5 (diff=-1/1000000000000, ratio=799999999999/800000000000 (~0.999999999998))
+  Level k=4: r_4=3/5 | root|x_n|<=1 | max|x|=[1, 1] | nodes=4 | leaves=5 | viol=2 | tight_nontriv_pairs=0 | min_all_ratio=599999999999/600000000000
+    VIOLATION x=(0, -1): Q_4(x)=599999999999/1000000000000 < r_4=3/5 (diff=-1/1000000000000, ratio=599999999999/600000000000 (~0.999999999998))
+    VIOLATION x=(0, 1): Q_4(x)=599999999999/1000000000000 < r_4=3/5 (diff=-1/1000000000000, ratio=599999999999/600000000000 (~0.999999999998))
+  Level k=5: r_5=1599999999997/3000000000000 | root|x_n|<=1 | max|x|=[1] | nodes=1 | leaves=3 | viol=0 | tight_nontriv_pairs=0 | min_all_ratio=1
+    min nontrivial Q_5/r_5 = 4 (= 4) (slack = 1599999999997/1000000000000, vec = +/-(2,))
+FAILURE REASONS:
+  - Projected-SVP violated at level k=1 (0-idx 0): x=(-2, -1, -1, -1, -1) gives Q_1(x)=999999999999/1000000000000 < r_1=1 (diff=-1/1000000000000, ratio=999999999999/1000000000000)
+  - Projected-SVP violated at level k=2 (0-idx 1): x=(-1, -1, 0, -1) gives Q_2(x)=799999999999/1000000000000 < r_2=4/5 (diff=-1/1000000000000, ratio=799999999999/800000000000)
+  - Projected-SVP violated at level k=3 (0-idx 2): x=(-1, -1, -1) gives Q_3(x)=799999999999/1000000000000 < r_3=4/5 (diff=-1/1000000000000, ratio=799999999999/800000000000)
+  - Projected-SVP violated at level k=4 (0-idx 3): x=(0, -1) gives Q_4(x)=599999999999/1000000000000 < r_4=3/5 (diff=-1/1000000000000, ratio=599999999999/600000000000)
+
+==============================================================================
+WITNESS: D5_champion_tamper_mu54_minus_1e12  |  dim=5  |  VERDICT: FAIL (NOT HKZ)
+==============================================================================
+r  = [1, 4/5, 4/5, 3/5, 8/15]
+mu = {mu[2,1]=-1/2, mu[3,1]=-1/2, mu[3,2]=-1/2, mu[4,1]=-1/2, mu[4,2]=-1/2, mu[4,3]=-1/2, mu[5,1]=-1/2, mu[5,2]=-1/2, mu[5,3]=-1/2, mu[5,4]=-1000000000003/3000000000000}
+Delta(B) [exact]       = 131250000000042000000000063/13107200000000000000000000 (~10.013580322268829)
+Claimed Delta          = 131250000000042000000000063/13107200000000000000000000 (~10.013580322268829) [MATCH]
+det(G) == prod(r)      = 128/625 [EXACT CROSS-CHECK OK]
+G diag (||b_i||^2)     = [1, 21/20, 5/4, 5/4, 6250000000002000000000003/5000000000000000000000000]
+Delta factors (i>=2)   = [21/16, 25/16, 25/12, 18750000000006000000000009/8000000000000000000000000]
+Baseline comparisons:
+  Delta  > Li_Prop3.4_F5(4)     (105/16 (= 6.5625)) | diff = 45234000000042000000000063/13107200000000000000000000 (~3.4510803222)
+  Delta  > D5_root_gamma5^5     (8 (= 8)) | diff = 26392400000042000000000063/13107200000000000000000000 (~2.0135803222)
+  Delta  > D5_star_HKZ          (625/64 (= 9.765625)) | diff = 3250000000042000000000063/13107200000000000000000000 (~0.2479553222)
+  Delta  < Porter2024_upper     (78175/5184 (~15.0800540123)) | diff = -5378989999996597999999994897/1061683200000000000000000000 (~-5.0664736900)
+Search totals (primary Q_k <= r_k): nodes=79, leaves=29, violations=4, nontrivial_tight_pairs=5
+  Level k=1: r_1=1 | root|x_n|<=1 | max|x|=[2, 2, 1, 1, 1] | nodes=43 | leaves=9 | viol=2 | tight_nontriv_pairs=2 | min_all_ratio=4999999999996000000000003/5000000000000000000000000
+    tight nontrivial: +/-(1, 1, 0, 1, 0), +/-(1, 1, 1, 0, 0)
+    VIOLATION x=(-2, -1, -1, -1, -1): Q_1(x)=4999999999996000000000003/5000000000000000000000000 < r_1=1 (diff=-3999999999997/5000000000000000000000000, ratio=4999999999996000000000003/5000000000000000000000000 (~0.999999999999))
+    VIOLATION x=(2, 1, 1, 1, 1): Q_1(x)=4999999999996000000000003/5000000000000000000000000 < r_1=1 (diff=-3999999999997/5000000000000000000000000, ratio=4999999999996000000000003/5000000000000000000000000 (~0.999999999999))
+  Level k=2: r_2=4/5 | root|x_n|<=1 | max|x|=[1, 1, 1, 1] | nodes=20 | leaves=5 | viol=0 | tight_nontriv_pairs=1 | min_all_ratio=1
+    tight nontrivial: +/-(1, 1, 1, 0)
+    min nontrivial Q_2/r_2 = 1 (= 1) (slack = 0, vec = +/-(-1, -1, -1, 0))
+  Level k=3: r_3=4/5 | root|x_n|<=1 | max|x|=[1, 1, 1] | nodes=11 | leaves=9 | viol=2 | tight_nontriv_pairs=2 | min_all_ratio=3999999999996000000000003/4000000000000000000000000
+    tight nontrivial: +/-(0, 1, 0), +/-(1, 1, 0)
+    VIOLATION x=(-1, -1, -1): Q_3(x)=3999999999996000000000003/5000000000000000000000000 < r_3=4/5 (diff=-3999999999997/5000000000000000000000000, ratio=3999999999996000000000003/4000000000000000000000000 (~0.999999999999))
+    VIOLATION x=(1, 1, 1): Q_3(x)=3999999999996000000000003/5000000000000000000000000 < r_3=4/5 (diff=-3999999999997/5000000000000000000000000, ratio=3999999999996000000000003/4000000000000000000000000 (~0.999999999999))
+  Level k=4: r_4=3/5 | root|x_n|<=1 | max|x|=[1, 1] | nodes=4 | leaves=3 | viol=0 | tight_nontriv_pairs=0 | min_all_ratio=1
+    min nontrivial Q_4/r_4 = 3000000000002000000000003/3000000000000000000000000 (~1.000000000000) (slack = 2000000000003/5000000000000000000000000, vec = +/-(0, -1))
+  Level k=5: r_5=8/15 | root|x_n|<=1 | max|x|=[1] | nodes=1 | leaves=3 | viol=0 | tight_nontriv_pairs=0 | min_all_ratio=1
+    min nontrivial Q_5/r_5 = 4 (= 4) (slack = 8/5, vec = +/-(2,))
+FAILURE REASONS:
+  - Projected-SVP violated at level k=1 (0-idx 0): x=(-2, -1, -1, -1, -1) gives Q_1(x)=4999999999996000000000003/5000000000000000000000000 < r_1=1 (diff=-3999999999997/5000000000000000000000000, ratio=4999999999996000000000003/5000000000000000000000000)
+  - Projected-SVP violated at level k=3 (0-idx 2): x=(-1, -1, -1) gives Q_3(x)=3999999999996000000000003/5000000000000000000000000 < r_3=4/5 (diff=-3999999999997/5000000000000000000000000, ratio=3999999999996000000000003/4000000000000000000000000)
+
+==============================================================================
+SUMMARY
+==============================================================================
+  D2_exact                                   dim=2  hkz=True   delta=4/3                   nodes=5       [OK (expected PASS -> PASS)]
+  D3_exact                                   dim=3  hkz=True   delta=25/12                 nodes=16      [OK (expected PASS -> PASS)]
+  D4_li_exact                                dim=4  hkz=True   delta=4375/1024             nodes=40      [OK (expected PASS -> PASS)]
+  D5_star_baseline                           dim=5  hkz=True   delta=625/64                nodes=93      [OK (expected PASS -> PASS)]
+  D5_tamper_r5_minus_1e12                    dim=5  hkz=False  delta=156249999999875/15999999999968  nodes=93      [OK (expected FAIL -> FAIL)]
+  D5_tamper_r2_plus_1e12                     dim=5  hkz=False  delta=156250000000218750000000093750000000016250000000001/16000000000016000000000000000000000000000000000000  nodes=75      [OK (expected FAIL -> FAIL)]
+  D5_tamper_mu21_gt_half                     dim=5  hkz=False  delta=1250000000001000000000001/128000000000000000000000  nodes=93      [OK (expected FAIL -> FAIL)]
+  D4_tamper_r4_minus_1e12                    dim=4  hkz=False  delta=656249999999475/153599999999744  nodes=40      [OK (expected FAIL -> FAIL)]
+  D5_champion_tamper_r5_minus_1e12           dim=5  hkz=False  delta=2343749999998125/234057142856704  nodes=87      [OK (expected FAIL -> FAIL)]
+  D5_champion_tamper_mu54_minus_1e12         dim=5  hkz=False  delta=131250000000042000000000063/13107200000000000000000000  nodes=79      [OK (expected FAIL -> FAIL)]
+==============================================================================
+OVERALL EXIT STATUS: 0 (ALL CHECKS MATCHED)
+EXIT_CODE = 0
+
+--- SECTION 4: HIGHER-DIM WITNESS SUITE (theory/family_d6_d8_witnesses.json) ---
+==============================================================================
+WITNESS: D6_FamilyA_LiD4_A4  |  dim=6  |  VERDICT: PASS (EXACT HKZ VERIFIED)
+==============================================================================
+r  = [1, 4/5, 4/5, 3/5, 8/15, 1/2]
+mu = {mu[2,1]=-1/2, mu[3,1]=1/2, mu[3,2]=-1/2, mu[4,1]=1/2, mu[4,2]=-1/2, mu[4,3]=-1/2, mu[5,1]=1/2, mu[5,2]=-1/2, mu[5,3]=-1/2, mu[5,4]=-1/3, mu[6,1]=1/2, mu[6,2]=-1/2, mu[6,3]=-1/2, mu[6,4]=-1/3, mu[6,5]=-1/4}
+Delta(B) [exact]       = 1640625/65536 (~25.033950805664062)
+Claimed Delta          = 1640625/65536 (~25.033950805664062) [MATCH]
+det(G) == prod(r)      = 64/625 [EXACT CROSS-CHECK OK]
+G diag (||b_i||^2)     = [1, 21/20, 5/4, 5/4, 5/4, 5/4]
+Delta factors (i>=2)   = [21/16, 25/16, 25/12, 75/32, 5/2]
+Baseline comparisons:
+  Delta  > gamma_6^6            (64/3 (~21.3333333333)) | diff = 727571/196608 (~3.7006174723)
+Search totals (primary Q_k <= r_k): nodes=153, leaves=58, violations=0, nontrivial_tight_pairs=20
+  Level k=1: r_1=1 | root|x_n|<=1 | max|x|=[1, 2, 1, 1, 1, 1] | nodes=76 | leaves=15 | viol=0 | tight_nontriv_pairs=6 | min_all_ratio=1
+    tight nontrivial: +/-(0, 1, 0, 0, 0, 1), +/-(0, 1, 0, 0, 1, 0), +/-(0, 1, 0, 1, 0, 0), +/-(0, 1, 1, 0, 0, 0), +/-(1, -1, -1, -1, -1, 0), +/-(1, -1, -1, -1, 0, -1)
+    min nontrivial Q_1/r_1 = 1 (= 1) (slack = 0, vec = +/-(1, -1, -1, -1, 0, -1))
+  Level k=2: r_2=4/5 | root|x_n|<=1 | max|x|=[1, 1, 1, 1, 1] | nodes=41 | leaves=9 | viol=0 | tight_nontriv_pairs=3 | min_all_ratio=1
+    tight nontrivial: +/-(1, 1, 0, 0, 1), +/-(1, 1, 0, 1, 0), +/-(1, 1, 1, 0, 0)
+    min nontrivial Q_2/r_2 = 1 (= 1) (slack = 0, vec = +/-(-1, -1, 0, 0, -1))
+  Level k=3: r_3=4/5 | root|x_n|<=1 | max|x|=[1, 1, 1, 1] | nodes=22 | leaves=19 | viol=0 | tight_nontriv_pairs=8 | min_all_ratio=1
+    tight nontrivial: +/-(0, 0, 0, 1), +/-(0, 0, 1, 0), +/-(0, 1, 0, 0), +/-(1, 0, 0, 1), +/-(1, 0, 1, 0), +/-(1, 1, 0, 0), +/-(1, 1, 0, 1), +/-(1, 1, 1, 0)
+    min nontrivial Q_3/r_3 = 1 (= 1) (slack = 0, vec = +/-(-1, -1, 0, -1))
+  Level k=4: r_4=3/5 | root|x_n|<=1 | max|x|=[1, 1, 1] | nodes=9 | leaves=7 | viol=0 | tight_nontriv_pairs=2 | min_all_ratio=1
+    tight nontrivial: +/-(0, 0, 1), +/-(0, 1, 0)
+    min nontrivial Q_4/r_4 = 1 (= 1) (slack = 0, vec = +/-(0, 0, -1))
+  Level k=5: r_5=8/15 | root|x_n|<=1 | max|x|=[1, 1] | nodes=4 | leaves=5 | viol=0 | tight_nontriv_pairs=1 | min_all_ratio=1
+    tight nontrivial: +/-(0, 1)
+    min nontrivial Q_5/r_5 = 1 (= 1) (slack = 0, vec = +/-(0, -1))
+  Level k=6: r_6=1/2 | root|x_n|<=1 | max|x|=[1] | nodes=1 | leaves=3 | viol=0 | tight_nontriv_pairs=0 | min_all_ratio=1
+    min nontrivial Q_6/r_6 = 4 (= 4) (slack = 3/2, vec = +/-(2,))
+
+==============================================================================
+WITNESS: D7_FamilyA_LiD4_A5  |  dim=7  |  VERDICT: PASS (EXACT HKZ VERIFIED)
+==============================================================================
+r  = [1, 4/5, 4/5, 3/5, 8/15, 1/2, 12/25]
+mu = {mu[2,1]=-1/2, mu[3,1]=1/2, mu[3,2]=-1/2, mu[4,1]=1/2, mu[4,2]=-1/2, mu[4,3]=-1/2, mu[5,1]=1/2, mu[5,2]=-1/2, mu[5,3]=-1/2, mu[5,4]=-1/3, mu[6,1]=1/2, mu[6,2]=-1/2, mu[6,3]=-1/2, mu[6,4]=-1/3, mu[6,5]=-1/4, mu[7,1]=1/2, mu[7,2]=-1/2, mu[7,3]=-1/2, mu[7,4]=-1/3, mu[7,5]=-1/4, mu[7,6]=-1/5}
+Delta(B) [exact]       = 68359375/1048576 (~65.192580223083496)
+Claimed Delta          = 68359375/1048576 (~65.192580223083496) [MATCH]
+det(G) == prod(r)      = 768/15625 [EXACT CROSS-CHECK OK]
+G diag (||b_i||^2)     = [1, 21/20, 5/4, 5/4, 5/4, 5/4, 5/4]
+Delta factors (i>=2)   = [21/16, 25/16, 25/12, 75/32, 5/2, 125/48]
+Baseline comparisons:
+  Delta  > gamma_7^7            (64 (= 64)) | diff = 1250511/1048576 (~1.1925802230)
+Search totals (primary Q_k <= r_k): nodes=250, leaves=79, violations=0, nontrivial_tight_pairs=29
+  Level k=1: r_1=1 | root|x_n|<=1 | max|x|=[1, 3, 2, 1, 1, 1, 1] | nodes=121 | leaves=19 | viol=0 | tight_nontriv_pairs=8 | min_all_ratio=1
+    tight nontrivial: +/-(0, 1, 0, 0, 0, 0, 1), +/-(0, 1, 0, 0, 0, 1, 0), +/-(0, 1, 0, 0, 1, 0, 0), +/-(0, 1, 0, 1, 0, 0, 0), +/-(0, 1, 1, 0, 0, 0, 0), +/-(1, -1, -1, -1, -1, 0, 0), +/-(1, -1, -1, -1, 0, -1, 0), +/-(1, -1, -1, -1, 0, 0, -1)
+    min nontrivial Q_1/r_1 = 1 (= 1) (slack = 0, vec = +/-(1, -1, -1, -1, 0, 0, -1))
+  Level k=2: r_2=4/5 | root|x_n|<=1 | max|x|=[1, 1, 1, 1, 1, 1] | nodes=62 | leaves=11 | viol=0 | tight_nontriv_pairs=4 | min_all_ratio=1
+    tight nontrivial: +/-(1, 1, 0, 0, 0, 1), +/-(1, 1, 0, 0, 1, 0), +/-(1, 1, 0, 1, 0, 0), +/-(1, 1, 1, 0, 0, 0)
+    min nontrivial Q_2/r_2 = 1 (= 1) (slack = 0, vec = +/-(-1, -1, 0, 0, 0, -1))
+  Level k=3: r_3=4/5 | root|x_n|<=1 | max|x|=[1, 1, 1, 1, 1] | nodes=37 | leaves=25 | viol=0 | tight_nontriv_pairs=11 | min_all_ratio=1
+    tight nontrivial: +/-(0, 0, 0, 0, 1), +/-(0, 0, 0, 1, 0), +/-(0, 0, 1, 0, 0), +/-(0, 1, 0, 0, 0), +/-(1, 0, 0, 0, 1), +/-(1, 0, 0, 1, 0), +/-(1, 0, 1, 0, 0), +/-(1, 1, 0, 0, 0), +/-(1, 1, 0, 0, 1), +/-(1, 1, 0, 1, 0), +/-(1, 1, 1, 0, 0)
+    min nontrivial Q_3/r_3 = 1 (= 1) (slack = 0, vec = +/-(-1, -1, 0, 0, -1))
+  Level k=4: r_4=3/5 | root|x_n|<=1 | max|x|=[1, 1, 1, 1] | nodes=16 | leaves=9 | viol=0 | tight_nontriv_pairs=3 | min_all_ratio=1
+    tight nontrivial: +/-(0, 0, 0, 1), +/-(0, 0, 1, 0), +/-(0, 1, 0, 0)
+    min nontrivial Q_4/r_4 = 1 (= 1) (slack = 0, vec = +/-(0, 0, 0, -1))
+  Level k=5: r_5=8/15 | root|x_n|<=1 | max|x|=[1, 1, 1] | nodes=9 | leaves=7 | viol=0 | tight_nontriv_pairs=2 | min_all_ratio=1
+    tight nontrivial: +/-(0, 0, 1), +/-(0, 1, 0)
+    min nontrivial Q_5/r_5 = 1 (= 1) (slack = 0, vec = +/-(0, 0, -1))
+  Level k=6: r_6=1/2 | root|x_n|<=1 | max|x|=[1, 1] | nodes=4 | leaves=5 | viol=0 | tight_nontriv_pairs=1 | min_all_ratio=1
+    tight nontrivial: +/-(0, 1)
+    min nontrivial Q_6/r_6 = 1 (= 1) (slack = 0, vec = +/-(0, -1))
+  Level k=7: r_7=12/25 | root|x_n|<=1 | max|x|=[1] | nodes=1 | leaves=3 | viol=0 | tight_nontriv_pairs=0 | min_all_ratio=1
+    min nontrivial Q_7/r_7 = 4 (= 4) (slack = 36/25, vec = +/-(2,))
+
+==============================================================================
+WITNESS: D8_FamilyA_LiD4_A6  |  dim=8  |  VERDICT: PASS (EXACT HKZ VERIFIED)
+==============================================================================
+r  = [1, 4/5, 4/5, 3/5, 8/15, 1/2, 12/25, 7/15]
+mu = {mu[2,1]=-1/2, mu[3,1]=1/2, mu[3,2]=-1/2, mu[4,1]=1/2, mu[4,2]=-1/2, mu[4,3]=-1/2, mu[5,1]=1/2, mu[5,2]=-1/2, mu[5,3]=-1/2, mu[5,4]=-1/3, mu[6,1]=1/2, mu[6,2]=-1/2, mu[6,3]=-1/2, mu[6,4]=-1/3, mu[6,5]=-1/4, mu[7,1]=1/2, mu[7,2]=-1/2, mu[7,3]=-1/2, mu[7,4]=-1/3, mu[7,5]=-1/4, mu[7,6]=-1/5, mu[8,1]=1/2, mu[8,2]=-1/2, mu[8,3]=-1/2, mu[8,4]=-1/3, mu[8,5]=-1/4, mu[8,6]=-1/5, mu[8,7]=-1/6}
+Delta(B) [exact]       = 732421875/4194304 (~174.622982740402221)
+Claimed Delta          = 732421875/4194304 (~174.622982740402221) [MATCH]
+det(G) == prod(r)      = 1792/78125 [EXACT CROSS-CHECK OK]
+G diag (||b_i||^2)     = [1, 21/20, 5/4, 5/4, 5/4, 5/4, 5/4, 5/4]
+Delta factors (i>=2)   = [21/16, 25/16, 25/12, 75/32, 5/2, 125/48, 75/28]
+Baseline comparisons:
+  Delta  < gamma_8^8            (256 (= 256)) | diff = -341319949/4194304 (~-81.3770172595)
+Search totals (primary Q_k <= r_k): nodes=372, leaves=102, violations=0, nontrivial_tight_pairs=39
+  Level k=1: r_1=1 | root|x_n|<=1 | max|x|=[1, 3, 2, 1, 1, 1, 1, 1] | nodes=174 | leaves=23 | viol=0 | tight_nontriv_pairs=10 | min_all_ratio=1
+    tight nontrivial: +/-(0, 1, 0, 0, 0, 0, 0, 1), +/-(0, 1, 0, 0, 0, 0, 1, 0), +/-(0, 1, 0, 0, 0, 1, 0, 0), +/-(0, 1, 0, 0, 1, 0, 0, 0), +/-(0, 1, 0, 1, 0, 0, 0, 0), +/-(0, 1, 1, 0, 0, 0, 0, 0), +/-(1, -1, -1, -1, -1, 0, 0, 0), +/-(1, -1, -1, -1, 0, -1, 0, 0), +/-(1, -1, -1, -1, 0, 0, -1, 0), +/-(1, -1, -1, -1, 0, 0, 0, -1)
+    min nontrivial Q_1/r_1 = 1 (= 1) (slack = 0, vec = +/-(1, -1, -1, -1, 0, 0, 0, -1))
+  Level k=2: r_2=4/5 | root|x_n|<=1 | max|x|=[1, 1, 1, 1, 1, 1, 1] | nodes=87 | leaves=13 | viol=0 | tight_nontriv_pairs=5 | min_all_ratio=1
+    tight nontrivial: +/-(1, 1, 0, 0, 0, 0, 1), +/-(1, 1, 0, 0, 0, 1, 0), +/-(1, 1, 0, 0, 1, 0, 0), +/-(1, 1, 0, 1, 0, 0, 0), +/-(1, 1, 1, 0, 0, 0, 0)
+    min nontrivial Q_2/r_2 = 1 (= 1) (slack = 0, vec = +/-(-1, -1, 0, 0, 0, 0, -1))
+  Level k=3: r_3=4/5 | root|x_n|<=1 | max|x|=[1, 1, 1, 1, 1, 1] | nodes=56 | leaves=31 | viol=0 | tight_nontriv_pairs=14 | min_all_ratio=1
+    tight nontrivial: +/-(0, 0, 0, 0, 0, 1), +/-(0, 0, 0, 0, 1, 0), +/-(0, 0, 0, 1, 0, 0), +/-(0, 0, 1, 0, 0, 0), +/-(0, 1, 0, 0, 0, 0), +/-(1, 0, 0, 0, 0, 1), +/-(1, 0, 0, 0, 1, 0), +/-(1, 0, 0, 1, 0, 0), +/-(1, 0, 1, 0, 0, 0), +/-(1, 1, 0, 0, 0, 0), +/-(1, 1, 0, 0, 0, 1), +/-(1, 1, 0, 0, 1, 0) ... (+2 more)
+    min nontrivial Q_3/r_3 = 1 (= 1) (slack = 0, vec = +/-(-1, -1, 0, 0, 0, -1))
+  Level k=4: r_4=3/5 | root|x_n|<=1 | max|x|=[1, 1, 1, 1, 1] | nodes=25 | leaves=11 | viol=0 | tight_nontriv_pairs=4 | min_all_ratio=1
+    tight nontrivial: +/-(0, 0, 0, 0, 1), +/-(0, 0, 0, 1, 0), +/-(0, 0, 1, 0, 0), +/-(0, 1, 0, 0, 0)
+    min nontrivial Q_4/r_4 = 1 (= 1) (slack = 0, vec = +/-(0, 0, 0, 0, -1))
+  Level k=5: r_5=8/15 | root|x_n|<=1 | max|x|=[1, 1, 1, 1] | nodes=16 | leaves=9 | viol=0 | tight_nontriv_pairs=3 | min_all_ratio=1
+    tight nontrivial: +/-(0, 0, 0, 1), +/-(0, 0, 1, 0), +/-(0, 1, 0, 0)
+    min nontrivial Q_5/r_5 = 1 (= 1) (slack = 0, vec = +/-(0, 0, 0, -1))
+  Level k=6: r_6=1/2 | root|x_n|<=1 | max|x|=[1, 1, 1] | nodes=9 | leaves=7 | viol=0 | tight_nontriv_pairs=2 | min_all_ratio=1
+    tight nontrivial: +/-(0, 0, 1), +/-(0, 1, 0)
+    min nontrivial Q_6/r_6 = 1 (= 1) (slack = 0, vec = +/-(0, 0, -1))
+  Level k=7: r_7=12/25 | root|x_n|<=1 | max|x|=[1, 1] | nodes=4 | leaves=5 | viol=0 | tight_nontriv_pairs=1 | min_all_ratio=1
+    tight nontrivial: +/-(0, 1)
+    min nontrivial Q_7/r_7 = 1 (= 1) (slack = 0, vec = +/-(0, -1))
+  Level k=8: r_8=7/15 | root|x_n|<=1 | max|x|=[1] | nodes=1 | leaves=3 | viol=0 | tight_nontriv_pairs=0 | min_all_ratio=1
+    min nontrivial Q_8/r_8 = 4 (= 4) (slack = 7/5, vec = +/-(2,))
+
+==============================================================================
+WITNESS: D6_champion_append  |  dim=6  |  VERDICT: PASS (EXACT HKZ VERIFIED)
+==============================================================================
+r  = [1, 4/5, 4/5, 3/5, 8/15, 31/60]
+mu = {mu[2,1]=-1/2, mu[3,1]=1/2, mu[3,2]=-1/2, mu[4,1]=1/2, mu[4,2]=-1/2, mu[4,3]=-1/2, mu[5,1]=1/2, mu[5,2]=-1/2, mu[5,3]=-1/2, mu[5,4]=-1/3, mu[6,1]=1/2, mu[6,2]=1/2, mu[6,3]=-1/2, mu[6,4]=-1/2, mu[6,5]=-1/2}
+Delta(B) [exact]       = 28546875/1015808 (~28.102628646358366)
+Claimed Delta          = 28546875/1015808 (~28.102628646358366) [MATCH]
+det(G) == prod(r)      = 992/9375 [EXACT CROSS-CHECK OK]
+G diag (||b_i||^2)     = [1, 21/20, 5/4, 5/4, 5/4, 29/20]
+Delta factors (i>=2)   = [21/16, 25/16, 25/12, 75/32, 87/31]
+Baseline comparisons:
+  Delta  > gamma_6^6            (64/3 (~21.3333333333)) | diff = 20628913/3047424 (~6.7692953130)
+Search totals (primary Q_k <= r_k): nodes=153, leaves=48, violations=0, nontrivial_tight_pairs=15
+  Level k=1: r_1=1 | root|x_n|<=1 | max|x|=[1, 2, 2, 1, 1, 1] | nodes=78 | leaves=15 | viol=0 | tight_nontriv_pairs=6 | min_all_ratio=1
+    tight nontrivial: +/-(0, 1, 0, 0, 1, 0), +/-(0, 1, 0, 1, 0, 0), +/-(0, 1, 1, 0, 0, 0), +/-(1, -1, -1, -1, -1, 0), +/-(1, -1, -1, -1, 0, -1), +/-(1, 0, -1, 0, 0, -1)
+    min nontrivial Q_1/r_1 = 1 (= 1) (slack = 0, vec = +/-(1, -1, -1, -1, 0, -1))
+  Level k=2: r_2=4/5 | root|x_n|<=1 | max|x|=[1, 1, 1, 1, 1] | nodes=39 | leaves=7 | viol=0 | tight_nontriv_pairs=2 | min_all_ratio=1
+    tight nontrivial: +/-(1, 1, 0, 1, 0), +/-(1, 1, 1, 0, 0)
+    min nontrivial Q_2/r_2 = 1 (= 1) (slack = 0, vec = +/-(-1, -1, 0, -1, 0))
+  Level k=3: r_3=4/5 | root|x_n|<=1 | max|x|=[1, 1, 1, 1] | nodes=24 | leaves=15 | viol=0 | tight_nontriv_pairs=6 | min_all_ratio=1
+    tight nontrivial: +/-(0, 0, 1, 0), +/-(0, 1, 0, 0), +/-(1, 0, 1, 0), +/-(1, 1, 0, 0), +/-(1, 1, 0, 1), +/-(1, 1, 1, 0)
+    min nontrivial Q_3/r_3 = 1 (= 1) (slack = 0, vec = +/-(-1, -1, 0, -1))
+  Level k=4: r_4=3/5 | root|x_n|<=1 | max|x|=[1, 1, 1] | nodes=7 | leaves=5 | viol=0 | tight_nontriv_pairs=1 | min_all_ratio=1
+    tight nontrivial: +/-(0, 1, 0)
+    min nontrivial Q_4/r_4 = 1 (= 1) (slack = 0, vec = +/-(0, -1, 0))
+  Level k=5: r_5=8/15 | root|x_n|<=1 | max|x|=[1, 1] | nodes=4 | leaves=3 | viol=0 | tight_nontriv_pairs=0 | min_all_ratio=1
+    min nontrivial Q_5/r_5 = 39/32 (= 1.21875) (slack = 7/60, vec = +/-(-1, -1))
+  Level k=6: r_6=31/60 | root|x_n|<=1 | max|x|=[1] | nodes=1 | leaves=3 | viol=0 | tight_nontriv_pairs=0 | min_all_ratio=1
+    min nontrivial Q_6/r_6 = 4 (= 4) (slack = 31/20, vec = +/-(2,))
+
+==============================================================================
+WITNESS: D6_A1_x_D5_champion  |  dim=6  |  VERDICT: PASS (EXACT HKZ VERIFIED)
+==============================================================================
+r  = [1, 1, 4/5, 4/5, 3/5, 8/15]
+mu = {mu[2,1]=-1/2, mu[3,1]=-1/2, mu[3,2]=-1/2, mu[4,1]=-1/2, mu[4,2]=-1/2, mu[4,3]=-1/2, mu[5,1]=-1/2, mu[5,2]=-1/2, mu[5,3]=-1/2, mu[5,4]=-1/2, mu[6,1]=-1/2, mu[6,2]=-1/2, mu[6,3]=-1/2, mu[6,4]=-1/2, mu[6,5]=-1/3}
+Delta(B) [exact]       = 219375/8192 (= 26.7791748046875)
+Claimed Delta          = 219375/8192 (= 26.7791748046875) [MATCH]
+det(G) == prod(r)      = 128/625 [EXACT CROSS-CHECK OK]
+G diag (||b_i||^2)     = [1, 5/4, 13/10, 3/2, 3/2, 3/2]
+Delta factors (i>=2)   = [5/4, 13/8, 15/8, 5/2, 45/16]
+Baseline comparisons:
+  Delta  > gamma_6^6            (64/3 (~21.3333333333)) | diff = 133837/24576 (~5.4458414713)
+Search totals (primary Q_k <= r_k): nodes=145, leaves=44, violations=0, nontrivial_tight_pairs=13
+  Level k=1: r_1=1 | root|x_n|<=1 | max|x|=[3, 2, 2, 1, 1, 1] | nodes=58 | leaves=5 | viol=0 | tight_nontriv_pairs=1 | min_all_ratio=1
+    tight nontrivial: +/-(3, 2, 1, 1, 1, 1)
+    min nontrivial Q_1/r_1 = 1 (= 1) (slack = 0, vec = +/-(-3, -2, -1, -1, -1, -1))
+  Level k=2: r_2=1 | root|x_n|<=1 | max|x|=[2, 2, 1, 1, 1] | nodes=47 | leaves=11 | viol=0 | tight_nontriv_pairs=4 | min_all_ratio=1
+    tight nontrivial: +/-(1, 1, 0, 0, 1), +/-(1, 1, 0, 1, 0), +/-(1, 1, 1, 0, 0), +/-(2, 1, 1, 1, 1)
+    min nontrivial Q_2/r_2 = 1 (= 1) (slack = 0, vec = +/-(-2, -1, -1, -1, -1))
+  Level k=3: r_3=4/5 | root|x_n|<=1 | max|x|=[1, 1, 1, 1] | nodes=24 | leaves=7 | viol=0 | tight_nontriv_pairs=2 | min_all_ratio=1
+    tight nontrivial: +/-(1, 1, 0, 1), +/-(1, 1, 1, 0)
+    min nontrivial Q_3/r_3 = 1 (= 1) (slack = 0, vec = +/-(-1, -1, 0, -1))
+  Level k=4: r_4=4/5 | root|x_n|<=1 | max|x|=[1, 1, 1] | nodes=11 | leaves=13 | viol=0 | tight_nontriv_pairs=5 | min_all_ratio=1
+    tight nontrivial: +/-(0, 0, 1), +/-(0, 1, 0), +/-(1, 0, 1), +/-(1, 1, 0), +/-(1, 1, 1)
+    min nontrivial Q_4/r_4 = 1 (= 1) (slack = 0, vec = +/-(-1, -1, -1))
+  Level k=5: r_5=3/5 | root|x_n|<=1 | max|x|=[1, 1] | nodes=4 | leaves=5 | viol=0 | tight_nontriv_pairs=1 | min_all_ratio=1
+    tight nontrivial: +/-(0, 1)
+    min nontrivial Q_5/r_5 = 1 (= 1) (slack = 0, vec = +/-(0, -1))
+  Level k=6: r_6=8/15 | root|x_n|<=1 | max|x|=[1] | nodes=1 | leaves=3 | viol=0 | tight_nontriv_pairs=0 | min_all_ratio=1
+    min nontrivial Q_6/r_6 = 4 (= 4) (slack = 8/5, vec = +/-(2,))
+
+==============================================================================
+WITNESS: D7_champion_append2  |  dim=7  |  VERDICT: PASS (EXACT HKZ VERIFIED)
+==============================================================================
+r  = [1, 4/5, 4/5, 3/5, 8/15, 31/60, 563/1240]
+mu = {mu[2,1]=-1/2, mu[3,1]=1/2, mu[3,2]=-1/2, mu[4,1]=1/2, mu[4,2]=-1/2, mu[4,3]=-1/2, mu[5,1]=1/2, mu[5,2]=-1/2, mu[5,3]=-1/2, mu[5,4]=-1/3, mu[6,1]=1/2, mu[6,2]=1/2, mu[6,3]=-1/2, mu[6,4]=-1/2, mu[6,5]=-1/2, mu[7,1]=-1/2, mu[7,2]=-1/2, mu[7,3]=1/2, mu[7,4]=-1/2, mu[7,5]=3/8, mu[7,6]=-15/31}
+Delta(B) [exact]       = 827859375/9224192 (~89.748714575759047)
+Claimed Delta          = 827859375/9224192 (~89.748714575759047) [MATCH]
+det(G) == prod(r)      = 2252/46875 [EXACT CROSS-CHECK OK]
+G diag (||b_i||^2)     = [1, 21/20, 5/4, 5/4, 5/4, 29/20, 29/20]
+Delta factors (i>=2)   = [21/16, 25/16, 25/12, 75/32, 87/31, 1798/563]
+Baseline comparisons:
+  Delta  > gamma_7^7            (64 (= 64)) | diff = 237511087/9224192 (~25.7487145757)
+Search totals (primary Q_k <= r_k): nodes=268, leaves=71, violations=0, nontrivial_tight_pairs=25
+  Level k=1: r_1=1 | root|x_n|<=1 | max|x|=[1, 2, 2, 1, 1, 1, 1] | nodes=127 | leaves=21 | viol=0 | tight_nontriv_pairs=9 | min_all_ratio=1
+    tight nontrivial: +/-(0, 1, 0, 0, 1, 0, 0), +/-(0, 1, 0, 1, 0, 0, 0), +/-(0, 1, 0, 1, 0, 1, 1), +/-(0, 1, 1, 0, 0, 0, 0), +/-(1, -1, -1, -1, -1, 0, 0), +/-(1, -1, -1, -1, 0, -1, 0), +/-(1, -1, -1, 0, -1, 0, 1), +/-(1, 0, -1, 0, 0, -1, 0), +/-(1, 0, -1, 0, 0, 0, 1)
+    min nontrivial Q_1/r_1 = 1 (= 1) (slack = 0, vec = +/-(0, -1, 0, -1, 0, -1, -1))
+  Level k=2: r_2=4/5 | root|x_n|<=1 | max|x|=[1, 1, 1, 1, 1, 1] | nodes=68 | leaves=11 | viol=0 | tight_nontriv_pairs=4 | min_all_ratio=1
+    tight nontrivial: +/-(1, 0, 1, 0, 0, 1), +/-(1, 1, 0, 1, 0, 0), +/-(1, 1, 1, 0, 0, 0), +/-(1, 1, 1, 0, 1, 1)
+    min nontrivial Q_2/r_2 = 1 (= 1) (slack = 0, vec = +/-(-1, -1, -1, 0, -1, -1))
+  Level k=3: r_3=4/5 | root|x_n|<=1 | max|x|=[1, 1, 1, 1, 1] | nodes=45 | leaves=23 | viol=0 | tight_nontriv_pairs=10 | min_all_ratio=1
+    tight nontrivial: +/-(0, 0, 1, 0, 0), +/-(0, 1, 0, 0, 0), +/-(0, 1, 0, 0, 1), +/-(0, 1, 0, 1, 1), +/-(1, 0, 1, 0, -1), +/-(1, 0, 1, 0, 0), +/-(1, 1, 0, 0, 0), +/-(1, 1, 0, 1, 0), +/-(1, 1, 0, 1, 1), +/-(1, 1, 1, 0, 0)
+    min nontrivial Q_3/r_3 = 1 (= 1) (slack = 0, vec = +/-(-1, -1, 0, -1, -1))
+  Level k=4: r_4=3/5 | root|x_n|<=1 | max|x|=[1, 1, 1, 1] | nodes=16 | leaves=7 | viol=0 | tight_nontriv_pairs=2 | min_all_ratio=1
+    tight nontrivial: +/-(0, 1, 0, 0), +/-(1, 0, 1, 1)
+    min nontrivial Q_4/r_4 = 1 (= 1) (slack = 0, vec = +/-(-1, 0, -1, -1))
+  Level k=5: r_5=8/15 | root|x_n|<=1 | max|x|=[1, 1, 1] | nodes=7 | leaves=3 | viol=0 | tight_nontriv_pairs=0 | min_all_ratio=1
+    min nontrivial Q_5/r_5 = 9/8 (= 1.125) (slack = 1/15, vec = +/-(0, -1, -1))
+  Level k=6: r_6=31/60 | root|x_n|<=1 | max|x|=[1, 1] | nodes=4 | leaves=3 | viol=0 | tight_nontriv_pairs=0 | min_all_ratio=1
+    min nontrivial Q_6/r_6 = 69/62 (~1.112903225806) (slack = 7/120, vec = +/-(0, -1))
+  Level k=7: r_7=563/1240 | root|x_n|<=1 | max|x|=[1] | nodes=1 | leaves=3 | viol=0 | tight_nontriv_pairs=0 | min_all_ratio=1
+    min nontrivial Q_7/r_7 = 4 (= 4) (slack = 1689/1240, vec = +/-(2,))
+
+==============================================================================
+WITNESS: D7_A1_x_E6  |  dim=7  |  VERDICT: PASS (EXACT HKZ VERIFIED)
+==============================================================================
+r  = [1, 1, 3/4, 2/3, 1/2, 1/2, 3/8]
+mu = {mu[2,1]=-1/2, mu[3,1]=-1/2, mu[3,2]=-1/2, mu[4,1]=-1/2, mu[4,2]=-1/2, mu[4,3]=1/3, mu[5,1]=-1/2, mu[5,2]=-1/2, mu[5,3]=1/3, mu[5,4]=-1/2, mu[6,1]=-1/2, mu[6,2]=-1/2, mu[6,3]=-1/3, mu[6,4]=-1/4, mu[6,5]=-1/2, mu[7,1]=-1/2, mu[7,2]=-1/2, mu[7,3]=1/3, mu[7,4]=-1/2, mu[7,5]=0, mu[7,6]=-1/2}
+Delta(B) [exact]       = 15625/192 (~81.380208333333333)
+Claimed Delta          = 15625/192 (~81.380208333333333) [MATCH]
+det(G) == prod(r)      = 3/64 [EXACT CROSS-CHECK OK]
+G diag (||b_i||^2)     = [1, 5/4, 5/4, 5/4, 5/4, 5/4, 5/4]
+Delta factors (i>=2)   = [5/4, 5/3, 15/8, 5/2, 5/2, 10/3]
+Baseline comparisons:
+  Delta  > gamma_7^7            (64 (= 64)) | diff = 3337/192 (~17.3802083333)
+Search totals (primary Q_k <= r_k): nodes=376, leaves=163, violations=0, nontrivial_tight_pairs=71
+  Level k=1: r_1=1 | root|x_n|<=1 | max|x|=[3, 2, 1, 2, 1, 1, 1] | nodes=183 | leaves=35 | viol=0 | tight_nontriv_pairs=16 | min_all_ratio=1
+    tight nontrivial: +/-(0, 0, 0, 0, 1, 0, -1), +/-(0, 0, 1, -1, 0, 0, 0), +/-(0, 0, 1, 0, -1, 0, 0), +/-(0, 0, 1, 0, 0, 0, -1), +/-(1, 1, -1, 1, 0, 0, 1), +/-(1, 1, -1, 1, 1, 0, 0), +/-(1, 1, 0, 0, 0, 0, 1), +/-(1, 1, 0, 0, 0, 1, 0), +/-(1, 1, 0, 0, 1, 0, 0), +/-(1, 1, 0, 1, 0, 0, 0), +/-(1, 1, 1, 0, 0, 0, 0), +/-(2, 1, -1, 1, 1, 1, 1) ... (+4 more)
+    min nontrivial Q_1/r_1 = 1 (= 1) (slack = 0, vec = +/-(-3, -2, 1, -2, -1, -1, -1))
+  Level k=2: r_2=1 | root|x_n|<=1 | max|x|=[2, 1, 2, 1, 1, 1] | nodes=110 | leaves=73 | viol=0 | tight_nontriv_pairs=35 | min_all_ratio=1
+    tight nontrivial: +/-(0, 0, 0, 0, 0, 1), +/-(0, 0, 0, 0, 1, 0), +/-(0, 0, 0, 1, 0, -1), +/-(0, 0, 0, 1, 0, 0), +/-(0, 0, 1, 0, 0, 0), +/-(0, 1, -1, -1, 0, 0), +/-(0, 1, -1, 0, 0, -1), +/-(0, 1, -1, 0, 0, 0), +/-(0, 1, 0, -1, 0, 0), +/-(0, 1, 0, 0, 0, -1), +/-(0, 1, 0, 0, 0, 0), +/-(1, -1, 1, 0, 0, 1) ... (+23 more)
+    min nontrivial Q_2/r_2 = 1 (= 1) (slack = 0, vec = +/-(-2, 1, -2, -1, -1, -1))
+  Level k=3: r_3=3/4 | root|x_n|<=1 | max|x|=[1, 1, 1, 1, 1] | nodes=43 | leaves=21 | viol=0 | tight_nontriv_pairs=9 | min_all_ratio=1
+    tight nontrivial: +/-(0, 0, 0, 0, 1), +/-(0, 0, 0, 1, 0), +/-(0, 0, 1, 0, 0), +/-(0, 1, 0, 0, 0), +/-(0, 1, 0, 1, 1), +/-(0, 1, 1, 1, 0), +/-(1, -1, -1, -1, -1), +/-(1, -1, -1, 0, 0), +/-(1, -1, 0, 0, -1)
+    min nontrivial Q_3/r_3 = 1 (= 1) (slack = 0, vec = +/-(1, -1, -1, -1, -1))
+  Level k=4: r_4=2/3 | root|x_n|<=1 | max|x|=[1, 1, 1, 1] | nodes=24 | leaves=19 | viol=0 | tight_nontriv_pairs=8 | min_all_ratio=1
+    tight nontrivial: +/-(0, 0, 0, 1), +/-(0, 0, 1, 0), +/-(0, 1, 0, 0), +/-(1, 0, 0, 1), +/-(1, 0, 1, 1), +/-(1, 1, 0, 0), +/-(1, 1, 1, 0), +/-(1, 1, 1, 1)
+    min nontrivial Q_4/r_4 = 1 (= 1) (slack = 0, vec = +/-(-1, -1, -1, -1))
+  Level k=5: r_5=1/2 | root|x_n|<=1 | max|x|=[1, 1, 1] | nodes=11 | leaves=5 | viol=0 | tight_nontriv_pairs=1 | min_all_ratio=1
+    tight nontrivial: +/-(0, 0, 1)
+    min nontrivial Q_5/r_5 = 1 (= 1) (slack = 0, vec = +/-(0, 0, -1))
+  Level k=6: r_6=1/2 | root|x_n|<=1 | max|x|=[1, 1] | nodes=4 | leaves=7 | viol=0 | tight_nontriv_pairs=2 | min_all_ratio=1
+    tight nontrivial: +/-(0, 1), +/-(1, 1)
+    min nontrivial Q_6/r_6 = 1 (= 1) (slack = 0, vec = +/-(-1, -1))
+  Level k=7: r_7=3/8 | root|x_n|<=1 | max|x|=[1] | nodes=1 | leaves=3 | viol=0 | tight_nontriv_pairs=0 | min_all_ratio=1
+    min nontrivial Q_7/r_7 = 4 (= 4) (slack = 9/8, vec = +/-(2,))
+
+==============================================================================
+WITNESS: D8_champion_A1_x_D7  |  dim=8  |  VERDICT: PASS (EXACT HKZ VERIFIED)
+==============================================================================
+r  = [1, 1, 4/5, 4/5, 3/5, 8/15, 31/60, 563/1240]
+mu = {mu[2,1]=-1/2, mu[3,1]=-1/2, mu[3,2]=-1/2, mu[4,1]=-1/2, mu[4,2]=1/2, mu[4,3]=-1/2, mu[5,1]=-1/2, mu[5,2]=1/2, mu[5,3]=-1/2, mu[5,4]=-1/2, mu[6,1]=-1/2, mu[6,2]=1/2, mu[6,3]=-1/2, mu[6,4]=-1/2, mu[6,5]=-1/3, mu[7,1]=-1/2, mu[7,2]=1/2, mu[7,3]=1/2, mu[7,4]=-1/2, mu[7,5]=-1/2, mu[7,6]=-1/2, mu[8,1]=-1/2, mu[8,2]=-1/2, mu[8,3]=-1/2, mu[8,4]=1/2, mu[8,5]=-1/2, mu[8,6]=3/8, mu[8,7]=-15/31}
+Delta(B) [exact]       = 190198125/576512 (~329.911823171070159)
+Claimed Delta          = 190198125/576512 (~329.911823171070159) [MATCH]
+det(G) == prod(r)      = 2252/46875 [EXACT CROSS-CHECK OK]
+G diag (||b_i||^2)     = [1, 5/4, 13/10, 3/2, 3/2, 3/2, 17/10, 17/10]
+Delta factors (i>=2)   = [5/4, 13/8, 15/8, 5/2, 45/16, 102/31, 2108/563]
+Baseline comparisons:
+  Delta  > gamma_8^8            (256 (= 256)) | diff = 42611053/576512 (~73.9118231710)
+Search totals (primary Q_k <= r_k): nodes=416, leaves=82, violations=0, nontrivial_tight_pairs=29
+  Level k=1: r_1=1 | root|x_n|<=1 | max|x|=[2, 1, 2, 2, 1, 1, 1, 1] | nodes=148 | leaves=11 | viol=0 | tight_nontriv_pairs=4 | min_all_ratio=1
+    tight nontrivial: +/-(1, 0, 1, 0, 0, 1, 0, 0), +/-(1, 0, 1, 0, 1, 0, 0, 0), +/-(1, 0, 1, 1, 0, 0, 0, 0), +/-(2, 0, 1, 0, 1, 0, 1, 1)
+    min nontrivial Q_1/r_1 = 1 (= 1) (slack = 0, vec = +/-(-2, 0, -1, 0, -1, 0, -1, -1))
+  Level k=2: r_2=1 | root|x_n|<=1 | max|x|=[1, 2, 2, 1, 1, 1, 1] | nodes=127 | leaves=21 | viol=0 | tight_nontriv_pairs=9 | min_all_ratio=1
+    tight nontrivial: +/-(0, 1, 0, 0, 1, 0, 0), +/-(0, 1, 0, 1, 0, 0, 0), +/-(0, 1, 0, 1, 0, 1, 1), +/-(0, 1, 1, 0, 0, 0, 0), +/-(1, -1, -1, -1, -1, 0, 0), +/-(1, -1, -1, -1, 0, -1, 0), +/-(1, -1, -1, 0, -1, 0, 1), +/-(1, 0, -1, 0, 0, -1, 0), +/-(1, 0, -1, 0, 0, 0, 1)
+    min nontrivial Q_2/r_2 = 1 (= 1) (slack = 0, vec = +/-(0, -1, 0, -1, 0, -1, -1))
+  Level k=3: r_3=4/5 | root|x_n|<=1 | max|x|=[1, 1, 1, 1, 1, 1] | nodes=68 | leaves=11 | viol=0 | tight_nontriv_pairs=4 | min_all_ratio=1
+    tight nontrivial: +/-(1, 0, 1, 0, 0, 1), +/-(1, 1, 0, 1, 0, 0), +/-(1, 1, 1, 0, 0, 0), +/-(1, 1, 1, 0, 1, 1)
+    min nontrivial Q_3/r_3 = 1 (= 1) (slack = 0, vec = +/-(-1, -1, -1, 0, -1, -1))
+  Level k=4: r_4=4/5 | root|x_n|<=1 | max|x|=[1, 1, 1, 1, 1] | nodes=45 | leaves=23 | viol=0 | tight_nontriv_pairs=10 | min_all_ratio=1
+    tight nontrivial: +/-(0, 0, 1, 0, 0), +/-(0, 1, 0, 0, 0), +/-(0, 1, 0, 0, 1), +/-(0, 1, 0, 1, 1), +/-(1, 0, 1, 0, -1), +/-(1, 0, 1, 0, 0), +/-(1, 1, 0, 0, 0), +/-(1, 1, 0, 1, 0), +/-(1, 1, 0, 1, 1), +/-(1, 1, 1, 0, 0)
+    min nontrivial Q_4/r_4 = 1 (= 1) (slack = 0, vec = +/-(-1, -1, 0, -1, -1))
+  Level k=5: r_5=3/5 | root|x_n|<=1 | max|x|=[1, 1, 1, 1] | nodes=16 | leaves=7 | viol=0 | tight_nontriv_pairs=2 | min_all_ratio=1
+    tight nontrivial: +/-(0, 1, 0, 0), +/-(1, 0, 1, 1)
+    min nontrivial Q_5/r_5 = 1 (= 1) (slack = 0, vec = +/-(-1, 0, -1, -1))
+  Level k=6: r_6=8/15 | root|x_n|<=1 | max|x|=[1, 1, 1] | nodes=7 | leaves=3 | viol=0 | tight_nontriv_pairs=0 | min_all_ratio=1
+    min nontrivial Q_6/r_6 = 9/8 (= 1.125) (slack = 1/15, vec = +/-(0, -1, -1))
+  Level k=7: r_7=31/60 | root|x_n|<=1 | max|x|=[1, 1] | nodes=4 | leaves=3 | viol=0 | tight_nontriv_pairs=0 | min_all_ratio=1
+    min nontrivial Q_7/r_7 = 69/62 (~1.112903225806) (slack = 7/120, vec = +/-(0, -1))
+  Level k=8: r_8=563/1240 | root|x_n|<=1 | max|x|=[1] | nodes=1 | leaves=3 | viol=0 | tight_nontriv_pairs=0 | min_all_ratio=1
+    min nontrivial Q_8/r_8 = 4 (= 4) (slack = 1689/1240, vec = +/-(2,))
+
+==============================================================================
+WITNESS: D8_A1_x_E7  |  dim=8  |  VERDICT: PASS (EXACT HKZ VERIFIED)
+==============================================================================
+r  = [1, 1, 3/4, 2/3, 1/2, 1/2, 3/8, 1/3]
+mu = {mu[2,1]=-1/2, mu[3,1]=-1/2, mu[3,2]=-1/2, mu[4,1]=-1/2, mu[4,2]=-1/2, mu[4,3]=1/3, mu[5,1]=-1/2, mu[5,2]=-1/2, mu[5,3]=1/3, mu[5,4]=-1/2, mu[6,1]=-1/2, mu[6,2]=-1/2, mu[6,3]=-1/3, mu[6,4]=-1/4, mu[6,5]=-1/2, mu[7,1]=-1/2, mu[7,2]=-1/2, mu[7,3]=1/3, mu[7,4]=-1/2, mu[7,5]=0, mu[7,6]=-1/2, mu[8,1]=-1/2, mu[8,2]=-1/2, mu[8,3]=1/3, mu[8,4]=-1/2, mu[8,5]=0, mu[8,6]=-1/2, mu[8,7]=-1/3}
+Delta(B) [exact]       = 78125/256 (= 305.17578125)
+Claimed Delta          = 78125/256 (= 305.17578125) [MATCH]
+det(G) == prod(r)      = 1/64 [EXACT CROSS-CHECK OK]
+G diag (||b_i||^2)     = [1, 5/4, 5/4, 5/4, 5/4, 5/4, 5/4, 5/4]
+Delta factors (i>=2)   = [5/4, 5/3, 15/8, 5/2, 5/2, 10/3, 15/4]
+Baseline comparisons:
+  Delta  > gamma_8^8            (256 (= 256)) | diff = 12589/256 (= 49.17578125)
+Search totals (primary Q_k <= r_k): nodes=738, leaves=284, violations=0, nontrivial_tight_pairs=130
+  Level k=1: r_1=1 | root|x_n|<=1 | max|x|=[4, 3, 2, 2, 1, 2, 1, 1] | nodes=350 | leaves=65 | viol=0 | tight_nontriv_pairs=31 | min_all_ratio=1
+    tight nontrivial: +/-(0, 0, 0, 0, 0, 0, 1, -1), +/-(0, 0, 0, 0, 1, 0, -1, 0), +/-(0, 0, 0, 0, 1, 0, 0, -1), +/-(0, 0, 1, -1, 0, 0, 0, 0), +/-(0, 0, 1, 0, -1, 0, 0, 0), +/-(0, 0, 1, 0, 0, 0, -1, 0), +/-(0, 0, 1, 0, 0, 0, 0, -1), +/-(1, 1, -1, 1, 0, 0, 0, 1), +/-(1, 1, -1, 1, 0, 0, 1, 0), +/-(1, 1, -1, 1, 1, 0, 0, 0), +/-(1, 1, 0, 0, 0, 0, 0, 1), +/-(1, 1, 0, 0, 0, 0, 1, 0) ... (+19 more)
+    min nontrivial Q_1/r_1 = 1 (= 1) (slack = 0, vec = +/-(-4, -3, 1, -2, -1, -1, -1, -1))
+  Level k=2: r_2=1 | root|x_n|<=1 | max|x|=[3, 2, 2, 1, 2, 1, 1] | nodes=223 | leaves=127 | viol=0 | tight_nontriv_pairs=62 | min_all_ratio=1
+    tight nontrivial: +/-(0, 0, 0, 0, 0, 0, 1), +/-(0, 0, 0, 0, 0, 1, -1), +/-(0, 0, 0, 0, 0, 1, 0), +/-(0, 0, 0, 0, 1, 0, 0), +/-(0, 0, 0, 1, 0, -1, 0), +/-(0, 0, 0, 1, 0, 0, -1), +/-(0, 0, 0, 1, 0, 0, 0), +/-(0, 0, 1, 0, 0, 0, 0), +/-(0, 1, -1, -1, 0, 0, 0), +/-(0, 1, -1, 0, 0, -1, 0), +/-(0, 1, -1, 0, 0, 0, -1), +/-(0, 1, -1, 0, 0, 0, 0) ... (+50 more)
+    min nontrivial Q_2/r_2 = 1 (= 1) (slack = 0, vec = +/-(-3, 1, -2, -1, -2, -1, -1))
+  Level k=3: r_3=3/4 | root|x_n|<=1 | max|x|=[1, 2, 1, 1, 1, 1] | nodes=78 | leaves=33 | viol=0 | tight_nontriv_pairs=15 | min_all_ratio=1
+    tight nontrivial: +/-(0, 0, 0, 0, 0, 1), +/-(0, 0, 0, 0, 1, 0), +/-(0, 0, 0, 1, 0, 0), +/-(0, 0, 1, 0, 0, 0), +/-(0, 1, 0, 0, 0, 0), +/-(0, 1, 0, 1, 0, 1), +/-(0, 1, 0, 1, 1, 0), +/-(0, 1, 1, 1, 0, 0), +/-(1, -2, -1, -1, -1, -1), +/-(1, -1, -1, -1, -1, 0), +/-(1, -1, -1, -1, 0, -1), +/-(1, -1, -1, 0, 0, 0) ... (+3 more)
+    min nontrivial Q_3/r_3 = 1 (= 1) (slack = 0, vec = +/-(1, -2, -1, -1, -1, -1))
+  Level k=4: r_4=2/3 | root|x_n|<=1 | max|x|=[2, 1, 1, 1, 1] | nodes=47 | leaves=31 | viol=0 | tight_nontriv_pairs=14 | min_all_ratio=1
+    tight nontrivial: +/-(0, 0, 0, 0, 1), +/-(0, 0, 0, 1, 0), +/-(0, 0, 1, 0, 0), +/-(0, 1, 0, 0, 0), +/-(1, 0, 0, 0, 1), +/-(1, 0, 0, 1, 0), +/-(1, 0, 1, 0, 1), +/-(1, 0, 1, 1, 0), +/-(1, 0, 1, 1, 1), +/-(1, 1, 0, 0, 0), +/-(1, 1, 1, 0, 0), +/-(1, 1, 1, 0, 1) ... (+2 more)
+    min nontrivial Q_4/r_4 = 1 (= 1) (slack = 0, vec = +/-(-2, -1, -1, -1, -1))
+  Level k=5: r_5=1/2 | root|x_n|<=1 | max|x|=[1, 1, 1, 1] | nodes=24 | leaves=7 | viol=0 | tight_nontriv_pairs=2 | min_all_ratio=1
+    tight nontrivial: +/-(0, 0, 0, 1), +/-(0, 0, 1, 0)
+    min nontrivial Q_5/r_5 = 1 (= 1) (slack = 0, vec = +/-(0, 0, 0, -1))
+  Level k=6: r_6=1/2 | root|x_n|<=1 | max|x|=[1, 1, 1] | nodes=11 | leaves=13 | viol=0 | tight_nontriv_pairs=5 | min_all_ratio=1
+    tight nontrivial: +/-(0, 0, 1), +/-(0, 1, 0), +/-(1, 0, 1), +/-(1, 1, 0), +/-(1, 1, 1)
+    min nontrivial Q_6/r_6 = 1 (= 1) (slack = 0, vec = +/-(-1, -1, -1))
+  Level k=7: r_7=3/8 | root|x_n|<=1 | max|x|=[1, 1] | nodes=4 | leaves=5 | viol=0 | tight_nontriv_pairs=1 | min_all_ratio=1
+    tight nontrivial: +/-(0, 1)
+    min nontrivial Q_7/r_7 = 1 (= 1) (slack = 0, vec = +/-(0, -1))
+  Level k=8: r_8=1/3 | root|x_n|<=1 | max|x|=[1] | nodes=1 | leaves=3 | viol=0 | tight_nontriv_pairs=0 | min_all_ratio=1
+    min nontrivial Q_8/r_8 = 4 (= 4) (slack = 1, vec = +/-(2,))
+
+==============================================================================
+WITNESS: D6_double_prepend_allhalf  |  dim=6  |  VERDICT: PASS (EXACT HKZ VERIFIED)
+==============================================================================
+r  = [1, 21/25, 4/5, 16/25, 16/25, 12/25]
+mu = {mu[2,1]=-1/2, mu[3,1]=-1/2, mu[3,2]=-1/2, mu[4,1]=-1/2, mu[4,2]=-1/2, mu[4,3]=-1/2, mu[5,1]=-1/2, mu[5,2]=-1/2, mu[5,3]=-1/2, mu[5,4]=-1/2, mu[6,1]=-1/2, mu[6,2]=1/2, mu[6,3]=-1/2, mu[6,4]=-1/2, mu[6,5]=-1/2}
+Delta(B) [exact]       = 7551193/262144 (~28.805515289306640)
+Claimed Delta          = 7551193/262144 (~28.805515289306640) [MATCH]
+det(G) == prod(r)      = 258048/1953125 [EXACT CROSS-CHECK OK]
+G diag (||b_i||^2)     = [1, 109/100, 63/50, 13/10, 73/50, 73/50]
+Delta factors (i>=2)   = [109/84, 63/40, 65/32, 73/32, 73/24]
+Baseline comparisons:
+  Delta  > gamma_6^6            (64/3 (~21.3333333333)) | diff = 5876363/786432 (~7.4721819559)
+Search totals (primary Q_k <= r_k): nodes=137, leaves=34, violations=0, nontrivial_tight_pairs=8
+  Level k=1: r_1=1 | root|x_n|<=1 | max|x|=[1, 1, 2, 1, 1, 1] | nodes=58 | leaves=5 | viol=0 | tight_nontriv_pairs=1 | min_all_ratio=1
+    tight nontrivial: +/-(1, 0, 1, 0, 0, 1)
+    min nontrivial Q_1/r_1 = 1 (= 1) (slack = 0, vec = +/-(-1, 0, -1, 0, 0, -1))
+  Level k=2: r_2=21/25 | root|x_n|<=1 | max|x|=[1, 2, 1, 1, 1] | nodes=39 | leaves=7 | viol=0 | tight_nontriv_pairs=2 | min_all_ratio=1
+    tight nontrivial: +/-(1, 1, 1, 0, 0), +/-(1, 1, 1, 1, 1)
+    min nontrivial Q_2/r_2 = 1 (= 1) (slack = 0, vec = +/-(-1, -1, -1, -1, -1))
+  Level k=3: r_3=4/5 | root|x_n|<=1 | max|x|=[1, 1, 1, 1] | nodes=24 | leaves=7 | viol=0 | tight_nontriv_pairs=2 | min_all_ratio=1
+    tight nontrivial: +/-(1, 1, 0, 1), +/-(1, 1, 1, 0)
+    min nontrivial Q_3/r_3 = 1 (= 1) (slack = 0, vec = +/-(-1, -1, 0, -1))
+  Level k=4: r_4=16/25 | root|x_n|<=1 | max|x|=[1, 1, 1] | nodes=11 | leaves=5 | viol=0 | tight_nontriv_pairs=1 | min_all_ratio=1
+    tight nontrivial: +/-(1, 1, 1)
+    min nontrivial Q_4/r_4 = 1 (= 1) (slack = 0, vec = +/-(-1, -1, -1))
+  Level k=5: r_5=16/25 | root|x_n|<=1 | max|x|=[1, 1] | nodes=4 | leaves=7 | viol=0 | tight_nontriv_pairs=2 | min_all_ratio=1
+    tight nontrivial: +/-(0, 1), +/-(1, 1)
+    min nontrivial Q_5/r_5 = 1 (= 1) (slack = 0, vec = +/-(-1, -1))
+  Level k=6: r_6=12/25 | root|x_n|<=1 | max|x|=[1] | nodes=1 | leaves=3 | viol=0 | tight_nontriv_pairs=0 | min_all_ratio=1
+    min nontrivial Q_6/r_6 = 4 (= 4) (slack = 36/25, vec = +/-(2,))
+
+==============================================================================
+WITNESS: D7_from_D6_append_A3  |  dim=7  |  VERDICT: PASS (EXACT HKZ VERIFIED)
+==============================================================================
+r  = [1, 21/25, 4/5, 16/25, 16/25, 12/25, 7/15]
+mu = {mu[2,1]=-1/2, mu[3,1]=-1/2, mu[3,2]=-1/2, mu[4,1]=-1/2, mu[4,2]=-1/2, mu[4,3]=-1/2, mu[5,1]=-1/2, mu[5,2]=-1/2, mu[5,3]=-1/2, mu[5,4]=-1/2, mu[6,1]=-1/2, mu[6,2]=1/2, mu[6,3]=-1/2, mu[6,4]=-1/2, mu[6,5]=-1/2, mu[7,1]=-1/2, mu[7,2]=1/2, mu[7,3]=-1/2, mu[7,4]=-1/2, mu[7,5]=-1/2, mu[7,6]=-1/3}
+Delta(B) [exact]       = 339803685/3670016 (~92.589156287057059)
+Claimed Delta          = 339803685/3670016 (~92.589156287057059) [MATCH]
+det(G) == prod(r)      = 602112/9765625 [EXACT CROSS-CHECK OK]
+G diag (||b_i||^2)     = [1, 109/100, 63/50, 13/10, 73/50, 73/50, 3/2]
+Delta factors (i>=2)   = [109/84, 63/40, 65/32, 73/32, 73/24, 45/14]
+Baseline comparisons:
+  Delta  > gamma_7^7            (64 (= 64)) | diff = 104922661/3670016 (~28.5891562870)
+Search totals (primary Q_k <= r_k): nodes=228, leaves=39, violations=0, nontrivial_tight_pairs=9
+  Level k=1: r_1=1 | root|x_n|<=1 | max|x|=[1, 1, 2, 2, 1, 1, 1] | nodes=93 | leaves=5 | viol=0 | tight_nontriv_pairs=1 | min_all_ratio=1
+    tight nontrivial: +/-(1, 0, 1, 0, 0, 1, 0)
+    min nontrivial Q_1/r_1 = 1 (= 1) (slack = 0, vec = +/-(-1, 0, -1, 0, 0, -1, 0))
+  Level k=2: r_2=21/25 | root|x_n|<=1 | max|x|=[1, 2, 2, 1, 1, 1] | nodes=66 | leaves=9 | viol=0 | tight_nontriv_pairs=3 | min_all_ratio=1
+    tight nontrivial: +/-(1, 1, 1, 0, 0, 0), +/-(1, 1, 1, 1, 1, 0), +/-(1, 2, 1, 1, 1, 1)
+    min nontrivial Q_2/r_2 = 1 (= 1) (slack = 0, vec = +/-(-1, -2, -1, -1, -1, -1))
+  Level k=3: r_3=4/5 | root|x_n|<=1 | max|x|=[1, 1, 1, 1, 1] | nodes=39 | leaves=7 | viol=0 | tight_nontriv_pairs=2 | min_all_ratio=1
+    tight nontrivial: +/-(1, 1, 0, 1, 0), +/-(1, 1, 1, 0, 0)
+    min nontrivial Q_3/r_3 = 1 (= 1) (slack = 0, vec = +/-(-1, -1, 0, -1, 0))
+  Level k=4: r_4=16/25 | root|x_n|<=1 | max|x|=[1, 1, 1, 1] | nodes=16 | leaves=5 | viol=0 | tight_nontriv_pairs=1 | min_all_ratio=1
+    tight nontrivial: +/-(1, 1, 1, 0)
+    min nontrivial Q_4/r_4 = 1 (= 1) (slack = 0, vec = +/-(-1, -1, -1, 0))
+  Level k=5: r_5=16/25 | root|x_n|<=1 | max|x|=[1, 1, 1] | nodes=9 | leaves=7 | viol=0 | tight_nontriv_pairs=2 | min_all_ratio=1
+    tight nontrivial: +/-(0, 1, 0), +/-(1, 1, 0)
+    min nontrivial Q_5/r_5 = 1 (= 1) (slack = 0, vec = +/-(-1, -1, 0))
+  Level k=6: r_6=12/25 | root|x_n|<=1 | max|x|=[1, 1] | nodes=4 | leaves=3 | viol=0 | tight_nontriv_pairs=0 | min_all_ratio=1
+    min nontrivial Q_6/r_6 = 13/12 (~1.083333333333) (slack = 1/25, vec = +/-(0, -1))
+  Level k=7: r_7=7/15 | root|x_n|<=1 | max|x|=[1] | nodes=1 | leaves=3 | viol=0 | tight_nontriv_pairs=0 | min_all_ratio=1
+    min nontrivial Q_7/r_7 = 4 (= 4) (slack = 7/5, vec = +/-(2,))
+
+==============================================================================
+WITNESS: D8_from_D7_append  |  dim=8  |  VERDICT: PASS (EXACT HKZ VERIFIED)
+==============================================================================
+r  = [1, 21/25, 4/5, 16/25, 16/25, 12/25, 7/15, 133/300]
+mu = {mu[2,1]=-1/2, mu[3,1]=-1/2, mu[3,2]=-1/2, mu[4,1]=-1/2, mu[4,2]=-1/2, mu[4,3]=-1/2, mu[5,1]=-1/2, mu[5,2]=-1/2, mu[5,3]=-1/2, mu[5,4]=-1/2, mu[6,1]=-1/2, mu[6,2]=1/2, mu[6,3]=-1/2, mu[6,4]=-1/2, mu[6,5]=-1/2, mu[7,1]=-1/2, mu[7,2]=1/2, mu[7,3]=-1/2, mu[7,4]=-1/2, mu[7,5]=-1/2, mu[7,6]=-1/3, mu[8,1]=-1/2, mu[8,2]=1/2, mu[8,3]=-1/2, mu[8,4]=1/2, mu[8,5]=-1/2, mu[8,6]=-1/2, mu[8,7]=-1/2}
+Delta(B) [exact]       = 84611117565/244056064 (~346.687216774093349)
+Claimed Delta          = 84611117565/244056064 (~346.687216774093349) [MATCH]
+det(G) == prod(r)      = 6673408/244140625 [EXACT CROSS-CHECK OK]
+G diag (||b_i||^2)     = [1, 109/100, 63/50, 13/10, 73/50, 73/50, 3/2, 83/50]
+Delta factors (i>=2)   = [109/84, 63/40, 65/32, 73/32, 73/24, 45/14, 498/133]
+Baseline comparisons:
+  Delta  > gamma_8^8            (256 (= 256)) | diff = 22132765181/244056064 (~90.6872167740)
+Search totals (primary Q_k <= r_k): nodes=370, leaves=44, violations=0, nontrivial_tight_pairs=10
+  Level k=1: r_1=1 | root|x_n|<=1 | max|x|=[1, 1, 3, 2, 2, 1, 1, 1] | nodes=154 | leaves=5 | viol=0 | tight_nontriv_pairs=1 | min_all_ratio=1
+    tight nontrivial: +/-(1, 0, 1, 0, 0, 1, 0, 0)
+    min nontrivial Q_1/r_1 = 1 (= 1) (slack = 0, vec = +/-(-1, 0, -1, 0, 0, -1, 0, 0))
+  Level k=2: r_2=21/25 | root|x_n|<=1 | max|x|=[1, 2, 2, 2, 1, 1, 1] | nodes=101 | leaves=11 | viol=0 | tight_nontriv_pairs=4 | min_all_ratio=1
+    tight nontrivial: +/-(1, 1, 1, 0, 0, 0, 0), +/-(1, 1, 1, 1, 1, 0, 0), +/-(1, 2, 1, 1, 1, 0, 1), +/-(1, 2, 1, 1, 1, 1, 0)
+    min nontrivial Q_2/r_2 = 1 (= 1) (slack = 0, vec = +/-(-1, -2, -1, -1, -1, 0, -1))
+  Level k=3: r_3=4/5 | root|x_n|<=1 | max|x|=[1, 1, 2, 1, 1, 1] | nodes=60 | leaves=7 | viol=0 | tight_nontriv_pairs=2 | min_all_ratio=1
+    tight nontrivial: +/-(1, 1, 0, 1, 0, 0), +/-(1, 1, 1, 0, 0, 0)
+    min nontrivial Q_3/r_3 = 1 (= 1) (slack = 0, vec = +/-(-1, -1, 0, -1, 0, 0))
+  Level k=4: r_4=16/25 | root|x_n|<=1 | max|x|=[1, 1, 1, 1, 1] | nodes=25 | leaves=5 | viol=0 | tight_nontriv_pairs=1 | min_all_ratio=1
+    tight nontrivial: +/-(1, 1, 1, 0, 0)
+    min nontrivial Q_4/r_4 = 1 (= 1) (slack = 0, vec = +/-(-1, -1, -1, 0, 0))
+  Level k=5: r_5=16/25 | root|x_n|<=1 | max|x|=[1, 1, 1, 1] | nodes=18 | leaves=7 | viol=0 | tight_nontriv_pairs=2 | min_all_ratio=1
+    tight nontrivial: +/-(0, 1, 0, 0), +/-(1, 1, 0, 0)
+    min nontrivial Q_5/r_5 = 1 (= 1) (slack = 0, vec = +/-(-1, -1, 0, 0))
+  Level k=6: r_6=12/25 | root|x_n|<=1 | max|x|=[1, 1, 1] | nodes=7 | leaves=3 | viol=0 | tight_nontriv_pairs=0 | min_all_ratio=1
+    min nontrivial Q_6/r_6 = 13/12 (~1.083333333333) (slack = 1/25, vec = +/-(0, -1, 0))
+  Level k=7: r_7=7/15 | root|x_n|<=1 | max|x|=[1, 1] | nodes=4 | leaves=3 | viol=0 | tight_nontriv_pairs=0 | min_all_ratio=1
+    min nontrivial Q_7/r_7 = 6/5 (= 1.2) (slack = 7/75, vec = +/-(-1, -1))
+  Level k=8: r_8=133/300 | root|x_n|<=1 | max|x|=[1] | nodes=1 | leaves=3 | viol=0 | tight_nontriv_pairs=0 | min_all_ratio=1
+    min nontrivial Q_8/r_8 = 4 (= 4) (slack = 133/100, vec = +/-(2,))
+
+==============================================================================
+SUMMARY
+==============================================================================
+  D6_FamilyA_LiD4_A4                         dim=6  hkz=True   delta=1640625/65536         nodes=153     [OK (expected PASS -> PASS)]
+  D7_FamilyA_LiD4_A5                         dim=7  hkz=True   delta=68359375/1048576      nodes=250     [OK (expected PASS -> PASS)]
+  D8_FamilyA_LiD4_A6                         dim=8  hkz=True   delta=732421875/4194304     nodes=372     [OK (expected PASS -> PASS)]
+  D6_champion_append                         dim=6  hkz=True   delta=28546875/1015808      nodes=153     [OK (expected PASS -> PASS)]
+  D6_A1_x_D5_champion                        dim=6  hkz=True   delta=219375/8192           nodes=145     [OK (expected PASS -> PASS)]
+  D7_champion_append2                        dim=7  hkz=True   delta=827859375/9224192     nodes=268     [OK (expected PASS -> PASS)]
+  D7_A1_x_E6                                 dim=7  hkz=True   delta=15625/192             nodes=376     [OK (expected PASS -> PASS)]
+  D8_champion_A1_x_D7                        dim=8  hkz=True   delta=190198125/576512      nodes=416     [OK (expected PASS -> PASS)]
+  D8_A1_x_E7                                 dim=8  hkz=True   delta=78125/256             nodes=738     [OK (expected PASS -> PASS)]
+  D6_double_prepend_allhalf                  dim=6  hkz=True   delta=7551193/262144        nodes=137     [OK (expected PASS -> PASS)]
+  D7_from_D6_append_A3                       dim=7  hkz=True   delta=339803685/3670016     nodes=228     [OK (expected PASS -> PASS)]
+  D8_from_D7_append                          dim=8  hkz=True   delta=84611117565/244056064  nodes=370     [OK (expected PASS -> PASS)]
+==============================================================================
+OVERALL EXIT STATUS: 0 (ALL CHECKS MATCHED)
+EXIT_CODE = 0
+
+--- SECTION 5: FAMILY A n=4..12 SUITE (theory/family_a_n4_to_n12.json) ---
+==============================================================================
+WITNESS: FamilyA_n4  |  dim=4  |  VERDICT: PASS (EXACT HKZ VERIFIED)
+==============================================================================
+r  = [1, 4/5, 4/5, 3/5]
+mu = {mu[2,1]=-1/2, mu[3,1]=1/2, mu[3,2]=-1/2, mu[4,1]=1/2, mu[4,2]=-1/2, mu[4,3]=-1/2}
+Delta(B) [exact]       = 4375/1024 (= 4.2724609375)
+Claimed Delta          = 4375/1024 (= 4.2724609375) [MATCH]
+det(G) == prod(r)      = 48/125 [EXACT CROSS-CHECK OK]
+G diag (||b_i||^2)     = [1, 21/20, 5/4, 5/4]
+Delta factors (i>=2)   = [21/16, 25/16, 25/12]
+Baseline comparisons:
+  Delta  > gamma_4^4            (4 (= 4)) | diff = 279/1024 (= 0.2724609375)
+  Delta == D4_li_exact          (4375/1024 (= 4.2724609375)) | diff = 0 (= 0)
+Search totals (primary Q_k <= r_k): nodes=40, leaves=22, violations=0, nontrivial_tight_pairs=5
+  Level k=1: r_1=1 | root|x_n|<=1 | max|x|=[1, 1, 1, 1] | nodes=24 | leaves=7 | viol=0 | tight_nontriv_pairs=2 | min_all_ratio=1
+    tight nontrivial: +/-(0, 1, 0, 1), +/-(0, 1, 1, 0)
+    min nontrivial Q_1/r_1 = 1 (= 1) (slack = 0, vec = +/-(0, -1, 0, -1))
+  Level k=2: r_2=4/5 | root|x_n|<=1 | max|x|=[1, 1, 1] | nodes=11 | leaves=5 | viol=0 | tight_nontriv_pairs=1 | min_all_ratio=1
+    tight nontrivial: +/-(1, 1, 1)
+    min nontrivial Q_2/r_2 = 1 (= 1) (slack = 0, vec = +/-(-1, -1, -1))
+  Level k=3: r_3=4/5 | root|x_n|<=1 | max|x|=[1, 1] | nodes=4 | leaves=7 | viol=0 | tight_nontriv_pairs=2 | min_all_ratio=1
+    tight nontrivial: +/-(0, 1), +/-(1, 1)
+    min nontrivial Q_3/r_3 = 1 (= 1) (slack = 0, vec = +/-(-1, -1))
+  Level k=4: r_4=3/5 | root|x_n|<=1 | max|x|=[1] | nodes=1 | leaves=3 | viol=0 | tight_nontriv_pairs=0 | min_all_ratio=1
+    min nontrivial Q_4/r_4 = 4 (= 4) (slack = 9/5, vec = +/-(2,))
+
+==============================================================================
+WITNESS: FamilyA_n5  |  dim=5  |  VERDICT: PASS (EXACT HKZ VERIFIED)
+==============================================================================
+r  = [1, 4/5, 4/5, 3/5, 8/15]
+mu = {mu[2,1]=-1/2, mu[3,1]=1/2, mu[3,2]=-1/2, mu[4,1]=1/2, mu[4,2]=-1/2, mu[4,3]=-1/2, mu[5,1]=1/2, mu[5,2]=-1/2, mu[5,3]=-1/2, mu[5,4]=-1/3}
+Delta(B) [exact]       = 328125/32768 (= 10.013580322265625)
+Claimed Delta          = 328125/32768 (= 10.013580322265625) [MATCH]
+det(G) == prod(r)      = 128/625 [EXACT CROSS-CHECK OK]
+G diag (||b_i||^2)     = [1, 21/20, 5/4, 5/4, 5/4]
+Delta factors (i>=2)   = [21/16, 25/16, 25/12, 75/32]
+Baseline comparisons:
+  Delta  > Li_Prop3.4_F5(4)     (105/16 (= 6.5625)) | diff = 113085/32768 (~3.4510803222)
+  Delta  > D5_root_gamma5^5     (8 (= 8)) | diff = 65981/32768 (~2.0135803222)
+  Delta  > D5_star_HKZ          (625/64 (= 9.765625)) | diff = 8125/32768 (~0.2479553222)
+  Delta  < Porter2024_upper     (78175/5184 (~15.0800540123)) | diff = -13447475/2654208 (~-5.0664736900)
+Search totals (primary Q_k <= r_k): nodes=87, leaves=39, violations=0, nontrivial_tight_pairs=12
+  Level k=1: r_1=1 | root|x_n|<=1 | max|x|=[1, 2, 1, 1, 1] | nodes=47 | leaves=11 | viol=0 | tight_nontriv_pairs=4 | min_all_ratio=1
+    tight nontrivial: +/-(0, 1, 0, 0, 1), +/-(0, 1, 0, 1, 0), +/-(0, 1, 1, 0, 0), +/-(1, -1, -1, -1, -1)
+    min nontrivial Q_1/r_1 = 1 (= 1) (slack = 0, vec = +/-(1, -1, -1, -1, -1))
+  Level k=2: r_2=4/5 | root|x_n|<=1 | max|x|=[1, 1, 1, 1] | nodes=24 | leaves=7 | viol=0 | tight_nontriv_pairs=2 | min_all_ratio=1
+    tight nontrivial: +/-(1, 1, 0, 1), +/-(1, 1, 1, 0)
+    min nontrivial Q_2/r_2 = 1 (= 1) (slack = 0, vec = +/-(-1, -1, 0, -1))
+  Level k=3: r_3=4/5 | root|x_n|<=1 | max|x|=[1, 1, 1] | nodes=11 | leaves=13 | viol=0 | tight_nontriv_pairs=5 | min_all_ratio=1
+    tight nontrivial: +/-(0, 0, 1), +/-(0, 1, 0), +/-(1, 0, 1), +/-(1, 1, 0), +/-(1, 1, 1)
+    min nontrivial Q_3/r_3 = 1 (= 1) (slack = 0, vec = +/-(-1, -1, -1))
+  Level k=4: r_4=3/5 | root|x_n|<=1 | max|x|=[1, 1] | nodes=4 | leaves=5 | viol=0 | tight_nontriv_pairs=1 | min_all_ratio=1
+    tight nontrivial: +/-(0, 1)
+    min nontrivial Q_4/r_4 = 1 (= 1) (slack = 0, vec = +/-(0, -1))
+  Level k=5: r_5=8/15 | root|x_n|<=1 | max|x|=[1] | nodes=1 | leaves=3 | viol=0 | tight_nontriv_pairs=0 | min_all_ratio=1
+    min nontrivial Q_5/r_5 = 4 (= 4) (slack = 8/5, vec = +/-(2,))
+
+==============================================================================
+WITNESS: FamilyA_n6  |  dim=6  |  VERDICT: PASS (EXACT HKZ VERIFIED)
+==============================================================================
+r  = [1, 4/5, 4/5, 3/5, 8/15, 1/2]
+mu = {mu[2,1]=-1/2, mu[3,1]=1/2, mu[3,2]=-1/2, mu[4,1]=1/2, mu[4,2]=-1/2, mu[4,3]=-1/2, mu[5,1]=1/2, mu[5,2]=-1/2, mu[5,3]=-1/2, mu[5,4]=-1/3, mu[6,1]=1/2, mu[6,2]=-1/2, mu[6,3]=-1/2, mu[6,4]=-1/3, mu[6,5]=-1/4}
+Delta(B) [exact]       = 1640625/65536 (~25.033950805664062)
+Claimed Delta          = 1640625/65536 (~25.033950805664062) [MATCH]
+det(G) == prod(r)      = 64/625 [EXACT CROSS-CHECK OK]
+G diag (||b_i||^2)     = [1, 21/20, 5/4, 5/4, 5/4, 5/4]
+Delta factors (i>=2)   = [21/16, 25/16, 25/12, 75/32, 5/2]
+Baseline comparisons:
+  Delta  > gamma_6^6            (64/3 (~21.3333333333)) | diff = 727571/196608 (~3.7006174723)
+Search totals (primary Q_k <= r_k): nodes=153, leaves=58, violations=0, nontrivial_tight_pairs=20
+  Level k=1: r_1=1 | root|x_n|<=1 | max|x|=[1, 2, 1, 1, 1, 1] | nodes=76 | leaves=15 | viol=0 | tight_nontriv_pairs=6 | min_all_ratio=1
+    tight nontrivial: +/-(0, 1, 0, 0, 0, 1), +/-(0, 1, 0, 0, 1, 0), +/-(0, 1, 0, 1, 0, 0), +/-(0, 1, 1, 0, 0, 0), +/-(1, -1, -1, -1, -1, 0), +/-(1, -1, -1, -1, 0, -1)
+    min nontrivial Q_1/r_1 = 1 (= 1) (slack = 0, vec = +/-(1, -1, -1, -1, 0, -1))
+  Level k=2: r_2=4/5 | root|x_n|<=1 | max|x|=[1, 1, 1, 1, 1] | nodes=41 | leaves=9 | viol=0 | tight_nontriv_pairs=3 | min_all_ratio=1
+    tight nontrivial: +/-(1, 1, 0, 0, 1), +/-(1, 1, 0, 1, 0), +/-(1, 1, 1, 0, 0)
+    min nontrivial Q_2/r_2 = 1 (= 1) (slack = 0, vec = +/-(-1, -1, 0, 0, -1))
+  Level k=3: r_3=4/5 | root|x_n|<=1 | max|x|=[1, 1, 1, 1] | nodes=22 | leaves=19 | viol=0 | tight_nontriv_pairs=8 | min_all_ratio=1
+    tight nontrivial: +/-(0, 0, 0, 1), +/-(0, 0, 1, 0), +/-(0, 1, 0, 0), +/-(1, 0, 0, 1), +/-(1, 0, 1, 0), +/-(1, 1, 0, 0), +/-(1, 1, 0, 1), +/-(1, 1, 1, 0)
+    min nontrivial Q_3/r_3 = 1 (= 1) (slack = 0, vec = +/-(-1, -1, 0, -1))
+  Level k=4: r_4=3/5 | root|x_n|<=1 | max|x|=[1, 1, 1] | nodes=9 | leaves=7 | viol=0 | tight_nontriv_pairs=2 | min_all_ratio=1
+    tight nontrivial: +/-(0, 0, 1), +/-(0, 1, 0)
+    min nontrivial Q_4/r_4 = 1 (= 1) (slack = 0, vec = +/-(0, 0, -1))
+  Level k=5: r_5=8/15 | root|x_n|<=1 | max|x|=[1, 1] | nodes=4 | leaves=5 | viol=0 | tight_nontriv_pairs=1 | min_all_ratio=1
+    tight nontrivial: +/-(0, 1)
+    min nontrivial Q_5/r_5 = 1 (= 1) (slack = 0, vec = +/-(0, -1))
+  Level k=6: r_6=1/2 | root|x_n|<=1 | max|x|=[1] | nodes=1 | leaves=3 | viol=0 | tight_nontriv_pairs=0 | min_all_ratio=1
+    min nontrivial Q_6/r_6 = 4 (= 4) (slack = 3/2, vec = +/-(2,))
+
+==============================================================================
+WITNESS: FamilyA_n7  |  dim=7  |  VERDICT: PASS (EXACT HKZ VERIFIED)
+==============================================================================
+r  = [1, 4/5, 4/5, 3/5, 8/15, 1/2, 12/25]
+mu = {mu[2,1]=-1/2, mu[3,1]=1/2, mu[3,2]=-1/2, mu[4,1]=1/2, mu[4,2]=-1/2, mu[4,3]=-1/2, mu[5,1]=1/2, mu[5,2]=-1/2, mu[5,3]=-1/2, mu[5,4]=-1/3, mu[6,1]=1/2, mu[6,2]=-1/2, mu[6,3]=-1/2, mu[6,4]=-1/3, mu[6,5]=-1/4, mu[7,1]=1/2, mu[7,2]=-1/2, mu[7,3]=-1/2, mu[7,4]=-1/3, mu[7,5]=-1/4, mu[7,6]=-1/5}
+Delta(B) [exact]       = 68359375/1048576 (~65.192580223083496)
+Claimed Delta          = 68359375/1048576 (~65.192580223083496) [MATCH]
+det(G) == prod(r)      = 768/15625 [EXACT CROSS-CHECK OK]
+G diag (||b_i||^2)     = [1, 21/20, 5/4, 5/4, 5/4, 5/4, 5/4]
+Delta factors (i>=2)   = [21/16, 25/16, 25/12, 75/32, 5/2, 125/48]
+Baseline comparisons:
+  Delta  > gamma_7^7            (64 (= 64)) | diff = 1250511/1048576 (~1.1925802230)
+Search totals (primary Q_k <= r_k): nodes=250, leaves=79, violations=0, nontrivial_tight_pairs=29
+  Level k=1: r_1=1 | root|x_n|<=1 | max|x|=[1, 3, 2, 1, 1, 1, 1] | nodes=121 | leaves=19 | viol=0 | tight_nontriv_pairs=8 | min_all_ratio=1
+    tight nontrivial: +/-(0, 1, 0, 0, 0, 0, 1), +/-(0, 1, 0, 0, 0, 1, 0), +/-(0, 1, 0, 0, 1, 0, 0), +/-(0, 1, 0, 1, 0, 0, 0), +/-(0, 1, 1, 0, 0, 0, 0), +/-(1, -1, -1, -1, -1, 0, 0), +/-(1, -1, -1, -1, 0, -1, 0), +/-(1, -1, -1, -1, 0, 0, -1)
+    min nontrivial Q_1/r_1 = 1 (= 1) (slack = 0, vec = +/-(1, -1, -1, -1, 0, 0, -1))
+  Level k=2: r_2=4/5 | root|x_n|<=1 | max|x|=[1, 1, 1, 1, 1, 1] | nodes=62 | leaves=11 | viol=0 | tight_nontriv_pairs=4 | min_all_ratio=1
+    tight nontrivial: +/-(1, 1, 0, 0, 0, 1), +/-(1, 1, 0, 0, 1, 0), +/-(1, 1, 0, 1, 0, 0), +/-(1, 1, 1, 0, 0, 0)
+    min nontrivial Q_2/r_2 = 1 (= 1) (slack = 0, vec = +/-(-1, -1, 0, 0, 0, -1))
+  Level k=3: r_3=4/5 | root|x_n|<=1 | max|x|=[1, 1, 1, 1, 1] | nodes=37 | leaves=25 | viol=0 | tight_nontriv_pairs=11 | min_all_ratio=1
+    tight nontrivial: +/-(0, 0, 0, 0, 1), +/-(0, 0, 0, 1, 0), +/-(0, 0, 1, 0, 0), +/-(0, 1, 0, 0, 0), +/-(1, 0, 0, 0, 1), +/-(1, 0, 0, 1, 0), +/-(1, 0, 1, 0, 0), +/-(1, 1, 0, 0, 0), +/-(1, 1, 0, 0, 1), +/-(1, 1, 0, 1, 0), +/-(1, 1, 1, 0, 0)
+    min nontrivial Q_3/r_3 = 1 (= 1) (slack = 0, vec = +/-(-1, -1, 0, 0, -1))
+  Level k=4: r_4=3/5 | root|x_n|<=1 | max|x|=[1, 1, 1, 1] | nodes=16 | leaves=9 | viol=0 | tight_nontriv_pairs=3 | min_all_ratio=1
+    tight nontrivial: +/-(0, 0, 0, 1), +/-(0, 0, 1, 0), +/-(0, 1, 0, 0)
+    min nontrivial Q_4/r_4 = 1 (= 1) (slack = 0, vec = +/-(0, 0, 0, -1))
+  Level k=5: r_5=8/15 | root|x_n|<=1 | max|x|=[1, 1, 1] | nodes=9 | leaves=7 | viol=0 | tight_nontriv_pairs=2 | min_all_ratio=1
+    tight nontrivial: +/-(0, 0, 1), +/-(0, 1, 0)
+    min nontrivial Q_5/r_5 = 1 (= 1) (slack = 0, vec = +/-(0, 0, -1))
+  Level k=6: r_6=1/2 | root|x_n|<=1 | max|x|=[1, 1] | nodes=4 | leaves=5 | viol=0 | tight_nontriv_pairs=1 | min_all_ratio=1
+    tight nontrivial: +/-(0, 1)
+    min nontrivial Q_6/r_6 = 1 (= 1) (slack = 0, vec = +/-(0, -1))
+  Level k=7: r_7=12/25 | root|x_n|<=1 | max|x|=[1] | nodes=1 | leaves=3 | viol=0 | tight_nontriv_pairs=0 | min_all_ratio=1
+    min nontrivial Q_7/r_7 = 4 (= 4) (slack = 36/25, vec = +/-(2,))
+
+==============================================================================
+WITNESS: FamilyA_n8  |  dim=8  |  VERDICT: PASS (EXACT HKZ VERIFIED)
+==============================================================================
+r  = [1, 4/5, 4/5, 3/5, 8/15, 1/2, 12/25, 7/15]
+mu = {mu[2,1]=-1/2, mu[3,1]=1/2, mu[3,2]=-1/2, mu[4,1]=1/2, mu[4,2]=-1/2, mu[4,3]=-1/2, mu[5,1]=1/2, mu[5,2]=-1/2, mu[5,3]=-1/2, mu[5,4]=-1/3, mu[6,1]=1/2, mu[6,2]=-1/2, mu[6,3]=-1/2, mu[6,4]=-1/3, mu[6,5]=-1/4, mu[7,1]=1/2, mu[7,2]=-1/2, mu[7,3]=-1/2, mu[7,4]=-1/3, mu[7,5]=-1/4, mu[7,6]=-1/5, mu[8,1]=1/2, mu[8,2]=-1/2, mu[8,3]=-1/2, mu[8,4]=-1/3, mu[8,5]=-1/4, mu[8,6]=-1/5, mu[8,7]=-1/6}
+Delta(B) [exact]       = 732421875/4194304 (~174.622982740402221)
+Claimed Delta          = 732421875/4194304 (~174.622982740402221) [MATCH]
+det(G) == prod(r)      = 1792/78125 [EXACT CROSS-CHECK OK]
+G diag (||b_i||^2)     = [1, 21/20, 5/4, 5/4, 5/4, 5/4, 5/4, 5/4]
+Delta factors (i>=2)   = [21/16, 25/16, 25/12, 75/32, 5/2, 125/48, 75/28]
+Baseline comparisons:
+  Delta  < gamma_8^8            (256 (= 256)) | diff = -341319949/4194304 (~-81.3770172595)
+Search totals (primary Q_k <= r_k): nodes=372, leaves=102, violations=0, nontrivial_tight_pairs=39
+  Level k=1: r_1=1 | root|x_n|<=1 | max|x|=[1, 3, 2, 1, 1, 1, 1, 1] | nodes=174 | leaves=23 | viol=0 | tight_nontriv_pairs=10 | min_all_ratio=1
+    tight nontrivial: +/-(0, 1, 0, 0, 0, 0, 0, 1), +/-(0, 1, 0, 0, 0, 0, 1, 0), +/-(0, 1, 0, 0, 0, 1, 0, 0), +/-(0, 1, 0, 0, 1, 0, 0, 0), +/-(0, 1, 0, 1, 0, 0, 0, 0), +/-(0, 1, 1, 0, 0, 0, 0, 0), +/-(1, -1, -1, -1, -1, 0, 0, 0), +/-(1, -1, -1, -1, 0, -1, 0, 0), +/-(1, -1, -1, -1, 0, 0, -1, 0), +/-(1, -1, -1, -1, 0, 0, 0, -1)
+    min nontrivial Q_1/r_1 = 1 (= 1) (slack = 0, vec = +/-(1, -1, -1, -1, 0, 0, 0, -1))
+  Level k=2: r_2=4/5 | root|x_n|<=1 | max|x|=[1, 1, 1, 1, 1, 1, 1] | nodes=87 | leaves=13 | viol=0 | tight_nontriv_pairs=5 | min_all_ratio=1
+    tight nontrivial: +/-(1, 1, 0, 0, 0, 0, 1), +/-(1, 1, 0, 0, 0, 1, 0), +/-(1, 1, 0, 0, 1, 0, 0), +/-(1, 1, 0, 1, 0, 0, 0), +/-(1, 1, 1, 0, 0, 0, 0)
+    min nontrivial Q_2/r_2 = 1 (= 1) (slack = 0, vec = +/-(-1, -1, 0, 0, 0, 0, -1))
+  Level k=3: r_3=4/5 | root|x_n|<=1 | max|x|=[1, 1, 1, 1, 1, 1] | nodes=56 | leaves=31 | viol=0 | tight_nontriv_pairs=14 | min_all_ratio=1
+    tight nontrivial: +/-(0, 0, 0, 0, 0, 1), +/-(0, 0, 0, 0, 1, 0), +/-(0, 0, 0, 1, 0, 0), +/-(0, 0, 1, 0, 0, 0), +/-(0, 1, 0, 0, 0, 0), +/-(1, 0, 0, 0, 0, 1), +/-(1, 0, 0, 0, 1, 0), +/-(1, 0, 0, 1, 0, 0), +/-(1, 0, 1, 0, 0, 0), +/-(1, 1, 0, 0, 0, 0), +/-(1, 1, 0, 0, 0, 1), +/-(1, 1, 0, 0, 1, 0) ... (+2 more)
+    min nontrivial Q_3/r_3 = 1 (= 1) (slack = 0, vec = +/-(-1, -1, 0, 0, 0, -1))
+  Level k=4: r_4=3/5 | root|x_n|<=1 | max|x|=[1, 1, 1, 1, 1] | nodes=25 | leaves=11 | viol=0 | tight_nontriv_pairs=4 | min_all_ratio=1
+    tight nontrivial: +/-(0, 0, 0, 0, 1), +/-(0, 0, 0, 1, 0), +/-(0, 0, 1, 0, 0), +/-(0, 1, 0, 0, 0)
+    min nontrivial Q_4/r_4 = 1 (= 1) (slack = 0, vec = +/-(0, 0, 0, 0, -1))
+  Level k=5: r_5=8/15 | root|x_n|<=1 | max|x|=[1, 1, 1, 1] | nodes=16 | leaves=9 | viol=0 | tight_nontriv_pairs=3 | min_all_ratio=1
+    tight nontrivial: +/-(0, 0, 0, 1), +/-(0, 0, 1, 0), +/-(0, 1, 0, 0)
+    min nontrivial Q_5/r_5 = 1 (= 1) (slack = 0, vec = +/-(0, 0, 0, -1))
+  Level k=6: r_6=1/2 | root|x_n|<=1 | max|x|=[1, 1, 1] | nodes=9 | leaves=7 | viol=0 | tight_nontriv_pairs=2 | min_all_ratio=1
+    tight nontrivial: +/-(0, 0, 1), +/-(0, 1, 0)
+    min nontrivial Q_6/r_6 = 1 (= 1) (slack = 0, vec = +/-(0, 0, -1))
+  Level k=7: r_7=12/25 | root|x_n|<=1 | max|x|=[1, 1] | nodes=4 | leaves=5 | viol=0 | tight_nontriv_pairs=1 | min_all_ratio=1
+    tight nontrivial: +/-(0, 1)
+    min nontrivial Q_7/r_7 = 1 (= 1) (slack = 0, vec = +/-(0, -1))
+  Level k=8: r_8=7/15 | root|x_n|<=1 | max|x|=[1] | nodes=1 | leaves=3 | viol=0 | tight_nontriv_pairs=0 | min_all_ratio=1
+    min nontrivial Q_8/r_8 = 4 (= 4) (slack = 7/5, vec = +/-(2,))
+
+==============================================================================
+WITNESS: FamilyA_n9  |  dim=9  |  VERDICT: PASS (EXACT HKZ VERIFIED)
+==============================================================================
+r  = [1, 4/5, 4/5, 3/5, 8/15, 1/2, 12/25, 7/15, 16/35]
+mu = {mu[2,1]=-1/2, mu[3,1]=1/2, mu[3,2]=-1/2, mu[4,1]=1/2, mu[4,2]=-1/2, mu[4,3]=-1/2, mu[5,1]=1/2, mu[5,2]=-1/2, mu[5,3]=-1/2, mu[5,4]=-1/3, mu[6,1]=1/2, mu[6,2]=-1/2, mu[6,3]=-1/2, mu[6,4]=-1/3, mu[6,5]=-1/4, mu[7,1]=1/2, mu[7,2]=-1/2, mu[7,3]=-1/2, mu[7,4]=-1/3, mu[7,5]=-1/4, mu[7,6]=-1/5, mu[8,1]=1/2, mu[8,2]=-1/2, mu[8,3]=-1/2, mu[8,4]=-1/3, mu[8,5]=-1/4, mu[8,6]=-1/5, mu[8,7]=-1/6, mu[9,1]=1/2, mu[9,2]=-1/2, mu[9,3]=-1/2, mu[9,4]=-1/3, mu[9,5]=-1/4, mu[9,6]=-1/5, mu[9,7]=-1/6, mu[9,8]=-1/7}
+Delta(B) [exact]       = 128173828125/268435456 (~477.484718430787324)
+Claimed Delta          = 128173828125/268435456 (~477.484718430787324) [MATCH]
+det(G) == prod(r)      = 4096/390625 [EXACT CROSS-CHECK OK]
+G diag (||b_i||^2)     = [1, 21/20, 5/4, 5/4, 5/4, 5/4, 5/4, 5/4, 5/4]
+Delta factors (i>=2)   = [21/16, 25/16, 25/12, 75/32, 5/2, 125/48, 75/28, 175/64]
+Search totals (primary Q_k <= r_k): nodes=521, leaves=127, violations=0, nontrivial_tight_pairs=50
+  Level k=1: r_1=1 | root|x_n|<=1 | max|x|=[1, 3, 2, 1, 1, 1, 1, 1, 1] | nodes=235 | leaves=27 | viol=0 | tight_nontriv_pairs=12 | min_all_ratio=1
+    tight nontrivial: +/-(0, 1, 0, 0, 0, 0, 0, 0, 1), +/-(0, 1, 0, 0, 0, 0, 0, 1, 0), +/-(0, 1, 0, 0, 0, 0, 1, 0, 0), +/-(0, 1, 0, 0, 0, 1, 0, 0, 0), +/-(0, 1, 0, 0, 1, 0, 0, 0, 0), +/-(0, 1, 0, 1, 0, 0, 0, 0, 0), +/-(0, 1, 1, 0, 0, 0, 0, 0, 0), +/-(1, -1, -1, -1, -1, 0, 0, 0, 0), +/-(1, -1, -1, -1, 0, -1, 0, 0, 0), +/-(1, -1, -1, -1, 0, 0, -1, 0, 0), +/-(1, -1, -1, -1, 0, 0, 0, -1, 0), +/-(1, -1, -1, -1, 0, 0, 0, 0, -1)
+    min nontrivial Q_1/r_1 = 1 (= 1) (slack = 0, vec = +/-(1, -1, -1, -1, 0, 0, 0, 0, -1))
+  Level k=2: r_2=4/5 | root|x_n|<=1 | max|x|=[1, 1, 1, 1, 1, 1, 1, 1] | nodes=116 | leaves=15 | viol=0 | tight_nontriv_pairs=6 | min_all_ratio=1
+    tight nontrivial: +/-(1, 1, 0, 0, 0, 0, 0, 1), +/-(1, 1, 0, 0, 0, 0, 1, 0), +/-(1, 1, 0, 0, 0, 1, 0, 0), +/-(1, 1, 0, 0, 1, 0, 0, 0), +/-(1, 1, 0, 1, 0, 0, 0, 0), +/-(1, 1, 1, 0, 0, 0, 0, 0)
+    min nontrivial Q_2/r_2 = 1 (= 1) (slack = 0, vec = +/-(-1, -1, 0, 0, 0, 0, 0, -1))
+  Level k=3: r_3=4/5 | root|x_n|<=1 | max|x|=[1, 1, 1, 1, 1, 1, 1] | nodes=79 | leaves=37 | viol=0 | tight_nontriv_pairs=17 | min_all_ratio=1
+    tight nontrivial: +/-(0, 0, 0, 0, 0, 0, 1), +/-(0, 0, 0, 0, 0, 1, 0), +/-(0, 0, 0, 0, 1, 0, 0), +/-(0, 0, 0, 1, 0, 0, 0), +/-(0, 0, 1, 0, 0, 0, 0), +/-(0, 1, 0, 0, 0, 0, 0), +/-(1, 0, 0, 0, 0, 0, 1), +/-(1, 0, 0, 0, 0, 1, 0), +/-(1, 0, 0, 0, 1, 0, 0), +/-(1, 0, 0, 1, 0, 0, 0), +/-(1, 0, 1, 0, 0, 0, 0), +/-(1, 1, 0, 0, 0, 0, 0) ... (+5 more)
+    min nontrivial Q_3/r_3 = 1 (= 1) (slack = 0, vec = +/-(-1, -1, 0, 0, 0, 0, -1))
+  Level k=4: r_4=3/5 | root|x_n|<=1 | max|x|=[1, 1, 1, 1, 1, 1] | nodes=36 | leaves=13 | viol=0 | tight_nontriv_pairs=5 | min_all_ratio=1
+    tight nontrivial: +/-(0, 0, 0, 0, 0, 1), +/-(0, 0, 0, 0, 1, 0), +/-(0, 0, 0, 1, 0, 0), +/-(0, 0, 1, 0, 0, 0), +/-(0, 1, 0, 0, 0, 0)
+    min nontrivial Q_4/r_4 = 1 (= 1) (slack = 0, vec = +/-(0, 0, 0, 0, 0, -1))
+  Level k=5: r_5=8/15 | root|x_n|<=1 | max|x|=[1, 1, 1, 1, 1] | nodes=25 | leaves=11 | viol=0 | tight_nontriv_pairs=4 | min_all_ratio=1
+    tight nontrivial: +/-(0, 0, 0, 0, 1), +/-(0, 0, 0, 1, 0), +/-(0, 0, 1, 0, 0), +/-(0, 1, 0, 0, 0)
+    min nontrivial Q_5/r_5 = 1 (= 1) (slack = 0, vec = +/-(0, 0, 0, 0, -1))
+  Level k=6: r_6=1/2 | root|x_n|<=1 | max|x|=[1, 1, 1, 1] | nodes=16 | leaves=9 | viol=0 | tight_nontriv_pairs=3 | min_all_ratio=1
+    tight nontrivial: +/-(0, 0, 0, 1), +/-(0, 0, 1, 0), +/-(0, 1, 0, 0)
+    min nontrivial Q_6/r_6 = 1 (= 1) (slack = 0, vec = +/-(0, 0, 0, -1))
+  Level k=7: r_7=12/25 | root|x_n|<=1 | max|x|=[1, 1, 1] | nodes=9 | leaves=7 | viol=0 | tight_nontriv_pairs=2 | min_all_ratio=1
+    tight nontrivial: +/-(0, 0, 1), +/-(0, 1, 0)
+    min nontrivial Q_7/r_7 = 1 (= 1) (slack = 0, vec = +/-(0, 0, -1))
+  Level k=8: r_8=7/15 | root|x_n|<=1 | max|x|=[1, 1] | nodes=4 | leaves=5 | viol=0 | tight_nontriv_pairs=1 | min_all_ratio=1
+    tight nontrivial: +/-(0, 1)
+    min nontrivial Q_8/r_8 = 1 (= 1) (slack = 0, vec = +/-(0, -1))
+  Level k=9: r_9=16/35 | root|x_n|<=1 | max|x|=[1] | nodes=1 | leaves=3 | viol=0 | tight_nontriv_pairs=0 | min_all_ratio=1
+    min nontrivial Q_9/r_9 = 4 (= 4) (slack = 48/35, vec = +/-(2,))
+
+==============================================================================
+WITNESS: FamilyA_n10  |  dim=10  |  VERDICT: PASS (EXACT HKZ VERIFIED)
+==============================================================================
+r  = [1, 4/5, 4/5, 3/5, 8/15, 1/2, 12/25, 7/15, 16/35, 9/20]
+mu = {mu[2,1]=-1/2, mu[3,1]=1/2, mu[3,2]=-1/2, mu[4,1]=1/2, mu[4,2]=-1/2, mu[4,3]=-1/2, mu[5,1]=1/2, mu[5,2]=-1/2, mu[5,3]=-1/2, mu[5,4]=-1/3, mu[6,1]=1/2, mu[6,2]=-1/2, mu[6,3]=-1/2, mu[6,4]=-1/3, mu[6,5]=-1/4, mu[7,1]=1/2, mu[7,2]=-1/2, mu[7,3]=-1/2, mu[7,4]=-1/3, mu[7,5]=-1/4, mu[7,6]=-1/5, mu[8,1]=1/2, mu[8,2]=-1/2, mu[8,3]=-1/2, mu[8,4]=-1/3, mu[8,5]=-1/4, mu[8,6]=-1/5, mu[8,7]=-1/6, mu[9,1]=1/2, mu[9,2]=-1/2, mu[9,3]=-1/2, mu[9,4]=-1/3, mu[9,5]=-1/4, mu[9,6]=-1/5, mu[9,7]=-1/6, mu[9,8]=-1/7, mu[10,1]=1/2, mu[10,2]=-1/2, mu[10,3]=-1/2, mu[10,4]=-1/3, mu[10,5]=-1/4, mu[10,6]=-1/5, mu[10,7]=-1/6, mu[10,8]=-1/7, mu[10,9]=-1/8}
+Delta(B) [exact]       = 1068115234375/805306368 (~1326.346440085520346)
+Claimed Delta          = 1068115234375/805306368 (~1326.346440085520346) [MATCH]
+det(G) == prod(r)      = 9216/1953125 [EXACT CROSS-CHECK OK]
+G diag (||b_i||^2)     = [1, 21/20, 5/4, 5/4, 5/4, 5/4, 5/4, 5/4, 5/4, 5/4]
+Delta factors (i>=2)   = [21/16, 25/16, 25/12, 75/32, 5/2, 125/48, 75/28, 175/64, 25/9]
+Search totals (primary Q_k <= r_k): nodes=701, leaves=154, violations=0, nontrivial_tight_pairs=62
+  Level k=1: r_1=1 | root|x_n|<=1 | max|x|=[1, 3, 2, 1, 1, 1, 1, 1, 1, 1] | nodes=306 | leaves=31 | viol=0 | tight_nontriv_pairs=14 | min_all_ratio=1
+    tight nontrivial: +/-(0, 1, 0, 0, 0, 0, 0, 0, 0, 1), +/-(0, 1, 0, 0, 0, 0, 0, 0, 1, 0), +/-(0, 1, 0, 0, 0, 0, 0, 1, 0, 0), +/-(0, 1, 0, 0, 0, 0, 1, 0, 0, 0), +/-(0, 1, 0, 0, 0, 1, 0, 0, 0, 0), +/-(0, 1, 0, 0, 1, 0, 0, 0, 0, 0), +/-(0, 1, 0, 1, 0, 0, 0, 0, 0, 0), +/-(0, 1, 1, 0, 0, 0, 0, 0, 0, 0), +/-(1, -1, -1, -1, -1, 0, 0, 0, 0, 0), +/-(1, -1, -1, -1, 0, -1, 0, 0, 0, 0), +/-(1, -1, -1, -1, 0, 0, -1, 0, 0, 0), +/-(1, -1, -1, -1, 0, 0, 0, -1, 0, 0) ... (+2 more)
+    min nontrivial Q_1/r_1 = 1 (= 1) (slack = 0, vec = +/-(1, -1, -1, -1, 0, 0, 0, 0, 0, -1))
+  Level k=2: r_2=4/5 | root|x_n|<=1 | max|x|=[1, 1, 1, 1, 1, 1, 1, 1, 1] | nodes=149 | leaves=17 | viol=0 | tight_nontriv_pairs=7 | min_all_ratio=1
+    tight nontrivial: +/-(1, 1, 0, 0, 0, 0, 0, 0, 1), +/-(1, 1, 0, 0, 0, 0, 0, 1, 0), +/-(1, 1, 0, 0, 0, 0, 1, 0, 0), +/-(1, 1, 0, 0, 0, 1, 0, 0, 0), +/-(1, 1, 0, 0, 1, 0, 0, 0, 0), +/-(1, 1, 0, 1, 0, 0, 0, 0, 0), +/-(1, 1, 1, 0, 0, 0, 0, 0, 0)
+    min nontrivial Q_2/r_2 = 1 (= 1) (slack = 0, vec = +/-(-1, -1, 0, 0, 0, 0, 0, 0, -1))
+  Level k=3: r_3=4/5 | root|x_n|<=1 | max|x|=[1, 1, 1, 1, 1, 1, 1, 1] | nodes=106 | leaves=43 | viol=0 | tight_nontriv_pairs=20 | min_all_ratio=1
+    tight nontrivial: +/-(0, 0, 0, 0, 0, 0, 0, 1), +/-(0, 0, 0, 0, 0, 0, 1, 0), +/-(0, 0, 0, 0, 0, 1, 0, 0), +/-(0, 0, 0, 0, 1, 0, 0, 0), +/-(0, 0, 0, 1, 0, 0, 0, 0), +/-(0, 0, 1, 0, 0, 0, 0, 0), +/-(0, 1, 0, 0, 0, 0, 0, 0), +/-(1, 0, 0, 0, 0, 0, 0, 1), +/-(1, 0, 0, 0, 0, 0, 1, 0), +/-(1, 0, 0, 0, 0, 1, 0, 0), +/-(1, 0, 0, 0, 1, 0, 0, 0), +/-(1, 0, 0, 1, 0, 0, 0, 0) ... (+8 more)
+    min nontrivial Q_3/r_3 = 1 (= 1) (slack = 0, vec = +/-(-1, -1, 0, 0, 0, 0, 0, -1))
+  Level k=4: r_4=3/5 | root|x_n|<=1 | max|x|=[1, 1, 1, 1, 1, 1, 1] | nodes=49 | leaves=15 | viol=0 | tight_nontriv_pairs=6 | min_all_ratio=1
+    tight nontrivial: +/-(0, 0, 0, 0, 0, 0, 1), +/-(0, 0, 0, 0, 0, 1, 0), +/-(0, 0, 0, 0, 1, 0, 0), +/-(0, 0, 0, 1, 0, 0, 0), +/-(0, 0, 1, 0, 0, 0, 0), +/-(0, 1, 0, 0, 0, 0, 0)
+    min nontrivial Q_4/r_4 = 1 (= 1) (slack = 0, vec = +/-(0, 0, 0, 0, 0, 0, -1))
+  Level k=5: r_5=8/15 | root|x_n|<=1 | max|x|=[1, 1, 1, 1, 1, 1] | nodes=36 | leaves=13 | viol=0 | tight_nontriv_pairs=5 | min_all_ratio=1
+    tight nontrivial: +/-(0, 0, 0, 0, 0, 1), +/-(0, 0, 0, 0, 1, 0), +/-(0, 0, 0, 1, 0, 0), +/-(0, 0, 1, 0, 0, 0), +/-(0, 1, 0, 0, 0, 0)
+    min nontrivial Q_5/r_5 = 1 (= 1) (slack = 0, vec = +/-(0, 0, 0, 0, 0, -1))
+  Level k=6: r_6=1/2 | root|x_n|<=1 | max|x|=[1, 1, 1, 1, 1] | nodes=25 | leaves=11 | viol=0 | tight_nontriv_pairs=4 | min_all_ratio=1
+    tight nontrivial: +/-(0, 0, 0, 0, 1), +/-(0, 0, 0, 1, 0), +/-(0, 0, 1, 0, 0), +/-(0, 1, 0, 0, 0)
+    min nontrivial Q_6/r_6 = 1 (= 1) (slack = 0, vec = +/-(0, 0, 0, 0, -1))
+  Level k=7: r_7=12/25 | root|x_n|<=1 | max|x|=[1, 1, 1, 1] | nodes=16 | leaves=9 | viol=0 | tight_nontriv_pairs=3 | min_all_ratio=1
+    tight nontrivial: +/-(0, 0, 0, 1), +/-(0, 0, 1, 0), +/-(0, 1, 0, 0)
+    min nontrivial Q_7/r_7 = 1 (= 1) (slack = 0, vec = +/-(0, 0, 0, -1))
+  Level k=8: r_8=7/15 | root|x_n|<=1 | max|x|=[1, 1, 1] | nodes=9 | leaves=7 | viol=0 | tight_nontriv_pairs=2 | min_all_ratio=1
+    tight nontrivial: +/-(0, 0, 1), +/-(0, 1, 0)
+    min nontrivial Q_8/r_8 = 1 (= 1) (slack = 0, vec = +/-(0, 0, -1))
+  Level k=9: r_9=16/35 | root|x_n|<=1 | max|x|=[1, 1] | nodes=4 | leaves=5 | viol=0 | tight_nontriv_pairs=1 | min_all_ratio=1
+    tight nontrivial: +/-(0, 1)
+    min nontrivial Q_9/r_9 = 1 (= 1) (slack = 0, vec = +/-(0, -1))
+  Level k=10: r_10=9/20 | root|x_n|<=1 | max|x|=[1] | nodes=1 | leaves=3 | viol=0 | tight_nontriv_pairs=0 | min_all_ratio=1
+    min nontrivial Q_10/r_10 = 4 (= 4) (slack = 27/20, vec = +/-(2,))
+
+==============================================================================
+WITNESS: FamilyA_n11  |  dim=11  |  VERDICT: PASS (EXACT HKZ VERIFIED)
+==============================================================================
+r  = [1, 4/5, 4/5, 3/5, 8/15, 1/2, 12/25, 7/15, 16/35, 9/20, 4/9]
+mu = {mu[2,1]=-1/2, mu[3,1]=1/2, mu[3,2]=-1/2, mu[4,1]=1/2, mu[4,2]=-1/2, mu[4,3]=-1/2, mu[5,1]=1/2, mu[5,2]=-1/2, mu[5,3]=-1/2, mu[5,4]=-1/3, mu[6,1]=1/2, mu[6,2]=-1/2, mu[6,3]=-1/2, mu[6,4]=-1/3, mu[6,5]=-1/4, mu[7,1]=1/2, mu[7,2]=-1/2, mu[7,3]=-1/2, mu[7,4]=-1/3, mu[7,5]=-1/4, mu[7,6]=-1/5, mu[8,1]=1/2, mu[8,2]=-1/2, mu[8,3]=-1/2, mu[8,4]=-1/3, mu[8,5]=-1/4, mu[8,6]=-1/5, mu[8,7]=-1/6, mu[9,1]=1/2, mu[9,2]=-1/2, mu[9,3]=-1/2, mu[9,4]=-1/3, mu[9,5]=-1/4, mu[9,6]=-1/5, mu[9,7]=-1/6, mu[9,8]=-1/7, mu[10,1]=1/2, mu[10,2]=-1/2, mu[10,3]=-1/2, mu[10,4]=-1/3, mu[10,5]=-1/4, mu[10,6]=-1/5, mu[10,7]=-1/6, mu[10,8]=-1/7, mu[10,9]=-1/8, mu[11,1]=1/2, mu[11,2]=-1/2, mu[11,3]=-1/2, mu[11,4]=-1/3, mu[11,5]=-1/4, mu[11,6]=-1/5, mu[11,7]=-1/6, mu[11,8]=-1/7, mu[11,9]=-1/8, mu[11,10]=-1/9}
+Delta(B) [exact]       = 16021728515625/4294967296 (~3730.349362740525975)
+Claimed Delta          = 16021728515625/4294967296 (~3730.349362740525975) [MATCH]
+det(G) == prod(r)      = 4096/1953125 [EXACT CROSS-CHECK OK]
+G diag (||b_i||^2)     = [1, 21/20, 5/4, 5/4, 5/4, 5/4, 5/4, 5/4, 5/4, 5/4, 5/4]
+Delta factors (i>=2)   = [21/16, 25/16, 25/12, 75/32, 5/2, 125/48, 75/28, 175/64, 25/9, 45/16]
+Search totals (primary Q_k <= r_k): nodes=934, leaves=185, violations=0, nontrivial_tight_pairs=76
+  Level k=1: r_1=1 | root|x_n|<=1 | max|x|=[1, 3, 2, 1, 1, 1, 1, 1, 1, 1, 1] | nodes=407 | leaves=37 | viol=0 | tight_nontriv_pairs=17 | min_all_ratio=1
+    tight nontrivial: +/-(0, 0, 0, 0, 0, 0, 0, 0, 0, 1, -1), +/-(0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1), +/-(0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0), +/-(0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0), +/-(0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0), +/-(0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0), +/-(0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0), +/-(0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0), +/-(0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0), +/-(0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0), +/-(1, -1, -1, -1, -1, 0, 0, 0, 0, 0, 0), +/-(1, -1, -1, -1, 0, -1, 0, 0, 0, 0, 0) ... (+5 more)
+    min nontrivial Q_1/r_1 = 1 (= 1) (slack = 0, vec = +/-(1, -1, -1, -1, 0, 0, 0, 0, 0, 0, -1))
+  Level k=2: r_2=4/5 | root|x_n|<=1 | max|x|=[1, 1, 1, 1, 1, 1, 1, 1, 1, 1] | nodes=186 | leaves=19 | viol=0 | tight_nontriv_pairs=8 | min_all_ratio=1
+    tight nontrivial: +/-(1, 1, 0, 0, 0, 0, 0, 0, 0, 1), +/-(1, 1, 0, 0, 0, 0, 0, 0, 1, 0), +/-(1, 1, 0, 0, 0, 0, 0, 1, 0, 0), +/-(1, 1, 0, 0, 0, 0, 1, 0, 0, 0), +/-(1, 1, 0, 0, 0, 1, 0, 0, 0, 0), +/-(1, 1, 0, 0, 1, 0, 0, 0, 0, 0), +/-(1, 1, 0, 1, 0, 0, 0, 0, 0, 0), +/-(1, 1, 1, 0, 0, 0, 0, 0, 0, 0)
+    min nontrivial Q_2/r_2 = 1 (= 1) (slack = 0, vec = +/-(-1, -1, 0, 0, 0, 0, 0, 0, 0, -1))
+  Level k=3: r_3=4/5 | root|x_n|<=1 | max|x|=[1, 1, 1, 1, 1, 1, 1, 1, 1] | nodes=137 | leaves=49 | viol=0 | tight_nontriv_pairs=23 | min_all_ratio=1
+    tight nontrivial: +/-(0, 0, 0, 0, 0, 0, 0, 0, 1), +/-(0, 0, 0, 0, 0, 0, 0, 1, 0), +/-(0, 0, 0, 0, 0, 0, 1, 0, 0), +/-(0, 0, 0, 0, 0, 1, 0, 0, 0), +/-(0, 0, 0, 0, 1, 0, 0, 0, 0), +/-(0, 0, 0, 1, 0, 0, 0, 0, 0), +/-(0, 0, 1, 0, 0, 0, 0, 0, 0), +/-(0, 1, 0, 0, 0, 0, 0, 0, 0), +/-(1, 0, 0, 0, 0, 0, 0, 0, 1), +/-(1, 0, 0, 0, 0, 0, 0, 1, 0), +/-(1, 0, 0, 0, 0, 0, 1, 0, 0), +/-(1, 0, 0, 0, 0, 1, 0, 0, 0) ... (+11 more)
+    min nontrivial Q_3/r_3 = 1 (= 1) (slack = 0, vec = +/-(-1, -1, 0, 0, 0, 0, 0, 0, -1))
+  Level k=4: r_4=3/5 | root|x_n|<=1 | max|x|=[1, 1, 1, 1, 1, 1, 1, 1] | nodes=64 | leaves=17 | viol=0 | tight_nontriv_pairs=7 | min_all_ratio=1
+    tight nontrivial: +/-(0, 0, 0, 0, 0, 0, 0, 1), +/-(0, 0, 0, 0, 0, 0, 1, 0), +/-(0, 0, 0, 0, 0, 1, 0, 0), +/-(0, 0, 0, 0, 1, 0, 0, 0), +/-(0, 0, 0, 1, 0, 0, 0, 0), +/-(0, 0, 1, 0, 0, 0, 0, 0), +/-(0, 1, 0, 0, 0, 0, 0, 0)
+    min nontrivial Q_4/r_4 = 1 (= 1) (slack = 0, vec = +/-(0, 0, 0, 0, 0, 0, 0, -1))
+  Level k=5: r_5=8/15 | root|x_n|<=1 | max|x|=[1, 1, 1, 1, 1, 1, 1] | nodes=49 | leaves=15 | viol=0 | tight_nontriv_pairs=6 | min_all_ratio=1
+    tight nontrivial: +/-(0, 0, 0, 0, 0, 0, 1), +/-(0, 0, 0, 0, 0, 1, 0), +/-(0, 0, 0, 0, 1, 0, 0), +/-(0, 0, 0, 1, 0, 0, 0), +/-(0, 0, 1, 0, 0, 0, 0), +/-(0, 1, 0, 0, 0, 0, 0)
+    min nontrivial Q_5/r_5 = 1 (= 1) (slack = 0, vec = +/-(0, 0, 0, 0, 0, 0, -1))
+  Level k=6: r_6=1/2 | root|x_n|<=1 | max|x|=[1, 1, 1, 1, 1, 1] | nodes=36 | leaves=13 | viol=0 | tight_nontriv_pairs=5 | min_all_ratio=1
+    tight nontrivial: +/-(0, 0, 0, 0, 0, 1), +/-(0, 0, 0, 0, 1, 0), +/-(0, 0, 0, 1, 0, 0), +/-(0, 0, 1, 0, 0, 0), +/-(0, 1, 0, 0, 0, 0)
+    min nontrivial Q_6/r_6 = 1 (= 1) (slack = 0, vec = +/-(0, 0, 0, 0, 0, -1))
+  Level k=7: r_7=12/25 | root|x_n|<=1 | max|x|=[1, 1, 1, 1, 1] | nodes=25 | leaves=11 | viol=0 | tight_nontriv_pairs=4 | min_all_ratio=1
+    tight nontrivial: +/-(0, 0, 0, 0, 1), +/-(0, 0, 0, 1, 0), +/-(0, 0, 1, 0, 0), +/-(0, 1, 0, 0, 0)
+    min nontrivial Q_7/r_7 = 1 (= 1) (slack = 0, vec = +/-(0, 0, 0, 0, -1))
+  Level k=8: r_8=7/15 | root|x_n|<=1 | max|x|=[1, 1, 1, 1] | nodes=16 | leaves=9 | viol=0 | tight_nontriv_pairs=3 | min_all_ratio=1
+    tight nontrivial: +/-(0, 0, 0, 1), +/-(0, 0, 1, 0), +/-(0, 1, 0, 0)
+    min nontrivial Q_8/r_8 = 1 (= 1) (slack = 0, vec = +/-(0, 0, 0, -1))
+  Level k=9: r_9=16/35 | root|x_n|<=1 | max|x|=[1, 1, 1] | nodes=9 | leaves=7 | viol=0 | tight_nontriv_pairs=2 | min_all_ratio=1
+    tight nontrivial: +/-(0, 0, 1), +/-(0, 1, 0)
+    min nontrivial Q_9/r_9 = 1 (= 1) (slack = 0, vec = +/-(0, 0, -1))
+  Level k=10: r_10=9/20 | root|x_n|<=1 | max|x|=[1, 1] | nodes=4 | leaves=5 | viol=0 | tight_nontriv_pairs=1 | min_all_ratio=1
+    tight nontrivial: +/-(0, 1)
+    min nontrivial Q_10/r_10 = 1 (= 1) (slack = 0, vec = +/-(0, -1))
+  Level k=11: r_11=4/9 | root|x_n|<=1 | max|x|=[1] | nodes=1 | leaves=3 | viol=0 | tight_nontriv_pairs=0 | min_all_ratio=1
+    min nontrivial Q_11/r_11 = 4 (= 4) (slack = 4/3, vec = +/-(2,))
+
+==============================================================================
+WITNESS: FamilyA_n12_fails_HKZ  |  dim=12  |  VERDICT: FAIL (NOT HKZ)
+==============================================================================
+r  = [1, 4/5, 4/5, 3/5, 8/15, 1/2, 12/25, 7/15, 16/35, 9/20, 4/9, 11/25]
+mu = {mu[2,1]=-1/2, mu[3,1]=1/2, mu[3,2]=-1/2, mu[4,1]=1/2, mu[4,2]=-1/2, mu[4,3]=-1/2, mu[5,1]=1/2, mu[5,2]=-1/2, mu[5,3]=-1/2, mu[5,4]=-1/3, mu[6,1]=1/2, mu[6,2]=-1/2, mu[6,3]=-1/2, mu[6,4]=-1/3, mu[6,5]=-1/4, mu[7,1]=1/2, mu[7,2]=-1/2, mu[7,3]=-1/2, mu[7,4]=-1/3, mu[7,5]=-1/4, mu[7,6]=-1/5, mu[8,1]=1/2, mu[8,2]=-1/2, mu[8,3]=-1/2, mu[8,4]=-1/3, mu[8,5]=-1/4, mu[8,6]=-1/5, mu[8,7]=-1/6, mu[9,1]=1/2, mu[9,2]=-1/2, mu[9,3]=-1/2, mu[9,4]=-1/3, mu[9,5]=-1/4, mu[9,6]=-1/5, mu[9,7]=-1/6, mu[9,8]=-1/7, mu[10,1]=1/2, mu[10,2]=-1/2, mu[10,3]=-1/2, mu[10,4]=-1/3, mu[10,5]=-1/4, mu[10,6]=-1/5, mu[10,7]=-1/6, mu[10,8]=-1/7, mu[10,9]=-1/8, mu[11,1]=1/2, mu[11,2]=-1/2, mu[11,3]=-1/2, mu[11,4]=-1/3, mu[11,5]=-1/4, mu[11,6]=-1/5, mu[11,7]=-1/6, mu[11,8]=-1/7, mu[11,9]=-1/8, mu[11,10]=-1/9, mu[12,1]=1/2, mu[12,2]=-1/2, mu[12,3]=-1/2, mu[12,4]=-1/3, mu[12,5]=-1/4, mu[12,6]=-1/5, mu[12,7]=-1/6, mu[12,8]=-1/7, mu[12,9]=-1/8, mu[12,10]=-1/9, mu[12,11]=-1/10}
+Delta(B) [exact]       = 2002716064453125/188978561024 (~10597.583416876494249)
+Claimed Delta          = 2002716064453125/188978561024 (~10597.583416876494249) [MATCH]
+det(G) == prod(r)      = 45056/48828125 [EXACT CROSS-CHECK OK]
+G diag (||b_i||^2)     = [1, 21/20, 5/4, 5/4, 5/4, 5/4, 5/4, 5/4, 5/4, 5/4, 5/4, 5/4]
+Delta factors (i>=2)   = [21/16, 25/16, 25/12, 75/32, 5/2, 125/48, 75/28, 175/64, 25/9, 45/16, 125/44]
+Search totals (primary Q_k <= r_k): nodes=1224, leaves=220, violations=2, nontrivial_tight_pairs=91
+  Level k=1: r_1=1 | root|x_n|<=1 | max|x|=[1, 3, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1] | nodes=540 | leaves=45 | viol=2 | tight_nontriv_pairs=20 | min_all_ratio=44/45
+    tight nontrivial: +/-(0, 0, 0, 0, 0, 0, 0, 0, 0, 1, -1, 0), +/-(0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, -1), +/-(0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1), +/-(0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0), +/-(0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0), +/-(0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0), +/-(0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0), +/-(0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0), +/-(0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0), +/-(0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0), +/-(0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0), +/-(0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0) ... (+8 more)
+    VIOLATION x=(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, -1): Q_1(x)=44/45 < r_1=1 (diff=-1/45, ratio=44/45 (~0.977777777777))
+    VIOLATION x=(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 1): Q_1(x)=44/45 < r_1=1 (diff=-1/45, ratio=44/45 (~0.977777777777))
+  Level k=2: r_2=4/5 | root|x_n|<=1 | max|x|=[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] | nodes=227 | leaves=21 | viol=0 | tight_nontriv_pairs=9 | min_all_ratio=1
+    tight nontrivial: +/-(1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1), +/-(1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0), +/-(1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0), +/-(1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0), +/-(1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0), +/-(1, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0), +/-(1, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0), +/-(1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0), +/-(1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0)
+    min nontrivial Q_2/r_2 = 1 (= 1) (slack = 0, vec = +/-(-1, -1, 0, 0, 0, 0, 0, 0, 0, 0, -1))
+  Level k=3: r_3=4/5 | root|x_n|<=1 | max|x|=[1, 1, 1, 1, 1, 1, 1, 1, 1, 1] | nodes=172 | leaves=55 | viol=0 | tight_nontriv_pairs=26 | min_all_ratio=1
+    tight nontrivial: +/-(0, 0, 0, 0, 0, 0, 0, 0, 0, 1), +/-(0, 0, 0, 0, 0, 0, 0, 0, 1, 0), +/-(0, 0, 0, 0, 0, 0, 0, 1, 0, 0), +/-(0, 0, 0, 0, 0, 0, 1, 0, 0, 0), +/-(0, 0, 0, 0, 0, 1, 0, 0, 0, 0), +/-(0, 0, 0, 0, 1, 0, 0, 0, 0, 0), +/-(0, 0, 0, 1, 0, 0, 0, 0, 0, 0), +/-(0, 0, 1, 0, 0, 0, 0, 0, 0, 0), +/-(0, 1, 0, 0, 0, 0, 0, 0, 0, 0), +/-(1, 0, 0, 0, 0, 0, 0, 0, 0, 1), +/-(1, 0, 0, 0, 0, 0, 0, 0, 1, 0), +/-(1, 0, 0, 0, 0, 0, 0, 1, 0, 0) ... (+14 more)
+    min nontrivial Q_3/r_3 = 1 (= 1) (slack = 0, vec = +/-(-1, -1, 0, 0, 0, 0, 0, 0, 0, -1))
+  Level k=4: r_4=3/5 | root|x_n|<=1 | max|x|=[1, 1, 1, 1, 1, 1, 1, 1, 1] | nodes=81 | leaves=19 | viol=0 | tight_nontriv_pairs=8 | min_all_ratio=1
+    tight nontrivial: +/-(0, 0, 0, 0, 0, 0, 0, 0, 1), +/-(0, 0, 0, 0, 0, 0, 0, 1, 0), +/-(0, 0, 0, 0, 0, 0, 1, 0, 0), +/-(0, 0, 0, 0, 0, 1, 0, 0, 0), +/-(0, 0, 0, 0, 1, 0, 0, 0, 0), +/-(0, 0, 0, 1, 0, 0, 0, 0, 0), +/-(0, 0, 1, 0, 0, 0, 0, 0, 0), +/-(0, 1, 0, 0, 0, 0, 0, 0, 0)
+    min nontrivial Q_4/r_4 = 1 (= 1) (slack = 0, vec = +/-(0, 0, 0, 0, 0, 0, 0, 0, -1))
+  Level k=5: r_5=8/15 | root|x_n|<=1 | max|x|=[1, 1, 1, 1, 1, 1, 1, 1] | nodes=64 | leaves=17 | viol=0 | tight_nontriv_pairs=7 | min_all_ratio=1
+    tight nontrivial: +/-(0, 0, 0, 0, 0, 0, 0, 1), +/-(0, 0, 0, 0, 0, 0, 1, 0), +/-(0, 0, 0, 0, 0, 1, 0, 0), +/-(0, 0, 0, 0, 1, 0, 0, 0), +/-(0, 0, 0, 1, 0, 0, 0, 0), +/-(0, 0, 1, 0, 0, 0, 0, 0), +/-(0, 1, 0, 0, 0, 0, 0, 0)
+    min nontrivial Q_5/r_5 = 1 (= 1) (slack = 0, vec = +/-(0, 0, 0, 0, 0, 0, 0, -1))
+  Level k=6: r_6=1/2 | root|x_n|<=1 | max|x|=[1, 1, 1, 1, 1, 1, 1] | nodes=49 | leaves=15 | viol=0 | tight_nontriv_pairs=6 | min_all_ratio=1
+    tight nontrivial: +/-(0, 0, 0, 0, 0, 0, 1), +/-(0, 0, 0, 0, 0, 1, 0), +/-(0, 0, 0, 0, 1, 0, 0), +/-(0, 0, 0, 1, 0, 0, 0), +/-(0, 0, 1, 0, 0, 0, 0), +/-(0, 1, 0, 0, 0, 0, 0)
+    min nontrivial Q_6/r_6 = 1 (= 1) (slack = 0, vec = +/-(0, 0, 0, 0, 0, 0, -1))
+  Level k=7: r_7=12/25 | root|x_n|<=1 | max|x|=[1, 1, 1, 1, 1, 1] | nodes=36 | leaves=13 | viol=0 | tight_nontriv_pairs=5 | min_all_ratio=1
+    tight nontrivial: +/-(0, 0, 0, 0, 0, 1), +/-(0, 0, 0, 0, 1, 0), +/-(0, 0, 0, 1, 0, 0), +/-(0, 0, 1, 0, 0, 0), +/-(0, 1, 0, 0, 0, 0)
+    min nontrivial Q_7/r_7 = 1 (= 1) (slack = 0, vec = +/-(0, 0, 0, 0, 0, -1))
+  Level k=8: r_8=7/15 | root|x_n|<=1 | max|x|=[1, 1, 1, 1, 1] | nodes=25 | leaves=11 | viol=0 | tight_nontriv_pairs=4 | min_all_ratio=1
+    tight nontrivial: +/-(0, 0, 0, 0, 1), +/-(0, 0, 0, 1, 0), +/-(0, 0, 1, 0, 0), +/-(0, 1, 0, 0, 0)
+    min nontrivial Q_8/r_8 = 1 (= 1) (slack = 0, vec = +/-(0, 0, 0, 0, -1))
+  Level k=9: r_9=16/35 | root|x_n|<=1 | max|x|=[1, 1, 1, 1] | nodes=16 | leaves=9 | viol=0 | tight_nontriv_pairs=3 | min_all_ratio=1
+    tight nontrivial: +/-(0, 0, 0, 1), +/-(0, 0, 1, 0), +/-(0, 1, 0, 0)
+    min nontrivial Q_9/r_9 = 1 (= 1) (slack = 0, vec = +/-(0, 0, 0, -1))
+  Level k=10: r_10=9/20 | root|x_n|<=1 | max|x|=[1, 1, 1] | nodes=9 | leaves=7 | viol=0 | tight_nontriv_pairs=2 | min_all_ratio=1
+    tight nontrivial: +/-(0, 0, 1), +/-(0, 1, 0)
+    min nontrivial Q_10/r_10 = 1 (= 1) (slack = 0, vec = +/-(0, 0, -1))
+  Level k=11: r_11=4/9 | root|x_n|<=1 | max|x|=[1, 1] | nodes=4 | leaves=5 | viol=0 | tight_nontriv_pairs=1 | min_all_ratio=1
+    tight nontrivial: +/-(0, 1)
+    min nontrivial Q_11/r_11 = 1 (= 1) (slack = 0, vec = +/-(0, -1))
+  Level k=12: r_12=11/25 | root|x_n|<=1 | max|x|=[1] | nodes=1 | leaves=3 | viol=0 | tight_nontriv_pairs=0 | min_all_ratio=1
+    min nontrivial Q_12/r_12 = 4 (= 4) (slack = 33/25, vec = +/-(2,))
+FAILURE REASONS:
+  - Projected-SVP violated at level k=1 (0-idx 0): x=(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, -1) gives Q_1(x)=44/45 < r_1=1 (diff=-1/45, ratio=44/45)
+
+==============================================================================
+SUMMARY
+==============================================================================
+  FamilyA_n4                                 dim=4  hkz=True   delta=4375/1024             nodes=40      [OK (expected PASS -> PASS)]
+  FamilyA_n5                                 dim=5  hkz=True   delta=328125/32768          nodes=87      [OK (expected PASS -> PASS)]
+  FamilyA_n6                                 dim=6  hkz=True   delta=1640625/65536         nodes=153     [OK (expected PASS -> PASS)]
+  FamilyA_n7                                 dim=7  hkz=True   delta=68359375/1048576      nodes=250     [OK (expected PASS -> PASS)]
+  FamilyA_n8                                 dim=8  hkz=True   delta=732421875/4194304     nodes=372     [OK (expected PASS -> PASS)]
+  FamilyA_n9                                 dim=9  hkz=True   delta=128173828125/268435456  nodes=521     [OK (expected PASS -> PASS)]
+  FamilyA_n10                                dim=10  hkz=True   delta=1068115234375/805306368  nodes=701     [OK (expected PASS -> PASS)]
+  FamilyA_n11                                dim=11  hkz=True   delta=16021728515625/4294967296  nodes=934     [OK (expected PASS -> PASS)]
+  FamilyA_n12_fails_HKZ                      dim=12  hkz=False  delta=2002716064453125/188978561024  nodes=1224    [OK (expected FAIL -> FAIL)]
+==============================================================================
+OVERALL EXIT STATUS: 0 (ALL CHECKS MATCHED)
+EXIT_CODE = 0

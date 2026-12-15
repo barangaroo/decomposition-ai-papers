@@ -1,0 +1,23 @@
+Example A, n = 4
+  ok: t_i(e) = 1 for every i
+  ok: PQ = I
+  ok: I - QP has rank one
+  ok: I - QP = k g
+  ok: P k = 0
+  ok: leading column map pi has rank 3 >= 3
+  ok: some commutator is nonzero
+  ok: the two-forms R(x, y) have no common linear factor
+  MUTATION: changed the corner g(b_0)
+  ok: q(x)(e) = 0 for every basis x
+  ok: B(e, pi(x)) = 0 for every basis x
+Traceback (most recent call last):
+  File "./verify/verify_border_examples.py", line 194, in <module>
+    main()
+  File "./verify/verify_border_examples.py", line 187, in main
+    example_A(4)
+  File "./verify/verify_border_examples.py", line 129, in example_A
+    check(all(commutator(Ds[i], Ds[j]) == [[F(0)] * N for _ in range(N)] for i in range(n) for j in range(n)),
+  File "./verify/exact.py", line 272, in check
+    raise AssertionError(msg)
+AssertionError: the bordered matrices D_x commute
+exit=1

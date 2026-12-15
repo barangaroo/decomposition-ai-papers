@@ -1,0 +1,282 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amssymb,amsthm,mathtools,booktabs,array,tikz,xurl,hyperref}
+\usetikzlibrary{patterns,arrows.meta,positioning}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{compresult}[theorem]{Computational result}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathcal{R}}
+
+\title[Repunits in negative bases]{Which repunits in a negative base are positive perfect powers?\\ Only $1-19+19^2=7^3$}
+\author{Aditya Reddy Pullagurla}
+\address{decomposition.ai}
+\date{2026-12-15. Preprint, not peer reviewed. doi:10.5281/zenodo.25245375}
+
+\raggedbottom
+\begin{document}
+
+\begin{abstract}
+For an integer $x$ and $n\ge1$ let $N_n(x)=1+x+\dots+x^{n-1}=(x^n-1)/(x-1)$. We prove that for all integers $x\le-2$, $n>2$, $y>1$ and $q>1$,
+\[
+N_n(x)=y^q \iff (x,n,y,q)=(-19,3,7,3),
+\]
+the solution being $19^2-19+1=343=7^3$. This is the Nagell--Ljunggren equation in negative bases, and the result confirms, for $x<0$, the suggestion of Bugeaud and Mignotte that $(-19,3,7,3)$ is the only solution. The proof starts from a published restriction collected by Bennett and Levin, which leaves odd lengths with least prime factor at least $5$ and bases with $|x|\ge10^4$. A height comparison, formalised in Lean~4 on top of the spectral inequality in OpenAI's public Lean library, reduces every remaining case to length $5$ and a prime exponent below $127$. At length $5$ we factor $N_5(x)$ in the ring of integers of $\Q(\zeta_5)$. For prime exponents other than $5$ a norm argument bounds the power base, and two independent exact searches exclude the remaining 6,250,352 candidates. The exponent $5$ is excluded on paper by making one algebraic integer small in both conjugate pairs of embeddings. The Lean part covers only the reduction to length $5$; the other steps are proofs on paper with exact computer checks.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+The Nagell--Ljunggren equation asks when the value $N_n(x)$ of a repunit-type sum is a perfect power,
+\begin{equation}\label{eq:NL}
+\frac{x^n-1}{x-1}=y^q,\qquad n>2,\ q>1 .
+\end{equation}
+For positive bases $x>1$ the expected solutions are the three tuples $(x,n,y,q)=(3,5,11,2)$, $(7,4,20,2)$ and $(18,3,7,3)$. Bennett and Levin~\cite{BL} consider \eqref{eq:NL} for all integers $x$ with $|x|>1$. Their list of known solutions adds one tuple with a negative base, $(-19,3,7,3)$, and their Proposition~1~\cite[p.~16]{BL} restricts any further solution: the base satisfies $|x|\ge10^4$, the exponent is odd and at least $3$, and the least prime factor of the length is at least $5$. Their Proposition~1 combines several earlier results; the bound $|x|\ge10^4$ for negative $x$ is due to Bugeaud and Mignotte~\cite{BMneg} (we have not read~\cite{BMneg} and cite it as in~\cite{BL}). In their survey~\cite[\S11]{BMsurv}, Bugeaud and Mignotte rewrite the case $x<0$ as $(x^n+1)/(x+1)=y^q$ with $x>1$ and $n$ odd, note that it has the solution coming from $(-19,3,7,3)$, say it is tempting to conjecture that this is the only one, and add that they were far from being able to prove it. Their Theorem~18 there gives partial results: no solution with $2\le x\le10^4$ and $n\ge5$ in that form. Our theorem shows that no further solution with $x\le-2$ exists, as they suggested.
+
+The sign matters in the literature. Chen and Mihăilescu~\cite[Theorem~1.2 and footnote~1, p.~390]{CM} give a class-number criterion for $(x^p-1)/(x-1)=y^q$ with distinct primes, and explicitly allow possible exceptions with $x$ negative and $p<29$, because an earlier restriction on the length that they use was proved for positive bases. The method of Bugeaud, Hanrot and Mignotte~\cite[\S\S4--6]{BHM}, which compares roots in distinct embeddings, is stated for $x>1$ in their equation~(1); our length-five argument in Section~\ref{sec:five} is closely related. For length $5$ and cubes, Son~\cite[Theorem~3 and Remark~1]{Son44} treats $N_5(x)=y^3$ over the integers, and~\cite[Abstract]{Son104} excludes integer solutions of $N_n(x)=y^3$ for $x\equiv2,3,5,6\pmod9$. Mihăilescu gave class-number conditions for the diagonal case $p=q$~\cite{Mih}. Our proof uses no class-number criterion.
+
+The positive-base case $x>1$ is the subject of~\cite[\S8]{OAI}, where Corollary~8.2 treats positive bases; its proof uses the positive-base restriction on the length. The present paper treats negative bases only. Its reduction step (Section~\ref{sec:reduction}) is a variant, for both square roots of $-a^n$, of the cyclic cover comparison of~\cite{OAI}, and it calls the formal spectral inequality of the accompanying Lean library~\cite{OAIlean}, which is checked by the Lean kernel together with our files.
+
+We found no earlier complete classification for negative bases (arXiv, OpenAlex, Semantic Scholar and Crossref citation lists for~\cite{BL,CM}, Zenodo and DataCite titles sorted by date, GitHub code and the formal-conjectures pull requests, and the web; searched 2026-12-15 and 2026-12-16; the OpenAlex queries were rate limited and the citation lists may be incomplete). This is not a claim of priority.
+
+Table~\ref{tab:prior} places the result among these works, Figure~\ref{fig:cases} shows which step excludes which case, and Table~\ref{tab:map} is the map of the proof.
+
+\begin{table}[t]
+\caption{Earlier results on \eqref{eq:NL} that bear on negative bases, and the statement of this paper. Theorem numbers were read in the cited versions, except that Theorem~18 of~\cite{BMsurv} was read in the authors' preprint version; \cite{BMneg} was not read and is cited as in~\cite{BL}.}\label{tab:prior}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{6.4cm}@{}}
+\toprule
+Source & Setting & Statement \\ \midrule
+Bugeaud--Mignotte~\cite{BMneg}; \cite[\S11, Thm.~18]{BMsurv} & $x<0$ & no further solution with $|x|\le10^4$ and $n\ge5$; uniqueness of $(-19,3,7,3)$ conjectured, stated to be out of reach \\
+Bennett--Levin~\cite{BL}, Prop.~1 & all integers $|x|>1$ & combining earlier results: any solution not in their list of four has $|x|\ge10^4$, odd exponent $\ge3$ and least prime factor of $n$ at least $5$ \\
+Bugeaud--Hanrot--Mignotte~\cite{BHM} & $x>1$ & method comparing roots in distinct embeddings (\S\S4--6) \\
+Mihăilescu~\cite{Mih} & diagonal case $q=p$ & class-number conditions \\
+Chen--Mihăilescu~\cite{CM}, Thm.~1.2 & distinct primes $p\ne q$ & class-number criterion; possible negative exceptions with $p<29$ left open \\
+Son~\cite{Son44}, Thm.~3; \cite{Son104} & $q=3$: $n=5$; or $x\equiv2,3,5,6\bmod 9$ & no integer solution other than trivial ones \\
+OpenAI~\cite[\S8]{OAI}, Cor.~8.2 & $x>1$ & positive-base determination \\ \midrule
+This paper, Theorem~\ref{thm:main} & all $x\le-2$, $n>2$, $y>1$, $q>1$ & only $(-19,3,7,3)$ \\ \bottomrule
+\end{tabular}
+\end{table}
+
+\section{Result}
+
+\begin{theorem}\label{thm:main}
+For all integers $x\le-2$, $n>2$, $y>1$ and $q>1$,
+\[
+\frac{x^n-1}{x-1}=y^q\qquad\Longleftrightarrow\qquad (x,n,y,q)=(-19,3,7,3).
+\]
+\end{theorem}
+
+The statement is about negative bases only. For even $n$ the value $N_n(x)$ with $x\le-2$ is negative, so it is never $y^q$ with $y>1$; negative values of the form $(-y)^q$ with odd $q$ are not considered here. The proof uses the following inputs: Proposition~1 of~\cite{BL} (Section~\ref{sec:start}); the Lean theorem \texttt{SixOrbit.reduce} (Section~\ref{sec:reduction}), compiled against~\cite{OAIlean}; the paper arguments of Sections~\ref{sec:five}--\ref{sec:diag}; and Computational result~\ref{cr:search}.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1.88cm,y=0.86cm,font=\small]
+\input{figures/cases.tex}
+\end{tikzpicture}
+\caption{Which step excludes each remaining case $(n,q)$, with $n$ the length and $q$ a prime factor of the exponent. This is the exact case division of Section~\ref{sec:proof}, not data. Row $q=3$, column $n=7$ is the consecutive-cube argument of Lemma~\ref{lem:cube}.}\label{fig:cases}
+\end{figure}
+
+\section{Proof}\label{sec:proof}
+
+\begin{table}[t]
+\caption{Map of the proof. Each step uses the conclusions of the steps above it.}\label{tab:map}
+\small
+\begin{tabular}{@{}llp{6.1cm}l@{}}
+\toprule
+Step & Section & Conclusion & Evidence \\ \midrule
+S0 & \ref{sec:start} & $x=-a$, $a\ge10^4$; $n\in\{5,7\}$ or $n\ge11$, $3\nmid n$; $q$ an odd prime; $\gcd(y,6)=1$; if $n=5$ then $y\equiv1\bmod10$ & \cite[Prop.~1]{BL} and congruences \\
+S1 & \ref{sec:reduction} & $n=5$ and $q<127$ & Lean: \texttt{SixOrbit.reduce} \\
+S2 & \ref{sec:five} & $x-\zeta=\epsilon\gamma^q$ in $\Z[\zeta_5]$ & paper \\
+S3 & \ref{sec:five} & $q\ne5$ impossible & paper and Computational result~\ref{cr:search} \\
+S4 & \ref{sec:diag} & $q=5$ impossible & paper; exact phase table checked by code \\ \bottomrule
+\end{tabular}
+\end{table}
+
+The value $N_3(-19)=343=7^3$ shows the stated tuple is a solution. Suppose there is another solution with $x\le-2$.
+
+\subsection{S0. The published restriction and congruences}\label{sec:start}
+\begin{proposition}[S0]\label{prop:S0}
+Any solution of \eqref{eq:NL} with $x\le-2$ other than $(-19,3,7,3)$ yields, for a prime $q$ dividing its exponent, integers $a\ge10^4$ and $y$ with $x=-a$, $n\in\{5,7\}$ or $n\ge11$, $q$ odd, $\gcd(y,6)=1$, $a^n+1=(a+1)y^q$, and $y\equiv1\pmod{10}$ if $n=5$.
+\end{proposition}
+\begin{proof}
+By~\cite[Proposition~1, p.~16]{BL} (whose equation~(1) and list of known solutions allow negative $x$), any solution of \eqref{eq:NL} other than the four listed has $|x|\ge10^4$, odd exponent and least prime factor of $n$ at least~$5$. Only one listed tuple has a negative base. So $x=-a$ with $a\ge10^4$, and $n$ is odd with $3\nmid n$: $n\in\{5,7\}$ or $n\ge11$. Choose a prime $q$ dividing the exponent and absorb the cofactor into $y$; then $q$ is an odd prime and
+\begin{equation}\label{eq:T}
+T:=N_n(-a)=y^q,\qquad a^n+1=(a+1)\,T .
+\end{equation}
+Modulo $2$, $T\equiv1$ if $x$ is even and $T\equiv n\equiv1$ if $x$ is odd, so $T$ is odd. Modulo $3$, $T\equiv1$ if $x\equiv0,-1$ and $T\equiv n\not\equiv0$ if $x\equiv1$. So $\gcd(T,6)=1$.
+
+Let $n=5$ and $\Phi(X)=X^4+X^3+X^2+X+1$. Modulo $5$, $\Phi(X)\equiv(X-1)^4$, and expansion gives $\Phi(1+5t)\equiv5\pmod{25}$. Thus $5$ divides $T=y^q$ at most to the first power, so $5\nmid T$. At every prime $\ell\mid T$ the order of $x$ modulo $\ell$ is exactly $5$, since $x\equiv1\bmod\ell$ would force $\ell=5$. Hence $\ell\equiv1\pmod{10}$, so $y\equiv1\pmod{10}$ and $y\ge11$.
+\end{proof}
+
+\subsection{S1. Reduction to length five}\label{sec:reduction}
+\begin{proposition}[Lean: \texttt{SixOrbit.reduce}]\label{prop:reduce}
+Let $a,n,y,q$ be natural numbers with $a\ge10^4$, $y>0$, $q=3$ or $q\ge5$, $n=5$ or $n=7$ or $n\ge11$, $y^q$ prime to $6$, $a^n+1=(a+1)y^q$, and $y\ge11$ if $n=5$. Then $n=5$ and $q<127$.
+\end{proposition}
+
+This is the formal statement in \texttt{lean/Reduction.lean}, and S0 supplies exactly its hypotheses. We describe the argument; the Lean files are the proof.
+
+Let $u^2=-a^n$. Taking a cubic cover over each of $u$ and $-u$ brings all six roots of $U^6=-a^n$ into one height comparison, attached to the six sixth roots of unity. When a prime $p$ divides $T$, the identity $u^2-1=-(a^n+1)$ places the two marks $\pm u$ near opposite signs at $p$. Assume every prime of $T$ has multiplicity at least $k\ge3$ in $T$, put $d=1-1/k$, $S_0=\tfrac14\log(4/3)$, $S_1=\tfrac14\log12$ and
+\[
+C_Q(S)=\frac{2\bigl(e^{-S/2}\sqrt Q\sqrt{d(2-d)}-1\bigr)}{Q-1}.
+\]
+For $Q>1$, $2R\le C_Q(S_0)+C_Q(S_1)$ and $\mu\ge0$ with $n/6+\mu\ge1$, a prime of $T$ of multiplicity $m$ contributes an average gain of at least $Rm$, since $md\le m-1$. Primes of $a+1$ not dividing $T$ cost nothing away from $2$ and $3$, where the fixed fees are at most $1$ and $1/2$. If $p\mid a$, the two square roots have valuation $nv_p(a)/2$, and the extra unit of loss is paid by $nv_p(a)/6+\mu v_p(a)$. The two square roots of $-a^n$ and their inverses form a set of at most four points stable under the conjugations used, and the formal spectral inequality of~\cite{OAIlean} applied through its cyclic comparison gives
+\begin{equation}\label{eq:compare}
+R\log T\le(n/3+\mu)\log a+c(Q),\qquad c(Q)=0.001+\log6+\max\bigl(0,\log6+b(Q)\bigr),
+\end{equation}
+with $b(Q)=2\log Q+2\bigl(Q\log Q/(Q-1)-\log(Q-1)\bigr)-4.83$. The term $0.001$ absorbs the difference between $\log(1+a^{n/3})$ and $(n/3)\log a$. The parameters are in Table~\ref{tab:params}.
+
+\begin{table}[h]
+\caption{Parameters in \eqref{eq:compare}, all checked in \texttt{lean/Lengths.lean}.}\label{tab:params}
+\small
+\begin{tabular}{@{}lllllll@{}}
+\toprule
+Length & Hypothesis & $k$ & $Q$ & $R$ & $\mu$ & strict bound on $c(Q)$ \\ \midrule
+$n\ge11$ & $q\ge3$ & $3$ & $4$ & $0.400$ & $0$ & $3.03$ \\
+$n=7$ & $q\ge5$ & $5$ & $7/2$ & $0.444$ & $0$ & $2.94$ \\
+$n=5$ & $q\ge127$ & $100$ & $13/4$ & $0.470$ & $1/6$ & $2.90$ \\ \bottomrule
+\end{tabular}
+\end{table}
+
+Since $T=y^q$, every prime of $T$ has multiplicity at least $q$. As $(n-1)\log a\le\log T+0.001$ and $\log a\ge9.2$, the first two rows contradict \eqref{eq:compare}. In the third row \eqref{eq:compare} forces $\log T<260$, which is incompatible with $\log T=q\log y\ge127\log11$. This leaves $n=5$, $q<127$, and the case $n=7$, $q=3$.
+
+\begin{lemma}[Lean: \texttt{SixOrbit.no\_cube}]\label{lem:cube}
+For $a\ge2$, $27N_7(-a)$ lies strictly between $(3a^2-a)^3$ and $(3a^2-a+1)^3$. Hence $N_7(-a)$ is not a cube.
+\end{lemma}
+\begin{proof}
+Both differences are polynomials in $a-2$ with positive coefficients. A cube $N_7(-a)=y^3$ would put the cube $(3y)^3$ strictly between consecutive cubes.
+\end{proof}
+
+\subsection{S2 and S3. Length five}\label{sec:five}
+Now $x=-a$, $a\ge10^4$, $\Phi(x)=y^q$ with $q$ an odd prime below $127$ and $y\equiv1\bmod10$. Put $\zeta=e^{2\pi i/5}$, $K=\Q(\zeta)$, $\R=\Z[\zeta]$, $\lambda=1-\zeta$, $\sigma\zeta=\zeta^2$ (so $\sigma^2$ is complex conjugation) and $D_j=\sigma^{j-1}(D)$ for $D\in K$. Since $\Phi(X+1)$ is Eisenstein at $5$, these are the four embeddings, and the norm of $D$ is $|D_1D_2|^2$.
+
+\begin{lemma}\label{lem:ufd}
+$\R$ is norm-Euclidean, hence a unique factorization domain, and its units of modulus one in every embedding are $\pm\zeta^k$.
+\end{lemma}
+\begin{proof}
+Write $D=\sum_{i=0}^4c_i\zeta^i$ with rational $c_i$. Adding the same $b\in\{0,1/2\}$ to all five coefficients leaves $D$ unchanged. Round to the nearest integers to get $E\in\R$ with errors $r_i$; for one choice of $b$, $\sum r_i^2\le5/8$, because for each coefficient the two choices give errors $r$ and $\tfrac12-|r|$ with $r^2+(\tfrac12-|r|)^2\le\tfrac14$, so the two choices of $b$ have total at most $5/4$. Orthogonality of the fifth roots of unity gives
+\[
+2\bigl(|(D-E)_1|^2+|(D-E)_2|^2\bigr)=5\sum r_i^2-\Bigl(\sum r_i\Bigr)^2,
+\]
+so the norm of $D-E$ is at most $(25/32)^2<1$. For an element of $\R$ with all embeddings of modulus one, the same identity gives $\sum_{i<j}(c_i-c_j)^2=4$ for its integer coefficients; a range of at least $2$ would give a term $4$ and another positive term, so exactly one coefficient differs from the other four by one, and the element is $\pm\zeta^k$.
+\end{proof}
+
+The quotient $\R/\lambda$ is $\mathbb F_5$ and differences of distinct fifth roots of unity are associates of $\lambda$. Since $x\not\equiv1\bmod5$, the four factors $x-\zeta^i$ of $\Phi(x)=y^q$ are pairwise coprime, so
+\[
+x-\zeta=\epsilon\gamma^q,\qquad \epsilon\in\R^\times,\ \gamma\in\R,\ |\gamma_1\gamma_2|=\sqrt y .
+\]
+The unit $h=\bar\epsilon/\epsilon$ has modulus one in every embedding and $h\equiv1\bmod\lambda$, so by Lemma~\ref{lem:ufd} it is a fifth root of unity. With $\beta=\gamma/\bar\gamma$ we get $\beta^q=h\,(x-\zeta)/(x-\bar\zeta)$. For $q\ne5$, replacing $\gamma$ by $\zeta^k\gamma$ multiplies $h$ by $\zeta^{2kq}$, so we may take $h=1$; for $q=5$ we keep $h$.
+
+\begin{lemma}[distance estimate]\label{lem:dist}
+If $|z|=|w|=1$ and $q\ge1$, there is a $q$-th root $\theta$ of $w$ with $|z/\theta-1|\le\frac{\pi}{2q}|z^q-w|$. For $z=\beta_j$, $w=h_j$ the right side is at most $\pi/(q(a-1))$.
+\end{lemma}
+\begin{proof}
+Choose $\theta$ with $z/\theta=e^{it}$, $|t|\le\pi/q$, and use $2|\sin(qt/2)|\ge2q|t|/\pi$. For the second claim, $|(x-\zeta_j)/(x-\bar\zeta_j)-1|=|\bar\zeta_j-\zeta_j|/|x-\bar\zeta_j|\le2/(a-1)$.
+\end{proof}
+
+\begin{proposition}[S3]\label{prop:S3}
+If $q\ne5$, then $81y<5q^4$.
+\end{proposition}
+\begin{proof}
+With $h=1$ the unit $\epsilon$ is real, so $\gamma-\bar\gamma$ divides $\bar\zeta-\zeta$. It is nonzero and divisible by $\lambda$, so its norm is exactly $5$, i.e.\ $\sqrt5=\sqrt y\,|\beta_1-1|\,|\beta_2-1|$. If the root $\theta$ of Lemma~\ref{lem:dist} were $1$ in either embedding, this product would be at most $8a^{2/3}/(q(a-1))<1$, using $y^q=\Phi(-a)<a^4$ and $q\ge3$. Otherwise each $|\beta_j-1|\ge2\sin(\pi/q)-\pi/(q(a-1))>3/q$, and $\sqrt5>9\sqrt y/q^2$.
+\end{proof}
+
+\begin{compresult}\label{cr:search}
+For the 28 primes $3\le q\le113$, $q\ne5$, and all $y\equiv1\bmod10$ with $11\le y$ and $81y<5q^4$ (6,250,352 pairs $(q,y)$ in total), $y^q$ is not a value $\Phi(-a)$ with $a\ge2$.
+\end{compresult}
+
+Two separate exact procedures establish this (Section~\ref{sec:verify}). The first keeps a pair only if $y^q$ lies in the image of $\Phi$ modulo every odd prime below $200$; no pair survives. The second uses $(a-1)^4<\Phi(-a)<a^4$ for $a\ge2$: with $u=\lfloor (y^q)^{1/4}\rfloor$ the only candidate is $a=u+1$, and it tests $y^q(u+2)=(u+1)^5+1$ directly. Both find no solution. Together with Proposition~\ref{prop:S3} this excludes every prime $q\ne5$.
+
+\subsection{S4. The exponent five}\label{sec:diag}
+\begin{proposition}[S4]\label{prop:S4}
+For $a\ge10^4$, $\Phi(-a)$ is not a fifth power.
+\end{proposition}
+\begin{proof}
+Let $q=5$, $t=1/x$, $s=|t|\le10^{-4}$, $u_j=\bar\zeta_j-\zeta_j$ and $r_j=(x-\zeta_j)/(x-\bar\zeta_j)$, so $\beta_j^5=h_jr_j$, with subscripts modulo $4$ and $u_3=-u_1$. For $j=1,2$ choose $\theta_j^5=h_j$ by Lemma~\ref{lem:dist}, and $\theta_3=\bar\theta_1$. For $j=1,2,3$,
+\[
+|r_j-1-u_jt|\le3s^2,\qquad \beta_j=\theta_j(1+\delta_j),\quad |\delta_j|<s,\quad |\delta_j-u_jt/5|<6s^2,
+\]
+from $r_j-1=u_jt/(1-\bar\zeta_jt)$ and expanding $(1+\delta_j)^5=r_j$ (the terms of degree at least two have modulus at most $26s^2$).
+
+Set $A=\beta^3\sigma\beta$ and $B=\beta(\sigma\beta)^2$, so $A^2=\beta^5B$. For $j=1,2$ let $\alpha_j=\theta_j^3\theta_{j+1}$; these are fifth roots of unity because $h_{j+1}=h_j^2$. Choose fifth roots of unity $c,d\in K$ with $\alpha_1=c$, $\alpha_2=\sigma d$, and put $v_j=(3u_j+u_{j+1})/5$. Telescoping products of unit-modulus factors gives
+\[
+|A_j/\alpha_j-1|\le4s,\qquad |A_j/\alpha_j-1-v_jt|\le35s^2,\qquad |h_jB_j/\alpha_j^2-1|\le3s ,
+\]
+the middle bound because the four linear errors contribute at most $24s^2$ and the remaining eleven terms at most $11s^2$.
+
+\emph{Case $c=d$.} The element $Z_0=\bar\gamma^3\,\sigma(\bar\gamma)(A-c)$ lies in $\R$, since the denominator of $A$ is $\bar\gamma^3\sigma\bar\gamma$. It is nonzero, since $|v_1|>3/5$ (from the sines of $2\pi/5$ and $4\pi/5$) and $35s<3/5$. In the two embeddings, $|(Z_0)_1(Z_0)_2|\le16y^2s^2<16a^{-2/5}<1$, contradicting integrality of its nonzero norm.
+
+\emph{Case $c\ne d$.} Put
+\[
+F=(A-c)(A-d)-(\beta^5-h)B=hB-(c+d)A+cd,\qquad Z=\bar\gamma^3\,\sigma(\bar\gamma)^2F .
+\]
+The second expression shows $Z\in\R$. The first shows $\lambda\mid Z$: $\gamma$ and its conjugates are units modulo $\lambda$ because $5\nmid y$, and $A,B,c,d,h,\beta$ all reduce to $1$. Let $b_1=d/c$ and $b_2=\sigma(c/d)$ be the other phase divided by the chosen one in the two embeddings, and $C_j=v_j(1-b_j)-u_j$. With $e=A_j/\alpha_j-1$ the first term of $F_j/\alpha_j^2$ is $e(1-b_j)+e^2$ and the second is $(r_j-1)h_jB_j/\alpha_j^2$, so
+\[
+\bigl|F_j/\alpha_j^2-C_jt\bigr|\le100s^2 .
+\]
+The ratios are $b_1=\zeta^k$, $b_2=\zeta^{-2k}$ with $k\in\{1,2,3,4\}$, and exact computation in $\Q(\zeta)$ gives
+\[
+|C_1|^2+|C_2|^2=3\ (k=1,4),\qquad |C_1|^2+|C_2|^2=2\ (k=2,3),\qquad |C_1|^2|C_2|^2=1 .
+\]
+Hence $1/2<|C_j|<2$ and $|C_1C_2|=1$; since $100s\le0.01$, both $F_j\ne0$ and $|F_1F_2|<1.05s^2$. The multiplier in $Z$ has modulus $|\gamma_1\gamma_2|^5=y^{5/2}$ across the two embeddings, so
+\[
+0<|Z_1Z_2|<1.05\,y^{5/2}s^2=1.05\sqrt{\Phi(-a)}/a^2<1.05 .
+\]
+A nonzero multiple of $\lambda$ has norm at least $5$, so $|Z_1Z_2|\ge\sqrt5$, a contradiction.
+\end{proof}
+
+Proposition~\ref{prop:S4} excludes $q=5$ (by S0, $y\equiv1\bmod10$, so $5\nmid y$ as used above). This completes the proof of Theorem~\ref{thm:main}. \qed
+
+\section{Verification}\label{sec:verify}
+\emph{Python.} Python 3.12 with python-flint 0.9.0, sympy 1.14.0 and joblib 1.6.0. In \texttt{verify/}:
+\begin{verbatim}
+python3 verify.py     # S3 (both searches) and the S4 phase table
+python3 stress.py     # independent recomputation, boundary cases, mutations
+\end{verbatim}
+On an Apple M5 Max laptop (18 CPU cores) these take under ten seconds and under one second. \texttt{verify.py} runs \texttt{phase.py} (exact division of the S4 expressions by $\Phi(\zeta)$ over $\Q$), \texttt{offaxis.py} (images of $\Phi$ modulo the odd primes below $200$) and \texttt{direct.py} (the fourth-root test, split into $16$ residue classes of $y$, each computed power checked against its index). It then checks that both searches cover exactly the same counts for every exponent, 6,250,352 in total, and prints
+\begin{verbatim}
+S3 both exclusions agree on all 28 exponents and 6250352 candidates
+\end{verbatim}
+only after its assertions pass. \texttt{stress.py} recomputes the S4 table by integer cyclic convolution (25 matching and 100 distinct phase pairs), tests the rounding claim of Lemma~\ref{lem:ufd} on a grid of $32768$ cases, feeds damaged coverage records (missing entries, swapped counts, a substituted input) to the coverage check and confirms each is rejected, and confirms that every script refuses to run under \texttt{python3 -O}. It prints
+\begin{verbatim}
+S4 cyclic convolution, 25 matching and 100 distinct phases, mutations rejected
+\end{verbatim}
+
+\emph{Lean.} \texttt{lean/replay.sh} compiles \texttt{SixLocal}, \texttt{SixHeight}, \texttt{Lengths} and \texttt{Reduction} with Lean 4.34.1 against the openai/math library at revision \texttt{d8a83e95f278} (Mathlib \texttt{d13f23b723b8}), after a scan for \texttt{sorry}, \texttt{axiom}, \texttt{admit} and \texttt{native\_decide}. The output of \texttt{\#print axioms} for each of the eight main declarations, including \texttt{SixOrbit.reduce}, is \texttt{[propext, Classical.choice, Quot.sound]}. On an Apple M5 Max laptop (18 CPU cores) the compilation takes under half a minute with prebuilt imports, and an additional kernel replay of \texttt{Reduction} with its whole import graph from an empty environment (\texttt{leanchecker --fresh}) took about seven minutes. The upstream library itself is not included in the archive.
+
+\emph{What is not checked by machine.} S0 rests on~\cite{BL}. The congruences of S0, the translation from S0 to the hypotheses of Proposition~\ref{prop:reduce}, Lemmas~\ref{lem:ufd} and~\ref{lem:dist}, Proposition~\ref{prop:S3} and the estimates of S4 are proofs on paper; only the S4 table of $|C_j|^2$ is computed.
+
+\section{Scope and limits}
+\begin{itemize}
+\item The theorem concerns $x\le-2$. The positive-base case is treated in~\cite[\S8]{OAI} and is not reproved here.
+\item The reduction to length five depends on the Lean formalisation of the spectral inequality in~\cite{OAIlean}, checked by the Lean kernel; we did not audit the accompanying manuscript~\cite{OAI} beyond the parts cited.
+\item S0 uses~\cite[Proposition~1]{BL} as published; we did not reprove it.
+\item S2--S4 are proved on paper and have been read by AI referees only; no human expert has checked them.
+\item Two of our Lean files, \texttt{SixLocal} and \texttt{SixHeight}, adapt portions of the degree-twelve cyclic cover argument of~\cite{OAIlean}, which is under the Apache License~2.0; the file \texttt{lean/NOTICE} lists the changes.
+\end{itemize}
+
+\section*{AI disclosure}
+Text and code were produced with substantial help from AI systems; the author directed the work.
+
+\begingroup\raggedright
+\begin{thebibliography}{99}
+\bibitem{BL} M.~A.~Bennett and A.~Levin, The Nagell--Ljunggren equation via Runge's method, \emph{Monatsh. Math.} \textbf{177} (2015), 15--31. doi:10.1007/s00605-015-0748-1. arXiv:1312.4037v1
+\bibitem{BMneg} Y.~Bugeaud and M.~Mignotte, On the Diophantine equation $(x^n-1)/(x-1)=y^q$ with negative $x$, in: \emph{Number Theory for the Millennium, I} (Urbana, IL, 2000), A~K~Peters, Natick, MA, 2002, 145--151. Cited as in~\cite{BL}.
+\bibitem{BMsurv} Y.~Bugeaud and M.~Mignotte, L'équation de Nagell--Ljunggren $\frac{x^n-1}{x-1}=y^q$, \emph{Enseign. Math.} \textbf{48} (2002), 147--168. Section~11 read in the authors' preprint version, \url{https://irma.math.unistra.fr/~bugeaud/travaux/survollj.ps}, accessed 2026-12-15.
+\bibitem{BHM} Y.~Bugeaud, G.~Hanrot and M.~Mignotte, Sur l'équation diophantienne $(x^n-1)/(x-1)=y^q$, III, \emph{Proc. London Math. Soc.} \textbf{84} (2002), 59--78. doi:10.1112/plms/84.1.59
+\bibitem{CM} H.~Chen and P.~Mihăilescu, New conditions on the Nagell--Ljunggren equation $\frac{x^p-1}{x-1}=y^q$, \emph{Chin. Ann. Math. Ser. B} \textbf{47} (2026), 389--412. doi:10.1007/s11401-026-0018-7
+\bibitem{Mih} P.~Mihăilescu, Class number conditions for the diagonal case of the equation of Nagell and Ljunggren, in: \emph{Diophantine Approximation}, Developments in Mathematics, Springer, Vienna, 2008, 245--273. doi:10.1007/978-3-211-74280-8\_15
+\bibitem{OAI} OpenAI, Beal's conjecture and primes of order three, manuscript dated December 14, 2026, \url{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf}, accessed 2026-12-15.
+\bibitem{OAIlean} OpenAI, \emph{openai/math} Lean library, directory \texttt{lean/OAI/NumberTheory/Beal}, revision d8a83e95f2784780115951f4e26343f0de305676, \url{https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/lean}, Apache License 2.0, accessed 2026-12-15.
+\bibitem{Son44} Tran Duc Son, On the Nagell--Ljunggren equation $\frac{x^5-1}{x-1}=y^3$, \emph{Integers} \textbf{26} (2026), \#A44. doi:10.5281/zenodo.19403779
+\bibitem{Son104} Tran Duc Son, A note on the Nagell--Ljunggren equation $\frac{x^n-1}{x-1}=y^3$, \emph{Integers} \textbf{26} (2026), \#A104. doi:10.5281/zenodo.22081942
+\end{thebibliography}
+\endgroup
+
+\end{document}

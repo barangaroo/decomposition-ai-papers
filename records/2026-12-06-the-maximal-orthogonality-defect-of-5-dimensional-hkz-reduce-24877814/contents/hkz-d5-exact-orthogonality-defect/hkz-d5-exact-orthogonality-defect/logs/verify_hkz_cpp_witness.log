@@ -1,0 +1,38 @@
+# date: 2026-12-04T01:31:12Z
+# host: Apple M5 Max, 18 cores; Apple clang version 21.0.0 (clang-2100.4.1.1); Python 3.9.6
+# run in a fresh folder <fresh>/hkz-d5-exact-orthogonality-defect unzipped from the package
+# command: <fresh>/build/vh theory/witness_d5_exact.json
+========================================================================
+WITNESS: D5_exact_champion_328125_32768 (dim=5)
+VERDICT: PASS (EXACT HKZ VERIFIED)
+------------------------------------------------------------------------
+Cleared denominators:
+  D_r  (4 bits) = 15
+  D_mu (3 bits) = 6
+Size-reduction boundary faces (|mu| == 1/2): 9 / 10
+Orthogonality defect Delta(B) [squared convention]:
+  Exact reduced rational : 328125/32768
+  Exact 18-digit decimal : 10.013580322265625000
+  Gram Bareiss det check : MATCH (44-bit det_gram == det_tri)
+  3-way Delta cross-check: MATCH (delta_gram == delta_tri == delta_direct)
+  claimed_delta match    : MATCH
+  5D exact baseline checks:
+    vs Li Prop 3.4 (105/16 = 6.5625)   : STRICTLY GREATER (diff = 3.451080322266)
+    vs gamma_5^5 (8)                   : STRICTLY GREATER (diff = 2.013580322266)
+    vs D_5^* (625/64 = 9.765625)       : STRICTLY GREATER (diff = 0.247955322266)
+    vs Porter UB (78175/5184 ~ 15.080) : STRICTLY BELOW UB
+Projected-SVP exhaustive integer enumeration (pi_1 .. pi_4):
+  pi_1: nodes=47, leaves=11, violations=0, tight_nonzero=10 (nontrivial_pairs=4), min_ratio=1/1
+       nontrivial tight pairs (+/-): (1, 1, 1, 0, 0), (1, 1, 0, 1, 0), (1, 1, 0, 0, 1), (2, 1, 1, 1, 1)
+  pi_2: nodes=24, leaves=7, violations=0, tight_nonzero=6 (nontrivial_pairs=2), min_ratio=1/1
+       nontrivial tight pairs (+/-): (1, 1, 1, 0), (1, 1, 0, 1)
+  pi_3: nodes=11, leaves=13, violations=0, tight_nonzero=12 (nontrivial_pairs=5), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 1, 0), (1, 1, 0), (0, 0, 1), (1, 0, 1), (1, 1, 1)
+  pi_4: nodes=4, leaves=5, violations=0, tight_nonzero=4 (nontrivial_pairs=1), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 1)
+  TOTAL: nodes=86, leaves=36, violations=0, tight_nonzero=32, nontrivial_tight_pairs=12, global_min_nonzero_ratio=1/1
+========================================================================
+real 0.25
+user 0.00
+sys 0.00
+exit code: 0

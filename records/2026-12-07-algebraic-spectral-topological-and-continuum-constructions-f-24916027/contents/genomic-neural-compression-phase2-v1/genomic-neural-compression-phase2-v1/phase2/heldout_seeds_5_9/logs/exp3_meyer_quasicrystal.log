@@ -1,0 +1,52 @@
+Running H-RecTopo-3 on device=mps
+
+=== EXP 3A: THEOREM RT-3 (DIOPHANTINE RIESZ-FRAME & MEYER DIFFRACTION LAW) ===
+  Diophantine [golden_phi_inv ]: emp inf q||q*a|| = 0.38197 >= uniform lb = 0.36549 (asymp = 0.44721)
+  Diophantine [silver_sqrt2   ]: emp inf q||q*a|| = 0.34315 >= uniform lb = 0.30044 (asymp = 0.30044)
+  Diophantine [sqrt3          ]: emp inf q||q*a|| = 0.26795 >= uniform lb = 0.25226 (asymp = 0.25226)
+  Diophantine [sqrt5          ]: emp inf q||q*a|| = 0.22291 >= uniform lb = 0.20112 (asymp = 0.20112)
+  Diophantine [sqrt19         ]: emp inf q||q*a|| = 0.11471 >= uniform lb = 0.10849 (asymp = 0.10849)
+  Diophantine [sqrt31         ]: emp inf q||q*a|| = 0.08980 >= uniform lb = 0.08594 (asymp = 0.08594)
+  Diophantine [sqrt271_p58    ]: emp inf q||q*a|| = 0.09112 >= uniform lb = 0.02992 (asymp = 0.02992)
+  Riesz Frame N= 128, H= 4: emp_dev=0.05329 <= Selberg=0.14019 <= Gersh=0.58412
+  Riesz Frame N= 256, H= 8: emp_dev=0.04877 <= Selberg=0.11342 <= Gersh=0.61650
+  Riesz Frame N= 512, H=16: emp_dev=0.05024 <= Selberg=0.09176 <= Gersh=0.62040
+  Riesz Frame N=1024, H=32: emp_dev=0.05596 <= Selberg=0.12011 <= Gersh=0.97493
+  Riesz Frame N=2048, H=64: emp_dev=0.04314 <= Selberg=0.09717 <= Gersh=0.92193
+  Meyer Sharp r=0.50 (N=1024): s1=0.31862 (th=0.31831) | top20_err=0.00031 | srank=2.46 (th=2.47) | erank_RV=140.9
+  Meyer Sharp r=0.25 (N=1024): s1=0.22540 (th=0.22508) | top20_err=0.00032 | srank=3.69 (th=3.70) | erank_RV=179.3
+  Meyer Sharp r=0.10 (N=1024): s1=0.09858 (th=0.09836) | top20_err=0.00022 | srank=9.26 (th=9.30) | erank_RV=248.4
+  Meyer Sharp r=0.05 (N=1024): s1=0.04996 (th=0.04979) | top20_err=0.00016 | srank=19.03 (th=19.16) | erank_RV=315.3
+  Meyer Sharp r=0.02 (N=1024): s1=0.02023 (th=0.01999) | top20_err=0.00024 | srank=47.91 (th=49.06) | erank_RV=427.4
+  Sign Window (N=1024): top30 max err vs 2/(pi*(2m+1)) = 0.00062, srank=2.4626 (th pi^2/4=2.4674)
+  Smooth->Sharp r=0.05, beta=  0.5 (N=512): srank=  2.02 | erank_RV=  2.91 | r99=  3 | s32/s1=0.00000
+  Smooth->Sharp r=0.05, beta=  2.0 (N=512): srank=  2.72 | erank_RV=  6.05 | r99=  6 | s32/s1=0.00000
+  Smooth->Sharp r=0.05, beta=  8.0 (N=512): srank=  5.38 | erank_RV= 13.11 | r99= 11 | s32/s1=0.00104
+  Smooth->Sharp r=0.05, beta= 32.0 (N=512): srank= 10.49 | erank_RV= 26.45 | r99= 21 | s32/s1=0.03834
+  Smooth->Sharp r=0.05, beta=128.0 (N=512): srank= 16.23 | erank_RV= 53.34 | r99= 44 | s32/s1=0.18845
+  Smooth->Sharp r=0.05, beta=512.0 (N=512): srank= 18.31 | erank_RV=118.41 | r99= 94 | s32/s1=0.23322
+
+=== EXP 3B: ADVERSARIAL FREQUENCY COUNTEREXAMPLES (GOLDEN vs SQRT(P) vs RATIONAL vs LIOUVILLE) ===
+  Golden_Silver_Optimal       | N=1024: rank= 968 srank=47.91 erank_RV=427.41 diff_err32=0.0040
+  Metallic_m1_m2              | N=1024: rank= 968 srank=47.91 erank_RV=427.41 diff_err32=0.0040
+  Phase1_SmallPrime_p2_p3     | N=1024: rank= 910 srank=48.65 erank_RV=414.22 diff_err32=0.0033
+  Phase1_LargePrime_p58_p59   | N=1024: rank= 905 srank=47.27 erank_RV=402.59 diff_err32=0.0111
+  Adversary_Rational_q7       | N=1024: rank=   1 srank= 1.00 erank_RV=  1.00 diff_err32=0.9822
+  Adversary_Rational_q13      | N=1024: rank=   1 srank= 1.00 erank_RV=  1.00 diff_err32=0.9822
+  Adversary_Liouville         | N=1024: rank=  98 srank=47.72 erank_RV= 85.51 diff_err32=0.0187
+  30 Prime Pairs sqrt(p_k) (N=256, r=0.05): log-log Pearson r(c_Dioph, diff_err) = -0.6537!
+    Best pair: {'k': 1, 'p1': 5, 'p2': 7, 'c_dioph_min': 0.18824, 'diff_err24': 0.0064, 'srank': 18.72}
+    Worst pair: {'k': 23, 'p1': 211, 'p2': 223, 'c_dioph_min': 0.03348, 'diff_err24': 0.13706, 'srank': 17.01}
+
+=== EXP 3C: FUNCTIONAL MNIST SLOPE COMPARISON, WIDTH-SCALING DIAGNOSIS & ACCOUNTING ===
+  MNIST [Noble_Golden_SL2Z     ] (K=64, H=64, 3s): ID=0.5256 +/- 0.0047 | OOD=0.3952
+  MNIST [Metallic_BoundedPQ    ] (K=64, H=64, 3s): ID=0.4770 +/- 0.0233 | OOD=0.3617
+  MNIST [Phase1_SqrtPrimes     ] (K=64, H=64, 3s): ID=0.7155 +/- 0.0131 | OOD=0.5513
+  MNIST [Adversary_Rational_q7 ] (K=64, H=64, 3s): ID=0.2181 +/- 0.0136 | OOD=0.1931
+  MNIST [Adversary_Liouville   ] (K=64, H=64, 3s): ID=0.5437 +/- 0.0258 | OOD=0.4267
+  Width-Scaling H=32->256 [index                 ]: {'H16': 0.1399, 'H32': 0.4669, 'H64': 0.2783, 'H128': 0.2376, 'H256': 0.1617}
+  Width-Scaling H=32->256 [quadrature_subnyquist ]: {'H16': 0.3402, 'H32': 0.3433, 'H64': 0.3442, 'H128': 0.3444, 'H256': 0.3443}
+  [P2-ACCT PASS] meyer_qc_untrained_arch_init (GENERATES_ARCHITECTURE): raw=3264b coded=2944b total=14560b
+  [P2-ACCT PASS] meyer_qc_sqrtprimes_mnist_trained (GENERATES_TRAINED_PARAMS): id=0.6394 raw=6336b coded=6336b total=18112b
+
+Saved <archive-copy>/phase2/stream4_recursive_topo/exp3_meyer_quasicrystal_results.json in 17.784 s.

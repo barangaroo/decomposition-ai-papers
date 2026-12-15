@@ -1,0 +1,14 @@
+certificate: data/certificate.json
+  PASS  L is 6 x 6
+  PASS  L is upper triangular with positive diagonal
+  PASS  [Z^6 : S Z^6] = |det S| = 320
+  PASS  L is a basis (Gram matrix positive definite)
+  PASS  phi(z) = (rows.z mod 2x2x2x2x20) kills S Z^6 and is onto a group of order 320, so ker phi = S Z^6 (informational: the proof uses S directly)
+  PASS  5040 distinct vertices, 126 facet vectors
+  PASS  every listed point is a simple vertex of the facet polytope P
+  PASS  edge walks from all vertices stay in the list (P bounded, vertex list complete)
+  PASS  P = Voronoi cell V (checked against all 156 lattice vectors with |v|^2 <= 4 R^2)
+  PASS  vertex list is centrally symmetric
+  PASS  diam(V)^2 = 4 R^2 = 53571231793822419512673/53952305103331107272000 ~ 0.992936848411 < 1
+  PASS  all 60 same-color vectors with |s|^2 <= 4 are > 1 away, indeed dist^2 > 1.0053 (smallest certified dist^2 = 87940756429824693247849524661927695911204254479225977868108138420541641269127356528977932092968227318984634210293387532441/87476933605093650861597233999431641594103165893884318505736954292640594845545128801987394093098297183858070729625028500000 ~ 1.005302230035)
+VERIFIED: chi(R^6) <= 320   [15.3s, exact rational arithmetic only]

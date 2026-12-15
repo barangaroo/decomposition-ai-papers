@@ -1,0 +1,45 @@
+Device: mps | RefEnv: True | MPS fallback disabled: True
+Self-test PASSED: kind=0, 1, 2 Laplace-rANS encode/decode parity verified!
+
+=== [R2-C1] 5-Seed Pendulum SC-MIO x Parametric Laplace-rANS (H=32 -> 16..512) ===
+HELDOUT COLLAPSE (recorded): Pendulum SCMIO_R2_B3_4b_LaplaceRANS seed 5
+  SCMIO_R2_B3_4b_LaplaceRANS   | rANS=638.4±10.4b (saves -14.4b vs fixed) | H32=-324.46±100.15 -> H512=-332.70±117.69 (CI±146.13, OOD=-385.52) | GMDL02=True
+  SCMIO_R2_B4_3b_LaplaceRANS   | rANS=649.6±10.4b (saves +14.4b vs fixed) | H32=-574.96±378.60 -> H512=-581.55±391.02 (CI±485.50, OOD=-569.23) | GMDL02=True
+  SCMIO_R2_B4_4b_LaplaceRANS   | rANS=793.6±8.8b (saves +6.4b vs fixed) | H32=-276.26±7.54 -> H512=-278.52±10.70 (CI±13.29, OOD=-326.38) | GMDL02=True
+  SCMIO_R2_B5_4b_LaplaceRANS   | rANS=958.4±22.2b (saves +49.6b vs fixed) | H32=-272.28±3.76 -> H512=-272.98±3.01 (CI±3.74, OOD=-307.53) | GMDL02=True
+
+=== [R2-C2] 5-Seed Multi-Scale Radial-Disk & Dyadic 2-Scale Vision SC-MIO (< 5 kb Frontier) ===
+  [mnist ] Disk_Bi3_B5_4b           ( 29m) | rANS=2318.4b (saves +265.6b) | H32=87.10% -> H512=87.07±0.89% (OOD=71.66%, res56=84.74%) | er=8.47
+  [mnist ] Disk_Bi4_B5_4b           ( 49m) | rANS=3115.2b (saves +348.8b) | H32=89.52% -> H512=89.53±0.30% (OOD=72.96%, res56=86.87%) | er=8.82
+  [mnist ] Disk_Bi5_B6_4b           ( 81m) | rANS=4704.0b (saves +534.4b) | H32=91.92% -> H512=91.91±0.27% (OOD=74.80%, res56=90.09%) | er=9.89
+  [mnist ] Disk_Bi6_B6_3b           (113m) | rANS=3774.4b (saves +1564.8b) | H32=90.89% -> H512=90.88±0.75% (OOD=73.40%, res56=88.42%) | er=9.98
+  [mnist ] Dyadic2S_Bi3_Bq2_B6_3b   ( 81m) | rANS=3244.8b (saves +1169.6b) | H32=90.27% -> H512=90.30±0.58% (OOD=73.93%, res56=88.37%) | er=10.20
+  [mnist ] Dyadic2S_Bi3_Bq2_B6_4b   ( 81m) | rANS=4836.8b (saves +497.6b) | H32=91.93% -> H512=91.95±0.18% (OOD=75.56%, res56=89.72%) | er=10.22
+  [fmnist] Disk_Bi3_B5_4b           ( 29m) | rANS=2331.2b (saves +252.8b) | H32=75.76% -> H512=75.75±0.83% (OOD=66.24%, res56=76.46%) | er=8.14
+  [fmnist] Disk_Bi4_B5_4b           ( 49m) | rANS=3081.6b (saves +382.4b) | H32=77.67% -> H512=77.65±0.61% (OOD=65.91%, res56=78.22%) | er=8.23
+  [fmnist] Disk_Bi5_B6_4b           ( 81m) | rANS=4926.4b (saves +497.6b) | H32=80.58% -> H512=80.51±0.20% (OOD=65.75%, res56=81.10%) | er=9.29
+  [fmnist] Disk_Bi6_B6_3b           (113m) | rANS=3977.6b (saves +1539.2b) | H32=79.67% -> H512=79.59±1.55% (OOD=64.46%, res56=80.09%) | er=9.70
+  [fmnist] Dyadic2S_Bi3_Bq2_B6_3b   ( 81m) | rANS=3185.6b (saves +1220.8b) | H32=78.88% -> H512=78.76±0.95% (OOD=66.33%, res56=79.88%) | er=10.02
+  [fmnist] Dyadic2S_Bi3_Bq2_B6_4b   ( 81m) | rANS=4785.6b (saves +502.4b) | H32=80.05% -> H512=80.03±1.56% (OOD=67.52%, res56=81.04%) | er=10.05
+
+=== [R2-C3] 5-Episode Promotion: 160 b Zero-Backprop Local PC vs. Tuned Same-Seed Backprop ===
+  [mnist        ] P_NoPlasticity_Control           |  80b | fl=7.805e+09 | acc=11.70±4.07% (CI±5.05%)
+  [mnist        ] P2_FastWeight_Delta_Morph        | 112b | fl=7.904e+09 | acc=90.35±0.26% (CI±0.32%)
+  [mnist        ] P3_PC_Morph_OrthGabor            | 160b | fl=1.709e+10 | acc=94.41±0.22% (CI±0.28%)
+  [mnist        ] P3_PC_Ablat_RandomSeed           | 160b | fl=1.709e+10 | acc=93.96±0.09% (CI±0.11%)
+  [mnist        ] P3_PC_Ablat_SmoothSeed           | 160b | fl=1.709e+10 | acc=90.84±0.20% (CI±0.25%)
+  [mnist        ] Ref_BP_Kaiming_SGD_lr025         |  ref | fl=1.571e+10 | acc=92.94±0.16% (CI±0.19%)
+  [mnist        ] Ref_BP_Kaiming_Adam_lr3e3        |  ref | fl=1.571e+10 | acc=94.08±0.14% (CI±0.18%)
+  [mnist        ] Ref_BP_OrthGabor_SGD_lr060       |  ref | fl=1.571e+10 | acc=94.74±0.26% (CI±0.32%)
+  [mnist        ] Ref_BP_OrthGabor_SGD_mom09_lr015 |  ref | fl=1.571e+10 | acc=95.33±0.29% (CI±0.36%)
+  [fashion_mnist] P_NoPlasticity_Control           |  80b | fl=7.805e+09 | acc=10.52±3.38% (CI±4.19%)
+  [fashion_mnist] P2_FastWeight_Delta_Morph        | 112b | fl=7.904e+09 | acc=80.63±0.23% (CI±0.28%)
+  [fashion_mnist] P3_PC_Morph_OrthGabor            | 160b | fl=1.709e+10 | acc=83.96±0.21% (CI±0.27%)
+  [fashion_mnist] P3_PC_Ablat_RandomSeed           | 160b | fl=1.709e+10 | acc=83.48±0.13% (CI±0.16%)
+  [fashion_mnist] P3_PC_Ablat_SmoothSeed           | 160b | fl=1.709e+10 | acc=75.69±0.69% (CI±0.85%)
+  [fashion_mnist] Ref_BP_Kaiming_SGD_lr025         |  ref | fl=1.571e+10 | acc=82.66±0.11% (CI±0.13%)
+  [fashion_mnist] Ref_BP_Kaiming_Adam_lr3e3        |  ref | fl=1.571e+10 | acc=84.18±0.17% (CI±0.21%)
+  [fashion_mnist] Ref_BP_OrthGabor_SGD_lr060       |  ref | fl=1.571e+10 | acc=84.59±0.14% (CI±0.17%)
+  [fashion_mnist] Ref_BP_OrthGabor_SGD_mom09_lr015 |  ref | fl=1.571e+10 | acc=84.44±0.27% (CI±0.34%)
+
+ALL ROUND 2 HYBRID C EXPERIMENTS PASSED! Saved -> <archive>/phase2/stream3_morpho_plasticity/round2_cross_pollination/results/r2_hybrid_c_results.json (483.82s, peak 2166.06 MB MPS)

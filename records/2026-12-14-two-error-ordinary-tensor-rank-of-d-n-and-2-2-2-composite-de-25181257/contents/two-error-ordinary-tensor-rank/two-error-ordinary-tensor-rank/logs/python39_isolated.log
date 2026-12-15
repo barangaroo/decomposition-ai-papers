@@ -1,0 +1,32 @@
+# /usr/bin/python3 -B -I verify.py (Python 3.9.6)
+Theorem 1A: monomial optimal witnesses verified for h=2..8 (h=3 q=4 err^2=513/131072)
+  Chebyshev-Pell h=3 (t=5): b=677, q=667, rho=667/1344, j=-223, eps^2 < 1/219342
+  Chebyshev-Pell h=4 (t=5): b=349, q=329, rho=329/678, j=-109, eps^2 < 1/127941
+  Chebyshev-Pell h=5 (t=5): b=687, q=657, rho=657/1344, j=-221, eps^2 < 1/70846
+  Chebyshev-Pell h=6 (t=5): b=359, q=319, rho=319/678, j=-107, eps^2 < 1/47140
+  Chebyshev-Pell h=7 (t=5): b=697, q=647, rho=647/1344, j=-219, eps^2 < 1/31881
+  Chebyshev-Pell h=8 (t=5): b=369, q=309, rho=309/678, j=-105, eps^2 < 1/23628
+  Small h=3 (t=3): b=41, q=35, rho=35/76 > 1/3
+Theorem 1B: D_3(n) pairs verified for n=2..5; <2,2,2> staircase verified at t=4,5
+  <2,2,2> t=5: r=1 err^2=8077211433545238529/9444732965739290427392
+  <2,2,2> t=5: r=2 (exact) err^2=3147777/4294967296
+  <2,2,2> t=5: r=4 err^2=1/2048, r=6 (<7) err^2=3/4096
+Theorem 2A: 171 TU C_1(X) pairs (2<=r<=19); 66 composite {0,+-1} witnesses (448 partial transposes)
+Theorem 2B: 60 composite integral witnesses (504 partial transposes); max |B_upper|={9: 2, 18: 2, 27: 9, 36: 2, 15: 3, 30: 3, 54: 1, 81: 12}
+Theorem 3: 24 Z[sqrt(-5)] DVR+CRT witnesses; 4 free+p3bar witnesses (t=5 err^2=27/4096)
+  b=q=1 separation: Z[i] err^2=1/4 vs Z[sqrt(-5)] min |z|^2=3/2; 5 coprime multi-prime witnesses
+Theorem 4: 4 Ring-MPC mod-2^m simulations (n=8,m=64 -> r=5/8, err^2=8590065669/2251799813685248); 7 single-fold modulo-ADC witnesses (||Z||_inf = ||G||_inf = 2^q)
+ALL VERIFICATION CHECKS SUCCEEDED (2.03 s)
+real 2.09
+user 2.06
+sys 0.01
+# /usr/bin/python3 -B -I stress.py (Python 3.9.6)
+Recomputations: D_3(2) b=3,q=2 exhaustive min cost=40 at (c,alpha)=(9, 11); b=q=3 min cost=64
+  <2,2,2> Gram flattening ranks verified; 32 Theorem 2 PTs cross-checked by Gram & F_1000003
+  15485 exhaustive square minors of tu_cyclic_V (2<=r<=8) in {0,+-1}; Z[sqrt(-5)] norm gap verified
+Mutations: 17/17 live non-tautological mutations rejected
+Refusal under -O: confirmed for both verify.py and stress.py
+ALL STRESS AND MUTATION CHECKS SUCCEEDED (0.15 s)
+real 0.21
+user 0.18
+sys 0.01

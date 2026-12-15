@@ -1,0 +1,188 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref,longtable}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newtheorem*{observation}{Computational observation (not a proof)}
+\newcommand{\Vor}{\operatorname{Vor}}
+\newcommand{\Per}{\operatorname{Per}}
+\title{Voronoi cells of $E_8$ and $K_{12}$ as worked examples for anisotropic surface area: $\Per(\Vor(E_8))=8\sqrt2$, quartic Wulff rigidity, and the $12$-dimensional quartic convexity window}
+\author{Aditya Reddy Pullagurla\\ \small Independent researcher, Sydney, Australia\\ \small ORCID 0009-0005-2870-4637}
+\date{Version 2, 5 December 2026 \\ \small Version 1: doi:10.5281/zenodo.24734174 (2 December 2026). Preprint, not peer reviewed.}
+\emergencystretch=3em
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Novaga and Song showed that the least surface area of a convex translational tile of $\mathbb{R}^n$ approaches $\sqrt2$ times that of a ball of equal volume. We record exact facts about lattice Voronoi cells in this setting, each a short consequence of classical results and presented as a worked example, not as a discovery. (1) The quartic Wulff integrand $\Phi_\varepsilon(x)=|x|\bigl(1+\varepsilon(\sum_i u_i^4-\tfrac{3}{14})\bigr)$, $u=x/|x|$, is convex on $\mathbb{R}^{12}$ if and only if $\varepsilon\in[-\tfrac{7}{30},\tfrac{14}{45}]$; in the Karma--Rappel normalisation this is the classical threshold $|e|\le\tfrac1{15}$, in every dimension. (2) At covolume $1$, $\Per(\Vor(E_8))=8\sqrt2$, so $R_{\mathrm{surf}}(E_8)=(384/\pi^4)^{1/8}=1.187043042019$. (3) The anisotropic perimeter of $\Vor(RK_{12})$ for this integrand does not depend on $R\in SO(12)$ or on $\varepsilon$; the same holds for $\Vor(E_8)$ and harmonic perturbations of degree at most $7$. (4) New in version 2: for the root lattices $D_n$, $A_n$ and for $\mathbb{Z}^n$ every facet of the Voronoi cell is at the same height, which gives closed forms for $R_{\mathrm{surf}}$; together with the permutohedron description of $\Vor(A_n^*)$ (assumed, see Corollary~\ref{cor:astar}), which gives a closed form for $A_n^*$, we tabulate them for $n=8,\dots,15$. (5) New in version 2: Monte Carlo estimates of $R_{\mathrm{surf}}$ for $35$ further lattices in dimensions $8$ to $15$ (laminated lattices, the duals of those in dimensions $13$ to $15$, $K_{10}$, $K_{11}$, $K_{12}$, $D_n^+$, $A_n^*$, glue lattices of $A_n$) and for the non-lattice packing $D_9^+$, each from two samplers. These are estimates, not proofs, and the comparisons drawn from them are computational observations. Standard-library Python programs check the exact statements in rational arithmetic; the statement that the Voronoi-relevant vectors of $D_n$ and $A_n$ are the roots has a hand proof here for all $n$ and is checked exhaustively for $n=8$ and $9$; the permutohedron description of $\Vor(A_n^*)$ is assumed, checked exhaustively for $n=8$ and $9$ and for consistency (volume) for $n=8,\dots,15$.
+\end{abstract}
+
+\section{Setting and scope}
+For a lattice $L\subset\mathbb{R}^n$ of covolume $1$ let $\Vor(L)$ be its Voronoi cell and
+\[
+R_{\mathrm{surf}}(L)=\frac{\Per(\Vor(L))}{n\,\omega_n^{1/n}},
+\]
+the ratio of its surface area to that of the ball of volume $1$ ($\omega_n$ is the volume of the unit ball). Novaga and Song~\cite{ns} prove that $\inf R_{\mathrm{surf}}$ over convex translational tiles tends to $\sqrt2$, with an upper bound obtained by averaging over lattices; they use the cone identity $\Per(P)=n\,\mathrm{vol}(P)\,\mathbb{E}[1/h]$, where a uniformly random point of $P$ determines a ray from the centre that leaves $P$ through a facet at height $h$ (\cite{ns}, subsection ``The matching upper bound and typical Voronoi cells''). Novaga and Song treat dimension $4$~\cite{ns4}, Cesaroni and Novaga dimension $3$~\cite{cn1,cn2}, and Hales and Song give a proof that the truncated octahedron is the unique minimiser among $3$-dimensional parallelohedra of fixed volume, with a computer-assisted final step~\cite{hs} (abstract read). We use their notation. Nothing below improves a bound of~\cite{ns}; the purpose is to record explicit, checkable values and one symmetry statement.
+
+Every facet of $\Vor(L)$ has height at least $\lambda_1(L)/2$, so the cone identity gives $R_{\mathrm{surf}}(L)\le\Delta_{\mathrm{pack}}(L)^{-1/n}$, with equality exactly when all facets are at height $\lambda_1/2$. In particular every value below $\sqrt2$ in our tables is automatic from the packing density and is not a result.
+
+For an integrand $\Phi$ on $\mathbb{R}^n$ (positive, $1$-homogeneous) the anisotropic perimeter of a polytope $P$ is $\Per_\Phi(P)=\sum_{F}|F|\,\Phi(\nu_F)$, the sum over facets $F$ with $(n-1)$-volume $|F|$ and outer unit normal $\nu_F$. It is a Wulff (crystalline-type) surface energy when $\Phi$ is convex. We take
+\[
+\Phi_\varepsilon(x)=|x|\bigl(1+\varepsilon H_4(x/|x|)\bigr),\qquad H_4(u)=\sum_{i=1}^n u_i^4-\frac{3}{n+2},
+\]
+which on the unit sphere $S^{n-1}$ has mean $1$, since the mean of $\sum u_i^4$ over $S^{n-1}$ is $3/(n+2)$. We write $\Per_\varepsilon=\Per_{\Phi_\varepsilon}$.
+
+\paragraph{Changes since version 1.} Sections~\ref{sec:roots} and~\ref{sec:mc} are new (exact values for $\mathbb{Z}^n$, $D_n$, $A_n$ and, under the assumption of Corollary~\ref{cor:astar}, $A_n^*$ in dimensions $8$ to $15$, and a Monte Carlo table in dimensions $8$ to $15$ that replaces the three-row table of version 1). Sections~2--4 are unchanged in content. The verifier of version 1 is included unchanged; two programs are added.
+
+\section{The quartic convexity window in $\mathbb{R}^{12}$ (a routine lemma)}
+\begin{lemma}\label{lem:window}
+Let $n=12$. $\Phi_\varepsilon$ is convex on $\mathbb{R}^{12}$ if and only if $-\tfrac{7}{30}\le\varepsilon\le\tfrac{14}{45}$.
+\end{lemma}
+\begin{proof}
+Write $c=3/(n+2)=3/14$, $r=|x|$, $P(x)=\sum x_i^4$, so $\Phi_\varepsilon=r+\varepsilon(P r^{-3}-cr)$. $\Phi_\varepsilon$ is $1$-homogeneous and smooth away from $0$, so it is convex if and only if its Hessian $H$ is positive semidefinite at every unit vector $u$. By homogeneity $Hu=0$, so $H$ preserves $u^\perp$ and it suffices to test unit $v\perp u$. Differentiating twice and using $u\cdot v=0$,
+\[
+v^{\mathsf T}H(u)\,v=1+\varepsilon\,Q(u,v),\qquad Q(u,v)=12\sum_i u_i^2v_i^2-3\sum_i u_i^4-c .
+\]
+(The terms of $\nabla^2(Pr^{-3})$ that contain $u\cdot v$ vanish; what remains is $12\sum u_i^2v_i^2$ from the diagonal and $-3P$ from $P\,\nabla^2 r^{-3}$.) Hence $\Phi_\varepsilon$ is convex if and only if $1+\varepsilon Q\ge0$ on all orthonormal pairs $(u,v)$, and the lemma follows from
+\[
+\min Q=-3-c=-\tfrac{45}{14},\qquad \max Q=\tfrac92-c=\tfrac{30}{7}.
+\]
+Lower bound: $Q\ge -3\sum u_i^4-c\ge-3-c$, with equality at $(e_1,e_2)$. Upper bound: put $a_i=u_i^2$, $b_i=v_i^2$. Then $a_i,b_i\ge0$, $\sum a_i=\sum b_i=1$, and $a_i+b_i\le1$, because $a_i+b_i$ is the squared length of the orthogonal projection of $e_i$ onto $\mathrm{span}(u,v)$. For such $a,b$,
+\[
+g(a,b):=\tfrac34a+\tfrac{15}{4}b-12ab+3a^2
+=3a^2+\tfrac34a+b\bigl(\tfrac{15}{4}-12a\bigr)
+=15\bigl(a-\tfrac12\bigr)^2+(1-a-b)\bigl(12a-\tfrac{15}{4}\bigr),
+\]
+and the second form is $\ge0$ when $a\le\tfrac5{16}$, the third when $a\ge\tfrac5{16}$. Summing $12a_ib_i-3a_i^2\le\tfrac34a_i+\tfrac{15}4b_i$ over $i$ gives $Q+c\le\tfrac34+\tfrac{15}4=\tfrac92$, with equality at $u=(e_1+e_2)/\sqrt2$, $v=(e_1-e_2)/\sqrt2$. Then $1+\varepsilon Q\ge0$ on $[-\tfrac{45}{14},\tfrac{30}{7}]$ exactly when $-\tfrac{7}{30}\le\varepsilon\le\tfrac{14}{45}$.
+\end{proof}
+
+\paragraph{Checks.} The verifier evaluates $H(u)$ exactly at three rational orthonormal frames (Cayley transforms of rational skew matrices) for $\varepsilon\in\{-\tfrac7{30},\tfrac{14}{45},\tfrac17,-\tfrac4{15}\}$ and confirms $Hu=0$ and $v^{\mathsf T}Hv=1+\varepsilon Q(u,v)$; it confirms the two identities for $g$, the values at the extremisers, and that $Q\in[-\tfrac{45}{14},\tfrac{30}{7}]$ at all $396$ ordered column pairs of those frames. The numerical cross-check (NumPy) compares the Hessian formula with finite differences and runs a gradient search on the Stiefel manifold, which stays inside $[-\tfrac{45}{14},\tfrac{30}{7}]$. Outside the window, explicit integer points give a failure of midpoint convexity: with $m=(1200,1260,0,\dots)$, $x_\pm=(969,1480,0,\dots),(1431,1040,0,\dots)$ (so $m=(x_++x_-)/2$, $|m|=1740$, $|x_\pm|=1769$), $\Phi_\varepsilon(m)-\tfrac12(\Phi_\varepsilon(x_+)+\Phi_\varepsilon(x_-))$ equals $\tfrac{4414207079441}{166075188270}>0$ at $\varepsilon=-\tfrac7{15}$ and $\tfrac{1604143469137}{581263158945}>0$ at $\varepsilon=-\tfrac4{15}$.
+
+\begin{remark}[The window is the classical $1/15$ threshold]
+In the cubic phase-field form of Karma and Rappel~\cite{kr}, $a(\mathbf n)=1-3e+4e\sum_i n_i^4$. Writing $a=(1-3e+4ec)\bigl(1+\delta H_4\bigr)$ with $\delta=4e/(1-3e+4ec)$, the window of Lemma~\ref{lem:window} (and its analogue $[-1/(\tfrac92-c),\,1/(3+c)]$ in $\mathbb{R}^n$) corresponds exactly to $|e|\le\tfrac1{15}$; the verifier checks this algebra for every $n=2,\dots,40$. For $n=2$ this is the classical fourfold-anisotropy condition $\gamma+\gamma''>0$ for $\gamma=1+a\cos4\theta$, that is $|a|<\tfrac1{15}$. So Lemma~\ref{lem:window} is that classical threshold written in a different normalisation, and we present it only as a routine lemma.
+\end{remark}
+
+\section{The surface area of $\Vor(E_8)$ (a worked example)}
+\begin{corollary}\label{cor:e8}
+At covolume $1$, $\Per(\Vor(E_8))=8\sqrt2=11.313708498985$, each of the $240$ facets has $7$-volume $\sqrt2/30=0.047140452079$, and $R_{\mathrm{surf}}(E_8)=(384/\pi^4)^{1/8}=1.187043042019$.
+\end{corollary}
+\begin{proof}
+By Voronoi's criterion a nonzero $v\in L$ is facet-defining if and only if $\pm v$ are the only shortest vectors of the coset $v+2L$~\cite{cs}. Enumerating all $2400$ vectors of $E_8$ of norm at most $4$ shows that the $255$ nonzero classes of $E_8/2E_8$ split as $120$ classes with minimum norm $2$ attained by $2$ vectors and $135$ classes with minimum norm $4$ attained by $16$ vectors. So the facets correspond to the $240$ roots, all at height $|r|/2=1/\sqrt2$. With $\mathrm{vol}=1=\tfrac1n\sum_F h_F|F|$ we get $\Per=n\,\mathrm{vol}/h=8\sqrt2$. The roots form one orbit of the Weyl group, so all facets have the same volume $8\sqrt2/240$. Finally $\omega_8=\pi^4/24$ gives $R_{\mathrm{surf}}=\sqrt2\,(24/\pi^4)^{1/8}=(384/\pi^4)^{1/8}$.
+\end{proof}
+This is a one-line consequence of the cone (pyramid) identity, which Novaga and Song use in the same way for the $24$-cell~\cite{ns4}. We did not find the value $8\sqrt2$ stated explicitly in~\cite{ns,ns4,cn1,cn2} or elsewhere (searches listed in Section~\ref{sec:prior}), but we do not regard it as new mathematics. It is also the case $n=8$ of Corollary~\ref{cor:roots} below. For comparison, $R_{\mathrm{surf}}(A_2)=(12/\pi^2)^{1/4}=1.050075135809$, $R_{\mathrm{surf}}(\mathrm{BCC})=3^{1/3}(1+2\sqrt3)/(4\pi^{1/3})=1.099000460627$ and $R_{\mathrm{surf}}(D_4)=2/\sqrt\pi=1.128379167096$.
+
+\section{Design rigidity of $\Vor(K_{12})$ and $\Vor(E_8)$}
+\begin{proposition}\label{prop:rigid}
+\textup{(a)} The facets of $\Vor(K_{12})$ correspond exactly to the $756$ vectors of norm $4$ and the $4032$ vectors of norm $6$ ($4788$ facets). Facet volumes are constant on each of these two shells, and for every harmonic quartic $P_4$ and every $R\in SO(12)$,
+\[
+\sum_F |F|\,P_4(R\nu_F)=0 .
+\]
+Consequently $\Per_\varepsilon(\Vor(RK_{12}))=\Per_0(\Vor(K_{12}))$ for every $\varepsilon$ and every $R\in SO(12)$.
+
+\textup{(b)} The same holds for $\Vor(E_8)$ with $P_4$ replaced by any harmonic polynomial of degree $1$ to $7$ and $R\in SO(8)$.
+\end{proposition}
+\begin{proof}
+(a) $K_{12}$ is built as $\{z\in\mathcal{E}^6: z_i\equiv z_j \bmod \theta,\ \sum z_i\equiv0\bmod3\}$, $\mathcal E=\mathbb{Z}[\omega]$, $\theta=\omega-\bar\omega$, with real inner product $\tfrac23\mathrm{Re}(z\cdot\bar z')$~\cite{cs83,cs}; the verifier checks minimum norm $4$, determinant $729$ and the shell sizes $756$, $4032$, $20412$ up to norm $8$. Because $[\mathcal E^6:K_{12}]=729$ is odd, classes mod $2K_{12}$ are read off from coordinates mod $2$. All $4095$ nonzero classes of $K_{12}/2K_{12}$ are hit: $378$ have minimum norm $4$ attained by $2$ vectors, $2016$ have minimum norm $6$ attained by $2$ vectors, and $1701$ have minimum norm $8$ attained by $12$ vectors. By Voronoi's criterion the facets are the $756+4032$ vectors of norms $4$ and $6$. The verifier finds four automorphisms of $K_{12}$ (a $\mathbb{Z}$-basis of minimal vectors mapped to $12$ minimal vectors with the same Gram matrix) under which each of the two shells is a single orbit. An automorphism maps $\Vor(K_{12})$ to itself and the facet of $v$ to the facet of $gv$, so $|F|$ takes one value $\alpha_1$ on the norm-$4$ shell and one value $\alpha_2$ on the norm-$6$ shell. Each shell is antipodal and satisfies the exact moment identities $\sum_x (x\cdot w)^k=\kappa_k|w|^k$ for $k=2,4$ with the spherical values of $\kappa_k$ (for $k=4$: $216$ and $2592$); hence each normalised shell is a spherical $5$-design~\cite{dgs}, and so is its image under $R$. Thus $\sum_F|F|P_4(R\nu_F)=\alpha_1\sum_{x\in S_4}P_4(Rx/2)+\alpha_2\sum_{x\in S_6}P_4(Rx/\sqrt6)=0$. On $S^{11}$, $H_4$ has mean $0$ and is invariant under coordinate permutations and sign changes; that group fixes no nonzero harmonic quadratic, so $H_4$ coincides on the sphere with a harmonic quartic. Hence $\Per_\varepsilon(\Vor(RK_{12}))=\sum_F|F|(1+\varepsilon H_4(R\nu_F))=\Per_0$.
+
+(b) By the proof of Corollary~\ref{cor:e8} the facets are the $240$ roots, of equal volume. The roots are antipodal and satisfy the moment identities in degrees $2$, $4$, $6$ (so they form a spherical $7$-design) and form one orbit under root reflections.
+\end{proof}
+
+\paragraph{Controls.} The same moment test fails, as it should, in degree $8$ for the $E_8$ roots ($\kappa_8=57/2$ against the spherical value $30$) and in degree $6$ for the norm-$4$ shell of $K_{12}$ ($288$ against $270$).
+
+\paragraph{What is classical.} The relevant vectors of $K_{12}$ ($4788$ in two orbits of norms $4$ and $6$) are determined in~\cite{pka}, which also gives an exact catalogue of $809$ face classes of $\Vor(K_{12})$ with their volumes; from that catalogue an exact value of $\Per(\Vor(K_{12}))$ can be obtained, which supersedes the Monte Carlo estimate below in principle. The design properties of these shells and of the $E_8$ roots are classical~\cite{dgs,cs}. The rigidity consequence for Wulff energies is the only part we did not find in the literature. The full automorphism group of $K_{12}$ has order $78{,}382{,}080$; the Mitchell group $6.\mathrm{PSU}_4(3).2$ of~\cite{cs83} has index $2$ in it. Our argument uses only the four automorphisms found by the verifier.
+
+\section{Exact values for $\mathbb{Z}^n$, $D_n$ and $A_n$ (new in version 2)}\label{sec:roots}
+We use $D_n=\{x\in\mathbb{Z}^n:\sum x_i\ \text{even}\}$ (determinant $4$, covolume $2$) and $A_n=\{x\in\mathbb{Z}^{n+1}:\sum x_i=0\}$ (covolume $\sqrt{n+1}$); the roots are the $2n(n-1)$, respectively $n(n+1)$, vectors of norm $2$.
+\begin{lemma}\label{lem:roots}
+Let $L=D_n$ $(n\ge3)$ or $L=A_n$ $(n\ge2)$. The Voronoi-relevant vectors of $L$ are exactly the roots. Hence every facet of $\Vor(L)$ lies at height $1/\sqrt2$.
+\end{lemma}
+\begin{proof}
+We use Voronoi's criterion as in Corollary~\ref{cor:e8}. A root $r$ is relevant: if $w\in r+2L$, $w\ne\pm r$ and $|w|^2\le2$, then $w-r=2u$ with $0\ne u\in L$, so $|w-r|^2\ge8$, while $|w-r|^2\le(|w|+|r|)^2\le8$ with equality only for $w=-r$. Now let $v\in L$ with $|v|^2\ge4$. We find a root $r$ with $r\cdot v\ge2$. For $A_n$, pick $i$ with $v_i\ge1$ and $j$ with $v_j\le-1$ (they exist because $v\ne0$ has coordinate sum $0$) and take $r=e_i-e_j$; then $r\cdot v=v_i-v_j\ge2$. For $D_n$: if some $|v_i|\ge2$ and some other $v_j\ne0$, take $r=\mathrm{sgn}(v_i)e_i+\mathrm{sgn}(v_j)e_j$, so $r\cdot v\ge3$; if $v_i$ is the only nonzero coordinate, it is even, and $r=\mathrm{sgn}(v_i)e_i+e_j$ for any $j\ne i$ gives $r\cdot v=|v_i|\ge2$; if all $|v_i|\le1$, at least four coordinates are $\pm1$ and two of them give $r$ with $r\cdot v=2$. Then $x=v-2r\in v+2L$ has $|x|^2=|v|^2-4\,r\cdot v+8\le|v|^2$, and $x\ne\pm v$ because $r\ne0$ and $r\ne v$. So $\pm v$ are not the only shortest vectors of $v+2L$, and $v$ is not relevant.
+\end{proof}
+We expect this to be classical but did not locate it in a source we could read; see also Conway and Sloane~\cite{cs}, Rajan and Shende~\cite{rs} (on root lattices; only its bibliographic record seen) and Koca et al.~\cite{koca}, who describe these cells and their facets (abstract read). The proof above is self-contained. The verifier checks it exhaustively only for $n=8$ and $9$.
+
+\begin{corollary}\label{cor:roots}
+At covolume $1$, with $\omega_n=\pi^{n/2}/\Gamma(\tfrac n2+1)$,
+\[
+R_{\mathrm{surf}}(\mathbb{Z}^n)=\frac{2}{\omega_n^{1/n}},\qquad
+R_{\mathrm{surf}}(D_n)=\frac{\sqrt2\;2^{1/n}}{\omega_n^{1/n}},\qquad
+R_{\mathrm{surf}}(A_n)=\frac{\sqrt2\,(n+1)^{1/(2n)}}{\omega_n^{1/n}} ,
+\]
+and in each case $R_{\mathrm{surf}}=\Delta_{\mathrm{pack}}^{-1/n}$. For $n\ge4$, $R_{\mathrm{surf}}(D_n)<R_{\mathrm{surf}}(A_n)<R_{\mathrm{surf}}(\mathbb{Z}^n)$.
+\end{corollary}
+\begin{proof}
+If all facets are at height $h$, the cone identity gives $\Per=n\,\mathrm{vol}/h$; after scaling to covolume $1$, $R_{\mathrm{surf}}^n=\mathrm{covol}(L)/(\omega_nh^n)$ with $h$ and $\mathrm{covol}$ taken before scaling. The cell of $\mathbb{Z}^n$ is the unit cube ($h=\tfrac12$, covolume $1$); for $D_n$ and $A_n$ use Lemma~\ref{lem:roots} with covolumes $2$ and $\sqrt{n+1}$. The equality with $\Delta_{\mathrm{pack}}^{-1/n}$ holds because $h=\lambda_1/2$. The inequalities are $2<\sqrt{n+1}$ and $2^{n/2}\sqrt{n+1}<2^n$.
+\end{proof}
+For $n=8$ the formula for $D_8^+=E_8$ is Corollary~\ref{cor:e8}. Decimal values, as printed by the verifier of this section:
+\input{table_exact.tex}
+These numbers are immediate from Lemma~\ref{lem:roots}, and we do not regard them as new.
+
+\begin{corollary}[$A_n^*$, under an assumed facet description]\label{cor:astar}
+Let $m=n+1$. Assume the description of $\Vor(A_n^*)$ as the permutohedron $\Pi_m=\mathrm{conv}\{\sigma(1,\dots,m)\}$ scaled by $1/m$ (a description we did not locate in a source we could read; see also~\cite{cs}), with the facet for $S\subset\{1,\dots,m\}$, $|S|=k$, isometric to $(\Pi_k\times\Pi_{m-k})/m$ and $\mathrm{vol}_{k-1}(\Pi_k)=k^{k-2}\sqrt k$. Then at covolume $1$
+\[
+R_{\mathrm{surf}}(A_n^*)=\frac{m^{(n-1)/(2n)}}{n\,\omega_n^{1/n}\,m^{m-2}}\sum_{k=1}^{m-1}\binom mk k^{k-3/2}(m-k)^{m-k-3/2}.
+\]
+\end{corollary}
+\begin{proof}[Checks]
+The facet of $S$ has normal $u_S=1_S-\tfrac km\mathbf 1$ and height $|u_S|/2$. The verifier confirms exhaustively for $n=8,9$ that the Voronoi-relevant vectors of $A_n^*$ are exactly the $2^m-2$ vectors $u_S$, and for $n=8,\dots,15$ that the cone identity with these facet volumes and heights returns the covolume $1/\sqrt m$ of $A_n^*$ exactly (this reduces to Abel's identity $\sum_k\binom mk k^{k-1}(m-k)^{m-k-1}=2(m-1)m^{m-2}$). The perimeter is computed from the same facet volumes and checked against a second expression (a sum over subsets). This is a consistency check of the assumed ingredients, not an independent proof of them. The values, $1.313605$ for $n=8$ to $1.556616$ for $n=15$, are listed in the ``exact'' column of the table in Section~\ref{sec:mc}; both samplers agree with them (largest deviation $1.81$ standard errors).
+\end{proof} We did not find the values of Corollary~\ref{cor:roots} tabulated (Section~\ref{sec:prior}). For $\mathbb{Z}^n$ the ratio $2n/b_n$ appears in~\cite{ns}.
+
+\paragraph{Checks.} \texttt{verify/verify\_exact\_table.py} (standard library, one to two minutes) enumerates all vectors of norm at most $8$, $9$, $8$, $10$ of $D_8$, $D_9$, $A_8$, $A_9$, confirms that every nonzero class of $L/2L$ is hit and that the classes with exactly two minimal vectors are exactly those of the roots; it tests the constructive step of the proof on random vectors for $n=8,\dots,15$ (a spot check), checks the $A_n^*$ statements of Corollary~\ref{cor:astar}, checks the closed forms in exact arithmetic (rational numbers times powers of $\pi$), and prints the decimals with $\pi$ computed to $60$ digits. As an independent numerical check, the ray sampler of Section~\ref{sec:mc} gives $1.187019\pm0.000049$ for $E_8$, $1.337614\pm0.000143$ for $D_9$ and $1.407328\pm0.000164$ for $A_9$ (exact: $1.187043$, $1.337741$, $1.407601$).
+
+\section{Monte Carlo table in dimensions $8$ to $15$ (new in version 2)}\label{sec:mc}
+\emph{Everything in this section is a Monte Carlo estimate, not a proof.}
+
+\paragraph{Point sets.} The Gram matrices of $\Lambda_9$, $\Lambda_{10}$, $\Lambda_{11}^{\max}$, $\Lambda_{11}^{\min}$, $\Lambda_{12}^{\max}$, $\Lambda_{12}^{\mathrm{mid}}$, $\Lambda_{12}^{\min}$, $\Lambda_{13}^{\max}$, $\Lambda_{13}^{\mathrm{mid}}$, $\Lambda_{13}^{\min}$, $\Lambda_{14}$, $\Lambda_{15}$, $K_{10}$, $K_{11}$ and $K_{12}$ are copied from the Catalogue of Lattices of Nebe and Sloane~\cite{nebe} (downloaded 5 December 2026; file \texttt{data/catalogue\_grams.json}); the program recomputes the determinant, minimal norm and kissing number of each and asserts that they equal the values printed in the catalogue (for example $906$, $890$, $888$ for the three $13$-dimensional laminated lattices). Duals $L^*$ (only for the laminated lattices of dimensions $13$, $14$, $15$) are taken from the inverse Gram matrix. The other point sets are explicit: $A_n^*$; $D_n^+=D_n\cup(D_n+(\tfrac12)^n)$ for even $n$ (a lattice); $A_n[s]$, the lattice generated by $A_n$ and the glue vector $[s]=(\tfrac{s}{n+1},\dots,\tfrac{s}{n+1},\tfrac{s-n-1}{n+1},\dots,\tfrac{s-n-1}{n+1})$ with $n+1-s$ entries of the first kind; and the non-lattice packing $D_9^+=D_9\cup(D_9+(\tfrac12)^9)$, which has one point per unit volume. The map $x\mapsto\sigma(x)+(\tfrac12)^9$, with $\sigma$ the sign change of the first coordinate, is an isometry of $D_9^+$ that exchanges the two cosets (checked exactly by the program), so all its Voronoi cells are congruent, and we report the surface area of one cell of volume $1$. $D_9^+$ is not a lattice, and its cell is not claimed to tile by translations; it does not bear on the infimum of~\cite{ns}.
+
+\paragraph{Samplers.} Every lattice is first LLL-reduced (exact Gram matrix, integer change of basis). The Voronoi-relevant vectors are found with Voronoi's criterion: all lattice vectors are enumerated up to a norm bound that is raised until every nonzero class of $L/2L$ is hit, and a class contributes its two minimal vectors when its minimum is attained exactly twice (integer norms). Sampler A draws $X$ uniformly from the torus $\mathbb{R}^n/L$, reduces it into $\Vor(L)$ with an iterative slicer, and averages $1/h$ over the facet through which the ray from $0$ through $X$ leaves the cell (cone identity). Sampler B draws directions $U$ uniformly on $S^{n-1}$, computes the exit distance $\rho(U)$ and the height $h(U)$ of the exit facet, and uses $R_{\mathrm{surf}}=\mathbb{E}[\rho^n/h]\,/\,\mathbb{E}[\rho^n]^{(n-1)/n}$ (a ratio estimator; its standard error is from the delta method); $\omega_n\mathbb{E}[\rho^n]$ estimates the volume, which must be $1$, and is listed as a check on the list of relevant vectors. Both samplers use the same list of relevant vectors. For $D_9^+$ the candidate neighbours are all points of $D_9^+$ of norm at most $8$, and the program asserts that every sampled exit point lies within distance $\sqrt8/2$ of the centre, which shows that no possible facet was left out for the sampled rays. Each estimate uses $10^6$ samples. The run took about \input{runtime.tex}minutes in one process on an Apple M5 Max computer (log \texttt{logs/rsurf\_mc\_full\_1e6.log}).
+
+\paragraph{Table.} Mean $\pm$ one standard error at covolume $1$; ``kiss'' is the kissing number and ``rel.'' the number of Voronoi-relevant vectors (for $D_9^+$: facets met by sampler A). Rows marked ``control'' have the exact values of Section~\ref{sec:roots}, listed in the last column together with the values of Corollary~\ref{cor:astar} for $A_n^*$.\footnote{On the control rows sampler A shows $\pm0.000000$ because every facet has the same height, so $1/h$ is constant and the estimate equals the exact value automatically; there only sampler B tests the estimator. The $A_n^*$ rows, whose facets have $\lfloor m/2\rfloor$ different heights, test both samplers.}
+\input{table_mc.tex}
+
+\noindent In every row the two samplers agree within \input{zmax.tex} combined standard errors. The largest discrepancy is for $(\Lambda_{13}^{\max})^*$, where sampler A is lower by $0.000395$ ($2.2$ combined standard errors). The standard errors of sampler B rest on the delta method for a ratio of heavy-tailed averages and may be optimistic in high dimension. Version 1 gave, with a separate sampler, $1.269929\pm0.000057$ for $K_{12}$, $1.224756\pm0.000068$ for $D_{10}^+$ and $1.275305\pm0.000125$ for $D_{12}^+$.
+
+\input{observations.tex}
+
+\section{How to verify}
+\begin{verbatim}
+python3 verify/verify.py              # Sections 2-4, exact (10-30 s)
+python3 verify/verify_exact_table.py  # Section 5, exact (1-2 min)
+python3 verify/rsurf_mc.py 1000000 1000000  # Section 6, estimates
+python3 verify/make_tables.py         # tables and gaps from data/
+\end{verbatim}
+The first two use the standard library only and end with \texttt{ALL CHECKS PASSED}; every check before it can fail (assertions in the new program, a check that exits with status 1 in the version-1 program). The Monte Carlo program prints estimates and no verdict; it asserts only the structural facts it uses (catalogue invariants, coverage of $L/2L$, slicer convergence, the neighbour radius for $D_9^+$). With smaller sample sizes, for example $2\times10^4$ per sampler, it runs in two to four minutes (\texttt{logs/RUNS.md}). The NumPy cross-checks of version 1 are in \texttt{verify/crosscheck\_numpy/}. The archive \texttt{logs/} holds outputs of all programs, run in a fresh unzipped copy of the archive.
+
+\section{Prior work and literature search}\label{sec:prior}
+We checked~\cite{ns} (source of version 1 and of version 2 of 2 December 2026), \cite{ns4}, \cite{cn1,cn2}, \cite{pka} and \cite{apa} (glued $12$-dimensional lattices), Conway--Sloane~\cite{cs,cs83}, the Nebe--Sloane catalogue~\cite{nebe} and Karma--Rappel~\cite{kr}. None of~\cite{ns,ns4,cn1,cn2} gives values for lattices in dimensions $5$ or more other than $\mathbb{Z}^n$. Searches on 2 and 5 December 2026 (arXiv, OpenAlex including works citing~\cite{ns}, Zenodo, and the web) for an explicit $E_8$ Voronoi surface area of $8\sqrt2$, for surface areas or isoperimetric quotients of Voronoi cells of $D_n$, $A_n$ and other lattices in dimensions $8$ to $16$, and for spherical-design rigidity of Voronoi Wulff energies found nothing explicit. Related work: Hales and Song~\cite{hs} on dimension $3$; explicit descriptions of the Voronoi cells of $A_n$ and $D_n$ and their facets~\cite{koca} (abstract read), and lower bounds for the surface area of Voronoi cells in unit-ball packings in dimension at least $8$~\cite{bz} (not read beyond its bibliographic record). OpenAlex counted one work citing~\cite{ns} but did not return it before its rate limit stopped further queries, and Semantic Scholar listed none; some sources were available only as PDF and were not searched in full text. These negative results are therefore limited, and nothing here is a claim of priority.
+
+\section{What this note does not show}
+\begin{itemize}
+\item Lemma~\ref{lem:window} is equivalent to the classical $\tfrac1{15}$ threshold; Corollary~\ref{cor:e8} is an immediate consequence of classical facts, Corollary~\ref{cor:roots} follows from Lemma~\ref{lem:roots} and the cone identity, and Corollary~\ref{cor:astar} rests on an assumed facet description. None of them is claimed as new.
+\item The values in Section~\ref{sec:mc} are Monte Carlo estimates. No exact value of $\Per(\Vor(L))$ is given for any lattice there, and no lattice or packing is shown to minimise $R_{\mathrm{surf}}$ in any dimension. Comparisons are computational observations about the listed point sets only. The two samplers share the list of relevant vectors; the volume check and the controls test that list but do not prove it complete.
+\item Proposition~\ref{prop:rigid} concerns the quartic perturbation of the Euclidean integrand (and, for $E_8$, harmonic perturbations of degree at most $7$); it says nothing about other anisotropies such as $\ell_p$ norms. The facet volumes $\alpha_1,\alpha_2$ of $\Vor(K_{12})$ are not computed here.
+\item Every value below $\sqrt2$ in the tables follows from $R_{\mathrm{surf}}\le\Delta_{\mathrm{pack}}^{-1/n}$ and is not a result.
+\end{itemize}
+
+\paragraph{AI disclosure.} Text and code were produced with substantial help from AI systems (Google Gemini, Anthropic Claude and OpenAI ChatGPT); the author directed the work and is responsible for it.
+
+\begin{thebibliography}{99}
+\bibitem{ns} M.~Novaga and L.~Song, \emph{Asymptotic isoperimetry for parallelohedra}, arXiv:2611.34898 (v1 25 November 2026, v2 2 December 2026).
+\bibitem{ns4} M.~Novaga and L.~Song, \emph{The isoperimetric problem for four-dimensional parallelohedra}, arXiv:2610.01653 (2026).
+\bibitem{cn1} A.~Cesaroni and M.~Novaga, \emph{The truncated octahedron minimizes surface area among parallelohedra of equal volume}, arXiv:2609.02384 (2026).
+\bibitem{cn2} A.~Cesaroni and M.~Novaga, \emph{The rhombic dodecahedral conjecture}, arXiv:2610.13975 (2026).
+\bibitem{pka} D.~Pook-Kolb, B.~Allen and E.~Agrell, \emph{Exact calculation of quantizer constants for arbitrary lattices}, arXiv:2211.01987; Beijing J.\ Pure Appl.\ Math.\ (2026), doi:10.4310/bpam.250918173055.
+\bibitem{apa} E.~Agrell, D.~Pook-Kolb and B.~Allen, \emph{Glued lattices are better quantizers than $K_{12}$}, IEEE Trans.\ Inform.\ Theory (2024), doi:10.1109/TIT.2024.3398421; arXiv:2312.00481.
+\bibitem{cs} J.~H.~Conway and N.~J.~A.~Sloane, \emph{Sphere Packings, Lattices and Groups}, 3rd ed., Springer (1999), doi:10.1007/978-1-4757-6568-7.
+\bibitem{cs83} J.~H.~Conway and N.~J.~A.~Sloane, \emph{The Coxeter--Todd lattice, the Mitchell group, and related sphere packings}, Math.\ Proc.\ Cambridge Philos.\ Soc.\ 93 (1983), doi:10.1017/S0305004100060746.
+\bibitem{dgs} P.~Delsarte, J.-M.~Goethals and J.~J.~Seidel, \emph{Spherical codes and designs}, Geom.\ Dedicata 6 (1977), doi:10.1007/BF03187604.
+\bibitem{kr} A.~Karma and W.-J.~Rappel, \emph{Quantitative phase-field modeling of dendritic growth in two and three dimensions}, Phys.\ Rev.\ E 57 (1998), doi:10.1103/PhysRevE.57.4323.
+\bibitem{nebe} G.~Nebe and N.~J.~A.~Sloane, \emph{A Catalogue of Lattices}, \url{http://www.math.rwth-aachen.de/~Gabriele.Nebe/LATTICES/} (pages LAMBDA9 to LAMBDA15, LAMBDA11\_MIN, LAMBDA12\_MID, LAMBDA12\_MIN, LAMBDA13\_MID, LAMBDA13\_MIN, KAPPA10, KAPPA11, K12; accessed 5 December 2026).
+\bibitem{koca} M.~Koca, N.~O.~Koca, A.~Al-Siyabi and R.~Koc, \emph{Explicit construction of the Voronoi and Delaunay cells of $W(A_n)$ and $W(D_n)$ lattices and their facets}, Acta Cryst.\ A 74 (2018); arXiv:1804.05836.
+\bibitem{rs} D.~S.~Rajan and A.~M.~Shende, \emph{A characterization of root lattices}, Discrete Math.\ 161 (1996) 309--314, doi:10.1016/0012-365X(95)00239-S.
+\bibitem{hs} T.~Hales and L.~Song, \emph{The truncated octahedral conjecture}, arXiv:2609.00997 (v2 11 September 2026).
+\bibitem{bz} K.~Bezdek, \emph{Improving Rogers' upper bound for the density of unit ball packings via estimating the surface area of Voronoi cells from below in Euclidean $d$-space for all $d\ge8$}, Discrete Comput.\ Geom.\ (2002), doi:10.1007/s00454-001-0095-y.
+\end{thebibliography}
+\end{document}

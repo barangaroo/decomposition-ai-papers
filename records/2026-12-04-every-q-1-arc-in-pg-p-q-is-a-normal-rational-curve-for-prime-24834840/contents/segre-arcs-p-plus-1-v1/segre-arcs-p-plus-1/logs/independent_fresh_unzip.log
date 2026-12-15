@@ -1,0 +1,22 @@
+[Sweep A: F_3[x]/(x^3+2x+1), base={0..6}] pts=551881 valid=123608 nrc=21(rk69=21, closed_ker_ok=20) non_nrc=123587(rk70=123587) unexpected=0
+[Sweep B: F_3[x]/(x^3+2x^2+1), distinct 7-NRC w/ inf] pts=551881 valid=123667 nrc=21(rk69=21) non_nrc=123646(rk70=123646) unexpected=0
+CLEANROOM_PG4_27_V2_PASS
+C++ runtime: 9 s
+[v2-C1] Theorem 1: literal Chowdhury H_G^1 (different polys!) & explicit Step 2 Psi=w_0 reconstruction...
+  PASS: Literal Chowdhury H_G^1 (F_25=F_5[x]/(x^2+x+2) shuffled NRC + F_125=F_5[x]/(x^3+2x+1) non-NRC) + exact 462-coord Step 2 Psi==w_0 verified!
+[v2-C2] Theorem 2: SymPy GF(3)[a,b,c,d] proofs + FULL UNREDUCED 3,060 7-arcs in PG(3,9) + literal H_G^2...
+  PASS: SymPy GF(3) identities + 9 syzygies + ALL 3,060/3,060 PG(3,9) 7-arcs (420 NRC, 2640 non-NRC) + literal H_G^2!
+[v2-C3] Theorem 3: preimage c_s + Part 2 & Part 3 complex identities on BOTH n=1 and n=2 (Lambda^2 W)...
+  PASS: Theorem 3(1) preimage (6 pairs) + Part 3 partial(H^vee)=0 & F+partial(H)=0 for BOTH n=1 and n=2 (Lambda^2 W)!
+[v2-C4] Theorem 4 & Comp Result 5(2): literal Fan D_2^(1) + Glynn 10-arc over F_3[w]/(w^2+w+2) (ALL 4 eta, ALL 10/10 torus counts)...
+  PASS: Literal Fan D_2^(1) (4 fields) + Glynn 10-arc (ALL 4 eta, ALL 10/10 nine-subarcs incl. ALL 10/10 torus counts = 5)!
+[v2-C5] Running 6 independent clean-room tamper/mutation tests (all 6 MUST fail)...
+  Mut 1 (p=3, k=4, n=1 NRC 7-arc violates Thm 1): properly rejected (6/7 orderings have v not in col, rk=33).
+  Mut 2 (non-arc duplicate point in H_G^2): properly rejected.
+  Mut 3 (tampered c_1 in Thm 3(1)): properly rejected.
+  Mut 4 (Glynn eta=0 collapses Cremona rank 5 -> 2): properly rejected.
+  Mut 5 (7-arc on conic in PG(2,9) has dim ker D_2^(1) = 0, confirming |H|=6 sharpness): verified.
+  Mut 6 (det(M_ABC) exponent tamper): properly rejected.
+
+ALL CLEANROOM_MDS_V2 CHECKS PASSED (6.71s)!
+Python runtime: 7 s

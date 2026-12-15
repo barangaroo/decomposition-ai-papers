@@ -1,0 +1,36 @@
+# /usr/bin/python3 -B -I verify.py (Python 3.9.6)
+[1/6] Enumerated OEIS A006966 n=1..8: [1, 1, 1, 2, 5, 15, 53, 222]
+[2/6] Verified concrete transfer constructions (product, Snow ordinal sums, Lampe-DeMeo K=1/K=2, Kurzweil-Netter A_5)
+[3/6] Verified all lattices of size <= 6 (1+1+1+2+5+15 = 25/25)
+[4/6] Verified all 53 / 53 seven-element lattices (including L_7 on 43,680 triples) in 20019 ms
+[5/6] Verified 205 / 222 eight-element lattices in 87513 ms
+[6/6] Audited structural counts: 46 / 46 connected non-classical closed; 17 open frontier (11 dual classes: 15 non-bounded + 2 with >=3 bounded chain components)
+Breakdown of all 222 eight-element lattices:
+  affine_plane_M6             :   1
+  dickson_psl2_343            :   1
+  direct_unary_algebra        :  27
+  distributive                :  15
+  group_interval              :   8
+  kurzweil_netter_dual        :   9
+  open_frontier               :  17
+  overalgebra_filter_ideal    :   1
+  snow_in_group_interval      :  39
+  snow_parallel_sum_2_unary   :   5
+  snow_subdirect              :   4
+  unique_atom                 :  45
+  unique_coatom               :  35
+  width_le_2_unary            :  15
+VERIFIED: n<=6 (25/25), n=7 (53/53), n=8 (205/222 proved; 46/46 connected; 17 open = 11 dual classes) in 118204 ms
+real 118.30
+user 115.99
+sys 0.55
+# /usr/bin/python3 -B -I stress.py (Python 3.9.6)
+[1/5] AST zero-float and code-hygiene checks passed (verify.py, stress.py)
+[2/5] Subprocess -O refusal checks passed (verify.py, stress.py)
+[3/5] Independent recomputations passed (12 Bell-partition algebras, 6 direct subgroup intervals, standalone A006966 n=3..6)
+[4/5] Boundary and excluded-hypothesis checks passed (non-bounded parallel sums, M_3->M_4 Snow failure, L_7 coatom doubling)
+[5/5] All 17 / 17 live mutation tests rejected: M01_flip_unary_entry_id7, M02_drop_op_freese_L9, M03_wrong_target_unary, M04_non_bijection_perm, M05_drop_Kv_generator, M06_Ku_not_subset_Kv, M07_swap_snow_emb, M08_snow_as_direct_interval, M09_non_snow_sublattice_M3_in_M4, M10_nondist_to_birkhoff, M11_wrong_snow_product_factor, M12_bad_overalgebra_filter_ideal, M13_wrong_orientation_psl2_343, M14_corrupt_witnesses_json_pipeline, M15_circular_snow_product_L7, M16_circular_snow_subdirect_n8, M17_circular_overalgebra_base
+STRESS VERIFIED: 17/17 mutations rejected, independent recomputations and -O/AST checks passed in 22511 ms
+real 22.66
+user 22.32
+sys 0.15

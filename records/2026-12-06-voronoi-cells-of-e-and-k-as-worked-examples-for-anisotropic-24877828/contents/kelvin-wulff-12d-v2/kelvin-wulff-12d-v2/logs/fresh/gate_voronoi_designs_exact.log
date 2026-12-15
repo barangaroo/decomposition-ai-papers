@@ -1,0 +1,40 @@
+=== E8 ===
+PASS E8 basis Gram det = 1 (unimodular)
+PASS E8 basis vectors lie in E8 (doubled-coordinate test)
+PASS E8 shell counts up to norm 4: {2: 240, 4: 2160} (expect 240, 2160)
+PASS E8 vectors have exact integer basis coordinates
+PASS E8: 255 nonzero classes of L/2L hit (expect 255)
+E8 classes by (min norm, multiplicity): {(4, 16): 135, (2, 2): 120}
+PASS E8: relevant vectors = exactly the 240 roots (120 classes x2; 135 norm-4 classes of multiplicity 16)
+PASS E8 roots (240): shell is antipodal (all odd moments vanish)
+PASS E8 roots (240): degree-2 moment identity holds exactly over 36 monomials (kappa=60, sphere value 60)
+PASS E8 roots (240): degree-4 moment identity holds exactly over 330 monomials (kappa=36, sphere value 36)
+PASS E8 roots (240): degree-6 moment identity holds exactly over 1716 monomials (kappa=30, sphere value 30)
+PASS E8 roots degree 8: shell is antipodal (all odd moments vanish)
+PASS E8 roots degree 8: degree-8 moment identity FAILS exactly over 6435 monomials (kappa=57/2, sphere value 30) [control: failure expected]
+PASS E8: 240 roots form 1 orbit(s) under 40 random root reflections
+PASS E8: Per = 8*sqrt2 = 11.313708498985, facet 7-volume = sqrt2/30 = 0.047140452079, R_surf = (384/pi^4)^(1/8) = 1.187043042019
+=== K12 ===
+PASS K12 shell counts up to norm 8: {'4': 756, '6': 4032, '8': 20412} (expect 4:756, 6:4032, 8:20412)
+PASS K12: found 12 minimal vectors with Gram det 729
+PASS K12: det(E^6 in K-metric) * [E^6:K]^2 = 1/729 * 729^2 = 729 (expect 729)
+PASS K12: [E^6 : K] = 729 (count of residues mod 3E^6 passing the membership test)
+PASS K12: 4095 nonzero classes of K/2K hit by norms <= 8 (expect 4095)
+K12 classes by (min norm, multiplicity): {('6', 2): 2016, ('4', 2): 378, ('8', 12): 1701}
+PASS K12: relevant vectors = all 756 norm-4 + all 4032 norm-6 vectors (4788 facets); 1701 norm-8 classes x12
+PASS K12 norm-4 shell (756): shell is antipodal (all odd moments vanish)
+PASS K12 norm-4 shell (756): degree-2 moment identity holds exactly over 78 monomials (kappa=252, sphere value 252)
+PASS K12 norm-4 shell (756): degree-4 moment identity holds exactly over 1365 monomials (kappa=216, sphere value 216)
+PASS K12 norm-6 shell (4032): shell is antipodal (all odd moments vanish)
+PASS K12 norm-6 shell (4032): degree-2 moment identity holds exactly over 78 monomials (kappa=2016, sphere value 2016)
+PASS K12 norm-6 shell (4032): degree-4 moment identity holds exactly over 1365 monomials (kappa=2592, sphere value 2592)
+PASS K12 norm-4 shell degree 6: shell is antipodal (all odd moments vanish)
+PASS K12 norm-4 shell degree 6: degree-6 moment identity FAILS exactly over 12376 monomials (kappa=288, sphere value 270) [control: failure expected]
+PASS K12: found 4 automorphisms (images of a basis with identical integer Gram)
+PASS K12: norm-4 shell is 1 orbit(s), norm-6 shell is 1 orbit(s) under the generated subgroup of Aut(K12)
+
+Consequence: the facet normal measure of Vor(R K12) is a1*(756-shell) + a2*(4032-shell) with constant areas
+a1, a2 on each shell; both shells are 4- (indeed 5-) designs, so sum_facets area*P4(R nu) = 0 for every
+harmonic quartic P4 and every rotation R. Same for Vor(E8) with degrees <= 7.
+
+OVERALL: PASS

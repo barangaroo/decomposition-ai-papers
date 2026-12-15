@@ -1,0 +1,11 @@
+layout blocks[A|B|C], term-major: ||F(x0)||_inf = 7.712e+00
+layout per-term [a|b|c]: ||F(x0)||_inf = 3.605e-13
+layout blocks, coord-major: ||F(x0)||_inf = 9.852e+00
+using layout: per-term [a|b|c]
+J(x0) active 343x343: smin=2.496e-03 smax=2.721e+01
+delta = ||Y F(x0)||_inf <= 1.0258e-13;  ||Y||_inf = 1984.2346
+E0 = ||I - Y J(x0)||_inf = 4.5632e-10   (exact integer matmul, 2s)
+r=1e-08: kappa <= 1.6122e-03;  delta + kappa*r = 1.6225e-11 < r ? True
+r=1e-09: kappa <= 1.6122e-04;  delta + kappa*r = 2.6380e-13 < r ? True
+r=1e-10: kappa <= 1.6123e-05;  delta + kappa*r = 1.0420e-13 < r ? True
+Max |x0| = 2.5070343017578125

@@ -1,0 +1,23 @@
+=== 1. INDEPENDENT VERIFICATION OF THEOREM 9 (b_6 <= 16) ===
+  [PASS] All 6 non-(17,17) pairs satisfy Parnas Theorem theo-genbound for r=16.
+  [PASS] Cleanroom 213 maximals confirm EXACTLY 2 classes with s>=9, t>=16 (= id=148, id=149; 0 with s>=16).
+  [PASS] id=148 has hub row 0 with 4 disjoint additive triples: [(1, 5), (2, 6), (3, 7), (4, 8)]
+  [PASS] id=149 has all-1s row 8, 4 comp pairs [(0, 7), (1, 6), (2, 5), (3, 4)], and rows [0, 1, 2, 3] biject onto {0,1}^4!
+  [PASS] Claim 9.2 affine check: across ALL integer L in [-2,2]^5, ONLY the 8 functions +-(2x_p-1) have weight>=9 & balanced signs, and C0 uniquely fixes L (so <= 1 row s, contradicting 7)!
+  [PASS] Step 3 exhaustive check: ALL 171 + 171 = 342 size-17 subsets of C(V') for id=148 & id=149 contain an additive triple!
+
+=== 2. INDEPENDENT VERIFICATION OF LEMMA 10 & THEOREM 11 (b_7 <= 26) ===
+  [PASS] All 26 M*(Y) width-12 certificates verified (exact 1-to-1 bijection w/ cleanroom 26, allow_transpose=False, exact A*B==M*(Y) over Z, R_real(M*(Y))=6, tamper test passed)!
+    (27, 27): q=14, w in [14,16], non-reg => w(y)>=15 > max(7,14), n_K>=15>=15, R_bin(K)>=15>=15 vs Lemma 10 <=14 [PASS]
+    (27, 28): q=14, w in [14,16], non-reg => w(y)>=15 > max(7,14), n_K>=15>=15, R_bin(K)>=15>=15 vs Lemma 10 <=14 [PASS]
+    (27, 29): q=13, w in [15,16], non-reg => w(y)>=16 > max(7,13), n_K>=16>=15, R_bin(K)>=16>=15 vs Lemma 10 <=14 [PASS]
+    (27, 30): q=13, w in [15,16], non-reg => w(y)>=16 > max(7,13), n_K>=16>=15, R_bin(K)>=16>=15 vs Lemma 10 <=14 [PASS]
+    (27, 31): q=12, L0=12, L1=16, L0+L1=28 <= 28 -> killed by theo-genbound [PASS]
+    (28, 28): q=14, w in [15,17], non-reg => w(y)>=16 > max(7,14), n_K>=16>=15, R_bin(K)>=15>=15 vs Lemma 10 <=14 [PASS]
+    (28, 29): q=13, w in [16,17], non-reg => w(y)>=17 > max(7,13), n_K>=17>=15, R_bin(K)>=16>=15 vs Lemma 10 <=14 [PASS]
+    (28, 30): q=13, w in [16,17], non-reg => w(y)>=17 > max(7,13), n_K>=17>=15, R_bin(K)>=16>=15 vs Lemma 10 <=14 [PASS]
+    (29, 29): q=13, w in [17,18], non-reg => w(y)>=18 > max(7,13), n_K>=18>=15, R_bin(K)>=16>=15 vs Lemma 10 <=14 [PASS]
+  [PASS] Theorem 11 (b_7 <= 26) verified across all 9 (n, m) cases!
+
+ALL INDEPENDENT CHECKS FOR b_6 <= 16, LEMMA 10, AND b_7 <= 26 PASSED!
+python3 -I $s  0.40s user 0.01s system 83% cpu 0.497 total

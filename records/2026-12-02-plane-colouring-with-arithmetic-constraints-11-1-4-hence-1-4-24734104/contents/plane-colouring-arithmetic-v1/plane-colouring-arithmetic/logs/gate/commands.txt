@@ -1,0 +1,15 @@
+Gate run 2026-12-02 (2 cores max, local Mac, no Colab).
+Re-runs of the lab's own verifiers (code not read):
+  cd 02_DISCOVERIES/campaigns/plane-arithmetic/rational-horizontal && python3 verify.py                       -> rerun_verify68.log
+  cd same && python3 verify42.py distance-42-points.json distance-42-colours.json                            -> rerun_verify42.log
+  cd 02_DISCOVERIES/campaigns/x114-x6-lean && python3 verify_x6_exact.py <candidates/x6_cert_0N_*.json> gate/rerun_snapped/snapped_0N.json
+     (N=0..5; candidates in polymer-triple-shot/shot_2d6/probe_offdiag_x6/candidates)                          -> rerun_x114.log
+     regenerated snapped_0N.json identical (except 'source') to the campaign's snapped_0N.json
+  (verify_x6_exact.py on snapped_0N.json itself fails with KeyError 'A': it takes the raw candidate format)
+Clean-room verifiers (written here without reading the originals):
+  python3 cr_lattice_witnesses.py                  -> cr_lattice_witnesses.log   (68-pt and 101-pt witnesses; backtracking + CaDiCaL)
+  python3 cr_x6_tilings.py snapped_00..05.json     -> cr_x6_a.log, cr_x6_b.log   (exact Fractions; tiling/chain/area/diam/sep)
+  mutation tests on snapped_04 (d_b raised, tile dropped, tile recoloured) -> cr_x6_mutation.log (all three rejected)
+  python3 cr_denominator_test.py                   -> cr_denominator_test.log    (p=2,3,5 finite colourings)
+  python3 cr_single_radical_and_h25.py             -> cr_single_radical_and_h25.log (single-radical <=3 bound; H_25 not 4-colourable)
+Hashes of inputs: rerun_hashes.txt

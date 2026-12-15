@@ -1,0 +1,36 @@
+# Fresh unzip run (after referee changes), 2026-12-05 13:32 UTC, Python 3.9.6, Darwin arm64, 1 thread
+# sha256 of verify/*:
+36967b161696785cc8cd7742d14df4778a8dfe2a28072ead2d82bc39812358b2  verify/check_shells.py
+9f31f0d58e945b5f4f3cc158d2fb9adab37a7bd03de60cc398f8d9e84b1b82c8  verify/run_all.py
+5c212605efa0c063b3c609edbc763fb72b98a3b0d92b751b456546c4b6850087  verify/verify_e8_explicit.py
+011d57f00fe5852c47137ec30728abd392de146e622e6b9e82efd39f16280633  verify/verify_gram.py
+4f514c343ed3d7e1c80e3e3588cd6c15451dd0d9c62d62bae4eb734f6b5db7c6  verify/verify_r29.py
+Both short-shell lists, exceptional witnesses and terminal shells checked.
+The corrupted witness was rejected.
+== check_shells.py: exit code 0, 0.0 s
+Leech short shells N<=26: violations of v/4 in V only at (N,M,t) in [(24, 4, 9), (26, 4, 9)]
+Leech exceptional N=24: y=2(u+w)/5, |y|^2=8/5, |v-2y|^2=32/5 < 8, 72 admissible (M,a,b) tested
+Leech exceptional N=26: y=2(u+w)/5, |y|^2=48/25, |v-2y|^2=162/25 < 8, 94 admissible (M,a,b) tested
+Leech N=28, max pairing 9: y=2v/9, |v-2y|^2=700/81 < 28/3
+Leech N=28, pairing 10: y=(u+w)/3, |y|^2=4/3, |v-2y|^2=28/3 = 28/3, 25 admissible tested
+E8 short shells N<=12: v/4 lies in V for every admissible configuration
+E8 N=14, max pairing 4: y=v/4, |v-2y|^2=7/2 < 14/3
+E8 N=14, pairing 5: y=(u+w)/3, |y|^2=2/3, |v-2y|^2=14/3 = 14/3, 13 admissible tested
+Theorem 4 step bounds: 7(sqrt3-1)^2 < 4 and sqrt7/2 < 2
+Mutation test: witness 41/100 (u+w) on the Leech N=26 case is rejected.
+All assertions passed.
+== verify_gram.py: exit code 0, 0.1 s
+Outer polytope P: 46 vertices in the positive orthant part, 291 sign images, max |y|^2 = 9/4; diam V <= 3/2
+Sample: min |5v - y|^2 over 4148 vectors v and all vertices y = 16 >= 16
+width^2 >= 64/9; total cost <= 447/448 < 1; chi(R^29) <= 3125*7^12 = 43,254,022,503,125
+Mutation test: the separation test |4v - y|^2 >= 16 fails for 4B5, as it must.
+All assertions passed.
+== verify_r29.py: exit code 0, 44.9 s
+E8 shells |x|^2<=14 enumerated: {2: 240, 4: 2160, 6: 6720, 8: 17520, 10: 30240, 12: 60480, 14: 82560}
+All 117360 vectors with 0<|v|^2<=12: v/4 in V, |v-2p|^2<4, max dim span(active roots, v) = 3 < 8
+All 82560 vectors with |v|^2=14: witness in V with |v-2y|^2<=14/3 (69120 via y=v/4, 13440 via y=(u+w)/3)
+All assertions passed. 216.2s
+Mutation test: p = v/3 for a norm-12 vector is rejected (leaves V).
+== verify_e8_explicit.py: exit code 0, 216.5 s
+ALL VERIFIERS EXITED 0
+runner exit code: 0

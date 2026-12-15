@@ -1,0 +1,21 @@
+'FidelityV2.G8_unsat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FidelityV2.G7_sat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FidelityV2.prob_eq_v1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FidelityV2.prob_3_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FidelityV2.clause_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+def SatKUpper.Model.satisfiabilityProbability : ℕ → ℕ → ℕ → ℝ :=
+fun k n M => ↑{F | Satisfiable (forget F)}.card / ↑(Fintype.card (LegalFormula k n M))
+def SatKUpper.Model.Satisfiable : {k n M : ℕ} → Formula k n M → Prop :=
+fun {k n M} F => ∃ σ, ∀ (i : Fin M), ¬Violates σ (F i)
+@[reducible] def SatKUpper.Model.Violates : {k n : ℕ} → Assignment n → Clause k n → Prop :=
+fun {k n} σ c => ∀ (j : Fin k), σ (c j).1 = (c j).2
+def SatKUpper.Model.forget : {k n M : ℕ} → LegalFormula k n M → Formula k n M :=
+fun {k n M} F i => ↑(F i)
+@[reducible] def SatKUpper.Model.LegalClause : ℕ → ℕ → Type :=
+fun k n => { c // Function.Injective fun j => (c j).1 }
+@[reducible] def SatKUpper.Model.LegalFormula : ℕ → ℕ → ℕ → Type :=
+fun k n M => Fin M → LegalClause k n
+@[reducible] def SatKUpper.Model.Clause : ℕ → ℕ → Type :=
+fun k n => Fin k → Fin n × Bool
+def SatKUpper.Model.UpperBound : ℕ → ℝ → Prop :=
+fun k α => Filter.Tendsto (fun n => satisfiabilityProbability k n ⌊α * ↑n⌋₊) Filter.atTop (nhds 0)

@@ -1,0 +1,264 @@
+================================================================================
+STAGE 1 SCOUT SUMMARY — TARGET A: F_{5^6}/F_5 >= 13 (ALL 6D DIVISION ALGEBRAS / F_5)
+================================================================================
+Directory: <swarm>/cpp/
+Arithmetic: 100% exact integer / GF(5) (zero floating-point in all mathematical checks)
+Compiler: Apple clang++ 21.0.0, -std=c++20 -O3 -Wall -Wextra -Werror
+Resource Cap: STRICT <= 4 threads, <= 5 min wall-clock per command
+
+--------------------------------------------------------------------------------
+EXECUTIVE VERDICT
+--------------------------------------------------------------------------------
+1. IMMEDIATE PROVEN THEOREM (SYMMETRIC TENSOR RANK):
+   R_{F_5}^{sym}(D) >= 13 for EVERY 6-dimensional division algebra D / F_5!
+   In particular: R_{F_5}^{sym}(F_{5^6}) = 13 EXACT (closing [12, 13] -> 13)!
+   Proof: Every [12, 6, >=6]_5 linear code falls into one of EXACTLY 31 monomial
+   equivalence classes M_0..M_30, and EVERY SINGLE ONE has |S_6 cap S_6^c| >= 6
+   (range [6, 110]; 0/31 self-intersecting), so C_1 = C_2 (and C_1 = C_2^perp,
+   which has |S_6 cap S_6| >= 92) is impossible for every class!
+
+2. FULL ASYMMETRIC RANK (R_{F_5}(D) >= 13) — COMPLETELY TRACTABLE IN STAGE 2 VIA
+   NEW 3-MODE + WEIGHT-7 HYPERPLANE AVOIDANCE ALGORITHM (~500x-1,000x FASTER THAN
+   SINGLE-PIVOT-SET P_0):
+   - Exact 2-mode MI reduction across all 496 unordered class pairs:
+     * 496/496 nonzero pairs (0/31 classes killed by 2-mode)
+     * 12,404,921 unordered MI cosets (48,919,452 ordered MI cosets)
+     * 5,406,433 ordered MI monomial orbits
+     * 2,709,208 UNORDERED MI monomial orbits (ALL 2,709,208 have dim W = 12)
+   - Phase 1 counterexample probe (600 stratified orbits across M_30, M_28, M_16,
+     M_0, M_5, M_19 -> 740,311 3-mode triples tested over ALL 4^11 = 4,194,304
+     diagonal scalings D_3 each, plus 378,801 triples in optimized benchmark):
+     * 0 / 1,119,112 triples yield a rank-12 6D division algebra over F_5!
+     * Positive Controls #1 (elliptic [8,4,4]_5 AG code -> exact F_{5^4}/F_5 at
+       tight rank 8, 0/389,376 zero divisors, comm=YES, assoc=YES) and #2 (planted
+       d in (F_5^*)^12 recovery on 31/31 classes M_0..M_30) BOTH PASSED!
+   - Stage 2 Exhaustion ETA (S_3-reduced ~400M-650M 3-mode triples):
+     * 18-thread Apple M5 Max CPU: ~1.0-1.5 hr (current ~150 us/triple 1t), or
+       ~20-35 min with low-weight dynamic ordering + NEON SIMD (~40-60 us/triple).
+     * Single Colab CUDA GPU (T4/L4/A100, 12-byte iterative stack, zero heap):
+       ~3-8 minutes total!
+     * (By contrast, Single-Pivot-Set P_0 Cauchy-Binet on 5^12 has 13.2M-16.6M
+       (row0,row1) pairs/orbit -> ~10-30 s/orbit 1t -> ~1-3 CPU-years across 2.71M
+       orbits; 3-Mode + Weight-7 Hyperplane Avoidance is the clear winner!)
+
+--------------------------------------------------------------------------------
+1. GRIESMER / NMDS PROOF FOR [12, 6, >=6]_5
+--------------------------------------------------------------------------------
+- F_5 is prime (no nontrivial Frobenius automorphism; monomial == semilinear).
+- g_5(6, 7) = 7 + ceil(7/5) + 1 + 1 + 1 + 1 = 7 + 2 + 1 + 1 + 1 + 1 = 13 > 12
+  => every [12, 6, >=6]_5 linear code has exact minimum distance d(C) = 6.
+- Suppose C^perp has a codeword of weight w in {1, 2, 3, 4, 5}. Shortening C on
+  its support gives a [12 - w, >= 7 - w, >= 6]_5 code. Yet for all w in 1..5:
+    g_5(7 - w, 6) = 6 + ceil(6/5) + (5 - w)*1 = 13 - w > 12 - w,
+  contradiction! Hence d(C^perp) >= 6, and g_5(6, 7) = 13 > 12 forces d(C^perp) = 6.
+- Therefore every [12, 6, >=6]_5 code is automatically NMDS (d = d^perp = 6), with
+  S_6(C^perp) = S_6(C)^c := {[12] \ B : B in S_6(C)}.
+- Moreover, no two distinct weight-6 supports can intersect in 5 coordinates (by
+  pigeonhole on 5 coordinates over |F_5^*| = 4 nonzero scalars, producing a
+  codeword of weight <= 5 < 6). Hence for EVERY B in S_6(C), EVERY permutation
+  sending B -> {0,7,8,9,10,11} and B^c -> {1,2,3,4,5,6} makes {0..5} an
+  information set, giving exact orbit-stabilizer constant 6!*6!*4 = 2,073,600.
+
+--------------------------------------------------------------------------------
+2. LOSSLESS SYSTEMATIC CLASSIFICATION OF ALL [12, 6, 6]_5 CODES (31 CLASSES)
+--------------------------------------------------------------------------------
+- Source: classify_12_6_6.cpp (13.66s on 4 threads), enum_12_6_6.cpp (1.62s)
+- Valid candidate rows (wt>=5, at most 2 of each nonzero symbol): 1,620
+- Row-1 orbits under S_5 x F_5^* (parity col perms + scaling P[1..5][1..5]): 10
+- Backtrack nodes: 361,556 | Systematic solutions: 239,752
+- Lossless dual-pruning audit on orb 5: extra dual pruning == basic col_zeros<=1
+  (EXACTLY 13,828 identical solutions).
+- Total normalized systematic matrices |N|: 882,213,120 (EXACT match to sum of
+  2,073,600 * |S_6(M_i)| / |PAut_mon(M_i)| across all 31 classes!)
+- Total distinct [12, 6, 6]_5 codes on [12]: 8,842,988,696,371,200
+- Universal invariants across ALL 31 classes M_0..M_30:
+  * Monomially self-dual (M_i^perp ~_mon M_i): 31 / 31
+  * |ProjDiagAut(M_i)| = 1 and |PAut_mon(M_i)| = |Aut(S_6(M_i))|: 31 / 31
+  * Distinct weight enumerators: 9 (A_6 in {368,376,380,384,388,392,400,408,440})
+  * |S_6| in [92, 110]; |S_6 cap S_6^c| in [6, 110] (0/31 self-intersecting!)
+  * Diagonally self-dual (S_6 = S_6^c, dim W(G,G) = 11): EXACTLY 3 classes
+    (M_16: |S_6|=96, |PAut|=48; M_25: |S_6|=98, |PAut|=24; M_30: |S_6|=110, |PAut|=660)
+  * Strictly Euclidean self-dual (C ~_mon C' with C'=C'^perp): EXACTLY 1 class
+    (M_30, the extended quinary QR code Q_12, |PAut_mon|=660=|PSL_2(11)|, |Aut_mon|=2640)
+
+   ID   | |S6| | |S6^S6c| | |PAut| | |Aut| | Ab | Z  | dimW | DiagSD | EucSD |    |N(M_i)|   | DistinctCodes
+   -----+------+----------+--------+-------+----+----+------+--------+-------+---------------+-----------------
+   M_0  |   92 |       14 |     12 |    48 |  Y | 12 |   12 |     no |    no |      15897600 | 167423193907200
+   M_1  |   92 |       28 |     32 |   128 |  N |  2 |   12 |     no |    no |       5961600 | 62783697715200
+   M_2  |   92 |       44 |     48 |   192 |  N |  2 |   12 |     no |    no |       3974400 | 41855798476800
+   M_3  |   94 |       34 |      8 |    32 |  N |  2 |   12 |     no |    no |      24364800 | 251134790860800
+   M_4  |   95 |       46 |      8 |    32 |  N |  2 |   12 |     no |    no |      24624000 | 251134790860800
+   M_5  |   96 |        6 |      6 |    24 |  Y |  6 |   12 |     no |    no |      33177600 | 334846387814400
+   M_6  |   96 |       24 |     24 |    96 |  N |  2 |   12 |     no |    no |       8294400 | 83711596953600
+   M_7  |   96 |       30 |      6 |    24 |  Y |  6 |   12 |     no |    no |      33177600 | 334846387814400
+   M_8  |   96 |       32 |     16 |    64 |  N |  4 |   12 |     no |    no |      12441600 | 125567395430400
+   M_9  |   96 |       36 |     12 |    48 |  N |  2 |   12 |     no |    no |      16588800 | 167423193907200
+   M_10 |   96 |       40 |      4 |    16 |  Y |  4 |   12 |     no |    no |      49766400 | 502269581721600
+   M_11 |   96 |       44 |      8 |    32 |  N |  2 |   12 |     no |    no |      24883200 | 251134790860800
+   M_12 |   96 |       44 |      8 |    32 |  N |  2 |   12 |     no |    no |      24883200 | 251134790860800
+   M_13 |   96 |       44 |      8 |    32 |  Y |  8 |   12 |     no |    no |      24883200 | 251134790860800
+   M_14 |   96 |       48 |      8 |    32 |  N |  2 |   12 |     no |    no |      24883200 | 251134790860800
+   M_15 |   96 |       60 |     12 |    48 |  N |  2 |   12 |     no |    no |      16588800 | 167423193907200
+   M_16 |   96 |       96 |     48 |   192 |  N |  2 |   11 |    YES |    no |       4147200 | 41855798476800
+   M_17 |   97 |       30 |      6 |    24 |  N |  1 |   12 |     no |    no |      33523200 | 334846387814400
+   M_18 |   97 |       34 |      2 |     8 |  Y |  2 |   12 |     no |    no |     100569600 | 1004539163443200
+   M_19 |   97 |       34 |      1 |     4 |  Y |  1 |   12 |     no |    no |     201139200 | 2009078326886400
+   M_20 |   97 |       42 |      4 |    16 |  Y |  4 |   12 |     no |    no |      50284800 | 502269581721600
+   M_21 |   97 |       60 |     10 |    40 |  N |  1 |   12 |     no |    no |      20113920 | 200907832688640
+   M_22 |   98 |       26 |      6 |    24 |  Y |  6 |   12 |     no |    no |      33868800 | 334846387814400
+   M_23 |   98 |       34 |     16 |    64 |  N |  2 |   12 |     no |    no |      12700800 | 125567395430400
+   M_24 |   98 |       44 |      6 |    24 |  Y |  6 |   12 |     no |    no |      33868800 | 334846387814400
+   M_25 |   98 |       98 |     24 |    96 |  N |  4 |   11 |    YES |    no |       8467200 | 83711596953600
+   M_26 |  100 |       36 |     12 |    48 |  N |  2 |   12 |     no |    no |      17280000 | 167423193907200
+   M_27 |  100 |       36 |     96 |   384 |  N |  1 |   12 |     no |    no |       2160000 | 20927899238400
+   M_28 |  100 |       60 |    120 |   480 |  N |  1 |   12 |     no |    no |       1728000 | 16742319390720
+   M_29 |  102 |       54 |     12 |    48 |  Y | 12 |   12 |     no |    no |      17625600 | 167423193907200
+   M_30 |  110 |      110 |    660 |  2640 |  N |  1 |   11 |    YES |   YES |        345600 | 3044058071040
+
+--------------------------------------------------------------------------------
+3. EXACT 2-MODE MI PAIR ORBIT REDUCTION (ALL 496 UNORDERED CLASS PAIRS)
+--------------------------------------------------------------------------------
+- Source: mi_scout.cpp (31.50s total on 4 threads; 14.81s MI enumeration)
+- Self-tests: Schreier-Sims lex-min left-coset pruning verified exact on M_30
+  (725,760 == 12!/660) and M_28 (3,991,680 == 12!/120).
+- Nonzero MI pairs: 496 / 496 (0 classes killed by 2-mode MI)
+- Grand unordered MI cosets     : 12,404,921
+- Grand ordered MI cosets       : 48,919,452
+- Grand ordered MI mon orbits   :  5,406,433
+- Grand UNORDERED MI mon orbits :  2,709,208
+- Bilinear span dim W(G_1, G_2) : 12 on ALL 2,709,208 / 2,709,208 unordered orbits!
+- Range of unordered MI orbits per class: 6,621 (M_30) to 910,180 (M_19).
+
+--------------------------------------------------------------------------------
+4. PHASE 1 COUNTEREXAMPLE PROBE, 3-MODE AUDIT & WEIGHT-7 HYPERPLANE AVOIDANCE
+--------------------------------------------------------------------------------
+- Sources: scout_3mode_and_phase1.cpp (88.18s), bench_fast_w7_and_posctrl.cpp
+- Mathematical Equivalence (Weight-7 Hyperplane Avoidance Theorem):
+  For any 3-mode MI triple (G_1, G_2, G_3) = (M_a, sigma(M_b), tau(M_c)) and
+  any diagonal scaling d in (F_5^*)^12 (x_j := d_j^{-1}, normalized x_0 = 1),
+  every weight-7 codeword w in C_3 with support T = {j_0..j_6} satisfies:
+    det(G_1 diag(d odot w) G_2^T) != 0
+      <=> sum_{m=0}^6 det((G_1)_{T\{j_m}}) det((G_2)_{T\{j_m}}) w_{j_m}^{-1} x_{j_m} != 0 (mod 5).
+  With A_7/4 in [132, 240] projective weight-7 codewords per class, these linear
+  inequations prune 4^11 = 4,194,304 scalings down to ~1,800-2,040 nodes (dynamic
+  order) or ~3,750-4,160 nodes (static GPU-ready order), killing >99.9997% of
+  triples with 0 weight-7 survivors! Any surviving x is checked on all 3,906
+  projective codewords via exact 6x6 Gaussian determinant over F_5.
+
+- Self-tests & Positive Controls (ALL PASSED):
+  * permute_minors6 sign-exactness: 20/20 random perms (18,480/18,480 minors exact)
+  * Weight-7 linear eq == direct 6x6 det: 5,000/5,000 random (w, d) exact match
+  * Positive Control #1 (k=4, n=8 elliptic [8,4,4]_5 AG code on y^2=x^3+x+1 + P_inf):
+    Weight-5 Hyperplane Avoidance recovered secret D_0 (18 valid scalings / 45 w5_surv),
+    witness d=[1,1,1,2,4,2,3,3] -> 0/389,376 zero divisors, comm=YES, assoc=YES (F_{5^4}/F_5)!
+  * Positive Control #2: Stack-only Weight-7 solver recovered planted solutions on 31/31 classes!
+
+- Stratified 3-Mode + Weight-7 Probe (scout_3mode_and_phase1.cpp, 600 orbits, 4 threads):
+  Class | Ord MI Cosets | Ord Orbits | 3-Mode Killed | Triples/Orb (min/mean/max) | W7 Nodes/Tri | W7 Surv | DivAlgs | Wall(4t) ms/orb
+  ------+---------------+------------+---------------+----------------------------+--------------+---------+---------+----------------
+  M_30  |     3,825,878 |      6,634 |       0 / 100 |   580 / 2374.04 / 13234    |     1796.25  |       1 |       0 |   126.30 ms
+  M_28  |     2,317,776 |     19,955 |       0 / 100 |   356 / 1208.96 / 11689    |     1890.91  |       0 |       0 |    55.45 ms
+  M_16  |     3,599,582 |     78,791 |       0 / 100 |   537 / 2846.41 / 12598    |     1970.94  |       1 |       0 |   129.35 ms
+  M_0   |     1,097,310 |     93,504 |       0 / 100 |   115 /  385.29 /  1559    |     2041.47  |       0 |       0 |    14.33 ms
+  M_5   |       782,395 |    131,719 |       0 / 100 |    68 /  245.36 /  1125    |     1956.55  |       0 |       0 |    13.38 ms
+  M_19  |     1,009,531 |  1,009,531 |       0 / 100 |   144 /  343.05 /  1647    |     1971.90  |       0 |       0 |    15.01 ms
+  TOTAL : 740,311 triples tested -> 2 weight-7 survivors (0 full division algebras!).
+
+- GPU-Ready Stack-Only Iterative Benchmark (bench_fast_w7_and_posctrl.cpp, 4 threads):
+  * M_30 (100 orbs, 232,987 triples): 87.44 ms/orb wall (4t) | 1t: scan 24.51 ms, w7 138.35 us/triple (3,756 nodes)
+  * M_19 (200 orbs,  69,255 triples): 15.55 ms/orb wall (4t) | 1t: scan  6.58 ms, w7 160.08 us/triple (4,031 nodes)
+  * M_0  (200 orbs,  76,559 triples): 17.77 ms/orb wall (4t) | 1t: scan  7.20 ms, w7 165.46 us/triple (4,162 nodes)
+  * Combined with scout_3mode_and_phase1: 0 / 1,119,112 triples survive!
+
+- Single-Pivot-Set P_0 = {0,7,8,9,10,11} Cauchy-Binet Benchmark on 5^12 (1 thread):
+  * Full 5^12 proj CB build (61,035,156 vecs): 255-263 ms/orbit (1t)
+  * |I_proj(G_1, G_2)| = 46,609,410 - 46,625,690 / 61,035,156 (76.36%-76.39%)
+  * Row candidate tails (wt>=5 on F_0): 8,400 or 9,420 per row
+  * Compatible (row 0, row 1) pairs: 13,243,623 - 16,626,377 (747-855 ms/orbit 1t
+    just to form depth-1 pairs -> ~10-30 s/orbit 1t full search -> ~1-3 CPU-years!)
+
+--------------------------------------------------------------------------------
+5. STAGE 2 FULL EXHAUSTION PROJECTION (CPU & COLAB CUDA GPU)
+--------------------------------------------------------------------------------
+- Estimated ordered (pair_orbit, tau) 3-mode triples across all 31 classes: ~2.4B-3.8B
+- Modulo S_3 mode symmetry (a <= b <= c, ~6x exact reduction): ~400M-650M triples!
+- 18-thread Apple M5 Max CPU (Method A: 3-mode + Weight-7 Hyperplane Avoidance):
+  * As-is stack/dynamic C++ (~140-160 us/triple 1t): ~1.0-1.5 hours + ~10 min scan
+  * Optimized (fast low-weight ordering + NEON SIMD, ~40-60 us/triple 1t): ~20-35 min!
+- Single Colab CUDA GPU (T4 / L4 / A100):
+  * Zero-heap iterative 12-byte stack kernel (~150K int32 ops/triple): ~3-8 minutes!
+- Files in target_a_f5_6/cpp/:
+  * enum_12_6_6.cpp, classify_12_6_6.cpp, mi_scout.cpp, scout_3mode_and_phase1.cpp,
+    bench_fast_w7_and_posctrl.cpp, stage2_exhaust_f5.cpp
+  * classes.json, classes_31.txt, summary_classify.txt, s3_exact_triple_counts.txt,
+    stratified_100_orbits.txt, bench_100_checksums.txt, verify_a_full.json/.log,
+    verify_b_full.json/.log, dual_verification_certificate.json, summary.txt
+
+--------------------------------------------------------------------------------
+6. STAGE 2 COMPLETE — 100% DUAL-VERIFIED FULL ASYMMETRIC THEOREM
+--------------------------------------------------------------------------------
+THEOREM (PROVEN & 100% LOCALLY DUAL-VERIFIED):
+  R_{F_5}(D) >= 13 for EVERY 6-dimensional division algebra D / F_5.
+  In particular, R_{F_5}(F_{5^6}) = 13 EXACT (closing [12, 13] -> 13).
+
+Two completely independent exact-integer zero-float verifiers (zero shared code,
+zero shared tables/layouts/orderings/determinant algorithms; both also CUDA-ready
+in target_a_f5_6/colab_bundle/ and audited 100% by py-verify-a):
+  - Verifier A (verify_cuda_a.cu -> verify_a_full.json/.log):
+    5+3+3 projective 1.24 KB ALLOW64[31][5] + s04 precompute, 15 x uint64_t
+    ascending 6-subset bitsets, 64-orbit L1 CPU scan, top-left Gaussian det,
+    first-nonzero=1 projective 3,906-codeword fallback.
+    Full 31-class run (18 threads): 2,460,139 ms (41.00 min).
+  - Verifier B (verify_cuda_b.cu -> verify_b_full.json/.log):
+    Pure mod-5 integer incremental-sum 12-level bitmask DFS (zero ALLOW64/ADD5/
+    MUL5 LUTs), 30 x uint32_t reverse-order 6-subset bitsets, 32-orbit L1 CPU
+    scan, reverse-tiebreak ordering, bottom-right reverse Gaussian det,
+    last-nonzero=1 projective 3,906-codeword fallback.
+    Full 31-class run (18 threads): 3,999,225 ms (66.65 min).
+
+EXACT 31/31 CLASS DIGIT-FOR-DIGIT AGREEMENT (dual_verification_certificate.json):
+  - Total S_3-reduced orbit tasks (u = 0..30):          3,023,300
+  - Total S_3-reduced 3-mode MI triples:              532,333,983  (A == B == s3_exact)
+  - Total diagonal scalings ruled out (x 4^11): 2,232,770,554,232,832
+  - Total instant zero-row kills:                               0  (A == B)
+  - Total Weight-7 Hyperplane Avoidance survivors:             42  (A == B on all 31/31 u!)
+    (u=0: 19, u=1: 2, u=3: 11, u=4: 1, u=6: 4, u=7: 3, u=10: 1, u=12: 1;
+     all other 23 classes: 0; ALL 42 killed by exact 3,906-codeword det!)
+  - Total rank-12 6D division algebras over F_5:                0  (A == B)
+
+  u  | Cls  | |PAut| |   Tasks |  S3_Triples | W7_Surv (A==B) | Div | VerA_ms | VerB_ms
+  ---+------+--------+---------+-------------+----------------+-----+---------+---------
+   0 | M_30 |    660 |    6654 |     8685791 |             19 |   0 |   46217 |   68873
+   1 | M_28 |    120 |   20031 |    10634015 |              2 |   0 |   61247 |   77187
+   2 | M_27 |     96 |   18618 |     6245383 |              0 |   0 |   36623 |   46546
+   3 | M_ 2 |     48 |   47109 |    18447132 |             11 |   0 |  172310 |  139896
+   4 | M_16 |     48 |   78806 |    88543130 |              1 |   0 |  470767 |  621144
+   5 | M_ 1 |     32 |   42400 |     9839358 |              0 |   0 |   46946 |   74471
+   6 | M_ 6 |     24 |   54370 |    11200039 |              4 |   0 |   54300 |   84284
+   7 | M_25 |     24 |  151857 |   109163683 |              3 |   0 |  504858 |  779807
+   8 | M_ 8 |     16 |   65206 |     9717348 |              0 |   0 |   45421 |   73937
+   9 | M_23 |     16 |   55196 |     7129315 |              0 |   0 |   25161 |   53878
+  10 | M_ 0 |     12 |   86144 |    12845403 |              1 |   0 |   27771 |   99022
+  11 | M_ 9 |     12 |  103059 |    19220919 |              0 |   0 |   43063 |  144118
+  12 | M_15 |     12 |  139481 |    32894438 |              1 |   0 |   81225 |  250220
+  13 | M_26 |     12 |   71220 |     8195490 |              0 |   0 |   35730 |   62171
+  14 | M_29 |     12 |   99631 |    16082413 |              0 |   0 |   53674 |  120418
+  15 | M_21 |     10 |  147825 |    30439382 |              0 |   0 |   99638 |  229685
+  16 | M_ 3 |      8 |  118350 |    13837386 |              0 |   0 |   65390 |  107787
+  17 | M_ 4 |      8 |  161358 |    26301147 |              0 |   0 |  108825 |  202622
+  18 | M_11 |      8 |  122427 |    14063966 |              0 |   0 |   67200 |  110877
+  19 | M_12 |      8 |  134891 |    15068364 |              0 |   0 |   73437 |  120057
+  20 | M_13 |      8 |  101104 |     8595352 |              0 |   0 |   42086 |   69203
+  21 | M_14 |      8 |  117386 |    12181844 |              0 |   0 |   59683 |   96473
+  22 | M_ 5 |      6 |   80025 |     3859685 |              0 |   0 |   19253 |   31566
+  23 | M_ 7 |      6 |   90976 |     5230402 |              0 |   0 |   25977 |   42239
+  24 | M_17 |      6 |   90579 |     4963631 |              0 |   0 |   24903 |   40234
+  25 | M_22 |      6 |   79736 |     3881305 |              0 |   0 |   19577 |   31375
+  26 | M_24 |      6 |  104418 |     6409031 |              0 |   0 |   32543 |   52390
+  27 | M_10 |      4 |  123185 |     5344402 |              0 |   0 |   27708 |   44510
+  28 | M_20 |      4 |  112314 |     4328862 |              0 |   0 |   22846 |   36478
+  29 | M_18 |      2 |  197918 |     4729851 |              0 |   0 |   26124 |   41823
+  30 | M_19 |      1 |  201026 |     4255516 |              0 |   0 |   24549 |   39085
+  ---+------+--------+---------+-------------+----------------+-----+---------+---------
+  ALL| 31   |        | 3023300 |   532333983 |             42 |   0 | 2460139 | 3999225
+================================================================================

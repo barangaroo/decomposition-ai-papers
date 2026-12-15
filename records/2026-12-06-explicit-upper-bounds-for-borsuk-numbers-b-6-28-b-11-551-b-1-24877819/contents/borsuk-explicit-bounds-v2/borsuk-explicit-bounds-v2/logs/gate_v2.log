@@ -1,0 +1,30 @@
+Version-2 runs, 6 December 2026 (after the referee's revision), Apple M5 Max laptop, system Python 3.9.6
+(standard library); clean-room program with Python 3.12 and mpmath 1.3.0 ($V below). Paths shortened.
+
+1. Fresh unzip of borsuk-explicit-bounds-v2.zip, then
+   python3 -B verify/verify.py           -> exit 0, "ALL CHECKS PASSED (275 s)", real 275.5 s (after the second-pass fixes) (logs/verify.log)
+
+2. Exact programs alone (certificates/illumination/):
+   python3 -B certify.py --a16                  -> density ceilings 44.395 (n=22), 22.074 (n=23) checked exactly;
+      budgets 4065 5668 7821 10631 14502 19509 26127 35001 46771 61457 80268 (stated at n=22, 23: 46789, 61475); A16*: 7846
+   python3 -B certify.py --independent --a16    -> budgets 4064 5667 7820 10625 14496 19502 26120 34994 46764 61450 80261; A16*: 7845
+   python3 -B multifold.py                      -> n=22: 49291 51409 63194 157255; n=23: 64644 67321 82218 200964
+   python3 -B multifold.py --independent        -> n=22: 49283 51400 63184 157231; n=23: 64637 67313 82208 200940
+      all 44 entries at most Table 2 of the paper; 1/p0 column reproduced
+
+3. Mutation tests (separate copy of the unzipped package; each must exit non-zero):
+   M1 stated b(14) in certify.py lowered 4067 -> 4063                   : both modes exit 1 (AssertionError)
+   M2 truncation z at n=18 changed 29180 -> 49180 (violates z <= 1-a^2)  : exit 1
+   M3 stated multifold entry s=2, n=14 lowered 4451 -> 4448             : exit 1
+   M4 density ceiling at n=22 lowered 44.395 -> 44.39 in density_checks : both modes exit 1 (AssertionError in density_checks)
+   M5 stated b(22) lowered 46789 -> 46760                               : both modes exit 1
+   M6 ROWS ceiling at n=22 changed 44.395 -> 44.396 (differs from density_checks): exit 1
+   Unmodified copy                                                       : exit 0
+
+4. Clean-room interval program, inputs at n = 14, 15, 18, 22, 23 and claimed values at n = 22, 23 changed:
+   $V -B gate/cleanroom_illumination.py multi   -> budgets 4063 5667 7819 10623 14493 19499 26117 34991 46761 61447 80257,
+      every ordinary and multifold value "OK", no "EXCEEDS"; 3 min 38 s (gate/cleanroom_illumination_multi.out)
+
+5. Version-1 comparison (not part of the claims): with the version-1 shared lens factor 103/100 and the published
+   densities and the same parameters, the budgets at n = 14, 15, 18 would be 4068, 5672, 14520 (both modes);
+   without the factor they are as in item 2.

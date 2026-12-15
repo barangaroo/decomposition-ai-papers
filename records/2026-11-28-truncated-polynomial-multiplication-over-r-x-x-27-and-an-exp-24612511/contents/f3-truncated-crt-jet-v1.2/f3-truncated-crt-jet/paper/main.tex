@@ -1,0 +1,121 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\F}{\mathbb{F}}
+
+\title{Truncated polynomial multiplication over $\F_3$:\\ $R_{\F_3}(\F_3[x]/(x^{10}))\le 27$ and an explicit family of rank $4n-13$}
+\author{Aditya Reddy Pullagurla\\ \small Independent Researcher}
+\date{28 November 2026 \quad (v1.2)}
+
+\begin{document}
+\sloppy
+\maketitle
+
+\begin{abstract}
+Let $T_n$ be the bilinear map $(A,B)\mapsto AB \bmod x^n$ on polynomials of degree less than $n$ over $\F_3$, and $R(T_n)$ its bilinear complexity (tensor rank). We give explicit decompositions showing $R(T_{10})\le 27$. The previous published bound was $31$ \cite{CO11,Wang}, and our earlier flip-graph search gave $28$ \cite{P22}. The decompositions come from one construction: split off the top $k$ coefficients, recover the low product by the Chinese remainder theorem, and compute the low coefficients and the cross term together in a small ``boundary'' bilinear map. It gives $R(T_n)\le 3n-5$ for $6\le n\le 8$, $R(T_n)\le 4n-13$ for $9\le n\le 24$ and $R(T_n)\le\lceil(9n-50)/2\rceil$ for $24\le n\le 60$, which reproduces all of our earlier search results for $6\le n\le 11$. We list explicit schemes for every $6\le n\le 60$ and check each one exhaustively with a short independent program.
+\end{abstract}
+
+\section{Results}
+
+Write $T_n=\F_3[x]/(x^n)$ and $R(T_n)$ for the least $R$ such that there are linear forms $a_r,b_r$ and vectors $c_r$ with $AB\bmod x^n=\sum_{r=1}^R a_r(A)\,b_r(B)\,c_r$ for all $A,B$. Table~\ref{tab} compares our bounds with earlier ones.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}rcccc@{}}
+\toprule
+$n$ & published \cite{Wang} & our search \cite{P22} & \textbf{this note} & lower bound \cite{Wang}\\
+\midrule
+$6$ & $14$ & $13$ & $13$ & $12$\\
+$7$ & $18$ & $16$ & $16$ & $14$\\
+$8$ & $22$ & $19$ & $19$ & $17$\\
+$9$ & $27$ & $23$ & $23$ & $19$\\
+$10$ & $31$ & $28$ & $\mathbf{27}$ & $21$\\
+$11$ & --- & $31$ & $31$ & ---\\
+$12$--$18$ & --- & --- & $35,39,43,47,51,55,59$ & ---\\
+$19$--$24$ & --- & --- & $63,67,71,75,79,83$ & ---\\
+$25$--$60$ & --- & --- & $\lceil(9n-50)/2\rceil$: $88,\dots,245$ & ---\\
+\bottomrule
+\end{tabular}
+\caption{Upper bounds for $R(T_n)$ over $\F_3$. ``Published'': Table~6 of \cite{Wang}, which lists $\F_3$ values up to $n=10$, attributed to Cenk and \"Ozbudak \cite{CO11}; for $n=9$ it also gives $26$ over $\mathbb{Z}$. Lower bounds are from the same table.}
+\label{tab}
+\end{table}
+
+\begin{theorem}\label{thm}
+Over $\F_3$, $R(T_n)\le 3n-5$ for $6\le n\le 8$, $R(T_n)\le 4n-13$ for $9\le n\le 24$, and $R(T_n)\le\lceil(9n-50)/2\rceil$ for $24\le n\le 60$. In particular $R(T_{10})\le 27$.
+\end{theorem}
+
+For $n\ge 11$ we have no published $\F_3$ value to compare with: \cite{Wang} lists none beyond $n=10$, and we could not access the further $\F_3$ values of \cite{CO11}. We therefore do not claim that the bounds for $n\ge 12$ improve the literature; we list them as explicit schemes. The slope rises with $n$ ($3$, then $4$, then $4.5$, and more beyond $n=60$), so the family is useful only in this range; constructions with complexity linear in $n$ are known asymptotically.
+
+\section{Construction}
+
+Fix $n=m+k$ with $1\le k\le m$. Write $A=A_{<m}+x^mA_{\rm hi}$ with $\deg A_{\rm hi}<k$, let $A_{\rm lo}=A_{<m}\bmod x^k$, and the same for $B$. Since $2m\ge n$,
+\begin{equation}\label{eq:split}
+AB\equiv \bigl(P\bmod x^n\bigr)+x^m\bigl(A_{\rm lo}B_{\rm hi}+A_{\rm hi}B_{\rm lo}\bmod x^k\bigr)\pmod{x^n},\qquad P=A_{<m}B_{<m}.
+\end{equation}
+$P$ has $2m-1$ coefficients. We recover it from its residues modulo pairwise coprime ``moduli'' of total degree $2m-1$:
+\begin{itemize}
+\item $x^{k_0}$ with $k_0\le k$, together with the cross term in \eqref{eq:split}. We compute both in one bilinear map $J_{k_0,k}$ in the coefficients of $(A_{\rm lo},A_{\rm hi})$ and $(B_{\rm lo},B_{\rm hi})$. Explicit decompositions have lengths $7$ for $J_{2,2}$, $11$ for $J_{2,3}$ and $13$ for $J_{3,3}$; they are the terms of our earlier certificates for $T_8,T_9,T_{11}$ that touch only these coordinates \cite{P22}.
+\item $(x-1)^e$, $(x+1)^e$ and the point at infinity to order $e$ (the top $e$ coefficients of $P$), each at cost $R(T_e)$, which is $1,3,5$ for $e=1,2,3$.
+\item The three monic irreducible quadratics over $\F_3$ (cost $3$ each), the eight monic irreducible cubics (cost $6$ each) and the eighteen monic irreducible quartics (cost $9$ each). For each of them we form the full product of the residues of $A_{<m}$ and $B_{<m}$ with $3$, $6$ or $9$ products (Karatsuba; for quartics, Karatsuba applied twice) and reduce it modulo the polynomial.
+\end{itemize}
+Every residue is a bilinear map of $(A_{<m},B_{<m})$ with the stated cost. $P$ is a linear function of the residues, and \eqref{eq:split} is linear in $P$ and the cross term, so the total cost is an upper bound for $R(T_n)$.
+
+\begin{proof}[Proof of Theorem~\ref{thm}]
+\emph{$6\le n\le 8$.} Take $k=k_0=2$, $m=n-2$, so $2m-1=2n-5$. Use $J_{2,2}$ (degree $2$, cost $7$), $x\pm1$ and $\infty$ to order $1$ (degree $3$, cost $3$), and $n-5$ quadratics (degree $2(n-5)$, cost $3(n-5)$). Total degree $2n-5$, cost $3n-5$.
+
+\emph{$9\le n\le 24$.} Take $k=3$, $m=n-3$, so $2m-1=2n-7$. The base set $J_{2,3}$, $x\pm1$, $\infty$ to order $1$ and the three quadratics has degree $2+3+6=11$ and cost $11+3+9=23=4\cdot 9-13$, which is the claimed rank for $n=9$. For $n\ge 10$ we need $2n-18$ further degrees. Each of the following adds degree at cost exactly $2$ per degree: replacing $J_{2,3}$ by $J_{3,3}$ ($+1$), raising the order at $x-1$, $x+1$ or $\infty$ from $1$ to $2$ or $3$ ($+1$ or $+2$ each, since $R(T_2)-R(T_1)=2$ and $R(T_3)-R(T_1)=4$), and adding cubics ($+3$ each at cost $6$). These supply up to $1+2+2+2+24=31$ extra degrees of either parity, enough for $2n-18\le 30$, i.e.\ $n\le 24$. The cost is $23+2(2n-18)=4n-13$.
+
+\emph{$25\le n\le 60$.} Using every piece above at its largest order ($J_{3,3}$, order $3$ at $x\pm1$ and $\infty$, all quadratics and cubics) gives $3+9+6+24=42$ degrees at cost $13+15+9+48=85$. Replacing $J_{3,3}$ by $J_{2,3}$, or lowering the order at one of $x\pm1,\infty$ by one, removes one degree and saves exactly $2$; up to $7$ degrees can be removed this way. Add $q=\lceil(2n-49)/4\rceil$ quartics ($4$ degrees and cost $9$ each), which needs $q\le18$, i.e.\ $n\le60$. The excess $s=42+4q-(2n-7)\in\{0,1,2,3\}$ is removed by lowering, so the cost is $85+9q-2s=1+2(2n-7)+q=4n-13+\lceil(2n-49)/4\rceil=\lceil(9n-50)/2\rceil$.
+\end{proof}
+
+\begin{remark}
+The slope changes from $3$ to $4$ because $\F_3$ has only three monic irreducible quadratics, each supplying two degrees at cost $3/2$ per degree. After they are used up, every further degree costs $2$, and after the cubics and the higher orders are used up ($n>24$), quartics cost $9/4$ per degree, giving slope $9/2$.
+\end{remark}
+
+\section{Verification}
+
+For every $6\le n\le 60$ the archive contains an explicit scheme (a list of triples $(a_r,b_r,c_r)$ with entries in $\{0,1,2\}$). The program \texttt{verify.py} (Python standard library only, written independently of the generator) checks
+$\sum_r a_r[i]\,b_r[j]\,c_r[k]\equiv[i+j=k]\pmod 3$ for all $0\le i,j,k<n$, which is exactly the statement $AB\bmod x^n=\sum_r a_r(A)b_r(B)c_r$. All $55$ schemes pass. For each scheme it also checks that five corrupted copies (one changed entry in a term, or one term removed) are rejected. A separately written C++ program, which builds the family from the parameters above, agreed on all $19$ ranks for $n\le24$; it reads our internal files and is not included. The schemes for $25\le n\le60$ were produced by a second, independently written builder (\texttt{tools/build\_family.py}) that collects the products listed above and computes the vectors $c_r$ by solving a linear system over $\F_3$; it also reproduces the schemes for $9\le n\le12$.
+
+\subsection*{How to verify}
+From the root of the archive, run \texttt{python3 verify/verify.py data} (Python~3 standard library only).
+Expected output: one line per scheme, from \texttt{T06\_F3\_rank13.json} to \texttt{T60\_F3\_rank245.json}, each ending in \texttt{PASS  tamper rejected 5/5}, then \texttt{ALL PASS}. On an Apple M5 Max with Python~3.9.6 this took $48$ seconds; the output was identical to \texttt{logs/verify.log}.
+
+\section{Prior work}
+
+Cenk and \"Ozbudak gave upper bounds for multiplication modulo $x^n$ \cite{CO11} and for full products over $\F_3$ \cite{CO08}; Barbulescu et al.\ computed exact values for small $n$ \cite{BDEZ}. Wang \cite{Wang} gives lower bounds and tabulates upper bounds over $\F_2$ and $\F_3$. Flip-graph search for polynomial multiplication was introduced by Chen and Kauers \cite{CK}, following \cite{KM}. Our earlier note \cite{P22} found $R(T_n)$ bounds for $6\le n\le 11$ by flip-graph search over $\F_3$; the construction here explains those schemes and improves $n=10$. We found no published $\F_3$ upper bound below $27$ for $n=10$; the literature search covered the works cited here and was not exhaustive.
+
+\paragraph{Files.} The archive contains the paper, the $55$ schemes (\texttt{data/}), \texttt{verify/verify.py}, the scripts used to produce the schemes (\texttt{tools/}; they read our earlier certificates \cite{P22} for the boundary maps), and the log of a verification run.
+
+\paragraph{Changes in v1.1.} Extended the construction and the explicit schemes from $n\le24$ to $n\le60$ (quartic moduli). The results of v1 are unchanged.
+
+\paragraph{Changes in v1.2.} We added the sections ``How to verify'' and ``What this note does not show'' and reworded two phrases that overstated a step. The results, schemes and checker are unchanged.
+
+\paragraph{AI assistance.} The schemes, programs and a draft of this note were produced with substantial help from AI assistants, including Claude (Anthropic). The author directed the work, re-ran the verification and checked the arguments.
+
+\section{What this note does not show}
+
+\begin{itemize}
+\item All results are upper bounds. We prove no lower bound, so we do not know whether any entry of Table~\ref{tab} is optimal; for $n=10$ the gap is $21\le R(T_{10})\le 27$ (lower bound from~\cite{Wang}).
+\item The improvement at $n=10$ ($28\to27$ over our own earlier bound, $31\to27$ over the published one) is measured against Table~6 of~\cite{Wang}. We could not access the further $\F_3$ values of~\cite{CO11}, and the literature search was not exhaustive. For $n\ge11$ we make no claim of improvement.
+\item The results are over $\F_3$ only; we did not check whether the construction gives anything over other fields or over $\mathbb{Z}$.
+\item The slope grows with $n$ (Remark after Theorem~\ref{thm}), so the family is not competitive asymptotically.
+\item The second C++ check covers only $n\le24$ and is not in the archive. Correctness of every scheme rests on \texttt{verify.py}, which checks each scheme directly from the definition, not on the builders.
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{BDEZ} R.~Barbulescu, J.~Detrey, N.~Estibals, P.~Zimmermann, \emph{Finding optimal formulae for bilinear maps}, WAIFI 2012, LNCS 7369, 168--186.
+\bibitem{CO08} M.~Cenk, F.~\"Ozbudak, \emph{Efficient multiplication in $\F_{3^{\ell m}}$, $m\ge1$ and $5\le\ell\le18$}, AFRICACRYPT 2008, LNCS 5023, 406--414.
+\bibitem{CO11} M.~Cenk, F.~\"Ozbudak, \emph{Multiplication of polynomials modulo $x^n$}, Theoret.\ Comput.\ Sci.\ 412 (2011), 3451--3462.
+\bibitem{CK} S.~Chen, M.~Kauers, \emph{Flip graphs for polynomial multiplication}, arXiv:2502.06264 (2025).
+\bibitem{KM} M.~Kauers, J.~Moosbauer, \emph{Flip graphs for matrix multiplication}, ISSAC 2023, 381--388.
+\bibitem{P22} A.~R.~Pullagurla, \emph{New upper bounds for the bilinear complexity of truncated polynomial multiplication over $\F_3$}, Zenodo (2026), \url{https://doi.org/10.5281/zenodo.24561897}.
+\bibitem{Wang} C.~Wang, \emph{Automated lower bounds for bilinear complexity over finite fields}, arXiv:2603.07280v11 (2026).
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,48 @@
+# cd ../verify && python3 -I verify.py  (fresh unzip, 2026-12-13T14:49Z, arm64)
+=== T1: Exact Quantum State-Vector & 3-Mode Cancellation on Arbitrary Groups ===
+  [OK] E(F_17): y^2=x^3-x [non-cyclic, r=4]     | r= 4 | phi(r)*lambda(r) = 1/2048
+  [OK] E(F_17): y^2=x^3-x [order 2]             | r= 2 | phi(r)*lambda(r) = 1/2048
+  [OK] E(F_17): y^2=x^3-x [identity, r=1]       | r= 1 | phi(r)*lambda(r) = 1/1024
+  [OK] E(F_17): y^2=x^3+7 [order 6]             | r= 6 | phi(r)*lambda(r) = 1/4096
+  [OK] E(F_17): y^2=x^3+7 [order 9]             | r= 9 | phi(r)*lambda(r) = 3/8192
+  [OK] E(F_17): y^2=x^3+2x+2 [prime r=19]       | r=19 | phi(r)*lambda(r) = 9/16384
+  [OK] S_5 [non-abelian, 5-cycle, r=5]          | r= 5 | phi(r)*lambda(r) = 1/2048
+  [OK] S_5 [non-abelian, (0 1 2)(3 4), r=6]     | r= 6 | phi(r)*lambda(r) = 1/4096
+  [OK] Z_16 [boundary r=2^4=16 < B=32]          | r=16 | phi(r)*lambda(r) = 1/2048
+  [OK] Z_31 [boundary r=2^5-1=31 < B=32]        | r=31 | phi(r)*lambda(r) = 15/16384
+  T1 verified: 10 group cases, 477 exact assertions.
+
+=== T2: Non-Tautological Coin-Threshold Equalization, Boundaries & Primorials ===
+  [OK] r = 1..63 (n'=6, K=14336, D=229386): all 63 orders exact 1/4 -> 1 (min s(r) >= 0.9275776521 > 1/2, max G(r) <= 0.1173148578 < 1/8)
+  [OK] Boundary r = 2^1 =  2 (n'=2, K=6144, D=73734): s(r) >= 0.9502493952, exact 1/4 -> 1
+  [OK] Boundary r = 2^2 =  4 (n'=3, K=8192, D=106503): s(r) >= 0.9817022445, exact 1/4 -> 1
+  [OK] Boundary r = 2^4 = 16 (n'=5, K=12288, D=184329): s(r) >= 0.9975248773, exact 1/4 -> 1
+  [OK] Boundary r = 2^6 = 64 (n'=7, K=16384, D=278539): s(r) >= 0.9996651921, exact 1/4 -> 1
+  [OK] Primorial r =  210 (n'=9, K=20480, D=389133): s(r) >= 0.9764903279, G(r) <= 0.0374727938, exact 1/4 -> 1
+  [OK] Primorial r = 2310 (n'=13, K=28672, D=659473): s(r) >= 0.9624258050, G(r) <= 0.0360768954, exact 1/4 -> 1
+  [OK] Primorial r = 510510 (n'=20, K=43008): phi(r)/r = 3072/17017, K*x = 7.382812 >= 1, exact bounds: Bernoulli >= 0.880708, outward-256b >= 0.9993785444 (> 1/2)
+  T2 verified: 70 exact equalization instances.
+
+=== T3: Toy 3-Qubit Q(sqrt(2)) Bennett Uncomputation & d < 2 Guard Check ===
+  [OK] Confirmed unguarded d=0 leaks 4 garbage states: [(0, 0, 0), (0, 0, 1), (0, 1, 0), (0, 1, 1)]
+  T3 verified: guarded Bennett unitary (64 states) + totient scan (30 orders), 95 checks.
+
+=== T4: Polygonal Transform Non-Isometry & Parallel (2/3)^(s+1) Decay Check ===
+  [OK] Q=256: ||A_Q|0>||^2 = 1, ||A_Q|odd x>||^2 = 2731/4096 (>= 0.66674804, limit 2/3), non-isometry confirmed.
+  T4 verified: 4 exact algebraic norm checks.
+
+=== T5: Trapped Bennett Powering Simulation on Non-Abelian S_4 ===
+  [OK] S_4 identity (r=1)  : all 64 exponents x 5 out_inits (incl. non-group codes 24,29,31) exact, 22 uncontrolled queries, 0 garbage
+  [OK] S_4 2-cycle (r=2)   : all 64 exponents x 5 out_inits (incl. non-group codes 24,29,31) exact, 22 uncontrolled queries, 0 garbage
+  [OK] S_4 3-cycle (r=3)   : all 64 exponents x 5 out_inits (incl. non-group codes 24,29,31) exact, 22 uncontrolled queries, 0 garbage
+  [OK] S_4 4-cycle (r=4)   : all 64 exponents x 5 out_inits (incl. non-group codes 24,29,31) exact, 22 uncontrolled queries, 0 garbage
+  T5 verified: 1280 trapped Bennett powering runs.
+
+=== T6: Exact Abelian Exponent & Sylow p-Subgroup Generating Sets (Corollary 2) ===
+  [OK] G = Z_12 x Z_18 x Z_5 (|G|=1080): recovered exp(G)=180, P=[2, 3, 5], exact Sylow generating sets for |G_2|=8, |G_3|=27, |G_5|=5.
+  T6 verified: 20 exact group-theoretic checks.
+
+all core verification checks completed with 0 failures (total=1946: T1=477, T2=70, T3=95, T4=4, T5=1280, T6=20)
+real 1.29
+user 1.27
+sys 0.00

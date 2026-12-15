@@ -1,0 +1,42 @@
+Thu Dec  3 05:49:38 +07 2026
+==============================================================================
+AUDIT 1: Exact Rational Constants & 24 Step-2 Identities (Theorem I)
+==============================================================================
+  [PASS] Exact rational budget at eps = 1/20, eta = 1/4, r = 3/20:
+         Step 1a: eps/(1-eps) = 1/19 < 1/4
+         Step 1b: eps/(r-eps) + eps/(1-eps) = 21/38 < 1
+         Step 2:  (11/2)*r = 33/40 = 0.8250 < 1 (coercivity 7/40 = 0.1750)
+         Step 3:  tau = 1/36, contraction = 54/121 = 0.446281 < 1/2 < 1
+  [PASS] All 24 symmetric pairwise identities verified to 1e-12 on 2000 random tuples.
+
+==============================================================================
+AUDIT 2: Theorem I (Near-Cube Asymmetric c(K) <= 7, eps = 1/20, eta = 1/4)
+==============================================================================
+  [PASS] Unit cube [-1,1]^3 sharpness baseline: weighted_12_edge_merge = -0.00e+00 (c = 8)
+  [PASS] 1-shaved cube (eps=0.01, V=10, c=7)        | V= 10 F=  7 | 7-dir margin = 0.25000 (res=2)
+  [PASS] Shallow 1e-3 bevel on 1 edge (V=10)        | V= 10 F=  7 | 7-dir margin = 0.00050 (res=2)
+  [PASS] Rotated (0.015) + shallow bevel (V=10)     | V= 10 F=  7 | 7-dir margin = 0.00050 (res=2)
+  [PASS] 12-edge shallow chamfered cube (V=32)      | V= 32 F= 18 | 7-dir margin = 0.00100 (res=4)
+  [PASS] 2-bevel + 3-bevel near-cube (V=11)         | V= 11 F=  9 | 7-dir margin = 0.00100 (res=3)
+  [PASS] Twisted cube (alpha=0.02, V=8, F=10)       | V=  8 F= 10 | 7-dir margin = 0.00990 (res=2)
+  [PASS] Pyramid-roof cube (h=0.02, V=9)            | V=  9 F=  9 | 7-dir margin = 0.00980 (res=2)
+  [PASS] Asymmetric L_30 smooth near-cube (V>60)    | V= 84 F=164 | 7-dir margin = 0.06649 (res=2)
+  [PASS] Random asymmetric near-cube suite: 281/281 non-parallelepipeds passed (0 failures), min 7-dir margin = 0.00003 > 0
+
+==============================================================================
+AUDIT 3: Theorem II (Difference-Body Stability: 39/40 Q subset S subset Q)
+==============================================================================
+  [PASS] 100/100 shifted asymmetric bodies: 39/40 Q subset S subset Q => 19/20 Q subset K+t subset Q & 7-illum OK.
+
+==============================================================================
+AUDIT 4: Theorem III (High Mean-Width John Rigidity, I_S > 3/2 - 10^{-12})
+==============================================================================
+  [PASS] Exact rational chain: delta_0 = 10^-12 < M_0^3/800 = 1.111245e-12
+         M_0 = 1/1040 < 1/72 (clusters disjoint), 9*M_0 = 9/1040 < 1 (Gram invertible), 26*M_0 = 1/40 = 1/40!
+  [PASS] Live near-cube John audit (10^-5 shaved cube): M = 2.887e-06 < 1/1040, min h_S(sigma) = 2.99999500 >= 3 - 26M, 7-dir margin = 0.2500
+
+ALL AUDITS PASSED.
+real 4.30
+user 4.18
+sys 2.33
+EXIT 0

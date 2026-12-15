@@ -1,0 +1,13 @@
+[CLEANROOM PASS] Suite 1: Theorem 3 Examples 1, 2, 3 (exact Q(sqrt2), 0 zero terms, all prose claims matched)
+[CLEANROOM PASS] Suite 2 (scrambled_strassen_2x2x2_R7): [2, 3, 5, 7, 17, 23, 317] -> Z exact
+[CLEANROOM PASS] Suite 2 (scrambled_perminov_3x4x6_R54): [2, 3, 5, 7] -> Z exact
+[CLEANROOM PASS] Suite 3: AE_GF5 {2,3,7,17,29,31,71,97,349} -> {2,3,7,29,31,97}, all 6 obstructions match prose
+  [OK] cal_3x3x3_R23_Q (shift=1, p=2): factors=10, total_vp=-11
+Traceback (most recent call last):
+  File "<archive>/verify/cleanroom_verify_msy.py", line 590, in <module>
+    verify_all(bundle, verbose=True)
+  File "<archive>/verify/cleanroom_verify_msy.py", line 513, in verify_all
+    if not source_present(entry["source_file"]):
+  File "<archive>/verify/cleanroom_verify_msy.py", line 46, in source_present
+    assert got == sha, f"SHA-256 mismatch for {rel}"
+AssertionError: SHA-256 mismatch for schemes/2x4x5_tensor.mpl

@@ -1,0 +1,61 @@
+[clean] Removing /private/tmp/claude-501/s/523883421031/scratchpad/c15b/circles15-lean/lean/build
+[1/6] Static hygiene check on Circles15/*.lean (comments stripped) ...
+  OK: 25 Lean files scanned, 0 forbidden tokens.
+[2/6] Literal statement match vs FormalConjectures/Wikipedia/SquarePacking.lean ...
+MATCH Circle: def Circle (r : ℝ≥0) : Set ℝ² := {p : ℝ² | p 0 ^ 2 + p 1 ^ 2 < (r : ℝ) ^ 2}
+MATCH UnitCircle: def UnitCircle : Set ℝ² := Circle 1
+MATCH Packing: structure Packing (n : ℕ) (s : Set ℝ²) (S : Set ℝ²) where embeddings : Fin n → (ℝ² ≃ᵢ ℝ²) disjoint : Pairwise fun i j => Disjoint (embeddings i '' s) (embeddings j '' s) inside : ∀ i : Fin n, embeddings i '' s ⊆ S
+MATCH fifteen_circle_packing_in_circle_bound: theorem fifteen_circle_packing_in_circle_bound : Nonempty (Packing 15 UnitCircle (Circle (1 + NNReal.sqrt (6 + 2 / NNReal.sqrt 5 + 4 * NNReal.sqrt (1 + 2 / NNReal.sqrt 5)))))
+MATCH least_fifteen_circle_packing_in_circle: theorem least_fifteen_circle_packing_in_circle : IsLeast {r : ℝ≥0 | Nonempty (Packing 15 UnitCircle (Circle r))} least_fifteen_circle_packing_in_circle.answer
+PASS: All 5 definitions/theorems match FormalConjectures/Wikipedia/SquarePacking.lean verbatim.
+[3/6] Compiling core mathematical modules ...
+  -> Circles15/Defs
+  -> Circles15/AcosBounds
+  -> Circles15/UpperBound
+  -> Circles15/Reduction
+  -> Circles15/LocalAnalytic
+  -> Circles15/TreeChecker
+  -> Circles15/Compositions
+[4/6] Compiling 16 certificate shards (CertShard00..15) in parallel ...
+  -> OK CertShard03
+  -> OK CertShard02
+  -> OK CertShard01
+  -> OK CertShard11
+  -> OK CertShard14
+  -> OK CertShard13
+  -> OK CertShard12
+  -> OK CertShard15
+  -> OK CertShard08
+  -> OK CertShard10
+  -> OK CertShard09
+  -> OK CertShard07
+  -> OK CertShard06
+  -> OK CertShard04
+  -> OK CertShard05
+  -> OK CertShard00
+[5/6] Compiling AllComps and Main ...
+[6/6] Auditing axioms and literal statement match (VerifyAxioms.lean) ...
+'SquarePacking.fifteen_circle_packing_in_circle_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePacking.least_fifteen_circle_packing_in_circle' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS: Both theorems verified using ONLY standard Lean axioms: ['Classical.choice', 'Quot.sound', 'propext']
+real 141.89
+user 586.77
+sys 100.20
+build_exit=0
+ZERO-FLOAT C99 VERIFICATION SUCCEEDED!
+  Compositions verified: (5,10)=111, (6,9)=185, (7,8)=1519 (total=1815)
+  Total leaves: 23200 (cycle=22555, pair=85, sym=482, analytic=78)
+  Minimum cycle margin across ALL leaves (floored): >= 0.000101177 rad
+[1/3] Symbolic Upper Bound (SymPy): 15 norms & 105 pairs VERIFIED (20 tangencies, min non-contact d^2-4 = 1.527864) in 8.19s
+[2/3] Lemma 5 Analytic Bounds (mpmath.iv): VERIFIED! max(-psi'') <= 4.424166 < 4.5 (K_psi <= 9/4), min_eig(Hess Theta) >= -0.491089 > -0.50 (K_th <= 1/4) in 0.35s
+[3/3] Clean-Room Certificate Replay (mpmath.iv, 40-digit): ALL 1815 comps, 23200 leaves VERIFIED! min_margin >= 0.000101177 rad in 1.17s
+ALL CLEAN-ROOM CHECKS PASSED!
+[INDEP 1/4] Exact SymPy Upper Bound: PASS (5 inner, 10 outer, 20 exact contacts, min slack d^2-4=1.527864, 10.66s)
+[INDEP 2/4] Lemmas 1..5 & 50-digit mpmath.iv Cert Replay: PASS (1815 comps, 23200 leaves: cycle=22555 pair=85 sym=482 anal=78, min_margin>=0.000101177 rad, 0.71s)
+[INDEP 3/4] Independent Verifier Mutation Tests: PASS (6/6 rejected)
+[INDEP 4/4] ALL INDEPENDENT CLEAN-ROOM VERIFICATION CHECKS PASSED!
+Wrote 16 shard files to /private/tmp/claude-501/s/523883421031/scratchpad/c15b/regen/lean/Circles15/CertShard00.lean .. CertShard15.lean!
+shard_diff_done
+FINISHED
+
+Replay was run on the exact uploaded zip (md5 c97b3daadf6d8efa5a6bcd01bab3d076), Lean v4.33.1, formal-conjectures b1ab51f, Mathlib 0df444a3.

@@ -1,0 +1,747 @@
+diff -ruN -x .lake -x .git a/FlatDurer/Analysis/Core.lean b/FlatDurer/Analysis/Core.lean
+--- a/FlatDurer/Analysis/Core.lean	2026-11-28 10:43:08
++++ b/FlatDurer/Analysis/Core.lean	2026-11-28 11:57:39
+@@ -26,10 +26,10 @@
+   · obtain ⟨a, b, c⟩ := tmem_corners g
+     rw [hQ g hg _ a, hQ g hg _ b, hQ g hg _ c, insideTri_motion hρ₀]; exact h2
+ 
+-theorem core_overlap_pos (hp : HParams) {t : ℝ} (ht0 : 0 < t) (ht : t ≤ (1 / 2) ^ 65536)
++theorem core_overlap_pos (hp : HParams) {t : ℝ} (ht0 : 0 < t) (ht : t ≤ (1 / 2) ^ 1076)
+     {par : ℕ → ℕ} (hpar : IsRimForest par) {Q : ℕ × ℕ × ℕ → ℕ → ℂ} (hL : Layout hp t par Q)
+     (hpos : ∀ f ∈ templateFaces, 0 < tileOrient Q f)
+-    (hwit : (∃ x, tInterior x ∧ edgeScore par x < 0) ∨ hubWitness par) : OverlapC Q := by
++    (hwit : WitM par) : OverlapC Q := by
+   obtain ⟨F, ρ₀, τ₀, hρ₀, hQ⟩ := hL.frames ht0 ht hpar hpos
+   rcases hwit with ⟨x, hx, hq⟩ | hw
+   · obtain ⟨y, h1, h2⟩ := F.edge_overlap ht0 ht hpar hx hq
+@@ -44,9 +44,9 @@
+ 
+ /-- A layout of a cell, hinged along the non-parent edges of a rim forest with a witness, has two
+ overlapping tiles. -/
+-theorem core_overlap (hp : HParams) {t : ℝ} (ht0 : 0 < t) (ht : t ≤ (1 / 2) ^ 65536)
++theorem core_overlap (hp : HParams) {t : ℝ} (ht0 : 0 < t) (ht : t ≤ (1 / 2) ^ 1076)
+     {par : ℕ → ℕ} (hpar : IsRimForest par) {Q : ℕ × ℕ × ℕ → ℕ → ℂ} (hL : Layout hp t par Q)
+-    (hwit : (∃ x, tInterior x ∧ edgeScore par x < 0) ∨ hubWitness par) : OverlapC Q := by
++    (hwit : WitM par) : OverlapC Q := by
+   rcases hL.orient_cases ht0.le hpar with h | h | h
+   · exact h
+   · exact core_overlap_pos hp ht0 ht hpar hL h hwit
+diff -ruN -x .lake -x .git a/FlatDurer/Analysis/FirstOrder.lean b/FlatDurer/Analysis/FirstOrder.lean
+--- a/FlatDurer/Analysis/FirstOrder.lean	2026-11-28 10:43:08
++++ b/FlatDurer/Analysis/FirstOrder.lean	2026-11-28 11:57:39
+@@ -65,7 +65,7 @@
+ variable (F : Frames hp t par)
+ 
+ /-- (E): `|V_f − U_f| ≤ 2²⁰ t` on the unit disk. -/
+-theorem Frames.V_sub_U (ht0 : 0 < t) (ht : t ≤ (1 / 2) ^ 65536) {f : ℕ × ℕ × ℕ}
++theorem Frames.V_sub_U (ht0 : 0 < t) (ht : t ≤ (1 / 2) ^ 1076) {f : ℕ × ℕ × ℕ}
+     (hf : f ∈ templateFaces) {p : ℂ} (hp1 : ‖p‖ ≤ 1) : ‖F.V f p - F.U f p‖ ≤ 2 ^ 20 * t := by
+   set ρ := F.ρ f
+   set G := hp.G f
+@@ -174,7 +174,7 @@
+   push_cast; ring
+ 
+ /-- Hinge edge fields are small. -/
+-theorem Frames.hinge_B (ht0 : 0 < t) (ht : t ≤ (1 / 2) ^ 65536) {z w : ℕ}
++theorem Frames.hinge_B (ht0 : 0 < t) (ht : t ≤ (1 / 2) ^ 1076) {z w : ℕ}
+     (hzw : tIntEdgeB z w = true) (hnp : ¬ IsParentEdge par z w) {p : ℂ} (hp1 : ‖p‖ ≤ 1) :
+     ‖F.B z w p‖ ≤ 2 ^ 140 * t := by
+   have E := edgeFacts_of_int hzw
+@@ -266,7 +266,7 @@
+   omega
+ 
+ /-- (S): the subtree identity. -/
+-theorem Frames.subtree (ht0 : 0 < t) (ht : t ≤ (1 / 2) ^ 65536) (hpar : IsRimForest par)
++theorem Frames.subtree (ht0 : 0 < t) (ht : t ≤ (1 / 2) ^ 1076) (hpar : IsRimForest par)
+     {x : ℕ} (hx : tInterior x) {p : ℂ} (hp1 : ‖p‖ ≤ 1) :
+     ‖F.B x (par x) p - ((cH ^ 2 : ℝ) : ℂ) * I *
+       ∑ z ∈ Sx par x, ((kappa z : ℝ) : ℂ) * (p - Pc z)‖ ≤ 2 ^ 153 * t := by
+diff -ruN -x .lake -x .git a/FlatDurer/Analysis/Frames.lean b/FlatDurer/Analysis/Frames.lean
+--- a/FlatDurer/Analysis/Frames.lean	2026-11-28 10:43:08
++++ b/FlatDurer/Analysis/Frames.lean	2026-11-28 11:57:39
+@@ -324,7 +324,7 @@
+     exact (key f (hinge_connected par hpar f hf)).mpr h0
+ 
+ /-- Frames of a positively oriented layout. -/
+-theorem Layout.frames (hL : Layout hp t par Q) (ht0 : 0 < t) (ht : t ≤ (1 / 2) ^ 65536)
++theorem Layout.frames (hL : Layout hp t par Q) (ht0 : 0 < t) (ht : t ≤ (1 / 2) ^ 1076)
+     (hpar : IsRimForest par) (hpos : ∀ f ∈ templateFaces, 0 < tileOrient Q f) :
+     ∃ F : Frames hp t par, ∃ ρ₀ τ₀ : ℂ, ρ₀ ≠ 0 ∧
+       ∀ f ∈ templateFaces, ∀ i, tmem i f → Q f i = ρ₀ * F.X f (Pc i) + τ₀ := by
+diff -ruN -x .lake -x .git a/FlatDurer/Analysis/HubWitness.lean b/FlatDurer/Analysis/HubWitness.lean
+--- a/FlatDurer/Analysis/HubWitness.lean	2026-11-28 10:43:08
++++ b/FlatDurer/Analysis/HubWitness.lean	2026-11-28 11:57:39
+@@ -132,7 +132,7 @@
+     _ ≤ (2 + 2 ^ 11) + 2 ^ 10 := by gcongr
+     _ ≤ 2 ^ 12 := by norm_num
+ 
+-theorem Frames.spoke_bound (F : Frames hp t par) (ht0 : 0 < t) (ht : t ≤ (1 / 2) ^ 65536)
++theorem Frames.spoke_bound (F : Frames hp t par) (ht0 : 0 < t) (ht : t ≤ (1 / 2) ^ 1076)
+     (hpar : IsRimForest par) {w : ℕ} (hw : tEdgeB 3 w = true) (hne : par 3 ≠ w) :
+     ‖F.B 3 w (Pc 3) - ((cH ^ 2 : ℝ) : ℂ) * spokeC par w‖ ≤ 2 ^ 153 * t := by
+   have hw71 := (tEdgeB_lt hw).2.1
+@@ -175,7 +175,7 @@
+       _ ≤ C + l.length * C := add_le_add h1 h2
+       _ = ((l.length + 1 : ℕ) : ℝ) * C := by push_cast; ring
+ 
+-theorem Frames.hub_approx (F : Frames hp t par) (ht0 : 0 < t) (ht : t ≤ (1 / 2) ^ 65536)
++theorem Frames.hub_approx (F : Frames hp t par) (ht0 : 0 < t) (ht : t ≤ (1 / 2) ^ 1076)
+     (hpar : IsRimForest par) :
+     ‖(F.U (3, 14, 15) (Pc 3) - F.U (0, 4, 3) (Pc 3)) - ((cH ^ 2 : ℝ) : ℂ) * qc (hubD par)‖ ≤
+       2 ^ 157 * t := by
+@@ -269,19 +269,19 @@
+     ((3 : ℕ), (14 : ℕ), (15 : ℕ)) ∈ templateFaces := by
+   decide +kernel
+ 
+-theorem tpow {t : ℝ} (ht : t ≤ (1 / 2) ^ 65536) {a b : ℕ} (hab : a + b ≤ 65536) :
++theorem tpow {t : ℝ} (ht : t ≤ (1 / 2) ^ 1076) {a b : ℕ} (hab : a + b ≤ 1076) :
+     (2 : ℝ) ^ a * t ≤ (1 / 2) ^ b := by
+-  have e := two_pow_mul_half_pow a (65536 - a)
+-  rw [show a + (65536 - a) = 65536 by omega] at e
+-  calc (2 : ℝ) ^ a * t ≤ 2 ^ a * (1 / 2) ^ 65536 := by gcongr
+-    _ = (1 / 2) ^ (65536 - a) := e
++  have e := two_pow_mul_half_pow a (1076 - a)
++  rw [show a + (1076 - a) = 1076 by omega] at e
++  calc (2 : ℝ) ^ a * t ≤ 2 ^ a * (1 / 2) ^ 1076 := by gcongr
++    _ = (1 / 2) ^ (1076 - a) := e
+     _ ≤ (1 / 2) ^ b := half_pow_le (by omega)
+ 
+-theorem hub_final_num {t : ℝ} (ht0 : 0 < t) (ht : t ≤ (1 / 2) ^ 65536) :
+-    2 ^ 161 * t ^ 2 < t * ((1 / 2) ^ 34272 * (1 / 2) ^ 282) := by
+-  have h1 : (2 : ℝ) ^ 161 * t ≤ (1 / 2) ^ 34555 := tpow ht (by norm_num)
+-  have h2 : (1 / 2 : ℝ) ^ 34555 < (1 / 2) ^ 34272 * (1 / 2) ^ 282 := by
+-    rw [← pow_add, show (34555 : ℕ) = 34272 + 282 + 1 by norm_num, pow_succ]
++theorem hub_final_num {t : ℝ} (ht0 : 0 < t) (ht : t ≤ (1 / 2) ^ 1076) :
++    2 ^ 161 * t ^ 2 < t * ((1 / 2) ^ 632 * (1 / 2) ^ 282) := by
++  have h1 : (2 : ℝ) ^ 161 * t ≤ (1 / 2) ^ 915 := tpow ht (by norm_num)
++  have h2 : (1 / 2 : ℝ) ^ 915 < (1 / 2) ^ 632 * (1 / 2) ^ 282 := by
++    rw [← pow_add, show (915 : ℕ) = 632 + 282 + 1 by norm_num, pow_succ]
+     exact mul_lt_of_lt_one_right (by positivity) (by norm_num)
+   have h3 := mul_lt_mul_of_pos_left (lt_of_le_of_lt h1 h2) ht0
+   calc (2 : ℝ) ^ 161 * t ^ 2 = t * (2 ^ 161 * t) := by ring
+@@ -289,13 +289,15 @@
+ 
+ set_option maxHeartbeats 4000000 in
+ /-- Hub witness. -/
+-theorem Frames.hub_overlap (F : Frames hp t par) (ht0 : 0 < t) (ht : t ≤ (1 / 2) ^ 65536)
+-    (hpar : IsRimForest par) (hw : hubWitness par) :
++theorem Frames.hub_overlap (F : Frames hp t par) (ht0 : 0 < t) (ht : t ≤ (1 / 2) ^ 1076)
++    (hpar : IsRimForest par)
++    (hw : mR ≤ ((det2 (sub2 (tP hub) (tP 14)) (hubD par) : ℚ) : ℝ) ∧
++      mR ≤ ((det2 (hubD par) (sub2 (tP 4) (tP hub)) : ℚ) : ℝ)) :
+     ∃ y, F.InTile (0, 4, 3) y ∧ F.InTile (3, 14, 15) y := by
+   have ht' : 0 ≤ t := ht0.le
+   obtain ⟨hF, hF'⟩ := hub_faces_mem
+   have happ := F.hub_approx ht0 ht hpar
+-  obtain ⟨hm1, hm2⟩ := hub_margin hw
++  obtain ⟨hm1, hm2⟩ := hw
+   rw [cdet_qc, qc_sub_tP] at hm1
+   rw [cdet_qc, qc_sub_tP] at hm2
+   simp only [hub] at hm1 hm2
+@@ -305,16 +307,10 @@
+     push_cast at h'
+     simpa only [hub] using h'
+   generalize qc (hubD par) = D at happ hm1 hm2
+-  have hmge := mEdge_ge
+-  have hm0 := mEdge_pos
+-  have hm1' : mEdge ≤ 1 := by
+-    have h1 : (1 : ℝ) ≤ kappaDen := Nat.one_le_cast.mpr kappaDen_pos
+-    have h2 : (1 : ℝ) ≤ 2 ^ 336 := one_le_pow₀ (by norm_num)
+-    have h3 : (1 : ℝ) ≤ kappaDen * 2 ^ 336 := one_le_mul_of_one_le_of_one_le h1 h2
+-    simp only [mEdge]
+-    rw [div_le_one (lt_of_lt_of_le one_pos h3)]
+-    exact h3
+-  generalize mEdge = m at hm1 hm2 hmge hm0 hm1'
++  have hmge := mR_ge
++  have hm0 := mR_pos
++  have hm1' : mR ≤ 1 := mR_le_one
++  generalize mR = m at hm1 hm2 hmge hm0 hm1'
+   have hc : cH ^ 2 = (1 / 2 : ℝ) ^ 32 := cH_sq
+   -- small numeric facts
+   have n157 : (2 : ℝ) ^ 157 * t ≤ 1 := by simpa using tpow ht (a := 157) (b := 0) (by norm_num)
+@@ -345,8 +341,8 @@
+   -- cone decomposition
+   obtain ⟨ε, hε⟩ : ∃ ε : ℝ, ε = (1 / 2) ^ 32 * m * (1 / 2) ^ 4 := ⟨_, rfl⟩
+   have hε0 : 0 < ε := by rw [hε]; positivity
+-  have hεge : (1 / 2 : ℝ) ^ 34272 ≤ ε := by
+-    rw [hε, show (34272 : ℕ) = 32 + 34236 + 4 by norm_num, pow_add, pow_add]
++  have hεge : (1 / 2 : ℝ) ^ 632 ≤ ε := by
++    rw [hε, show (632 : ℕ) = 32 + 596 + 4 by norm_num, pow_add, pow_add]
+     gcongr
+   have hε1 : ε ≤ 1 := by
+     rw [hε]
+@@ -551,7 +547,7 @@
+     have m3 : tmem 3 (3, 14, 15) := Or.inl rfl
+     have m14 : tmem 14 (3, 14, 15) := Or.inr (Or.inl rfl)
+     have m15 : tmem 15 (3, 14, 15) := Or.inr (Or.inr rfl)
+-    set L := t * ((1 / 2 : ℝ) ^ 34272 * (1 / 2) ^ 282) with hL
++    set L := t * ((1 / 2 : ℝ) ^ 632 * (1 / 2) ^ 282) with hL
+     have h4Y : 4 * ‖F.X (0, 4, 3) q - F.X (3, 14, 15) q'‖ < L := by
+       calc _ ≤ 4 * (2 ^ 159 * t ^ 2) := by gcongr
+         _ = 2 ^ 161 * t ^ 2 := by ring
+@@ -563,10 +559,10 @@
+       rw [hL, mul_assoc]; gcongr; exact hεge.trans hαge
+     have hLm : L ≤ (1 - t * ε - t * α) * cdet (Pc 14 - Pc 3) (Pc 15 - Pc 3) := by
+       have ht1 : t ≤ 1 / 2 := by nlinarith
+-      have hs : (1 / 2 : ℝ) ^ 34272 ≤ 1 := pow_le_one₀ (by norm_num) (by norm_num)
++      have hs : (1 / 2 : ℝ) ^ 632 ≤ 1 := pow_le_one₀ (by norm_num) (by norm_num)
+       have : L ≤ 1 / 2 * (1 / 2) ^ 282 := by
+         rw [hL]
+-        calc t * ((1 / 2 : ℝ) ^ 34272 * (1 / 2) ^ 282) ≤ 1 / 2 * (1 * (1 / 2) ^ 282) := by
++        calc t * ((1 / 2 : ℝ) ^ 632 * (1 / 2) ^ 282) ≤ 1 / 2 * (1 * (1 / 2) ^ 282) := by
+               gcongr
+           _ = 1 / 2 * (1 / 2) ^ 282 := by rw [one_mul]
+       calc L ≤ 1 / 2 * (1 / 2) ^ 282 := this
+diff -ruN -x .lake -x .git a/FlatDurer/Analysis/Main.lean b/FlatDurer/Analysis/Main.lean
+--- a/FlatDurer/Analysis/Main.lean	2026-11-28 10:43:08
++++ b/FlatDurer/Analysis/Main.lean	2026-11-28 11:57:39
+@@ -99,16 +99,16 @@
+ open Analysis in
+ /-- `Analysis`: the statement `cell_overlap_of_forest`. -/
+ theorem ana_cell_overlap_of_forest (k : ℕ) (hk : k < 4) {s : ℝ} (hs0 : 0 < s)
+-    (hs : s ≤ (1 / 2 : ℝ) ^ 32768) (φ : Finset E3 → E3 → E2)
++    (hs : s ≤ (1 / 2 : ℝ) ^ 538) (φ : Finset E3 → E3 → E2)
+     (hdev : IsDevelopment (cellFaces k s) φ) (par : ℕ → ℕ) (hpar : IsRimForest par)
+     (hhinge : ∀ u v, tIntEdgeB u v = true → ¬ IsParentEdge par u v → HingedCellEdge k s φ u v)
+-    (hwit : (∃ x, tInterior x ∧ edgeScore par x < 0) ∨ hubWitness par) :
++    (hwit : WitM par) :
+     Overlaps (cellFaces k s) φ := by
+   classical
+   set t := s ^ 2 with htdef
+   have ht0 : 0 < t := by positivity
+-  have ht : t ≤ (1 / 2) ^ 65536 := by
+-    rw [htdef, show (65536 : ℕ) = 32768 * 2 by norm_num, pow_mul]
++  have ht : t ≤ (1 / 2) ^ 1076 := by
++    rw [htdef, show (1076 : ℕ) = 538 * 2 by norm_num, pow_mul]
+     exact pow_le_pow_left₀ hs0.le hs 2
+   set p : ℕ → E3 := fun i => solidPoint s (cellIndex k i) with hpdef
+   let Q : ℕ × ℕ × ℕ → ℕ → ℂ := fun f i => toC (φ (cellFaceSet k s f) (p i))
+diff -ruN -x .lake -x .git a/FlatDurer/Analysis/Margins.lean b/FlatDurer/Analysis/Margins.lean
+--- a/FlatDurer/Analysis/Margins.lean	2026-11-28 10:43:08
++++ b/FlatDurer/Analysis/Margins.lean	2026-11-28 11:57:39
+@@ -223,5 +223,23 @@
+       rw [he]; simp only [det2, add2, smul2, sub2]; ring
+     rw [e]; positivity
+ 
++/-! ## Mild-squeeze fork: an explicit margin, supplied by the robust certificate -/
++
++/-- The explicit margin `2⁻⁵⁹⁶ = δR · 2⁻²⁹² · (2⁻¹¹⁵)²`. -/
++@[expose] noncomputable def mR : ℝ := (1 / 2) ^ 596
++
++theorem mR_pos : 0 < mR := by unfold mR; positivity
++
++theorem mR_ge : (1 / 2 : ℝ) ^ 596 ≤ mR := by unfold mR; exact le_refl _
++
++theorem mR_le_one : mR ≤ 1 := by
++  unfold mR; exact pow_le_one₀ (by norm_num) (by norm_num)
++
++/-- A first-order witness with margin `mR`. -/
++@[expose] def WitM (par : ℕ → ℕ) : Prop :=
++  (∃ x, tInterior x ∧ ((edgeScore par x : ℚ) : ℝ) ≤ -mR) ∨
++    (mR ≤ ((det2 (sub2 (tP hub) (tP 14)) (hubD par) : ℚ) : ℝ) ∧
++      mR ≤ ((det2 (hubD par) (sub2 (tP 4) (tP hub)) : ℚ) : ℝ))
++
+ end Analysis
+ end FlatDurer
+diff -ruN -x .lake -x .git a/FlatDurer/Analysis/Witness.lean b/FlatDurer/Analysis/Witness.lean
+--- a/FlatDurer/Analysis/Witness.lean	2026-11-28 10:43:08
++++ b/FlatDurer/Analysis/Witness.lean	2026-11-28 12:00:45
+@@ -105,7 +105,7 @@
+       (1 + flatK t (hp.G f) * normSq (hp.G f)) * cdet (v - u) (w - u) := by
+   rw [F.X_sub, F.X_sub, cdet_mul_mul, F.hρ f hf, one_mul, cdet_flat]
+ 
+-theorem Frames.rot_close (ht0 : 0 < t) (ht : t ≤ (1 / 2) ^ 65536) {f : ℕ × ℕ × ℕ}
++theorem Frames.rot_close (ht0 : 0 < t) (ht : t ≤ (1 / 2) ^ 1076) {f : ℕ × ℕ × ℕ}
+     (hf : f ∈ templateFaces) (δ : ℂ) : ‖F.ρ f * flat t (hp.G f) δ - δ‖ ≤ 2 ^ 11 * t * ‖δ‖ := by
+   have h1 := F.hρ1 f hf
+   have h2 := norm_flat_le ht0.le (hp.norm_G_le hf) δ
+@@ -115,7 +115,7 @@
+     have : ‖hp.G f‖ ^ 2 ≤ 4 := by nlinarith [norm_nonneg (hp.G f)]
+     calc _ ≤ t / 2 * 4 * ‖δ‖ := by gcongr
+       _ = 2 * t * ‖δ‖ := by ring
+-  have ht1 : t ≤ 1 / 4 := ht.trans ((half_pow_le (show 2 ≤ 65536 by norm_num)).trans (by norm_num))
++  have ht1 : t ≤ 1 / 4 := ht.trans ((half_pow_le (show 2 ≤ 1076 by norm_num)).trans (by norm_num))
+   have hd := norm_nonneg δ
+   have key : (2 : ℝ) ^ 10 + 2 ^ 11 * t + 2 ≤ 2 ^ 11 := by nlinarith
+   calc _ = ‖(F.ρ f - 1) * flat t (hp.G f) δ + (flat t (hp.G f) δ - δ)‖ := by ring_nf
+@@ -126,7 +126,7 @@
+     _ ≤ t * ‖δ‖ * 2 ^ 11 := mul_le_mul_of_nonneg_left key (by positivity)
+     _ = 2 ^ 11 * t * ‖δ‖ := by ring
+ 
+-theorem Frames.rot_le (ht0 : 0 < t) (ht : t ≤ (1 / 2) ^ 65536) {f : ℕ × ℕ × ℕ}
++theorem Frames.rot_le (ht0 : 0 < t) (ht : t ≤ (1 / 2) ^ 1076) {f : ℕ × ℕ × ℕ}
+     (hf : f ∈ templateFaces) (δ : ℂ) : ‖F.ρ f * flat t (hp.G f) δ‖ ≤ 2 * ‖δ‖ := by
+   have h := F.rot_close ht0 ht hf δ
+   have ht1 : t ≤ (1 / 2) ^ 12 := ht.trans (half_pow_le (by norm_num))
+@@ -146,8 +146,9 @@
+ 
+ set_option maxHeartbeats 2000000 in
+ /-- Edge witness. -/
+-theorem Frames.edge_overlap (F : Frames hp t par) (ht0 : 0 < t) (ht : t ≤ (1 / 2) ^ 65536)
+-    (hpar : IsRimForest par) {x : ℕ} (hx : tInterior x) (hq : edgeScore par x < 0) :
++theorem Frames.edge_overlap (F : Frames hp t par) (ht0 : 0 < t) (ht : t ≤ (1 / 2) ^ 1076)
++    (hpar : IsRimForest par) {x : ℕ} (hx : tInterior x)
++    (hq : ((edgeScore par x : ℚ) : ℝ) ≤ -mR) :
+     ∃ y, F.InTile (leftFace x (par x)) y ∧ F.InTile (leftFace (par x) x) y := by
+   set y := par x with hy
+   obtain ⟨hedge, hy71⟩ := hpar.1 x hx
+@@ -157,22 +158,15 @@
+   set R := leftFace y x
+   have ht' : 0 ≤ t := ht0.le
+   -- margins
+-  set m := mEdge
+-  have hm0 : 0 < m := mEdge_pos
+-  have hmge : (1 / 2 : ℝ) ^ 34236 ≤ m := mEdge_ge
+-  have hm1 : m ≤ 1 := by
+-    have h1 : (1 : ℝ) ≤ kappaDen := Nat.one_le_cast.mpr kappaDen_pos
+-    have h2 : (1 : ℝ) ≤ 2 ^ 336 := one_le_pow₀ (by norm_num)
+-    have h3 : (1 : ℝ) ≤ kappaDen * 2 ^ 336 := one_le_mul_of_one_le_of_one_le h1 h2
+-    simp only [m, mEdge]
+-    rw [div_le_one (lt_of_lt_of_le one_pos h3)]
+-    exact h3
+-  have hq : ((edgeScore par x : ℚ) : ℝ) ≤ -m := edgeScore_margin hq
++  have hm0 : 0 < mR := mR_pos
++  have hmge : (1 / 2 : ℝ) ^ 596 ≤ mR := mR_ge
++  have hm1 : mR ≤ 1 := mR_le_one
++  generalize mR = m at hq hm0 hmge hm1
+   rw [edgeScore_real] at hq
+   set l : ℝ := m / 2 ^ 15 with hl
+   have hl0 : 0 < l := by positivity
+   have hl1 : l ≤ 1 / 2 := by rw [hl, div_le_iff₀ (by positivity)]; linarith
+-  clear_value l m
++  clear_value l
+   set d := Pc y - Pc x
+   set p := Pc x + (l : ℂ) * d with hpdef
+   have hx71 := hx.2
+@@ -321,23 +315,23 @@
+     have hsmall : (2 ^ 155 + 2 ^ 12) * t < cH ^ 2 * ((3 / 4) * m) := by
+       rw [cH_sq]
+       have h1 : (2 ^ 155 + 2 ^ 12 : ℝ) * t ≤ 2 ^ 156 * t := by nlinarith
+-      have h2 : (2 : ℝ) ^ 156 * t ≤ (1 / 2) ^ 34300 := by
+-        calc (2 : ℝ) ^ 156 * t ≤ 2 ^ 156 * (1 / 2) ^ 65536 := by gcongr
+-          _ = (1 / 2) ^ 65380 := by
+-              rw [show 65536 = 156 + 65380 by norm_num, two_pow_mul_half_pow]
+-          _ ≤ (1 / 2) ^ 34300 := half_pow_le (by norm_num)
+-      have h3 : (1 / 2 : ℝ) ^ 34300 < (1 / 2) ^ 32 * ((3 / 4) * (1 / 2) ^ 34236) := by
+-        have e : (1 / 2 : ℝ) ^ 34300 = (1 / 2) ^ 32 * (1 / 2) ^ 34236 * (1 / 2) ^ 32 := by
++      have h2 : (2 : ℝ) ^ 156 * t ≤ (1 / 2) ^ 660 := by
++        calc (2 : ℝ) ^ 156 * t ≤ 2 ^ 156 * (1 / 2) ^ 1076 := by gcongr
++          _ = (1 / 2) ^ 920 := by
++              rw [show 1076 = 156 + 920 by norm_num, two_pow_mul_half_pow]
++          _ ≤ (1 / 2) ^ 660 := half_pow_le (by norm_num)
++      have h3 : (1 / 2 : ℝ) ^ 660 < (1 / 2) ^ 32 * ((3 / 4) * (1 / 2) ^ 596) := by
++        have e : (1 / 2 : ℝ) ^ 660 = (1 / 2) ^ 32 * (1 / 2) ^ 596 * (1 / 2) ^ 32 := by
+           rw [← pow_add, ← pow_add]
+         rw [e]
+         have hA : (0 : ℝ) < (1 / 2) ^ 32 := by positivity
+-        have hB : (0 : ℝ) < (1 / 2) ^ 34236 := by positivity
++        have hB : (0 : ℝ) < (1 / 2) ^ 596 := by positivity
+         have h5 : (1 / 2 : ℝ) ^ 32 < 3 / 4 := by norm_num
+         have h6 := mul_lt_mul_of_pos_left h5 (mul_pos hA hB)
+-        calc (1 / 2 : ℝ) ^ 32 * (1 / 2) ^ 34236 * (1 / 2) ^ 32
+-            < (1 / 2) ^ 32 * (1 / 2) ^ 34236 * (3 / 4) := h6
+-          _ = (1 / 2) ^ 32 * ((3 / 4) * (1 / 2) ^ 34236) := by ring
+-      have h4 : (1 / 2 : ℝ) ^ 32 * ((3 / 4) * (1 / 2) ^ 34236) ≤ (1 / 2) ^ 32 * ((3 / 4) * m) := by
++        calc (1 / 2 : ℝ) ^ 32 * (1 / 2) ^ 596 * (1 / 2) ^ 32
++            < (1 / 2) ^ 32 * (1 / 2) ^ 596 * (3 / 4) := h6
++          _ = (1 / 2) ^ 32 * ((3 / 4) * (1 / 2) ^ 596) := by ring
++      have h4 : (1 / 2 : ℝ) ^ 32 * ((3 / 4) * (1 / 2) ^ 596) ≤ (1 / 2) ^ 32 * ((3 / 4) * m) := by
+         gcongr
+       exact lt_of_lt_of_le (lt_of_le_of_lt (h1.trans h2) h3) h4
+     rw [e2]
+@@ -408,20 +402,20 @@
+       _ < (1 / 2) ^ 282 * 1 := mul_lt_mul_of_pos_left h18 hA
+       _ = (1 / 2) ^ 282 := mul_one _
+   have hl2 : 4 * t < 2 * l * (1 / 2) ^ 282 := by
+-    have hlb : (1 / 2 : ℝ) ^ 34251 ≤ l := by
+-      rw [hl, show (34251 : ℕ) = 34236 + 15 by norm_num, pow_add]
++    have hlb : (1 / 2 : ℝ) ^ 611 ≤ l := by
++      rw [hl, show (611 : ℕ) = 596 + 15 by norm_num, pow_add]
+       rw [le_div_iff₀ (by positivity)]
+-      calc (1 / 2 : ℝ) ^ 34236 * (1 / 2) ^ 15 * 2 ^ 15 = (1 / 2) ^ 34236 := by
++      calc (1 / 2 : ℝ) ^ 596 * (1 / 2) ^ 15 * 2 ^ 15 = (1 / 2) ^ 596 := by
+             rw [mul_assoc, ← mul_pow]; norm_num
+         _ ≤ m := hmge
+-    have e : (1 / 2 : ℝ) ^ 34533 = (1 / 2) ^ 34251 * (1 / 2) ^ 282 := by rw [← pow_add]
+-    have h5 : (1 / 2 : ℝ) ^ 34533 ≤ l * (1 / 2) ^ 282 := by
++    have e : (1 / 2 : ℝ) ^ 893 = (1 / 2) ^ 611 * (1 / 2) ^ 282 := by rw [← pow_add]
++    have h5 : (1 / 2 : ℝ) ^ 893 ≤ l * (1 / 2) ^ 282 := by
+       rw [e]; gcongr
+-    have h6 : 4 * t ≤ (1 / 2) ^ 34533 := by
+-      calc 4 * t ≤ 4 * (1 / 2) ^ 65536 := by gcongr
+-        _ = (1 / 2) ^ 65534 := by
+-            rw [show 65536 = 2 + 65534 by norm_num, ← two_pow_mul_half_pow 2 65534]; norm_num
+-        _ ≤ (1 / 2) ^ 34533 := half_pow_le (by norm_num)
++    have h6 : 4 * t ≤ (1 / 2) ^ 893 := by
++      calc 4 * t ≤ 4 * (1 / 2) ^ 1076 := by gcongr
++        _ = (1 / 2) ^ 1074 := by
++            rw [show 1076 = 2 + 1074 by norm_num, ← two_pow_mul_half_pow 2 1074]; norm_num
++        _ ≤ (1 / 2) ^ 893 := half_pow_le (by norm_num)
+     have hpos : (0 : ℝ) < l * (1 / 2) ^ 282 := by positivity
+     calc 4 * t ≤ l * (1 / 2) ^ 282 := h6.trans h5
+       _ < 2 * l * (1 / 2) ^ 282 := by linarith
+diff -ruN -x .lake -x .git a/FlatDurer/Final.lean b/FlatDurer/Final.lean
+--- a/FlatDurer/Final.lean	2026-11-28 10:43:08
++++ b/FlatDurer/Final.lean	2026-11-28 11:57:39
+@@ -7,6 +7,7 @@
+ public import FlatDurer.Forest.Main
+ public import FlatDurer.Certificate.Main
+ public import FlatDurer.Analysis.Main
++public import FlatDurer.MildMargin
+ public import FlatDurer.Geometry.Counts
+ 
+ public section
+@@ -28,23 +29,23 @@
+   fun f hf g hg hfg hu hv hu' hv' => h f hf g hg hfg hv hu hv' hu'
+ 
+ /-- A connected development of a cell overlaps, for every `0 < s ≤ 2⁻³²⁷⁶⁸`. -/
+-theorem cell_overlaps' {k : ℕ} (hk : k < 4) {s : ℝ} (hs0 : 0 < s) (hs : s ≤ (1 / 2 : ℝ) ^ 32768)
++theorem cell_overlaps' {k : ℕ} (hk : k < 4) {s : ℝ} (hs0 : 0 < s) (hs : s ≤ (1 / 2 : ℝ) ^ 538)
+     (φ : Finset E3 → E3 → E2) (hdev : IsDevelopment (cellFaces k s) φ)
+     (hcon : IsConnected (cellFaces k s) φ) : Overlaps (cellFaces k s) φ := by
+   obtain ⟨par, hpar, hcut⟩ :=
+     forest_rimForest_of_connected _ (red_facesConnected_of_isConnected k hk hs0 φ hcon)
+-  refine ana_cell_overlap_of_forest k hk hs0 hs φ hdev par hpar ?_ (cert_template_witness par hpar)
++  refine ana_cell_overlap_of_forest k hk hs0 hs φ hdev par hpar ?_ (Mild.witM_of_forest par hpar)
+   intro u v huv hnp
+   rcases hcut u v huv hnp with h | h
+   · exact h
+   · exact hingedCellEdge_symm' h
+ 
+-theorem cell_hasNoNet' {k : ℕ} (hk : k < 4) {s : ℝ} (hs0 : 0 < s) (hs : s ≤ (1 / 2 : ℝ) ^ 32768) :
++theorem cell_hasNoNet' {k : ℕ} (hk : k < 4) {s : ℝ} (hs0 : 0 < s) (hs : s ≤ (1 / 2 : ℝ) ^ 538) :
+     HasNoNet (cellFaces k s) :=
+   ⟨red_exists_connected_development_cell hs0 k hk, fun φ ⟨hdev, hcon, hno⟩ =>
+     hno (cell_overlaps' hk hs0 hs φ hdev hcon)⟩
+ 
+-theorem allFaces_hasNoNet' {s : ℝ} (hs0 : 0 < s) (hs : s ≤ (1 / 2 : ℝ) ^ 32768) :
++theorem allFaces_hasNoNet' {s : ℝ} (hs0 : 0 < s) (hs : s ≤ (1 / 2 : ℝ) ^ 538) :
+     HasNoNet (allFaces s) := by
+   refine ⟨red_exists_connected_development_all hs0, fun φ ⟨hdev, hcon, hno⟩ => ?_⟩
+   obtain ⟨k, hk, hck⟩ := red_exists_connected_cell hs0 φ hcon
+@@ -61,7 +62,7 @@
+ theorem final_fixedAxisClosed :
+     ∃ S : Finset E3, S.card = 276 ∧ (∀ p ∈ S, ∀ i, ∃ q : ℚ, p i = (q : ℝ)) ∧
+       IsTriangulatedPolytope S ∧
+-      ∀ s : ℝ, 0 < s → s ≤ (1 / 2 : ℝ) ^ 32768 →
++      ∀ s : ℝ, 0 < s → s ≤ (1 / 2 : ℝ) ^ 538 →
+         IsTriangulatedPolytope (squeezed S e₃ s) ∧ (faces (squeezed S e₃ s)).card = 548 ∧
+           HasNoNet (faces (squeezed S e₃ s)) := by
+   refine ⟨solid, red_solid_card, red_solid_rational, ?_, fun s hs0 hs =>
+@@ -78,12 +79,12 @@
+         (S.filter fun p => c ≤ inner ℝ n p).card = 71 ∧ (capFaces S n c).card = 137 ∧
+         HasNoNet (capFaces S n c) := by
+   intro δ hδ
+-  have hs0 : 0 < min δ ((1 / 2 : ℝ) ^ 32768) := lt_min hδ (by positivity)
+-  have hsδ : min δ ((1 / 2 : ℝ) ^ 32768) ≤ δ := min_le_left _ _
+-  have hs : min δ ((1 / 2 : ℝ) ^ 32768) ≤ (1 / 2 : ℝ) ^ 32768 := min_le_right _ _
+-  have hs1 : min δ ((1 / 2 : ℝ) ^ 32768) ≤ 1 :=
++  have hs0 : 0 < min δ ((1 / 2 : ℝ) ^ 538) := lt_min hδ (by positivity)
++  have hsδ : min δ ((1 / 2 : ℝ) ^ 538) ≤ δ := min_le_left _ _
++  have hs : min δ ((1 / 2 : ℝ) ^ 538) ≤ (1 / 2 : ℝ) ^ 538 := min_le_right _ _
++  have hs1 : min δ ((1 / 2 : ℝ) ^ 538) ≤ 1 :=
+     hs.trans (pow_le_one₀ (by norm_num) (by norm_num))
+-  refine ⟨squeezed solid e₃ (min δ ((1 / 2 : ℝ) ^ 32768)), capAxis, 0,
++  refine ⟨squeezed solid e₃ (min δ ((1 / 2 : ℝ) ^ 538)), capAxis, 0,
+     geom_squeezed_isTriangulatedPolytope hs0, geom_norm_capAxis, geom_squeezed_isCap hs0,
+     geom_squeezed_tilt hs0 hs1 hsδ, geom_cap_vertices_card hs0, geom_capFaces_card hs0, ?_⟩
+   rw [geom_capFaces_squeezed hs0]
+diff -ruN -x .lake -x .git a/FlatDurer/MildMargin.lean b/FlatDurer/MildMargin.lean
+--- a/FlatDurer/MildMargin.lean	1970-01-01 07:30:00
++++ b/FlatDurer/MildMargin.lean	2026-11-28 11:59:54
+@@ -0,0 +1,295 @@
++module
++
++public import FlatDurer.Certificate.RobustMain
++public import FlatDurer.Analysis.Margins
++public import FlatDurer.Analysis.KappaBounds
++
++public section
++
++/-!
++# Mild-squeeze fork: an explicit margin from the robust certificate
++
++Upstream takes the margin of a first-order witness from a common-denominator bound
++(`mEdge ≥ 2⁻³⁴²³⁶`), which forces the squeeze `s ≤ 2⁻³²⁷⁶⁸`.  The robust certificate
++(`cert_template_witness_robust`, tolerance `δR = 2⁻⁷⁴`) gives a real margin: a robust witness beats
++zero by `δR · κ_z · ‖e‖₁ ‖d_z‖₁` for at least one non-degenerate term, and
++`κ_z ≥ 2⁻²⁹²`, `‖P_i − P_j‖₁ ≥ 2⁻¹¹⁵` (checked in the kernel).  Hence the margin
++`mR = 2⁻⁵⁹⁶` (`witM_of_forest`).
++-/
++
++namespace FlatDurer
++namespace Mild
++
++open Analysis AllAxes Cert
++
++set_option exponentiation.threshold 2000
++
++/-! ## Table facts -/
++
++theorem kappa_lb_0 : ∀ i < 17, (1 / 2 : ℚ) ^ 292 ≤ kappa (i + 3) := by decide +kernel
++theorem kappa_lb_1 : ∀ i < 17, (1 / 2 : ℚ) ^ 292 ≤ kappa (i + 20) := by decide +kernel
++theorem kappa_lb_2 : ∀ i < 17, (1 / 2 : ℚ) ^ 292 ≤ kappa (i + 37) := by decide +kernel
++theorem kappa_lb_3 : ∀ i < 17, (1 / 2 : ℚ) ^ 292 ≤ kappa (i + 54) := by decide +kernel
++
++theorem kappa_lb {z : ℕ} (hz : 3 ≤ z) (hz' : z < 71) : (1 / 2 : ℚ) ^ 292 ≤ kappa z := by
++  have hk : (z - 3) / 17 < 4 := by omega
++  have hi : (z - 3) % 17 < 17 := Nat.mod_lt _ (by norm_num)
++  have e : z = (z - 3) % 17 + (17 * ((z - 3) / 17) + 3) := by omega
++  rw [e]
++  generalize (z - 3) / 17 = k at hk
++  generalize (z - 3) % 17 = i at hi
++  interval_cases k
++  · exact kappa_lb_0 i hi
++  · exact kappa_lb_1 i hi
++  · exact kappa_lb_2 i hi
++  · exact kappa_lb_3 i hi
++
++theorem l1_tbl : ∀ i < 71, ∀ j < 71, i ≠ j →
++    (2 : ℤ) ^ 53 ≤ |tX i - tX j| + |tY i - tY j| := by decide +kernel
++
++theorem l1_nonneg (a : ℚ × ℚ) : 0 ≤ l1 a := by unfold l1; positivity
++
++theorem l1_lb {i j : ℕ} (hi : i < 71) (hj : j < 71) (hne : i ≠ j) :
++    (1 / 2 : ℚ) ^ 115 ≤ l1 (sub2 (tP i) (tP j)) := by
++  rw [l1_sub]
++  have h := l1_tbl i hi j hj hne
++  have h2 : (2 : ℚ) ^ 53 ≤ ((|tX i - tX j| + |tY i - tY j| : ℤ) : ℚ) := by exact_mod_cast h
++  rw [le_div_iff₀ (by positivity)]
++  calc (1 / 2 : ℚ) ^ 115 * 2 ^ 168 = 2 ^ 53 := by norm_num
++    _ ≤ _ := h2
++
++theorem pow596 : (1 / 2 : ℚ) ^ 596 =
++    (1 / 2) ^ 74 * ((1 / 2) ^ 292 * ((1 / 2) ^ 115 * (1 / 2) ^ 115)) := by
++  rw [← pow_add, ← pow_add, ← pow_add]
++
++theorem δR_half : δR = (1 / 2 : ℚ) ^ 74 := by rw [δR_eq, div_pow, one_pow]
++
++/-! ## List sums -/
++
++theorem sum_sub_mul (l : List ℕ) (g h : ℕ → ℚ) (δ : ℚ) :
++    (l.map fun z => g z - δ * h z).sum = (l.map g).sum - δ * (l.map h).sum := by
++  induction l with
++  | nil => simp
++  | cons a l ih => simp only [List.map_cons, List.sum_cons, ih]; ring
++
++theorem sum_add_mul (l : List ℕ) (g h : ℕ → ℚ) (δ : ℚ) :
++    (l.map fun z => g z + δ * h z).sum = (l.map g).sum + δ * (l.map h).sum := by
++  induction l with
++  | nil => simp
++  | cons a l ih => simp only [List.map_cons, List.sum_cons, ih]; ring
++
++theorem sum_mul_left (l : List ℕ) (f : ℕ → ℚ) (c : ℚ) :
++    c * (l.map f).sum = (l.map fun z => c * f z).sum := by
++  induction l with
++  | nil => simp
++  | cons a l ih => simp only [List.map_cons, List.sum_cons, ← ih]; ring
++
++theorem exists_neg (l : List ℕ) (g : ℕ → ℚ) (h : (l.map g).sum < 0) : ∃ z ∈ l, g z < 0 := by
++  induction l with
++  | nil => simp at h
++  | cons a l ih =>
++    simp only [List.map_cons, List.sum_cons] at h
++    by_cases ha : g a < 0
++    · exact ⟨a, by simp, ha⟩
++    · obtain ⟨z, hz, hg⟩ := ih (by linarith)
++      exact ⟨z, List.mem_cons_of_mem _ hz, hg⟩
++
++theorem exists_pos (l : List ℕ) (g : ℕ → ℚ) (h : 0 < (l.map g).sum) : ∃ z ∈ l, 0 < g z := by
++  induction l with
++  | nil => simp at h
++  | cons a l ih =>
++    simp only [List.map_cons, List.sum_cons] at h
++    by_cases ha : 0 < g a
++    · exact ⟨a, by simp, ha⟩
++    · obtain ⟨z, hz, hg⟩ := ih (by linarith)
++      exact ⟨z, List.mem_cons_of_mem _ hz, hg⟩
++
++theorem le_sum (l : List ℕ) (h : ℕ → ℚ) (h0 : ∀ z ∈ l, 0 ≤ h z) {z : ℕ} (hz : z ∈ l) :
++    h z ≤ (l.map h).sum := by
++  induction l with
++  | nil => simp at hz
++  | cons a l ih =>
++    simp only [List.map_cons, List.sum_cons]
++    have hnn : 0 ≤ (l.map h).sum := by
++      apply List.sum_nonneg
++      intro x hx
++      obtain ⟨y, hy, rfl⟩ := List.mem_map.mp hx
++      exact h0 y (List.mem_cons_of_mem _ hy)
++    have ha : 0 ≤ h a := h0 a (by simp)
++    rcases List.mem_cons.mp hz with rfl | hz'
++    · linarith
++    · have := ih (fun y hy => h0 y (List.mem_cons_of_mem _ hy)) hz'
++      linarith
++
++/-! ## The edge margin -/
++
++theorem edge_core (l : List ℕ) {x y : ℕ} (hx : x < 71) (hy : y < 71)
++    (hmem : ∀ z ∈ l, 3 ≤ z ∧ z < 71)
++    (h : (l.map fun z => kappa z * (dot2 (sub2 (tP y) (tP x)) (sub2 (tP x) (tP z)) +
++      δR * l1 (sub2 (tP y) (tP x)) * l1 (sub2 (tP x) (tP z)))).sum < 0) :
++    (l.map fun z => kappa z * dot2 (sub2 (tP y) (tP x)) (sub2 (tP x) (tP z))).sum ≤
++      -(1 / 2 : ℚ) ^ 596 := by
++  obtain ⟨g, hg⟩ : ∃ g : ℕ → ℚ, g = fun z => kappa z * (dot2 (sub2 (tP y) (tP x))
++      (sub2 (tP x) (tP z)) + δR * l1 (sub2 (tP y) (tP x)) * l1 (sub2 (tP x) (tP z))) := ⟨_, rfl⟩
++  obtain ⟨hh, hhh⟩ : ∃ hh : ℕ → ℚ, hh = fun z => kappa z *
++      (l1 (sub2 (tP y) (tP x)) * l1 (sub2 (tP x) (tP z))) := ⟨_, rfl⟩
++  rw [← hg] at h
++  have e : (l.map fun z => kappa z * dot2 (sub2 (tP y) (tP x)) (sub2 (tP x) (tP z))) =
++      l.map fun z => g z - δR * hh z := by
++    apply List.map_congr_left
++    intro z _
++    rw [hg, hhh]; ring
++  rw [e, sum_sub_mul]
++  obtain ⟨z, hz, hgz⟩ := exists_neg l g h
++  obtain ⟨hz3, hz71⟩ := hmem z hz
++  have hk0 : 0 ≤ kappa z := (kappa_bounds hz3 hz71).1
++  have hyx : y ≠ x := by
++    rintro rfl
++    rw [hg] at hgz
++    simp [sub2, dot2, l1] at hgz
++  have hxz : x ≠ z := by
++    rintro rfl
++    rw [hg] at hgz
++    simp [sub2, dot2, l1] at hgz
++  have h1 := l1_lb hy hx hyx
++  have h2 := l1_lb hx hz71 hxz
++  have h3 := kappa_lb hz3 hz71
++  have hc : (1 / 2 : ℚ) ^ 292 * ((1 / 2) ^ 115 * (1 / 2) ^ 115) ≤ hh z := by
++    rw [hhh]
++    exact mul_le_mul h3 (mul_le_mul h1 h2 (by positivity) (l1_nonneg _)) (by positivity) hk0
++  have hnn : ∀ w ∈ l, 0 ≤ hh w := by
++    intro w hw
++    obtain ⟨a, b⟩ := hmem w hw
++    rw [hhh]
++    exact mul_nonneg (kappa_bounds a b).1 (mul_nonneg (l1_nonneg _) (l1_nonneg _))
++  have hsum := le_sum l hh hnn hz
++  have hδpos : (0 : ℚ) < (1 / 2) ^ 74 := by positivity
++  have hmul := mul_le_mul_of_nonneg_left (hc.trans hsum) hδpos.le
++  rw [pow596, δR_half]
++  linarith
++
++theorem edge_margin {par : ℕ → ℕ} (hpar : IsRimForest par) {x : ℕ} (hx : tInterior x)
++    (h : edgeScoreR δR par x < 0) : ((edgeScore par x : ℚ) : ℝ) ≤ -mR := by
++  obtain ⟨-, hy71⟩ := hpar.1 x hx
++  have hmem : ∀ z ∈ (List.range 71).filter (fun z => decide (3 ≤ z) && ancB par x z),
++      3 ≤ z ∧ z < 71 := by
++    intro z hz
++    simp only [List.mem_filter, List.mem_range, Bool.and_eq_true, decide_eq_true_eq] at hz
++    exact ⟨hz.2.1, hz.1⟩
++  unfold edgeScoreR at h
++  have key := edge_core _ hx.2 hy71 hmem h
++  have key' : edgeScore par x ≤ -(1 / 2 : ℚ) ^ 596 := by unfold edgeScore; exact key
++  have := (Rat.cast_le (K := ℝ)).mpr key'
++  push_cast at this
++  unfold mR
++  exact this
++
++/-! ## The hub margin -/
++
++theorem hub_core (l : List ℕ) (σ : ℚ) (E : ℚ × ℚ) (hE : (1 / 2 : ℚ) ^ 115 ≤ l1 E)
++    (hmem : ∀ z ∈ l, 3 ≤ z ∧ z < 71)
++    (h : 0 < (l.map fun z => kappa z * (σ * dot2 E (sub2 (tP z) (tP hub)) -
++      δR * l1 E * l1 (sub2 (tP z) (tP hub)))).sum) :
++    (1 / 2 : ℚ) ^ 596 ≤ (l.map fun z => kappa z * (σ * dot2 E (sub2 (tP z) (tP hub)))).sum := by
++  obtain ⟨g, hg⟩ : ∃ g : ℕ → ℚ, g = fun z => kappa z * (σ * dot2 E (sub2 (tP z) (tP hub)) -
++      δR * l1 E * l1 (sub2 (tP z) (tP hub))) := ⟨_, rfl⟩
++  obtain ⟨hh, hhh⟩ : ∃ hh : ℕ → ℚ, hh = fun z => kappa z *
++      (l1 E * l1 (sub2 (tP z) (tP hub))) := ⟨_, rfl⟩
++  rw [← hg] at h
++  have e : (l.map fun z => kappa z * (σ * dot2 E (sub2 (tP z) (tP hub)))) =
++      l.map fun z => g z + δR * hh z := by
++    apply List.map_congr_left
++    intro z _
++    rw [hg, hhh]; ring
++  rw [e, sum_add_mul]
++  obtain ⟨z, hz, hgz⟩ := exists_pos l g h
++  obtain ⟨hz3, hz71⟩ := hmem z hz
++  have hk0 : 0 ≤ kappa z := (kappa_bounds hz3 hz71).1
++  have hzh : z ≠ hub := by
++    intro hzz
++    rw [hg, hzz] at hgz
++    simp [sub2, dot2, l1] at hgz
++  have h2 := l1_lb hz71 (show hub < 71 by unfold hub; norm_num) hzh
++  have h3 := kappa_lb hz3 hz71
++  have hc : (1 / 2 : ℚ) ^ 292 * ((1 / 2) ^ 115 * (1 / 2) ^ 115) ≤ hh z := by
++    rw [hhh]
++    exact mul_le_mul h3 (mul_le_mul hE h2 (by positivity) (l1_nonneg _)) (by positivity) hk0
++  have hnn : ∀ w ∈ l, 0 ≤ hh w := by
++    intro w hw
++    obtain ⟨a, b⟩ := hmem w hw
++    rw [hhh]
++    exact mul_nonneg (kappa_bounds a b).1 (mul_nonneg (l1_nonneg _) (l1_nonneg _))
++  have hsum := le_sum l hh hnn hz
++  have hδpos : (0 : ℚ) < (1 / 2) ^ 74 := by positivity
++  have hmul := mul_le_mul_of_nonneg_left (hc.trans hsum) hδpos.le
++  rw [pow596, δR_half]
++  linarith
++
++theorem phi0_mom (σ : ℚ) (z : ℕ) :
++    σ * Phi 0 (J2 (mom z)) = kappa z * (σ * dot2 hubE1 (sub2 (tP z) (tP hub))) := by
++  simp only [Phi, ↓reduceIte, hubU, mom, hubE1, J2, smul2, det2, dot2, sub2]; ring
++
++theorem phi1_mom (σ : ℚ) (z : ℕ) :
++    σ * Phi 1 (J2 (mom z)) = kappa z * (-σ * dot2 hubE2 (sub2 (tP z) (tP hub))) := by
++  simp only [Phi, one_ne_zero, ↓reduceIte, hubV, mom, hubE2, J2, smul2, det2, dot2, sub2]; ring
++
++theorem phi0_eq (D : ℚ × ℚ) : det2 (sub2 (tP hub) (tP 14)) D = Phi 0 D := by
++  simp only [Phi, ↓reduceIte, hubU, smul2, det2, sub2]; ring
++
++theorem phi1_eq (D : ℚ × ℚ) : det2 D (sub2 (tP 4) (tP hub)) = Phi 1 D := by
++  simp only [Phi, one_ne_zero, ↓reduceIte, hubV]
++
++theorem hub_margin {par : ℕ → ℕ} (hpar : IsRimForest par) (h : hubWitnessR δR par) :
++    mR ≤ ((det2 (sub2 (tP hub) (tP 14)) (hubD par) : ℚ) : ℝ) ∧
++      mR ≤ ((det2 (hubD par) (sub2 (tP 4) (tP hub)) : ℚ) : ℝ) := by
++  obtain ⟨h0, h1⟩ := h
++  have hmem : ∀ z ∈ hubSel par, 3 ≤ z ∧ z < 71 := by
++    intro z hz
++    simp only [hubSel, List.mem_flatMap, List.mem_filter, List.mem_range, Bool.and_eq_true,
++      decide_eq_true_eq] at hz
++    obtain ⟨v, -, hz⟩ := hz
++    exact ⟨hz.2.1, hz.1⟩
++  have hE1 : (1 / 2 : ℚ) ^ 115 ≤ l1 hubE1 := by
++    unfold hubE1 hub; exact l1_lb (by norm_num) (by norm_num) (by norm_num)
++  have hE2 : (1 / 2 : ℚ) ^ 115 ≤ l1 hubE2 := by
++    unfold hubE2 hub; exact l1_lb (by norm_num) (by norm_num) (by norm_num)
++  have c0 := hub_core (hubSel par) (hubSign par) hubE1 hE1 hmem h0
++  have c1 := hub_core (hubSel par) (-(hubSign par)) hubE2 hE2 hmem h1
++  obtain ⟨s, hs, hsg⟩ : ∃ s : ℕ, ((s = 1 ∧ par hub ∉ hubArc) ∨ (s = 2 ∧ par hub ∈ hubArc)) ∧
++      hubSign par = (if s = 1 then 1 else -1) := by
++    by_cases hc : par hub ∈ hubArc
++    · exact ⟨2, Or.inr ⟨rfl, hc⟩, by unfold hubSign; rw [if_pos hc]; simp⟩
++    · exact ⟨1, Or.inl ⟨rfl, hc⟩, by unfold hubSign; rw [if_neg hc]; simp⟩
++  have P0 := Phi_hubD hpar 0 s hs
++  have P1 := Phi_hubD hpar 1 s hs
++  have Q0 := hubSel_sum hpar s hs (fun z => Phi 0 (J2 (mom z)))
++  have Q1 := hubSel_sum hpar s hs (fun z => Phi 1 (J2 (mom z)))
++  beta_reduce at Q0 Q1
++  rw [← Q0, ← hsg, sum_mul_left] at P0
++  rw [← Q1, ← hsg, sum_mul_left] at P1
++  have q0 : (1 / 2 : ℚ) ^ 596 ≤ det2 (sub2 (tP hub) (tP 14)) (hubD par) := by
++    rw [phi0_eq, P0]
++    have e : ((hubSel par).map fun z => hubSign par * Phi 0 (J2 (mom z))) =
++        (hubSel par).map fun z => kappa z * (hubSign par * dot2 hubE1 (sub2 (tP z) (tP hub))) := by
++      apply List.map_congr_left; intro z _; exact phi0_mom _ z
++    rw [e]; exact c0
++  have q1 : (1 / 2 : ℚ) ^ 596 ≤ det2 (hubD par) (sub2 (tP 4) (tP hub)) := by
++    rw [phi1_eq, P1]
++    have e : ((hubSel par).map fun z => hubSign par * Phi 1 (J2 (mom z))) =
++        (hubSel par).map fun z => kappa z * (-(hubSign par) * dot2 hubE2 (sub2 (tP z) (tP hub))) := by
++      apply List.map_congr_left; intro z _; exact phi1_mom _ z
++    rw [e]; exact c1
++  have r0 := (Rat.cast_le (K := ℝ)).mpr q0
++  have r1 := (Rat.cast_le (K := ℝ)).mpr q1
++  push_cast at r0 r1
++  unfold mR
++  exact ⟨r0, r1⟩
++
++/-- Every rim forest has a first-order witness with the explicit margin `mR = 2⁻⁵⁹⁶`. -/
++theorem witM_of_forest (par : ℕ → ℕ) (hpar : IsRimForest par) : WitM par := by
++  rcases cert_template_witness_robust par hpar with ⟨x, hx, h⟩ | h
++  · exact Or.inl ⟨x, hx, edge_margin hpar hx h⟩
++  · exact Or.inr (hub_margin hpar h)
++
++end Mild
++end FlatDurer

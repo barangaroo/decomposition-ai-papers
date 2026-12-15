@@ -1,0 +1,10 @@
+# cd ../verify && python3 stress.py  (fresh unzip, 2026-12-13T11:23Z, arm64)
+specht and band stress verified: 230 Ryser triples (M=4..20), 33 M=9..11 Lemma-10/Prop-13 geometry calls (17 distinct (M,r) geometries; 27 r>=1 interior checks across 14 distinct geometries), exact contractions r=0 (M=3: 12) and r=1 (M=4: 1, M=5 d=1: 1, M=5 d=2: -16), 10 M=9..11 Pauli fixtures (6 distinct path placements)
+pieri stress verified: 42 (T,x) pairs (even T=10..36, x=2..4, 0 failures; 7027 constructive proofs for even T=14..36, x=3..4; boundary failures confirmed at (4,2), (6,3), (6,4), (8,4))
+independent recomputation verified: 672 ASan+UBSan Kronecker residue pairs (1 witness/deg, n=5..15), 985 exact class-dependent Q(sqrt(D)) nonsplit-input A_n multiplicities (n=5..10), 10 analytic witnesses (n=46..55, all mod P1), oriented Band (M=9 n=46..51: 885426 hits; extra-range M=6..8 n=24,31,39,40: 63550 hits), oriented Balance (M=9 r=1..2 n=48..51: 14748 H_4<=K hits, 508028 full Young-prefix P_A hits), 18 mod-(P1,P2)-zero targets across all 10 dumps (8 in Balance degrees n=48..51; 0 violations), 43035 orientation-filtered diagonal-hook partitions (n=1..35), n=47 ordinary check (124754 parts, 0 bad)
+boundary cases verified: A_3 (0 universal), A_4 (1 universal 3D irrep, mults [1,1,1,2]), S_9 (0/30 universal) vs A_9 (7 NSC pairs universal), SC halves fail at n in [5, 7, 8, 9, 12, 13]
+mutations and -O refusal verified: 22 adversarial mutations rejected, 2 optimized invocations refused
+all stress checks completed: 22 mutations rejected, 0 failures
+real 10.20
+user 42.58
+sys 0.79

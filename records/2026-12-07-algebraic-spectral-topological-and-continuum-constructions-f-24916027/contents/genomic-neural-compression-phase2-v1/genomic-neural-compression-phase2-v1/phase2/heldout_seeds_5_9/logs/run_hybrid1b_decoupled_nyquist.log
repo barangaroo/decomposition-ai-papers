@@ -1,0 +1,18 @@
+Running Hybrid 1B (Decoupled Nyquist Delta-Basis Cure, 5 seeds) on device=mps
+  [Bit-exact check] H4DecoupledNyquistTrainer vs decoder_h4_nyquist (fg&16): max_w_diff=2.98e-08, latent_params=2137
+  [H4_Q4_DecoupledNyquistPi_s1100|s=5] L16= 13.9 L32= 10.0 L64=  4.3 L128=  1.6 L256=  2.1 | QK_pi=98.7% | cod=6928b tot=27672b | 9.3s
+  [H4_Q4_DecoupledNyquistPi_s1100|s=6] L16= 13.5 L32=  9.4 L64=  5.5 L128=  3.5 L256=  2.3 | QK_pi=94.4% | cod=6224b tot=26528b | 8.9s
+  [H4_Q4_DecoupledNyquistPi_s1100|s=7] L16= 16.6 L32=  7.2 L64=  6.1 L128=  3.9 L256=  1.6 | QK_pi=89.9% | cod=6832b tot=27472b | 8.9s
+  [H4_Q4_DecoupledNyquistPi_s1100|s=8] L16= 15.2 L32=  9.4 L64=  7.0 L128=  2.9 L256=  2.1 | QK_pi=66.0% | cod=6408b tot=26848b | 8.9s
+  [H4_Q4_DecoupledNyquistPi_s1100|s=9] L16= 13.9 L32=  8.0 L64=  5.3 L128=  4.5 L256=  2.5 | QK_pi=91.6% | cod=6568b tot=27136b | 8.9s
+  SUMMARY H4_Q4_DecoupledNyquistPi_s1100 (0/5 conv) | cod=6592b | L16=14.61±1.30% L32= 8.79±1.13% L64= 5.62±1.01% L128= 3.28±1.12% L256= 2.15±0.37% | QK_pi=88.1%
+<archive>/.venv/lib/python3.12/site-packages/scipy/stats/_axis_nan_policy.py:601: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  res = hypotest_fun_out(*samples, **kwds)
+  [H4_Q4_DecoupledNyquistPi_s2500|s=5] L16= 14.8 L32=  9.8 L64=  4.9 L128=  3.1 L256=  1.8 | QK_pi=97.9% | cod=6536b tot=27160b | 20.1s
+  [H4_Q4_DecoupledNyquistPi_s2500|s=6] L16= 18.2 L32= 10.2 L64=  7.4 L128=  3.7 L256=  2.7 | QK_pi=91.2% | cod=6208b tot=26400b | 20.1s
+  [H4_Q4_DecoupledNyquistPi_s2500|s=7] L16= 15.6 L32= 12.3 L64=  5.3 L128=  2.5 L256=  2.7 | QK_pi=98.6% | cod=6120b tot=26304b | 20.1s
+  [H4_Q4_DecoupledNyquistPi_s2500|s=8] L16= 16.2 L32=  9.4 L64=  6.6 L128=  4.1 L256=  1.8 | QK_pi=93.7% | cod=6336b tot=26816b | 20.1s
+  [H4_Q4_DecoupledNyquistPi_s2500|s=9] L16= 97.9 L32= 91.6 L64= 77.5 L128= 56.6 L256= 34.6 | QK_pi=65.2% | cod=6088b tot=26208b | 20.1s
+  SUMMARY H4_Q4_DecoupledNyquistPi_s2500 (1/5 conv) | cod=6258b | L16=32.54±36.53% L32=26.64±36.33% L64=20.35±31.99% L128=14.02±23.83% L256= 8.71±14.46% | QK_pi=89.3%
+
+Saved <archive-copy>/phase2/stream4_recursive_topo/round2_cross_pollination/hybrid1b_decoupled_nyquist_results.json in 156.8 s.

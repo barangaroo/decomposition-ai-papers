@@ -1,0 +1,79 @@
+[OK] Core self-tests PASSED (M_0..M_3 S_5, xor_perm64_bl, Cauchy-Binet 50k+full bit-exact, planted q=4 & q=5 on M_0..M_3).
+[OK] Positive Control #1 (k=3, n=6 Hexacode [6,3,4]_4): 960 RREF 3D subspaces in I(GH, GH) -> F_{4^3}
+
+================ VERIFYING CANDIDATE: Positive Control #1: F_{4^3} (k=3, n=6) (k=3, n=6) ================
+  [C1] dim=3, min_dist=4 (OK)
+  [C2] dim=3, min_dist=4 (OK)
+  [C3] dim=3, min_dist=3 (OK)
+  Exhaustive Schur check (63 x 63 pairs): failures = 0
+  Exhaustive matrix invertibility check (63 nonzero w in C3): singular = 0
+  Unital isotope: comm=YES, assoc=YES | dim(Nl,Nm,Nr,Z,Cent)=(3,3,3,3,3)
+  *** ISOTOPIC TO FIELD F_{4^3} ***
+  G1 =
+    [1, 0, 0, 1, 1, 1]
+    [0, 1, 0, 1, 2, 3]
+    [0, 0, 1, 1, 3, 2]
+  G2 =
+    [1, 0, 0, 1, 1, 1]
+    [0, 1, 0, 1, 2, 3]
+    [0, 0, 1, 1, 3, 2]
+  G3 =
+    [0, 1, 0, 0, 1, 1]
+    [0, 0, 1, 0, 2, 1]
+    [0, 0, 0, 1, 1, 2]
+================================================================================
+[OK] Positive Control #2 (k=4, n=8 Elliptic AG [8,4,4]_4): found RREF 4D subspace in I(GE, GE) -> F_{4^4}
+
+================ VERIFYING CANDIDATE: Positive Control #2: F_{4^4} (k=4, n=8) (k=4, n=8) ================
+  [C1] dim=4, min_dist=4 (OK)
+  [C2] dim=4, min_dist=4 (OK)
+  [C3] dim=4, min_dist=4 (OK)
+  Exhaustive Schur check (255 x 255 pairs): failures = 0
+  Exhaustive matrix invertibility check (255 nonzero w in C3): singular = 0
+  Unital isotope: comm=YES, assoc=YES | dim(Nl,Nm,Nr,Z,Cent)=(4,4,4,4,4)
+  *** ISOTOPIC TO FIELD F_{4^4} ***
+  G1 =
+    [1, 1, 1, 1, 1, 1, 1, 0]
+    [0, 1, 1, 2, 2, 3, 3, 0]
+    [1, 2, 3, 2, 3, 2, 3, 0]
+    [0, 1, 1, 3, 3, 2, 2, 1]
+  G2 =
+    [1, 1, 1, 1, 1, 1, 1, 0]
+    [0, 1, 1, 2, 2, 3, 3, 0]
+    [1, 2, 3, 2, 3, 2, 3, 0]
+    [0, 1, 1, 3, 3, 2, 2, 1]
+  G3 =
+    [1, 0, 0, 2, 0, 1, 0, 1]
+    [0, 1, 0, 3, 0, 3, 1, 1]
+    [0, 0, 1, 3, 0, 0, 3, 2]
+    [0, 0, 0, 0, 1, 2, 1, 1]
+================================================================================
+[OK] Loaded & audited ALL 28,318 unordered MI pair orbits (28,318/28,318 MI verified, unordered cosets=318,336, ordered MI cosets=561,272).
+[OK] Unpruned cross-check (q in {4,5}+dual vs full q in {0..5}): 20/20 orbits agree 100%.
+
+================================================================================
+EXHAUSTIVE SEARCH SUMMARY (28318 / 28318 UNORDERED MI PAIR ORBITS)
+================================================================================
+Search wall-clock time : 464.01 s (16.39 ms/orbit across 18 threads)
+Invertible proj vectors: min=244844, max=259248, mean=245661 / 349525
+Total surviving orbits : 0 / 28318
+
+Per-Pair Unordered Orbit Breakdown (Full 28,318 Orbits = 318,336 Unordered / 561,272 Ordered MI Cosets):
+  Pair      | Orbits | UnordCosets | Survivors
+  ----------+--------+-------------+----------
+  (M_0,M_0) |   3376 |       49868 |         0
+  (M_0,M_1) |   4832 |       38656 |         0
+  (M_0,M_2) |   4594 |       36752 |         0
+  (M_0,M_3) |   2714 |       21656 |         0
+  (M_1,M_1) |   2138 |       38328 |         0
+  (M_1,M_2) |   3626 |       36196 |         0
+  (M_1,M_3) |   2186 |       21860 |         0
+  (M_2,M_2) |   1959 |       34730 |         0
+  (M_2,M_3) |   2161 |       21370 |         0
+  (M_3,M_3) |    732 |       18920 |         0
+  ----------+--------+-------------+----------
+  TOTAL     |  28318 |      318336 |         0
+
+*** COMPLETE EXHAUSTION RESULT: 0 / 28,318 UNORDERED MI PAIR ORBITS SURVIVE! ***
+*** THEOREM VERIFIED: R_{F_4}(D) >= 11 FOR EVERY 5-DIMENSIONAL DIVISION ALGEBRA D / F_4! ***
+*** IN PARTICULAR: R_{F_4}(F_{4^5}) = 11 EXACT (narrowing [10, 11] -> 11)! ***

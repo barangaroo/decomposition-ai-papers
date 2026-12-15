@@ -1,0 +1,2347 @@
+{
+  "reference_env": {
+    "reference": {
+      "python_version": "3.12.13",
+      "torch_version": "2.15.0",
+      "device_family": "Apple M5 Max MPS",
+      "archive_format": "GMDL02",
+      "mps_fallback_expected": "0"
+    },
+    "observed": {
+      "python_version": "3.12.13",
+      "torch_version": "2.15.0",
+      "mps_available": true,
+      "mps_fallback_env": "0",
+      "machine": "arm64",
+      "platform": "macOS-27.2.1-arm64-arm-64bit"
+    },
+    "matches_reference_env": true,
+    "mps_fallback_disabled": true
+  },
+  "audited_standalone_decoders": {
+    "decoder_scmio_compact.py": {
+      "raw_bytes": 3812,
+      "coded_bits": 11000,
+      "dual_ast_passed": true
+    },
+    "decoder_pc_learner.py": {
+      "raw_bytes": 3287,
+      "coded_bits": 9680,
+      "dual_ast_passed": true
+    },
+    "decoder_fw_delta.py": {
+      "raw_bytes": 1607,
+      "coded_bits": 5152,
+      "dual_ast_passed": true
+    },
+    "decoder_wm_delta.py": {
+      "raw_bytes": 2847,
+      "coded_bits": 7744,
+      "dual_ast_passed": true
+    },
+    "decoder_hamiltonian_module.py": {
+      "raw_bytes": 3413,
+      "coded_bits": 8160,
+      "dual_ast_passed": true
+    }
+  },
+  "part_A_hmorph1": {
+    "A0_nyquist_cliff_B8": {
+      "H16_gram_err": 0.9999999999981538,
+      "H17_gram_err": 5.046769577798926e-07,
+      "H31_gram_err": 5.972869791824294e-07,
+      "H32_gram_err": 5.29296097007137e-07
+    },
+    "A1_deep_odd_prime_erank": {
+      "L2": {
+        "genome_bits": 1920,
+        "by_width": {
+          "H16": {
+            "drift_vs_H512": 0.0301329,
+            "out_rms": 0.0598,
+            "erank_W2": 8.6441
+          },
+          "H17": {
+            "drift_vs_H512": 0.0192833,
+            "out_rms": 0.05954,
+            "erank_W2": 8.6441
+          },
+          "H23": {
+            "drift_vs_H512": 0.0039521,
+            "out_rms": 0.05964,
+            "erank_W2": 8.6441
+          },
+          "H31": {
+            "drift_vs_H512": 0.0002468,
+            "out_rms": 0.0596,
+            "erank_W2": 8.6441
+          },
+          "H32": {
+            "drift_vs_H512": 0.0002556,
+            "out_rms": 0.05959,
+            "erank_W2": 8.6441
+          },
+          "H33": {
+            "drift_vs_H512": 0.0002159,
+            "out_rms": 0.0596,
+            "erank_W2": 8.6441
+          },
+          "H47": {
+            "drift_vs_H512": 2.1e-06,
+            "out_rms": 0.0596,
+            "erank_W2": 8.6441
+          },
+          "H64": {
+            "drift_vs_H512": 5e-07,
+            "out_rms": 0.0596,
+            "erank_W2": 8.6441
+          },
+          "H65": {
+            "drift_vs_H512": 6e-07,
+            "out_rms": 0.0596,
+            "erank_W2": 8.6441
+          },
+          "H127": {
+            "drift_vs_H512": 5e-07,
+            "out_rms": 0.0596,
+            "erank_W2": 8.6441
+          },
+          "H128": {
+            "drift_vs_H512": 5e-07,
+            "out_rms": 0.0596,
+            "erank_W2": 8.6441
+          },
+          "H129": {
+            "drift_vs_H512": 6e-07,
+            "out_rms": 0.0596,
+            "erank_W2": 8.6441
+          },
+          "H256": {
+            "drift_vs_H512": 5e-07,
+            "out_rms": 0.0596,
+            "erank_W2": 8.6441
+          },
+          "H512": {
+            "drift_vs_H512": 0.0,
+            "out_rms": 0.0596,
+            "erank_W2": 8.6441
+          }
+        },
+        "max_drift_H31_to_H512": 0.0002556,
+        "erank_at_H32": 8.6441,
+        "erank_at_H512": 8.6441,
+        "naive_unscaled_H512_rms": 20501.8828
+      },
+      "L4": {
+        "genome_bits": 3528,
+        "by_width": {
+          "H16": {
+            "drift_vs_H512": 0.0457117,
+            "out_rms": 0.05169,
+            "erank_W2": 8.5732
+          },
+          "H17": {
+            "drift_vs_H512": 0.0847082,
+            "out_rms": 0.04773,
+            "erank_W2": 8.5732
+          },
+          "H23": {
+            "drift_vs_H512": 0.0313832,
+            "out_rms": 0.05198,
+            "erank_W2": 8.5732
+          },
+          "H31": {
+            "drift_vs_H512": 0.00399,
+            "out_rms": 0.05099,
+            "erank_W2": 8.5732
+          },
+          "H32": {
+            "drift_vs_H512": 0.0047361,
+            "out_rms": 0.05082,
+            "erank_W2": 8.5732
+          },
+          "H33": {
+            "drift_vs_H512": 0.0082491,
+            "out_rms": 0.0507,
+            "erank_W2": 8.5732
+          },
+          "H47": {
+            "drift_vs_H512": 0.0003131,
+            "out_rms": 0.0509,
+            "erank_W2": 8.5732
+          },
+          "H64": {
+            "drift_vs_H512": 2.31e-05,
+            "out_rms": 0.05091,
+            "erank_W2": 8.5732
+          },
+          "H65": {
+            "drift_vs_H512": 3.9e-06,
+            "out_rms": 0.05091,
+            "erank_W2": 8.5732
+          },
+          "H127": {
+            "drift_vs_H512": 6e-07,
+            "out_rms": 0.05091,
+            "erank_W2": 8.5732
+          },
+          "H128": {
+            "drift_vs_H512": 6e-07,
+            "out_rms": 0.05091,
+            "erank_W2": 8.5732
+          },
+          "H129": {
+            "drift_vs_H512": 6e-07,
+            "out_rms": 0.05091,
+            "erank_W2": 8.5732
+          },
+          "H256": {
+            "drift_vs_H512": 7e-07,
+            "out_rms": 0.05091,
+            "erank_W2": 8.5733
+          },
+          "H512": {
+            "drift_vs_H512": 0.0,
+            "out_rms": 0.05091,
+            "erank_W2": 8.5733
+          }
+        },
+        "max_drift_H31_to_H512": 0.0082491,
+        "erank_at_H32": 8.5732,
+        "erank_at_H512": 8.5733,
+        "naive_unscaled_H512_rms": 5986450944.0
+      },
+      "L8": {
+        "genome_bits": 6664,
+        "by_width": {
+          "H16": {
+            "drift_vs_H512": 0.06269,
+            "out_rms": 0.00094,
+            "erank_W2": 8.4318
+          },
+          "H17": {
+            "drift_vs_H512": 0.0577923,
+            "out_rms": 0.00093,
+            "erank_W2": 8.4318
+          },
+          "H23": {
+            "drift_vs_H512": 0.0111186,
+            "out_rms": 0.00094,
+            "erank_W2": 8.4318
+          },
+          "H31": {
+            "drift_vs_H512": 0.0029968,
+            "out_rms": 0.00094,
+            "erank_W2": 8.4318
+          },
+          "H32": {
+            "drift_vs_H512": 0.0034806,
+            "out_rms": 0.00094,
+            "erank_W2": 8.4318
+          },
+          "H33": {
+            "drift_vs_H512": 0.0032597,
+            "out_rms": 0.00094,
+            "erank_W2": 8.4318
+          },
+          "H47": {
+            "drift_vs_H512": 0.0001251,
+            "out_rms": 0.00094,
+            "erank_W2": 8.4318
+          },
+          "H64": {
+            "drift_vs_H512": 1.3e-06,
+            "out_rms": 0.00094,
+            "erank_W2": 8.4318
+          },
+          "H65": {
+            "drift_vs_H512": 1.7e-06,
+            "out_rms": 0.00094,
+            "erank_W2": 8.4318
+          },
+          "H127": {
+            "drift_vs_H512": 1.1e-06,
+            "out_rms": 0.00094,
+            "erank_W2": 8.4319
+          },
+          "H128": {
+            "drift_vs_H512": 8e-07,
+            "out_rms": 0.00094,
+            "erank_W2": 8.4319
+          },
+          "H129": {
+            "drift_vs_H512": 1e-06,
+            "out_rms": 0.00094,
+            "erank_W2": 8.4319
+          },
+          "H256": {
+            "drift_vs_H512": 9e-07,
+            "out_rms": 0.00094,
+            "erank_W2": 8.4319
+          },
+          "H512": {
+            "drift_vs_H512": 0.0,
+            "out_rms": 0.00094,
+            "erank_W2": 8.4319
+          }
+        },
+        "max_drift_H31_to_H512": 0.0034806,
+        "erank_at_H32": 8.4318,
+        "erank_at_H512": 8.4319,
+        "naive_unscaled_H512_rms": "inf"
+      }
+    },
+    "A2_chebyshev_sobolev": {
+      "width_scaling": {
+        "train_width": 32,
+        "widths": [
+          16,
+          17,
+          23,
+          31,
+          32,
+          33,
+          47,
+          64,
+          65,
+          127,
+          129,
+          256,
+          512
+        ],
+        "primary_metric": "id_rel_l2",
+        "higher_is_better": false,
+        "metrics_by_width": {
+          "H16": {
+            "id_mse": 0.0007641,
+            "id_rel_l2": 0.02475,
+            "ood_mse": 0.0254397,
+            "ood_rel_l2": 0.128914
+          },
+          "H17": {
+            "id_mse": 0.0008692,
+            "id_rel_l2": 0.026398,
+            "ood_mse": 0.0249803,
+            "ood_rel_l2": 0.127745
+          },
+          "H23": {
+            "id_mse": 0.0006763,
+            "id_rel_l2": 0.023285,
+            "ood_mse": 0.0252414,
+            "ood_rel_l2": 0.128411
+          },
+          "H31": {
+            "id_mse": 0.0006623,
+            "id_rel_l2": 0.023043,
+            "ood_mse": 0.0251559,
+            "ood_rel_l2": 0.128193
+          },
+          "H32": {
+            "id_mse": 0.0006612,
+            "id_rel_l2": 0.023023,
+            "ood_mse": 0.0252286,
+            "ood_rel_l2": 0.128379
+          },
+          "H33": {
+            "id_mse": 0.000646,
+            "id_rel_l2": 0.022757,
+            "ood_mse": 0.0250777,
+            "ood_rel_l2": 0.127994
+          },
+          "H47": {
+            "id_mse": 0.000653,
+            "id_rel_l2": 0.022881,
+            "ood_mse": 0.0251266,
+            "ood_rel_l2": 0.128119
+          },
+          "H64": {
+            "id_mse": 0.0006542,
+            "id_rel_l2": 0.022901,
+            "ood_mse": 0.0251364,
+            "ood_rel_l2": 0.128144
+          },
+          "H65": {
+            "id_mse": 0.0006542,
+            "id_rel_l2": 0.022902,
+            "ood_mse": 0.0251372,
+            "ood_rel_l2": 0.128146
+          },
+          "H127": {
+            "id_mse": 0.0006542,
+            "id_rel_l2": 0.022902,
+            "ood_mse": 0.0251369,
+            "ood_rel_l2": 0.128145
+          },
+          "H129": {
+            "id_mse": 0.0006542,
+            "id_rel_l2": 0.022902,
+            "ood_mse": 0.025137,
+            "ood_rel_l2": 0.128145
+          },
+          "H256": {
+            "id_mse": 0.0006542,
+            "id_rel_l2": 0.022902,
+            "ood_mse": 0.0251369,
+            "ood_rel_l2": 0.128145
+          },
+          "H512": {
+            "id_mse": 0.0006542,
+            "id_rel_l2": 0.022902,
+            "ood_mse": 0.025137,
+            "ood_rel_l2": 0.128145
+          }
+        },
+        "continuum_rel_l2_drift": {
+          "H16_vs_H512": 0.017315,
+          "H17_vs_H512": 0.016037,
+          "H23_vs_H512": 0.002866,
+          "H31_vs_H512": 0.000555,
+          "H32_vs_H512": 0.000811,
+          "H33_vs_H512": 0.000427,
+          "H47_vs_H512": 3.7e-05,
+          "H64_vs_H512": 1e-06,
+          "H65_vs_H512": 1e-06,
+          "H127_vs_H512": 0.0,
+          "H129_vs_H512": 0.0,
+          "H256_vs_H512": 0.0
+        },
+        "empirical_quadrature_rate_alpha": 5.1242,
+        "train_width_score": 0.023023,
+        "worst_larger_width_delta": -0.000121,
+        "worst_larger_width_rel_degradation": 0.0,
+        "collapse_rel_tol": 0.1,
+        "no_collapse": true
+      },
+      "p2_accounting": {
+        "passed": true,
+        "archive_format": "GMDL02",
+        "method_name": "H_Morph_1_SCMIO_ChebSobolev",
+        "task_name": "multiscale_chebyshev_sobolev",
+        "capability_tag": "GENERATES_TRAINED_PARAMS",
+        "reference_env": {
+          "reference": {
+            "python_version": "3.12.13",
+            "torch_version": "2.15.0",
+            "device_family": "Apple M5 Max MPS",
+            "archive_format": "GMDL02",
+            "mps_fallback_expected": "0"
+          },
+          "observed": {
+            "python_version": "3.12.13",
+            "torch_version": "2.15.0",
+            "mps_available": true,
+            "mps_fallback_env": "0",
+            "machine": "arm64",
+            "platform": "macOS-27.2.1-arm64-arm-64bit"
+          },
+          "matches_reference_env": true,
+          "mps_fallback_disabled": true
+        },
+        "shared_decoder_raw_disk_bits": 30496,
+        "shared_decoder_canonical_bits": 29200,
+        "shared_decoder_zlib_bits": 11000,
+        "shared_decoder_lzma_bits": 11744,
+        "shared_decoder_code_bits": 11000,
+        "marginal_genome_raw_bits": 1072,
+        "marginal_genome_coded_bits": 1072,
+        "search_selection_bits": 0,
+        "marginal_genome_total_bits": 1072,
+        "marginal_breakdown": {
+          "precision_bits": 8,
+          "architecture_bits": 88,
+          "constants_bits": 976,
+          "lookup_table_bits": 0
+        },
+        "total_executable_additive_bits": 12072,
+        "gmdl02_archive_raw_bits": 31344,
+        "gmdl02_archive_coded_bits": 13472,
+        "total_executable_bits": 13472,
+        "uses_prng_basis": false,
+        "dual_ast_passed": true,
+        "cross_process_deterministic": true,
+        "reference_param_count": 1153,
+        "reconstructed_param_count": 1153,
+        "max_weight_abs_err": 0.0,
+        "max_forward_abs_err": 0.0,
+        "sha256_decoder": "83df52c0efec5cf83f38561955bea08e18ff76e78ad1b661d92920aba8a936ac",
+        "sha256_genome": "166ec0d76968ff31285230831e64ad2aa665565c34e150a14df958c964daef10",
+        "sha256_gmdl02_archive": "b78663d8e74792003502203e394c9dd7f24c09169d1d7b91c8bed2aad8bcc41b",
+        "compute_ledger": {
+          "train_steps": 1200,
+          "train_flops_est": 2005401600.0,
+          "search_candidates_evaluated": 1,
+          "train_wall_sec": 1.039,
+          "reconstruct_ms": 7.658,
+          "infer_ms": 0.049,
+          "adapt_steps": 0,
+          "adapt_examples": 0,
+          "adapt_flops_est": 0.0,
+          "meta_train_steps": 0,
+          "meta_train_flops_est": 0.0
+        },
+        "ast_diagnostics": {
+          "total_str_literal_chars": 16,
+          "total_numeric_literals": 63,
+          "nontrivial_float_literals": 0,
+          "max_container_payload_bits": 0,
+          "tamper_ast_passed": true
+        },
+        "errors": [],
+        "warnings": []
+      }
+    },
+    "A3_compact_2d_vision_scmio": {
+      "mnist": {
+        "Bi3_B5_4b_compact": {
+          "n_seeds": 3,
+          "genome_bits_mean": 3456.0,
+          "H32_id": {
+            "mean": 0.8906,
+            "std": 0.00161
+          },
+          "H31_id": {
+            "mean": 0.89057,
+            "std": 0.00166
+          },
+          "H127_id": {
+            "mean": 0.89057,
+            "std": 0.00171
+          },
+          "H512_id": {
+            "mean": 0.89057,
+            "std": 0.00171
+          },
+          "H512_ood": {
+            "mean": 0.72605,
+            "std": 0.00287
+          },
+          "H32_res56": {
+            "mean": 0.864,
+            "std": 0.00265
+          },
+          "H512_res56": {
+            "mean": 0.86417,
+            "std": 0.0034
+          },
+          "erank_H32_mean": 8.684,
+          "erank_H512_mean": 8.685,
+          "alpha_hat_mean": 4.268,
+          "seed0_width_scaling": {
+            "train_width": 32,
+            "widths": [
+              16,
+              17,
+              23,
+              31,
+              32,
+              33,
+              47,
+              64,
+              65,
+              127,
+              129,
+              256,
+              512
+            ],
+            "primary_metric": "id_acc",
+            "higher_is_better": true,
+            "metrics_by_width": {
+              "H16": {
+                "id_acc": 0.8901,
+                "ood_acc": 0.726,
+                "res56_acc": 0.858
+              },
+              "H17": {
+                "id_acc": 0.89,
+                "ood_acc": 0.7259,
+                "res56_acc": 0.8625
+              },
+              "H23": {
+                "id_acc": 0.8911,
+                "ood_acc": 0.72613,
+                "res56_acc": 0.862
+              },
+              "H31": {
+                "id_acc": 0.8908,
+                "ood_acc": 0.7261,
+                "res56_acc": 0.862
+              },
+              "H32": {
+                "id_acc": 0.8919,
+                "ood_acc": 0.726,
+                "res56_acc": 0.862
+              },
+              "H33": {
+                "id_acc": 0.8909,
+                "ood_acc": 0.72637,
+                "res56_acc": 0.8625
+              },
+              "H47": {
+                "id_acc": 0.8912,
+                "ood_acc": 0.72607,
+                "res56_acc": 0.8615
+              },
+              "H64": {
+                "id_acc": 0.8914,
+                "ood_acc": 0.7261,
+                "res56_acc": 0.8615
+              },
+              "H65": {
+                "id_acc": 0.8913,
+                "ood_acc": 0.72603,
+                "res56_acc": 0.8615
+              },
+              "H127": {
+                "id_acc": 0.8914,
+                "ood_acc": 0.72603,
+                "res56_acc": 0.8615
+              },
+              "H129": {
+                "id_acc": 0.8914,
+                "ood_acc": 0.72603,
+                "res56_acc": 0.8615
+              },
+              "H256": {
+                "id_acc": 0.8914,
+                "ood_acc": 0.72603,
+                "res56_acc": 0.8615
+              },
+              "H512": {
+                "id_acc": 0.8914,
+                "ood_acc": 0.72603,
+                "res56_acc": 0.8615
+              }
+            },
+            "continuum_rel_l2_drift": {
+              "H16_vs_H512": 0.057713,
+              "H17_vs_H512": 0.049718,
+              "H23_vs_H512": 0.019041,
+              "H31_vs_H512": 0.008872,
+              "H32_vs_H512": 0.00785,
+              "H33_vs_H512": 0.007232,
+              "H47_vs_H512": 0.002483,
+              "H64_vs_H512": 0.000863,
+              "H65_vs_H512": 0.00077,
+              "H127_vs_H512": 2.6e-05,
+              "H129_vs_H512": 2.4e-05,
+              "H256_vs_H512": 0.0
+            },
+            "empirical_quadrature_rate_alpha": 4.2968,
+            "train_width_score": 0.8919,
+            "worst_larger_width_delta": -0.001,
+            "worst_larger_width_rel_degradation": 0.001121,
+            "collapse_rel_tol": 0.05,
+            "no_collapse": true
+          },
+          "seed0_p2_accounting": {
+            "passed": true,
+            "archive_format": "GMDL02",
+            "method_name": "H_Morph_1_SCMIO_2DFourier_Bi3_B5_4b_compact",
+            "task_name": "vision_mnist",
+            "capability_tag": "GENERATES_TRAINED_PARAMS",
+            "reference_env": {
+              "reference": {
+                "python_version": "3.12.13",
+                "torch_version": "2.15.0",
+                "device_family": "Apple M5 Max MPS",
+                "archive_format": "GMDL02",
+                "mps_fallback_expected": "0"
+              },
+              "observed": {
+                "python_version": "3.12.13",
+                "torch_version": "2.15.0",
+                "mps_available": true,
+                "mps_fallback_env": "0",
+                "machine": "arm64",
+                "platform": "macOS-27.2.1-arm64-arm-64bit"
+              },
+              "matches_reference_env": true,
+              "mps_fallback_disabled": true
+            },
+            "shared_decoder_raw_disk_bits": 30496,
+            "shared_decoder_canonical_bits": 29200,
+            "shared_decoder_zlib_bits": 11000,
+            "shared_decoder_lzma_bits": 11744,
+            "shared_decoder_code_bits": 11000,
+            "marginal_genome_raw_bits": 3456,
+            "marginal_genome_coded_bits": 3456,
+            "search_selection_bits": 0,
+            "marginal_genome_total_bits": 3456,
+            "marginal_breakdown": {
+              "precision_bits": 8,
+              "architecture_bits": 88,
+              "constants_bits": 3360,
+              "lookup_table_bits": 0
+            },
+            "total_executable_additive_bits": 14456,
+            "gmdl02_archive_raw_bits": 33728,
+            "gmdl02_archive_coded_bits": 15944,
+            "total_executable_bits": 15944,
+            "uses_prng_basis": false,
+            "dual_ast_passed": true,
+            "cross_process_deterministic": true,
+            "reference_param_count": 2986,
+            "reconstructed_param_count": 2986,
+            "max_weight_abs_err": 0.0,
+            "max_forward_abs_err": 0.0,
+            "sha256_decoder": "83df52c0efec5cf83f38561955bea08e18ff76e78ad1b661d92920aba8a936ac",
+            "sha256_genome": "f00b1719e6c86abd89ee0369164960af21c48a818dc613a03e2c999fa4edacd8",
+            "sha256_gmdl02_archive": "f4698517869d88c6aa41a82b65c6de543b8d968bcb05b3619116ef4ea2c94be1",
+            "compute_ledger": {
+              "train_steps": 1000,
+              "train_flops_est": 4472832000.0,
+              "search_candidates_evaluated": 1,
+              "train_wall_sec": 1.453,
+              "reconstruct_ms": 7.358,
+              "infer_ms": 0.139,
+              "adapt_steps": 0,
+              "adapt_examples": 0,
+              "adapt_flops_est": 0.0,
+              "meta_train_steps": 0,
+              "meta_train_flops_est": 0.0
+            },
+            "ast_diagnostics": {
+              "total_str_literal_chars": 16,
+              "total_numeric_literals": 63,
+              "nontrivial_float_literals": 0,
+              "max_container_payload_bits": 0,
+              "tamper_ast_passed": true
+            },
+            "errors": [],
+            "warnings": []
+          }
+        },
+        "Bi4_B5_4b_mid": {
+          "n_seeds": 3,
+          "genome_bits_mean": 4677.3,
+          "H32_id": {
+            "mean": 0.90427,
+            "std": 0.00179
+          },
+          "H31_id": {
+            "mean": 0.90417,
+            "std": 0.00172
+          },
+          "H127_id": {
+            "mean": 0.90443,
+            "std": 0.0015
+          },
+          "H512_id": {
+            "mean": 0.90443,
+            "std": 0.0015
+          },
+          "H512_ood": {
+            "mean": 0.73471,
+            "std": 0.00347
+          },
+          "H32_res56": {
+            "mean": 0.87633,
+            "std": 0.00501
+          },
+          "H512_res56": {
+            "mean": 0.87633,
+            "std": 0.00491
+          },
+          "erank_H32_mean": 8.631,
+          "erank_H512_mean": 8.631,
+          "alpha_hat_mean": 4.215,
+          "seed0_width_scaling": {
+            "train_width": 32,
+            "widths": [
+              16,
+              17,
+              23,
+              31,
+              32,
+              33,
+              47,
+              64,
+              65,
+              127,
+              129,
+              256,
+              512
+            ],
+            "primary_metric": "id_acc",
+            "higher_is_better": true,
+            "metrics_by_width": {
+              "H16": {
+                "id_acc": 0.9031,
+                "ood_acc": 0.73303,
+                "res56_acc": 0.871
+              },
+              "H17": {
+                "id_acc": 0.9049,
+                "ood_acc": 0.73403,
+                "res56_acc": 0.8715
+              },
+              "H23": {
+                "id_acc": 0.9048,
+                "ood_acc": 0.73407,
+                "res56_acc": 0.8725
+              },
+              "H31": {
+                "id_acc": 0.9054,
+                "ood_acc": 0.7342,
+                "res56_acc": 0.8735
+              },
+              "H32": {
+                "id_acc": 0.9052,
+                "ood_acc": 0.7347,
+                "res56_acc": 0.8745
+              },
+              "H33": {
+                "id_acc": 0.9049,
+                "ood_acc": 0.73487,
+                "res56_acc": 0.874
+              },
+              "H47": {
+                "id_acc": 0.9051,
+                "ood_acc": 0.7352,
+                "res56_acc": 0.8735
+              },
+              "H64": {
+                "id_acc": 0.9053,
+                "ood_acc": 0.7353,
+                "res56_acc": 0.874
+              },
+              "H65": {
+                "id_acc": 0.9053,
+                "ood_acc": 0.7352,
+                "res56_acc": 0.8735
+              },
+              "H127": {
+                "id_acc": 0.9053,
+                "ood_acc": 0.73527,
+                "res56_acc": 0.8735
+              },
+              "H129": {
+                "id_acc": 0.9053,
+                "ood_acc": 0.73527,
+                "res56_acc": 0.8735
+              },
+              "H256": {
+                "id_acc": 0.9053,
+                "ood_acc": 0.73527,
+                "res56_acc": 0.8735
+              },
+              "H512": {
+                "id_acc": 0.9053,
+                "ood_acc": 0.73527,
+                "res56_acc": 0.8735
+              }
+            },
+            "continuum_rel_l2_drift": {
+              "H16_vs_H512": 0.051056,
+              "H17_vs_H512": 0.042218,
+              "H23_vs_H512": 0.017272,
+              "H31_vs_H512": 0.00792,
+              "H32_vs_H512": 0.007745,
+              "H33_vs_H512": 0.006928,
+              "H47_vs_H512": 0.00269,
+              "H64_vs_H512": 0.000925,
+              "H65_vs_H512": 0.000929,
+              "H127_vs_H512": 3.5e-05,
+              "H129_vs_H512": 3.3e-05,
+              "H256_vs_H512": 0.0
+            },
+            "empirical_quadrature_rate_alpha": 4.1398,
+            "train_width_score": 0.9052,
+            "worst_larger_width_delta": -0.0003,
+            "worst_larger_width_rel_degradation": 0.000331,
+            "collapse_rel_tol": 0.05,
+            "no_collapse": true
+          },
+          "seed0_p2_accounting": {
+            "passed": true,
+            "archive_format": "GMDL02",
+            "method_name": "H_Morph_1_SCMIO_2DFourier_Bi4_B5_4b_mid",
+            "task_name": "vision_mnist",
+            "capability_tag": "GENERATES_TRAINED_PARAMS",
+            "reference_env": {
+              "reference": {
+                "python_version": "3.12.13",
+                "torch_version": "2.15.0",
+                "device_family": "Apple M5 Max MPS",
+                "archive_format": "GMDL02",
+                "mps_fallback_expected": "0"
+              },
+              "observed": {
+                "python_version": "3.12.13",
+                "torch_version": "2.15.0",
+                "mps_available": true,
+                "mps_fallback_env": "0",
+                "machine": "arm64",
+                "platform": "macOS-27.2.1-arm64-arm-64bit"
+              },
+              "matches_reference_env": true,
+              "mps_fallback_disabled": true
+            },
+            "shared_decoder_raw_disk_bits": 30496,
+            "shared_decoder_canonical_bits": 29200,
+            "shared_decoder_zlib_bits": 11000,
+            "shared_decoder_lzma_bits": 11744,
+            "shared_decoder_code_bits": 11000,
+            "marginal_genome_raw_bits": 4616,
+            "marginal_genome_coded_bits": 4616,
+            "search_selection_bits": 0,
+            "marginal_genome_total_bits": 4616,
+            "marginal_breakdown": {
+              "precision_bits": 8,
+              "architecture_bits": 88,
+              "constants_bits": 4520,
+              "lookup_table_bits": 0
+            },
+            "total_executable_additive_bits": 15616,
+            "gmdl02_archive_raw_bits": 34856,
+            "gmdl02_archive_coded_bits": 17312,
+            "total_executable_bits": 17312,
+            "uses_prng_basis": false,
+            "dual_ast_passed": true,
+            "cross_process_deterministic": true,
+            "reference_param_count": 4010,
+            "reconstructed_param_count": 4010,
+            "max_weight_abs_err": 0.0,
+            "max_forward_abs_err": 0.0,
+            "sha256_decoder": "83df52c0efec5cf83f38561955bea08e18ff76e78ad1b661d92920aba8a936ac",
+            "sha256_genome": "ee5f10ec82a75f2fb8ab39280add89780ff1f5323ea01fc50a4869bb5fabe140",
+            "sha256_gmdl02_archive": "8ffaa8fdcd4a49a5a90cc7fde15e2f6a558ad6f74a433e82ff4fe5a282417fe9",
+            "compute_ledger": {
+              "train_steps": 1000,
+              "train_flops_est": 6045696000.0,
+              "search_candidates_evaluated": 1,
+              "train_wall_sec": 1.449,
+              "reconstruct_ms": 7.572,
+              "infer_ms": 0.153,
+              "adapt_steps": 0,
+              "adapt_examples": 0,
+              "adapt_flops_est": 0.0,
+              "meta_train_steps": 0,
+              "meta_train_flops_est": 0.0
+            },
+            "ast_diagnostics": {
+              "total_str_literal_chars": 16,
+              "total_numeric_literals": 63,
+              "nontrivial_float_literals": 0,
+              "max_container_payload_bits": 0,
+              "tamper_ast_passed": true
+            },
+            "errors": [],
+            "warnings": []
+          }
+        }
+      },
+      "fmnist": {
+        "Bi3_B5_4b_compact": {
+          "n_seeds": 3,
+          "genome_bits_mean": 3437.3,
+          "H32_id": {
+            "mean": 0.77153,
+            "std": 0.00626
+          },
+          "H31_id": {
+            "mean": 0.77167,
+            "std": 0.00564
+          },
+          "H127_id": {
+            "mean": 0.77113,
+            "std": 0.00539
+          },
+          "H512_id": {
+            "mean": 0.77113,
+            "std": 0.00539
+          },
+          "H512_ood": {
+            "mean": 0.66324,
+            "std": 0.00359
+          },
+          "H32_res56": {
+            "mean": 0.78033,
+            "std": 0.0103
+          },
+          "H512_res56": {
+            "mean": 0.781,
+            "std": 0.009
+          },
+          "erank_H32_mean": 8.283,
+          "erank_H512_mean": 8.283,
+          "alpha_hat_mean": 4.099,
+          "seed0_width_scaling": {
+            "train_width": 32,
+            "widths": [
+              16,
+              17,
+              23,
+              31,
+              32,
+              33,
+              47,
+              64,
+              65,
+              127,
+              129,
+              256,
+              512
+            ],
+            "primary_metric": "id_acc",
+            "higher_is_better": true,
+            "metrics_by_width": {
+              "H16": {
+                "id_acc": 0.7757,
+                "ood_acc": 0.66367,
+                "res56_acc": 0.78
+              },
+              "H17": {
+                "id_acc": 0.7767,
+                "ood_acc": 0.66143,
+                "res56_acc": 0.782
+              },
+              "H23": {
+                "id_acc": 0.7753,
+                "ood_acc": 0.66257,
+                "res56_acc": 0.7785
+              },
+              "H31": {
+                "id_acc": 0.7756,
+                "ood_acc": 0.66273,
+                "res56_acc": 0.7825
+              },
+              "H32": {
+                "id_acc": 0.7752,
+                "ood_acc": 0.6628,
+                "res56_acc": 0.7815
+              },
+              "H33": {
+                "id_acc": 0.7752,
+                "ood_acc": 0.66223,
+                "res56_acc": 0.7825
+              },
+              "H47": {
+                "id_acc": 0.7752,
+                "ood_acc": 0.66207,
+                "res56_acc": 0.781
+              },
+              "H64": {
+                "id_acc": 0.7749,
+                "ood_acc": 0.6621,
+                "res56_acc": 0.7815
+              },
+              "H65": {
+                "id_acc": 0.7755,
+                "ood_acc": 0.66207,
+                "res56_acc": 0.781
+              },
+              "H127": {
+                "id_acc": 0.7751,
+                "ood_acc": 0.66193,
+                "res56_acc": 0.781
+              },
+              "H129": {
+                "id_acc": 0.7751,
+                "ood_acc": 0.66193,
+                "res56_acc": 0.781
+              },
+              "H256": {
+                "id_acc": 0.7751,
+                "ood_acc": 0.66193,
+                "res56_acc": 0.781
+              },
+              "H512": {
+                "id_acc": 0.7751,
+                "ood_acc": 0.66193,
+                "res56_acc": 0.781
+              }
+            },
+            "continuum_rel_l2_drift": {
+              "H16_vs_H512": 0.045398,
+              "H17_vs_H512": 0.038937,
+              "H23_vs_H512": 0.019458,
+              "H31_vs_H512": 0.009469,
+              "H32_vs_H512": 0.010001,
+              "H33_vs_H512": 0.007979,
+              "H47_vs_H512": 0.003207,
+              "H64_vs_H512": 0.001275,
+              "H65_vs_H512": 0.001212,
+              "H127_vs_H512": 5.6e-05,
+              "H129_vs_H512": 4.2e-05,
+              "H256_vs_H512": 0.0
+            },
+            "empirical_quadrature_rate_alpha": 4.1016,
+            "train_width_score": 0.7752,
+            "worst_larger_width_delta": -0.0003,
+            "worst_larger_width_rel_degradation": 0.000387,
+            "collapse_rel_tol": 0.05,
+            "no_collapse": true
+          },
+          "seed0_p2_accounting": {
+            "passed": true,
+            "archive_format": "GMDL02",
+            "method_name": "H_Morph_1_SCMIO_2DFourier_Bi3_B5_4b_compact",
+            "task_name": "vision_fmnist",
+            "capability_tag": "GENERATES_TRAINED_PARAMS",
+            "reference_env": {
+              "reference": {
+                "python_version": "3.12.13",
+                "torch_version": "2.15.0",
+                "device_family": "Apple M5 Max MPS",
+                "archive_format": "GMDL02",
+                "mps_fallback_expected": "0"
+              },
+              "observed": {
+                "python_version": "3.12.13",
+                "torch_version": "2.15.0",
+                "mps_available": true,
+                "mps_fallback_env": "0",
+                "machine": "arm64",
+                "platform": "macOS-27.2.1-arm64-arm-64bit"
+              },
+              "matches_reference_env": true,
+              "mps_fallback_disabled": true
+            },
+            "shared_decoder_raw_disk_bits": 30496,
+            "shared_decoder_canonical_bits": 29200,
+            "shared_decoder_zlib_bits": 11000,
+            "shared_decoder_lzma_bits": 11744,
+            "shared_decoder_code_bits": 11000,
+            "marginal_genome_raw_bits": 3400,
+            "marginal_genome_coded_bits": 3400,
+            "search_selection_bits": 0,
+            "marginal_genome_total_bits": 3400,
+            "marginal_breakdown": {
+              "precision_bits": 8,
+              "architecture_bits": 88,
+              "constants_bits": 3304,
+              "lookup_table_bits": 0
+            },
+            "total_executable_additive_bits": 14400,
+            "gmdl02_archive_raw_bits": 33680,
+            "gmdl02_archive_coded_bits": 16128,
+            "total_executable_bits": 16128,
+            "uses_prng_basis": false,
+            "dual_ast_passed": true,
+            "cross_process_deterministic": true,
+            "reference_param_count": 2986,
+            "reconstructed_param_count": 2986,
+            "max_weight_abs_err": 0.0,
+            "max_forward_abs_err": 0.0,
+            "sha256_decoder": "83df52c0efec5cf83f38561955bea08e18ff76e78ad1b661d92920aba8a936ac",
+            "sha256_genome": "48893d020e092076594bbad37d1de5e4c1de711f7a9567e373fe9a620046074f",
+            "sha256_gmdl02_archive": "1cbe4c86ea5ecbb134a08c93af551344b86c7a317e53eaa83872a2c2a89349c1",
+            "compute_ledger": {
+              "train_steps": 1000,
+              "train_flops_est": 4472832000.0,
+              "search_candidates_evaluated": 1,
+              "train_wall_sec": 1.497,
+              "reconstruct_ms": 7.273,
+              "infer_ms": 0.178,
+              "adapt_steps": 0,
+              "adapt_examples": 0,
+              "adapt_flops_est": 0.0,
+              "meta_train_steps": 0,
+              "meta_train_flops_est": 0.0
+            },
+            "ast_diagnostics": {
+              "total_str_literal_chars": 16,
+              "total_numeric_literals": 63,
+              "nontrivial_float_literals": 0,
+              "max_container_payload_bits": 0,
+              "tamper_ast_passed": true
+            },
+            "errors": [],
+            "warnings": []
+          }
+        },
+        "Bi4_B5_4b_mid": {
+          "n_seeds": 3,
+          "genome_bits_mean": 4512.0,
+          "H32_id": {
+            "mean": 0.78557,
+            "std": 0.00685
+          },
+          "H31_id": {
+            "mean": 0.78543,
+            "std": 0.00724
+          },
+          "H127_id": {
+            "mean": 0.7857,
+            "std": 0.00685
+          },
+          "H512_id": {
+            "mean": 0.7857,
+            "std": 0.00685
+          },
+          "H512_ood": {
+            "mean": 0.64997,
+            "std": 0.00662
+          },
+          "H32_res56": {
+            "mean": 0.79417,
+            "std": 0.00404
+          },
+          "H512_res56": {
+            "mean": 0.79533,
+            "std": 0.00462
+          },
+          "erank_H32_mean": 8.214,
+          "erank_H512_mean": 8.214,
+          "alpha_hat_mean": 3.987,
+          "seed0_width_scaling": {
+            "train_width": 32,
+            "widths": [
+              16,
+              17,
+              23,
+              31,
+              32,
+              33,
+              47,
+              64,
+              65,
+              127,
+              129,
+              256,
+              512
+            ],
+            "primary_metric": "id_acc",
+            "higher_is_better": true,
+            "metrics_by_width": {
+              "H16": {
+                "id_acc": 0.779,
+                "ood_acc": 0.6472,
+                "res56_acc": 0.79
+              },
+              "H17": {
+                "id_acc": 0.7788,
+                "ood_acc": 0.64673,
+                "res56_acc": 0.7925
+              },
+              "H23": {
+                "id_acc": 0.7773,
+                "ood_acc": 0.6454,
+                "res56_acc": 0.79
+              },
+              "H31": {
+                "id_acc": 0.7771,
+                "ood_acc": 0.64473,
+                "res56_acc": 0.7895
+              },
+              "H32": {
+                "id_acc": 0.7777,
+                "ood_acc": 0.64443,
+                "res56_acc": 0.7895
+              },
+              "H33": {
+                "id_acc": 0.7773,
+                "ood_acc": 0.6449,
+                "res56_acc": 0.7905
+              },
+              "H47": {
+                "id_acc": 0.7776,
+                "ood_acc": 0.64567,
+                "res56_acc": 0.7915
+              },
+              "H64": {
+                "id_acc": 0.7779,
+                "ood_acc": 0.6453,
+                "res56_acc": 0.79
+              },
+              "H65": {
+                "id_acc": 0.7779,
+                "ood_acc": 0.64547,
+                "res56_acc": 0.7905
+              },
+              "H127": {
+                "id_acc": 0.7778,
+                "ood_acc": 0.6455,
+                "res56_acc": 0.79
+              },
+              "H129": {
+                "id_acc": 0.7778,
+                "ood_acc": 0.6455,
+                "res56_acc": 0.79
+              },
+              "H256": {
+                "id_acc": 0.7778,
+                "ood_acc": 0.6455,
+                "res56_acc": 0.79
+              },
+              "H512": {
+                "id_acc": 0.7778,
+                "ood_acc": 0.6455,
+                "res56_acc": 0.79
+              }
+            },
+            "continuum_rel_l2_drift": {
+              "H16_vs_H512": 0.04144,
+              "H17_vs_H512": 0.034726,
+              "H23_vs_H512": 0.015282,
+              "H31_vs_H512": 0.008069,
+              "H32_vs_H512": 0.007547,
+              "H33_vs_H512": 0.007524,
+              "H47_vs_H512": 0.002891,
+              "H64_vs_H512": 0.001308,
+              "H65_vs_H512": 0.001238,
+              "H127_vs_H512": 8.4e-05,
+              "H129_vs_H512": 9e-05,
+              "H256_vs_H512": 0.0
+            },
+            "empirical_quadrature_rate_alpha": 3.6947,
+            "train_width_score": 0.7777,
+            "worst_larger_width_delta": -0.0004,
+            "worst_larger_width_rel_degradation": 0.000514,
+            "collapse_rel_tol": 0.05,
+            "no_collapse": true
+          },
+          "seed0_p2_accounting": {
+            "passed": true,
+            "archive_format": "GMDL02",
+            "method_name": "H_Morph_1_SCMIO_2DFourier_Bi4_B5_4b_mid",
+            "task_name": "vision_fmnist",
+            "capability_tag": "GENERATES_TRAINED_PARAMS",
+            "reference_env": {
+              "reference": {
+                "python_version": "3.12.13",
+                "torch_version": "2.15.0",
+                "device_family": "Apple M5 Max MPS",
+                "archive_format": "GMDL02",
+                "mps_fallback_expected": "0"
+              },
+              "observed": {
+                "python_version": "3.12.13",
+                "torch_version": "2.15.0",
+                "mps_available": true,
+                "mps_fallback_env": "0",
+                "machine": "arm64",
+                "platform": "macOS-27.2.1-arm64-arm-64bit"
+              },
+              "matches_reference_env": true,
+              "mps_fallback_disabled": true
+            },
+            "shared_decoder_raw_disk_bits": 30496,
+            "shared_decoder_canonical_bits": 29200,
+            "shared_decoder_zlib_bits": 11000,
+            "shared_decoder_lzma_bits": 11744,
+            "shared_decoder_code_bits": 11000,
+            "marginal_genome_raw_bits": 4488,
+            "marginal_genome_coded_bits": 4488,
+            "search_selection_bits": 0,
+            "marginal_genome_total_bits": 4488,
+            "marginal_breakdown": {
+              "precision_bits": 8,
+              "architecture_bits": 88,
+              "constants_bits": 4392,
+              "lookup_table_bits": 0
+            },
+            "total_executable_additive_bits": 15488,
+            "gmdl02_archive_raw_bits": 34736,
+            "gmdl02_archive_coded_bits": 17184,
+            "total_executable_bits": 17184,
+            "uses_prng_basis": false,
+            "dual_ast_passed": true,
+            "cross_process_deterministic": true,
+            "reference_param_count": 4010,
+            "reconstructed_param_count": 4010,
+            "max_weight_abs_err": 0.0,
+            "max_forward_abs_err": 0.0,
+            "sha256_decoder": "83df52c0efec5cf83f38561955bea08e18ff76e78ad1b661d92920aba8a936ac",
+            "sha256_genome": "d2a998119240d779d1a674afb5f39785ebc90de72d212b49aff475ccd1b448b7",
+            "sha256_gmdl02_archive": "af8e8b56951b37ce2603bb24f7480953c103fcacf7099572f1c94d12a8f6c8ca",
+            "compute_ledger": {
+              "train_steps": 1000,
+              "train_flops_est": 6045696000.0,
+              "search_candidates_evaluated": 1,
+              "train_wall_sec": 1.468,
+              "reconstruct_ms": 7.281,
+              "infer_ms": 0.157,
+              "adapt_steps": 0,
+              "adapt_examples": 0,
+              "adapt_flops_est": 0.0,
+              "meta_train_steps": 0,
+              "meta_train_flops_est": 0.0
+            },
+            "ast_diagnostics": {
+              "total_str_literal_chars": 16,
+              "total_numeric_literals": 63,
+              "nontrivial_float_literals": 0,
+              "max_container_payload_bits": 0,
+              "tamper_ast_passed": true
+            },
+            "errors": [],
+            "warnings": []
+          }
+        }
+      }
+    },
+    "A4_pendulum_scmio": {
+      "width_scaling": {
+        "train_width": 32,
+        "widths": [
+          16,
+          17,
+          23,
+          31,
+          32,
+          33,
+          47,
+          64,
+          65,
+          127,
+          129,
+          256,
+          512
+        ],
+        "primary_metric": "id_return",
+        "higher_is_better": true,
+        "metrics_by_width": {
+          "H16": {
+            "id_return": -268.896,
+            "ood_mean_return": -337.9887,
+            "ood_min_return": -542.6155
+          },
+          "H17": {
+            "id_return": -262.5259,
+            "ood_mean_return": -268.0206,
+            "ood_min_return": -338.1572
+          },
+          "H23": {
+            "id_return": -261.9573,
+            "ood_mean_return": -267.9641,
+            "ood_min_return": -339.1805
+          },
+          "H31": {
+            "id_return": -261.3365,
+            "ood_mean_return": -268.1313,
+            "ood_min_return": -339.2948
+          },
+          "H32": {
+            "id_return": -261.6393,
+            "ood_mean_return": -268.1323,
+            "ood_min_return": -339.1497
+          },
+          "H33": {
+            "id_return": -261.2323,
+            "ood_mean_return": -268.1678,
+            "ood_min_return": -339.1417
+          },
+          "H47": {
+            "id_return": -261.3539,
+            "ood_mean_return": -268.1304,
+            "ood_min_return": -339.27
+          },
+          "H64": {
+            "id_return": -261.6535,
+            "ood_mean_return": -268.1081,
+            "ood_min_return": -338.3274
+          },
+          "H65": {
+            "id_return": -261.6982,
+            "ood_mean_return": -268.0929,
+            "ood_min_return": -338.3815
+          },
+          "H127": {
+            "id_return": -261.4118,
+            "ood_mean_return": -267.9645,
+            "ood_min_return": -338.3542
+          },
+          "H129": {
+            "id_return": -261.4091,
+            "ood_mean_return": -267.9572,
+            "ood_min_return": -338.3491
+          },
+          "H256": {
+            "id_return": -261.4087,
+            "ood_mean_return": -267.9601,
+            "ood_min_return": -338.3507
+          },
+          "H512": {
+            "id_return": -261.4087,
+            "ood_mean_return": -267.96,
+            "ood_min_return": -338.3506
+          }
+        },
+        "continuum_rel_l2_drift": {
+          "H16_vs_H512": 0.131836,
+          "H17_vs_H512": 0.142822,
+          "H23_vs_H512": 0.062569,
+          "H31_vs_H512": 0.036954,
+          "H32_vs_H512": 0.033341,
+          "H33_vs_H512": 0.030249,
+          "H47_vs_H512": 0.012371,
+          "H64_vs_H512": 0.008722,
+          "H65_vs_H512": 0.005312,
+          "H127_vs_H512": 0.000855,
+          "H129_vs_H512": 0.000469,
+          "H256_vs_H512": 1.8e-05
+        },
+        "empirical_quadrature_rate_alpha": 2.9918,
+        "train_width_score": -261.6393,
+        "worst_larger_width_delta": -0.0589,
+        "worst_larger_width_rel_degradation": 0.000225,
+        "collapse_rel_tol": 0.1,
+        "no_collapse": true
+      },
+      "p2_accounting": {
+        "passed": true,
+        "archive_format": "GMDL02",
+        "method_name": "H_Morph_1_SCMIO_Pendulum",
+        "task_name": "control_pendulum",
+        "capability_tag": "GENERATES_TRAINED_PARAMS",
+        "reference_env": {
+          "reference": {
+            "python_version": "3.12.13",
+            "torch_version": "2.15.0",
+            "device_family": "Apple M5 Max MPS",
+            "archive_format": "GMDL02",
+            "mps_fallback_expected": "0"
+          },
+          "observed": {
+            "python_version": "3.12.13",
+            "torch_version": "2.15.0",
+            "mps_available": true,
+            "mps_fallback_env": "0",
+            "machine": "arm64",
+            "platform": "macOS-27.2.1-arm64-arm-64bit"
+          },
+          "matches_reference_env": true,
+          "mps_fallback_disabled": true
+        },
+        "shared_decoder_raw_disk_bits": 30496,
+        "shared_decoder_canonical_bits": 29200,
+        "shared_decoder_zlib_bits": 11000,
+        "shared_decoder_lzma_bits": 11744,
+        "shared_decoder_code_bits": 11000,
+        "marginal_genome_raw_bits": 1008,
+        "marginal_genome_coded_bits": 1008,
+        "search_selection_bits": 0,
+        "marginal_genome_total_bits": 1008,
+        "marginal_breakdown": {
+          "precision_bits": 8,
+          "architecture_bits": 88,
+          "constants_bits": 912,
+          "lookup_table_bits": 0
+        },
+        "total_executable_additive_bits": 12008,
+        "gmdl02_archive_raw_bits": 31160,
+        "gmdl02_archive_coded_bits": 13224,
+        "total_executable_bits": 13224,
+        "uses_prng_basis": false,
+        "dual_ast_passed": true,
+        "cross_process_deterministic": true,
+        "reference_param_count": 1217,
+        "reconstructed_param_count": 1217,
+        "max_weight_abs_err": 0.0,
+        "max_forward_abs_err": 0.0,
+        "sha256_decoder": "83df52c0efec5cf83f38561955bea08e18ff76e78ad1b661d92920aba8a936ac",
+        "sha256_genome": "3f75fa0aad107d6a98c837b26f1472440fdc7b512b1d0dc97f06d571c44ef0a9",
+        "sha256_gmdl02_archive": "c210b1b0e4fe8209102688fdec5c89a5413a79e689511fcbd1c89820a8e4c040",
+        "compute_ledger": {
+          "train_steps": 360,
+          "train_flops_est": 7644119040.0,
+          "search_candidates_evaluated": 1,
+          "train_wall_sec": 1.6,
+          "reconstruct_ms": 7.126,
+          "infer_ms": 0.056,
+          "adapt_steps": 0,
+          "adapt_examples": 0,
+          "adapt_flops_est": 0.0,
+          "meta_train_steps": 0,
+          "meta_train_flops_est": 0.0
+        },
+        "ast_diagnostics": {
+          "total_str_literal_chars": 16,
+          "total_numeric_literals": 63,
+          "nontrivial_float_literals": 0,
+          "max_container_payload_bits": 0,
+          "tamper_ast_passed": true
+        },
+        "errors": [],
+        "warnings": []
+      }
+    }
+  },
+  "part_B_hmorph2": {
+    "B1_vision_permuted_rotated": {
+      "mnist": {
+        "variants": {
+          "P3_PC_Morph_2Layer": {
+            "genome_bits": 160,
+            "mean": 0.83437,
+            "std": 0.05884,
+            "min": 0.71667,
+            "max": 0.93333
+          },
+          "Ablat_ReadoutOnly_eta1_0": {
+            "genome_bits": 160,
+            "mean": 0.83333,
+            "std": 0.05805,
+            "min": 0.71667,
+            "max": 0.93333
+          },
+          "Ablat_SmoothSeed": {
+            "genome_bits": 160,
+            "mean": 0.31875,
+            "std": 0.09639,
+            "min": 0.13333,
+            "max": 0.55
+          },
+          "Ablat_NoPlasticity": {
+            "genome_bits": 160,
+            "mean": 0.19167,
+            "std": 0.05869,
+            "min": 0.06667,
+            "max": 0.26667
+          },
+          "Ablat_SignFlipped": {
+            "genome_bits": 160,
+            "mean": 0.2,
+            "std": 0.0,
+            "min": 0.2,
+            "max": 0.2
+          }
+        },
+        "p2_accounting": {
+          "passed": true,
+          "archive_format": "GMDL02",
+          "method_name": "H_Morph_2_PC_Morph_mnist",
+          "task_name": "heldout_vision_mnist",
+          "capability_tag": "AUTONOMOUS_ADAPTATION",
+          "reference_env": {
+            "reference": {
+              "python_version": "3.12.13",
+              "torch_version": "2.15.0",
+              "device_family": "Apple M5 Max MPS",
+              "archive_format": "GMDL02",
+              "mps_fallback_expected": "0"
+            },
+            "observed": {
+              "python_version": "3.12.13",
+              "torch_version": "2.15.0",
+              "mps_available": true,
+              "mps_fallback_env": "0",
+              "machine": "arm64",
+              "platform": "macOS-27.2.1-arm64-arm-64bit"
+            },
+            "matches_reference_env": true,
+            "mps_fallback_disabled": true
+          },
+          "shared_decoder_raw_disk_bits": 26296,
+          "shared_decoder_canonical_bits": 26280,
+          "shared_decoder_zlib_bits": 9680,
+          "shared_decoder_lzma_bits": 10336,
+          "shared_decoder_code_bits": 9680,
+          "marginal_genome_raw_bits": 160,
+          "marginal_genome_coded_bits": 160,
+          "search_selection_bits": 2,
+          "marginal_genome_total_bits": 162,
+          "marginal_breakdown": {
+            "precision_bits": 0,
+            "architecture_bits": 80,
+            "constants_bits": 80,
+            "lookup_table_bits": 0
+          },
+          "total_executable_additive_bits": 9842,
+          "gmdl02_archive_raw_bits": 27400,
+          "gmdl02_archive_coded_bits": 10688,
+          "total_executable_bits": 10690,
+          "uses_prng_basis": false,
+          "dual_ast_passed": true,
+          "cross_process_deterministic": true,
+          "reference_param_count": 0,
+          "reconstructed_param_count": 0,
+          "max_weight_abs_err": 0.0,
+          "max_forward_abs_err": 0.0,
+          "sha256_decoder": "54c5109a1331ec3e718faab4dab6ec3312eed16121515ad1f260a905283ac30b",
+          "sha256_genome": "fd49142a0503d3491b54b3dc19166743ae1ea0abf965b43e5f80bcb129d31057",
+          "sha256_gmdl02_archive": "c821b6bc8ccd8673fb0281d61e71b78478f20724b422d96c145298f87cf21c4b",
+          "compute_ledger": {
+            "train_steps": 0,
+            "train_flops_est": 0.0,
+            "search_candidates_evaluated": 4,
+            "train_wall_sec": 0.0,
+            "reconstruct_ms": 6.313,
+            "infer_ms": 19.066,
+            "adapt_steps": 80,
+            "adapt_examples": 30,
+            "adapt_flops_est": 1006387200.0,
+            "meta_train_steps": 4,
+            "meta_train_flops_est": 32204390400.0
+          },
+          "ast_diagnostics": {
+            "total_str_literal_chars": 56,
+            "total_numeric_literals": 76,
+            "nontrivial_float_literals": 0,
+            "max_container_payload_bits": 0,
+            "tamper_ast_passed": true
+          },
+          "errors": [],
+          "warnings": []
+        }
+      },
+      "fmnist": {
+        "variants": {
+          "P3_PC_Morph_2Layer": {
+            "genome_bits": 160,
+            "mean": 0.775,
+            "std": 0.07328,
+            "min": 0.58333,
+            "max": 0.86667
+          },
+          "Ablat_ReadoutOnly_eta1_0": {
+            "genome_bits": 160,
+            "mean": 0.78333,
+            "std": 0.07552,
+            "min": 0.58333,
+            "max": 0.86667
+          },
+          "Ablat_SmoothSeed": {
+            "genome_bits": 160,
+            "mean": 0.36771,
+            "std": 0.0986,
+            "min": 0.18333,
+            "max": 0.53333
+          },
+          "Ablat_NoPlasticity": {
+            "genome_bits": 160,
+            "mean": 0.18646,
+            "std": 0.06447,
+            "min": 0.1,
+            "max": 0.31667
+          },
+          "Ablat_SignFlipped": {
+            "genome_bits": 160,
+            "mean": 0.2,
+            "std": 0.0,
+            "min": 0.2,
+            "max": 0.2
+          }
+        },
+        "p2_accounting": {
+          "passed": true,
+          "archive_format": "GMDL02",
+          "method_name": "H_Morph_2_PC_Morph_fmnist",
+          "task_name": "heldout_vision_fmnist",
+          "capability_tag": "AUTONOMOUS_ADAPTATION",
+          "reference_env": {
+            "reference": {
+              "python_version": "3.12.13",
+              "torch_version": "2.15.0",
+              "device_family": "Apple M5 Max MPS",
+              "archive_format": "GMDL02",
+              "mps_fallback_expected": "0"
+            },
+            "observed": {
+              "python_version": "3.12.13",
+              "torch_version": "2.15.0",
+              "mps_available": true,
+              "mps_fallback_env": "0",
+              "machine": "arm64",
+              "platform": "macOS-27.2.1-arm64-arm-64bit"
+            },
+            "matches_reference_env": true,
+            "mps_fallback_disabled": true
+          },
+          "shared_decoder_raw_disk_bits": 26296,
+          "shared_decoder_canonical_bits": 26280,
+          "shared_decoder_zlib_bits": 9680,
+          "shared_decoder_lzma_bits": 10336,
+          "shared_decoder_code_bits": 9680,
+          "marginal_genome_raw_bits": 160,
+          "marginal_genome_coded_bits": 160,
+          "search_selection_bits": 2,
+          "marginal_genome_total_bits": 162,
+          "marginal_breakdown": {
+            "precision_bits": 0,
+            "architecture_bits": 80,
+            "constants_bits": 80,
+            "lookup_table_bits": 0
+          },
+          "total_executable_additive_bits": 9842,
+          "gmdl02_archive_raw_bits": 27416,
+          "gmdl02_archive_coded_bits": 10696,
+          "total_executable_bits": 10698,
+          "uses_prng_basis": false,
+          "dual_ast_passed": true,
+          "cross_process_deterministic": true,
+          "reference_param_count": 0,
+          "reconstructed_param_count": 0,
+          "max_weight_abs_err": 0.0,
+          "max_forward_abs_err": 0.0,
+          "sha256_decoder": "54c5109a1331ec3e718faab4dab6ec3312eed16121515ad1f260a905283ac30b",
+          "sha256_genome": "fd49142a0503d3491b54b3dc19166743ae1ea0abf965b43e5f80bcb129d31057",
+          "sha256_gmdl02_archive": "d71c3405afe89812bfe67b57791c77df6c4c7505d36d381637206e3170ccc2cc",
+          "compute_ledger": {
+            "train_steps": 0,
+            "train_flops_est": 0.0,
+            "search_candidates_evaluated": 4,
+            "train_wall_sec": 0.0,
+            "reconstruct_ms": 6.189,
+            "infer_ms": 19.282,
+            "adapt_steps": 80,
+            "adapt_examples": 30,
+            "adapt_flops_est": 1006387200.0,
+            "meta_train_steps": 4,
+            "meta_train_flops_est": 32204390400.0
+          },
+          "ast_diagnostics": {
+            "total_str_literal_chars": 56,
+            "total_numeric_literals": 76,
+            "nontrivial_float_literals": 0,
+            "max_container_payload_bits": 0,
+            "tamper_ast_passed": true
+          },
+          "errors": [],
+          "warnings": []
+        }
+      }
+    },
+    "B2_nonlinear_regression": {
+      "variants": {
+        "P3_PC_Morph_2Layer": {
+          "genome_bits": 160,
+          "mean": 0.32017,
+          "std": 0.36634,
+          "min": -0.52999,
+          "max": 0.90614
+        },
+        "Ablat_ReadoutOnly_eta1_0": {
+          "genome_bits": 160,
+          "mean": 0.32071,
+          "std": 0.3665,
+          "min": -0.5227,
+          "max": 0.90513
+        },
+        "Ablat_SmoothSeed": {
+          "genome_bits": 160,
+          "mean": 0.26895,
+          "std": 0.25253,
+          "min": -0.47862,
+          "max": 0.68159
+        },
+        "Ablat_NoPlasticity": {
+          "genome_bits": 160,
+          "mean": -0.02872,
+          "std": 0.04691,
+          "min": -0.15847,
+          "max": 0.03623
+        },
+        "Ablat_SignFlipped": {
+          "genome_bits": 160,
+          "mean": "diverged_nonfinite",
+          "std": "diverged_nonfinite",
+          "min": "diverged_nonfinite",
+          "max": "diverged_nonfinite"
+        }
+      },
+      "p2_accounting": {
+        "passed": true,
+        "archive_format": "GMDL02",
+        "method_name": "H_Morph_2_PC_Morph_Regression",
+        "task_name": "heldout_nonlinear_regression",
+        "capability_tag": "AUTONOMOUS_ADAPTATION",
+        "reference_env": {
+          "reference": {
+            "python_version": "3.12.13",
+            "torch_version": "2.15.0",
+            "device_family": "Apple M5 Max MPS",
+            "archive_format": "GMDL02",
+            "mps_fallback_expected": "0"
+          },
+          "observed": {
+            "python_version": "3.12.13",
+            "torch_version": "2.15.0",
+            "mps_available": true,
+            "mps_fallback_env": "0",
+            "machine": "arm64",
+            "platform": "macOS-27.2.1-arm64-arm-64bit"
+          },
+          "matches_reference_env": true,
+          "mps_fallback_disabled": true
+        },
+        "shared_decoder_raw_disk_bits": 26296,
+        "shared_decoder_canonical_bits": 26280,
+        "shared_decoder_zlib_bits": 9680,
+        "shared_decoder_lzma_bits": 10336,
+        "shared_decoder_code_bits": 9680,
+        "marginal_genome_raw_bits": 160,
+        "marginal_genome_coded_bits": 160,
+        "search_selection_bits": 2,
+        "marginal_genome_total_bits": 162,
+        "marginal_breakdown": {
+          "precision_bits": 0,
+          "architecture_bits": 80,
+          "constants_bits": 80,
+          "lookup_table_bits": 0
+        },
+        "total_executable_additive_bits": 9842,
+        "gmdl02_archive_raw_bits": 27504,
+        "gmdl02_archive_coded_bits": 10744,
+        "total_executable_bits": 10746,
+        "uses_prng_basis": false,
+        "dual_ast_passed": true,
+        "cross_process_deterministic": true,
+        "reference_param_count": 0,
+        "reconstructed_param_count": 0,
+        "max_weight_abs_err": 0.0,
+        "max_forward_abs_err": 0.0,
+        "sha256_decoder": "54c5109a1331ec3e718faab4dab6ec3312eed16121515ad1f260a905283ac30b",
+        "sha256_genome": "35b4c119bb213bee7e0d19b87d6985b08c83686f123052e277cb37b408db8a44",
+        "sha256_gmdl02_archive": "830a41c06dff1b020223c6fe5bd51c7473421337df4bd5419c38b58e76448d0c",
+        "compute_ledger": {
+          "train_steps": 0,
+          "train_flops_est": 0.0,
+          "search_candidates_evaluated": 4,
+          "train_wall_sec": 0.0,
+          "reconstruct_ms": 6.22,
+          "infer_ms": 5.025,
+          "adapt_steps": 80,
+          "adapt_examples": 32,
+          "adapt_flops_est": 8519680.0,
+          "meta_train_steps": 4,
+          "meta_train_flops_est": 408944640.0
+        },
+        "ast_diagnostics": {
+          "total_str_literal_chars": 56,
+          "total_numeric_literals": 76,
+          "nontrivial_float_literals": 0,
+          "max_container_payload_bits": 0,
+          "tamper_ast_passed": true
+        },
+        "errors": [],
+        "warnings": []
+      }
+    },
+    "B3_seq_remapped_recall": {
+      "k_support_32": {
+        "P2_FastWeight_2Stage_Delta": {
+          "task": "seq_remapped_recall",
+          "split": "held_out_test",
+          "n_episodes": 16,
+          "metric_name": "query_tok_acc",
+          "mean": 0.42383,
+          "std_ddof1": 0.06724,
+          "min": 0.28125,
+          "max": 0.53125
+        },
+        "Ablat_NoPlasticity": {
+          "task": "seq_remapped_recall",
+          "split": "held_out_test",
+          "n_episodes": 16,
+          "metric_name": "query_tok_acc",
+          "mean": 0.01074,
+          "std_ddof1": 0.01364,
+          "min": 0.0,
+          "max": 0.03125
+        },
+        "Ablat_SignFlipped": {
+          "task": "seq_remapped_recall",
+          "split": "held_out_test",
+          "n_episodes": 16,
+          "metric_name": "query_tok_acc",
+          "mean": 0.0,
+          "std_ddof1": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "empirical_seen_symbol_fraction": 0.42383,
+        "theoretical_seen_ceiling": 0.40568
+      },
+      "k_support_256": {
+        "P2_FastWeight_2Stage_Delta": {
+          "task": "seq_remapped_recall",
+          "split": "held_out_test",
+          "n_episodes": 16,
+          "metric_name": "query_tok_acc",
+          "mean": 0.99512,
+          "std_ddof1": 0.00748,
+          "min": 0.98438,
+          "max": 1.0
+        },
+        "Ablat_NoPlasticity": {
+          "task": "seq_remapped_recall",
+          "split": "held_out_test",
+          "n_episodes": 16,
+          "metric_name": "query_tok_acc",
+          "mean": 0.01074,
+          "std_ddof1": 0.01364,
+          "min": 0.0,
+          "max": 0.03125
+        },
+        "Ablat_SignFlipped": {
+          "task": "seq_remapped_recall",
+          "split": "held_out_test",
+          "n_episodes": 16,
+          "metric_name": "query_tok_acc",
+          "mean": 0.0,
+          "std_ddof1": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "empirical_seen_symbol_fraction": 0.99512,
+        "theoretical_seen_ceiling": 0.98443
+      },
+      "p2_accounting": {
+        "passed": true,
+        "archive_format": "GMDL02",
+        "method_name": "H_Morph_2_FastWeight_2Stage_Delta",
+        "task_name": "heldout_seq_remapped_recall",
+        "capability_tag": "AUTONOMOUS_ADAPTATION",
+        "reference_env": {
+          "reference": {
+            "python_version": "3.12.13",
+            "torch_version": "2.15.0",
+            "device_family": "Apple M5 Max MPS",
+            "archive_format": "GMDL02",
+            "mps_fallback_expected": "0"
+          },
+          "observed": {
+            "python_version": "3.12.13",
+            "torch_version": "2.15.0",
+            "mps_available": true,
+            "mps_fallback_env": "0",
+            "machine": "arm64",
+            "platform": "macOS-27.2.1-arm64-arm-64bit"
+          },
+          "matches_reference_env": true,
+          "mps_fallback_disabled": true
+        },
+        "shared_decoder_raw_disk_bits": 12856,
+        "shared_decoder_canonical_bits": 12912,
+        "shared_decoder_zlib_bits": 5152,
+        "shared_decoder_lzma_bits": 5952,
+        "shared_decoder_code_bits": 5152,
+        "marginal_genome_raw_bits": 104,
+        "marginal_genome_coded_bits": 104,
+        "search_selection_bits": 0,
+        "marginal_genome_total_bits": 104,
+        "marginal_breakdown": {
+          "precision_bits": 0,
+          "architecture_bits": 56,
+          "constants_bits": 48,
+          "lookup_table_bits": 0
+        },
+        "total_executable_additive_bits": 5256,
+        "gmdl02_archive_raw_bits": 14104,
+        "gmdl02_archive_coded_bits": 6152,
+        "total_executable_bits": 6152,
+        "uses_prng_basis": false,
+        "dual_ast_passed": true,
+        "cross_process_deterministic": true,
+        "reference_param_count": 0,
+        "reconstructed_param_count": 0,
+        "max_weight_abs_err": 0.0,
+        "max_forward_abs_err": 0.0,
+        "sha256_decoder": "fe642bdbb4a2134f93b019b4a22f6cec701a8b7b2ca27fbb93de368be835eddf",
+        "sha256_genome": "80d1492c11abda10299b1746f299d0deb6924e5e50f89d69c15064c78497af8c",
+        "sha256_gmdl02_archive": "69e278f42ac327c90cc49a6f4a4c14ee9d6354949632f484b7a62981ba1e1a7b",
+        "compute_ledger": {
+          "train_steps": 0,
+          "train_flops_est": 0.0,
+          "search_candidates_evaluated": 1,
+          "train_wall_sec": 0.0,
+          "reconstruct_ms": 3.208,
+          "infer_ms": 1.393,
+          "adapt_steps": 2,
+          "adapt_examples": 32,
+          "adapt_flops_est": 524288.0,
+          "meta_train_steps": 0,
+          "meta_train_flops_est": 0.0
+        },
+        "ast_diagnostics": {
+          "total_str_literal_chars": 56,
+          "total_numeric_literals": 31,
+          "nontrivial_float_literals": 0,
+          "max_container_payload_bits": 4,
+          "tamper_ast_passed": true
+        },
+        "errors": [],
+        "warnings": []
+      }
+    },
+    "B4_control_inverted_perturbed": {
+      "variants": {
+        "LocalDelta_GenericWorldModel": {
+          "task": "control_inverted_perturbed",
+          "split": "held_out_test",
+          "n_episodes": 16,
+          "metric_name": "episode_return",
+          "mean": -329.90479,
+          "std_ddof1": 162.6337,
+          "min": -678.19,
+          "max": -90.5801
+        },
+        "Ablat_NoPlasticity": {
+          "task": "control_inverted_perturbed",
+          "split": "held_out_test",
+          "n_episodes": 16,
+          "metric_name": "episode_return",
+          "mean": -1858.67371,
+          "std_ddof1": 40.2996,
+          "min": -1903.6884,
+          "max": -1733.4961
+        },
+        "Ablat_SignFlipped": {
+          "task": "control_inverted_perturbed",
+          "split": "held_out_test",
+          "n_episodes": 16,
+          "metric_name": "episode_return",
+          "mean": -1448.17444,
+          "std_ddof1": 129.22134,
+          "min": -1835.3674,
+          "max": -1339.2642
+        }
+      },
+      "dt_stress_check": {
+        "dt_0.025": -988.49,
+        "dt_0.05": -173.21,
+        "dt_0.1": -619.56
+      },
+      "lq4d_non_pendulum_check": {
+        "LocalDelta_GenericWorldModel": -1933.23,
+        "ZeroAction": -4671.08,
+        "Ablat_NoPlasticity": -2914.84,
+        "Ablat_SignFlipped": -7024.53
+      },
+      "p2_accounting": {
+        "passed": true,
+        "archive_format": "GMDL02",
+        "method_name": "H_Morph_2_LocalDelta_GenericWorldModel",
+        "task_name": "heldout_control_inverted_perturbed",
+        "capability_tag": "AUTONOMOUS_ADAPTATION",
+        "reference_env": {
+          "reference": {
+            "python_version": "3.12.13",
+            "torch_version": "2.15.0",
+            "device_family": "Apple M5 Max MPS",
+            "archive_format": "GMDL02",
+            "mps_fallback_expected": "0"
+          },
+          "observed": {
+            "python_version": "3.12.13",
+            "torch_version": "2.15.0",
+            "mps_available": true,
+            "mps_fallback_env": "0",
+            "machine": "arm64",
+            "platform": "macOS-27.2.1-arm64-arm-64bit"
+          },
+          "matches_reference_env": true,
+          "mps_fallback_disabled": true
+        },
+        "shared_decoder_raw_disk_bits": 22776,
+        "shared_decoder_canonical_bits": 21392,
+        "shared_decoder_zlib_bits": 7744,
+        "shared_decoder_lzma_bits": 8544,
+        "shared_decoder_code_bits": 7744,
+        "marginal_genome_raw_bits": 128,
+        "marginal_genome_coded_bits": 128,
+        "search_selection_bits": 2,
+        "marginal_genome_total_bits": 130,
+        "marginal_breakdown": {
+          "precision_bits": 0,
+          "architecture_bits": 64,
+          "constants_bits": 64,
+          "lookup_table_bits": 0
+        },
+        "total_executable_additive_bits": 7874,
+        "gmdl02_archive_raw_bits": 22704,
+        "gmdl02_archive_coded_bits": 8936,
+        "total_executable_bits": 8938,
+        "uses_prng_basis": false,
+        "dual_ast_passed": true,
+        "cross_process_deterministic": true,
+        "reference_param_count": 0,
+        "reconstructed_param_count": 0,
+        "max_weight_abs_err": 0.0,
+        "max_forward_abs_err": 0.0,
+        "sha256_decoder": "56c98df5268104fef281ce8060657194d66ff7eba11e7e6366c97dcd6dcb21b7",
+        "sha256_genome": "b976a6197a930f2524e025eefb5a42c468bf04f54977b25fcbc00d072f9cef66",
+        "sha256_gmdl02_archive": "e3c0f71e5d28077cd98ce43fb2c4b757172e55403b2b14c5c876cc3cd383bf64",
+        "compute_ledger": {
+          "train_steps": 0,
+          "train_flops_est": 0.0,
+          "search_candidates_evaluated": 4,
+          "train_wall_sec": 0.0,
+          "reconstruct_ms": 4.592,
+          "infer_ms": 4.308,
+          "adapt_steps": 160,
+          "adapt_examples": 32,
+          "adapt_flops_est": 1064960.0,
+          "meta_train_steps": 4,
+          "meta_train_flops_est": 34078720.0
+        },
+        "ast_diagnostics": {
+          "total_str_literal_chars": 77,
+          "total_numeric_literals": 38,
+          "nontrivial_float_literals": 1,
+          "max_container_payload_bits": 0,
+          "tamper_ast_passed": true
+        },
+        "errors": [],
+        "warnings": []
+      }
+    }
+  },
+  "part_C_hmorph3": {
+    "H3A_sh_stiefel_p2_accounting": {
+      "passed": true,
+      "archive_format": "GMDL02",
+      "method_name": "H_Morph_3_SwiftHohenberg_Stiefel_Conv2d",
+      "task_name": "zero_data_2d_filter_self_assembly",
+      "capability_tag": "GENERATES_ARCHITECTURE",
+      "reference_env": {
+        "reference": {
+          "python_version": "3.12.13",
+          "torch_version": "2.15.0",
+          "device_family": "Apple M5 Max MPS",
+          "archive_format": "GMDL02",
+          "mps_fallback_expected": "0"
+        },
+        "observed": {
+          "python_version": "3.12.13",
+          "torch_version": "2.15.0",
+          "mps_available": true,
+          "mps_fallback_env": "0",
+          "machine": "arm64",
+          "platform": "macOS-27.2.1-arm64-arm-64bit"
+        },
+        "matches_reference_env": true,
+        "mps_fallback_disabled": true
+      },
+      "shared_decoder_raw_disk_bits": 27304,
+      "shared_decoder_canonical_bits": 27272,
+      "shared_decoder_zlib_bits": 8160,
+      "shared_decoder_lzma_bits": 8832,
+      "shared_decoder_code_bits": 8160,
+      "marginal_genome_raw_bits": 152,
+      "marginal_genome_coded_bits": 152,
+      "search_selection_bits": 0,
+      "marginal_genome_total_bits": 152,
+      "marginal_breakdown": {
+        "precision_bits": 0,
+        "architecture_bits": 72,
+        "constants_bits": 80,
+        "lookup_table_bits": 0
+      },
+      "total_executable_additive_bits": 8312,
+      "gmdl02_archive_raw_bits": 28616,
+      "gmdl02_archive_coded_bits": 9352,
+      "total_executable_bits": 9352,
+      "uses_prng_basis": false,
+      "dual_ast_passed": true,
+      "cross_process_deterministic": true,
+      "reference_param_count": 1568,
+      "reconstructed_param_count": 1568,
+      "max_weight_abs_err": 0.0,
+      "max_forward_abs_err": 0.0,
+      "sha256_decoder": "647628158357a5b044f49c87a8cd59ae4c63bc4f5f88ac7434f5dc596d76b8dd",
+      "sha256_genome": "422903bf53ba34815be588736385591b2c9ee91507d0f63c3cd4803236ea175d",
+      "sha256_gmdl02_archive": "62702efea1bce2d9022534ca8a0af868d84a2e45e6d64736bfce8b738a2512bd",
+      "compute_ledger": {
+        "train_steps": 0,
+        "train_flops_est": 0.0,
+        "search_candidates_evaluated": 1,
+        "train_wall_sec": 0.0,
+        "reconstruct_ms": 49.843,
+        "infer_ms": 0.168,
+        "adapt_steps": 0,
+        "adapt_examples": 0,
+        "adapt_flops_est": 0.0,
+        "meta_train_steps": 0,
+        "meta_train_flops_est": 0.0
+      },
+      "ast_diagnostics": {
+        "total_str_literal_chars": 27,
+        "total_numeric_literals": 77,
+        "nontrivial_float_literals": 0,
+        "max_container_payload_bits": 16,
+        "tamper_ast_passed": true
+      },
+      "errors": [],
+      "warnings": []
+    },
+    "H3A_effective_rank": 24.1728,
+    "H3B_frame_potential_p2_accounting": {
+      "passed": true,
+      "archive_format": "GMDL02",
+      "method_name": "H_Morph_3_BenedettoFickus_Frame_Linear",
+      "task_name": "zero_data_incoherent_frame_self_assembly",
+      "capability_tag": "GENERATES_ARCHITECTURE",
+      "reference_env": {
+        "reference": {
+          "python_version": "3.12.13",
+          "torch_version": "2.15.0",
+          "device_family": "Apple M5 Max MPS",
+          "archive_format": "GMDL02",
+          "mps_fallback_expected": "0"
+        },
+        "observed": {
+          "python_version": "3.12.13",
+          "torch_version": "2.15.0",
+          "mps_available": true,
+          "mps_fallback_env": "0",
+          "machine": "arm64",
+          "platform": "macOS-27.2.1-arm64-arm-64bit"
+        },
+        "matches_reference_env": true,
+        "mps_fallback_disabled": true
+      },
+      "shared_decoder_raw_disk_bits": 27304,
+      "shared_decoder_canonical_bits": 27272,
+      "shared_decoder_zlib_bits": 8160,
+      "shared_decoder_lzma_bits": 8832,
+      "shared_decoder_code_bits": 8160,
+      "marginal_genome_raw_bits": 128,
+      "marginal_genome_coded_bits": 128,
+      "search_selection_bits": 0,
+      "marginal_genome_total_bits": 128,
+      "marginal_breakdown": {
+        "precision_bits": 0,
+        "architecture_bits": 80,
+        "constants_bits": 48,
+        "lookup_table_bits": 0
+      },
+      "total_executable_additive_bits": 8288,
+      "gmdl02_archive_raw_bits": 28640,
+      "gmdl02_archive_coded_bits": 9312,
+      "total_executable_bits": 9312,
+      "uses_prng_basis": false,
+      "dual_ast_passed": true,
+      "cross_process_deterministic": true,
+      "reference_param_count": 2048,
+      "reconstructed_param_count": 2048,
+      "max_weight_abs_err": 0.0,
+      "max_forward_abs_err": 0.0,
+      "sha256_decoder": "647628158357a5b044f49c87a8cd59ae4c63bc4f5f88ac7434f5dc596d76b8dd",
+      "sha256_genome": "2204f6ff5cdaf53fa111bbd2b07667a402cceb2ebeb4a59bebc4c4db9a1d20c6",
+      "sha256_gmdl02_archive": "33e56e0a86c33efd0a809f03e8db52cc15208281073219fd2c2cd027bea837ab",
+      "compute_ledger": {
+        "train_steps": 0,
+        "train_flops_est": 0.0,
+        "search_candidates_evaluated": 1,
+        "train_wall_sec": 0.0,
+        "reconstruct_ms": 58.316,
+        "infer_ms": 0.015,
+        "adapt_steps": 0,
+        "adapt_examples": 0,
+        "adapt_flops_est": 0.0,
+        "meta_train_steps": 0,
+        "meta_train_flops_est": 0.0
+      },
+      "ast_diagnostics": {
+        "total_str_literal_chars": 27,
+        "total_numeric_literals": 77,
+        "nontrivial_float_literals": 0,
+        "max_container_payload_bits": 16,
+        "tamper_ast_passed": true
+      },
+      "errors": [],
+      "warnings": []
+    },
+    "H3B_geometry": {
+      "norm_err": 1.1946286804231931e-07,
+      "mu": 0.4195,
+      "kappa_WtW": 1.0397
+    }
+  },
+  "total_wall_sec": 105.04,
+  "mps_peak_mb": 2199.62
+}

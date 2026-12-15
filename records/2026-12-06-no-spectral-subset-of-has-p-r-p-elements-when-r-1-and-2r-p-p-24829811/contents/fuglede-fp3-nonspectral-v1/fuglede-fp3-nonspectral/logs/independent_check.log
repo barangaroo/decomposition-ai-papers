@@ -1,0 +1,31 @@
+=== [1] Clean-Room Symbolic Identities & Proof Step Audit ===
+    [OK] P_B(7, 1) = 465 (matches paper)
+    [OK] P_B(7, 2) = 370 (matches paper)
+    [OK] P_B(8, 3) = 77 (matches paper)
+    [OK] P_B(12, 4) = 228 (matches paper)
+    [OK] P_B(16, 5) = 55 (matches paper)
+    [OK] P_B(21, 6) = 372 (matches paper)
+    [OK] P_B(27, 7) = 2445 (matches paper)
+  [OK] For 1<=r<=7, p_0(r) >= 2r+1 and dP_B/dp >= 2p^2+9r^2+2r+2p-2 > 0 at p_0(r) (asserted).
+  Corollary 4(1) boundary cases (values printed in the paper):
+    [OK] (p=11, k=7): exact (D=76, M_up=57, RHS=324) vs PAPER (D=76, M_up=57, RHS=324); LHS=456 > 324
+    [OK] (p=13, k=8): exact (D=109, M_up=85, RHS=575) vs PAPER (D=109, M_up=85, RHS=575); LHS=644 > 575
+    [OK] (p=17, k=11): exact (D=196, M_up=130, RHS=1032) vs PAPER (D=196, M_up=130, RHS=1032); LHS=1112 > 1032
+  [INFO] Cases with d_weil(p,k) = 1, where Corollary 4(2) needs d = max(d_root, d_weil) >= 2: [(11, 3, 0.0653), (11, 4, -1.3518), (13, 3, 0.6949), (13, 4, -0.6086), (13, 5, -1.9122), (17, 4, 0.5634)]
+  [OK] All 14 independent symbolic identities verified in Q[p,r,x,s,k,d].
+=== [2] Rigorous 50-digit Interval Verification of Lemma 6(1) ===
+  [OK] Certified 1 - cos(2*pi*t) <= 4.7*t on [0, 1] across 4000 intervals; max observed (1-cos(2pi t))/t ~ 4.552867 at t ~ 0.37112 (min certified interval gap on [0.05, 1] = 0.052812 > 0).
+=== [3] Clean-Room Finite-Field Verification (Spectral Pairs + Lemmas 2, 3, 4) ===
+  [OK] Verified 12 exact spectral pairs, 18 sets of size kp, 798 planar projections (Lemma 3), 32 exact trivariate polynomial divisions l_alpha | M_j in F_p[v1,v2,v3] (Lemma 4).
+=== [4] Clean-Room Direct Complex Exponential-Sum Check (Lemma 6) ===
+  [OK] Verified Weil's bound and Lemma 6(1)-(2) directly on 7014 polynomials over F_p (p=5,7,11,13).
+=== [5] Clean-Room Prime Exclusion Table Audit (171 Primes) ===
+  [OK] 167 primes with 5 <= p <= 1009 (asserted 167).
+  [OK] Remark after Lemma 2: M_lo > M_up excludes every r in Malikiosis's range, for all 171 primes (asserted).
+  [OK] Exact d_root column equals data/exclusion_table.json for all table primes (asserted).
+  [INFO] Primes where d_weil alone gives a smaller range than max(d_root, d_weil) (p, d_weil only, combined): [(11, 3, 4), (13, 3, 5), (17, 3, 6), (19, 4, 6), (23, 4, 7), (29, 6, 8), (31, 6, 8), (37, 7, 9), (47, 9, 11)]
+  [OK] All 171 primes verified, contiguous prefixes confirmed, 19/19 paper table rows match the data file and the recomputation.
+=== [6] Altered statements that must be rejected (8) ===
+  [OK] 8/8 altered statements rejected.
+
+Independent check completed in 5.73s.

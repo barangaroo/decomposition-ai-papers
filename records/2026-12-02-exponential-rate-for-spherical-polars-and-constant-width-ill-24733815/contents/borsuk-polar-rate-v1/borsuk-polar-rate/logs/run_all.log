@@ -1,0 +1,23 @@
+$ python3 -I certificates/latitude/check_latitude.py
+Verified 586 latitude intervals and base 1.204
+exit=0  (0.9 s)
+$ python3 -I certificates/latitude/replay_latitude.py
+4872 exact latitude/coordinate boxes cover all cases
+rate fourth power: 19270714761/9170560000
+1.203997240 < rate < 1.203997241 < 1.204
+exit=0  (1.1 s)
+$ python3 -I certificates/check_averaged.py
+Averaged affine lift verified exactly. Fourth power: 196756729/92115136
+exit=0  (0.1 s)
+$ python3 -I certificates/replay_averaged.py
+averaged polar inverse rate fourth power: 196756729/92115136
+rate in (1.208925808, 1.208925809)
+exit=0  (0.1 s)
+$ python3 -I verify/gate_verify.py
+Thm2 acuteness: min corner kernel = 0 = 0.0
+Thm2 inequality (6): latitude intervals = 65  d-boxes = 913  pass = True
+Thm2 C_*^4 = 19270714761/9170560000
+Thm1 C^4 = 196756729/92115136
+ALL EXACT CHECKS PASS
+exit=0  (1.4 s)
+ALL FIVE EXACT CHECKS PASSED

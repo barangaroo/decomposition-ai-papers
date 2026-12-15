@@ -1,0 +1,34 @@
+================================================================================
+INDEPENDENT PURE-PYTHON 3 STDLIB 100-ORBIT & 256-WAY WEIGHT-7 CROSS-CHECK
+Zero floats, zero third-party packages, zero shared C++ code (12 workers)
+================================================================================
+[PASS] Dual codomain-stabilizer coset test on M_30: 725,760 == 12!/660; (M_30, M_30) MI cosets = 4,940 (4.77s)!
+[STEP 1] Launching exact 3-mode enumeration (140 inv jobs + 12 M_19 jobs, 12 workers)...
+  [progress] 12/12 M_19 (u=29..30) subjobs done in 40.94s
+  [progress] 40/140 inversion subjobs done (329.91s)
+  [progress] 80/140 inversion subjobs done (487.85s)
+  [progress] 120/140 inversion subjobs done (787.00s)
+  [progress] 140/140 inversion subjobs done (1059.24s)
+[PASS 1] 100/100 orbits matched EXACT S_3-reduced triple counts (28,003 total triples) in 1059.24s!
+[STEP 2] Running independent 256-way Weight-7 solver across ALL 28,003 triples (12 workers)...
+  orb  0 (u= 0,v= 1,M_30,M_28): s3_tri=2589, zk= 0, w7_surv=0, div=0 [EXACT MATCH]
+  orb 10 (u= 2,v=20,M_27,M_13): s3_tri= 238, zk= 0, w7_surv=0, div=0 [EXACT MATCH]
+  orb 20 (u= 5,v= 6,M_ 1,M_ 6): s3_tri=1319, zk= 0, w7_surv=0, div=0 [EXACT MATCH]
+  orb 30 (u= 7,v=28,M_25,M_20): s3_tri= 200, zk= 0, w7_surv=0, div=0 [EXACT MATCH]
+  orb 40 (u=11,v=12,M_ 9,M_15): s3_tri= 546, zk= 0, w7_surv=0, div=0 [EXACT MATCH]
+  orb 50 (u=14,v=22,M_29,M_ 5): s3_tri=  85, zk= 0, w7_surv=0, div=0 [EXACT MATCH]
+  orb 60 (u=17,v=29,M_ 4,M_18): s3_tri=  78, zk= 0, w7_surv=0, div=0 [EXACT MATCH]
+  orb 70 (u=21,v=22,M_14,M_ 5): s3_tri= 129, zk= 0, w7_surv=0, div=0 [EXACT MATCH]
+  orb 80 (u=24,v=28,M_17,M_20): s3_tri=  78, zk= 0, w7_surv=0, div=0 [EXACT MATCH]
+  orb 90 (u=27,v=30,M_10,M_19): s3_tri=  16, zk= 0, w7_surv=0, div=0 [EXACT MATCH]
+  orb 99 (u=30,v=30,M_19,M_19): s3_tri=  14, zk= 0, w7_surv=0, div=0 [EXACT MATCH]
+
+================================================================================
+100-ORBIT PURE-PYTHON CROSS-CHECK COMPLETE (3-mode: 1059.24s, W7: 27.04s, total: 1093.53s)
+  Orbits verified           : 100 / 100 (across all 31 classes M_0..M_30)
+  Total S_3-reduced triples : 28,003 (100/100 EXACT MATCH to C++ & CUDA A/B)
+  Total instant 0-row kills : 0 (EXACT MATCH)
+  Total Weight-7 survivors  : 0 (100/100 EXACT MATCH)
+  Total division algebras   : 0 (100/100 EXACT MATCH)
+  Exact 64-bit checksum     : 0x62d194baa3a70000 == 0x62d194baa3a70000 (BIT-FOR-BIT EXACT!)
+================================================================================

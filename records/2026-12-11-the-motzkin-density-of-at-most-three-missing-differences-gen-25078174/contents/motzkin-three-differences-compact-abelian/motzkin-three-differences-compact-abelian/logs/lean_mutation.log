@@ -1,0 +1,39 @@
+# Lean mutation test: diff of lean/RankOneAndMain.lean against a scratch copy with one integer changed, then `lake build` in the scratch copy (expected to fail)
+1932c1932
+< def D_ex5 : Finset (ℤ × ZMod 5) := {((1 : ℤ), (0 : ZMod 5)), (2, 1), (5, 2)}
+---
+> def D_ex5 : Finset (ℤ × ZMod 5) := {((1 : ℤ), (0 : ZMod 5)), (2, 1), (5, 3)}
+✔ [8706/8713] Built BalancedSigns (4.5s)
+✔ [8707/8713] Built Basic (5.3s)
+✔ [8708/8713] Built GridPotential (6.0s)
+✔ [8709/8713] Built TorsionSteppedTorus (7.5s)
+✔ [8710/8713] Built TorsionCylinder (10s)
+✖ [8711/8713] Building RankOneAndMain (10s)
+trace: .> LEAN_PATH=<mathlib-packages>/Cli/.lake/build/lib/lean:<mathlib-packages>/batteries/.lake/build/lib/lean:<mathlib-packages>/Qq/.lake/build/lib/lean:<mathlib-packages>/aesop/.lake/build/lib/lean:<mathlib-packages>/proofwidgets/.lake/build/lib/lean:<mathlib-packages>/importGraph/.lake/build/lib/lean:<mathlib-packages>/LeanSearchClient/.lake/build/lib/lean:<mathlib-packages>/plausible/.lake/build/lib/lean:<mathlib-packages>/mathlib/.lake/build/lib/lean:<scratch-copy>/lean/.lake/build/lib/lean <elan>/toolchains/leanprover--lean4---v4.33.1/bin/lean <scratch-copy>/lean/RankOneAndMain.lean -o <scratch-copy>/lean/.lake/build/lib/lean/RankOneAndMain.olean -i <scratch-copy>/lean/.lake/build/lib/lean/RankOneAndMain.ilean -c <scratch-copy>/lean/.lake/build/ir/RankOneAndMain.c --setup <scratch-copy>/lean/.lake/build/ir/RankOneAndMain.setup.json --json
+error: RankOneAndMain.lean:1995:10: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  φ (5, 2)
+in the target expression
+  ↑7 / ↑15 ≤ circDistT ((zmodToAddCircle 15) (φ (5, 3)))
+
+case inr.inr
+φ : ℤ × ZMod 5 →+ ZMod 15 := { toFun := fun p => ↑(8 * p.1 + 6 * ↑p.2.val), map_zero' := ⋯, map_add' := ⋯ }
+hφ_surj : Function.Surjective ⇑φ
+hv : φ (5, 2) = 7
+⊢ ↑7 / ↑15 ≤ circDistT ((zmodToAddCircle 15) (φ (5, 3)))
+error: RankOneAndMain.lean:2092:24: Application type mismatch: The argument
+  hA
+has type
+  Avoids D_ex5 A
+but is expected to have type
+  Avoids {(1, 0), (2, 1), (5, 2)} A
+in the application
+  hmain.left A hA
+error: RankOneAndMain.lean:2093:4: 'change' tactic failed, pattern
+  ∀ᶠ (N : ℕ) in atTop, ↑{x ∈ F N | x ∈ A}.card / ↑(F N).card ≤ kappa D_ex5 + ε
+is not definitionally equal to target
+  ∀ᶠ (N : ℕ) in atTop, ↑{x ∈ F N | x ∈ A}.card / ↑(F N).card ≤ kappa {(1, 0), (2, 1), (5, 2)} + ε
+error: Lean exited with code 1
+Some required targets logged failures:
+- RankOneAndMain
+error: build failed
+exit=1 wall=41s

@@ -1,0 +1,33 @@
+# Fresh copy of the archive contents into /tmp/odd-independence-leapers-bishop-powers/pre/, 2026-12-05 13:31 UTC
+# Hardware: Apple M5 Max; Python 3.9.6; single thread; command: cd verify && sh run_all.sh
+== python3 leapers.py
+leapers: local lemma and periodic witness checked for all 66 pairs 1 <= a < b <= 12 (largest period 80)
+exit 0, 0 s
+== python3 torus_equality.py
+torus (4, 4): 581 unsaturated independent sets, max 6, bound 48/8 = 6, equality sets 8
+torus (4, 5): 2821 unsaturated independent sets, max 6, bound 60/8 = 7.5, equality sets 0
+torus (5, 5): 20546 unsaturated independent sets, max 8, bound 75/8 = 9.375, equality sets 0
+torus (4, 6): 13921 unsaturated independent sets, max 8, bound 72/8 = 9, equality sets 0
+torus (4, 8): 334109 unsaturated independent sets, max 12, bound 96/8 = 12, equality sets 8
+torus (6, 6): 1638950 unsaturated independent sets, max 13, bound 108/8 = 13.5, equality sets 0
+torus (Z_12)^3: periodic set has density 5/12; every complement component is a star K_1,6
+torus (Z_8)^2: periodic set has density 3/8; every complement component is a star K_1,4
+torus checks complete
+exit 0, 14 s
+== python3 bishop_powers.py
+164 boards, powers 2 through 8, 5,329,534 pair-power checks
+exit 0, 4 s
+== python3 bishop_bruteforce.py
+bishop brute force: alpha and chi of B^t match Theorem 3 on 96 (board, power) cases
+exit 0, 0 s
+== python3 mutation_tests.py
+mutation leaper witness, one cell flipped: REJECTED (AssertionError raised as expected)
+mutation torus characterisation, one set dropped: REJECTED (AssertionError raised as expected)
+mutation bishop colouring, block width w+1: REJECTED (AssertionError raised as expected)
+mutation bishop alpha formula, block width w+1: REJECTED (AssertionError raised as expected)
+all mutations rejected
+exit 0, 0 s
+all verifiers exited with status 0
+real 18.12
+user 11.39
+sys 0.10

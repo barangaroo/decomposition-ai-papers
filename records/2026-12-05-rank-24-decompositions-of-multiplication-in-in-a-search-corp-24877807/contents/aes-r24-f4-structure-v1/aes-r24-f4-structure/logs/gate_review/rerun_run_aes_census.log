@@ -1,0 +1,31 @@
+Running exact Short_S + matroid + F4-centroid census on 327 unique schemes (328 raw flip files)...
+Saved exact census JSON to: 02_DISCOVERIES/campaigns/earlier-block-shortening/data/aes_r24_census.json
+Elapsed: 1739966 ms
+Headline verdicts: {
+  "lit_8x3_recovered": 2,
+  "frob_c8_8x3_recovered": 3,
+  "flip_317_strict_8x3_partition": 56,
+  "flip_317_shattered_5x3_plus_9": 261,
+  "flip_317_other_max_disjoint": 0,
+  "flip_317_macro_f4_tower_preserved": 317,
+  "flip_317_true_f4_escape": 0
+}
+Macro buckets (317 flip schemes): {
+  "b222=5|disj=5|rem=len9_dims(4, 4, 4)_f4invTrue_f4bilTrue_divF16True|macroF4=True": 261,
+  "b222=8|disj=8|rem=none|macroF4=True": 56
+}
+Detailed matroid/circuit profiles (317 flip schemes): {
+  "b222=5|disj=5|rem=len9_dims(4, 4, 4)_f4invTrue_f4bilTrue_divF16True|macroF4=True|even=2/3|w3_sorted=(9, 11, 11)|w4_sorted=(27, 27, 32)|sym=False": 261,
+  "b222=8|disj=8|rem=none|macroF4=True|even=3/3|w3_sorted=(11, 11, 11)|w4_sorted=(27, 27, 27)|sym=False": 28,
+  "b222=8|disj=8|rem=none|macroF4=True|even=3/3|w3_sorted=(8, 8, 8)|w4_sorted=(24, 24, 24)|sym=False": 25,
+  "b222=8|disj=8|rem=none|macroF4=True|even=3/3|w3_sorted=(8, 8, 8)|w4_sorted=(24, 24, 24)|sym=True": 3
+}
+Comparison R=27 (seed_aes_tower_r27.json): b222=9 disj=9 macroF4=True rem=None
+Comparison R=26 (seed_aes_crt_r26.json): b222=5 disj=5 macroF4=False rem=(11, [8, 8, 8], False)
+Comparison R=26 (naive64_aes_best.json): b222=6 disj=6 macroF4=False rem=(8, [8, 8, 8], False)
+Comparison R=26 (v4_from_naive26_best.json): b222=6 disj=6 macroF4=False rem=(8, [8, 8, 8], False)
+Comparison R=26 (v5_crt26_aes_best.json): b222=5 disj=5 macroF4=False rem=(11, [8, 8, 8], False)
+real 1740.09
+user 775.48
+sys 5.99
+exit=0

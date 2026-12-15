@@ -1,0 +1,203 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\hypersetup{hidelinks,pdftitle={Odd independence in leaper graphs and grid tori, and powers of rectangular bishop graphs},pdfauthor={Aditya Reddy Pullagurla}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathcal N}
+
+\title{Odd independence in leaper graphs and grid tori,\\ and powers of rectangular bishop graphs}
+\author{Aditya Reddy Pullagurla\\ \small Independent researcher, Sydney, Australia (decomposition.ai)\\ \small ORCID \href{https://orcid.org/0009-0005-2870-4637}{0009-0005-2870-4637}}
+\date{5 December 2026 \quad$\cdot$\quad Zenodo DOI to be assigned \quad$\cdot$\quad Preprint, not peer reviewed}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+An independent set $S$ of a graph is \emph{odd independent} if every vertex outside $S$ has no neighbour or an odd number of neighbours in $S$. We prove three results on questions of Caro, Petru\v{s}evski, \v{S}krekovski and Tuza about odd independence on grids and chessboard graphs.
+(1)~For all distinct positive integers $a,b$, the $(a,b)$-leaper graph on $\Z^2$ has odd independence density exactly $7/16$; the upper bound holds for every independent set in which no outside vertex has all eight neighbours in the set, and it also bounds odd independent sets of finite $n\times n$ boards by $\tfrac7{16}(n+2\max(a,b)+2)^2$ for $n>6\max(a,b)-2$. For the knight, $(a,b)=(1,2)$, the value $7/16$ is due to Gonzalez.
+(2)~On a product of $d\ge2$ cycles of lengths at least four, independent sets with no full outside neighbourhood have at most $\frac{2d-1}{4d}N$ vertices (for equal side lengths this is a theorem of Fern\'andez Burl\'o, and for $d=2$ of Gonzalez), and the sets attaining this bound are exactly the sets $U\setminus C$, where $U$ is a colour class of the bipartite torus and $C\subseteq U$ meets the neighbourhood of every vertex of the other class exactly once.
+(3)~For the bishop graph $B$ of a board with $2\le p\le q$ rows and columns and every integer $t\ge2$, with $w=(t-1)(p-1)+2$, we have $\alpha(B^t)=2\lceil q/w\rceil$ and $\chi(B^t)=\lceil p\min(q,w)/2\rceil$; the case $t=2$ is Gonzalez's theorem on rectangular bishop graphs.
+The proofs are on paper. Python scripts in exact integer arithmetic check the finite ingredients and many finite instances; they do not replace the proofs.
+\end{abstract}
+
+\section{Introduction and prior work}
+
+Let $G$ be a graph and $\N(v)$ the open neighbourhood of a vertex $v$. A set $S\subseteq V(G)$ is \emph{odd independent} if it is independent and $|\N(v)\cap S|$ is $0$ or odd for every $v\notin S$. Caro, Petru\v{s}evski, \v{S}krekovski and Tuza~\cite{caro2} studied the largest size $\alpha_{\rm od}$ of such sets on grids and chessboard graphs. For the ordinary knight graph on an $n\times n$ board their Proposition~24 gives $\frac7{16}n^2-O(n)\le\alpha_{\rm od}\le\frac7{15}n^2+O(n)$; their Problem~31 asks for $\alpha_{\rm od}$ and the strong odd chromatic number of $p\times q$ bishop graphs; their Problem~32 asks for these parameters on knight boards; and their Conjecture~28 states that the odd independence density of the $d$-dimensional grid tends to $1/3$ (all numbers read in arXiv:2510.01897v1).
+
+\paragraph{Prior results.} Gonzalez~\cite{gonzalez} (Zenodo, 18 August 2026) proved that the infinite knight graph has odd independence density $7/16$ and that $\alpha_{\rm od}$ of the $n\times n$ knight board is $\frac7{16}n^2+O(n)$ (his Theorem~22, with the toroidal bound in his Proposition~21). He also gave exact formulas for $\alpha_{\rm od}$ and the strong odd chromatic number of all rectangular bishop graphs (his Theorem~18), via the identities $\alpha_{\rm od}(G)=\alpha(G^2)$ and $\chi_{\rm so}(G)=\chi(G^2)$ for claw-free $G$ (his Proposition~15, credited there to Caro et al.). For the grid $\Z^d$ he proved $\frac{2k-1}{4k}\le\rho_{\rm od}(\Z^d)\le\frac{2d-1}{4d-1}$ with $k$ the largest power of two at most $d$ (his Theorem~9), which disproves Conjecture~28. Fern\'andez Burl\'o~\cite{fb} (Zenodo, 30 November 2026) proved $\rho_{\rm od}(\Z^d)=\frac{2d-1}{4d}$ for every $d\ge2$ (his Theorem~1.1). His upper bound holds for every independent set with no outside vertex whose whole neighbourhood lies in the set (his Theorem~1.3), and on the torus $C_m^{\square d}$ he obtains $|S|\le\frac{2d-1}{4d}m^d$ for $m\ge3$, with equality attained when $4d\mid m$ (his Corollary~1.4). In his Remark~5(1) he notes that the extremal sets are not unique and asks for a description of all sets of density $\frac{2d-1}{4d}$. Leaper graphs in general were studied by Knuth~\cite{knuth}, for connectivity and Hamiltonian cycles.
+
+\paragraph{What is added here.} Theorem~\ref{thm:leaper} extends the knight value $7/16$ to every leaper with two distinct positive step lengths. Proposition~\ref{prop:torus} describes all extremal sets on finite grid tori; it addresses the finite-torus version of Fern\'andez Burl\'o's question, not the infinite-grid version. Its proof gives a second proof of the toroidal bound by counting components of the complement. Theorem~\ref{thm:bishop} extends Gonzalez's bishop formulas, which concern the square $B^2$, to every power $B^t$ with $t\ge3$. For $t\ge3$ these are the packing number and the chromatic number of the distance-$t$ graph of the bishop graph; they are no longer odd-independence parameters.
+
+\paragraph{Search statement.} On 5 December 2026 we searched arXiv (full-text queries ``odd independence'', ``odd independent'', ``strong odd coloring'', ``leaper'', ``bishop graph''), Zenodo (the same queries; this located~\cite{gonzalez}, \cite{fb} and unrelated records on the queen graph and on strong odd colourings of square grids), the web (odd independence of leapers and generalised knights; distance colourings, powers and packings of bishop graphs), and the works citing~\cite{caro2}: Semantic Scholar (queried 5 December 2026) lists one, part~I of the same series~\cite{caro1}, which does not concern these questions; the OpenAlex citer list could not be retrieved on that date because of an API rate limit. We found no earlier statement of Theorem~\ref{thm:leaper} for leapers other than the knight, of the equality description in Proposition~\ref{prop:torus}, or of Theorem~\ref{thm:bishop} for $t\ge3$. This is not a claim of priority.
+
+\paragraph{Conventions.} $Q_n=\{0,\dots,n-1\}^d$. For $S\subseteq\Z^d$ and a graph on $\Z^d$, the \emph{upper density} of $S$ is $\limsup_{n\to\infty}\sup_{z\in\Z^d}|S\cap(z+Q_n)|/n^d$, and the odd independence density $\rho_{\rm od}$ is its supremum over odd independent sets. Gonzalez uses centred boxes; because our upper bounds hold uniformly over translated boxes and our extremal sets are periodic, both conventions give the same value (as noted in~\cite{fb}). We call an independent set $S$ \emph{unsaturated} if no vertex outside $S$ has all of its neighbours in $S$ (the term is from~\cite{fb}). In a graph of even positive degree every odd independent set is unsaturated, since a full outside neighbourhood has an even positive count.
+
+\section{Results}
+
+For distinct positive integers $a,b$ let $D_{a,b}=\{(\pm a,\pm b),(\pm b,\pm a)\}$ (eight vectors) and let $L_{a,b}$ be the \emph{$(a,b)$-leaper graph} on $\Z^2$, in which $x\sim y$ iff $y-x\in D_{a,b}$. The knight graph is $L_{1,2}$. The finite leaper graph on the $n\times n$ board is the subgraph induced on $Q_n$.
+
+\begin{theorem}\label{thm:leaper}
+Let $a\neq b$ be positive integers and $M=\max(a,b)$.
+\begin{enumerate}
+\item[(i)] If $S\subseteq\Z^2$ is unsaturated in $L_{a,b}$, then $|S\cap(z+Q_n)|\le\frac7{16}(n+2M+2)^2$ for all $z\in\Z^2$ and all $n>6M-2$.
+\item[(ii)] Every odd independent set of the finite leaper graph on the $n\times n$ board, $n>6M-2$, has at most $\frac7{16}(n+2M+2)^2$ vertices.
+\item[(iii)] $\rho_{\rm od}(L_{a,b})=7/16$. It is attained by a periodic set $S$ in which every vertex outside $S$ has $0$ or $7$ neighbours in $S$.
+\end{enumerate}
+\end{theorem}
+
+For $(a,b)=(1,2)$, part (iii) and the order of magnitude in (ii) are Gonzalez's Theorem~22~\cite{gonzalez}. Theorem~\ref{thm:leaper} does not give a matching lower bound on finite boards for leapers other than the knight; for the knight that lower bound is Proposition~24 of~\cite{caro2}.
+
+\begin{proposition}\label{prop:torus}
+Let $d\ge2$, let $m_1,\dots,m_d\ge4$, let $T=C_{m_1}\square\cdots\square C_{m_d}$ and $N=m_1\cdots m_d$. Every unsaturated set $S$ of $T$ satisfies $4d|S|\le(2d-1)N$. Equality holds if and only if all $m_i$ are even and $S=U\setminus C$, where $U$ is one of the two colour classes of $T$ and $C\subseteq U$ contains exactly one neighbour of every vertex of the other class $W$. Every such set is odd independent: each vertex of $W$ has exactly $2d-1$ neighbours in $S$ and each vertex of $C$ has none. Moreover, an unsaturated set $S$ attains equality if and only if every component of $T-S$ is a star $K_{1,2d}$.
+\end{proposition}
+
+For $m_1=\dots=m_d=m$ the inequality is Corollary~1.4 of~\cite{fb}, and for $d=2$ it is Theorem~5 of~\cite{gonzalez}; for unequal side lengths with $d\ge3$ it follows from the proof below. Whether a set $C$ as in Proposition~\ref{prop:torus} exists on a given even torus is a question about perfect codes in the bipartite sense (every vertex of $W$ has exactly one neighbour in $C$); we answer it only in the case below. When $4d$ divides every $m_i$, the set $C=\{x:\sum_j(2j-1)x_j\equiv0\pmod{4d}\}$ inside the even class satisfies the condition (this is the construction of~\cite[Theorem~2.1]{fb}). For $d=2$ the $4\times6$ torus has $(2d-1)N/(4d)=9$ an integer, yet no such $C$ exists, so the bound is not attained there (checked in Section~\ref{sec:verify}).
+
+Let $B=B_{p,q}$ be the bishop graph on the board $\{0,\dots,q-1\}\times\{0,\dots,p-1\}$ (column $x$, row $y$), where distinct squares are adjacent when they lie on a common diagonal. For $t\ge1$ the power $B^t$ joins distinct squares at distance at most $t$ in $B$.
+
+\begin{theorem}\label{thm:bishop}
+Let $2\le p\le q$, $t\ge2$, $s=p-1$ and $w=(t-1)s+2$. Then
+\[
+\alpha(B^t)=2\left\lceil\frac qw\right\rceil,\qquad \chi(B^t)=\left\lceil\frac{p\min(q,w)}2\right\rceil.
+\]
+\end{theorem}
+
+For $t=2$ we have $w=p+1$, and Theorem~\ref{thm:bishop} is Gonzalez's Theorem~18~\cite{gonzalez} for $\alpha_{\rm od}(B)=\alpha(B^2)$ and $\chi_{\rm so}(B)=\chi(B^2)$; our block construction is the same as his reflected orbits. For $p=1$ every power is edgeless.
+
+\section{Proof of Theorem~\ref{thm:leaper}}
+
+Write $D=D_{a,b}$. All eight vectors in $D$ have the same Euclidean length $R=\sqrt{a^2+b^2}$.
+
+\begin{lemma}\label{lem:triangle}
+No three points of $\Z^2$ form an equilateral triangle. Hence $t-t'\notin D$ for all $t,t'\in D$.
+\end{lemma}
+\begin{proof}
+If $0,u,v\in\Z^2$ formed an equilateral triangle of side $r$, then $|\det(u,v)|=\frac{\sqrt3}2r^2$ would be irrational, as $r^2$ is a positive integer; but the determinant is an integer. If $t-t'\in D$, then $0,t',t$ would be such a triangle with side $R$.
+\end{proof}
+
+\paragraph{The torus bound.} Let $\Lambda$ be the torus $(\Z/L\Z)^2$ with $L>8M$, with edges given by $D$. It is $8$-regular. All comparisons below are between points with coordinates in $[-2M,2M]$, whose differences have coordinates of absolute value at most $4M<L$; so equalities and inequalities among them are the same in $\Lambda$ as in $\Z^2$. Let $S$ be an unsaturated set of $\Lambda$ and let $H$ be the subgraph induced by $V(\Lambda)\setminus S$. By unsaturation every vertex of $H$ has a neighbour in $H$.
+
+\begin{lemma}\label{lem:nine}
+Every connected component of $H$ has at least nine vertices.
+\end{lemma}
+\begin{proof}
+Take an edge of the component and translate so that its endpoints are $0$ and $s\in D$. For each of the six vectors $t\in D\setminus\{s,-s\}$, the points $t$ and $s+t$ are adjacent, so at least one of them is in $H$; it then lies in the component, being adjacent to $0$ or to $s$ respectively. The fourteen points
+\[
+P=\{0,s\}\cup\{t,\ s+t:\ t\in D\setminus\{\pm s\}\}
+\]
+are distinct: $t\ne t'$ and $s+t\ne s+t'$ for $t\ne t'$; $t=s+t'$ would give $t-t'=s\in D$, excluded by Lemma~\ref{lem:triangle}; $t\neq0,s$ and $s+t\ne0,s$ since $t\neq -s,0$. So the component contains $0$, $s$ and at least one point from each of six disjoint pairs: at least eight vertices.
+
+Fix one of these six pairs and an endpoint $e\in H$ of it. If $e=s+t$ is attached to $s$, replace the oriented edge $(0,s)$ by $(s,0)$ and translate $s$ to the origin; this replaces $s$ by $-s$, maps the pair $\{t,s+t\}$ to $\{t-s,t\}$, which is the pair for the transverse vector $t$ relative to the new edge vector $-s$, and maps $P$ onto the corresponding set for $-s$. So we may assume $e=t$, i.e.\ $0$ and $t$ are adjacent vertices of $H$ with $t\neq\pm s$. The translated pair $-s,\ t-s$ is an edge, so one of its points is in $H$, adjacent to $0$ or to $t$, hence in the component. Neither point is in $P$:
+\begin{itemize}
+\item $-s\ne0,s$; $-s\neq t'$ because $t'\neq-s$; $-s=s+t'$ would give $t'=-2s$, which has length $2R$.
+\item $t-s\ne0$ and $t-s\neq s$ (as $t\ne s$ and $t\neq 2s$, the latter by length); $t-s=t'$ gives $t-t'=s$, excluded by Lemma~\ref{lem:triangle}; $t-s=s+t'$ gives $t-t'=2s$, and since $|t-t'|\le 2R=|2s|$ with equality only if $t=-t'$ is parallel to $s$, this forces $t=s$, which is excluded.
+\end{itemize}
+Thus the component has at least nine vertices.
+\end{proof}
+
+Put $N=L^2$ and $k=|S|$. The torus has $4N$ edges, and exactly $8k$ of them meet $S$ because $S$ is independent; so $|E(H)|=4N-8k$. A connected graph on $m\ge9$ vertices has at least $m-1\ge\frac89m$ edges, so Lemma~\ref{lem:nine} gives $4N-8k\ge\frac89(N-k)$, that is,
+\begin{equation}\label{eq:torus}
+16k\le 7N .
+\end{equation}
+
+\paragraph{Boxes in $\Z^2$ and finite boards.} Let $S\subseteq\Z^2$ be unsaturated, $z\in\Z^2$, $n>6M-2$, and $L=n+2M+2>8M$. Place $S\cap(z+Q_n)$ in the torus $(\Z/L\Z)^2$ by $x\mapsto x-z$, and leave the remaining $2M+2$ rows and $2M+2$ columns (the padding) unselected. Two board points are adjacent in the torus only if they are adjacent in $\Z^2$, since a move wrapping across the padding would need a coordinate change of at least $2M+3>M$; so the image is independent. An unselected board point all of whose eight $\Z^2$-neighbours lie in the box keeps its neighbourhood and so has an unselected neighbour. A board point with a $\Z^2$-neighbour outside the box has the corresponding torus neighbour in the padding, which is unselected. A padding point has a coordinate, say the first, in the padding interval $I=\{n,\dots,L-1\}$ of length $2M+2$; one of the moves $(\pm a,\cdot)$ keeps that coordinate in $I$ (as $a\le M$), giving an unselected neighbour. Thus the image is unsaturated in the torus, and \eqref{eq:torus} gives $|S\cap(z+Q_n)|\le\frac7{16}(n+2M+2)^2$. This is~(i).
+
+For (ii), apply the same embedding to an odd independent set $S$ of the finite board graph. An unselected board point with all eight neighbours on the board has $0$ or an odd number of them in $S$, so not all eight; every other board point and every padding point has an unselected neighbour as above. Then \eqref{eq:torus} applies.
+
+\paragraph{The construction for opposite parities.} Assume first that $a$ is odd and $b$ is even. Let $E=\{(x,y):x+y\text{ even}\}$ and let $C$ be the set of points $(2X,2Y)$ with
+\[
+X+Y\equiv0\pmod 2\qquad\text{and}\qquad \lfloor X/b\rfloor+\lfloor Y/b\rfloor\equiv0\pmod2 .
+\]
+Put $S=E\setminus C$. Every move changes the parity of $x+y$ (as $a+b$ is odd), so $S$ is independent, and a point of $C$ has no neighbour in $S$. Let $(x,y)\notin E$, say $x$ odd and $y$ even. Its neighbours $(x\pm b,y\pm a)$ have both coordinates odd, so they lie in $E\setminus C=S$. Its neighbours $(x\pm a,y\pm b)$ are the points $(2X,2Y)$ with $(X,Y)$ the four corners of the rectangle $\{X_0,X_0+a\}\times\{Y_0,Y_0+b\}$, where $X_0=(x-a)/2$ and $Y_0=(y-b)/2$. Since $a$ is odd and $b$ even, the condition $X+Y\equiv0$ holds at both corners of exactly one of the two columns $X_0,X_0+a$. In that column the two values of $Y$ differ by $b$, so $\lfloor Y/b\rfloor$ differs by exactly one and the second condition holds at exactly one of them. So exactly one of the four neighbours is in $C$. The case $x$ even, $y$ odd is the same with the coordinates exchanged. Hence every vertex outside $S$ has $0$ or $7$ neighbours in $S$, and $S$ is odd independent. $C$ is invariant under translation by $4b$ in each coordinate, has density $\frac14\cdot\frac12\cdot\frac12=\frac1{16}$, and $E$ has density $\frac12$; so $S$ is periodic with density $\frac7{16}$ in every translated box, up to $O(n)$ boundary terms.
+
+\paragraph{Other parities.} Let $2^e$ be the largest power of two dividing both $a$ and $b$. The graph $L_{a,b}$ is the disjoint union, over $r\in\{0,\dots,2^e-1\}^2$, of copies of $L_{a/2^e,b/2^e}$ on the classes $r+2^e\Z^2$, via $x\mapsto (x-r)/2^e$; using the same periodic set in each class gives a periodic odd independent set of the same density. So assume $a,b$ are not both even. If they have opposite parities we are done. If both are odd, every move preserves the parity of $x+y$, so $L_{a,b}$ splits into its restrictions to $E$ and to $E+(1,0)$, which are isomorphic by translation. The additive bijection $\phi(x,y)=((x+y)/2,(x-y)/2)$ from $E$ onto $\Z^2$ sends $D_{a,b}$ onto $D_{a',b'}$ with $a'=(a+b)/2$ and $b'=|a-b|/2$. These are distinct positive integers with $a'+b'=\max(a,b)$ odd, so they have opposite parities and the construction above applies to $L_{a',b'}$. Pulling it back by $\phi$ to $E$ and by $\phi$ composed with the translation to $E+(1,0)$ gives an odd independent set of $L_{a,b}$; it is periodic, because the preimage under $\phi$ of a finite-index lattice is a finite-index sublattice of $E$, and it selects the fraction $7/16$ of each parity class, hence has density $7/16$. Together with (i) this proves~(iii). \qed
+
+\begin{remark}
+The component count above follows the same pattern as Gonzalez's proof for the knight~\cite[Proposition~21]{gonzalez}, where equality forces the complement to consist of stars $K_{1,8}$, and as the proof of Proposition~\ref{prop:torus} below. The only input specific to leapers is that all moves have the same length (Lemma~\ref{lem:triangle} and the triangle inequality).
+\end{remark}
+
+\section{Proof of Proposition~\ref{prop:torus}}
+
+Let $S$ be unsaturated in $T$ and $H=T-S$. Every vertex of $H$ has a neighbour in $H$. Write $e_1,\dots,e_d$ for the unit vectors; since every $m_i\ge4$, the points $x+ke_i$ for $k=-1,0,1,2$ are distinct.
+
+\begin{lemma}\label{lem:star}
+Every component of $H$ has at least $2d+1$ vertices.
+\end{lemma}
+\begin{proof}
+Take an edge $uv$ of the component; after relabelling axes and translating, $u=0$ and $v=e_1$. For each of the $2(d-1)$ vectors $\tau=\pm e_j$, $j\neq1$, the adjacent points $u+\tau$, $v+\tau$ are not both in $S$; one of them is in $H$ and is adjacent to $u$ or $v$ respectively. These pairs are disjoint from each other and from $\{u,v\}$, which gives $2d$ vertices of the component in the layers $x_1\in\{0,1\}$. Choose one such vertex. If it is $u+\tau$, the edge $\{u-e_1,\,u+\tau-e_1\}$ has an endpoint in $H$ adjacent to $u$ or $u+\tau$; it lies in the layer $x_1=-1$. If it is $v+\tau$, the edge $\{v+e_1,\,v+\tau+e_1\}$ gives a vertex in the layer $x_1=2$. Either way the component has a further vertex.
+\end{proof}
+
+Let $h=N-|S|$ and let $c$ be the number of components of $H$. Then $|E(H)|\ge h-c\ge h-\frac h{2d+1}$. The torus has $dN$ edges, of which $2d|S|$ meet the independent set $S$, so $|E(H)|=dN-2d|S|$. Hence $dN-2d|S|\ge\frac{2d}{2d+1}(N-|S|)$, which rearranges to $4d|S|\le(2d-1)N$.
+
+\paragraph{Equality.} Equality forces $|E(H)|=h-c$ and $c=h/(2d+1)$: every component is a tree with exactly $2d+1$ vertices. Take a component and an edge $uv$ in it, with the notation of Lemma~\ref{lem:star}. The $2d$ vertices found in the layers $x_1\in\{0,1\}$ and one vertex outside these layers exhaust the component. In particular, for each transverse $\tau$ exactly one of $u+\tau$, $v+\tau$ lies in $H$: if both did, the component would contain $2d+1$ vertices in these two layers and, by the proof of Lemma~\ref{lem:star}, a further vertex outside them, more than $2d+1$ in all. If some transverse vertex were attached at $u$ and another at $v$, the proof of Lemma~\ref{lem:star} would give one vertex in the layer $x_1=-1$ and one in the layer $x_1=2$, which are distinct layers since $m_1\ge4$; that is too many. So, after exchanging $u$ and $v$ if necessary, $u+\tau\in H$ for all $2(d-1)\ge2$ transverse vectors $\tau$. For each such $\tau$ the unique outside vertex lies in $\{u-e_1,\,u+\tau-e_1\}$; two different $\tau$ give two such sets whose only common point is $u-e_1$. So the component is $u$ together with its $2d$ neighbours: a star $K_{1,2d}$ centred at $u$.
+
+Let $C$ be the set of star centres and $W$ the set of star leaves. A centre has only leaves as neighbours. Two leaves are not adjacent: leaves of the same star are not adjacent because the star is an induced tree, and leaves of different stars lie in different components of $H$. Vertices of $S$ are pairwise non-adjacent. So every edge of $T$ joins $W$ to $C\cup S$, and $T$ is bipartite with classes $U=C\cup S$ and $W$. A product of cycles is bipartite only if every $m_i$ is even, and then its two colour classes are $U$ and $W$. Each vertex of $W$ is a leaf of exactly one star, so it has exactly one neighbour in $C$. This proves the ``only if'' direction, and also shows that at equality every component of $H$ is a star $K_{1,2d}$. Conversely, if every component of $H$ is a star $K_{1,2d}$, then $|E(H)|=\frac{2d}{2d+1}h$ and the inequality above is an equality.
+
+Conversely, let all $m_i$ be even, let $U,W$ be the colour classes and let $C\subseteq U$ meet $\N(w)$ exactly once for each $w\in W$. Then $S=U\setminus C$ is independent. Each $w\in W$ has $2d-1$ neighbours in $S$, an odd number, and each vertex of $C$ has its neighbours in $W$, none in $S$; so $S$ is odd independent and in particular unsaturated. Counting edges between $C$ and $W$ gives $2d|C|=|W|=N/2$, so $|S|=\frac N2-\frac N{4d}=\frac{2d-1}{4d}N$. \qed
+
+\section{Proof of Theorem~\ref{thm:bishop}}
+
+Squares $(x,y)$ and $(x',z)$ of $B$ are in the same component only if $x+y\equiv x'+z\pmod2$. For two such squares put $h=|x'-x|$; then $h\equiv y-z\pmod 2$.
+
+\begin{lemma}\label{lem:reach}
+Let $t\ge2$ and let $(x,y)\neq(x',z)$ be squares of the same colour. They are at distance at most $t$ in $B$ if and only if $h\le V_t(y,z)$, where
+\[
+V_t(y,z)=(t-1)s+\begin{cases}|y+z-s|,& t\text{ even},\\ |y-z|,& t\text{ odd}.\end{cases}
+\]
+\end{lemma}
+\begin{proof}
+Let $V_t(y,z)$ first denote the largest total variation $\sum_{i=1}^t|r_i-r_{i-1}|$ of an integer sequence $r_0=y,r_1,\dots,r_t=z$ in $[0,s]$. Then $V_1(y,z)=|y-z|$ and $V_t(y,z)=\max_{0\le r\le s}\bigl(V_{t-1}(y,r)+|r-z|\bigr)$. Assume the displayed formula for $t-1$. The expression to be maximised is convex in $r$, so the maximum is at $r\in\{0,s\}$. For even $t$, $V_{t-1}(y,r)=(t-2)s+|y-r|$ and the values at $r=0,s$ are $(t-2)s+y+z$ and $(t-2)s+2s-y-z$, whose maximum is $(t-1)s+|y+z-s|$. For odd $t\ge3$, $V_{t-1}(y,r)=(t-2)s+|y+r-s|$ and the values at $r=0,s$ are $(t-2)s+(s-y)+z$ and $(t-2)s+y+(s-z)$, whose maximum is $(t-1)s+|y-z|$. This proves the formula.
+
+In a walk of at most $t$ bishop moves (pad with zero-length moves to exactly $t$), each move changes the column and the row by the same amount in absolute value. So $h$ is at most the total variation of the rows visited, which is at most $V_t(y,z)$. This proves ``only if''.
+
+For ``if'', suppose $h\le V_t(y,z)$. If $h<|y-z|$, consider the two points where a diagonal through one square meets the diagonal of opposite slope through the other. Their rows are $(y+z\pm h)/2$, which lie strictly between $y$ and $z$; their columns are $(x+x'\pm(z-y))/2$, which differ by $|y-z|\le s\le q-1$ and have midpoint $(x+x')/2\in[0,q-1]$. Two numbers with these properties cannot both lie outside $[0,q-1]$, since they cannot be on the same side of it and on opposite sides they would differ by at least $q+1$. All coordinates are integers by the parity condition. So one turning point is a square of the board and the distance is at most $2\le t$. (Gonzalez's Lemma~16~\cite{gonzalez} is a version of this crossing argument.)
+
+If $h\ge|y-z|$, start from the sequence with $r_1=\dots=r_{t-1}=y$, of variation $|y-z|$, and change the intermediate terms one unit at a time within $[0,s]$ until a sequence of variation $V_t(y,z)$ is reached. A unit change of one term changes the variation by $-2$, $0$ or $2$. Since $|y-z|\le h\le V_t(y,z)$ and all three numbers have the parity of $y-z$, some sequence along the way has variation exactly $h$. Follow it: the $i$-th move changes the row from $r_{i-1}$ to $r_i$ and the column by $|r_i-r_{i-1}|$ towards $x'$. The rows stay in $[0,s]$, the columns move monotonically from $x$ to $x'$, and moves of length zero are dropped. This is a walk of at most $t$ moves.
+\end{proof}
+
+\paragraph{Upper bound for $\alpha$ and lower bound for $\chi$.} Since $V_t(y,z)\ge(t-1)s=w-2$ and $V_t(y,z)\equiv h\pmod 2$, two squares of the same colour whose columns differ by at most $w-1$ satisfy $h\le V_t(y,z)$: if $V_t\ge w-1$ this is clear, and if $V_t=w-2$ then $h\le w-1$ and $h\equiv w\pmod 2$ give $h\le w-2$. So in any $w$ consecutive columns (or fewer, at the right edge) each colour class is a clique of $B^t$. Partition the columns into $\lceil q/w\rceil$ consecutive blocks of width $w$, the last possibly shorter; an independent set of $B^t$ has at most one square of each colour per block, so $\alpha(B^t)\le2\lceil q/w\rceil$. The first $\min(q,w)$ columns contain $p\min(q,w)$ squares, and the larger colour class among them is a clique of size $\lceil p\min(q,w)/2\rceil$.
+
+\paragraph{The colouring.} If $q\le w$, give every square of each colour class its own colour, reusing the same colours on the two classes (squares of different colours are at infinite distance). If $q>w$, number the blocks $0,1,2,\dots$ and colour the first block in this way. Colour the square $(kw+i,y)$ of block $k$ with the colour of $(i,y)$ if $t$ is odd or $k$ is even, and with the colour of $(i,s-y)$ if $t$ is even and $k$ is odd. This copying preserves colour classes: for odd $t$, $w=(t-1)s+2$ is even; for even $t$ the parity changes by $w+s-2y\equiv ts+2\equiv0$. Two distinct squares with the same colour and the same colour class are copies of the same square of block $0$ in blocks $k<k'$. If $k'=k+1$ their columns differ by exactly $w$ and their rows are $y,y$ (odd $t$) or $y,s-y$ (even $t$); in both cases $V_t=(t-1)s=w-2<w$, so they are not adjacent in $B^t$ by Lemma~\ref{lem:reach}. If $k'\ge k+2$ their columns differ by at least $2w=2(t-1)s+4>ts\ge V_t$. So the colouring is proper and uses $\lceil p\min(q,w)/2\rceil$ colours.
+
+\paragraph{The independent set.} Take the squares of the colouring classes of $(0,0)$ and $(0,1)$, that is, the copies of these two squares in all blocks. Every block, including a shortened last one, contains its column of offset $0$, so this set has $2\lceil q/w\rceil$ squares; the copies of $(0,0)$ and of $(0,1)$ have different colours in $B$, and copies of the same square are non-adjacent in $B^t$ by the previous paragraph. This proves Theorem~\ref{thm:bishop}. \qed
+
+\section{Verification}\label{sec:verify}
+
+The archive contains four Python~3 scripts (standard library only, exact integer arithmetic, no saved results) and a mutation test. Every reported success comes from \texttt{assert} statements that stop the script on failure. They check finite ingredients and finite instances; they do not check the proofs. Run from the \texttt{verify/} folder:
+\begin{itemize}
+\item \texttt{python3 leapers.py} checks, for all $66$ pairs $1\le a<b\le12$, the local facts of Lemmas~\ref{lem:triangle} and~\ref{lem:nine} (no $t-t'\in D$; the fourteen points of $P$ distinct; $-s,\,t-s\notin P$), and the periodic set of Theorem~\ref{thm:leaper}(iii): periodicity at every point of $[-P,P)^2$ for the period $P$ (the largest is $80$), density exactly $7/16$ on a period cell, and, with neighbours counted directly in $\Z^2$, $0$ selected neighbours at selected vertices and $0$ or $7$ at the others.
+\item \texttt{python3 torus\_equality.py} enumerates all unsaturated sets on the tori $4\times4$, $4\times5$, $5\times5$, $4\times6$, $4\times8$, $6\times6$ ($581$, $2821$, $20546$, $13921$, $334109$ and $1638950$ sets), checks $16|S|\le3N$, and checks that the sets attaining equality coincide with the family $U\setminus C$ of Proposition~\ref{prop:torus}, which it enumerates separately by exact-cover search ($8$ sets on $4\times4$ and on $4\times8$, none on the other four tori). It also checks that the periodic sets of~\cite[Theorem~2.1]{fb} on $(\Z/8)^2$ and $(\Z/12)^3$ have complements consisting of stars $K_{1,4}$ and $K_{1,6}$.
+\item \texttt{python3 bishop\_powers.py} computes all distances in $B_{p,q}$ by breadth-first search for $2\le p\le9$, $p\le q\le25$ ($164$ boards) and checks, for $2\le t\le8$, Lemma~\ref{lem:reach} for every pair ($5{,}329{,}534$ pair--power tests), the block cliques, the colouring and the independent set. For $t=2$ it also checks the odd-independence and strong-odd-colouring conditions in $B$ directly.
+\item \texttt{python3 bishop\_bruteforce.py} is written separately: it builds $B^t$ from boolean matrix powers and computes $\alpha(B^t)$ by exhaustive branch and bound, finds a clique of the claimed chromatic number, and finds a proper colouring with that many colours by exhaustive backtracking, for $2\le p\le4$, $p\le q\le10$, $2\le t\le5$ ($96$ cases).
+\item \texttt{python3 mutation\_tests.py} corrupts one input of each script (one cell of the leaper witness, one predicted equality set, the block width $w\mapsto w+1$ in both bishop checks) and confirms that each corrupted run raises an assertion error.
+\end{itemize}
+From a fresh unzip of the archive on an Apple M5 Max under Python~3.9.6, single-threaded, the five runs exit with status $0$ in at most $1$~s, about $14$~s, about $4$~s, at most $1$~s and at most $1$~s of wall time (whole-second timer in \texttt{run\_all.sh}); the whole run takes about $10$~s of user CPU time and $17$--$22$~s of wall time on that machine; the log is \texttt{logs/run\_all.log}.
+
+\section{Scope and limits}
+\begin{itemize}
+\item The three statements are proved on paper. The scripts check finite ingredients and finite cases only, and the proofs have been checked by the author with AI assistance and by an independent AI referee, not by specialists.
+\item For the knight, Theorem~\ref{thm:leaper} reproves Gonzalez's Theorem~22 and adds nothing new. For other leapers, part (ii) is only an upper bound on finite boards; we do not prove a matching lower bound $\frac7{16}n^2-O(n)$ there.
+\item Proposition~\ref{prop:torus} describes the extremal sets on finite tori with all sides at least four. It does not describe all sets of density $\frac{2d-1}{4d}$ in $\Z^d$, which is the question in~\cite[Remark~5(1)]{fb}. The inequality in it is due to Fern\'andez Burl\'o (equal sides) and Gonzalez ($d=2$); for unequal sides with $d\ge3$ it follows from our proof. We do not determine on which even tori a set $C$ as in Proposition~\ref{prop:torus} exists, beyond the case that $4d$ divides every side length.
+\item Theorem~\ref{thm:bishop} for $t=2$ is Gonzalez's Theorem~18. For $t\ge3$ it concerns $\alpha$ and $\chi$ of the power graph $B^t$, not odd independence or strong odd colouring of $B$.
+\item Citing works of~\cite{caro2} were taken from Semantic Scholar (one: \cite{caro1}); the OpenAlex list could not be retrieved during the search (rate limit).
+\end{itemize}
+
+\section{AI disclosure}
+Text and code were produced with substantial help from AI systems (Anthropic Claude, OpenAI ChatGPT, Google Gemini); the author directed the work.
+
+\begin{thebibliography}{9}\small
+\bibitem{caro1} Y.~Caro, M.~Petru\v{s}evski, R.~\v{S}krekovski and Zs.~Tuza, \emph{The odd independence number of graphs, I: Foundations and classical classes}, preprint, arXiv:2509.20763 (2025).
+\bibitem{caro2} Y.~Caro, M.~Petru\v{s}evski, R.~\v{S}krekovski and Zs.~Tuza, \emph{The odd independence number of graphs, II: Finite and infinite grids and chessboard graphs}, preprint, arXiv:2510.01897v1 (2025). \href{https://doi.org/10.48550/arxiv.2510.01897}{doi:10.48550/arxiv.2510.01897}.
+\bibitem{fb} A.~Fern\'andez Burl\'o, \emph{The odd independence density of the $d$-dimensional grid}, preprint v1, Zenodo (30 November 2026). \href{https://doi.org/10.5281/zenodo.24690142}{doi:10.5281/zenodo.24690142}.
+\bibitem{gonzalez} F.~Gonzalez, \emph{Odd independence in grid products, chessboard graphs, and pentagonal Laves tilings}, preprint, Zenodo (record of 18 August 2026). \href{https://doi.org/10.5281/zenodo.21994869}{doi:10.5281/zenodo.21994869}.
+\bibitem{knuth} D.~E.~Knuth, \emph{Leaper graphs}, Math.\ Gazette 78 (1994), 274--297; arXiv:math/9411240v1.
+\end{thebibliography}
+\end{document}

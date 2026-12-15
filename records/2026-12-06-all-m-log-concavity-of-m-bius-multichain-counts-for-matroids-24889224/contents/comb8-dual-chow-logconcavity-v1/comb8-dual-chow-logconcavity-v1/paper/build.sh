@@ -1,0 +1,1 @@
+pandoc paper.md -f markdown+tex_math_dollars+pipe_tables -s -o paper.tex -V geometry:margin=1in -V fontsize=10pt -V documentclass=article -V colorlinks=true -H hdr.tex && tectonic paper.tex 2>&1 | grep -i "missing\|error\|Overfull\|Writing"

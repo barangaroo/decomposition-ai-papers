@@ -1,0 +1,9 @@
+m=10: |V|=550 half-cube ell=252/55 tol=3520/90729 < mu=401/10000; rays=[44, 30] (paper [44, 30]); G minima=[299005, 10401] (paper [299005, 10401])
+   numeric worst normalized inner products by cone family: {'halfcube': np.float64(-0.03879685657286789), 'spoke': np.float64(-0.04007816602676222), 'hub1': np.float64(0.22984679204502437)}  (need >= -0.0401)
+m=11: |V|=1104 half-cube ell=5 tol=1/35 < mu=3/100; rays=[68, 51, 48] (paper [68, 51, 48]); G minima=[1525076, 103, 206] (paper [1525076, 103, 206])
+   numeric worst normalized inner products by cone family: {'halfcube': np.float64(-5.9887031645468545e-15), 'spoke': np.float64(-0.025531085558375192), 'hub1': np.float64(0.0015021267484664482), 'hub2': np.float64(0.007541556553878824)}  (need >= -0.03)
+m=12: |V|=2136 half-cube ell=688/123 tol=17958/639763 < mu=3/100; rays=[76, 57, 54] (paper [76, 57, 54]); G minima=[4983218, 103, 206] (paper [4983218, 103, 206])
+   numeric worst normalized inner products by cone family: {'halfcube': np.float64(-2.182755625230704e-15), 'spoke': np.float64(-0.02917334109994884), 'hub1': np.float64(-0.01358306963324657), 'hub2': np.float64(0.004837285952818461)}  (need >= -0.03)
+reduction margins D(n,p,q): {11: 6046560, 12: 27469, 13: 18032, 14: 6675}
+PASS: K(10,401/10000)<=550, K(11,3/100)<=1104, K(12,3/100)<=2136 => b(11)<=551, b(12)<=1105, b(13)<=2137
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 $V -B cleanroom_cones.py --numeric  65.42s user 1.96s system 43% cpu 2:34.87 total

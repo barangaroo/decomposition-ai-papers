@@ -1,0 +1,168 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{microtype,xcolor,graphicx}
+\definecolor{linkblue}{RGB}{20,55,105}
+\usepackage[colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{remark}[theorem]{Remark}
+
+\title[Note on Weil spherical $7$-designs for $p < 29$]{A note on the Bondarenko--Mitin spherical $7$-designs for primes $p < 29$}
+\author{Aditya Reddy Pullagurla}
+\date{November 2026}
+
+\begin{document}
+\begin{abstract}
+Bondarenko and Mitin (\texttt{arXiv:2611.26879}) construct antipodal spherical $7$-designs $X_p \subset S^{p-1}$ with $42(p-1)(p+2)^2$ points for every prime $p \ge 29$, from eigenlines of Weil operators. We record that their operator identities hold for every odd prime, and that changing one height parameter gives designs of the same size for $p \in \{7, 11, 13, 17, 19, 23\}$. At $p = 5$ their polygon ratio $1:1:4$ admits no solution; the totals $(21, 15, 42)$ give a $7$-design on $S^4$ with $2{,}868$ points. Other totals give fewer points than $42(p-1)(p+2)^2$ for $p \le 23$, for example $8{,}310$ instead of $20{,}412$ on $S^6$; these sizes remain far above the Delsarte--Goethals--Seidel bound. Valid heights are certified by exact computer algebra. We also note that their Proposition~2 is a weighted complex projective $3$-design statement.
+\end{abstract}
+\maketitle
+
+\section{Extension of Theorem~1 of \texttt{arXiv:2611.26879} to all primes $p \ge 7$}
+
+We follow the notation of Bondarenko and Mitin~\cite{BM} throughout. Let $p$ be an odd prime and $m = (p-1)/2$. Inspection of Sections~3 and~4 of~\cite{BM} shows that Lemma~4 (cyclic centralizers $C(X)$ and simplicity of the spectrum of $U_{g_X}$ on the odd-function space $H \cong \mathbb{C}^m$), Lemma~5 (the matrix averages over $\mathcal{M}$), and Proposition~2 (the second, fourth, and weighted sixth angular moments on $S^{2m-1} \subset \mathbb{C}^m$) use only invertibility of $2$ in $\mathbb{F}_p$, distinctness of $1^2, \dots, m^2 \pmod p$, and $U_{-I}|_H = -I$, and therefore hold verbatim for every odd prime $p \ge 3$.
+
+In Section~2 of~\cite{BM}, the restriction $p \ge 29$ enters solely in Lemma~3 via the choice $h_1=h_2=h_3 = 5/(6p)$: at $p=7$ the cubic $F_7(t)$ has negative discriminant, while for $p \in \{11, 13, 17, 19, 23\}$ its three roots are real and distinct with $ph_5, ph_6 \in (0, p)$ and $ph_4$ slightly negative. Keeping the nonsplit and nilpotent squared heights
+\begin{equation}\label{eq:h7h8}
+ (1 - h_8)^3 = \frac{(p-1)(p+2)}{p(p+4)}, \qquad
+ (1 - h_7)^3 = \frac{(p-1)(p+2)(p+1)^2}{p^3(p+4)}
+\end{equation}
+and the polygon table of~\cite[Table~1]{BM} unchanged, let $a_i = p h_i$ ($i=1,2,3$) be any rational parameters in $(0, p)$. Then $a_4, a_5, a_6 = p h_4, p h_5, p h_6$ are the roots of $F_p(t) = t^3 - s_1 t^2 + \frac{1}{2}(s_1^2 - s_2)t - \frac{1}{6}(s_1^3 - 3s_1 s_2 + 2s_3)$, where
+\begin{align*}
+ s_1 &= \frac{12(p+2)^2}{p(p+1)} - (a_1+a_2+a_3) - \frac{6(p-1)}{p+1}(ph_7) - \frac{48}{p}(ph_8),\\
+ s_2 &= \frac{36(p+2)}{p+1} - (a_1^2+a_2^2+a_3^2) - \frac{6(p-1)}{p+1}(ph_7)^2 - \frac{48}{p}(ph_8)^2,\\
+ s_3 &= \frac{180p(p+2)}{(p+1)(p+4)} - (a_1^3+a_2^3+a_3^3) - \frac{6(p-1)}{p+1}(ph_7)^3 - \frac{48}{p}(ph_8)^3.
+\end{align*}
+
+\begin{proposition}[All primes $p \ge 7$ with $|X_p| = 42(p-1)(p+2)^2$]\label{prop:p7}
+For every prime $p \ge 7$, there is an explicit antipodal spherical $7$-design $X_p \subset S^{p-1}$ with $|X_p| = 42(p-1)(p+2)^2$. Specifically, alongside~\cite[Theorem~1]{BM} ($h_1=h_2=h_3 = 5/(6p)$ for $p \ge 29$), for the six remaining primes $7 \le p \le 23$ all squared heights lie strictly in $(0,1)$ and the three roots of $F_p(t)/p$ are real, distinct, and strictly in $(0,1)$ (and disjoint from the other latitudes) under each of the following rational choices:
+\begin{enumerate}
+ \item \emph{(Equal heights, Table~1 polygon orders $\{21, 7, 42, 168\}$ unchanged):} $h_1=h_2=h_3 = u_p$ with $u_7 = 9/256$, $u_{11} = 1/44$, and $u_p = 1/(2p)$ for $p \in \{13, 17, 19, 23\}$; or via the single rational formula
+ \[
+  h_1 = h_2 = h_3 = \frac{5p - 4}{p(6p + 84)},
+ \]
+ certified by exact Sturm sequences for every prime $7 \le p \le 101$ (overlapping $p \ge 29$).
+ \item \emph{(Split heights with wide root separation for $7 \le p \le 41$):} $h_1 = h_2 = \frac{1}{4p}$ (giving a regular $14$-gon) and $h_3 = \frac{3}{2(p-4)}$ (giving a regular $7$-gon).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For each prime in the stated ranges ($7 \le p \le 23$ for $u_p$, all $24$ primes $7 \le p \le 101$ for $(5p-4)/[p(6p+84)]$, and all $11$ primes $7 \le p \le 41$ for the split choice), exact arithmetic in the ordered field $K_p = \mathbb{Q}((1-h_7), (1-h_8))$ (certified both by exact Sturm sequences of $F_p(px)$ on $(0,1)$ and by rational cube-root interval arithmetic at explicit rational sample points separating the roots) gives $\operatorname{disc}(F_p) > 0$ and three distinct real roots strictly in $(0,1)$ disjoint from $\{h_1, h_2, h_3, h_7, h_8\}$. Combining $7 \le p \le 23$ with~\cite[Theorem~1]{BM} for $p \ge 29$ covers every prime $p \ge 7$. Table~\ref{tab:bm42} lists the parameters for $7 \le p \le 23$.
+\end{proof}
+
+\begin{table}[!ht]
+\caption{Parameters extending $|X_p| = 42(p-1)(p+2)^2$ to $p \in \{7, 11, 13, 17, 19, 23\}$.}\label{tab:bm42}
+\centering
+\small
+\begin{tabular}{@{}rrllll@{}}
+\toprule
+$p$ & $|X_p|$ & Clean equal $u_p$ & Formula $u(p)$ & Split $(u, v)$ & Cubic roots $(h_4, h_5, h_6)$ under split $(u,v)$ \\
+\midrule
+$7$  & $20{,}412$  & $9/256$ & $31/882$  & $(1/28,\ 1/2)$  & $(0.034122,\ 0.444279,\ 0.535137)$ \\
+$11$ & $70{,}980$  & $1/44$  & $17/550$  & $(1/44,\ 3/14)$ & $(0.019207,\ 0.246143,\ 0.432072)$ \\
+$13$ & $113{,}400$ & $1/26$  & $61/2106$ & $(1/52,\ 1/6)$  & $(0.020229,\ 0.197796,\ 0.377125)$ \\
+$17$ & $242{,}592$ & $1/34$  & $27/1054$ & $(1/68,\ 3/26)$ & $(0.022388,\ 0.137432,\ 0.299023)$ \\
+$19$ & $333{,}396$ & $1/38$  & $91/3762$ & $(1/76,\ 1/10)$ & $(0.023098,\ 0.117764,\ 0.270679)$ \\
+$23$ & $577{,}500$ & $1/46$  & $1/46$    & $(1/92,\ 3/38)$ & $(0.023922,\ 0.089848,\ 0.227367)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Irrationality of heights and pairwise distinctness of eigenlines]
+Put $B_p = (1-h_8)^3$ and $A_p = (1-h_7)^3 = B_p(p+1)^2/p^2$. For every odd prime $p \ge 3$, $v_p(B_p) = -1$, $v_p(A_p B_p) = -4$, and $v_p(A_p B_p^2) = -5$ are not divisible by $3$, ruling out $B_p, A_p B_p, A_p B_p^2 \in (\mathbb{Q}^\times)^3$. Moreover, $A_p = (\frac{p+1}{p})^3 R_p$ with $R_p := \frac{(p-1)(p+2)}{(p+1)(p+4)}$; since $\gcd(p-1,p+1) = 2$, $p+2, p+4$ are odd, and $\gcd(p-1,p+4) \mid 5$, one has $d := \gcd((p-1)(p+2), (p+1)(p+4)) \in \{2, 10\}$ ($d=10$ iff $p \equiv 1 \pmod 5$). If $R_p = a^3/b^3$ in lowest terms ($1 \le a < b$), then $a^3 = (p-1)(p+2)/d$ and $3a^2 < b^3 - a^3 = (4p+6)/d$, contradicting $27(p-1)^2(p+2)^2 > 4(2p+3)^3$ for $p \ge 5$ when $d=2$ (with $R_3 = 5/14 \notin (\mathbb{Q}^\times)^3$) and $135(p-1)^2(p+2)^2 > 4(2p+3)^3$ for $p \ge 3$ when $d=10$. Thus $\langle A_p, B_p \rangle$ has order $9$ in $\mathbb{Q}^\times/(\mathbb{Q}^\times)^3$, giving $[K_p : \mathbb{Q}] = 9$ and $\mathbb{Q}$-linear independence of $\{1, h_7, h_8\}$; hence no rational $(h_1,h_2,h_3)$ makes $(h_4,h_5,h_6)$ all rational under~\eqref{eq:h7h8}. Finally, for every prime $p \ge 5$, all $\frac{p-1}{2}(p^2+p+1)$ Weil eigenlines in $\mathbb{C}P^{m-1}$ are pairwise distinct: for $p \ge 13$ any two distinct centralizers $C(X) \ne C(X')$ generate either $\mathrm{SL}_2(\mathbb{F}_p)$ or a Borel subgroup, both acting irreducibly on $H$, and for $p \in \{5, 7, 11\}$ direct cyclotomic computation confirms zero shared eigenlines.
+\end{remark}
+
+\section{The boundary case $p = 5$ ($S^4$) and smaller polygon counts}
+
+More generally, let $W_s = \sum_{\ell} N_{s,\ell}$, $W_n$, and $W_0$ be arbitrary integer polygon totals per eigenline (with every polygon order $\ge 7$), so $|X_p| = (p-1)(b_s W_s + b_n W_n + b_0 W_0)$. Letting $p_a = b_a W_a / (b_s W_s + b_n W_n + b_0 W_0)$, matching the equatorial sixth moment via~\cite[Proposition~2]{BM} requires
+\[
+ p_a\,\mathbb{E}_a[(1 - h)^3] = Q_a(p) := \frac{4(p-1)}{p^3(p+2)(p+4)}\,b_a c_a^2 \qquad (a \in \{s, n, 0\}).
+\]
+
+\begin{proposition}[Threshold $p=5$ and compact Weil $7$-designs]\label{prop:p5}
+At $p = 5$ ($S^4$), under the polygon ratio $W_s : W_n : W_0 = 1 : 1 : 4$ of~\cite{BM}, no non-negative distribution of split squared heights (with any number of shells) exists: the required split moments $m_k = \mathbb{E}_s[h^k]$ satisfy the exact inequality
+\[
+ m_1 m_3 - m_2^2 < -4.74 \times 10^{-4} < 0,
+\]
+violating Cauchy--Schwarz $(\mathbb{E}_s[h^2])^2 \le \mathbb{E}_s[h]\mathbb{E}_s[h^3]$. However, choosing $(W_s, W_n, W_0) = (21, 15, 42)$ (three $7$-gons per split line, a $15$-gon per nonsplit line, and a $42$-gon per nilpotent line) yields an explicit antipodal spherical $7$-design $X_5 \subset S^4$ with $|X_5| = 2{,}868$. Similarly, optimizing $(W_s, W_n, W_0)$ reduces $|X_p|$ to $8{,}310$ at $p=7$ (vs.\ $20{,}412$), $33{,}140$ at $p=11$ (vs.\ $70{,}980$), and $55{,}020$ at $p=13$ (vs.\ $113{,}400$), as summarized in Table~\ref{tab:compact}.
+\end{proposition}
+
+\begin{table}[!ht]
+\caption{Reduced-size Weil spherical $7$-designs on $S^{p-1}$ ($p = 5, 7, 11, 13, 17, 19, 23$).}\label{tab:compact}
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrllll@{}}
+\toprule
+Sphere ($p$) & Compact $|X_p|$ & $42(p-1)(p+2)^2$ & $(W_s, W_n, W_0)$ & Split polygons & Fixed $h$ & Cubic roots $(h_a, h_b, h_c)$ \\
+\midrule
+$S^4$ ($p=5$)   & $2{,}868$   & ---          & $(21, 15, 42)$  & $(7,7,7)$   & ---    & $(0.23886,\ 0.29413,\ 0.65865)$ \\
+$S^6$ ($p=7$)   & $8{,}310$   & $20{,}412$   & $(21, 17, 55)$  & $(7,7,7)$   & ---    & $(0.15371,\ 0.18378,\ 0.52279)$ \\
+$S^{10}$ ($p=11$)& $33{,}140$ & $70{,}980$   & $(21, 20, 69)$  & $(7,7,7)$   & ---    & $(0.06601,\ 0.08964,\ 0.36598)$ \\
+$S^{12}$ ($p=13$)& $55{,}020$ & $113{,}400$  & $(21, 21, 74)$  & $(7,7,7)$   & ---    & $(0.04838,\ 0.05599,\ 0.31797)$ \\
+$S^{16}$ ($p=17$)& $155{,}520$& $242{,}592$  & $(28, 27, 98)$  & $(7,7,7,7)$ & $1/15$ & $(0.04177,\ 0.06501,\ 0.26867)$ \\
+$S^{18}$ ($p=19$)& $216{,}864$& $333{,}396$  & $(28, 28, 97)$  & $(7,7,7,7)$ & $1/19$ & $(0.03127,\ 0.05751,\ 0.24329)$ \\
+$S^{22}$ ($p=23$)& $385{,}286$& $577{,}500$  & $(28, 29, 102)$ & $(7,7,7,7)$ & $1/31$ & $(0.01238,\ 0.04494,\ 0.20475)$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{remark}[Scope of the size reductions]\label{rem:scope}
+The reductions in Table~\ref{tab:compact} are relative to the formula $42(p-1)(p+2)^2$ of~\cite{BM} only. They are not small in absolute terms: the Delsarte--Goethals--Seidel bound~\cite{DGS} for a spherical $7$-design on $S^{d-1}$ is $2\binom{d+2}{3}$, that is $70$, $168$ and $4{,}600$ for $d = 5, 7, 23$, and for $d = 23$ it is attained: a tight $7$-design in $\mathbb{R}^{23}$ exists and is unique~\cite{BS}, so it has $4{,}600$ points, about $84$ times smaller than the $385{,}286$ points listed for $p = 23$. We have not compared with the best known $7$-designs in dimensions $5, 7, 11, 13, 17, 19$.
+\end{remark}
+
+\begin{remark}[How the statements were checked]
+The parameters in Tables~\ref{tab:bm42} and~\ref{tab:compact} are certified by exact Sturm sequences and rational interval arithmetic in a Python script. Independently, the point sets for the equal-height choices at $p = 7, \dots, 23$ and for the reduced designs at $p = 5, 7$ were rebuilt numerically and satisfy the degree-$6$ moment criterion to about $10^{-13}$ relative error (full frame potential for $p \le 13$, $300$ random directions for $p = 17, 19, 23$). A Lean~4 file proves existence of valid heights for one equal-height choice per prime ($p h_1 = 123/500, 1/4, 3/10, 7/20, 7/20, 2/5$ for $p = 7, 11, 13, 17, 19, 23$, which differ from the values in Table~\ref{tab:bm42} except at $p = 11$) and the non-existence statement at $p = 5$ for six nonnegative heights; it does not formalise the point sets or the design property, which rest on the proof in~\cite{BM}.
+\end{remark}
+
+\section{Weighted complex projective $3$-designs of orthonormal bases in $\mathbb{C}^{(p-1)/2}$}
+
+While full-space finite oscillator / Clifford frames in $\mathbb{C}^p$ for odd primes $p$ form projective $2$-designs~\cite{GHS,KG}, Proposition~2 of~\cite{BM} immediately yields an exact weighted projective $3$-design of $p^2+p+1$ orthonormal bases on the odd subspace $\mathbb{C}^{(p-1)/2}$.
+
+\begin{proposition}[Odd-subspace Weil projective $3$-design]\label{prop:3design}
+For every odd prime $p \ge 3$ and $m = (p-1)/2$, weighting the split, nonsplit, and nilpotent Weil eigenbases in $\mathbb{C}^m$ by $4c_s^2 : 4c_n^2 : 4c_0^2 = (p-1)^2 : (p+1)^2 : 4p^2$ (total family probabilities $\frac{(p-1)^2}{2p(p+3)}$, $\frac{p^2-1}{2p(p+3)}$, and $\frac{4}{p+3}$) gives a weighted complex projective $3$-design: for every unit vector $z \in \mathbb{C}^m$,
+\[
+ \mathbb{E}\bigl[|\langle z, u \rangle|^{2k}\bigr] = \binom{m+k-1}{k}^{-1} = \frac{1}{m},\ \frac{2}{m(m+1)},\ \frac{6}{m(m+1)(m+2)} \qquad (k = 1, 2, 3).
+\]
+In particular, at $p = 13$ ($m = 6$), the $183$ orthonormal Weil bases ($91$ split, $78$ nonsplit, $14$ nilpotent, $1{,}098$ unit vectors) with family probabilities $(9/26, 21/52, 1/4)$ form an exact weighted projective $3$-design in $\mathbb{C}^6$. This is far from minimal: Hoggar's tight $3$-design on $\mathbb{CP}^5$ has $126$ points (\cite[Example~7]{Hoggar}, as cited in~\cite{Lindblad}; we did not consult~\cite{Hoggar} directly).
+\end{proposition}
+
+\begin{proof}
+Since $\sum_a b_a c_a^2 = \frac{1}{4}p^2(p+1)(p+3)$ and $p+1 = 2(m+1)$, $p+3 = 2(m+2)$, dividing the identities of~\cite[Proposition~2]{BM} by $m \sum_a b_a c_a^2$ gives $1/m$, $2/[m(m+1)]$, and $6p^2 / [m p^2 (m+1)(m+2)] = 6/[m(m+1)(m+2)]$.
+\end{proof}
+
+\section{How to verify}
+The accompanying archive contains the verifier and its data. From the unpacked folder run
+\begin{center}\texttt{python3 verify/verify.py}\end{center}
+(Python~3 standard library only). It recomputes every height cubic in exact rational and number-field arithmetic, counts roots by Sturm sequences, checks the $p = 5$ dichotomy, builds all eigenprojectors exactly for $p \le 13$ and checks the degree-$7$ moments of the designs on $S^4$, $S^6$, $S^{10}$, $S^{12}$, and runs five negative controls. Expected last line: \texttt{ALL GATES PASSED}; the run takes about $30$ seconds on an Apple M-series laptop. The optional script \texttt{tools/numeric\_rebuild.py} (needs NumPy, about two minutes) rebuilds eight of the point sets in floating point and tests the degree-$6$ criterion directly. The Lean~4 file is in \texttt{lean/}; it needs Mathlib and was not rebuilt for this record (the stored build log is in \texttt{logs/}).
+
+\section{What this note does not show}
+\begin{itemize}
+ \item It adds nothing to the asymptotic result of~\cite{BM}. Extending the range of primes is a finite computation for six primes; the authors may already know it.
+ \item The $7$-design property is checked end to end in exact arithmetic only for $p \le 13$. For $p = 17, 19, 23$ it follows from the proof in~\cite{BM} once the heights are valid, and was otherwise tested only numerically in $300$ random directions.
+ \item The single formula for $7 \le p \le 101$, the split-height family, and the reduced designs for $p \ge 11$ were checked by one program only.
+ \item The reduced point counts are not competitive with known designs where those exist (Remark~\ref{rem:scope}), and we did not search the literature for the best known $7$-designs in dimensions $5, 7, 11, 13, 17, 19$.
+ \item The Lean file does not formalise the Weil operators, the point sets or the design property.
+ \item Neither the authors of~\cite{BM} nor any specialist has seen this note.
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{BS}
+E.~Bannai and N.~J.~A.~Sloane, \emph{Uniqueness of certain spherical codes}, Canad.\ J.\ Math.\ \textbf{33} (1981), no.~2, 437--449, \texttt{doi:10.4153/CJM-1981-038-7}.
+\bibitem{BM}
+A.~Bondarenko and D.~Mitin, \emph{Small spherical $7$-designs in prime dimensions}, preprint, \texttt{arXiv:2611.26879} (2026).
+\bibitem{DGS}
+P.~Delsarte, J.~M.~Goethals and J.~J.~Seidel, \emph{Spherical codes and designs}, Geom.\ Dedicata \textbf{6} (1977), 363--388, \texttt{doi:10.1007/BF03187604}.
+\bibitem{GHS}
+S.~Gurevich, R.~Hadani and N.~Sochen, \emph{The finite harmonic oscillator and its applications to sequences, communication and radar}, IEEE Trans.\ Inform.\ Theory (2008), \texttt{doi:10.1109/TIT.2008.926440}.
+\bibitem{Hoggar}
+S.~G.~Hoggar, \emph{$t$-designs in projective spaces}, European J.\ Combin.\ \textbf{3} (1982), no.~3, 233--254, \texttt{doi:10.1016/S0195-6698(82)80035-8}.
+\bibitem{KG}
+R.~Kueng and D.~Gross, \emph{Qubit stabilizer states are complex projective $3$-designs}, preprint, \texttt{arXiv:1510.02767} (2015).
+\bibitem{Lindblad}
+A.~Lindblad, \emph{Designs related through projective and Hopf maps}, Discrete Comput.\ Geom.\ (2026), \texttt{doi:10.1007/s00454-025-00805-7}; \texttt{arXiv:2310.12091}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,16 @@
+Build completed successfully (2663 jobs).
+'FlatDurer.Final.final_fixedAxisClosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatDurer.Final.final_arbitrarilyFlatOpenCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatDurer.Final.allFaces_hasNoNet'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatDurer.Mild.witM_of_forest' depends on axioms: [propext, Classical.choice, Quot.sound]
+Final.final_fixedAxisClosed : ∃ S,
+  S.card = 276 ∧
+    (∀ p ∈ S, ∀ (i : Fin 3), ∃ q, p.ofLp i = ↑q) ∧
+      IsTriangulatedPolytope S ∧
+        ∀ (s : ℝ),
+          0 < s →
+            s ≤ (1 / 2) ^ 538 →
+              IsTriangulatedPolytope (squeezed S e₃ s) ∧
+                (faces (squeezed S e₃ s)).card = 548 ∧ HasNoNet (faces (squeezed S e₃ s))
+@Final.allFaces_hasNoNet' : ∀ {s : ℝ}, 0 < s → s ≤ (1 / 2) ^ 538 → HasNoNet (allFaces s)
+@Final.cell_hasNoNet' : ∀ {k : ℕ}, k < 4 → ∀ {s : ℝ}, 0 < s → s ≤ (1 / 2) ^ 538 → HasNoNet (cellFaces k s)

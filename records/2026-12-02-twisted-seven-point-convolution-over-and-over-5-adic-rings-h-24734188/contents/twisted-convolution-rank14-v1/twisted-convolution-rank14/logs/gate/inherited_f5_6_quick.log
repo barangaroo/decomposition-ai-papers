@@ -1,0 +1,44 @@
+== f5_6 quick check: JOBS=2
+== building into verify/f5_6/build/
++ c++ -std=c++20 -O3 -o build/enum_12_6_6 swarm/cpp/enum_12_6_6.cpp -lpthread
++ c++ -std=c++20 -O3 -o build/classify_12_6_6 swarm/cpp/classify_12_6_6.cpp -lpthread
++ c++ -std=c++20 -O3 -o build/stage2_exhaust_f5 swarm/cpp/stage2_exhaust_f5.cpp -lpthread
++ c++ -std=c++20 -O3 -DHOST_ONLY -x c++ -o build/verify_cuda_a_cpu swarm/cuda/verify_cuda_a.cu -lpthread
++ c++ -std=c++20 -O3 -DHOST_ONLY -x c++ -o build/verify_cuda_b_cpu swarm/cuda/verify_cuda_b.cu -lpthread
++ cc -O3 -o build/count_rowfixed audit/count_rowfixed.c
++ cc -O3 -o build/solve_file audit/solve_file.c
++ cc -O3 -o build/rowrun audit/full/rowrun.c -lpthread
++ cc -O3 -o build/ctrl2 audit/full/ctrl2.c -lpthread
++ cc -O3 -o build/cmp_fast2 audit/full/cmp_fast2.c -lpthread
++ cc -O3 -o build/leafcheck audit/full/leafcheck.c -lpthread
+PASS f5_6: build of all verifiers
+== 1. classification (swarm C++, swarm Python, auditor C)
+PASS f5_6: swarm enumerator: 10 row-1 orbits, 361556 nodes, 239752 systematic solutions, |N| = 882213120
+PASS f5_6: swarm classifier: 31 monomial classes, mass sum |N| = 882213120, 8842988696371200 distinct codes
+PASS f5_6: classifier output reproduces the shipped class list (classes_31.txt, classes.json) byte for byte
+PASS f5_6: Python (swarm): 31 classes audited, 465 pairs inequivalent, mass 882,213,120; |S6 cap S6^c| >= 6 => symmetric rank >= 13
+PASS f5_6: Python (swarm) systematic enumeration: 361,556 nodes, 239,752 solutions, |N| = 882,213,120
+PASS f5_6: Python verifiers are stdlib-only and float-free (AST audit)
+PASS f5_6: auditor count_rowfixed: sum over 10 row-1 orbits (1620 rows) of size*solutions*4! = 882213120
+== 2. positive / negative controls
+PASS f5_6: Python (swarm) positive controls: weight-7 Cauchy-Binet identity, F_{5^4} rank 8, F_{5^5} rank 10, planted 31/31
+PASS f5_6: auditor slow solver, positive controls F_{5^n} n=2..6 (R=6,6,9,12,15): 640/160/96/80/44 scalings found
+PASS f5_6: auditor slow solver, 9 negative controls (one column of C3 perturbed): 0 solutions each
+PASS f5_6: auditor control generator (seed 1) reproduces the shipped control instances
+PASS f5_6: auditor fast solver, positive controls (seed 1): planted scaling found in 24/24 runs, counts = original log
+PASS f5_6: auditor fast solver, negative controls (seed 1): 0 solutions in 28/28 runs, output = original log
+PASS f5_6: auditor: table-driven vs generic front end on 1500 random class triples, 0 mismatches
+PASS f5_6: auditor: leaf (exact 3906-word determinant) path, 1000 random tests, 0 mismatches
+== 3. swarm verifiers on the 100 stratified orbits (all 31 classes)
+PASS f5_6: swarm Verifier A: self-tests (planted 31/31, F_{5^4} rank-8 control) and 100 orbits / 28003 triples, 0 division algebras
+PASS f5_6: swarm Verifier B: self-tests and 100 orbits / 28003 triples, 0 division algebras, same checksum
+PASS f5_6: swarm stage-2 exhauster: 100 orbits, 28003 triples, 0 division algebras, per-orbit checksums = shipped file
+== 4. second-round auditor: own S_3/PAut reduction, full row u=30 (M19 cell) solved, row u=27 counted
+PASS f5_6: auditor rowrun u=30 (M19, trivial PAut): 201026 MI cosets, 4255516 triples, ALL solved, 0 division algebras
+PASS f5_6: auditor rowrun u=30: empty solutions file, per-cell counts = original full run
+PASS f5_6: auditor class data: |Aut(S6)| = |PAut_mon| for 31/31 classes and sum 2073600*|S6|/|PAut| = 882213120 = normalized count (classification complete)
+PASS f5_6: auditor rowrun u=27 (M10, |PAut|=4; all four cases u<v<w, u<v=w, u=v<w, u=v=w): 458798 MI cosets, 5344402 triples
+PASS f5_6: auditor rowrun u=27: per-cell triple counts = original full run
+PASS f5_6: swarm's own counts for rows 27 and 30 (mi_ge_u, s3_triples) equal the auditor's recount
+== f5_6 quick check finished in 1354 s wall, 0 failure(s); outputs in verify/f5_6/build/work/
+JOBS=2 sh verify/f5_6/quick.sh  1093.54s user 11.32s system 81% cpu 22:34.21 total

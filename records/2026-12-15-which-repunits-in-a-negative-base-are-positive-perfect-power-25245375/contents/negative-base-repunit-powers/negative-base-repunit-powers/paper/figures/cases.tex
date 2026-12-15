@@ -1,0 +1,33 @@
+% Figure 1: which step of the proof excludes each pair (length n, prime exponent q).
+% Exact case division of Section 3; no data. Compiled as part of the paper.
+% Body of the tikzpicture environment in the paper (x=1.88cm, y=0.86cm).
+  \tikzset{cell/.style={draw=black,thick,minimum width=1.8cm,minimum height=0.78cm,align=center,inner sep=1pt},
+           s0/.style={cell,fill=gray!8},
+           s1/.style={cell,pattern=north east lines,pattern color=gray!55},
+           s3/.style={cell,fill=gray!30},
+           s4/.style={cell,fill=gray!55},
+           lab/.style={fill=white,inner sep=1pt,font=\footnotesize,align=center}}
+  % column headers: length n
+  \foreach \c/\t in {1/{$n=3$},2/{$n=5$},3/{$n=7$},4/{$n=9$},5/{$n\ge 11$ odd}}
+    \node at (\c,0.75) {\t};
+  % row headers: prime exponent q
+  \foreach \r/\t in {0/{$q=3$},-1/{$q=5$},-2/{$7\le q\le 113$},-3/{$q\ge 127$}}
+    \node[anchor=east] at (0.45,\r) {\t};
+  % n = 3 and n = 9: divisible by 3, excluded by S0 (Bennett--Levin), except (-19,3,7,3)
+  \foreach \r in {0,-1,-2,-3} { \node[s0] at (1,\r) {}; \node[s0] at (4,\r) {}; }
+  \node[lab] at (1,0) {S0, except\\[-2pt] $(-19,3,7,3)$};
+  \foreach \r in {-1,-2,-3} \node[lab] at (1,\r) {S0};
+  \foreach \r in {0,-1,-2,-3} \node[lab] at (4,\r) {S0};
+  % n = 5
+  \node[s3] at (2,0) {}; \node[lab] at (2,0) {S3};
+  \node[s4] at (2,-1) {}; \node[lab] at (2,-1) {S4};
+  \node[s3] at (2,-2) {}; \node[lab] at (2,-2) {S3};
+  \node[s1] at (2,-3) {}; \node[lab] at (2,-3) {S1};
+  % n = 7
+  \node[s1] at (3,0) {}; \node[lab] at (3,0) {S1 (cubes)};
+  \foreach \r in {-1,-2,-3} { \node[s1] at (3,\r) {}; \node[lab] at (3,\r) {S1}; }
+  % n >= 11
+  \foreach \r in {0,-1,-2,-3} { \node[s1] at (5,\r) {}; \node[lab] at (5,\r) {S1}; }
+  \node[anchor=north west,font=\footnotesize,align=left,text width=10.4cm] at (-0.6,-3.6)
+    {Even $n$, even exponents and $|x|<10^4$ are excluded by S0. Light grey: S0 (published input).\\
+     Hatched: S1 (Lean). Medium grey: S3 (norm bound and exact search). Dark grey: S4 (two embeddings).};

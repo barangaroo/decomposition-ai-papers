@@ -1,0 +1,602 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,amsmath}
+\usepackage[margin=1.0in]{geometry}
+\usepackage{hyperref}
+\usepackage{url}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\lean}[1]{\texttt{#1}}
+
+\title[Exact invariant-polytope certificates for irrational JSR]{Exact invariant-polytope certificates for irrational joint spectral radii, with a Lean~4 soundness theorem}
+\author{Aditya Reddy Pullagurla}
+\address{Independent Researcher}
+\email{aditya@outlook.com.au}
+\date{Version 1 --- 27 November 2026}
+
+\begin{document}
+\sloppy\emergencystretch=3em
+
+\begin{abstract}
+The invariant-polytope method of Guglielmi and Protasov proves that the joint spectral radius
+(JSR) of a finite set of matrices equals the normalised spectral radius of one product, by
+exhibiting a polytope that every matrix maps into a multiple of itself. When the JSR is an
+irrational algebraic number $\lambda$, some images of vertices lie exactly on the boundary of
+the scaled polytope, so the certificate cannot be rounded to rational numbers. We give such
+certificates in exact arithmetic, with all coordinates in a real number field, for $14$ pairs
+of matrices ($11$ rational pairs and $3$ pairs with entries in a real number field) whose JSR
+is irrational; $12$ use a real polytope and $2$ use a conjugate-symmetric complex variant.
+Each certificate is checked by two programs that share no code and use different
+exact-arithmetic methods. We also give a Lean~4 (Mathlib) proof that a certificate of the real
+kind implies that the limit defining the JSR equals $\lambda$, and for $5$ of the $14$ pairs
+the whole chain is checked in the Lean kernel. The other $9$ are checked only by the two
+programs, and the upper bound for the complex variant rests on a short lemma proved here on
+paper. The method is classical. For seven of the pairs the value, or the structure that gives it,
+is already in the literature, one is partly there, and for six we did not find it; we list
+what we found pair by pair and do not claim that any value is new. The contribution is the machine-checkable
+exact certificates and the formal soundness theorem, not new values.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $\mathcal{A}=\{A_0,\dots,A_{k-1}\}$ be real $d\times d$ matrices. For a word
+$w=(w_1,\dots,w_N)\in\{0,\dots,k-1\}^N$ write $A_w=A_{w_1}A_{w_2}\cdots A_{w_N}$ and let
+\[
+  M_N(\mathcal{A})=\max_{|w|=N}\|A_w\|_1 ,
+\]
+where $\|\cdot\|_1$ is the operator norm induced by the $\ell_1$ norm (the largest absolute
+column sum). The \emph{joint spectral radius} of Rota and Strang \cite{RotaStrang} is
+\[
+  \rho(\mathcal{A})=\lim_{N\to\infty}M_N(\mathcal{A})^{1/N}=\inf_{N\ge1}M_N(\mathcal{A})^{1/N};
+\]
+it does not depend on the norm. See Jungers' monograph \cite{Jungers} for background, and
+\cite{BergerWang,Barabanov,Protasov96} for the facts that $\rho(\mathcal{A})\ge\rho(A_w)^{1/|w|}$
+for every word and that irreducible families have extremal (Barabanov) norms.
+
+The \emph{invariant polytope algorithm} of Guglielmi and Protasov \cite{GP13,GP16} computes
+$\rho(\mathcal{A})$ exactly when it terminates: it guesses a product $A_w$ with
+$\rho(A_w)^{1/|w|}=\lambda$ as large as possible and builds a centrally symmetric polytope $P$
+with $A_jP\subseteq\lambda P$ for all $j$. Then $\lambda\le\rho(\mathcal{A})\le\lambda$.
+Improved and related algorithms are in \cite{Mejstrik20,MollerReif,MejstrikReif}. When the
+leading eigenvalue of $A_w$ is not real, polytopes with complex vertices are used
+\cite{GWZ,GZ}.
+
+The published implementations work in floating point with tolerances. If $\lambda$ is
+irrational, a floating-point polytope cannot simply be rounded to a rational one and
+rechecked: the eigenvector of $A_w$ is a vertex, its orbit under the scaled matrices stays on
+the boundary of $P$, and so some of the inclusions $A_jv\in\lambda P$ hold with equality. These
+equalities have to be checked in the number field $\Q(\lambda)$.
+
+\subsection*{What this note contains}
+\begin{enumerate}
+\item A certificate format with all data in a real number field $K$, and certificates for
+  $14$ pairs of matrices with irrational JSR (Section~\ref{sec:bench}). Two of them use a
+  complex, conjugate-symmetric variant (Section~\ref{sec:elliptic}).
+\item Two verifiers, in Python and in C++, which share no code and use different exact
+  arithmetic, and which accept all $14$ certificates (Section~\ref{sec:verifiers}).
+\item A Lean~4 proof, using Mathlib, that a real certificate implies
+  $\lim_N M_N(\mathcal{A})^{1/N}=\inf_N M_N(\mathcal{A})^{1/N}=\lambda$ and that $\lambda$ is
+  irrational (Theorems~\ref{thm:general} and~\ref{thm:sound}), and five instances proved end
+  to end in the Lean kernel (Corollary~\ref{cor:five}).
+\end{enumerate}
+
+\subsection*{What it does not contain}
+We make no claim of priority, for the method or for the values. The method is that of
+\cite{GP13}. For seven of the $14$ pairs the value, or the structure that gives it, is in the
+literature, and one more is partly there; Section~\ref{sec:bench} says what we found for each pair and where we found
+nothing. Nine of the $14$ certificates are not checked in Lean. The upper bound for the two
+complex certificates is not formalised. No H\"older or regularity exponent is proved here.
+Section~\ref{sec:checked} lists exactly what is machine-checked.
+
+\subsection*{Related work on exact or formal certification}
+Mejstrik \cite{Mejstrik22} combines numeric and symbolic computation to prove the finiteness
+property for all pairs of binary $3\times3$ matrices. Thiemann and Yamada \cite{ThiemannYamada}
+formalised in Isabelle/HOL the growth of powers of a single matrix in terms of its spectral
+radius. We searched the web for a formalisation of the joint spectral radius in Lean, Coq,
+Isabelle or HOL Light and for interval-arithmetic certification of invariant polytopes, and
+found none; the search was short (a few queries, no direct search of the libraries' sources),
+so this is not evidence that none exists.
+
+\section{Real certificates and the Lean theorems}\label{sec:real}
+
+For vectors $v_1,\dots,v_m\in\R^d$ put
+\[
+  P(v_1,\dots,v_m)=\Bigl\{\sum_{l=1}^m c_lv_l \;:\; c\in\R^m,\ \sum_{l=1}^m|c_l|\le1\Bigr\}
+  =\operatorname{conv}\{\pm v_1,\dots,\pm v_m\}.
+\]
+
+\begin{theorem}[Lean: \lean{X56JSR.algebraic\_barabanov\_jsr\_exact}]\label{thm:general}
+Let $d,k,m\ge1$, let $A_0,\dots,A_{k-1}\in\R^{d\times d}$, $v_1,\dots,v_m\in\R^d$ and
+$\lambda>0$. Suppose that
+\begin{enumerate}
+\item[(a)] there are indices $b_1,\dots,b_d\in\{1,\dots,m\}$ and $W\in\R^{d\times d}$ with
+  $[\,v_{b_1}\ \cdots\ v_{b_d}\,]\,W=I_d$;
+\item[(b)] there are real numbers $C_{j,i,l}$ with $A_jv_i=\lambda\sum_{l}C_{j,i,l}v_l$ and
+  $\sum_l|C_{j,i,l}|\le1$ for all $j,i$;
+\item[(c)] there are a word $w$ of length $L\ge1$, a vector $u\ne0$ and $s\in\R$ with $|s|=1$
+  such that $A_wu=s\lambda^Lu$.
+\end{enumerate}
+Then $P=P(v_1,\dots,v_m)$ is convex, $-P=P$, $A_jP\subseteq\lambda P$ for every $j$, and
+\[
+  \inf_{N\ge1}M_N(\mathcal{A})^{1/N}=\lambda,\qquad
+  \lim_{N\to\infty}M_N(\mathcal{A})^{1/N}=\lambda .
+\]
+\end{theorem}
+
+The proof is the standard one. By (a) the $v_i$ span $\R^d$, so there is $C\ge1$ with
+$\|A_w\|_1\le C\lambda^{|w|}$ for all words, by (b) and induction on $|w|$. By (c),
+$\lambda^{N}\le M_N(\mathcal{A})$ for every $N$: if $\lambda^N>M_N$ then, by
+submultiplicativity over blocks of length $N$, $\|A_w^{N}\|_1\le M_N^{L}<\lambda^{NL}$,
+contradicting $A_w^{N}u=s^N\lambda^{NL}u$. So $\lambda\le M_N^{1/N}\le C^{1/N}\lambda$.
+
+\subsection*{The integer certificate and its checker}
+For the kernel-checked instances the certificate is stored with cleared denominators. Let
+$p\in\Z[x]$, and write $K=\Q[x]/(p)$ with the real embedding given by a root $\alpha$ of $p$.
+An \lean{IntBarabanovCert} $c$ consists of: $p$ and an interval $(\mathrm{lo}/D,\mathrm{hi}/D)$
+with $0<\mathrm{lo}<\mathrm{hi}$; a polynomial $\ell\in\Z[x]$ and an integer $e>0$ (so that
+$\lambda=\ell(\alpha)/e$); a polynomial $p_\lambda\in\Z[x]$; two moduli $q,q_\lambda\ge2$; the
+entries of the $A_j$ and of the $v_i$ as integer polynomials in $x$ over common denominators;
+the word $w$, the sign $s$ and the vectors $u, A_{w_L}u, A_{w_{L-1}}A_{w_L}u,\dots$; the indices
+$b$ and the matrix $W$; for each $(i,j)$ the nonzero coefficients $C_{j,i,l}$ with their
+signs; and, for every polynomial identity that must hold in $K$, an explicit quotient
+exhibiting the difference as a multiple of $p$ in $\Z[x]$. The Boolean function
+\lean{checkBarabanovCert} (file \lean{KernelChecker.lean}, which does not import Mathlib)
+checks the following, using only integer arithmetic.
+\begin{itemize}
+\item $p(\mathrm{lo}/D)\,p(\mathrm{hi}/D)<0$, and $p'$ has constant sign on the interval. Signs
+  on the interval are certified by the crude bound that splits a polynomial into its positive
+  and negative coefficients (valid because $\mathrm{lo}>0$).
+\item $p$ and $p_\lambda$ have no nonzero projective root modulo $q$ and $q_\lambda$
+  respectively (Lemma~\ref{lem:irr}); $\ell>0$ on the interval; and
+  $e^{\deg p_\lambda}p_\lambda(\ell/e)\equiv0 \pmod p$.
+\item Conditions (a), (b), (c) of Theorem~\ref{thm:general} as identities modulo $p$, with
+  $u$ having a coordinate of constant nonzero sign on the interval, each $C_{j,i,l}$ of the
+  stated sign on the interval, and $1-\sum_l|C_{j,i,l}|$ either $\equiv0\pmod p$ (a boundary
+  tie) or positive on the interval.
+\end{itemize}
+
+\begin{lemma}[Lean: \lean{X56JSR.irrational\_of\_noProjRootMod}]\label{lem:irr}
+Let $p=\sum_{r=0}^{n}a_rx^r\in\Z[x]$ and $q\ge2$. If
+$\sum_ra_ru^rv^{\,n-r}\not\equiv0\pmod q$ for all $(u,v)\in\{0,\dots,q-1\}^2\setminus\{(0,0)\}$,
+then every real root of $p$ is irrational.
+\end{lemma}
+
+For $c$ and a real number $\alpha$ let $A_j^{c}(\alpha)$ and $v_i^{c}(\alpha)$ be the real
+matrices and vectors obtained by evaluating the certificate's polynomials at $\alpha$
+(\lean{realMatOfCert}, \lean{realVertOfCert}), and $\mathcal{A}^c(\alpha)=\{A_j^c(\alpha)\}$.
+
+\begin{theorem}[Lean: \lean{X56JSR.soundness\_of\_checkBarabanovCert}]\label{thm:sound}
+Let $c$ be an \lean{IntBarabanovCert} with \lean{checkBarabanovCert}$\,c=$ \lean{true}. Then
+$d,k,m\ge1$ and there exist real numbers $\alpha$ and $\lambda$ such that
+\begin{enumerate}
+\item $\mathrm{lo}/D<\alpha<\mathrm{hi}/D$, $p(\alpha)=0$ and $\alpha$ is irrational;
+\item $\lambda=\ell(\alpha)/e$, $\lambda>0$, $p_\lambda(\lambda)=0$ and $\lambda$ is irrational;
+\item $P=P(v^c_1(\alpha),\dots,v^c_m(\alpha))$ is convex and
+  $A^c_j(\alpha)P\subseteq\lambda P$ for all $j$;
+\item $\inf_{N\ge1}M_N(\mathcal{A}^c(\alpha))^{1/N}=\lambda$ and
+  $\lim_{N\to\infty}M_N(\mathcal{A}^c(\alpha))^{1/N}=\lambda$.
+\end{enumerate}
+\end{theorem}
+
+In Lean the limit is stated as
+\lean{Tendsto (fun N => (maxWordNorm A (N+1)) \^{} (1/((N+1 : $\N$) : $\R$))) atTop (nhds lam)}
+and the infimum as an \lean{iInf} over $\{N:\N \mid 0<N\}$.
+
+\begin{corollary}[Lean: five theorems in \lean{IrrationalInstances.lean}]\label{cor:five}
+For each of the following five certificates $c$, \lean{checkBarabanovCert}$\,c=$ \lean{true}
+is proved by \lean{decide}, that is, by evaluation in the Lean kernel, and consequently there
+exist real $\alpha,\lambda$ with $p_\lambda(\lambda)=0$, $\lambda>0$, $\lambda$ irrational,
+$A^c_j(\alpha)P\subseteq\lambda P$ for all $j$, and
+$\lim_{N}M_N(\mathcal{A}^c(\alpha))^{1/N}=\lambda$:
+\begin{center}
+\begin{tabular}{lll}
+Lean theorem & row of Table~\ref{tab:bench} & $p_\lambda$\\\hline
+\lean{euler\_m3\_irrational\_jsr} & 5 & $x^2-x-1$\\
+\lean{dgl\_4pt\_w3\_32\_irrational\_jsr} & 1 & $16384x^4-1536x^3-480x^2-144x-27$\\
+\lean{bjp\_cap\_3d\_irrational\_jsr} & 7 & $x^6-2x^4-x^2+1$\\
+\lean{cdf\_3\_5\_wavelet\_irrational\_jsr} & 4 & $4096x^3-1792x^2-868x+125$\\
+\lean{daubechies\_db2\_irrational\_jsr} & 12 & $8x^2-4x-1$ \ (and $\alpha^2=3$, $\alpha$ irrational)
+\end{tabular}
+\end{center}
+\end{corollary}
+
+\begin{remark}\label{rem:lean-limits}
+Three limits of these statements should be kept in mind.
+
+(i) The instance theorems are stated existentially and omit the interval for $\alpha$ that
+Theorem~\ref{thm:sound} provides. For rows 1, 4, 5, 7 the matrices are rational, so
+$\mathcal{A}^c(\alpha)$ does not depend on $\alpha$, and $\lambda$ is determined by the limit.
+For rows 4 and 7 the polynomial $p_\lambda$ has two positive roots; which one is $\lambda$
+follows from Theorem~\ref{thm:sound} (the interval), not from the instance statement alone.
+For row 12 the matrices depend on $\alpha$, and $\alpha=\sqrt3$ rather than $-\sqrt3$ again
+follows only from the interval in Theorem~\ref{thm:sound}.
+
+(ii) Lean proves that $\lambda$ is an irrational root of $p_\lambda$. It does not prove that
+$p_\lambda$ is irreducible, so the degree of $\lambda$ in Table~\ref{tab:bench} rests on the
+two verifiers.
+
+(iii) The matrices in the Lean theorems are certificate data. That they equal the matrices
+displayed in Section~\ref{sec:bench} can be seen by reading \lean{CertData.lean}; there is no
+Lean statement connecting them to a subdivision mask or to any other description.
+\end{remark}
+
+\section{The complex (elliptic) variant}\label{sec:elliptic}
+
+For rows 10 and 11 of Table~\ref{tab:bench} the leading eigenvalues of the product $A_w$ are a
+non-real conjugate pair $\tau/2\pm i\sqrt{D}$ with $\tau^2/4+D=\lambda^{2L}$, $D>0$, and the
+argument is not a rational multiple of $\pi$, so no real polytope with finitely many vertices
+can work in the leading eigenplane. Here $\tau,D\in K$ and $K$ is real.
+
+\begin{proposition}[Lean: \lean{X56JSR.elliptic\_plane\_lower\_bound}]\label{prop:elllower}
+Let $A_0,\dots,A_{k-1}\in\R^{d\times d}$, let $w$ be a word of length $L\ge1$, $u\ne0$,
+$\lambda>0$ and $\tau\in\R$ with $4\lambda^{2L}-\tau^2>0$ and
+$(A_w^2-\tau A_w+\lambda^{2L}I)u=0$. Then $\lambda^N\le M_N(\mathcal{A})$ for all $N$.
+\end{proposition}
+
+This general statement is proved in Lean, but it is not instantiated in Lean on rows 10 and
+11; its hypotheses are checked for those rows by the two verifiers.
+
+For the upper bound the certificate lists vectors $z_1,\dots,z_M\in K[\mathbf{j}]^d$, where
+$K[\mathbf{j}]=K[y]/(y^2+D)$. Sending $\mathbf{j}\mapsto i\sqrt D$ embeds $K[\mathbf{j}]$ in
+$\C$, with $|a+b\mathbf{j}|^2=a^2+Db^2$ for $a,b\in K$. Let
+$g_1,\dots,g_{2M}=z_1,\bar z_1,\dots,z_M,\bar z_M\in\C^d$.
+
+\begin{lemma}[upper bound for complex certificates; proved here, not in Lean]\label{lem:ell}
+Let $A_0,\dots,A_{k-1}\in\R^{d\times d}$, $\lambda>0$, and $g_1,\dots,g_{2M}\in\C^d$ with
+$g_{2i}=\overline{g_{2i-1}}$. Suppose that
+\begin{enumerate}
+\item[(a)] some $d$ of the $g_r$ form an invertible matrix;
+\item[(b)] for every $j$ and every $i\le M$ there are $\zeta_r\in\C$ and real $t_r\ge|\zeta_r|$
+  with $A_jg_{2i-1}=\lambda\sum_r\zeta_rg_r$ and $\sum_rt_r\le1$.
+\end{enumerate}
+Then there is a constant $C$ with $\|A_w\|_1\le C\lambda^{|w|}$ for every word $w$. Hence
+$\rho(\mathcal{A})\le\lambda$.
+\end{lemma}
+
+\begin{proof}
+For $x\in\C^d$ put $\|x\|_g=\inf\{\sum_r|\zeta_r| : x=\sum_r\zeta_rg_r,\ \zeta\in\C^{2M}\}$.
+By (a) the $g_r$ span $\C^d$, so the infimum is over a nonempty set and
+$\|x\|_g<\infty$. Clearly $\|\mu x\|_g=|\mu|\,\|x\|_g$ and $\|x+y\|_g\le\|x\|_g+\|y\|_g$. If
+$x=\sum_r\zeta_rg_r$ then $\|x\|_\infty\le(\max_r\|g_r\|_\infty)\sum_r|\zeta_r|$, so
+$\|x\|_\infty\le G\|x\|_g$ with $G=\max_r\|g_r\|_\infty$; in particular $\|x\|_g=0$ only for
+$x=0$. Thus $\|\cdot\|_g$ is a norm on $\C^d$.
+
+By (b), $\|A_jg_{2i-1}\|_g\le\lambda\sum_r|\zeta_r|\le\lambda\sum_rt_r\le\lambda$. Taking
+complex conjugates in (b), and using that $A_j$ is real and that the list $g$ is closed under
+conjugation, $A_jg_{2i}=\lambda\sum_r\bar\zeta_r\,\overline{g_r}$ is again $\lambda$ times a
+combination of the $g_r$ with coefficients of total modulus at most $1$, so
+$\|A_jg_{2i}\|_g\le\lambda$. Hence for $x=\sum_r\zeta_rg_r$,
+$\|A_jx\|_g\le\sum_r|\zeta_r|\,\|A_jg_r\|_g\le\lambda\sum_r|\zeta_r|$, and taking the infimum
+over representations of $x$ gives $\|A_jx\|_g\le\lambda\|x\|_g$ for all $x\in\C^d$. By
+induction $\|A_wx\|_g\le\lambda^{|w|}\|x\|_g$.
+
+All norms on $\C^d$ are equivalent, so there are $c_1,c_2>0$ with
+$c_1\|x\|_1\le\|x\|_g\le c_2\|x\|_1$. For real $x$ this gives
+$\|A_wx\|_1\le(c_2/c_1)\lambda^{|w|}\|x\|_1$, that is, $\|A_w\|_1\le C\lambda^{|w|}$ with
+$C=c_2/c_1$. Then $M_N^{1/N}\le C^{1/N}\lambda\to\lambda$.
+\end{proof}
+
+For rows 10 and 11 the verifiers check, in exact arithmetic in $K$ and $K[\mathbf{j}]$:
+$D=\lambda^{2L}-\tau^2/4$ and $D>0$; the identity of Proposition~\ref{prop:elllower} with
+$u\ne0$; a $d\times d$ matrix $Z_S$ of columns $g_r$ and a matrix $W$ over $K[\mathbf{j}]$ with
+$Z_SW=WZ_S=I$; and, for every $j$ and $i$, coefficients $\zeta_r=a_r+b_r\mathbf{j}$ and
+$t_r\in K$ with $A_jz_i=\lambda\sum_r\zeta_rg_r$, $t_r>0$, $t_r^2-(a_r^2+Db_r^2)\ge0$ and
+$1-\sum_rt_r\ge0$ (each either zero in $K$ or of certified positive sign). These are the
+hypotheses of Proposition~\ref{prop:elllower} and Lemma~\ref{lem:ell}, so for these rows
+$\rho(\mathcal{A})=\lambda$, given that the verifiers compute correctly.
+
+\section{The fourteen certificates}\label{sec:bench}
+
+Table~\ref{tab:bench} lists the certificates. In every row $k=2$. The column ``$L$'' is the
+length of the product $A_w$ with $\rho(A_w)^{1/L}=\lambda$; ``$\deg$'' is the degree of
+$\lambda$ over $\Q$ and $p_\lambda$ its minimal polynomial (irreducibility is checked by the
+verifiers, not in Lean); ``vert.'' is the number $m$ of vertices $v_i$ (the polytope has $2m$
+vertices $\pm v_i$), or the number $M$ of conjugate pairs for the complex rows. The field $K$
+is $\Q(\lambda)$ except in row 12, where $K=\Q(\sqrt3)$, and row 14, where
+$K=\Q(h)$ with $h^4-10h^2-15=0$, $h>0$; in row 13, $K=\Q(\lambda)\ni\sqrt3$.
+
+\begin{table}[ht]
+\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{rlccllccl}
+\# & matrices & $d$ & $L$ & $\deg$ & $p_\lambda(x)$ & vert. & Lean & known from\\\hline
+1 & 4-point, $\omega=\frac{3}{32}$ & 4 & 2 & 4 & $16384x^4-1536x^3-480x^2-144x-27$ & 14 & yes & not located\\
+2 & 4-point, $\omega=\frac{1}{12}$ & 4 & 2 & 4 & $864x^4-72x^3-24x^2-6x-1$ & 16 & no & not located\\
+3 & 8-point D.--D. & 6 & 1 & 3 & $2097152x^3-114688x^2-6944x+125$ & 15 & no & \cite{FM}, \cite{MollerReif}\\
+4 & 12-tap mask & 6 & 1 & 3 & $4096x^3-1792x^2-868x+125$ & 15 & yes & $8\times$ row 3\\
+5 & bin.\ partition, 3 digits & 2 & 2 & 2 & $x^2-x-1$ & 4 & yes & \cite{Coons}\\
+6 & bin.\ partition, 5 digits & 4 & 2 & 4 & $x^4-2x^3-2x^2+2x-1$ & 30 & no & \cite{GP13}, see text\\
+7 & binary $3\times3$ pair & 3 & 2 & 6 & $x^6-2x^4-x^2+1$ & 9 & yes & not located\\
+8 & $\{A_0,\frac34A_1\}$ of row 5 & 2 & 5 & 10 & $256x^{10}-1440x^5+81$ & 12 & no & via \cite{MorrisSidorov}\\
+9 & $4\times4$ pair & 4 & 1 & 4 & $16x^4-8x^3-40x^2+10x+9$ & 7 & no & not located\\
+10 & $2\times2$ pair (complex) & 2 & 1 & 2 & $x^2-3$ & 1 & no & not located\\
+11 & $4\times4$ pair (complex) & 4 & 2 & 4 & $x^4-10$ & 2 & no & not located\\
+12 & Daubechies 4-tap & 2 & 1 & 2 & $8x^2-4x-1$ & 2 & yes & \cite{GP16}, \cite{DL2}\\
+13 & $3\times3$ pair, $\Q(\sqrt3)$ & 3 & 1 & 4 & $4x^4-7x^2+1$ & 4 & no & partly \cite{Nielsen}\\
+14 & Daubechies 6-tap & 3 & 1 & 4 & $16384x^4-4096x^3-1536x^2-96x+9$ & 5 & no & \cite{GP16}, \cite{DL2}
+\end{tabular}
+\medskip
+\caption{The $14$ certificates. Rows 1--11 are pairs of rational matrices; rows 12--14 have
+entries in a real number field. ``Not located'' means that we did not find the value in the
+literature; it does not mean that the value is new. Row 4 is not stated separately in the
+literature we found but is $8$ times row 3. Details and qualifications for every row are in the text.}\label{tab:bench}
+\end{table}
+
+The approximate values of $\lambda$ are
+$0.3206222$, $0.2982121$, $0.0853106$, $0.6824851$, $(1+\sqrt5)/2$, $2.5386158$, $1.4989929$,
+$1.4097516$, $1.6573393$, $\sqrt3$, $10^{1/4}$, $(1+\sqrt3)/4$, $(\sqrt3+\sqrt{11})/4$ and
+$0.4704672$ for rows 1--14. Each certificate contains a rational interval isolating $\lambda$.
+
+\subsection*{Where the matrices come from, and what we found in the literature}
+The matrices themselves are in \texttt{data/jsr\_suite.json}. In rows 1--4, 12 and 14 the
+certificate also stores a mask $a$ and an integer $r$, and the verifiers check that the pair
+is the restriction of the two-scale operators of $a$ to $r$-th differences (the identity
+$B_\varepsilon\Delta^r=\Delta^rA_\varepsilon$). That the stored mask is the mask of the named
+scheme is by inspection only. The literature search was done by web lookup on 27 November
+2026 and was limited; statements of the form ``we did not find'' should be read accordingly.
+
+\emph{Rows 1, 2.} Mask $(-\omega,0,\tfrac12+\omega,1,\tfrac12+\omega,0,-\omega)$ of the 4-point
+scheme of Dyn, Gregory and Levin \cite{DGL}, second differences. For example, for
+$\omega=3/32$,
+{\renewcommand{\arraystretch}{1.35}\[
+A_0=\begin{pmatrix}-\frac3{32}&0&0&0\\ \frac5{16}&\frac3{16}&-\frac3{32}&0\\
+-\frac3{32}&\frac3{16}&\frac5{16}&\frac3{16}\\ 0&0&-\frac3{32}&\frac3{16}\end{pmatrix},\qquad
+A_1=\begin{pmatrix}\frac3{16}&-\frac3{32}&0&0\\ \frac3{16}&\frac5{16}&\frac3{16}&-\frac3{32}\\
+0&-\frac3{32}&\frac3{16}&\frac5{16}\\ 0&0&0&-\frac3{32}\end{pmatrix},
+\]}
+and $\lambda=\rho(A_0A_1)^{1/2}$. Hechler, M\"o\ss ner and Reif \cite{HMR} determine the exact
+range of $\omega$ for which the scheme is $C^1$ and list sharp H\"older exponents as a function
+of $\omega$ as future work. We did not find these two values in the literature.
+
+\emph{Row 3.} Eighth differences of the 8-point Dubuc--Deslauriers mask. Floater and Muntingh
+\cite[Section~8.1, Table~1]{FM} give the regularity as $7-\log_2\rho\approx3.55113$ with
+$\rho\approx10.91976$ the largest root of $-t^3+7t^2+\tfrac{217}{4}t-125$; substituting
+$t=128x$ gives our $p_\lambda$. Guglielmi and Protasov \cite{GP16} attribute the JSR of this
+pair to M\"oller and Reif \cite{MollerReif}. The value is known.
+
+\emph{Row 4.} Fifth differences of the mask
+$\tfrac1{256}(-5,15,19,-97,-26,350,350,-26,-97,19,15,-5)$. The certificate labels it as the
+dual low-pass mask of the $(3,5)$ biorthogonal spline pair of Cohen, Daubechies and Feauveau;
+we did not check the mask against their paper and so do not cite it for this. The matrices
+are exactly $8$ times those of row 3, so the value is $8$ times the known value of row 3. We
+did not find it stated separately.
+
+\emph{Row 5.} $A_0=\begin{pmatrix}1&1\\0&1\end{pmatrix}$,
+$A_1=\begin{pmatrix}1&0\\1&1\end{pmatrix}$, $\lambda=\rho(A_0A_1)^{1/2}$ the golden ratio.
+Coons \cite[Section~4]{Coons} states that the JSR of this pair (Stern's sequence) is the golden
+mean and that this has been known for decades. The value is known.
+
+\emph{Row 6.} The $4\times4$ binary matrices of the binary partition function with digits
+$\{0,\dots,4\}$, as defined in \cite[Section~8.3]{GP13} (their case $r=5$), with
+$\lambda=\rho(A_0A_1)^{1/2}$. Guglielmi and Protasov state there that, for $r=5$ among other
+odd $r$, the fact that one of $A_1$, $A_1A_2$ (in their numbering) is spectrum maximising was
+proved earlier by Protasov; their table of values starts at $r=7$. So the structure is known;
+we did not see the number $2.5386\ldots$ in print.
+
+\emph{Row 7.} $A_0=\begin{pmatrix}0&1&1\\1&0&0\\0&1&0\end{pmatrix}$,
+$A_1=\begin{pmatrix}1&0&0\\1&0&1\\0&1&0\end{pmatrix}$, $\lambda=\rho(A_0A_1)^{1/2}$. The
+certificate's label refers to the paper of Blondel, Jungers and Protasov on codes avoiding
+difference patterns \cite{BJP}, but we did not find these matrices or this value there, and
+the label should be disregarded. All pairs of binary $3\times3$ matrices have the finiteness
+property by \cite{Mejstrik22}; we did not look for this particular value in that work.
+
+\emph{Row 8.} $A_0$ as in row 5 and $\tfrac34A_1$, a member of the family of Blondel, Theys and
+Vladimirov \cite{BTV}; $w=00101$. Morris and Sidorov \cite[Theorem~2.3, Table~2.1]{MorrisSidorov}
+give, for this family, the parameter interval on which the product of ratio $2/5$ (the word
+$001\cdot01$) attains the JSR; evaluating their endpoints gives approximately
+$[0.74940,\,0.78968]$, which contains $3/4$ (only just: see also \cite{HMST}). So the value
+via \cite{MorrisSidorov}.
+
+\emph{Rows 9--11.} These pairs were constructed for this suite:
+row 10 is $A_0=\begin{pmatrix}1&-2\\1&1\end{pmatrix}$,
+$A_1=\begin{pmatrix}4/5&3/5\\-1/2&4/5\end{pmatrix}$ with $\lambda=\rho(A_0)=\sqrt3$; rows 9
+and 11 are in the data file. The certificate titles call them ``Guglielmi--Protasov
+benchmarks''; we did not find them in \cite{GP13} and the titles should be disregarded.
+
+\emph{Rows 12, 14.} First differences of the Daubechies 4-tap mask and second differences of
+the 6-tap mask, with entries in $\Q(\sqrt3)$ and $\Q(h)$; $\lambda=\rho(A_0)$. Guglielmi and
+Protasov \cite[Section~6, Table~6]{GP16} list the corresponding H\"older exponents
+$0.55001\ldots$ and $1.08783\ldots$ and attribute them to Daubechies and Lagarias \cite{DL2}
+(we did not read \cite{DL2} itself); these agree numerically with $-\log_2\lambda$ for our two values of $\lambda$. The values are known.
+
+\emph{Row 13.} A $3\times3$ pair over $\Q(\sqrt3)$ that the certificate labels as a
+high-pass wavelet-packet pair for the 4-tap filter, with $\lambda=\rho(A_0)=(\sqrt3+\sqrt{11})/4$.
+Nielsen \cite[Proposition~3.2]{Nielsen} computes $\rho(B_0)=(\sqrt3+\sqrt{11})/4$ for a
+$3\times3$ high-pass transition pair of the length-four Daubechies filter. We did not check
+that his matrices are ours, and we did not find the statement that the JSR equals this value.
+
+\subsection*{Regularity}
+For refinable functions and subdivision schemes, the JSR of the difference-restricted pair
+determines the H\"older exponent under hypotheses given in \cite{DL2,Rioul,ColellaHeil}; see
+also \cite{FM,GP16}. We prove nothing about regularity. Whoever uses rows 1--4, 12 or 14 for
+that purpose must check the hypotheses of the theorem they apply, and the normalisation.
+
+\section{The two verifiers}\label{sec:verifiers}
+
+Both verifiers read the same JSON file and check the same list of conditions; they were
+written from the same specification, so they are independent in code and arithmetic but not
+in design. Neither uses floating point.
+
+\texttt{verify\_jsr\_py.py} (Python standard library) represents $K$ as $\Q[x]/(p)$ with
+\texttt{Fraction} coefficients. It proves irreducibility of $p$ and $p_\lambda$ by Rabin's test
+modulo a prime given in the certificate, or by a Kronecker-style search for integer factors
+(needed for row 13, where $p_\lambda=4x^4-7x^2+1$ is reducible modulo every prime); isolates
+the real root by a Sturm sequence; and decides signs of elements of $K$ by interval evaluation
+and, in addition, by a Sturm--Tarski count.
+
+\texttt{verify\_jsr\_cpp.cpp} (C++20, its own big-integer and rational classes and its own
+JSON parser, which rejects any number containing a decimal point or exponent) represents
+elements of $K$ by rational matrices via the companion matrix of $p$, and elements of
+$K[\mathbf{j}]$ by block matrices. It proves irreducibility by Berlekamp's criterion (rank of
+the Frobenius matrix minus the identity) or by searching for rational roots and integer
+quadratic factors, and has its own Sturm code.
+
+For a real certificate both check: the field data; $A_wu=s\lambda^Lu$ with $u\ne0$; a
+$d\times d$ submatrix $V_S$ of vertices with an explicit inverse; and for all $(i,j)$ the
+identity $A_jv_i=\lambda\sum_lc_lv_l$ in $K^d$, the sign of each $c_l$, and
+$1-\sum_l|c_l|$ either zero in $K$ or positive. These are the hypotheses of
+Theorem~\ref{thm:general}. For the complex certificates they check the conditions listed at
+the end of Section~\ref{sec:elliptic}. Each verifier also runs one positive control (a pair
+with rational JSR) and rejects a set of deliberately corrupted certificates ($11$ in Python,
+$10$ in C++): a reducible polynomial, a non-isolating interval, a wrong eigenvector, a
+rank-deficient $V_S$, a perturbed decomposition, a coefficient sum above $1$, a flipped sign,
+an under-estimated modulus $t_r$, and a corrupted mask, among others. The verifiers also
+record that $\cos2\theta$ of the leading eigenvalue is a rational number outside
+$\{0,\pm\frac12,\pm1\}$ for rows 10 and 11; this is not used in any proof here.
+
+\section{What is and is not machine-checked}\label{sec:checked}
+
+\begin{center}
+\small
+\begin{tabular}{p{0.56\textwidth}p{0.36\textwidth}}
+Statement & Status\\\hline
+Theorem~\ref{thm:general}, Lemma~\ref{lem:irr}, Theorem~\ref{thm:sound},
+Proposition~\ref{prop:elllower} & Lean~4 with Mathlib; no \lean{sorry}, no
+\lean{native\_decide}; axioms \lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}\\
+$\rho=\lambda$ and $\lambda\notin\Q$ for rows 1, 4, 5, 7, 12 & Lean kernel
+(Corollary~\ref{cor:five}), and both verifiers\\
+$\rho=\lambda$ for rows 2, 3, 6, 8, 9, 13, 14 & both verifiers check the hypotheses of
+Theorem~\ref{thm:general}; not in Lean\\
+$\rho=\lambda$ for rows 10, 11 & both verifiers check the hypotheses of
+Proposition~\ref{prop:elllower} and of Lemma~\ref{lem:ell}; the lemma is proved on paper only\\
+$p_\lambda$ irreducible (degree of $\lambda$), all rows & both verifiers; not in Lean\\
+The matrices are those of the named scheme or filter & mask-to-matrix step: both verifiers
+(rows 1--4, 12, 14); identity of the mask or matrices with the literature: by inspection\\
+H\"older or regularity exponents & not proved anywhere in this work\\
+Correctness of the two verifiers themselves & not formally verified
+\end{tabular}
+\end{center}
+
+The Lean development has four files: \lean{KernelChecker.lean} (the integer checker, no
+Mathlib), \lean{AlgebraicBarabanov.lean} (Theorems~\ref{thm:general}, \ref{thm:sound},
+Lemma~\ref{lem:irr}, Proposition~\ref{prop:elllower}), \lean{CertData.lean} (the five
+certificates) and \lean{IrrationalInstances.lean} (Corollary~\ref{cor:five} and one test that
+a corrupted certificate evaluates to \lean{false}). The file \lean{audit\_axioms.lean} walks
+the dependency graph of the $15$ named theorems and fails if it meets \lean{sorryAx},
+\lean{Lean.ofReduceBool}, \lean{Lean.trustCompiler} or a non-standard axiom. The files
+\lean{KernelChecker.lean} and \lean{CertData.lean} also contain a few definitions for an
+unrelated lattice computation; nothing in this note uses them.
+
+\section{Reproducibility}\label{sec:repro}
+
+The accompanying archive contains the certificate suite (\texttt{data/jsr\_suite.json}), both
+verifiers and a script, the Lean sources, and logs of the runs reported here. From the top
+directory,
+\begin{center}
+\texttt{bash verify/run\_verify.sh}
+\end{center}
+runs both verifiers; it needs only Python~3 and a C++20 compiler. The
+Lean step is skipped unless \texttt{lake} is installed and Mathlib has been fetched; to run it,
+\begin{center}
+\texttt{cd lean \&\& lake exe cache get \&\& lake build \&\& lake env lean --run audit\_axioms.lean}
+\end{center}
+with the toolchain (Lean 4.34.1) and the Mathlib commit pinned in \texttt{lean/}. The archive
+does not contain the program that searched for the polytopes; the certificates are meant to be
+checked, not regenerated.
+
+\subsection*{Acknowledgement}
+Certificates, programs, Lean proofs and the draft of this note were produced with substantial
+help from AI assistants, including Claude (Anthropic). Correctness rests on the arguments above and on the exact checks, not on how the certificates were found.
+
+\begin{thebibliography}{99}
+
+\bibitem{Barabanov} N.~E.~Barabanov, Lyapunov indicator of discrete inclusions. I, II, III,
+\emph{Autom. Remote Control} 49 (1988), no.~2, 152--157; no.~3, 283--287; no.~5, 558--565.
+
+\bibitem{BergerWang} M.~A.~Berger and Y.~Wang, Bounded semigroups of matrices,
+\emph{Linear Algebra Appl.} 166 (1992), 21--27.
+
+\bibitem{BJP} V.~D.~Blondel, R.~Jungers and V.~Protasov, On the complexity of computing the
+capacity of codes that avoid forbidden difference patterns, \emph{IEEE Trans. Inform. Theory}
+52 (2006), 5122--5127. arXiv:cs/0601036.
+
+\bibitem{BTV} V.~D.~Blondel, J.~Theys and A.~A.~Vladimirov, An elementary counterexample to the
+finiteness conjecture, \emph{SIAM J. Matrix Anal. Appl.} 24 (2003), 963--970.
+
+\bibitem{ColellaHeil} D.~Colella and C.~Heil, Characterizations of scaling functions:
+continuous solutions, \emph{SIAM J. Matrix Anal. Appl.} 15 (1994), 496--518.
+
+\bibitem{Coons} M.~Coons, Proof of Northshield's conjecture concerning an analogue of Stern's
+sequence for $\mathbb{Z}[\sqrt2]$, arXiv:1709.01987, 2017.
+
+\bibitem{DL2} I.~Daubechies and J.~C.~Lagarias, Two-scale difference equations II. Local
+regularity, infinite products of matrices and fractals, \emph{SIAM J. Math. Anal.} 23 (1992),
+1031--1079.
+
+\bibitem{DGL} N.~Dyn, J.~A.~Gregory and D.~Levin, A 4-point interpolatory subdivision scheme
+for curve design, \emph{Comput. Aided Geom. Design} 4 (1987), 257--268.
+
+\bibitem{FM} M.~S.~Floater and G.~Muntingh, Exact regularity of pseudo-splines,
+arXiv:1209.2692, 2012.
+
+\bibitem{GP13} N.~Guglielmi and V.~Protasov, Exact computation of joint spectral
+characteristics of linear operators, \emph{Found. Comput. Math.} 13 (2013), 37--97.
+arXiv:1106.3755.
+
+\bibitem{GP16} N.~Guglielmi and V.~Yu.~Protasov, Invariant polytopes of sets of matrices with
+application to regularity of wavelets and subdivisions, \emph{SIAM J. Matrix Anal. Appl.} 37
+(2016), 18--52. arXiv:1502.01192.
+
+\bibitem{GWZ} N.~Guglielmi, F.~Wirth and M.~Zennaro, Complex polytope extremality results for
+families of matrices, \emph{SIAM J. Matrix Anal. Appl.} 27 (2005), 721--743.
+
+\bibitem{GZ} N.~Guglielmi and M.~Zennaro, Balanced complex polytopes and related vector and
+matrix norms, \emph{J. Convex Anal.} 14 (2007), 729--766.
+
+\bibitem{HMST} K.~G.~Hare, I.~D.~Morris, N.~Sidorov and J.~Theys, An explicit counterexample to
+the Lagarias--Wang finiteness conjecture, \emph{Adv. Math.} 226 (2011), 4667--4701.
+arXiv:1006.2117.
+
+\bibitem{HMR} J.~Hechler, B.~M\"o\ss ner and U.~Reif, $C^1$-continuity of the generalized
+four-point scheme, \emph{Linear Algebra Appl.} 430 (2009), 3019--3029.
+
+\bibitem{Jungers} R.~M.~Jungers, \emph{The Joint Spectral Radius: Theory and Applications},
+Lecture Notes in Control and Information Sciences 385, Springer, 2009.
+
+\bibitem{Mejstrik20} T.~Mejstrik, Algorithm 1011: Improved invariant polytope algorithm and
+applications, \emph{ACM Trans. Math. Software} 46 (2020), no.~3. arXiv:1812.03080.
+
+\bibitem{Mejstrik22} T.~Mejstrik, The finiteness conjecture for $3\times3$ binary matrices,
+\emph{Dolomites Res. Notes Approx.} 15 (2022), no.~5, 24--38.
+
+\bibitem{MejstrikReif} T.~Mejstrik and U.~Reif, A hybrid approach to joint spectral radius
+computation, \emph{Linear Algebra Appl.} 744, 204--223. arXiv:2308.05244.
+
+\bibitem{MollerReif} C.~M\"oller and U.~Reif, A tree-based approach to joint spectral radius
+determination, \emph{Linear Algebra Appl.} 463 (2014), 154--170.
+
+\bibitem{MorrisSidorov} I.~D.~Morris and N.~Sidorov, On a devil's staircase associated to the
+joint spectral radii of a family of pairs of matrices, \emph{J. Eur. Math. Soc.} 15 (2013),
+1747--1782. arXiv:1107.3506.
+
+\bibitem{Nielsen} M.~Nielsen, On a conjecture about Schauder-basis properties of the
+Daubechies wavelet packets, arXiv:2607.09367, 2026.
+
+\bibitem{Protasov96} V.~Yu.~Protasov, The joint spectral radius and invariant sets of the
+several linear operators, \emph{Fundam. Prikl. Mat.} 2 (1996), no.~1, 205--231.
+
+\bibitem{Rioul} O.~Rioul, Simple regularity criteria for subdivision schemes,
+\emph{SIAM J. Math. Anal.} 23 (1992), 1544--1576.
+
+\bibitem{RotaStrang} G.-C.~Rota and G.~Strang, A note on the joint spectral radius,
+\emph{Indag. Math. (Proceedings)} 63 (1960), 379--381.
+
+\bibitem{ThiemannYamada} R.~Thiemann and A.~Yamada, Matrices, Jordan normal forms, and spectral
+radius theory, \emph{Archive of Formal Proofs}, 2015.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,76 @@
+# cd ../verify && python3 verify.py  (fresh unzip, 2026-12-13T12:36Z, arm64)
+Irrational Polygonal Billiards & Symmetric Lozenge Dual-Kernel Core Verifier
+Polygon suites: 5 core + 6 adversarial = 11 simple polygons
+
+  P1_Convex_Trapezoid_ParallelSides            | N= 4 | area=1.9211 | ang=[ 81.03,  98.97] deg | eta_min=0.25000 | K_loz=  7.22
+  P2_Convex_5gon_Generic                       | N= 5 | area=2.6650 | ang=[ 97.41, 119.05] deg | eta_min=0.24559 | K_loz=  6.06
+  P3a_NonConvex_L6gon_Reflex3pi2               | N= 6 | area=2.9211 | ang=[ 81.03, 270.00] deg | eta_min=0.21053 | K_loz=  7.22
+  P3b_NonConvex_L6gon_IrrationalReflex         | N= 6 | area=2.9456 | ang=[ 90.00, 263.79] deg | eta_min=0.22281 | K_loz=  6.53
+  P4_Adversarial_SharpReflex_CollinearBottom   | N= 7 | area=3.1114 | ang=[ 82.41, 334.94] deg | eta_min=0.09762 | K_loz= 22.91
+  Adv1_UltraSharpReflex_356deg                 | N= 7 | area=3.2552 | ang=[ 87.17, 355.82] deg | eta_min=0.01999 | K_loz=136.94
+  Adv2_ThinInteriorWaist                       | N= 7 | area=3.8374 | ang=[ 86.63, 334.94] deg | eta_min=0.01250 | K_loz= 22.91
+  Adv3_ThinExteriorChannel                     | N= 8 | area=2.0147 | ang=[ 87.98, 270.00] deg | eta_min=0.01000 | K_loz=  6.68
+  Adv4_Near180_And_SharpAcute                  | N= 4 | area=0.3779 | ang=[ 11.67, 179.50] deg | eta_min=0.05058 | K_loz= 49.10
+  Adv5_TwinReflexNotch                         | N=11 | area=2.7253 | ang=[ 28.17, 336.46] deg | eta_min=0.04544 | K_loz= 24.39
+  Adv6_True180p5_Reflex                        | N= 6 | area=2.4082 | ang=[ 88.29, 181.80] deg | eta_min=0.25000 | K_loz=  6.65
+
+================================================================================
+SUITE 1: Lozenge Geometry (P1) & Zero-Leakage Isolation (P2) on ALL 11 Polygons
+         Enforces 0 < eps < 0.5 * eta_min and endpoint-clearance > K_loz * eps
+================================================================================
+  P1_Convex_Trapezoid_ParallelSides            | K=  7.22 eps/eta=0.05 | P1=(0,0,0,0) | min_d/eps= 2.66 > 2.0 | OK
+  P2_Convex_5gon_Generic                       | K=  6.06 eps/eta=0.05 | P1=(0,0,0,0) | min_d/eps= 2.68 > 2.0 | OK
+  P3a_NonConvex_L6gon_Reflex3pi2               | K=  7.22 eps/eta=0.06 | P1=(0,0,0,0) | min_d/eps= 2.66 > 2.0 | OK
+  P3b_NonConvex_L6gon_IrrationalReflex         | K=  6.53 eps/eta=0.05 | P1=(0,0,0,0) | min_d/eps= 2.53 > 2.0 | OK
+  P4_Adversarial_SharpReflex_CollinearBottom   | K= 22.91 eps/eta=0.12 | P1=(0,0,0,0) | min_d/eps= 2.60 > 2.0 | OK
+  Adv1_UltraSharpReflex_356deg                 | K=136.94 eps/eta=0.17 | P1=(0,0,0,0) | min_d/eps= 2.66 > 2.0 | OK
+  Adv2_ThinInteriorWaist                       | K= 22.91 eps/eta=0.45 | P1=(0,0,0,0) | min_d/eps= 2.22 > 2.0 | OK
+  Adv3_ThinExteriorChannel                     | K=  6.68 eps/eta=0.17 | P1=(0,0,0,0) | min_d/eps= 2.63 > 2.0 | OK
+  Adv4_Near180_And_SharpAcute                  | K= 49.10 eps/eta=0.07 | P1=(0,0,0,0) | min_d/eps= 2.76 > 2.0 | OK
+  Adv5_TwinReflexNotch                         | K= 24.39 eps/eta=0.19 | P1=(0,0,0,0) | min_d/eps= 2.60 > 2.0 | OK
+  Adv6_True180p5_Reflex                        | K=  6.65 eps/eta=0.05 | P1=(0,0,0,0) | min_d/eps= 2.64 > 2.0 | OK
+  Summary: 11/11 polygons satisfy (P1)=(0,0,0,0) and min_d/eps in [2.22, 2.76] > 2.0
+
+================================================================================
+SUITE 2: Worst-Case Seam Gluing (P3) & High-Density Local Adjoints (P4)-(P5)
+         Enforces dx <= eps / 3, assert nz_tot >= 200, and unsupported h test
+================================================================================
+  P1_Convex_Trapezoid_ParallelSides            | nz=  827 | seam<1e-11 | T1-Tsym=0 | Tsym(h)<1e-12 | X/Y<1e-11 | T1(h)>1e-06
+  P2_Convex_5gon_Generic                       | nz=  918 | seam<1e-11 | T1-Tsym=0 | Tsym(h)<1e-12 | X/Y<1e-11 | T1(h)>1e-06
+  P3a_NonConvex_L6gon_Reflex3pi2               | nz=  830 | seam<1e-11 | T1-Tsym=0 | Tsym(h)<1e-12 | X/Y<1e-11 | T1(h)>1e-06
+  P3b_NonConvex_L6gon_IrrationalReflex         | nz=  903 | seam<1e-11 | T1-Tsym=0 | Tsym(h)<1e-12 | X/Y<1e-11 | T1(h)>1e-06
+  P4_Adversarial_SharpReflex_CollinearBottom   | nz=  876 | seam<1e-11 | T1-Tsym=0 | Tsym(h)<1e-12 | X/Y<1e-11 | T1(h)>1e-06
+  Adv1_UltraSharpReflex_356deg                 | nz=  720 | seam<1e-11 | T1-Tsym=0 | Tsym(h)<1e-12 | X/Y<1e-11 | T1(h)>0e+00
+  Adv2_ThinInteriorWaist                       | nz=  876 | seam<1e-11 | T1-Tsym=0 | Tsym(h)<1e-12 | X/Y<1e-11 | T1(h)>1e-06
+  Adv3_ThinExteriorChannel                     | nz=  830 | seam<1e-11 | T1-Tsym=0 | Tsym(h)<1e-12 | X/Y<1e-11 | T1(h)>1e-06
+  Adv4_Near180_And_SharpAcute                  | nz=  870 | seam<1e-11 | T1-Tsym=0 | Tsym(h)<1e-12 | X/Y<1e-11 | T1(h)>1e-06
+  Adv5_TwinReflexNotch                         | nz=  802 | seam<1e-11 | T1-Tsym=0 | Tsym(h)<1e-12 | X/Y<1e-11 | T1(h)>1e-06
+  Adv6_True180p5_Reflex                        | nz= 1180 | seam<1e-11 | T1-Tsym=0 | Tsym(h)<1e-12 | X/Y<1e-11 | T1(h)>1e-06
+  Summary: 11/11 polygons satisfy (P3)-(P5), nz in [720, 1180], seam < 1e-11, Tsym(h) < 1e-12, X/Y skew < 1e-11, P3b T1(h) asymmetry confirmed
+
+================================================================================
+SUITE 3: Cutoff O(1) Energy (lambda=2.5), Green's Theorem Offsets, & Rotated Hole
+================================================================================
+  [Cutoff] P1_Convex_Trapezoid_ParallelSides          | area_ratio=[0.9873, 1.0134, 0.9885] | O(1)_energy=[2.3742, 2.3988, 2.3696]
+  [Cutoff] P2_Convex_5gon_Generic                     | area_ratio=[0.998, 1.0013, 0.998] | O(1)_energy=[2.487, 2.4818, 2.4832]
+  [Cutoff] P3a_NonConvex_L6gon_Reflex3pi2             | area_ratio=[0.9916, 1.0078, 0.9922] | O(1)_energy=[2.735, 2.7392, 2.7302]
+  [Cutoff] P3b_NonConvex_L6gon_IrrationalReflex       | area_ratio=[1.0047, 0.9941, 1.0053] | O(1)_energy=[2.7334, 2.7129, 2.7334]
+  [Cutoff] P4_Adversarial_SharpReflex_CollinearBottom | area_ratio=[0.9987, 1.0002, 0.9992] | O(1)_energy=[2.9684, 2.967, 2.9663]
+  [Green]  All 11 polygons verified: inc |d_k| < 1e-13, max |d_k| > 0.1, Green/hol err < 1e-12.
+  [Hole]   (0,3)^2 minus sqrt(2)-rotated hole: all 8 vertex angles rational (90/270 deg), max |d_k|=16.8723, Green err < 1e-12
+
+================================================================================
+SUITE 4: Angular Fourier CR Cancellation & Spectral Telescope on P3b
+         (Analytic crossing mode + genuine S_eps^loz smoothed field across e_3)
+================================================================================
+  Analytic seam-crossing mode across e_3: single-sheet=0.0462, double < 1e-8 (OK)
+  Genuine S_eps^loz smoothed field across e_3: single-sheet=0.0248, double < 1e-8 (OK)
+  Spectral telescope (lambda=0.0): err < 1e-7, max(LHS/RHS)=0.3336 <= 1.0 (OK)
+  Spectral telescope (lambda=2.5): err < 1e-7, max(LHS/RHS)=0.2997 <= 1.0 (OK)
+
+================================================================================
+VERIFICATION_CORE_COMPLETE: 11 polygons (5 core + 6 adversarial) + rotated hole + Fourier/telescope checks satisfied (0 failures)
+================================================================================
+real 2.69
+user 2.61
+sys 0.06

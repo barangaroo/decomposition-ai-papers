@@ -1,0 +1,37 @@
+========================================================================
+AUDIT 1: Theorem 1 (<=10-vertex sharp 5-cut & c(K) <= 7)
+========================================================================
+  [PASS] Unit cube (V=8, F=6): L_S = 12.00000000, n=6, kc=6, ml=6 (sharpness baseline)
+  [PASS] 1-shaved cube (V=10, F=7, sharp c=7): L_S = 11.400000 < 12, n=7, kc=5, 7-dir margin = 0.2100
+  [PASS] 6-facet tilted combinatorial cube (V=8, F=6): L_S = 11.555556 < 12, n=6, kc=5, 7-dir margin = 0.0873
+  [PASS] Non-parallel slab extremizer exact_n6_mode5_var1 (V=6): L_S = 12.00000000, all 6 edge S-lengths = 2.0, odd-plane spread = 0.1051 > 0; perturbed -> L_S = 11.972481, kc = 5
+  [PASS] Random asymmetric <=10-vertex suite: tested=200, L_S<12=200, dichotomy_violations=0, 7-illum_failures=0
+
+========================================================================
+AUDIT 2: Theorem 2 (Asymmetric Planar-Shadow c(K) <= 6)
+========================================================================
+  [PASS] Asymmetric square pyramid (V=5, one-sided planar shadow): horiz_margin = -0.0000 (fails), tilted 6-dir margin = 0.2208 > 0
+  [PASS] Asymmetric pentagonal pyramid (V=6, one-sided planar shadow): horiz_margin = -0.0000 (fails), tilted 6-dir margin = 0.1232 > 0
+  [PASS] Asymmetric tilted frustum (V=10, one-sided planar shadow): horiz_margin = -0.0000 (fails), tilted 6-dir margin = 0.1503 > 0
+
+========================================================================
+AUDIT 3: Theorem 3 (Low Mean-Width I_S < 5/4 => L_S < 10 => c(K) <= 7)
+========================================================================
+  [PASS] Unit ball B^3: exact I_S = 1.000000 < 1.250000 => L_S = 2*pi = 6.283185 < 10
+  [INFO] Regular tetrahedron (John S = cuboctahedron, inradius=1.000000): exact I_S = 1.290131 (quadrature=1.290131), 8*I_S = 10.321046
+  [PASS] Asymmetric perturbed icosahedron (V=12 > 10, B^3 subset S): I_S = 1.179420 < 1.25 => L_S = 8.049211 < 10, 7-dir margin = 0.0245
+
+========================================================================
+AUDIT 4: Theorem 4 & Proved Structural Obstructions
+========================================================================
+  [PASS] 11-Pinwheel Metatheorem (n=11, R(i)=i+2, R^5=i+10 < 11 < 12=R^6):
+         antipodal 3-arc err = 6.47e-16, normal-cone align err = 4.44e-16,
+         min 3D 2-arc illum margin = 0.2817 (exact sin(pi/11) = 0.2817),
+         local edge interval = [-0.5406, -0.3690] (locally feasible!),
+         global 3D loop bound sum dz_i <= -4.0589 < 0 (violates oint dz = 0!)
+  [PASS] Explicit 9-vertex rational n=7 counterexample at k=3:
+         R_idx = [2, 3, 4, 5, 6, 7, 8], kc = 4, ml = 3, min_pair_margin = 0.0484, max_triple_margin = -0.00e+00, L_S = 9.136317 > 8 (2*kc still holds!)
+  [PASS] Asymmetric Converging-Side Horizontal Rigidity Lemma: 500/500 configs verified (u_x >= 0; u_x = 0 iff u = (0,0,+/-1) and z = +/-1)
+
+ALL AUDITS PASSED.
+python3 verify_asymmetric_7.py  1.67s user 2.00s system 199% cpu 1.844 total

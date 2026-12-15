@@ -1,0 +1,25 @@
+[CLEANROOM PASS] Suite 1: Theorem 3 Examples 1, 2, 3 (exact Q(sqrt2), 0 zero terms, all prose claims matched)
+[CLEANROOM PASS] Suite 2 (scrambled_strassen_2x2x2_R7): [2, 3, 5, 7, 17, 23, 317] -> Z exact
+[CLEANROOM PASS] Suite 2 (scrambled_perminov_3x4x6_R54): [2, 3, 5, 7] -> Z exact
+[CLEANROOM PASS] Suite 3: AE_GF5 {2,3,7,17,29,31,71,97,349} -> {2,3,7,29,31,97}, all 6 obstructions match prose
+  [OK] cal_3x3x3_R23_Q (shift=1, p=2): factors=10, total_vp=-11
+  [SKIPPED] ref_2x4x5_R32_Q_alphaevolve: third-party file schemes/2x4x5_tensor.mpl absent (see data/schemes/DOWNLOAD.md)
+  [SKIPPED] ref_3x3x6_R40_Q_smirnov: third-party file schemes/3x3x6_tensor.mpl absent (see data/schemes/DOWNLOAD.md)
+  [SKIPPED] ref_4x4x4_R48_Q_dps: third-party file schemes/4x4x4_tensor.mpl absent (see data/schemes/DOWNLOAD.md)
+  [OK] perminov_4x4x8_m95_Q (shift=1, p=2): factors=2, total_vp=-2
+  [OK] perminov_4x4x8_m95_Q (shift=1, p=3): factors=4, total_vp=-2
+  [OK] perminov_4x4x8_m95_Q (shift=1, p=5): factors=2, total_vp=-1
+  [SKIPPED] fmm_4x4x9_R104_Q: third-party file schemes/4x4x9_tensor.mpl absent (see data/schemes/DOWNLOAD.md)
+[CLEANROOM PARTIAL] Suite 4: 4 of 10 prime obstructions checked; entries using absent files SKIPPED
+[TAMPER REJECTED] Float injection
+[TAMPER REJECTED] Ex1 exponent sum != 0
+[TAMPER REJECTED] Ex2 corrupted trace
+[TAMPER REJECTED] Ex3 unbalanced Farkas
+[TAMPER REJECTED] Strassen alpha*beta*gamma != 1
+[TAMPER REJECTED] Singular X in Strassen
+[TAMPER REJECTED] Corrupted Z in AE_GF5
+[TAMPER REJECTED] Composite prime p=4 in Farkas
+[TAMPER REJECTED] Corrupted sigma in Perminov 4x4x8 p=3
+[TAMPER SKIPPED] Corrupted total_valuation in FMM 4x4x9 p=5 (needs absent third-party file)
+[CLEANROOM PASS] All 9/9 adversarial tamper tests that were run were rejected.
+CLEAN-ROOM MSY AUDIT INCOMPLETE in 3.11s: SKIPPED (not verified) entries needing schemes/2x4x5_tensor.mpl, schemes/3x3x6_tensor.mpl, schemes/4x4x4_tensor.mpl, schemes/4x4x9_tensor.mpl. Exit status 3.

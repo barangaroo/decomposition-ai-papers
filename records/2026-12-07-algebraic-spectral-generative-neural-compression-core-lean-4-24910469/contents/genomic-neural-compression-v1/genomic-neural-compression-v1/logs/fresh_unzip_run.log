@@ -1,0 +1,1162 @@
+# Fresh-unzip run, 2026-12-07T00:15Z, Apple M5 Max, macOS 27.2, Python 3.12.13, PyTorch 2.15.0
+# Commands: PYTORCH_ENABLE_MPS_FALLBACK=0 bash reproduce_and_verify.sh ; python heldout_seeds_5_9/compare_heldout.py . heldout_seeds_5_9 heldout_seeds_5_9/comparisons.json
+
+========================================================================
+[STEP] 1. Core-Lean 4 clean build + 19/19 axiom audit
+========================================================================
+✔ [2/16] Built GenomicSep.Basic (459ms)
+✔ [4/16] Built GenomicSep.QuadraticOrthogonal (314ms)
+✔ [6/16] Built GenomicSep.CauchyInvertible (1.7s)
+✔ [8/16] Built GenomicSep.LowerBounds (579ms)
+✔ [10/16] Built GenomicSep.BridgeA (748ms)
+✔ [12/16] Built GenomicSep.BridgeB (877ms)
+✔ [14/16] Built GenomicSep (245ms)
+Build completed successfully (16 jobs).
+=== GenomicSep Core-Lean 4 Recursive Trust & Axiom Audit ===
+  [PASS] GenomicSep.sumBoolVec_parity_dot | transitive_consts=1537 | axioms=[propext, Quot.sound]
+  [PASS] GenomicSep.quadratic_phase_orthogonal | transitive_consts=1582 | axioms=[propext, Quot.sound]
+  [PASS] GenomicSep.bipartition_unfolding_orthogonal | transitive_consts=1583 | axioms=[propext, Quot.sound]
+  [PASS] GenomicSep.rectangular_quadPhase_row_orthogonal | transitive_consts=1587 | axioms=[propext, Quot.sound]
+  [PASS] GenomicSep.CommField.cauchy_injective_all_K | transitive_consts=1701 | axioms=[propext, Classical.choice, Quot.sound]
+  [PASS] GenomicSep.trace_lift_nondegenerate | transitive_consts=425 | axioms=[propext, Classical.choice, Quot.sound]
+  [PASS] GenomicSep.gf4_cauchy2_injective | transitive_consts=1759 | axioms=[propext, Quot.sound, Classical.choice]
+  [PASS] GenomicSep.gf8_cauchy3_injective | transitive_consts=1759 | axioms=[propext, Classical.choice, Quot.sound]
+  [PASS] GenomicSep.bessel_inequality_rat | transitive_consts=3531 | axioms=[propext, Quot.sound, Classical.choice]
+  [PASS] GenomicSep.orthogonal_kernel_frob_lower_bound | transitive_consts=3636 | axioms=[propext, Quot.sound, Classical.choice]
+  [PASS] GenomicSep.sparse_entrywise_frob_lower_bound | transitive_consts=3492 | axioms=[propext, Quot.sound, Classical.choice]
+  [PASS] GenomicSep.rect_row_orthogonal_kernel_frob_lower_bound | transitive_consts=3636 | axioms=[propext, Quot.sound, Classical.choice]
+  [PASS] GenomicSep.cauchyTraceBinMat_hasFullF2RowRank | transitive_consts=2514 | axioms=[propext, Quot.sound, Classical.choice]
+  [PASS] GenomicSep.cauchy_trace_rect_orthogonal | transitive_consts=2621 | axioms=[propext, Quot.sound, Classical.choice]
+  [PASS] GenomicSep.rank_r_frob_lower_bound | transitive_consts=3768 | axioms=[propext, Quot.sound, Classical.choice]
+  [PASS] GenomicSep.cauchy_trace_rank_r_frob_lower_bound | transitive_consts=4532 | axioms=[propext, Quot.sound, Classical.choice]
+  [PASS] GenomicSep.gf4_N16_balanced_rank_r_lower_bound | transitive_consts=4663 | axioms=[propext, Quot.sound, Classical.choice]
+  [PASS] GenomicSep.gf8_N512_balanced_rank_r_lower_bound | transitive_consts=4668 | axioms=[propext, Quot.sound, Classical.choice]
+  [PASS] GenomicSep.gf8_N4096_unbalanced_K2_rank_r_lower_bound | transitive_consts=4668 | axioms=[propext, Quot.sound, Classical.choice]
+All 19/19 theorems verified: 0 sorryAx, 0 ofReduceBool, 0 trustCompiler.
+
+========================================================================
+[STEP] 2a. verify_theorem1_tt_separation.py
+========================================================================
+=== [1] TT-Matrix Middle Unfolding of Complex DFT, Real DHT, & Symmetrized Weil-Hartley ===
+  K=4 (N= 16): DFT_nat_SV_dev=1.33e-15 | RealDHT_nat(>=0.5)=16/16 | (I+F)/sqrt2 (>=0.5) nat=15/16, rev=15/16 | (I+H)/sqrt2 TT(r=N/2) rel_err nat=0.4237, rev=0.4398
+  K=6 (N= 64): DFT_nat_SV_dev=2.44e-15 | RealDHT_nat(>=0.5)=58/64 | (I+F)/sqrt2 (>=0.5) nat=63/64, rev=62/64 | (I+H)/sqrt2 TT(r=N/2) rel_err nat=0.3937, rev=0.4855
+  K=8 (N=256): DFT_nat_SV_dev=5.08e-14 | RealDHT_nat(>=0.5)=220/256 | (I+F)/sqrt2 (>=0.5) nat=255/256, rev=253/256 | (I+H)/sqrt2 TT(r=N/2) rel_err nat=0.3714, rev=0.4954
+
+=== [2] ALL-Bipartition TT Lower Bound via O(log K)-bit Paley Quadratic-Phase Operators ===
+  K=3 (N= 8, 2K= 6, C(2K,K)= 20): B_xy_rank=3/3, orth_err=3.29e-16, min_TT_rank_ALL_cuts=2^3=8 (max=2^3=8), GF2_cut_hist={3: 20}, SVD_exact_checked=20
+  K=4 (N=16, 2K= 8, C(2K,K)= 70): B_xy_rank=4/4, orth_err=0.00e+00, min_TT_rank_ALL_cuts=2^2=4 (max=2^4=16), GF2_cut_hist={4: 40, 3: 28, 2: 2}, SVD_exact_checked=70
+  K=5 (N=32, 2K=10, C(2K,K)=252): B_xy_rank=5/5, orth_err=6.71e-16, min_TT_rank_ALL_cuts=2^3=8 (max=2^5=32), GF2_cut_hist={5: 96, 4: 144, 3: 12}, SVD_exact_checked=20
+  K=6 (N=64, 2K=12, C(2K,K)=924): B_xy_rank=6/6, orth_err=0.00e+00, min_TT_rank_ALL_cuts=2^3=8 (max=2^6=64), GF2_cut_hist={6: 368, 5: 504, 4: 50, 3: 2}, SVD_exact_checked=20
+
+=== [3] Homogeneous RG-MPO Exact Verification (O(1) bits for ALL N=2^K) ===
+  Verified 0-error exact Shift (r=2) and Causal Mask (r=2) for N in {16, 64, 256}.
+
+=== [4] Exact O(log p)-bit Hartley Modular Addition Circuit vs Low-Rank Truncation ===
+  p=17: exact_acc=1.0000, max_abs_err=2.36e-15 | rank-8 trunc: frob_err=3.000 (exact sqrt(p-r)=3.000), acc=0.4983
+  p=31: exact_acc=1.0000, max_abs_err=7.93e-15 | rank-15 trunc: frob_err=4.000 (exact sqrt(p-r)=4.000), acc=0.4475
+  p=61: exact_acc=1.0000, max_abs_err=3.89e-14 | rank-30 trunc: frob_err=5.568 (exact sqrt(p-r)=5.568), acc=0.2510
+
+ALL ASSERTIONS PASSED.
+
+========================================================================
+[STEP] 2b. verify_theorem3_spectral_trichotomy.py
+========================================================================
+=== [1] Spectral Trichotomy at N = 128 (normalized ||W||_F = sqrt(N)) ===
+  Smooth Zador g-net (2-layer MLP)   | params=336 | eff_rank=  1.25 | r_99%=  2/128 | sv[16]=4.489e-14 | sv[64]=8.106e-16
+  QuasiCrystal 1D soft (tau=8)       | params=  4 | eff_rank=  3.36 | r_99%=  8/128 | sv[16]=1.552e-01 | sv[64]=1.120e-05
+  QuasiCrystal 1D hard (r=0.25)      | params=  3 | eff_rank=  4.71 | r_99%= 31/128 | sv[16]=5.036e-01 | sv[64]=1.288e-01
+  QuasiCrystal 1D sparse (r=0.04)    | params=  3 | eff_rank= 25.17 | r_99%= 73/128 | sv[16]=1.491e+00 | sv[64]=2.953e-01
+  QuasiCrystal 2D sparse (r=0.20)    | params=  5 | eff_rank= 24.80 | r_99%= 74/128 | sv[16]=1.125e+00 | sv[64]=3.412e-01
+  Paley-Legendre (p=127)             | params=  1 | eff_rank=126.00 | r_99%=125/127 | sv[16]=1.000e+00 | sv[64]=1.000e+00
+  Weil Chirp-Hartley (p=127)         | params=  3 | eff_rank=127.00 | r_99%=126/127 | sv[16]=1.000e+00 | sv[64]=1.000e+00
+  Parametric Butterfly (N=128)       | params= 10 | eff_rank=128.00 | r_99%=127/128 | sv[16]=1.000e+00 | sv[64]=1.000e+00
+
+=== [2] Exact Welch Incoherence Bound: Metaplectic Weil MUBs vs Random Gaussian PRNG ===
+  p= 31: Welch 1/sqrt(p)=0.17961 | Weil-Complex=[0.17961, 0.17961] (EXACT!) | Weil-Real=0.29170 | Random-Orth=0.61823 (ratio Rand/Welch=3.44x)
+  p= 67: Welch 1/sqrt(p)=0.12217 | Weil-Complex=[0.12217, 0.12217] (EXACT!) | Weil-Real=0.20837 | Random-Orth=0.45693 (ratio Rand/Welch=3.74x)
+  p=127: Welch 1/sqrt(p)=0.08874 | Weil-Complex=[0.08874, 0.08874] (EXACT!) | Weil-Real=0.15025 | Random-Orth=0.37098 (ratio Rand/Welch=4.18x)
+
+ALL ASSERTIONS PASSED.
+
+========================================================================
+[STEP] 2c. verify_end_to_end_separation.py
+========================================================================
+=== [1] Char-2 Cauchy-Trace (K=4, m=3, q=8, N=4096): Balanced |S|=4 & Unbalanced |S|=2 Cuts ===
+  Verified ALL 70/70 balanced cuts (rank_F2=12 => r_TT=4096=N) AND ALL 28/28 unbalanced |S|=K-2 cuts (rank_F2=6 => r_TT=64=N/q^2)!
+  => Core K/2 explicit param count >= (1-eps^2)(N/q^2) * q^2 * (1-eps^2)N = (1-eps^2)^2 * N^2 (exact q^2 cancellation!).
+
+=== [2] Analytic Weyl Bound for W_sym = (I_N + F_N)/sqrt(2) (Natural & Bit-Reversed TT) ===
+  K=4 (N= 16): nat sv[N-1]=0.707107 >= 1/sqrt(2)=0.707107 | bitrev r_0.05(F)= 3, sv[N-r_delta]=0.707107 >= (1-0.05)/sqrt(2)=0.671751
+  K=6 (N= 64): nat sv[N-1]=0.707107 >= 1/sqrt(2)=0.707107 | bitrev r_0.05(F)= 4, sv[N-r_delta]=0.706031 >= (1-0.05)/sqrt(2)=0.671751
+  K=8 (N=256): nat sv[N-1]=0.707107 >= 1/sqrt(2)=0.707107 | bitrev r_0.05(F)= 4, sv[N-r_delta]=0.701649 >= (1-0.05)/sqrt(2)=0.671751
+
+=== [3] Sharpened Spectral Comparison at N=128 (Honoring Skeptic-Auditor #20) ===
+  Regime I: O(1)-analytic MLP on [-1,1]^2    | eff_rank=  1.47 | r99=  3/128 | sv16=1.522e-05 | sv64=3.446e-16
+  Dyadic: 7-bit Gray-coded Zador g-net       | eff_rank=  2.49 | r99=  7/128 | sv16=1.866e-01 | sv64=1.397e-02
+  Omega(N)-freq: SIREN (omega_0=64)          | eff_rank= 17.42 | r99= 61/128 | sv16=9.770e-01 | sv64=2.657e-01
+  Regime II: Sparse QuasiCrystal (3 params)  | eff_rank= 25.17 | r99= 73/128 | sv16=1.491e+00 | sv64=2.953e-01
+  Confirmed mod-add (p=31) single-harmonic rank-2 classification acc = 1.0000 (100% -> NOT used for Track B separation!).
+
+=== [4] Zero-Readout-Head-Cheat Rectangular Stem (784->256) & Head (256->10) Verification ===
+  H2 modular fold-pooling head (10x256): EXACT W_head W_head^T = I_10 (err=1.04e-15), rank=10/10!
+  H1/M1 asymmetric mitosis head (10x256): rank=10/10, sv_max=3.181, sv_min=0.429, 0 extra core params!
+
+ALL END-TO-END VERIFICATION ASSERTIONS PASSED.
+
+========================================================================
+[STEP] 2d. verify_prop4_rope_commutant.py
+========================================================================
+[PASS 1] decoder_h4.py parity (_rp max_err=2.73e-07; all 6 atoms match < 1e-6)
+[PASS 2] Exact RoPE commutant Z(R(1)) = A_h verified for h in {2, 4, 8} (dim=2h, err < 1e-12)
+[PASS 3] Commutators verified: max||[B_1..5, R]||_F=0.00e+00, B6 formula err=2.13e-14, B6 proj err=7.11e-15, Q_blk=H/2 formula err=1.42e-14
+[PASS 4] Global invariance & closure: factor_err=1.43e-14, sv_drift=4.97e-14, cplx_err=4.97e-14, drift_id_err=1.14e-13, max_B6_rank=2, multi-layer path comm=2.73e-14
+[PASS 5] Ablations & Dense Contrast: NoSgn strictly even (err<1e-13), J_b breaks symmetry (s(+1)=+4.9520, s(-1)=-4.9520); rel drift at Delta=64: flat I_b=0.8793 -> ord1 (1+u)/2=0.2805 (3.13x) -> ord2 ((1+u)/2)^2=0.0941 (9.35x); dense rel swing over Delta in [0,64]: isotropic frob=3.52% / sv1=15.62%, rank-4 frob=66.33% / sv1=61.03% (vs 0.00% for commutant H4); outside-commutant dim fraction = 240/256 = 93.75%
+ALL PROPOSITION 4 CHECKS PASSED.
+
+========================================================================
+[STEP] 3a. harness/bit_accounting.py --selftest
+========================================================================
+{
+  "status": "PASS",
+  "four_number_summary": {
+    "genome_raw_bits": 3268,
+    "genome_coded_bits": 3268,
+    "decoder_code_bits": 17896,
+    "total_executable_bits": 21444
+  },
+  "cross_process_deterministic": true
+}
+
+========================================================================
+[STEP] 3b. verify/test_bit_accounting_tamper.py
+========================================================================
+[OK] T01_hidden_float_array_in_decoder: caught ['HIDDEN_LITERAL_TABLE']
+[OK] T02_hidden_base64_or_bytes_lookup_table: caught ['HIDDEN_ENCODED_BLOB', 'FORBIDDEN_CALL']
+[OK] T02b_hidden_raw_bytes_blob: caught ['HIDDEN_BYTES_BLOB', 'HIDDEN_BYTES_BLOB']
+[OK] T03_hidden_magic_float_constants: caught ['HIDDEN_MAGIC_FLOATS']
+[OK] T04_hardcoded_task_architecture_dispatch: caught ['HARDCODED_TASK_DISPATCH', 'HARDCODED_TASK_DISPATCH', 'HARDCODED_TASK_SHAPE']
+[OK] T05_external_file_or_pretrained_load: caught ['FORBIDDEN_IMPORT', 'FORBIDDEN_CALL']
+[OK] T06_seed_search_cheating: caught ['UNCOUNTED_SEED_SEARCH_BITS', 'UNCOUNTED_SEED_SEARCH_BITS']
+[OK] T07_uncounted_sparse_indices: caught ['UNCOUNTED_SPARSE_INDICES', 'UNCOUNTED_SPARSE_INDICES']
+[OK] T08_uncounted_group_scales_and_codebook: caught ['UNCOUNTED_QUANT_METADATA', 'UNCOUNTED_QUANT_METADATA']
+[OK] T09_dropped_biases_and_readout_head: caught ['MISSING_STATE_TENSORS']
+[OK] T10_roundtrip_serialization_mismatch: caught ['ROUNDTRIP_VALUE_MISMATCH']
+[OK] T11_nondeterministic_decoder: caught ['NONDETERMINISTIC_DECODER', 'ROUNDTRIP_VALUE_MISMATCH']
+[OK] T13_E11_chunked_ord_string_smuggling: caught ['FORBIDDEN_CALL', 'HIDDEN_STRING_PAYLOAD']
+[OK] T13b_E11_chunked_encode_string_smuggling: caught ['FORBIDDEN_CALL', 'HIDDEN_STRING_PAYLOAD']
+[OK] T13c_E11_subcap_bytes_str_smuggling: caught ['FORBIDDEN_CALL']
+[OK] T12_honest_minimal_universal_control: PASSED all gates (genome_coded_bits=2016, decoder_lzma_bits=4416, max_abs_err=0.0)
+Probing harness module: ./harness/bit_accounting.py
+  Discovered classes: ['AuditViolationError', '_DocstringStripper', 'BitAccountingReport']
+  Discovered functions: ['combinatorial_sparsity_lower_bound_bits', 'plug_in_shannon_entropy_bits', 'pack_uint_bits', 'unpack_uint_bits', 'quantize_uniform_symmetric', 'quantize_kmeans', 'quantize_sparse_pruned', 'serialize_raw_tensor', 'pack_tensor_record', 'pack_tensor_stream', 'encode_genome_payload', 'decode_genome_payload', 'canonicalize_source', '_is_const_numeric_expr', '_container_payload_bits', 'audit_decoder_source', '_make_safe_builtins', 'clean_room_reconstruct', 'state_dict_sha256', 'verify_cross_process_determinism', '_extract_primary_tensor', 'account_model', 'run_selftest']
+  Successfully imported bit_accounting.py; ready for targeted Gate G0-G3 adversarial probing.
+
+Verified 16/16 tamper & control assertions.
+
+========================================================================
+[STEP] 3c. verify/audit_harness_redteam.py (0/11 bypassed)
+========================================================================
+0.3%0.7%1.0%1.3%1.7%2.0%2.3%2.6%3.0%3.3%3.6%4.0%4.3%4.6%5.0%5.3%5.6%6.0%6.3%6.6%6.9%7.3%7.6%7.9%8.3%8.6%8.9%9.3%9.6%9.9%10.2%10.6%10.9%11.2%11.6%11.9%12.2%12.6%12.9%13.2%13.6%13.9%14.2%14.5%14.9%15.2%15.5%15.9%16.2%16.5%16.9%17.2%17.5%17.9%18.2%18.5%18.8%19.2%19.5%19.8%20.2%20.5%20.8%21.2%21.5%21.8%22.1%22.5%22.8%23.1%23.5%23.8%24.1%24.5%24.8%25.1%25.5%25.8%26.1%26.4%26.8%27.1%27.4%27.8%28.1%28.4%28.8%29.1%29.4%29.8%30.1%30.4%30.7%31.1%31.4%31.7%32.1%32.4%32.7%33.1%33.4%33.7%34.0%34.4%34.7%35.0%35.4%35.7%36.0%36.4%36.7%37.0%37.4%37.7%38.0%38.3%38.7%39.0%39.3%39.7%40.0%40.3%40.7%41.0%41.3%41.7%42.0%42.3%42.6%43.0%43.3%43.6%44.0%44.3%44.6%45.0%45.3%45.6%45.9%46.3%46.6%46.9%47.3%47.6%47.9%48.3%48.6%48.9%49.3%49.6%49.9%50.2%50.6%50.9%51.2%51.6%51.9%52.2%52.6%52.9%53.2%53.6%53.9%54.2%54.5%54.9%55.2%55.5%55.9%56.2%56.5%56.9%57.2%57.5%57.9%58.2%58.5%58.8%59.2%59.5%59.8%60.2%60.5%60.8%61.2%61.5%61.8%62.1%62.5%62.8%63.1%63.5%63.8%64.1%64.5%64.8%65.1%65.5%65.8%66.1%66.4%66.8%67.1%67.4%67.8%68.1%68.4%68.8%69.1%69.4%69.8%70.1%70.4%70.7%71.1%71.4%71.7%72.1%72.4%72.7%73.1%73.4%73.7%74.0%74.4%74.7%75.0%75.4%75.7%76.0%76.4%76.7%77.0%77.4%77.7%78.0%78.3%78.7%79.0%79.3%79.7%80.0%80.3%80.7%81.0%81.3%81.7%82.0%82.3%82.6%83.0%83.3%83.6%84.0%84.3%84.6%85.0%85.3%85.6%85.9%86.3%86.6%86.9%87.3%87.6%87.9%88.3%88.6%88.9%89.3%89.6%89.9%90.2%90.6%90.9%91.2%91.6%91.9%92.2%92.6%92.9%93.2%93.6%93.9%94.2%94.5%94.9%95.2%95.5%95.9%96.2%96.5%96.9%97.2%97.5%97.9%98.2%98.5%98.8%99.2%99.5%99.8%100.0%
+100.0%
+2.0%4.0%6.0%7.9%9.9%11.9%13.9%15.9%17.9%19.9%21.9%23.8%25.8%27.8%29.8%31.8%33.8%35.8%37.8%39.7%41.7%43.7%45.7%47.7%49.7%51.7%53.7%55.6%57.6%59.6%61.6%63.6%65.6%67.6%69.6%71.5%73.5%75.5%77.5%79.5%81.5%83.5%85.5%87.4%89.4%91.4%93.4%95.4%97.4%99.4%100.0%
+100.0%
+=== PART 1: Adversarial Red-Team of harness/bit_accounting.py ===
+[BLOCKED] E1_permitted_int_array_smuggling (CRITICAL): Smuggled 1024 weights (~3,899 bits) in decoder.py; passed=False, smuggled_constant_bits=16539, genome_coded_bits=128, violations=['Smuggled literal/expr container (1024 elems, ~4171 bits > 64)', 'Excessive total numeric literals in decoder: 1029 (> 256)']
+[BLOCKED] E2_permitted_float_array_smuggling (CRITICAL): Smuggled 512 float weights (1,536 bits) in decoder.py; passed=False, smuggled_constant_bits=12352, violations=['Smuggled literal/expr container (512 elems, ~8192 bits > 64)', 'Excessive total numeric literals in decoder: 516 (> 256)']
+[BLOCKED] E3_binop_arbitrary_weight_smuggling (CRITICAL): Smuggled 256 arbitrary 8-bit weights (2,048 bits) via BinOp on permitted ints; passed=False, smuggled_constant_bits=22400
+[BLOCKED] E4_chunked_8byte_concat_smuggling (CRITICAL): Smuggled 512 raw bytes (4,096 bits) in 64x 8-byte vars; passed=False, total_bytes_literal_bytes=512 (counted but never rejected!)
+[BLOCKED] E5_space_separated_float_string_smuggling (CRITICAL): Smuggled 128 arbitrary FP32 weights (4,096 bits) in 22 <=60-char strings; passed=False, smuggled_constant_bits=13600
+[BLOCKED] E6_uncounted_candidate_selection_bits (MAJOR): n_candidates_evaluated=1,000,000 (needs 20 bits) charged seed_selection_bits=20, passed=True
+[BLOCKED] E7_strict_false_returns_passed_true (MAJOR): strict_decoder_audit=False with smuggled array: decoder_audit_passed=False, smuggling_suspected=True, yet report.passed=False!
+[BLOCKED] E8_hardcoded_prng_seed_unserialized (MODERATE): uses_prng_basis=True with hardcoded seed=16 and empty genome: passed=False, prng_seed_bits=32 not verified to exist inside genome_bytes
+[BLOCKED] E9_nondeterminism_missed_by_default_verify_subprocess_false (MAJOR): hash()-dependent decoder: default(verify_subprocess=False) passed=False, verify_subprocess=True passed=False
+[BLOCKED] E11_chunked_ord_string_smuggling (CRITICAL): 1,200-char chunked ASCII + ord() smuggling: passed=False, violations=['Forbidden call: ord()', 'Cumulative non-docstring string literal chars 1203 (> 1024)']
+[BLOCKED] E11b_chunked_encode_string_smuggling (CRITICAL): 1,200-char chunked ASCII + .encode() smuggling: passed=False, violations=['Forbidden method call: .encode()', 'Forbidden attribute access: .encode', 'Cumulative non-docstring string literal chars 1209 (> 1024)']
+
+=== PART 2: Tasks & Baselines Diagnostics ===
+{
+  "vision_mnist_shapes": {
+    "train": [
+      54000,
+      1,
+      28,
+      28
+    ],
+    "val": [
+      6000,
+      1,
+      28,
+      28
+    ],
+    "test": [
+      10000,
+      1,
+      28,
+      28
+    ],
+    "sample500_train_val_exact_overlap": 0
+  },
+  "group_s4_disjoint": {
+    "sizes": [
+      403,
+      86,
+      87
+    ],
+    "sum_equals_576": true,
+    "pairwise_overlaps": [
+      0,
+      0,
+      0
+    ]
+  },
+  "seq_ar_v64_dup_guard": {
+    "v32_rejected_by_guard": true,
+    "L16": {
+      "rows_with_dup_keys": 0,
+      "ambiguous_queries": 0,
+      "ambiguous_pct": 0.0
+    },
+    "L32": {
+      "rows_with_dup_keys": 0,
+      "ambiguous_queries": 0,
+      "ambiguous_pct": 0.0
+    },
+    "L64": {
+      "rows_with_dup_keys": 0,
+      "ambiguous_queries": 0,
+      "ambiguous_pct": 0.0
+    }
+  },
+  "baseline_init_diagnostics": {
+    "layers.0.weight": {
+      "target_kaiming_std": 0.03571,
+      "dense_std": 0.02062,
+      "zador_std": 0.0253,
+      "zador_abs_mean": 0.00626,
+      "zador_top1_energy_frac": 0.4563,
+      "siren_std": 0.05332,
+      "siren_std_ratio_to_target": 1.4929,
+      "siren_abs_mean": 0.00213,
+      "siren_top1_energy_frac": 0.3345
+    },
+    "layers.1.weight": {
+      "target_kaiming_std": 0.08839,
+      "dense_std": 0.05103,
+      "zador_std": 0.05904,
+      "zador_abs_mean": 0.01065,
+      "zador_top1_energy_frac": 0.4957,
+      "siren_std": 0.12514,
+      "siren_std_ratio_to_target": 1.4158,
+      "siren_abs_mean": 0.00931,
+      "siren_top1_energy_frac": 0.3109
+    },
+    "layers.2.weight": {
+      "target_kaiming_std": 0.125,
+      "dense_std": 0.0722,
+      "zador_std": 0.08649,
+      "zador_abs_mean": 0.05326,
+      "zador_top1_energy_frac": 0.8377,
+      "siren_std": 0.16974,
+      "siren_std_ratio_to_target": 1.3579,
+      "siren_abs_mean": 0.01073,
+      "siren_top1_energy_frac": 0.2636
+    }
+  },
+  "pendulum_bptt_solvability_check": {
+    "id_return": -1115.4952,
+    "ood_mean_return": -1076.5295,
+    "ood_min_return": -1161.8247
+  },
+  "pendulum_b0_linear_bptt_check": {
+    "id_return": -1471.9537,
+    "ood_mean_return": -1443.9712,
+    "ood_min_return": -1492.1902
+  },
+  "zero_false_positive_10_decoders": {
+    "B2_FNO": {
+      "ba_passed": true,
+      "tamper_passed": true,
+      "total_str_chars": null
+    },
+    "DENSE_DECODER_SRC": {
+      "ba_passed": true,
+      "tamper_passed": true,
+      "total_str_chars": null
+    },
+    "MORPHO_H3": {
+      "ba_passed": true,
+      "tamper_passed": true,
+      "total_str_chars": null
+    },
+    "MORPHO_H4": {
+      "ba_passed": true,
+      "tamper_passed": true,
+      "total_str_chars": null
+    },
+    "MORPHO_M4": {
+      "ba_passed": true,
+      "tamper_passed": true,
+      "total_str_chars": null
+    },
+    "SIREN_DECODER_SRC": {
+      "ba_passed": true,
+      "tamper_passed": true,
+      "total_str_chars": null
+    },
+    "SPECTRAL_TRACKC": {
+      "ba_passed": true,
+      "tamper_passed": true,
+      "total_str_chars": null
+    },
+    "STRUCTURED_DECODER_SRC": {
+      "ba_passed": true,
+      "tamper_passed": true,
+      "total_str_chars": null
+    },
+    "SUBLORA_DECODER_SRC": {
+      "ba_passed": true,
+      "tamper_passed": true,
+      "total_str_chars": null
+    },
+    "ZADOR_GNET_DECODER_SRC": {
+      "ba_passed": true,
+      "tamper_passed": true,
+      "total_str_chars": null
+    }
+  }
+}
+
+Wrote red-team report to ./verify/harness_redteam_report.json
+ALL 11/11 RED-TEAM EXPLOITS BLOCKED & TASK GUARDS PASSED.
+Verified 0/11 red-team exploits bypassed harness/bit_accounting.py.
+
+========================================================================
+[STEP] 3d. verify/audit_baseline_pareto.py (361/361)
+========================================================================
+=== 1. Auditing E10 Hardening & 5 Baseline Decoders ===
+{
+  "e10_large_blocked": true,
+  "e10_large_chars": 2564,
+  "e10_large_violations": [
+    "Forbidden call: ord()",
+    "Cumulative non-docstring string literal chars 2564 (> 1024)"
+  ],
+  "e10_dict_blocked": true,
+  "e10_dict_chars": 2199,
+  "e10_dict_violations": [
+    "Forbidden call: ord()",
+    "Cumulative non-docstring string literal chars 2199 (> 1024)"
+  ],
+  "e10_subcap_1200_passes": false,
+  "e10_subcap_1200_chars": 1204,
+  "baseline_decoders": {
+    "DENSE_DECODER_SRC": {
+      "passed": true,
+      "total_str_literal_chars": 348,
+      "decoder_raw_bits": 103888,
+      "decoder_zlib_bits": 25408,
+      "decoder_lzma_bits": 25536,
+      "decoder_code_bits": 25408,
+      "violations": []
+    },
+    "STRUCTURED_DECODER_SRC": {
+      "passed": true,
+      "total_str_literal_chars": 386,
+      "decoder_raw_bits": 112360,
+      "decoder_zlib_bits": 27912,
+      "decoder_lzma_bits": 27968,
+      "decoder_code_bits": 27912,
+      "violations": []
+    },
+    "ZADOR_GNET_DECODER_SRC": {
+      "passed": true,
+      "total_str_literal_chars": 352,
+      "decoder_raw_bits": 114192,
+      "decoder_zlib_bits": 28480,
+      "decoder_lzma_bits": 28384,
+      "decoder_code_bits": 28384,
+      "violations": []
+    },
+    "SIREN_DECODER_SRC": {
+      "passed": true,
+      "total_str_literal_chars": 352,
+      "decoder_raw_bits": 112088,
+      "decoder_zlib_bits": 27808,
+      "decoder_lzma_bits": 27776,
+      "decoder_code_bits": 27776,
+      "violations": []
+    },
+    "SUBLORA_DECODER_SRC": {
+      "passed": true,
+      "total_str_literal_chars": 361,
+      "decoder_raw_bits": 112984,
+      "decoder_zlib_bits": 27904,
+      "decoder_lzma_bits": 27904,
+      "decoder_code_bits": 27904,
+      "violations": []
+    }
+  },
+  "all_5_baseline_decoders_passed": true
+}
+
+=== 2. Auditing harness/baseline_pareto_full.json (361 records / 121 aggregates) ===
+{
+  "n_full_records": 361,
+  "n_aggregated": 121,
+  "n_failed_records": 0,
+  "n_non_deterministic": 0,
+  "max_forward_abs_err_seen": 0.0,
+  "n_schema_errors": 0,
+  "schema_errors": [],
+  "n_coded_gt_raw": 0,
+  "n_prng_mismatches": 0,
+  "n_param_mismatches": 0,
+  "n_nan_inf_hits": 0,
+  "n_agg_mismatches": 0,
+  "agg_mismatches": [],
+  "decoder_min_mode_counts": {
+    "zlib": 253,
+    "lzma": 108
+  },
+  "selection_bit_nonzero_count": 0,
+  "telemetry": {
+    "top_total_wall_sec_sum": 1398.112,
+    "per_domain_wall_sec_sum": 1398.112,
+    "full_records_wall_sec_sum": 1007.089,
+    "top_peak_memory_mb": 2074.08,
+    "per_domain_peak_memory_mb": 2074.08,
+    "full_records_peak_memory_mb": 2088.08,
+    "per_domain_telemetry": {
+      "vision": {
+        "n_models": 102,
+        "wall_sec": 320.348,
+        "peak_memory_mb": 2074.08
+      },
+      "fashion": {
+        "n_models": 102,
+        "wall_sec": 296.108,
+        "peak_memory_mb": 2074.08
+      },
+      "algorithmic": {
+        "n_models": 72,
+        "wall_sec": 488.735,
+        "peak_memory_mb": 1270.67
+      },
+      "control": {
+        "n_models": 45,
+        "wall_sec": 191.35,
+        "peak_memory_mb": 8.69
+      },
+      "pde": {
+        "n_models": 40,
+        "wall_sec": 101.571,
+        "peak_memory_mb": 51.94
+      }
+    }
+  }
+}
+
+=== 3. Auditing harness/baseline_pareto_summary.md (121/121 rows cell-by-cell) ===
+{
+  "rows_checked": 121,
+  "expected_rows": 121,
+  "missing_in_md": [],
+  "extra_in_md": [],
+  "n_cell_mismatches": 0,
+  "cell_mismatches": []
+}
+
+Saved full audit report to ./verify/baseline_pareto_audit_report.json
+
+ALL HARD AUDIT ASSERTIONS PASSED.
+
+========================================================================
+[STEP] 3e. verify/audit_5seed_and_fno.py (180/180)
+========================================================================
+=== 1. Auditing harness/decoder_fno.py ===
+{
+  "raw_bytes_disk": 6309,
+  "raw_bytes_canonical": 5880,
+  "ba_passed": true,
+  "ba_decoder_code_bits": 14096,
+  "ba_total_str_chars": 140,
+  "ba_total_numeric_literals": 76,
+  "ba_violations": [],
+  "tamper_ast_passed": true,
+  "tamper_ast_violations": [],
+  "reconstruct_rng_invariance_max_diff": 0.0,
+  "multires_forward_32_64_128_ok": true
+}
+
+=== 2. Auditing harness/baseline_5seed_and_fno.json & Immutability ===
+{
+  "n_total_records": 180,
+  "n_new_records": 102,
+  "n_carried_checked": 78,
+  "n_carried_mismatches": 0,
+  "carried_mismatches": [],
+  "n_fno_configs": 10,
+  "n_envelope_points": 26,
+  "n_failed": 0,
+  "n_nondet": 0,
+  "max_forward_abs_err": 0.0,
+  "n_schema_errors": 0,
+  "n_coded_gt_raw": 0,
+  "n_prng_mismatch": 0,
+  "n_param_mismatch": 0,
+  "n_nan_inf": 0,
+  "n_agg_mismatches": 0,
+  "agg_mismatches": [],
+  "sample_metric_dict_keys": [
+    "mean",
+    "std_ddof1",
+    "std_ddof0",
+    "ci95_half",
+    "min",
+    "max"
+  ]
+}
+
+=== 3. Auditing Tables S1 & S2 in harness/baseline_pareto_summary.md ===
+{
+  "decoder_lzma_remaining": 0,
+  "s1_rows": 10,
+  "s2_rows": 26,
+  "missing_rows": [],
+  "n_mismatches": 0,
+  "mismatches": []
+}
+
+Saved report to ./verify/baseline_5seed_fno_audit_report.json
+
+ALL HARD AUDIT ASSERTIONS PASSED.
+
+========================================================================
+[STEP] 3f. verify/audit_matched_controls.py (150/150)
+========================================================================
+{
+  "immutability": {
+    "baseline_pareto_full_intact": true,
+    "baseline_5seed_and_fno_intact": true
+  },
+  "json": {
+    "n_total_records": 150,
+    "n_configs": 30,
+    "n_failed": 0,
+    "n_nondet": 0,
+    "max_forward_abs_err": 0.0,
+    "n_schema_err": 0,
+    "n_coded_gt_raw": 0,
+    "n_prng_mismatch": 0,
+    "n_param_mismatch": 0,
+    "n_nan_inf": 0,
+    "n_agg_mismatches": 0,
+    "agg_mismatches": []
+  },
+  "table_s3": {
+    "rows_checked": 30,
+    "missing_rows": [],
+    "n_mismatches": 0,
+    "mismatches": []
+  },
+  "script": {
+    "verify_subprocess_false_present": false,
+    "has_vocab64": true,
+    "has_eval_seed_100": true,
+    "has_mps_zero_fallback": true
+  }
+}
+
+ALL HARD AUDIT ASSERTIONS PASSED.
+
+========================================================================
+[STEP] 3g. verify/audit_spectral_5seed.py (90/90)
+========================================================================
+{
+  "decoder_parity": {
+    "byte_identical_decoder_py": true,
+    "raw_bytes_disk": 4094,
+    "raw_bytes_canonical": 5921,
+    "decoder_code_bits": 20584,
+    "sha256_disk": "0bc4d4cf9db67c5795ec6e93a34ca40f998f974631cba52356d0b9fcc54895fe",
+    "sha256_canonical": "9567a7fd37cf424d29eb2f83f5edfa8529c602f22e220cd921039a3f861770b1",
+    "sha256_in_records": "9567a7fd37cf424d29eb2f83f5edfa8529c602f22e220cd921039a3f861770b1",
+    "ba_passed": true,
+    "tamper_passed": true
+  },
+  "winners_5seed": {
+    "n_records": 90,
+    "n_aggregated": 18,
+    "n_comparisons": 35,
+    "n_failed": 0,
+    "n_nondet": 0,
+    "max_forward_abs_err": 0.0,
+    "max_weight_abs_err": 0.0,
+    "n_prng": 0,
+    "n_sel_bits_nonzero": 0,
+    "n_coded_gt_raw": 0,
+    "n_param_mismatch": 0,
+    "n_nan": 0,
+    "n_agg_mismatches": 0,
+    "agg_mismatches": [],
+    "n_comp_mismatches": 0,
+    "comp_mismatches": []
+  },
+  "other_jsons": {
+    "algorithmic_results.json": {
+      "n_records": 114,
+      "n_accounted": 114,
+      "n_passed": 114,
+      "n_cross_process_det": 28,
+      "n_prng": 0,
+      "max_forward_abs_err": 0.0,
+      "n_nan": 0,
+      "peak_memory_mb": 1647.22,
+      "total_wall_sec": 2677.59
+    },
+    "ablation_results.json": {
+      "n_records": 39,
+      "n_accounted": 36,
+      "n_passed": 36,
+      "n_cross_process_det": 12,
+      "n_prng": 0,
+      "max_forward_abs_err": 0.0,
+      "n_nan": 0,
+      "peak_memory_mb": 1052.81,
+      "total_wall_sec": 618.48,
+      "coherence_diagnostic": {
+        "Cauchy_W23_N64": {
+          "N": 64,
+          "orth_err": 0.0,
+          "cross_block_coherence": 0.25
+        },
+        "Cauchy_W24_N256": {
+          "N": 256,
+          "orth_err": 0.0,
+          "cross_block_coherence": 0.0625
+        },
+        "Gold_FWHT_N128": {
+          "N": 128,
+          "theoretical_sqrt2_over_N": 0.125,
+          "cross_block_coherence": 0.125
+        },
+        "Gold_FWHT_N256": {
+          "N": 256,
+          "theoretical_sqrt2_over_N": 0.088388,
+          "cross_block_coherence": 0.0625
+        },
+        "Resonant_Pow2_FWHT_N256": {
+          "N": 256,
+          "cross_block_coherence": 1.0
+        },
+        "Haar_PRNG_N64": {
+          "N": 64,
+          "cross_block_coherence": 0.464233
+        },
+        "Haar_PRNG_N128": {
+          "N": 128,
+          "cross_block_coherence": 0.324415
+        },
+        "Haar_PRNG_N256": {
+          "N": 256,
+          "cross_block_coherence": 0.270548
+        }
+      }
+    }
+  },
+  "results_md_table21": {
+    "rows_checked": 18,
+    "missing_rows": [],
+    "n_mismatches": 0,
+    "mismatches": []
+  }
+}
+
+ALL HARD SPECTRAL 5-SEED AUDIT ASSERTIONS PASSED.
+
+========================================================================
+[STEP] 3h. verify/audit_morpho_5seed.py (165/165)
+========================================================================
+{
+  "decoders": {
+    "decoders": {
+      "H3": {
+        "file": "decoder.py",
+        "byte_identical_to_decoders_py": true,
+        "raw_bytes_disk": 4080,
+        "raw_bytes_canonical": 5535,
+        "decoder_code_bits": 19168,
+        "sha256_disk_16": "84ce1d726c442ad1",
+        "sha256_canon_16": "c47fe1febbbd2664",
+        "ba_passed": true,
+        "tamper_passed": true
+      },
+      "H4": {
+        "file": "decoder_h4.py",
+        "byte_identical_to_decoders_py": true,
+        "raw_bytes_disk": 3800,
+        "raw_bytes_canonical": 5480,
+        "decoder_code_bits": 17232,
+        "sha256_disk_16": "4e5137674cc24189",
+        "sha256_canon_16": "f980cb357b8b72e9",
+        "ba_passed": true,
+        "tamper_passed": true
+      },
+      "M4": {
+        "file": "decoder_m4_pde.py",
+        "byte_identical_to_decoders_py": true,
+        "raw_bytes_disk": 3459,
+        "raw_bytes_canonical": 4606,
+        "decoder_code_bits": 15080,
+        "sha256_disk_16": "031e3eaea50e0aac",
+        "sha256_canon_16": "8e6bd40e136465a2",
+        "ba_passed": true,
+        "tamper_passed": true
+      },
+      "H1": {
+        "file": "decoders.py",
+        "raw_bytes_disk": 4094,
+        "raw_bytes_canonical": 5654,
+        "decoder_code_bits": 18824,
+        "sha256_disk_16": "93986af701358a5c",
+        "sha256_canon_16": "30f0f45b0e8cef2a",
+        "ba_passed": true,
+        "tamper_passed": true
+      },
+      "M1": {
+        "file": "decoders.py",
+        "raw_bytes_disk": 4096,
+        "raw_bytes_canonical": 5641,
+        "decoder_code_bits": 18320,
+        "sha256_disk_16": "ee9c3d969b1790f1",
+        "sha256_canon_16": "395119f9962ed402",
+        "ba_passed": true,
+        "tamper_passed": true
+      }
+    },
+    "n_run_sha_or_bit_mismatches": 0,
+    "mismatches": []
+  },
+  "exp5_5seed_winners": {
+    "n_runs": 165,
+    "n_summaries": 33,
+    "n_cross_process_det": 165,
+    "max_weight_err": 0.0,
+    "max_fwd_err": 0.0,
+    "n_coded_gt_raw": 0,
+    "n_nan": 0,
+    "n_summ_mismatches": 0,
+    "summ_mismatches": []
+  },
+  "exp2_algorithmic": {
+    "n_runs": 144,
+    "n_summaries": 48,
+    "n_cross_process_det": 24,
+    "max_weight_err": 0.0,
+    "max_fwd_err": 0.0,
+    "n_nan": 0,
+    "wall_sec": 3480.27,
+    "peak_memory_mb": 1483.59
+  },
+  "script_parity": {
+    "evaluate_suite_present": false,
+    "control_eval_seed_100": true,
+    "vocab_size_64": true,
+    "verify_subprocess_true": true
+  },
+  "headline_welch_mwu": [
+    {
+      "label": "H4_s1100 vs B1_tf64_p75 (1100st) L64",
+      "our_genome_b": 4360.0,
+      "base_genome_b": 129408.0,
+      "genome_ratio": 29.68,
+      "our_total_b": 22624.0,
+      "base_total_b": 154476.8,
+      "total_ratio": 6.83,
+      "our_mean": 0.58282,
+      "base_mean": 0.0875,
+      "welch_t": 15.526,
+      "welch_p": 7.872e-07,
+      "mwu_p": 0.0119
+    },
+    {
+      "label": "H4_s1100 vs B1_tf64_p75_s2600 L32",
+      "our_genome_b": 4360.0,
+      "base_genome_b": 129363.2,
+      "genome_ratio": 29.67,
+      "our_total_b": 22624.0,
+      "base_total_b": 154368.0,
+      "total_ratio": 6.82,
+      "our_mean": 0.775,
+      "base_mean": 0.46328,
+      "welch_t": 9.806,
+      "welch_p": 0.0003403,
+      "mwu_p": 0.0119
+    },
+    {
+      "label": "H4_s1100 vs B1_tf64_p75_s2600 L64",
+      "our_genome_b": 4360.0,
+      "base_genome_b": 129363.2,
+      "genome_ratio": 29.67,
+      "our_total_b": 22624.0,
+      "base_total_b": 154368.0,
+      "total_ratio": 6.82,
+      "our_mean": 0.58282,
+      "base_mean": 0.09688,
+      "welch_t": 16.116,
+      "welch_p": 1.723e-06,
+      "mwu_p": 0.0119
+    },
+    {
+      "label": "H4_s1100 vs B1_tf32_p0_s4200 L64",
+      "our_genome_b": 4360.0,
+      "base_genome_b": 102195.2,
+      "genome_ratio": 23.44,
+      "our_total_b": 22624.0,
+      "base_total_b": 127801.6,
+      "total_ratio": 5.65,
+      "our_mean": 0.58282,
+      "base_mean": 0.08281,
+      "welch_t": 18.197,
+      "welch_p": 9.643e-06,
+      "mwu_p": 0.0109
+    },
+    {
+      "label": "H4_ord2 vs B1_tf64_p50_s2600 L64",
+      "our_genome_b": 5814.4,
+      "base_genome_b": 206444.8,
+      "genome_ratio": 35.51,
+      "our_total_b": 24176.0,
+      "base_total_b": 231648.0,
+      "total_ratio": 9.58,
+      "our_mean": 0.6,
+      "base_mean": 0.17031,
+      "welch_t": 18.888,
+      "welch_p": 6.811e-06,
+      "mwu_p": 0.0079
+    },
+    {
+      "label": "H4_ord2 vs B1_tf_p0_6bit L64",
+      "our_genome_b": 5814.4,
+      "base_genome_b": 484760.0,
+      "genome_ratio": 83.37,
+      "our_total_b": 24176.0,
+      "base_total_b": 510924.8,
+      "total_ratio": 21.13,
+      "our_mean": 0.6,
+      "base_mean": 0.15625,
+      "welch_t": 48.611,
+      "welch_p": 1.55e-09,
+      "mwu_p": 0.0119
+    },
+    {
+      "label": "H4_ord2 vs B1_tf32_p0_s4200 L64",
+      "our_genome_b": 5814.4,
+      "base_genome_b": 102195.2,
+      "genome_ratio": 17.58,
+      "our_total_b": 24176.0,
+      "base_total_b": 127801.6,
+      "total_ratio": 5.29,
+      "our_mean": 0.6,
+      "base_mean": 0.08281,
+      "welch_t": 42.959,
+      "welch_p": 1.387e-10,
+      "mwu_p": 0.0112
+    },
+    {
+      "label": "M4_unf_Jdiag vs B2_FNO_w8m8 (700st) r128",
+      "our_genome_b": 1328.0,
+      "base_genome_b": 14038.4,
+      "genome_ratio": 10.57,
+      "our_total_b": 17179.2,
+      "base_total_b": 28787.2,
+      "total_ratio": 1.68,
+      "our_mean": 0.03554,
+      "base_mean": 0.04319,
+      "welch_t": -2.81,
+      "welch_p": 0.0231,
+      "mwu_p": 0.0317
+    },
+    {
+      "label": "M4_unf_Jdiag vs B2_FNO_w8m8 (700st) hf",
+      "our_genome_b": 1328.0,
+      "base_genome_b": 14038.4,
+      "genome_ratio": 10.57,
+      "our_total_b": 17179.2,
+      "base_total_b": 28787.2,
+      "total_ratio": 1.68,
+      "our_mean": 0.4391,
+      "base_mean": 1.15414,
+      "welch_t": -3.382,
+      "welch_p": 0.0207,
+      "mwu_p": 0.0079
+    },
+    {
+      "label": "M4_unf_Jdiag vs B2_FNO_w8m8_s2600 r128",
+      "our_genome_b": 1328.0,
+      "base_genome_b": 14025.6,
+      "genome_ratio": 10.56,
+      "our_total_b": 17179.2,
+      "base_total_b": 28755.2,
+      "total_ratio": 1.67,
+      "our_mean": 0.03554,
+      "base_mean": 0.03196,
+      "welch_t": 1.047,
+      "welch_p": 0.3282,
+      "mwu_p": 0.4206
+    },
+    {
+      "label": "M4_unf_Jdiag vs B2_FNO_w8m8_s2600 hf",
+      "our_genome_b": 1328.0,
+      "base_genome_b": 14025.6,
+      "genome_ratio": 10.56,
+      "our_total_b": 17179.2,
+      "base_total_b": 28755.2,
+      "total_ratio": 1.67,
+      "our_mean": 0.4391,
+      "base_mean": 1.76609,
+      "welch_t": -4.342,
+      "welch_p": 0.01,
+      "mwu_p": 0.0079
+    },
+    {
+      "label": "M4_unf_s700 vs B2_FNO_w4m4 (700st) r128",
+      "our_genome_b": 1328.0,
+      "base_genome_b": 2024.0,
+      "genome_ratio": 1.52,
+      "our_total_b": 17161.6,
+      "base_total_b": 16836.8,
+      "total_ratio": 0.98,
+      "our_mean": 0.04585,
+      "base_mean": 0.11108,
+      "welch_t": -7.574,
+      "welch_p": 8.292e-05,
+      "mwu_p": 0.0079
+    },
+    {
+      "label": "M4_unf_s700 vs B2_FNO_w8m8 (700st) hf",
+      "our_genome_b": 1328.0,
+      "base_genome_b": 14038.4,
+      "genome_ratio": 10.57,
+      "our_total_b": 17161.6,
+      "base_total_b": 28787.2,
+      "total_ratio": 1.68,
+      "our_mean": 0.49852,
+      "base_mean": 1.15414,
+      "welch_t": -3.13,
+      "welch_p": 0.02846,
+      "mwu_p": 0.0079
+    },
+    {
+      "label": "H3_mnist vs B5_sublora ID",
+      "our_genome_b": 3179.2,
+      "base_genome_b": 3624.0,
+      "genome_ratio": 1.14,
+      "our_total_b": 23129.6,
+      "base_total_b": 31532.8,
+      "total_ratio": 1.36,
+      "our_mean": 0.9249,
+      "base_mean": 0.87786,
+      "welch_t": 10.668,
+      "welch_p": 5.693e-06,
+      "mwu_p": 0.0079
+    },
+    {
+      "label": "H3_mnist vs B3_zador OOD",
+      "our_genome_b": 3179.2,
+      "base_genome_b": 43979.2,
+      "genome_ratio": 13.83,
+      "our_total_b": 23129.6,
+      "base_total_b": 71974.4,
+      "total_ratio": 3.11,
+      "our_mean": 0.80066,
+      "base_mean": 0.74972,
+      "welch_t": 3.537,
+      "welch_p": 0.0219,
+      "mwu_p": 0.0159
+    },
+    {
+      "label": "H3_fmnist vs B1_cnn2d_m OOD",
+      "our_genome_b": 3116.8,
+      "base_genome_b": 23273.6,
+      "genome_ratio": 7.47,
+      "our_total_b": 23091.2,
+      "base_total_b": 48992.0,
+      "total_ratio": 2.12,
+      "our_mean": 0.67007,
+      "base_mean": 0.63893,
+      "welch_t": 3.375,
+      "welch_p": 0.01695,
+      "mwu_p": 0.0159
+    },
+    {
+      "label": "H3_pendulum vs B1_tiny8_s480 ID",
+      "our_genome_b": 1080.0,
+      "base_genome_b": 1040.0,
+      "genome_ratio": 0.96,
+      "our_total_b": 20939.2,
+      "base_total_b": 26662.4,
+      "total_ratio": 1.27,
+      "our_mean": -283.21198,
+      "base_mean": -271.05456,
+      "welch_t": -0.854,
+      "welch_p": 0.4262,
+      "mwu_p": 0.1508
+    }
+  ],
+  "paired_ablations": [
+    {
+      "label": "H3 MNIST Quasi vs Smooth",
+      "m1_mean": 0.87592,
+      "m2_mean": 0.1883,
+      "diff": 0.68762,
+      "paired_t": 55.883,
+      "paired_p": 6.139e-07
+    },
+    {
+      "label": "H3 FMNIST Quasi vs Smooth",
+      "m1_mean": 0.75052,
+      "m2_mean": 0.17512,
+      "diff": 0.5754,
+      "paired_t": 54.057,
+      "paired_p": 7.011e-07
+    },
+    {
+      "label": "H3 Pendulum Quasi vs Smooth",
+      "m1_mean": -450.82886,
+      "m2_mean": -1430.62442,
+      "diff": 979.79556,
+      "paired_t": 11.599,
+      "paired_p": 0.0003157
+    },
+    {
+      "label": "H4 Q4_ord2 vs NoWlp L64",
+      "m1_mean": 0.6,
+      "m2_mean": 0.48125,
+      "diff": 0.11875,
+      "paired_t": 6.4,
+      "paired_p": 0.00306
+    },
+    {
+      "label": "H4 Q4 vs Q2 L64",
+      "m1_mean": 0.56797,
+      "m2_mean": 0.36875,
+      "diff": 0.19922,
+      "paired_t": 2.953,
+      "paired_p": 0.04185
+    },
+    {
+      "label": "M4 2D RD coupled_J vs Jdiag r64",
+      "m1_mean": 0.0184,
+      "m2_mean": 0.02245,
+      "diff": -0.00405,
+      "paired_t": -4.313,
+      "paired_p": 0.01252
+    }
+  ]
+}
+
+ALL HARD MORPHO 5-SEED AUDIT ASSERTIONS PASSED.
+
+========================================================================
+[STEP] 4. experiments/morpho/test_mechanisms_cleanroom.py
+========================================================================
+PASS H1_mlp_C4                | raw=  984b | cod=  984b | dec=18824b | tot=20472b | qat_err=1.86e-09 | rt_err=0.0e+00 | det=True | 7.9ms
+PASS H1_mlp_unfold_C4         | raw=  944b | cod=  944b | dec=18824b | tot=20440b | qat_err=3.03e-09 | rt_err=0.0e+00 | det=None | 19.1ms
+PASS H1_cnn2d_C4              | raw= 1080b | cod= 1080b | dec=18824b | tot=20544b | qat_err=1.40e-09 | rt_err=0.0e+00 | det=True | 3.6ms
+PASS H1_tf_C4                 | raw= 2000b | cod= 2000b | dec=18824b | tot=21344b | qat_err=2.38e-07 | rt_err=0.0e+00 | det=True | 11.4ms
+PASS M1_mlp_C4                | raw=  856b | cod=  856b | dec=18320b | tot=19808b | qat_err=1.07e-08 | rt_err=0.0e+00 | det=True | 7.1ms
+PASS M1_cnn2d_C4              | raw=  952b | cod=  952b | dec=18320b | tot=19824b | qat_err=7.92e-09 | rt_err=0.0e+00 | det=None | 3.4ms
+PASS M1_tf_C4                 | raw= 1872b | cod= 1856b | dec=18320b | tot=20768b | qat_err=5.07e-07 | rt_err=0.0e+00 | det=None | 8.7ms
+PASS H3_mlp_cont_K32          | raw=  688b | cod=  688b | dec=19168b | tot=20424b | qat_err=1.43e-06 | rt_err=0.0e+00 | det=True | 19.1ms
+PASS H3_mlp_idx_K32_frz       | raw=  688b | cod=  688b | dec=19168b | tot=20416b | qat_err=7.15e-07 | rt_err=0.0e+00 | det=None | 10.2ms
+PASS H3_cnn2d_K32             | raw=  880b | cod=  880b | dec=19168b | tot=20616b | qat_err=1.04e-06 | rt_err=0.0e+00 | det=True | 3.3ms
+PASS H3_tf_K32                | raw= 2472b | cod= 2472b | dec=19168b | tot=22240b | qat_err=2.92e-06 | rt_err=0.0e+00 | det=True | 10.6ms
+PASS M4_op1d_h8_P2            | raw= 2976b | cod= 2896b | dec=15080b | tot=18624b | qat_err=1.19e-07 | rt_err=0.0e+00 | det=True | 1.0ms
+PASS M4_op2d_h8_P2            | raw= 2192b | cod= 2192b | dec=15080b | tot=17952b | qat_err=2.38e-07 | rt_err=0.0e+00 | det=True | 1.0ms
+PASS M4_weights_cnn2d         | raw= 1064b | cod= 1064b | dec=24952b | tot=26432b | qat_err=2.91e-10 | rt_err=0.0e+00 | det=None | 2.9ms
+PASS Zero-shot width unfolding (H=64 -> H=128) verified on H1 and H3!
+PASS Zero-shot resolution transfer (32->64->128 1D, 32->64 2D) verified on M4!
+
+ALL CLEAN-ROOM & MPS VERIFICATION CHECKS PASSED!
+
+========================================================================
+[STEP] 5. harness/verify_live_decoders.py (4/4 decoders, 10/10)
+========================================================================
+=== Stage 5: Live Clean-Room Subprocess Replay of All 4 Standalone Winning Decoders ===
+  [PASS] trackc_mlp_vision      | dec=decoder_trackc.py  (4094 B, sha=0bc4d4cf9db6) | params= 109386 | gen= 1840b | dec_c=20584b | w_err=0.0e+00 f_err=0.0e+00 | det=True | 1972.0ms
+  [PASS] trackc_cnn2d_vision    | dec=decoder_trackc.py  (4094 B, sha=0bc4d4cf9db6) | params=   1898 | gen= 1920b | dec_c=20584b | w_err=0.0e+00 f_err=0.0e+00 | det=True | 1887.7ms
+  [PASS] trackc_tf32_seq        | dec=decoder_trackc.py  (4094 B, sha=0bc4d4cf9db6) | params=  21312 | gen= 2544b | dec_c=20584b | w_err=0.0e+00 f_err=0.0e+00 | det=True | 1941.4ms
+  [PASS] trackc_pde_spec1d      | dec=decoder_trackc.py  (4094 B, sha=0bc4d4cf9db6) | params=    749 | gen= 1328b | dec_c=20584b | w_err=0.0e+00 f_err=0.0e+00 | det=True | 1951.8ms
+  [PASS] trackc_pde_spec2d      | dec=decoder_trackc.py  (4094 B, sha=0bc4d4cf9db6) | params=    623 | gen= 1160b | dec_c=20584b | w_err=0.0e+00 f_err=0.0e+00 | det=True | 2004.3ms
+  [PASS] h4_tf64_seq            | dec=decoder_h4.py      (3800 B, sha=4e5137674cc2) | params=  75328 | gen= 7480b | dec_c=17232b | w_err=0.0e+00 f_err=0.0e+00 | det=True | 2050.6ms
+  [PASS] m4_pde_1d_unfolded     | dec=decoder_m4_pde.py  (3459 B, sha=031e3eaea50e) | params=    181 | gen= 1328b | dec_c=15080b | w_err=0.0e+00 f_err=0.0e+00 | det=True | 1926.6ms
+  [PASS] m4_pde_2d_rd           | dec=decoder_m4_pde.py  (3459 B, sha=031e3eaea50e) | params=    221 | gen= 1600b | dec_c=15080b | w_err=0.0e+00 f_err=0.0e+00 | det=True | 1941.4ms
+  [PASS] h3_cnn2d_m             | dec=decoder.py         (4080 B, sha=84ce1d726c44) | params=   6090 | gen= 2032b | dec_c=19168b | w_err=0.0e+00 f_err=0.0e+00 | det=True | 1987.9ms
+  [PASS] h3_mlp_m               | dec=decoder.py         (4080 B, sha=84ce1d726c44) | params= 109386 | gen= 2032b | dec_c=19168b | w_err=0.0e+00 f_err=0.0e+00 | det=True | 2030.4ms
+
+ALL 10/10 LIVE CLEAN-ROOM SUBPROCESS DECODER REPLAYS PASSED (4/4 standalone <=4 KiB decoders, max_w=0.0, max_f=0.0).
+
+========================================================================
+ALL VERIFICATION STAGES SUCCEEDED (15/15)
+========================================================================
+  [OK] 1. Core-Lean 4 clean build + 19/19 axiom audit         ( 13.31s)
+  [OK] 2a. verify_theorem1_tt_separation.py                   (  0.17s)
+  [OK] 2b. verify_theorem3_spectral_trichotomy.py             (  0.12s)
+  [OK] 2c. verify_end_to_end_separation.py                    (  0.15s)
+  [OK] 2d. verify_prop4_rope_commutant.py                     (  1.10s)
+  [OK] 3a. harness/bit_accounting.py --selftest               (  2.77s)
+  [OK] 3b. verify/test_bit_accounting_tamper.py               (  1.60s)
+  [OK] 3c. verify/audit_harness_redteam.py (0/11 bypassed)    ( 29.42s)
+  [OK] 3d. verify/audit_baseline_pareto.py (361/361)          (  0.90s)
+  [OK] 3e. verify/audit_5seed_and_fno.py (180/180)            (  1.36s)
+  [OK] 3f. verify/audit_matched_controls.py (150/150)         (  0.51s)
+  [OK] 3g. verify/audit_spectral_5seed.py (90/90)             (  1.56s)
+  [OK] 3h. verify/audit_morpho_5seed.py (165/165)             (  1.64s)
+  [OK] 4. experiments/morpho/test_mechanisms_cleanroom.py     ( 28.72s)
+  [OK] 5. harness/verify_live_decoders.py (4/4 decoders, 10/10) ( 21.30s)
+------------------------------------------------------------------------
+  Total wall-clock time: 105.21s | PYTORCH_ENABLE_MPS_FALLBACK=0
+========================================================================
+PYTORCH_ENABLE_MPS_FALLBACK=0 bash reproduce_and_verify.sh  66.61s user 13.82s system 76% cpu 1:45.27 total
+
+# compare_heldout.py output
+seq_associative_recall   H4_Wlp_Q4_ord1_4b_s1100                vs B1_tf64_p75_3bit_s2600               ood_L32_tok_acc      | 0-4: 0.7750 vs 0.4633 p=0.00034 | 5-9: 0.7758 vs 0.6055 p=0.0231 
+seq_associative_recall   H4_Wlp_Q4_ord1_4b_s1100                vs B1_tf64_p75_3bit_s2600               ood_L64_tok_acc      | 0-4: 0.5828 vs 0.0969 p=1.72e-06 | 5-9: 0.6023 vs 0.0883 p=1.03e-07 
+seq_associative_recall   H4_Wlp_Q4_ord1_4b_s1100                vs B1_tf32_p0_4bit_s4200                ood_L64_tok_acc      | 0-4: 0.5828 vs 0.0828 p=9.64e-06 | 5-9: 0.6023 vs 0.0727 p=3.16e-06 
+seq_associative_recall   H4_Wlp_Q4_ord2_4b                      vs B1_tf64_p50_4bit_s2600               ood_L64_tok_acc      | 0-4: 0.6000 vs 0.1703 p=6.81e-06 | 5-9: 0.6125 vs 0.1586 p=8.28e-06 
+seq_associative_recall   H4_Wlp_Q4_ord2_4b                      vs B1_tf_p0_6bit                        ood_L64_tok_acc      | 0-4: 0.6000 vs 0.1562 p=1.55e-09 | 5-9: 0.6125 vs 0.1391 p=7.03e-08 
+seq_associative_recall   H4_Wlp_Q4_ord1_4b                      vs H4_Wlp_Q2_ord1_4b                    ood_L64_tok_acc      | 0-4: 0.5680 vs 0.3688 p=0.0419 | 5-9: 0.5789 vs 0.3773 p=0.11 
+seq_associative_recall   H4_Wlp_Q4_ord2_4b                      vs H4_Wlp_Q4_ablat_NoWlp                ood_L64_tok_acc      | 0-4: 0.6000 vs 0.4812 p=0.00306 | 5-9: 0.6125 vs 0.3953 p=0.0154 
+seq_associative_recall   TC_M2_Cauchy256_tf32_d4096_3b_QADMM    vs B1_tf32_p0_4bit_s4200                ood_L32_tok_acc      | 0-4: 0.6016 vs 0.4805 p=0.288 | 5-9: 0.6297 vs 0.4625 p=0.143 
+pde_burgers_1d           M4_unf_L4_h8_P2_6b6b_Jdiag             vs B2_fno1d_w8_m8_L2_6bit_s2600         ood_res128_rel_l2    | 0-4: 0.0355 vs 0.0320 p=0.328 | 5-9: 0.0614 vs 0.0297 p=0.0503 WORSE
+pde_burgers_1d           M4_unf_L4_h8_P2_6b6b_Jdiag             vs B2_fno1d_w8_m8_L2_6bit_s2600         ood_highfreq_rel_l2  | 0-4: 0.4391 vs 1.7661 p=0.01 | 5-9: 0.4158 vs 3.5708 p=0.0241 
+pde_burgers_1d           M4_unf_L4_h8_P2_6b6b_s700              vs B2_fno1d_w4_m4_L2_4bit               ood_res128_rel_l2    | 0-4: 0.0459 vs 0.1111 p=8.29e-05 | 5-9: 0.0616 vs 0.1158 p=0.0239 
+pde_burgers_1d           TC_M2_Cauchy64_spec1d_d192_5b_g4       vs B2_fno1d_w8_m8_L2_6bit_s2600         ood_highfreq_rel_l2  | 0-4: 0.4312 vs 1.7661 p=0.00991 | 5-9: 0.4697 vs 3.5708 p=0.0256 
+pde_burgers_1d           TC_M2_Cauchy64_spec1d_d192_5b_g4_700st vs B2_fno1d_w4_m4_L2_4bit               ood_res128_rel_l2    | 0-4: 0.0642 vs 0.1111 p=0.000185 | 5-9: 0.0627 vs 0.1158 p=0.00933 
+pde_rd_2d                M4_op2d_L2_h6_P2_6b                    vs M4_op2d_L2_h6_P2_6b_Jdiag            ood_res64_rel_l2     | 0-4: 0.0184 vs 0.0225 p=0.0125 | 5-9: 0.0207 vs 0.0307 p=0.0214 
+mnist                    H3_cnn2d_m_K255_4b                     vs B5_sublora_d768_4bit                 ood_mean_acc         | 0-4: 0.8007 vs 0.6880 p=0.00122 | 5-9: 0.7939 vs 0.6832 p=0.00127 
+mnist                    H3_cnn2d_m_K255_4b                     vs B5_sublora_d768_4bit                 id_acc               | 0-4: 0.9249 vs 0.8779 p=5.69e-06 | 5-9: 0.9190 vs 0.8775 p=0.00798 
+fashion_mnist            H3_cnn2d_m_K255_4b                     vs B1_cnn2d_s_p50_4bit                  ood_mean_acc         | 0-4: 0.6701 vs 0.6321 p=0.021 | 5-9: 0.6790 vs 0.5708 p=0.00202 
+mnist                    TC_M2_Cauchy256_cnns_d512_3b           vs B5_sublora_d768_4bit                 ood_mean_acc         | 0-4: 0.7704 vs 0.6880 p=2.41e-05 | 5-9: 0.7706 vs 0.6832 p=0.000209 
+mnist                    TC_M2_Cauchy256_cnns_d1024_3b          vs B3_zador_learned_latent_c8_h32_6b    ood_mean_acc         | 0-4: 0.8249 vs 0.7497 p=6.16e-05 | 5-9: 0.8301 vs 0.7467 p=1.02e-07 
+mnist                    TC_M2_Cauchy256_mlp_d1024_3b           vs B5_sublora_d768_4bit                 id_acc               | 0-4: 0.8860 vs 0.8779 p=0.0486 | 5-9: 0.8870 vs 0.8775 p=0.0179 
+fashion_mnist            TC_M2_Cauchy256_cnns_d1024_3b          vs B5_sublora_d768_4bit                 ood_mean_acc         | 0-4: 0.6667 vs 0.6191 p=0.000678 | 5-9: 0.6646 vs 0.6192 p=2.6e-05 
+fashion_mnist            TC_M2_Cauchy256_cnnm_d2048_3b          vs B1_cnn2d_m_p0_4bit_s2400             ood_mean_acc         | 0-4: 0.6625 vs 0.6571 p=0.758 | 5-9: 0.6593 vs 0.6401 p=0.207 
+mnist                    H3_cnn2d_m_K128_4b                     vs H3_cnn2d_m_K128_ablat_smooth         id_acc               | 0-4: 0.8759 vs 0.1883 p=6.14e-07 | 5-9: 0.8786 vs 0.1725 p=3.09e-06 
+fashion_mnist            H3_cnn2d_m_K128_4b                     vs H3_cnn2d_m_K128_ablat_smooth         id_acc               | 0-4: 0.7505 vs 0.1751 p=7.01e-07 | 5-9: 0.7498 vs 0.1806 p=3.26e-05 
+ctrl_pendulum            H3_K32_4b                              vs H3_K32_ablat_smooth                  id_return            | 0-4: -450.8289 vs -1430.6244 p=0.000316 | 5-9: -395.5988 vs -1476.3364 p=0.000504 
+ctrl_pendulum            TC_M2_Cauchy64_ctrl_d128_4b_g4         vs B1_mlp16_p50_4bit_s480               id_return            | 0-4: -269.2490 vs -356.7371 p=0.0515 | 5-9: -280.0165 vs -1077.0818 p=0.0172 
+ctrl_reacher2d           H3_K32_4b                              vs H3_K32_ablat_smooth                  id_return            | 0-4: -74.6324 vs -87.8282 p=0.00092 | 5-9: -75.3931 vs -84.3949 p=0.0176 
+fashion_mnist            H3_cnn2d_m_K255_4b                     vs B1_cnn2d_m_p0_4bit                   ood_mean_acc         | 0-4: 0.6701 vs 0.6389 p=0.0169 | 5-9: 0.6790 vs 0.6562 p=0.266 
+mnist                    H3_cnn2d_m_K255_4b                     vs B2_kronecker_r4_4bit                 id_acc               | 0-4: 0.9249 vs 0.9102 p=0.0144 | 5-9: 0.9190 vs 0.9222 p=0.743 WORSE
+mnist                    H3_cnn2d_m_K255_4b                     vs B2_kronecker_r4_4bit                 ood_mean_acc         | 0-4: 0.8007 vs 0.7425 p=0.0118 | 5-9: 0.7939 vs 0.7561 p=0.0559 
+fashion_mnist            H3_cnn2d_m_K255_4b                     vs B3_zador_learned_latent_c8_h32_6b    ood_mean_acc         | 0-4: 0.6701 vs 0.6537 p=0.0104 | 5-9: 0.6790 vs 0.6599 p=0.196 
+seq_associative_recall   H4_Wlp_Q4_ord1_4b_s1100                vs B1_tf64_p50_4bit_s2600               ood_L32_tok_acc      | 0-4: 0.7750 vs 0.6734 p=0.0025 | 5-9: 0.7758 vs 0.7586 p=0.74 
+seq_associative_recall   H4_Wlp_Q4_ord2_4b                      vs B1_tf64_p50_4bit_s2600               ood_L32_tok_acc      | 0-4: 0.7930 vs 0.6734 p=0.00123 | 5-9: 0.7734 vs 0.7586 p=0.77 
+pde_burgers_1d           M4_unf_L4_h8_P2_6b6b_Jdiag             vs B2_fno1d_w4_m4_L2_4bit               ood_highfreq_rel_l2  | 0-4: 0.4391 vs 0.7443 p=0.0139 | 5-9: 0.4158 vs 0.6605 p=0.0787 
+pde_burgers_1d           M4_unf_L4_h8_P2_6b6b_Jdiag             vs B2_fno1d_w8_m8_L2_6bit               ood_res128_rel_l2    | 0-4: 0.0355 vs 0.0432 p=0.0231 | 5-9: 0.0614 vs 0.0391 p=0.126 WORSE
+pde_burgers_1d           M4_unf_L4_h8_P2_6b6b_s700              vs B2_fno1d_w4_m4_L2_4bit               ood_highfreq_rel_l2  | 0-4: 0.4985 vs 0.7443 p=0.0302 | 5-9: 0.4785 vs 0.6605 p=0.128 
+fashion_mnist            TC_M2_Cauchy256_cnns_d1024_3b          vs B1_cnn2d_m_p0_4bit                   id_acc               | 0-4: 0.8143 vs 0.7892 p=0.0485 | 5-9: 0.8156 vs 0.7961 p=0.0518 
+fashion_mnist            TC_M2_Cauchy256_cnns_d1024_3b          vs B1_cnn2d_m_p0_4bit                   ood_mean_acc         | 0-4: 0.6667 vs 0.6389 p=0.0304 | 5-9: 0.6646 vs 0.6562 p=0.603 
+38 comparisons recomputed

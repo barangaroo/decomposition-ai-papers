@@ -1,0 +1,73 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{url}
+
+\newtheorem{theorem}{Theorem}
+
+\title{Exact Rational Polar-Polytope Verification of Four Lattice Covering Records in Dimensions $8$, $12$, $14$, and $15$}
+\author{Aditya Reddy Pullagurla\\ \small Independent Researcher}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Primal triangulation of highly symmetric Delaunay polytopes and order-$k$ hypersimplices suffers combinatorial explosion (e.g., $342{,}912$ $8$-simplices for $\Delta(3,16)$ in $8\mathrm{D}$, or a $96$-vertex $15\mathrm{D}$ polytope in $\operatorname{proj}_1(BW_{16}, v_{\min})$). We introduce a dual/polar-polytope facet-orbit verifier operating purely in exact rational arithmetic via recursive polar ridge/vertex closure, implemented independently with zero shared code in pure Python~3 (\texttt{fractions.Fraction}) and C++20. Using this verifier, we certify four lattice covering and packing--covering records: (1) $8\mathrm{D}$ $3$-fold compressed $E_8(1/7)$ with $\Theta_8^{(3)} = 7.983595700103808$ ($-10.40\%$ below $8.9102$, the best value we had certified before); (2) $12\mathrm{D}$ deformed $K_{12}(-1/2, 5/6)$ with $\gamma_{12} = \sqrt{53/20} \approx 1.627882$, strictly improving upon Coxeter--Todd $K_{12}$ ($\sqrt{8/3} \approx 1.632993$); (3) $14\mathrm{D}$ $A_{14}^5$ ($S_{11}\times S_4$, $b=8/7$) with $\Theta_{14} = 8.775013612213302$, strictly improving upon Dutour Sikiri\'c--Sch\"urmann--Vallentin $L_{14}^c = 8.825210$; and (4) $15\mathrm{D}$ $\operatorname{proj}_1(BW_{16}, v_{\min})$ with $\gamma_{15} = \sqrt{37/12} \approx 1.755942$, improving upon Anzin $A_{15}^8 = \sqrt{23/7} \approx 1.812654$ by $-3.13\%$ and $\Lambda_{15}$ by $-7.51\%$.
+\end{abstract}
+
+\section{Context and prior records}
+For a lattice $\Lambda\subset\mathbb{R}^n$ with covering radius $R$, packing radius $\lambda_1/2$ and determinant $\det G$, $\Theta(\Lambda)$ denotes the covering density (thickness) and $\gamma(\Lambda) = 2R/\lambda_1$ the packing--covering constant; see \cite{SV06}. The values improved here are the following. In dimension $14$, the best previously known lattice covering is $\mathsf{L}_{14}^c$ of Dutour Sikiri\'c, Sch\"urmann and Vallentin with $\Theta = 8.825210$ \cite[Table~2]{DSV08}, improving Anzin's value for $A_{14}^5$ \cite{An02}. In dimension $12$, the Coxeter--Todd lattice $K_{12}$ \cite{CT} has $\gamma = \sqrt{8/3}$ (see \cite[Cor.~4.5]{IG}). In dimension $15$, Anzin's lattice $A_{15}^8$ \cite{An06} has $\gamma = \sqrt{23/7}$, and \cite{ABPR} gives a lattice with $\gamma \le \sqrt{173/48}$. We checked the recent papers \cite{AD,LZ,Ga} and found no value below the ones certified here in dimensions $12$, $14$ and $15$. For $3$-fold lattice coverings in dimension $8$ we are not aware of published values; the comparison value $8.9102$ is the best one we had certified previously, and $12.1763$ is the value for $A_8^*$. Our earlier covering and packing--covering records in dimensions $7$--$13$ and $15$ are in \cite{PA,PB}. The polar-polytope verifier is new; it replaces the triangulation certificates of \cite{PA,PB}, which become too large for the polytopes that occur here.
+
+\section{Main Certified Results}
+
+\begin{theorem}
+The four exact rational Gram matrices and polar-polytope facet-orbit certificates packaged in \texttt{data/} satisfy exact empty-circumsphere (resp.\ $k$-fold inclusion), exact recursive polar facet completeness, exact orbit adjacency closure, and exact SVP/determinant verification under both \texttt{verify/verify\_polar\_py.py} and \texttt{verify/verify\_polar\_cpp.cpp}, establishing the exact invariants in Table~\ref{tab:polar}.
+\end{theorem}
+
+\begin{table}[h]
+\centering
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llllllrr@{}}
+\toprule
+Dim & Problem & Lattice & $\det G$ & $R^2$ & $\lambda_1^2$ & Certified Metric & Orbits / Facets \\
+\midrule
+$8$ & $k=3$ cov. & $E_8(1/7)$ & $1/7$ & $13/14$ & $2/7$ & $\Theta_8^{(3)} = 7.9835957001$ & $12$ / $75$ \\
+$12$ & $\gamma_{12}$ & $K_{12}(-\tfrac{1}{2}, \tfrac{5}{6})$ & $117649/729$ & $53/24$ & $10/3$ & $\gamma_{12} = \sqrt{53/20} \approx 1.627882$ & $2{,}140$ / $53{,}208$ \\
+$14$ & $\Theta_{14}$ & $A_{14}^5$ ($S_{11}\times S_4, b=\tfrac{8}{7}$) & $59392/60025$ & $44902/30625$ & $2$ & $\Theta_{14} = 8.7750136122$ & $1{,}096$ / $19{,}669$ \\
+$15$ & $\gamma_{15}$ & $\operatorname{proj}_1(BW_{16}, v_{\min})$ & $64$ & $37/16$ & $3$ & $\gamma_{15} = \sqrt{37/12} \approx 1.755942$ & $116$ / $3{,}136$ \\
+\bottomrule
+\end{tabular}}
+\caption{Dual-verified exact invariants across all four polar-polytope certificates.}
+\label{tab:polar}
+\end{table}
+
+\section{Dual Verification Method}
+
+For each non-simplicial Delaunay polytope $P = \operatorname{conv}(V)$ (or order-$k$ cell), rather than triangulating $P$ into exponentially many simplices, the certificate stores the exact facet-orbit representatives of $P$, the exact finite subgroup $\operatorname{Aut}(P) \le \operatorname{Aut}(\Lambda)$, and a recursive polar completeness proof tree establishing that the listed facets close the polar polytope $P^\circ$ with no missing halfspaces. Both \texttt{verify\_polar\_py.py} (pure Python~3 \texttt{Fraction}) and \texttt{verify\_polar\_cpp.cpp} (independent C++20 arbitrary-precision exact rational arithmetic) verify every certificate digit-for-digit and reject all positive-control tamper perturbations.
+
+\paragraph{Notation.} $A_n^r$ follows Conway--Sloane: $[A_n^r:A_n]=r$ and $\det=(n+1)/r^2$. Certificate file names (\texttt{A14r3}, \texttt{A15\_r2}) use the inverse index $(n+1)/r$, so \texttt{A14r3} $=A_{14}^5$ and \texttt{A15\_r2} $=A_{15}^8$.
+
+
+\section*{Acknowledgements}
+The proofs were found and the search and verification code were written with substantial help from AI assistants. The author directed the work, checked the arguments, and takes full responsibility for the paper.
+
+\begin{thebibliography}{99}
+\bibitem{AD} S.~Ahrend, M.~Dutour Sikiri\'c, \emph{New best-known coverings, packing-coverings and quantizers in low dimensions}, arXiv:2609.30513 (2026).
+\bibitem{An02} M.~M.~Anzin, \emph{On the density of a lattice covering for $n=11$ and $n=14$}, Russian Math. Surveys \textbf{57} (2002), 407--409.
+\bibitem{An06} M.~M.~Anzin, \emph{On the density of the lattice covering for $n=13$ and $n=15$}, Math. Notes \textbf{79} (2006), 721--725.
+\bibitem{ABPR} A.~Arman, A.~Bondarenko, A.~Prymak, D.~Radchenko, \emph{Upper bounds on chromatic number of $\mathbb{E}^n$ in low dimensions}, Electron. J. Combin. \textbf{31} (2024), no.~2, \#P2.35; arXiv:2112.13438.
+\bibitem{CT} H.~S.~M.~Coxeter, J.~A.~Todd, \emph{An extreme duodenary form}, Canad. J. Math. \textbf{5} (1953), 384--392.
+\bibitem{DSV08} M.~Dutour Sikiri\'c, A.~Sch\"urmann, F.~Vallentin, \emph{A generalization of Voronoi's reduction theory and its application}, Duke Math. J. \textbf{142} (2008), 127--164; arXiv:math/0601084.
+\bibitem{Ga} A.~Garber, \emph{The Sch\"urmann--Vallentin lattice $\mathsf{L}_6^c$ gives the thinnest lattice sphere covering in dimension six}, arXiv:2611.28562 (2026).
+\bibitem{IG} L.~Ivanov, N.~Glushkova, \emph{New upper bounds for the chromatic numbers of Euclidean spaces}, arXiv:2609.20436 (2026).
+\bibitem{LZ} Y.~Li, C.~Zong, \emph{New lattices with unexpected shallow deep holes}, arXiv:2609.22887 (2026).
+\bibitem{PA} A.~R.~Pullagurla, \emph{New thinnest known lattice coverings in dimensions $8$, $9$, $10$ and lattice packing--coverings in dimensions $7$--$10$}, Zenodo (2026), \url{https://doi.org/10.5281/zenodo.24527166}.
+\bibitem{PB} A.~R.~Pullagurla, \emph{Thinner lattice coverings in dimensions $11$, $12$ and $15$, and a lattice packing--covering constant in dimension $13$}, Zenodo (2026), \url{https://doi.org/10.5281/zenodo.24534207}.
+\bibitem{SV06} A.~Sch\"urmann, F.~Vallentin, \emph{Computational approaches to lattice packing and covering problems}, Discrete Comput. Geom. \textbf{35} (2006), 73--116.
+\end{thebibliography}
+
+\end{document}

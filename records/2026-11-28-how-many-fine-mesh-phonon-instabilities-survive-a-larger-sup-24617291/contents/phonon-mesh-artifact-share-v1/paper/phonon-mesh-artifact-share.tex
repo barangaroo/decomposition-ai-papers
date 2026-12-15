@@ -1,0 +1,214 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{booktabs,amsmath,hyperref,microtype}
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue}
+\title{How many fine-mesh phonon instabilities survive a larger supercell?\\
+\large A re-test of 240 cases from Crystoria and GNoME with two machine-learned potentials}
+\author{Aditya Reddy Pullagurla\\ \small Independent Researcher}
+\date{28 November 2026 (v1)}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+High-throughput phonon screens often compute force constants in a $2\times2\times2$ supercell and
+take the minimum frequency on a Fourier-interpolated $12\times12\times12$ mesh. We took 1{,}000
+crystals from Crystoria and 992 from GNoME, ran two machine-learned potentials (Orb-v3 and
+MatterSim), and re-tested every crystal that was stable on the exact commensurate $q$-points but
+below $-0.10$\,THz on the mesh, using an enlarged supercell. Of 240 such model--crystal cases,
+51 (21.2\%, 95\% CI 16.5--26.9) were unstable on the exact $q$-points of the enlarged supercell;
+for oxides the count was 4 of 83 (4.8\%), for non-oxides 47 of 157 (29.9\%). With this
+correction the two-model instability rate is 10.60\% for the Crystoria subset and 2.82\% for the
+GNoME subset; the uncorrected mesh gives 15.90\% and 5.34\%. No density-functional calculation
+was run.
+\end{abstract}
+
+\section{Question}
+A harmonic phonon calculation by finite displacements is exact only at the $q$-points commensurate
+with the supercell; frequencies elsewhere come from Fourier interpolation of force constants that
+are truncated at the supercell boundary. The review of Pallikara et al.~\cite{pallikara} states
+that an imaginary mode at a wavevector the supercell cannot represent should be checked with a
+commensurate supercell, and shows one worked example. Yu et al.~\cite{yu} note that universal
+machine-learned potentials do not supply the long-range dipolar part of the force constants that a
+reliable interpolation needs in polar materials.
+
+Crystoria~\cite{crystoria} labels 2.6 million structures with the minimum frequency on a
+non-$\Gamma$-centred $12\times12\times12$ mesh from $2\times2\times2$ supercells, and reports that
+38.51\% of oxygen-containing structures are in its stable class against 71.01\% of oxygen-free
+ones. PhononBench~\cite{phononbench} and PhononBench-MP40~\cite{mp40} judge stability from band paths
+interpolated from $2\times2\times2$ supercells, and VibroML~\cite{vibroml} from high-symmetry
+paths, with thresholds chosen to tolerate interpolation artifacts. We ask: when a
+crystal is stable on the exact $q$-points and unstable only on the interpolated mesh, how often is
+the instability confirmed by a larger supercell?
+
+\paragraph{Literature search.} On 28 November 2026 we searched the web and arXiv for a measurement
+of this share and read \cite{pallikara,yu,crystoria,phononbench,mp40,vibroml} in their HTML
+versions (parts of some appendices only in summary). None reports one in what we read. Two further works were \emph{not} read in full: Loew et
+al.~\cite{loew}, which according to a search excerpt applies its stability criterion to
+commensurate $q$-points only, and the DFT phonon database of Sahasrabuddhe et al.~\cite{sahas}, of
+which we read only the abstract. We therefore do not claim priority; if either reports the same
+quantity, the present numbers are an independent measurement with different potentials.
+
+\section{Method}
+\paragraph{Samples.} Crystoria: a seeded random sample (seed 20261127) of 10{,}000 source-derived
+structures with relaxed hull energy $\le 1$\,meV/atom, from the public release (648{,}292 eligible).
+GNoME~\cite{gnome}: a seeded random sample (seed 20261126) of 10{,}000 entries of
+\texttt{stable\_materials\_summary.csv} (554{,}054 entries). All 10{,}000 of each were run on the
+exact $q$-points; the mesh was computed for the first 1{,}000 of each sample, in sample order.
+Both potentials succeeded on 1{,}000 (Crystoria) and 992 (GNoME) of these.
+
+\paragraph{Pipeline.} Potentials: \texttt{orb-v3-conservative-inf-omat}~\cite{orb} and
+\texttt{MatterSim-v1.0.0-5M}~\cite{mattersim}. Each structure is relaxed with symmetry constraints
+(force tolerance 0.005\,eV/\AA, at most 300 steps), then displaced by $\pm0.01$\,\AA\ with
+Phonopy~\cite{phonopy}. The default supercell is $2\times2\times2$, with axes shorter than 5\,\AA\
+repeated up to 10\,\AA\ and a cap of 512 atoms. ``Coarse'' is the minimum non-acoustic frequency on
+the exact commensurate $q$-points (8 for a $2\times2\times2$ supercell). ``Mesh'' is the minimum
+over the non-$\Gamma$ points of a $12\times12\times12$ mesh. No non-analytic correction is applied.
+A crystal is called unstable at threshold $t$ if the minimum is below $t$; we use $t=-0.10$\,THz
+(Crystoria's stable-class boundary) and $t=-0.30$\,THz.
+
+\paragraph{Re-test.} A \emph{flip} is a crystal with coarse $\ge -0.10$ and mesh $< -0.10$\,THz for
+at least one potential: 115 crystals in Crystoria, 54 in GNoME. Each was rerun through the same
+pipeline with every supercell repetition doubled, which keeps the original $q$-points and adds new
+exact ones (64 for $4\times4\times4$). If doubling exceeded 1{,}600 atoms, one repetition was added
+per axis instead; that set of $q$-points does not contain the original one. Doubling was possible
+for 96 of 115 Crystoria flips and 25 of 54 GNoME flips. Outcomes per potential:
+\textbf{real} (enlarged coarse $<t$), \textbf{artifact} (enlarged coarse and enlarged mesh both
+$\ge t$), \textbf{unresolved} (enlarged coarse $\ge t$, enlarged mesh $<t$). Controls: 40 crystals
+stable on both grids for both potentials, and crystals with coarse $<-0.30$\,THz for both
+potentials (30 in Crystoria, 18 in GNoME).
+Hardware: one NVIDIA L4 GPU per run; the 185 Crystoria re-tests took about one hour for both
+potentials.
+
+\section{Computational results}
+All numbers are printed by \texttt{verify/verify.py} from the per-crystal tables.
+
+\begin{table}[h]\centering\small
+\begin{tabular}{llrrrr}\toprule
+Database & Potential & Flips tested & Real & Artifact & Unresolved\\\midrule
+Crystoria & Orb-v3 & 91 & 22 (24.2\%) & 54 (59.3\%) & 15 (16.5\%)\\
+Crystoria & MatterSim & 74 & 16 (21.6\%) & 48 (64.9\%) & 10 (13.5\%)\\
+GNoME & Orb-v3 & 38 & 7 (18.4\%) & 20 (52.6\%) & 11 (28.9\%)\\
+GNoME & MatterSim & 37 & 6 (16.2\%) & 25 (67.6\%) & 6 (16.2\%)\\\midrule
+Pooled & both & 240 & 51 (21.2\%) & & \\\bottomrule
+\end{tabular}
+\caption{Fate of mesh-only instabilities at $t=-0.10$\,THz. 95\% Wilson intervals for the real
+share: 16.5--33.9, 13.8--32.3, 9.2--33.4, 7.7--31.1; pooled 16.5--26.9. One GNoME MatterSim re-test
+failed and is excluded.}
+\end{table}
+
+\begin{table}[h]\centering\small
+\begin{tabular}{llrr}\toprule
+Database & Potential & Real among oxide flips & Real among non-oxide flips\\\midrule
+Crystoria & Orb-v3 & 1/26 & 21/65\\
+Crystoria & MatterSim & 2/25 & 14/49\\
+GNoME & Orb-v3 & 0/16 & 7/22\\
+GNoME & MatterSim & 1/16 & 5/21\\\midrule
+Pooled & both & 4/83 = 4.8\% (CI 1.9--11.7) & 47/157 = 29.9\% (CI 23.3--37.5)\\\bottomrule
+\end{tabular}
+\caption{Split by oxygen content, $t=-0.10$\,THz. At $t=-0.30$\,THz the pooled counts are 2/67
+(3.0\%) and 38/88 (43.2\%); at that threshold 155 of 166 flips had been re-tested.}
+\end{table}
+
+\begin{table}[h]\centering\small
+\begin{tabular}{lrrr}\toprule
+Two-model consensus rate & Coarse & Corrected & Mesh\\\midrule
+Crystoria subset ($N=1000$) & 93 (9.30\%) & 106 (10.60\%) & 159 (15.90\%)\\
+GNoME subset ($N=992$) & 20 (2.02\%) & 28 (2.82\%) & 53 (5.34\%)\\
+Ratio Crystoria / GNoME & 4.61 & 3.76 & 2.98\\\midrule
+Crystoria oxides ($N=85$) & 18 (21.18\%) & 18 (21.18\%) & 44 (51.76\%)\\
+Crystoria non-oxides ($N=915$) & 75 (8.20\%) & 88 (9.62\%) & 115 (12.57\%)\\
+GNoME oxides ($N=81$) & 3 (3.70\%) & 4 (4.94\%) & 19 (23.46\%)\\
+GNoME non-oxides ($N=911$) & 17 (1.87\%) & 24 (2.63\%) & 34 (3.73\%)\\\bottomrule
+\end{tabular}
+\caption{Crystals unstable for both potentials at $t=-0.10$\,THz. ``Corrected'' counts a crystal as
+unstable for a potential if it is unstable on the coarse $q$-points or on the exact $q$-points of
+the enlarged supercell. On the full samples the coarse consensus rates are 955/9981 (9.57\%) for
+Crystoria and 275/9929 (2.77\%) for GNoME.}
+\end{table}
+
+\paragraph{Per potential.} Coarse, corrected and mesh rates are 14.40\%, 16.60\%, 23.00\% (Orb-v3)
+and 15.90\%, 17.50\%, 23.20\% (MatterSim) for Crystoria, and 5.14\%, 5.95\%, 8.87\% (Orb-v3) and
+6.96\%, 7.56\%, 10.69\% (MatterSim) for GNoME.
+
+\paragraph{Controls.} None of the stable controls became unstable on either grid of the enlarged
+supercell (0/40 for each potential and database; 0/39 for MatterSim on GNoME). All 30 unstable
+Crystoria controls stayed unstable for both potentials. Of the 18 unstable GNoME controls, 17
+stayed unstable for each potential at $t=-0.10$\,THz.
+
+\paragraph{Reading.} In these subsets the mesh rate for oxides is 2.4 times the corrected rate in
+Crystoria (51.76\% against 21.18\%) and 4.7 times in GNoME (23.46\% against 4.94\%); for non-oxides
+the factors are 1.3 and 1.4. The mesh therefore overstates the difference between oxides and
+non-oxides: in the Crystoria subset the oxide-to-non-oxide ratio of consensus instability is 4.1 on
+the mesh and 2.2 after correction. The missing long-range dipolar term described in \cite{yu} is a
+candidate cause; we did not test it. The corrected rates of the two databases still differ by a
+factor of 3.76, and this note does not explain that difference.
+
+\section{What this note does not show}
+\begin{itemize}
+\item \textbf{No DFT.} Every frequency comes from one of two machine-learned potentials. ``Real''
+means confirmed by a larger supercell with the same potential, not confirmed by first principles.
+\item \textbf{Nothing about EquFlashV2.} Crystoria's published labels use a different potential,
+which we did not run. Our result says that the same recipe, applied with Orb-v3 and MatterSim to
+Crystoria structures, overcounts oxide instabilities; it does not measure the error of the
+published labels.
+\item \textbf{Corrected rates are lower bounds.} The unresolved cases (13.5--28.9\% of flips) may
+contain further real instabilities, and crystals stable on both grids were not re-tested beyond 40
+controls per database.
+\item \textbf{The weaker enlargement.} 48 of 169 flip crystals received one extra repetition per
+axis instead of a doubling. The unstable GNoME controls that became stable (one per
+potential at $t=-0.10$\,THz, two for MatterSim at $t=-0.30$\,THz) all had that kind of
+enlargement, so it can also miss instabilities.
+\item \textbf{The potentials seldom agree on individual crystals.} Of the 50 Crystoria crystals
+that were flips for both potentials, the instability was real for both in 7 and for at least one
+in 13; of the 21 such GNoME crystals it was real for neither in all 21, so every real GNoME case
+was a flip for one potential only. The rates
+are reproducible across potentials; the identity of the unstable crystals is not.
+\item \textbf{Subsets of about 1{,}000.} The GNoME consensus counts are 20, 28 and 53. For 4 GNoME
+crystals the two potentials chose different default supercells and the enlarged cell follows
+Orb-v3. Both samples are restricted to hull energy $\le 1$\,meV/atom.
+\end{itemize}
+
+\section{How to verify}
+\begin{verbatim}
+python3 verify/verify.py
+\end{verbatim}
+Standard library only; under one second on a laptop. The last line is
+\texttt{== VERIFY COMPLETE ==} and the output must equal \texttt{logs/verify.log}. The script
+recomputes every count in this note from \texttt{data/*.csv}. Rerunning the phonon calculations
+needs a GPU: \texttt{code/supercell\_convergence.py} (modes \texttt{manifest}, \texttt{run},
+\texttt{analyze}) with \texttt{torch-sim} 0.6.2, \texttt{orb-models} 0.7.0, \texttt{mattersim}
+1.2.5 and Phonopy; raw per-crystal outputs are in \texttt{raw/}.
+
+\paragraph{Acknowledgement.} The calculations, the analysis code and this text were produced with
+substantial help from AI assistants, including Claude (Anthropic) and Gemini (Google). The note has
+not been refereed.
+
+\begin{thebibliography}{99}\small
+\bibitem{pallikara} I. Pallikara, P. Kayastha, J. M. Skelton, L. D. Whalley, The physical
+significance of imaginary phonon modes in crystals, arXiv:2203.01244 (2022).
+\bibitem{yu} H. Yu, M. Giantomassi, G. Materzanini, J. Wang, G.-M. Rignanese, Systematic assessment
+of various universal machine-learning interatomic potentials, arXiv:2403.05729 (2024).
+\bibitem{crystoria} K.-X. Pang, Z.-F. Gao, Y. Gao, Z.-Y. Lu, Crystoria: a large-scale crystal
+dataset linking thermodynamic and dynamical stability for materials AI, arXiv:2610.38195 (2026).
+\bibitem{phononbench} X.-Q. Han, Z.-F. Gao, W.-K. Li, P.-J. Guo, Z.-Y. Lu, PhononBench: a
+large-scale phonon-based benchmark for dynamical stability in crystal generation, arXiv:2512.21227
+(2025).
+\bibitem{mp40} W.-K. Li, Z.-F. Gao, Z.-Y. Lu, PhononBench-MP40: a spectrum-resolved benchmark
+dataset for phonon stability, arXiv:2607.22573 (2026).
+\bibitem{vibroml} R. A. Gouv\^ea, G.-M. Rignanese, VibroML: an automated toolkit for
+high-throughput vibrational analysis and dynamic instability remediation of crystalline materials
+using machine-learned potentials, arXiv:2604.27685 (2026).
+\bibitem{loew} A. Loew, D. Sun, H.-C. Wang, S. Botti, M. A. L. Marques, Universal machine learning
+interatomic potentials are ready for phonons, npj Comput. Mater. (2025),
+doi:10.1038/s41524-025-01650-1.
+\bibitem{sahas} H. Sahasrabuddhe et al., A high-throughput ab initio database of harmonic phonon
+properties for inorganic crystals, ChemRxiv (2026), doi:10.26434/chemrxiv.15004632/v1.
+\bibitem{gnome} A. Merchant, S. Batzner, S. S. Schoenholz, M. Aykol, G. Cheon, E. D. Cubuk, Scaling
+deep learning for materials discovery, Nature (2023), doi:10.1038/s41586-023-06735-9.
+\bibitem{orb} B. Rhodes et al., Orb-v3: atomistic simulation at scale, arXiv:2504.06231 (2025).
+\bibitem{mattersim} H. Yang et al., MatterSim: a deep learning atomistic model across elements,
+temperatures and pressures, arXiv:2405.04967 (2024).
+\bibitem{phonopy} A. Togo, First-principles phonon calculations with Phonopy and Phono3py,
+J. Phys. Soc. Jpn. 92, 012001 (2022), doi:10.7566/JPSJ.92.012001.
+\end{thebibliography}
+\end{document}

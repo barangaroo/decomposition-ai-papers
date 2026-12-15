@@ -1,0 +1,15 @@
+import OAI.Dynamics.TriangleBilliards.Main
+
+#check @OAI.TriangularBilliards.bounded_invariant_spatial_constancy
+#check @OAI.TriangularBilliards.bounded_invariant_rigidity
+#check @OAI.TriangularBilliards.bounded_billiard_invariant_constant
+#check @OAI.TriangularBilliards.irrational_triangle_invariant_set
+#check @OAI.TriangularBilliards.irrational_triangle_billiard
+#check @OAI.TriangularBilliards.irrational_triangle_nullMeasurable_set
+
+#print axioms OAI.TriangularBilliards.bounded_invariant_spatial_constancy
+#print axioms OAI.TriangularBilliards.bounded_invariant_rigidity
+#print axioms OAI.TriangularBilliards.bounded_billiard_invariant_constant
+#print axioms OAI.TriangularBilliards.irrational_triangle_invariant_set
+#print axioms OAI.TriangularBilliards.irrational_triangle_billiard
+#print axioms OAI.TriangularBilliards.irrational_triangle_nullMeasurable_set

@@ -1,0 +1,144 @@
+# verify.py run from a fresh unzip of the package (scratch folder), 2026-12-02T00:14:58Z, macOS arm64
+# command: python3 verify/verify.py --p011 zuiddam-w-state-ranks-certificates.zip
+Python 3.9.6
+
+== 0. sha256 of shipped certificates and original scripts
+ok  d7a5e5c0d299282d...  certificates/algebra/f5_twisted_rank14.json
+ok  e804fa4927993690...  certificates/algebra/build_f5.py
+ok  8b69e0f9a0c534f8...  certificates/algebra/replay_f5.py
+ok  74a2c0cdebd36a66...  certificates/algebra/replay_packed.py
+ok  2b72406b0bf39f54...  certificates/algebra/replay_precision.py
+ok  1c938427ea64084c...  certificates/tensor/gold7.json
+ok  2d14e2b994068a19...  certificates/tensor/certificate.py
+ok  7615cae9ce21fa0a...  certificates/tensor/orbits.py
+ok  ab64e7085fc1cfce...  certificates/tensor/truth_orbits.py
+
+== 1. gate_f5_convolution.py (clean-room: JSON over F5; own Hensel-lifted construction mod 5^h)  (0.9 s)
+A. lambda=1: 14 symmetric terms; 49 basis pairs + 2000 random pairs match F5[X]/(X^7-1)
+A. lambda=2: 14 symmetric terms; 49 basis pairs + 2000 random pairs match F5[X]/(X^7-2)
+A. lambda=3: 14 symmetric terms; 49 basis pairs + 2000 random pairs match F5[X]/(X^7-3)
+A. lambda=4: 14 symmetric terms; 49 basis pairs + 2000 random pairs match F5[X]/(X^7-4)
+C. ord_7(5)=6 so Phi_7 is irreducible over F5; 7th power is injective on units (checked h<=4 exhaustively)
+B. chosen places: degree-2 x=[1, 2] (a+b*s, s^2=2), degree-6 x=[3, 0, 2, 1, 0, 4] (coeffs of Z^0..Z^5 mod Phi7)
+B. h=1: 13-product symmetric formula for (Z/5^1)[Z]/Phi7 OK; 14-product symmetric formula for X^7-lam OK for 4 unit twists
+B. h=2: 13-product symmetric formula for (Z/5^2)[Z]/Phi7 OK; 14-product symmetric formula for X^7-lam OK for 20 unit twists
+B. h=3: 13-product symmetric formula for (Z/5^3)[Z]/Phi7 OK; 14-product symmetric formula for X^7-lam OK for 9 unit twists
+B. h=4: 13-product symmetric formula for (Z/5^4)[Z]/Phi7 OK; 14-product symmetric formula for X^7-lam OK for 8 unit twists
+B. h=6: 13-product symmetric formula for (Z/5^6)[Z]/Phi7 OK; 14-product symmetric formula for X^7-lam OK for 10 unit twists
+B. h=12: 13-product symmetric formula for (Z/5^12)[Z]/Phi7 OK; 14-product symmetric formula for X^7-lam OK for 10 unit twists
+B. h=20: 13-product symmetric formula for (Z/5^20)[Z]/Phi7 OK; 14-product symmetric formula for X^7-lam OK for 9 unit twists
+ALL F5/5-ADIC CONVOLUTION GATE CHECKS PASSED
+-> PASS
+
+== 2. original replay_f5.py  (0.0 s)
+F5 twist 1: 14 terms, all 49 basis pairs pass
+F5 twist 2: 14 terms, all 49 basis pairs pass
+F5 twist 3: 14 terms, all 49 basis pairs pass
+F5 twist 4: 14 terms, all 49 basis pairs pass
+-> PASS
+
+== 3. original replay_packed.py  (0.0 s)
+F5 twist 1: all 343 packed tensor coefficients pass
+F5 twist 2: all 343 packed tensor coefficients pass
+F5 twist 3: all 343 packed tensor coefficients pass
+F5 twist 4: all 343 packed tensor coefficients pass
+-> PASS
+
+== 4. original replay_precision.py  (0.2 s)
+h=1: both tensor checks passed for 4 unit twists
+h=2: both tensor checks passed for 20 unit twists
+h=3: both tensor checks passed for 100 unit twists
+h=6: both tensor checks passed for 6 unit twists
+h=12: both tensor checks passed for 6 unit twists
+-> PASS
+
+== 5. original build_f5.py in a temporary copy (regenerates the JSON)  (0.0 s)
+f5_twisted_rank14.json
+-> PASS
+
+== 5b. regenerated JSON byte-identical to shipped JSON: PASS
+
+== 6. gate_gold7.py (clean-room)  (8.6 s)
+1. normal basis from beta=9 mod z^7+z+1: OK
+2. one_layer: 11 AND gates; conventions matching x^5 on all 128 inputs: [(False, False)]
+2. frobenius_cyclic: 14 AND gates; conventions matching x^5 on all 128 inputs: [(False, False)]
+3. 14-gate circuit: gate set closed under rotation (two 7-cycles), output masks rotate: OK
+4. x^5: all 127 components have Walsh |values| in {0,16} (almost bent), polar rank 6: OK
+5. r<=10 excluded by Hamming bound and by exhaustive systematic [10,7,3] search; r=11 Hamming-feasible: OK
+6. 2667 planes, none rotation-invariant -> every plane orbit has size 7 (381 orbits): OK
+7. outside targets 16256, all with 21 triples; with a nonzero pair: 8001, without: 8255
+   -> cut values 3*21-1=62 on 8001 targets and 63 on 8255 (given the cited cut formula)
+8. valid unordered orbit pairs (x^3, x^5, x^9): 215 268 239
+ALL GOLD7 GATE CHECKS PASSED
+-> PASS
+
+== 7. original certificate.py  (0.1 s)
+All 128 outputs match x^5 on both circuits, lengths 11 and 14.
+All 16,256 outside targets have 21 triples; pair-cut histogram {62: 8001, 63: 8255}
+-> PASS
+
+== 8. original truth_orbits.py  (0.9 s)
+All 72,390 bank pairs: counts for x^3, x^5, x^9 = [215, 268, 239]
+Verified both base binomial inequalities and induction factor for n>=79.
+-> PASS
+
+== 9. original orbits.py  (17.2 s)
+field 32 k 1 normal 3 orbit sizes [5] count 31
+two-orbit solutions 256
+span sizes {9: 79, 10: 177}
+ seed masks (2, 3)
+ seed masks (12, 13)
+witness without orbit constraint 9 [1, 16, 128, 512, 8, 6, 96, 258, 36]
+witness without orbit constraint 8 [1, 512, 8, 6, 258, 36, 112, 144]
+witness without orbit constraint 7 [1, 6, 258, 548, 144, 520, 336]
+descent 5 1 7 tested spans 23
+field 32 k 2 normal 3 orbit sizes [5] count 31
+two-orbit solutions 256
+span sizes {9: 79, 10: 177}
+ seed masks (4, 5)
+ seed masks (18, 19)
+witness without orbit constraint 9 [2, 32, 256, 4, 64, 9, 17, 144, 640]
+witness without orbit constraint 8 [2, 256, 4, 96, 9, 17, 640, 584]
+witness without orbit constraint 7 [2, 4, 17, 640, 840, 816, 581]
+descent 5 2 7 tested spans 23
+field 128 k 1 normal 9 orbit sizes [7] count 381
+two-orbit solutions 215
+span sizes {13: 25, 14: 190}
+ seed masks (36, 37)
+ seed masks (119, 124)
+witness without orbit constraint 13 [18, 1152, 4098, 65664, 528384, 65552, 233470, 851851, 1569494, 2055596, 1684287, 1009649, 1735775]
+witness without orbit constraint 12 [18, 65664, 528384, 65552, 525312, 233470, 851851, 2055596, 1009649, 1735775, 1570240, 1803193]
+descent 7 1 12 tested spans 5169
+field 128 k 2 normal 9 orbit sizes [7] count 381
+two-orbit solutions 268
+span sizes {13: 31, 14: 237}
+ seed masks (6, 7)
+ seed masks (98, 103)
+witness without orbit constraint 13 [3, 192, 6144, 98304, 786432, 1048592, 1056, 24689, 134213, 35146, 305792, 1495040, 1376300]
+witness without orbit constraint 12 [17, 1088, 2050, 266240, 1114112, 167232, 1475200, 1331240, 1114661, 541025, 260039, 1722366]
+witness without orbit constraint 11 [2048, 32, 1310720, 924, 1066560, 1550336, 1311289, 655789, 309981, 707051, 1551867]
+descent 7 2 11 tested spans 275
+field 128 k 3 normal 9 orbit sizes [7] count 381
+two-orbit solutions 239
+span sizes {13: 29, 14: 210}
+ seed masks (2, 3)
+ seed masks (103, 110)
+witness without orbit constraint 13 [1, 64, 2048, 32768, 262144, 1048576, 32, 198839, 562633, 342610, 1821824, 823358, 1378193]
+witness without orbit constraint 12 [12, 768, 131076, 264, 8704, 167279, 1562668, 1934125, 1860465, 1207413, 258297, 1690458]
+descent 7 3 12 tested spans 4569
+-> PASS
+
+== 10. gate_two_orbit_bound.py (arithmetic for a remark; not a claimed result)  (0.1 s)
+odd n<79 passing single-binomial test: [63, 67, 71, 75]
+primes <79 ruled out by full sphere-volume test: [59, 67, 71]
+odd n >= 79 up to 600: binom(2n, floor((n-3)/4)) > 2^n for all
+-> PASS
+
+== 11. gate_ternary.py (clean-room; P-011 certificates)  (0.5 s)
+b=2: certificate rank 21 exact over Q on all 81 monomial pairs; denominators [1, 2, 4, 5, 8, 10]... prime to 3; group-basis F3[C3^2] product correct on all 81 group pairs
+b=3: certificate rank 102 exact over Q on all 729 monomial pairs; denominators [1, 2, 4, 5, 8, 10]... prime to 3; group-basis F3[C3^3] product correct on all 729 group pairs
+univariate F3[z]/(z^3) 5-product formula OK (all 729 pairs); 25, 105, 125 comparisons and 102^2>21^3 OK
+ALL TERNARY GATE CHECKS PASSED
+-> PASS
+
+ALL CHECKS RUN PASSED

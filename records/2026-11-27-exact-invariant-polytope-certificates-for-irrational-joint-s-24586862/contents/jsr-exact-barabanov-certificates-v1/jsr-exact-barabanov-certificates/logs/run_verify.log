@@ -1,0 +1,49 @@
+== [1/3] Verifier V1 (Python 3, exact Fraction arithmetic) ==
+=== X-56 Clean-Room Verifier V1 (Python Exact Fraction + Rabin/Kronecker + Tarski-Sturm) ===
+  [PASS] AST zero-float & zero-CAS self-audit (verify_jsr_py.py)
+  [PASS] 01_dgl_4pt_w3_32                         mode=real     d=4 deg= 4 L=2 exact_ties=14
+  [PASS] 02_dgl_4pt_w1_12                         mode=real     d=4 deg= 4 L=2 exact_ties=16
+  [PASS] 03_dd_8pt_interp                         mode=real     d=6 deg= 3 L=1 exact_ties=16
+  [PASS] 04_cdf_3_5_wavelet                       mode=real     d=6 deg= 3 L=1 exact_ties=16
+  [PASS] 05_euler_partition_m3                    mode=real     d=2 deg= 2 L=2 exact_ties= 6
+  [PASS] 06_euler_partition_m5                    mode=real     d=4 deg= 4 L=2 exact_ties=32
+  [PASS] 07_bjp_capacity_3d_deg6                  mode=real     d=3 deg= 6 L=2 exact_ties= 9
+  [PASS] 08_gp_sturmian_2d_l5_deg10               mode=real     d=2 deg=10 L=5 exact_ties=12
+  [PASS] 09_gp_control_4d_neg                     mode=real     d=4 deg= 4 L=1 exact_ties= 7
+  [PASS] 10_gp_elliptic_2d                        mode=elliptic d=2 deg= 2 L=1 exact_ties= 1
+  [PASS] 11_gp_elliptic_4d_l2                     mode=elliptic d=4 deg= 4 L=2 exact_ties= 2
+  [PASS] 12_daubechies_db2_holder                 mode=real     d=2 deg= 2 L=1 exact_ties= 1
+  [PASS] 13_daubechies_db2_packet_q_sqrt3_sqrt11  mode=real     d=3 deg= 4 L=1 exact_ties= 4
+  [PASS] 14_daubechies_db3_holder                 mode=real     d=3 deg= 4 L=1 exact_ties= 3
+  [PASS] Positive controls verified: 1/1
+  [PASS] Adversarial tamper tests REJECTED: 11/11
+=== V1 VERDICT: ALL 14 CERTIFICATES + 1 CONTROL + 11 TAMPERS PASSED (0 FLOATS) ===
+
+== [2/3] Verifier V2 (C++20, own big-integer and rational arithmetic) ==
+=== X-56 Clean-Room Verifier V2 (C++20 BigInt/BigRat + Companion Block Algebra + Berlekamp) ===
+  [PASS] 01_dgl_4pt_w3_32                         mode=real     d=4 deg= 4 L=2 exact_ties=14
+  [PASS] 02_dgl_4pt_w1_12                         mode=real     d=4 deg= 4 L=2 exact_ties=16
+  [PASS] 03_dd_8pt_interp                         mode=real     d=6 deg= 3 L=1 exact_ties=16
+  [PASS] 04_cdf_3_5_wavelet                       mode=real     d=6 deg= 3 L=1 exact_ties=16
+  [PASS] 05_euler_partition_m3                    mode=real     d=2 deg= 2 L=2 exact_ties= 6
+  [PASS] 06_euler_partition_m5                    mode=real     d=4 deg= 4 L=2 exact_ties=32
+  [PASS] 07_bjp_capacity_3d_deg6                  mode=real     d=3 deg= 6 L=2 exact_ties= 9
+  [PASS] 08_gp_sturmian_2d_l5_deg10               mode=real     d=2 deg=10 L=5 exact_ties=12
+  [PASS] 09_gp_control_4d_neg                     mode=real     d=4 deg= 4 L=1 exact_ties= 7
+  [PASS] 10_gp_elliptic_2d                        mode=elliptic d=2 deg= 2 L=1 exact_ties= 1
+  [PASS] 11_gp_elliptic_4d_l2                     mode=elliptic d=4 deg= 4 L=2 exact_ties= 2
+  [PASS] 12_daubechies_db2_holder                 mode=real     d=2 deg= 2 L=1 exact_ties= 1
+  [PASS] 13_daubechies_db2_packet_q_sqrt3_sqrt11  mode=real     d=3 deg= 4 L=1 exact_ties= 4
+  [PASS] 14_daubechies_db3_holder                 mode=real     d=3 deg= 4 L=1 exact_ties= 3
+  [PASS] Positive controls verified: 1/1
+  [PASS] Adversarial tamper tests REJECTED: 10/10
+=== V2 VERDICT: ALL 14 CERTIFICATES + 1 CONTROL + 10 TAMPERS PASSED (0 FLOATS) ===
+
+== [3/3] Lean 4 (optional) ==
+  [PASS] no 'sorry' / 'native_decide' token in lean/X56JSR*.lean (text scan)
+  [SKIPPED] Lean build: 'lake' not on PATH or Mathlib not fetched.
+            To run it: cd lean && lake exe cache get && lake build \
+                       && lake env lean --run audit_axioms.lean
+            (toolchain and Mathlib commit are pinned in lean/).
+
+== DONE: both verifiers passed on all 14 certificates ==

@@ -1,0 +1,23 @@
+# Product formulas for three families of shifted binomial determinants: Conjecture 13 of Koutschan, Krattenthaler and Schlosser in the range n ≥ max(1, x) (computer-assisted)
+
+**DOI:** [10.5281/zenodo.25077351](https://doi.org/10.5281/zenodo.25077351)  
+**Zenodo record:** https://zenodo.org/records/25077351  
+**Authors:** Pullagurla, Aditya Reddy  
+**Published:** 2026-12-11  
+**Version:** v1  
+**License:** cc-by-4.0
+
+The Zenodo record is the version of record; cite the DOI. Files here are byte-identical copies (MD5 checked against Zenodo).
+
+## Files
+
+- [kks-conjecture-13.zip](kks-conjecture-13.zip) (142,157 bytes, md5 `a9381c4a3b13e6813ed5c66c16d1393c`)
+- [kks-conjecture-13.pdf](kks-conjecture-13.pdf) (122,072 bytes, md5 `65851fa0cc17103322edb86c20ae98e5`)
+
+## Description
+
+Proof on paper with one identity checked by computer algebra; preprint, not peer reviewed. For $a\in\{0,1,2\}$ let $D_a(n,x)=\det_{0\le i,j
+Background. The conjecture is stated in C. Koutschan, C. Krattenthaler and M. J. Schlosser, J. Symbolic Comput. 127 (2025) 102352 (arXiv:2401.08481v1, Conjecture 13), for all $x\ge0$ and $n\ge x$. At $n=x=0$ the printed right-hand sides differ from the empty determinant, so the conjecture as printed fails there and the range proved is $n\ge\max(1,x)$. Theorem 12 of that paper already gives the cases $x\le2$ for $a=0$ and $x\le3$ for $a=1,2$ when $n\ge3$. Chen, Chern and Yoshida (arXiv:2507.15665v2, Theorem 5.1) proved two other conjectured evaluations from the same paper, (10.8) and (10.9). Searches of arXiv, OpenAlex (including the works citing the source), Zenodo, GitHub and the web, and of the trureturing, Lean4Human and MathDB problem lists, on 11 December 2026 found no earlier proof of the remaining cases; this is not a claim of priority.
+Method. A generating-function calculation shows that $D_a(n,x)\,D_a(x,0)=D_a(x,x)\,D_a(n,0)$ for $n\ge x$. For $n=x$, polynomial interpolation turns the correction factor into a sum over a Klein four-group of Möbius transformations, and a triangular calculation with the invariant rational function $y(y^3-1)/(1+8y^3)$ evaluates it as a signed power of two.
+Verification. The proof is written out in the paper, except for one identity between rational functions of $x$ in the final normalisation step, which is checked by computer algebra (normalisation_check.py, product_check.py). The archive also contains exact-arithmetic tests: 348 determinants against the printed formulas ($x\le12$), Lemma 1 in 324 cases and Lemma 2 in 250 cases, with mutation tests. Run bash reproduce.sh (Python 3 with SymPy; about 45 s on an Apple M5 Max). These programs test finite ranges and do not check the proof.
+Scope and limits. The values of the determinants with $x=0$ are taken from Theorem 12 of the source, a computer proof that was not re-checked; only the case $n=x$ is independent of it. Nothing is proved for $n

@@ -1,0 +1,32 @@
+\section{A stronger estimate from the latitude of a maximizing point}\label{sec:latitude}
+Here we keep the position of a point attaining the support maximum. This gives a stronger joint estimate than the single outer shell.
+\begin{theorem}\label{th:latitude}
+For compact nonempty $F\subset\sph^{n-1}$ of chord diameter at most $1+10^{-9}$, uniformly in $F$ and for sufficiently large $n$,
+\[
+ \sigma(F^+)\ge c\,n^{-5/2} C_*^{-n},\qquad
+ C_*=\left(\frac{19270714761}{9170560000}\right)^{1/4}
+     =1.2039972407\ldots<1.204.
+\]
+Consequently both the partition and the constant-width illumination rates in Theorem~\ref{th:main} are at most $C_*$.
+\end{theorem}
+Use $m_*=.49999999$, smaller than $1-(1+10^{-9})^2/2$. With the same pole $u$, define $p=\sqrt{m_*}/\langle f,u\rangle$ and $v=f/\langle f,u\rangle-u$. Then $\sqrt{m_*}\le p\le1$, $|v|^2=p^2/m_*-1$, and two such vectors satisfy $v\cdot v'\ge pp'-1$. Lift every $v$ to $(v,h(p))$. Take $k=.913$ and set $h(p)=(1-p)/.205$ up to $k$, followed by affine interpolation from $h(k)$ to $h(1)=.205$. The kernel $pp'+h(p)h(p')-1$ is bilinear on each knot rectangle. Checking it on $\{.707,k,1\}^2$ proves nonnegativity everywhere needed, so the lifted cone is acute.
+
+In this section put $q=.356$ and $X=1.38819$. Write $z$ for the auxiliary last coordinate, $d=|z|$, and $\mathcal E$ for the conic projection event as before. On $\mathcal E$ each point has support on $\theta$ at most
+\[
+ U(p,d)=\frac{\sqrt{q(p^2/m_*-1+h(p)^2)}+d h(p)}{\sqrt{1-d^2}} .
+\]
+Choose a point attaining the full maximum on $\theta$, of latitude $p$. For its latitude interval $[l,r]$ the following calculation gives a threshold $\sqrt{\tau_{lr}}$ such that this point and an opposite maximizing point cannot both have support greater than the threshold. Thus on $\mathcal E$ the lesser of the two full support values at $\pm\theta$ is at most $\min(U(p,d),\sqrt{\tau_{lr}})$. Both bounds apply to this same pair of directions; any maximizing point may be chosen in a tie.
+
+\paragraph{Computing the mixed-support threshold.} Let $a'=r^2/m_*-1$ and $b'=1/m_*-1$. If $a'\le\tau$ or $b'\le\tau$, one of the two supports cannot exceed $\sqrt{\tau}$. Otherwise let $A\le a',B\le b'$ be the actual squared lengths and suppose both supports exceed $\sqrt{\tau}$. As in the outer-shell argument the original inner product is bounded above by
+\[
+ \frac{1-\tau+\sqrt{(A-\tau)(B-\tau)}}{\sqrt{(1+A)(1+B)}} .
+\]
+Writing $v_1^2=(A-\tau)/(1+A)$, $v_2^2=(B-\tau)/(1+B)$ and $\gamma=(1-\tau)/(1+\tau)$ makes this $\gamma\sqrt{(1-v_1^2)(1-v_2^2)}+v_1v_2$. Take the rectangular bounds $0\le v_1\le V$, $0\le v_2\le W$ obtained by replacing $A,B$ by $a',b'$. We have $V\le W$. For fixed $v_1$ the maximizing $v_2$ is the lesser of $W$ and $v_1/\sqrt{\gamma^2+(1-\gamma^2)v_1^2}$ (degenerate cases follow by continuity). The unconstrained optimum value increases with $v_1$. In the constrained case the derivative at fixed $W$ is nonnegative because $W\ge v_1$ and $\gamma\le1$. One therefore need only check $v_1=V$. Any candidate $\tau$ for which the maximum is strictly below $m_*$ excludes simultaneous large supports. Bisection keeps a certified upper endpoint.
+
+\paragraph{The continuous estimate on each interval.} Partition $[.707,1]$ into 586 intervals of length $1/2000$; the knot is an endpoint. The calculation certifies, over the entire intervals and $0\le d\le1/2$,
+\[
+ (1-d^2)\{1+\min[U(p,d)^2,\tau_{lr}]\}\le X.             \tag{6}
+\]
+Indeed, let $h_l=h(l)$ and bound $g^2$ above by $q$ times the maximum of $p^2/m_*-1+h(p)^2$ at the two endpoints, using convexity. The two upper bounds for the left side are $(1-d^2)(1+\tau_{lr})$ and $1-d^2+(g+h_ld)^2$. If $1+\tau_{lr}>X$, only $0\le d\le\sqrt{1-X/(1+\tau_{lr})}$ needs the second bound. The quadratic there attains its maximum at the right endpoint or, for $h_l<1$, at $gh_l/(1-h_l^2)$ if that vertex lies in the interval. All square roots are enclosed toward the conservative side by integer arithmetic. Thus (6) checks continuous ranges of both variables. The proof bundle includes two independent implementations.
+
+For fixed $z$ in the strip, (6) allows $H(z)=\sqrt{X/(1-z^2)-1}$ in (4). The conic beta lower bound (3) holds for the new $q$ and the discarded coordinate tail has strictly smaller rate because $(3/4)^2<4q(1-q)$. The same integral argument yields $C_*^4=X^2/[4q(1-q)]$. This proves the polar assertion.

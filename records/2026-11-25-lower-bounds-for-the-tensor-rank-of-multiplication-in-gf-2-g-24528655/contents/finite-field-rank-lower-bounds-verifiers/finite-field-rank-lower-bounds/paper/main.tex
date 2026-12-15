@@ -1,0 +1,301 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,amsmath}
+\usepackage[margin=1.0in]{geometry}
+\usepackage{hyperref}
+\usepackage{url}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\wt}{wt}
+
+\title[Tensor rank of small finite fields]{Lower bounds for the tensor rank of multiplication in $\mathbb{F}_{2^8}$, $\mathbb{F}_{3^6}$ and $\mathbb{F}_{4^6}$}
+\author{Aditya Reddy Pullagurla}
+\address{Independent Researcher}
+\email{aditya@outlook.com.au}
+\date{\today}
+
+\begin{document}
+
+\begin{abstract}
+We prove that every $8$-dimensional division algebra over $\F_2$, in particular the field
+$\F_{2^8}$ used in AES, has tensor rank (bilinear complexity) at least $21$ over $\F_2$,
+improving the lower bound $20$; the rank of $\F_{2^8}$ now lies in $[21,24]$. We also show
+that every $6$-dimensional division algebra over $\F_3$ has rank at least $13$ (so
+$\F_{3^6}$ lies in $[13,15]$; the bound $13$ was previously known only for symmetric and
+partially symmetric decompositions), and, with computer assistance, that every
+$6$-dimensional division algebra over $\F_4$ has rank at least $13$ (so $\F_{4^6}$ lies in
+$[13,14]$). As a corollary, the cyclic and negacyclic convolutions of length $7$ over
+$\F_3$ have rank in $[14,16]$. The proofs combine the classical correspondence between
+bilinear algorithms and linear codes with a third code, coming from the output of the
+multiplication.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $D$ be a \emph{division algebra} over a field $\F$: a finite-dimensional
+$\F$-vector space with an $\F$-bilinear multiplication $D\times D\to D$ without zero
+divisors. Associativity, commutativity and a unit are not assumed, so this covers finite
+field extensions and semifields. The \emph{rank} $R_\F(D)$ is the least $n$ such that
+\[
+x\cdot y=\sum_{r=1}^{n}a_r(x)\,b_r(y)\,c_r\qquad(x,y\in D)
+\]
+for linear forms $a_r,b_r$ on $D$ and $c_r\in D$; for $D=\F_{q^k}$ this is the bilinear
+complexity $\mu_q(k)$ of multiplication in $\F_{q^k}$ over $\F_q$. All bounds in this
+paper are for this general (asymmetric) rank.
+
+A rank-$n$ decomposition gives a linear code $\{(a_r(x))_r\}$ of length $n$, dimension
+$k=\dim D$ and minimum distance at least $k$, which yields $\mu_q(k)\ge N_q(k,k)$, the
+least length of such a code \cite{BD}. In the cases below this \emph{code bound} is
+attained by a very rigid code, and we show that a second and third code, obtained from
+the same decomposition, cannot coexist with it.
+
+\begin{theorem}\label{thm:main}
+\begin{enumerate}
+\item Every $8$-dimensional division algebra over $\F_2$ has rank at least $21$. In
+particular $21\le\mu_2(8)\le24$.
+\item Every $6$-dimensional division algebra over $\F_3$ has rank at least $13$. In
+particular $13\le\mu_3(6)\le15$.
+\item Every $6$-dimensional division algebra over $\F_4$ has rank at least $13$. In
+particular $13\le\mu_4(6)\le14$. (The proof of this part is computer-assisted.)
+\end{enumerate}
+\end{theorem}
+
+The previous intervals were $[20,24]$ and $[12,15]$ \cite[Table~1]{DLS} and $[12,14]$
+\cite[Table~3]{BBP}; the lower ends are the code bounds $N_2(8,8)=20$, $N_3(6,6)=12$,
+$N_4(6,6)=12$, and the upper bounds go back to Cenk and \"Ozbudak \cite{CO}. For
+$\F_{3^6}$, rank $13$ was known for symmetric decompositions \cite{BDEZ} and for
+decompositions with equal left and right codes \cite[Lemma~9]{DLS}.
+
+\begin{corollary}\label{cor:c7}
+$14\le R_{\F_3}\bigl(\F_3[x]/(x^7-1)\bigr)=R_{\F_3}\bigl(\F_3[x]/(x^7+1)\bigr)\le16$.
+\end{corollary}
+
+This improves the lower bound $13$ in \cite[Tables~5 and~7]{Wang}.
+
+\section{Three codes from one decomposition}
+
+Fix a rank-$n$ decomposition of a $k$-dimensional division algebra $D$ over $\F_q$ as
+above, and define $\Phi_1,\Phi_2\colon D\to\F_q^n$ and $\Phi_3\colon D^*\to\F_q^n$ by
+\[
+\Phi_1(x)_r=a_r(x),\qquad \Phi_2(y)_r=b_r(y),\qquad \Phi_3(\ell)_r=\ell(c_r).
+\]
+Then $\ell(x\cdot y)=\sum_r\Phi_1(x)_r\Phi_2(y)_r\Phi_3(\ell)_r$. Let
+$C_i=\operatorname{im}\Phi_i$. Two codes are \emph{mutually intersecting} if every nonzero
+word of one meets the support of every nonzero word of the other.
+
+\begin{lemma}\label{lem:three}
+$C_1,C_2,C_3$ are $[n,k,\ge k]_q$ codes and they are pairwise mutually intersecting.
+Moreover, for nonzero $u\in C_1$ and $v\in C_2$, the coordinatewise product $u\odot v$ is
+not in $C_3^\perp$.
+\end{lemma}
+
+\begin{proof}
+For $x\ne0$, left multiplication $L_x$ is bijective, and it is a sum of
+$\wt(\Phi_1(x))$ maps of rank one; so $\wt\Phi_1(x)\ge k$, and $\Phi_1$ is injective. The
+same holds for $\Phi_2$ with right multiplication. For $\ell\ne0$ the bilinear form
+$(x,y)\mapsto\ell(x\cdot y)$ is non-degenerate (if $\ell(x\cdot D)=0$ with $x\ne0$ then
+$\ell(D)=0$), and it is a sum of $\wt\Phi_3(\ell)$ forms of rank one; so
+$\wt\Phi_3(\ell)\ge k$.
+
+If $\Phi_1(x)$ and $\Phi_2(y)$ have disjoint supports then $x\cdot y=0$, so $x=0$ or
+$y=0$. If $\Phi_1(x)$ and $\Phi_3(\ell)$ have disjoint supports then $\ell(x\cdot y)=0$ for
+all $y$; as $x\cdot D=D$ for $x\ne0$, this forces $x=0$ or $\ell=0$. The pair $C_2,C_3$ is
+symmetric. Finally, $u\odot v\in C_3^\perp$ for $u=\Phi_1(x)$, $v=\Phi_2(y)$ means
+$\ell(x\cdot y)=0$ for all $\ell$, i.e.\ $x\cdot y=0$.
+\end{proof}
+
+The pair $(C_1,C_2)$ is the classical one \cite{BD,R}. The condition on $C_3$ is what
+makes parts (2) and (3) of Theorem~\ref{thm:main} possible: in both cases there are
+mutually intersecting pairs of optimal codes (Remark~\ref{rem:two}). If $R_\F(D)<n$ we may
+pad the decomposition with zero terms, so it suffices to rule out rank exactly $n$.
+
+\section{$\F_{2^8}$: two codes suffice}
+
+\begin{theorem}\label{thm:f2}
+There are no two mutually intersecting binary $[20,8,\ge8]$ codes.
+\end{theorem}
+
+With Lemma~\ref{lem:three} this gives part (1) of Theorem~\ref{thm:main}. Throughout, $C$
+is a binary $[20,8,\ge8]$ code with weight distribution $(A_i)$ and dual weight
+distribution $(B_i)$.
+
+\emph{Step 1: all weights of $C$ lie in $\{0,8,12,16,20\}$.} The Griesmer bound gives
+$d(C)=8$ (a $[20,8,9]$ code would need length $\ge23$). For a word of weight $w<16$, the
+residual code is a $[20-w,7,\ge8-\lfloor w/2\rfloor]$ code. For $w=9$ (after one puncturing), $10$ and $11$ this gives a
+$[10,7,\ge3]$, $[10,7,\ge3]$ or $[9,7,\ge3]$ code, all forbidden by the Hamming bound; for
+$w=13,14,15$ it gives a $[7,7,\ge2]$, $[6,7]$ or $[5,7]$ code, which do not exist. Let $y$
+have weight $8$. If $\wt x=17$ then $\wt(x+y)=25-2|x\cap y|\in\{9,11,13,15\}$, and if
+$\wt x=19$ then $\wt(x+y)\in\{11,13\}$; both are impossible. If $\wt x=18$ with complement
+$Z$, $|Z|=2$, the same computation shows that every $c\notin\{0,x\}$ has weight $8$ or $12$
+and meets $Z$ in exactly one point; then the restriction $C\to\F_2^Z$ has kernel
+$\{0,x\}$ and image a subspace avoiding $(1,1)$, so $|C|\le4$, a contradiction.
+
+So $C$ is doubly even, hence self-orthogonal, and $\mathbf 1\in C^\perp$.
+
+\emph{Step 2: the weight distribution.} The MacWilliams identities for $B_1,\dots,B_4$,
+after eliminating $A_8=255-A_{12}-A_{16}-A_{20}$, read
+\begin{align*}
+32B_1&=130-A_{12}-2A_{16}-3A_{20}, & 4B_2&=-5+A_{16}+3A_{20},\\
+32B_3&=-750+7A_{12}-18A_{16}-139A_{20}, & B_4&=A_{16}+19A_{20}.
+\end{align*}
+Hence $7B_1+4B_2+B_3+2A_{20}=0$, so $B_1=B_2=B_3=A_{20}=0$, and then $A_{16}=5$,
+$A_{12}=120$, $A_8=130$, $B_4=5$.
+
+\emph{Step 3: five tetrads.} Let $w_1,\dots,w_5$ be the words of weight $16$ and
+$Q_a$ the complement of $\supp w_a$. Since $\wt(w_a+w_b)=|Q_a\triangle Q_b|\ge8$, the $Q_a$
+are pairwise disjoint and partition the $20$ coordinates. As $Q_a=\mathbf 1+w_a\in
+C^\perp$ and $B_4=5$, they are the only weight-$4$ words of $C^\perp$.
+
+\emph{Step 4: every $4$-set $R$ lies in the support of a weight-$8$ word of $C$.} If
+$R=Q_a$, take $w_a+w_b$. Otherwise no nonzero dual word is supported in $R$, so the
+projection $C\to\F_2^R$ is onto. Let $K$ be its kernel, restricted to the other $16$
+coordinates; it is a $[16,4,\ge8]$ code. The $16$ words of $C$ equal to $1$ on $R$ restrict
+to a coset $c_0+K$, whose weights lie in $\{4,8,12\}$ (weight $16$ would give a word of
+weight $20$). Suppose none has weight $4$, and let $m$ be the number of weight $12$, which
+is the number of $Q_b$ disjoint from $R$. Then $S=\sum_{v\in c_0+K}\wt v=128+4m$. A
+coordinate on which $K$ is not identically zero contributes exactly $8$ to $S$; a
+coordinate on which $K$ vanishes contributes $0$ or $16$. By the Griesmer bound
+($[15,4,8]$ is the shortest) there is at most one such coordinate $j$.
+\begin{itemize}
+\item If there is none, $S=128$; but $R$ meets at most four of the five $Q_b$, so
+$m\ge1$, a contradiction.
+\item If there is one, there is a dual word $f$ with $j\in\supp f\subseteq R\cup\{j\}$, of
+weight $4$ or $5$. If $\wt f=5$, every word equal to $1$ on $R$ vanishes at $j$, so
+$S=120<128$. If $\wt f=4$, then $f=Q_a$ with $|Q_a\cap R|=3$, so $R$ meets at most two
+tetrads, $m\ge3$ and $S\ge140$, while $S\le15\cdot8+16=136$.
+\end{itemize}
+
+\emph{Step 5.} Let $C_1,C_2$ be mutually intersecting $[20,8,\ge8]$ codes. By Step 3,
+$C_2^\perp$ has a word $R$ of weight $4$; by Step 4, some weight-$8$ word $u\in C_1$ has
+$R\subseteq\supp u$. Since a dual word of $C_2$ is supported in $\supp u$, the restriction
+$C_2\to\F_2^{\supp u}$ is not injective, so some nonzero $v\in C_2$ vanishes on $\supp u$,
+contradicting mutual intersection. \qed
+
+\section{$\F_{3^6}$: the Golay code and three Steiner systems}
+
+\begin{theorem}\label{thm:f3}
+There are no three pairwise mutually intersecting ternary $[12,6,\ge6]$ codes.
+\end{theorem}
+
+\begin{proof}
+Every ternary $[12,6,\ge6]$ code is monomially equivalent to the extended ternary Golay
+code \cite{Pless}. The supports of its $264$ words of weight $6$ form a Steiner system
+$S(5,6,12)$ of $132$ blocks, and this system is closed under complements. If two of the
+codes shared a block $B$, the second would also contain a word supported on the
+complement of $B$, and these two words would have disjoint supports. So three pairwise
+mutually intersecting codes would give three pairwise disjoint Steiner systems
+$S(5,6,12)$ on the same $12$ points, which do not exist \cite{KM}. (We also checked this
+directly: $M_{12}$ has index $7!=5040$ in $S_{12}$, $144$ of the $5040$ systems are
+disjoint from a fixed one, and no two of these $144$ are disjoint from each other.)
+\end{proof}
+
+With Lemma~\ref{lem:three} this proves part (2) of Theorem~\ref{thm:main}.
+
+\begin{remark}\label{rem:two}
+Two codes do not suffice here: the $144$ systems above give $144$ mutually intersecting
+pairs of Golay codes. Likewise, for $\F_4$ below there are $3938$ copies of the hexad
+design disjoint from a given one.
+\end{remark}
+
+\begin{remark}
+The same argument with the extended Hamming $[8,4,4]_2$ code and the Steiner system
+$S(3,4,8)$ (of which no three on $8$ points are pairwise disjoint) re-proves that every
+$4$-dimensional division algebra over $\F_2$ has rank at least $9$; this value is known
+\cite{DLS}.
+\end{remark}
+
+\section{$\F_{4^6}$: a computer-assisted proof}
+
+Here we use the full output condition of Lemma~\ref{lem:three}.
+
+\begin{enumerate}
+\item By the Griesmer bound, every quaternary $[12,6,\ge6]$ code $C$ has $d(C)=6$, and a
+dual word of weight $w\le5$ would give a $[12-w,\ge7-w,6]_4$ code, which is too short. So
+$C$ is near-MDS, and up to monomial equivalence it is the extended quadratic residue code
+$Q$ \cite{BMP}. (The search code also re-derives this uniqueness by an exhaustive
+classification.) $Q$ is self-dual, its Frobenius conjugate is its image under the
+coordinate permutation $x\mapsto-x$, and its $110$ weight-$6$ supports form a
+self-complementary $3$-$(12,6,10)$ design with automorphism group $PGL_2(11)$.
+\item By permuting and rescaling the rank-one terms we may assume $C_1=Q$, $C_2=\sigma(Q)$
+and $C_3=\Delta\cdot\tau(Q)$ for permutations $\sigma,\tau$ and a diagonal scaling
+$\Delta\in(\F_4^\times)^{12}$, with $\Delta_0=1$. As in Theorem~\ref{thm:f3}, the three
+hexad designs must be pairwise disjoint.
+\item Since $Q$ is self-dual, $u\odot v\in C_3^\perp$ if and only if
+$\Delta\odot u\odot v\in\tau(Q)$. An exhaustive search over all admissible $(\sigma,\tau)$
+up to the symmetries of $Q$, and over all $3^{11}=177{,}147$ scalings $\Delta$, finds for
+every case nonzero $u\in C_1$, $v\in C_2$ with $\Delta\odot u\odot v\in\tau(Q)$,
+contradicting Lemma~\ref{lem:three}.
+\end{enumerate}
+
+The search was done twice with different reductions: once with the $13$ orbits of
+$PGL_2(11)$ on the $3938$ disjoint designs ($357{,}128{,}352$ configurations), and once,
+independently, with the $24$ orbits of $PSL_2(11)$ ($3664$ pairs, about $6.5\cdot10^8$
+configurations, $17$ minutes on a laptop). Both find no surviving configuration. A
+positive control on a known rank-$8$ semifield of order $81$ is not eliminated. This proves
+part (3) of Theorem~\ref{thm:main}.
+
+\section{Proof of Corollary~\ref{cor:c7}}
+
+Since $3$ has order $6$ modulo $7$, the cyclotomic polynomial $\Phi_7$ is irreducible over
+$\F_3$, and $\Phi_7(1)=7\ne0$ in $\F_3$; so
+$\F_3[x]/(x^7-1)\cong\F_3\times\F_{3^6}$, and $x\mapsto-x$ gives the same for $x^7+1$. For
+any bilinear map $B$, $R(\F\times B)=1+R(B)$: given a decomposition of $\F\times B$, some
+term has a nonzero coefficient $\alpha$ on the first coordinate $x_0$; substituting
+$x_0=-\alpha^{-1}\tilde u(x)$ and $y_0=0$ removes that term and still computes $B$. With
+Theorem~\ref{thm:main}(2) this gives the lower bound $14$; the upper bound $16$ is from
+\cite{CO} (see \cite{Wang}).
+
+\section*{Verification}
+
+The accompanying files contain, for each part, the search code's verifier and a second
+verifier written independently; both use exact arithmetic. For part (1) the verifier
+checks every numerical step (Griesmer and Hamming cases, the MacWilliams coefficients and
+the identity $7B_1+4B_2+B_3+2A_{20}=0$), and confirms on the shortened binary Golay code
+that the forced weight enumerator $1+130y^8+120y^{12}+5y^{16}$ and the covering property of
+Step 4 hold. For part (2) it rebuilds the ternary Golay code, its $132$ hexads and all
+$5040$ Steiner systems. For part (3) it repeats the exhaustive search.
+
+\subsection*{Use of AI}
+The proofs were found and the code was written with substantial help from AI assistants.
+The author directed the work and checked the arguments, and takes full responsibility for
+the paper.
+
+\begin{thebibliography}{9}
+\bibitem{BDEZ} R.~Barbulescu, J.~Detrey, N.~Estibals, P.~Zimmermann,
+\emph{Finding optimal formulae for bilinear maps}, in: Arithmetic of Finite Fields (WAIFI 2012), LNCS 7369, Springer, 2012.
+\bibitem{BBP} S.~Ballet, A.~Bonnecaze, B.~Pacifico,
+\emph{Multiplication in finite fields with Chudnovsky-type algorithms on the projective
+line}, arXiv:2007.16082.
+\bibitem{BMP} J.~Bierbrauer, S.~Marcugini, F.~Pambianco,
+\emph{Additive quaternary codes related to exceptional linear quaternary codes},
+arXiv:1804.02468.
+\bibitem{BD} R.~W.~Brockett, D.~Dobkin,
+\emph{On the optimal evaluation of a set of bilinear forms}, Linear Algebra Appl.
+\textbf{19} (1978), 207--235.
+\bibitem{CO} M.~Cenk, F.~\"Ozbudak,
+\emph{On multiplication in finite fields}, J. Complexity \textbf{26} (2010), 172--186.
+\bibitem{DLS} J.-G.~Dumas, S.~Lia, J.~Sheekey,
+\emph{Computational explorations on semifields}, arXiv:2602.09577 (2026).
+\bibitem{KM} E.~S.~Kramer, D.~M.~Mesner,
+\emph{Intersections among Steiner systems}, J. Combin. Theory Ser. A \textbf{16} (1974),
+273--285.
+\bibitem{Pless} V.~Pless,
+\emph{On the uniqueness of the Golay codes}, J. Combin. Theory \textbf{5} (1968),
+215--228.
+\bibitem{R} H.~Randriambololona,
+\emph{Bilinear complexity of algebras and the Chudnovsky--Chudnovsky interpolation
+method}, arXiv:1107.0336.
+\bibitem{Wang} C.~Wang,
+\emph{Automated lower bounds for bilinear complexity over finite fields},
+arXiv:2603.07280 (2026).
+\end{thebibliography}
+
+\end{document}

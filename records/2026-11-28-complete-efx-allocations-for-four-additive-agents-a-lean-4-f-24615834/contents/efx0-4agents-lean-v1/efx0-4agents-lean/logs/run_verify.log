@@ -1,0 +1,78 @@
+== efx0-4agents-lean: verification ==
+[1/5] Lean build (no Mathlib)
+✔ [2/10] Built EFX4Lean.Basic (408ms)
+✔ [3/10] Built EFX4Lean.FarkasKernel (435ms)
+✔ [4/10] Built EFX4Lean.Reductions (1.7s)
+✔ [5/10] Built EFX4Lean.CompleteM6 (1.0s)
+✔ [6/10] Built EFX4Lean.CompleteM7 (4.6s)
+✔ [7/10] Built EFX4Lean.ChambersData (12s)
+✔ [8/10] Built EFX4Lean.ChambersCheck (40s)
+✔ [9/10] Built EFX4Lean (286ms)
+Build completed successfully (10 jobs).
+[2/5] Lean axiom audit (expect: 46/46 theorems audited | bad=false)
+=== X-76 EFX4Lean Recursive Axiom & Trust-Base Audit (Lean 4.34.1) ===
+  [OK] EFX4Lean.efxPlus_strictly_weaker_than_efx0 -> axioms: [Classical.choice, Quot.sound, propext]
+  [OK] EFX4Lean.perturbedVal_pos -> axioms: [Quot.sound, propext]
+  [OK] EFX4Lean.perturbedVal_nondegenerate -> axioms: [Classical.choice, Quot.sound, propext]
+  [OK] EFX4Lean.isEFX0_of_perturbed -> axioms: [Classical.choice, Quot.sound, propext]
+  [OK] EFX4Lean.forall_exists_efx0_iff_forall_exists_efxPlus -> axioms: [Classical.choice, Quot.sound, propext]
+  [OK] EFX4Lean.isEFX0_scaleRows_iff -> axioms: [Classical.choice, Quot.sound, propext]
+  [OK] EFX4Lean.exists_efx0_of_le_goods -> axioms: [Classical.choice, Quot.sound, propext]
+  [OK] EFX4Lean.isEFX0_of_replaceZeroRows -> axioms: [Quot.sound, propext]
+  [OK] EFX4Lean.isEFX0_relabelAgents -> axioms: [Classical.choice, Quot.sound, propext]
+  [OK] EFX4Lean.exists_efx0_m_le_n_plus_1 -> axioms: [Classical.choice, Quot.sound, propext]
+  [OK] EFX4Lean.four_distinct_favorites_efx0_m9 -> axioms: [Classical.choice, Quot.sound, propext]
+  [OK] EFX4Lean.four_distinct_favorites_efx0_le_9 -> axioms: [Classical.choice, Quot.sound, propext]
+  [OK] EFX4Lean.farkas_empty_sound -> axioms: [Quot.sound, propext]
+  [OK] EFX4Lean.allocWitness_sound -> axioms: [Classical.choice, Quot.sound, propext]
+  [OK] EFX4Lean.checkConeProof_split_stitch -> axioms: [propext]
+  [OK] EFX4Lean.exists_efx0_of_coneProof -> axioms: [Classical.choice, Quot.sound, propext]
+  [OK] EFX4Lean.m5_diag_discordant_chamber_kernel_ok -> axioms: []
+  [OK] EFX4Lean.m6_diag_full_order_kernel_ok -> axioms: []
+  [OK] EFX4Lean.m6_diag_discordant_tail_kernel_ok -> axioms: []
+  [OK] EFX4Lean.m7_diag_discordant_plateau_kernel_ok -> axioms: []
+  [OK] EFX4Lean.m7_champion_3mega_dust_kernel_ok -> axioms: []
+  [OK] EFX4Lean.m8_diag_heavy_top_vA_kernel_ok -> axioms: []
+  [OK] EFX4Lean.m8_diag_plateau_vB_kernel_ok -> axioms: []
+  [OK] EFX4Lean.m8_champion_3mega_dust_kernel_ok -> axioms: []
+  [OK] EFX4Lean.m9_diag_heavy_top_vA_kernel_ok -> axioms: []
+  [OK] EFX4Lean.m9_diag_plateau_vB_kernel_ok -> axioms: []
+  [OK] EFX4Lean.m9_champion_3mega_dust_kernel_ok -> axioms: []
+  [OK] EFX4Lean.m10_diag_heavy_top_vA_kernel_ok -> axioms: []
+  [OK] EFX4Lean.m10_diag_plateau_vB_kernel_ok -> axioms: []
+  [OK] EFX4Lean.m10_champion_3mega_dust_kernel_ok -> axioms: []
+  [OK] EFX4Lean.m10_diag_discordant_plateau_kernel_ok -> axioms: []
+  [OK] EFX4Lean.m10_champion_3mega_dust_exists_efx0 -> axioms: [Classical.choice, Quot.sound, propext]
+  [OK] EFX4Lean.tamper1_zero_strict_rejected -> axioms: []
+  [OK] EFX4Lean.tamper2_bad_farkas_rejected -> axioms: []
+  [OK] EFX4Lean.tamper3_bad_alloc_rejected -> axioms: []
+  [OK] EFX4Lean.tamper4_bad_split_rejected -> axioms: []
+  [OK] EFX4Lean.tamper5_missing_witness_rejected -> axioms: []
+  [OK] EFX4Lean.checkAllEndomaps4_ok -> axioms: []
+  [OK] EFX4Lean.exists_complete_efx0_4agents_m_le_6 -> axioms: [Classical.choice, Quot.sound, propext]
+  [OK] EFX4Lean.checkClassifyTwoChampAll_ok -> axioms: []
+  [OK] EFX4Lean.checkPatchedCycleHitsJ_ok -> axioms: []
+  [OK] EFX4Lean.exists_complete_efx0_4agents_m7 -> axioms: [Classical.choice, Quot.sound, propext]
+  [OK] EFX4Lean.exists_complete_efx0_4agents_m_le_7 -> axioms: [Classical.choice, Quot.sound, propext]
+  [OK] EFX4Lean.clearRatVal_mul_den -> axioms: [propext]
+  [OK] EFX4Lean.exists_complete_efx0_4agents_rat_m_le_7 -> axioms: [Classical.choice, Quot.sound, propext]
+  [OK] EFX4Lean.extremalPos4x10_four_survivors_kernel_ok -> axioms: []
+=== SUMMARY: 46/46 theorems audited | bad=false ===
+[3/5] Certificate verifier V1 (Python, integers and fractions)
+[V1 PASS] x76_efx_certs.json verified (pure Python int + Fraction, 0 decimals): census m=5..10 (m9=36152, m10=64344 cubes), 4 diagonal exhibits, 8 extremal survivor witnesses (m=5..10 floor=4), 15 Farkas chambers (639 splits, 297 witnesses, 357 Farkas leaves); tampers: 8/8 adversarial tampers rejected.
+[4/5] Certificate verifier V2 (C++20 port of V1)
+[V2 PASS] x76_efx_certs.json verified (C++20 __int128, 0 decimals): census m=5..10 (m9=36152, m10=64344 cubes), 4 diagonal exhibits, 8 extremal survivor witnesses (m=5..10 floor=4), 15 Farkas chambers (639 splits, 297 witnesses, 357 Farkas leaves); tampers: 8/8 adversarial tampers rejected.
+[5/5] Independent brute-force EFX_0 counter
+n=4 m=4: EFX_0 allocations = 24 of 256 (file says 24; listed survivors present: True) OK
+n=4 m=5: EFX_0 allocations = 4 of 1024 (file says 4; listed survivors present: True) OK
+n=4 m=6: EFX_0 allocations = 4 of 4096 (file says 4; listed survivors present: True) OK
+n=4 m=7: EFX_0 allocations = 4 of 16384 (file says 4; listed survivors present: True) OK
+n=4 m=8: EFX_0 allocations = 4 of 65536 (file says 4; listed survivors present: True) OK
+n=4 m=9: EFX_0 allocations = 4 of 262144 (file says 4; listed survivors present: True) OK
+n=4 m=10: EFX_0 allocations = 4 of 1048576 (file says 4; listed survivors present: True) OK
+n=4 m=10: EFX_0 allocations = 4 of 1048576 (file says 4; listed survivors present: True) OK
+COUNT PASS
+== ALL CHECKS PASSED ==
+real 72.16
+user 86.32
+sys 3.80

@@ -1,0 +1,71 @@
+$ PY=python3 bash verify/reproduce.sh
+=== 1. Fresh C99 build of certify_bolza_core.c (zero-float, no -lm) ===
+=== 2. Static zero-float & zero-libm checks ===
+Zero-float source scan: OK (0 matches across entire certify_bolza_core.c)
+Zero-libm symbol scan: OK (0 math library symbols)
+=== 3. Full Verification + Independent mpmath.iv Cross-Check + 9 Targeted Mutation Tests ===
+=== THEOREM 1: Exact Symbolic Algebra, Systole & Identities (SymPy) ===
+  [1A] Exact Z[sqrt(2)]-quaternion order, Gamma <| Delta*(2,3,8), vertex relation = +I, torsion-free & systole: PASSED
+  [1B] Exact Coxeter reps, rho(Gamma)=I, J^2=iota, Schur dim==1, character orthogonality: PASSED
+  [1C] Exact O_h invariance of c_1 and E_g Clebsch-Gordan tensors: PASSED
+  [1D] Exact Ahlfors curvature identity K(tilde g_t) = -1/(1 - t^2|mu|^2): PASSED
+  [1E] Exact Bochner spectral gap identity L_2 L_2^* - L_1^* L_1 = 1/2: PASSED
+  [1F] Exact 2-monomial polynomial Laplacian residual identity: PASSED (6.09s)
+
+[Cross-Check] Independent Python mpmath.iv Jet2/Jet3 check matched C99 10/10 integrals + Fm_raw (11.88s)!
+
+=== THEOREM 2: Quasimodes & Zero-Enumeration Heat-Kernel Completeness (C99 i128 + mpmath.iv) ===
+  [C99 Zero-Float Core (44.17s): N_pou=80, L_+=14822 boxes, N_quad=48x48]
+    max tau(T,0) <= 0.1657284 < 0.17, min tau(T,other) >= 0.295567 > 0.23
+    ||grad chi1||+||grad chi2|| <= 19.8903, ||Delta chi1||+||Delta chi2|| <= 632.021
+    T1u:   ||D||_inf <= 8.33e-9, ||grad D||_inf <= 6.2217e-6
+    rho4D: ||D||_inf <= 1.0537e-8, ||grad D||_inf <= 8.149e-6
+    Eg:    ||D||_inf <= 4.0467e-8, ||grad D||_inf <= 3.651e-5
+    Q_-:   ||mu_ov||_inf <= 1.2905e-8
+  [Quasimodes] eps1 <= 0.001319, eps2 <= 0.0028223, eps3 <= 0.0044584
+  [Heat Trace t=0.35] tr <= 2.6318136, known(1+3+4+2) >= 2.5071932, lam_other > 5.94995 >> lam2!
+  [THEOREM 2 PASSED] Exact m1 = 3 (T1u), lam1 in [3.83756822, 3.8402063], m2 = 4 (lam2 in [5.3507791, 5.3564236]), Delta0_phi <= 0.0012339, Delta1_phi <= 0.0020515
+
+=== THEOREM 3: Certified L^infty Holomorphic Quadratic Differentials Q_- & Q_+ ===
+  ||L_2 q_hat||_{K^1} <= 4.5495e-7, ||q_hat - q^-||_{K^2} <= 6.434e-7
+  [THEOREM 3 PASSED] ||mu_exact - mu_poly||_inf <= 4.509e-5, ||mu_exact||_inf <= 0.53434
+
+=== THEOREM 4: Certified First-Order Conical Splitting c_1^AB != 0 ===
+  c1_poly in [2.00054152, 2.00106269], err_c1 <= 0.0089378
+  [THEOREM 4 PASSED] CERTIFIED c_1^AB in [1.99160371, 2.01000049] > 1.9 > 0!
+
+=== THEOREM 5: Certified 2nd-Order Parabolic Trace Negativity (alpha + beta/3)^AB < 0 ===
+  T1_upper                 <= 0.59481482 (err <= 0.0019)
+  T2_const_upper           <= 0.0058592296
+  u2_zero_PDE_max_bound    <= 0.060014071 (||F_m - 1/(4pi)||_inf <= 0.0156278)
+  beta0_lower              >= 9.5801459 (err <= 0.02138)
+  A_Eg_upper               <= 1.4712721 (err <= 0.0002162)
+  Q_Eg(gamma=0.725755)     <= -0.77012637
+  [THEOREM 5 PASSED] CERTIFIED (alpha + beta/3)^AB <= -0.10943825 < -0.10 < 0!!
+
+==========================================================================
+THEOREM 6 (MAIN THEOREM — ALL ASSERTIONS PASSED in 63.29s):
+  The Bolza surface X_0 is a STRICT LOCAL MAXIMUM of lambda_1 in T_2!
+  * Exact multiplicity m_1(X_0) = 3 (E_{lambda_1} ~= T_{1u}), m_2(X_0) = 4
+  * lambda_1(X_0) in [3.83756822, 3.8402063]
+  * First-order conical splitting: c_1^AB in [1.99160371, 2.01000049] > 0
+  * Second-order parabolic trace:  (alpha + beta/3)^AB <= -0.10943825 < 0
+==========================================================================
+
+=== RUNNING 9 ADVERSARIAL MUTATION TESTS (EACH HITTING ITS TARGET THEOREM) ===
+  [PASS] corrupt_D8_mode    (Injected non-D8 mode m=1 in T1u.m3) -> CAUGHT: D8 congruence failed: T1u.m3_list must be 0 mod 8!
+  [PASS] corrupt_lam1       (Corrupted lambda_1 = 3.85) -> CAUGHT: T1u quasimode residual too large: 1.74651
+  [PASS] corrupt_lam2       (Corrupted lambda_2 = 5.37) -> CAUGHT: rho4D quasimode residual too large: 2.04348
+  [PASS] corrupt_T1u_coeff  (Corrupted T1u polynomial coefficient) -> CAUGHT: T1u quasimode residual too large: 18.508
+  [PASS] corrupt_Eg_coeff   (Corrupted E_g polynomial coefficient) -> CAUGHT: Glued norm lower bound nonpositive!
+  [PASS] corrupt_Q_coeff    (Corrupted Q_- polynomial coefficient) -> CAUGHT: Holomorphic Q_- L^inf error too large: 1.46961
+  [PASS] weaken_systole     (Weakened systole r_inj = 1.0) -> CAUGHT: Heat trace failed to isolate lam1, lam2: -2.91285 <= 5.35642
+  [PASS] zero_c1            (Zeroed c_1 integral) -> CAUGHT: THEOREM 4 FAILED: c1_exact in [-0.00893781, 0.00893781] not > 1.9!
+  [PASS] bad_gamma          (Zero E_g trial parameter gamma = 0) -> CAUGHT: THEOREM 5 FAILED: (alpha + beta/3)^AB upper bound = 0.6606881 not < -0.05!
+ALL 9/9 TARGETED MUTATION TESTS PASSED!
+=== 4. SHA-256 Checksums ===
+0177cfe9e1364fc3967950f30ed48e76443d1071e5b6b6e7a44fdd0d1a148901  certify_bolza_core.c
+0f346f2c79f62d2cc114acf1a9d55f1864c4a45a73d1e7dd094012785ef32d14  verify_bolza_local_max.py
+d8b8d088f9abcf2cabe7368fc8aa558771499d4e8f7aa1c24e9b5d01964cd19d  generate_certificates.py
+a9434fe8cb28cde6ebe6fb232390c7080e2eff87d54d3cb7e3405fc22115e2f8  ../data/bolza_certificates.json
+2b567f055dd42c7f6e323ed09ae99bbdcb3d6366f70513ea85dd97dc6baade44  reproduce.sh

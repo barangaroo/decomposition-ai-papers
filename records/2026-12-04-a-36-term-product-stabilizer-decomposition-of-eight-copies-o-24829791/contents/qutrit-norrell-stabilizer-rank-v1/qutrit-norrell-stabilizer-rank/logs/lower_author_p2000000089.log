@@ -1,0 +1,34 @@
+=== [0] Split Prime Field F_2000000089 Certification ===
+  P=2000000089 prime, P>256, 18|(P-1), Z9=1604592661, W1=1773051944, W2=226948144, sqrt(3)=883965881 [Barrett 1M OK]
+
+=== [1] Exact m=1 (|S_1|=12) and m=2 (|S_2|=360) Stabilizer Certification & Lower Bounds ===
+  Certified ALL 12 states of S_1 and ALL 360 states of S_2: pairwise projectively distinct + explicit commuting Pauli generators.
+  m=1 PROVED: chi(|S>)>=2, chi(|N>)>=2, chi(|H_3>)>=2, chi(|T_3>)>=3.
+  m=2 PROVED: |S>^2 rank-2 HIT (count=12); chi(|N>^2)>=3, chi(|H_3>^2)>=3, chi(|T_3>^2)>=3.
+
+=== [2] Exact m=3 (|S_3|=30,240) Stabilizer Certification ===
+  Certified ALL 30,240 / 30,240 states of S_3: exact pairwise projectively distinct + 3 commuting Pauli stabilizers each!
+
+=== [3] Exact m=3 ZERO-SYMMETRY Exhaustive Rank-<=3 Proofs (ALL C(30240,3) = 4.61e12 Triples) ===
+  [RANK<=3 ZERO-SYM POS_CTRL_R3  mod 2000000089] HIT count=1 r2=0 first=(10,500,20000)  (0.01s)
+  [RANK<=3 ZERO-SYM |S>^3        mod 2000000089] 0 hits across all C(30240,3)=4.61e12 triples -> PROVED chi >= 4  (0.69s)
+  [RANK<=3 ZERO-SYM |N>^3        mod 2000000089] 0 hits across all C(30240,3)=4.61e12 triples -> PROVED chi >= 4  (0.70s)
+  [RANK<=3 ZERO-SYM |H_3>^3      mod 2000000089] 0 hits across all C(30240,3)=4.61e12 triples -> PROVED chi >= 4  (0.71s)
+  [RANK<=3 ZERO-SYM |T_3>^3      mod 2000000089] 0 hits across all C(30240,3)=4.61e12 triples -> PROVED chi >= 4  (0.75s)
+
+=== [4] Exact m=3 Exhaustive Rank-<=4 Proof for |T_3>^3 (ALL C(30240,4) = 3.48e16 Quadruples) ===
+  Verified |Aut(|T_3>^3)| = 324, 173 orbits, 1454204 lossless reduced (i, j) pairs.
+  Symmetry coverage self-test (50,000 random quads): 50,000 / 50,000 covered.
+  [RANK<=4 POS_CTRL_1 |N>^3       mod 2000000089] HIT count=1 r3=0 first=(10557,96,1778,23476)  (0.00s)
+  [RANK<=4 POS_CTRL_2 SYNTH_R4    mod 2000000089] HIT count=1 r3=0 first=(8775,15763,15742,15670)  (0.00s)
+    [|T_3>^3 EXHAUSTIVE] 262144 / 1454204 (18.0%)  elapsed=8.4s  hits=0  fcol=19854350
+    [|T_3>^3 EXHAUSTIVE] 524288 / 1454204 (36.1%)  elapsed=15.1s  hits=0  fcol=39476610
+    [|T_3>^3 EXHAUSTIVE] 786432 / 1454204 (54.1%)  elapsed=23.3s  hits=0  fcol=54557584
+    [|T_3>^3 EXHAUSTIVE] 1048576 / 1454204 (72.1%)  elapsed=29.9s  hits=0  fcol=61160369
+    [|T_3>^3 EXHAUSTIVE] 1310720 / 1454204 (90.1%)  elapsed=34.5s  hits=0  fcol=64703915
+  [RANK<=4 |T_3>^3 EXHAUSTIVE     mod 2000000089] 0 hits across 1454204 reduced pairs (all 3.48e16 quads) -> PROVED chi >= 5  (35.73s, fcol=65601410)
+
+ALL EXACT ZERO-FLOAT LOWER-BOUND PROOFS COMPLETED mod 2000000089 in 42.49s.
+real 42.50
+user 261.08
+sys 1.32

@@ -1,0 +1,34 @@
+# Branch B run, 2026-12-03, from a fresh unzip of the archive (verify/ files identical to the published ones, see SHA256SUMS_verify.txt)
+# Apple M5 Max (18 cores), macOS, Apple clang 21.0.0
+# Command: clang -O3 -Wall -Wextra -Werror -pthread certify_branch_b.c -o certify_branch_b && /usr/bin/time -p ./certify_branch_b 16 branch_b_witnesses.txt
+# Note: the program's messages say 'replay'; the outer tree is replayed from the file, the inner 6D leaves are searched again by the program.
+
+Self-verified exact Branch B constants (Zero-Float Replay Verifier, 8-ball, d=x-q, scale 10^9):
+  delta_0 = 2*arcsin(105/233), 208^2+105^2=233^2, 24^2+7^2=25^2, R_T = 233/208 in [1120192307, 1120192308]
+  z_max   = sqrt(118767)/208 in [1656855212, 1656855213]
+Parsed & validated exact binary-split tree branch_b_witnesses.txt: 2725 leaves (exact u128 3D volume match)
+Replaying all 2725 leaves with exact zero-float 6D verifier (16 threads)...
+  replay progress: 500 / 2725 certificate leaves verified
+  replay progress: 1000 / 2725 certificate leaves verified
+  replay progress: 1500 / 2725 certificate leaves verified
+  replay progress: 2000 / 2725 certificate leaves verified
+  replay progress: 2500 / 2725 certificate leaves verified
+  replay progress: 2725 / 2725 certificate leaves verified
+
+=== BRANCH B (ZERO-FLOAT REPLAY VERIFICATION) CERTIFICATION SUMMARY ===
+  Outer body boxes infeasible:   29
+  Outer body boxes certified:    2696 (105 exact reg-tet, 2591 general 4-dir; each with exact inner 6D vol!)
+  Outer FAILURES:                0
+  Inner 6D infeasible killed:    44093231
+  Inner 6D Type 1 (CS ext):      54154105
+  Inner 6D Type 2 (simplex):     45
+  Max outer depth / inner depth: 23 / 58
+  Total outer 3D vol:            816782400000000000000000000
+  Certified outer 3D vol:        816782400000000000000000000
+  Outer 3D Volume conserved:     EXACT TRUE
+  Elapsed:                       367.348 s
+BRANCH B STATUS: VERIFIED PASS (ZERO FLOAT TRUST, ZERO TRIG, EXACT U128+U256 VOL)
+real 367.98
+user 5690.13
+sys 23.48
+EXIT 0

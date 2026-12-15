@@ -1,0 +1,50 @@
+Standalone decoder_scmio.py audited: raw=3152 B (<=4096), canon=3150 B, ast_passed=True, sha256=23029b2d007f8446
+
+=== [H-Morph-1 / Test 1] Exact Nyquist, Spectral-Invariance & Quadrature Scaling Verification (float64) ===
+  H=  8 (ALIAS): gram_err=1.41e+00 | sv_err=8.63e-01
+  H= 12 (ALIAS): gram_err=1.00e+00 | sv_err=5.41e-01
+  H= 16 (ALIAS): gram_err=1.00e+00 | sv_err=1.87e-01
+  H= 17 (EXACT): gram_err=1.89e-15 | sv_err=4.44e-16
+  H= 24 (EXACT): gram_err=9.70e-16 | sv_err=6.66e-16
+  H= 32 (EXACT): gram_err=6.80e-16 | sv_err=1.78e-15
+  H= 64 (EXACT): gram_err=5.13e-16 | sv_err=8.88e-16
+  H=128 (EXACT): gram_err=6.66e-16 | sv_err=8.88e-16
+  H=256 (EXACT): gram_err=1.33e-15 | sv_err=4.44e-16
+  H=512 (EXACT): gram_err=6.66e-16 | sv_err=1.11e-15
+  periodic_poly2_exact       | H=16:2.11e-01 H=32:1.76e-15 H=64:1.50e-15 H=128:1.61e-15 H=512:1.98e-15 | loglog_slope=nan | gamma=nan
+  periodic_tanh_exp          | H=16:2.16e-01 H=32:4.33e-02 H=64:6.61e-03 H=128:3.29e-04 H=512:1.99e-09 | loglog_slope=-5.96 | gamma=0.062
+  periodic_gelu_exp          | H=16:1.15e-01 H=32:1.47e-02 H=64:1.35e-03 H=128:7.08e-05 H=512:1.77e-15 | loglog_slope=-6.41 | gamma=0.071
+  periodic_relu_algH2        | H=16:1.02e-01 H=32:1.61e-02 H=64:3.87e-03 H=128:1.00e-03 H=512:6.01e-05 | loglog_slope=-2.01 | gamma=0.048
+  gauss_leg_tanh_exp         | H=16:1.82e-01 H=32:3.77e-02 H=64:6.23e-03 H=128:6.61e-04 H=512:4.04e-07 | loglog_slope=-4.01 | gamma=0.056
+  uniform_leg_tanh_bdryH2    | H=16:3.26e-01 H=32:2.07e-01 H=64:3.58e-02 H=128:1.06e-02 H=512:4.68e-04 | loglog_slope=-2.15 | gamma=0.038
+
+=== [H-Morph-1 / Test 2] Multiscale Function Approximation (Train H=32, Unfold 16->512) ===
+  SCMIO_Zone3_Strict_B5_GELU   ( 1528b) | relL2: H16:0.2607 H31:0.2059 H32:0.2032 H47:0.2035 H64:0.2037 H127:0.2037 H512:0.2037 | drift: H31:2.66e-02 H32:2.41e-02 H64:1.02e-03 H127:2.00e-06
+  SCMIO_Zone3_Strict_B6_GELU   ( 1904b) | relL2: H16:0.4932 H31:0.1912 H32:0.1387 H47:0.1717 H64:0.1699 H127:0.1717 H512:0.1716 | drift: H31:6.56e-02 H32:7.29e-02 H64:7.14e-03 H127:1.88e-04
+  SCMIO_Zone3_Strict_B6_ReLU   ( 1904b) | relL2: H16:0.3988 H31:0.1550 H32:0.1318 H47:0.1458 H64:0.1434 H127:0.1425 H512:0.1427 | drift: H31:6.42e-02 H32:6.26e-02 H64:1.44e-02 H127:3.40e-03
+  SCMIO_Zone2_Mid_B10_GELU     ( 3920b) | relL2: H16:2.1336 H31:0.2227 H32:0.0811 H47:0.1974 H64:0.1893 H127:0.1834 H512:0.1835 | drift: H31:1.53e-01 H32:1.70e-01 H64:2.56e-02 H127:2.41e-03
+  SCMIO_Zone1_Super_B28_GELU   (22080b) | relL2: H16:1.3889 H31:0.8014 H32:0.0536 H47:0.8362 H64:0.7061 H127:0.6771 H512:0.6784 | drift: H31:1.16e+00 H32:1.42e+00 H64:2.27e-01 H127:3.13e-02
+
+=== [H-Morph-1 / Test 3] Vision Zero-Shot Width Scaling (Train H=32 ONLY, Unfold H=16..512, 3 Seeds) ===
+  [mnist        ] SCMIO_Zone3_B6_GELU_4b     ( 26555b) | ID: H16:91.17% H31:94.31% H32:94.39% H47:94.42% H64:94.37% H127:94.40% H512:94.41% | drift: H31:3.90e-02 H32:3.69e-02 H64:8.64e-03 H127:2.31e-03
+  [mnist        ] SCMIO_Zone3_B6_ReLU_4b     ( 26229b) | ID: H16:90.47% H31:93.88% H32:94.00% H47:93.99% H64:94.01% H127:94.02% H512:94.02% | drift: H31:4.70e-02 H32:4.33e-02 H64:9.99e-03 H127:2.48e-03
+  [mnist        ] SCMIO_Zone2_B10_GELU_4b    ( 41939b) | ID: H16:53.74% H31:94.74% H32:95.60% H47:95.35% H64:95.36% H127:95.41% H512:95.40% | drift: H31:1.29e-01 H32:1.22e-01 H64:2.52e-02 H127:6.21e-03
+  [mnist        ] SCMIO_Zone1_B28_GELU_4b    (104541b) | ID: H16:12.23% H31:33.16% H32:96.28% H47:56.10% H64:64.69% H127:82.74% H512:82.77% | drift: H31:1.77e+00 H32:3.18e+00 H64:3.27e-01 H127:4.92e-02
+  [fashion_mnist] SCMIO_Zone3_B6_GELU_4b     ( 27181b) | ID: H16:78.95% H31:85.20% H32:85.46% H47:85.37% H64:85.35% H127:85.41% H512:85.41% | drift: H31:3.72e-02 H32:3.63e-02 H64:8.27e-03 H127:2.16e-03
+  [fashion_mnist] SCMIO_Zone3_B6_ReLU_4b     ( 26837b) | ID: H16:81.38% H31:85.22% H32:85.29% H47:85.28% H64:85.32% H127:85.37% H512:85.35% | drift: H31:3.53e-02 H32:3.39e-02 H64:7.56e-03 H127:1.91e-03
+  [fashion_mnist] SCMIO_Zone2_B10_GELU_4b    ( 42237b) | ID: H16:44.30% H31:85.03% H32:86.22% H47:85.68% H64:85.83% H127:85.84% H512:85.84% | drift: H31:1.10e-01 H32:9.85e-02 H64:2.11e-02 H127:5.20e-03
+  [fashion_mnist] SCMIO_Zone1_B28_GELU_4b    (108499b) | ID: H16: 9.85% H31:36.16% H32:86.73% H47:41.03% H64:47.20% H127:64.51% H512:64.44% | drift: H31:1.84e+00 H32:3.18e+00 H64:3.40e-01 H127:4.38e-02
+
+=== [H-Morph-1 / Test 4] Pendulum-Swingup Control Zero-Shot Width Scaling (Train H=32, Unfold 16..512) ===
+  SCMIO_Zone3_B5_Tanh_4b     ( 1016b) | ID: H16: -636.2 H31: -319.5 H32: -312.4 H47: -282.5 H64: -304.1 H127: -318.6 H512: -321.6
+  SCMIO_Zone1_B24_Tanh_4b    ( 9160b) | ID: H16:-1427.0 H31:-1312.3 H32: -269.6 H47: -774.1 H64:-1105.8 H127: -675.6 H512: -640.4
+
+=== [H-Morph-1 / Test 5] Doubly-Continuum 1D Burgers PDE (Joint N_grid=32..128 x H_ch=12..128) ===
+  H_ch=  8 (ALIAS): r32=0.6741 r64=0.6059 r128=0.6652 hf=2.5864
+  H_ch= 12 (EXACT): r32=0.1112 r64=0.1055 r128=0.1081 hf=0.5275
+  H_ch= 16 (EXACT): r32=0.0227 r64=0.0206 r128=0.0201 hf=0.4402
+  H_ch= 32 (EXACT): r32=0.0582 r64=0.0542 r128=0.0565 hf=0.4683
+  H_ch= 64 (EXACT): r32=0.0568 r64=0.0526 r128=0.0551 hf=0.4701
+  H_ch=128 (EXACT): r32=0.0568 r64=0.0526 r128=0.0551 hf=0.4701
+
+Saved H-Morph-1 results (78.76s, peak 1083.73 MB) -> <archive-copy>/phase2/stream3_morpho_plasticity/results/hmorph1_width_rg.json

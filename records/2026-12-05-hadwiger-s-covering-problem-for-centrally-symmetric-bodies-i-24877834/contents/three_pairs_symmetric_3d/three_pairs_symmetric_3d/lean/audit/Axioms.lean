@@ -1,0 +1,5 @@
+import LassakSolution
+#print axioms lassak_1984_origin_symmetric_3d
+#print axioms lassak_1984_centrally_symmetric_3d
+#print axioms lassak_1984_three_opposite_pairs_illumination
+#print axioms lassak_1984_two_opposite_pairs_insufficient

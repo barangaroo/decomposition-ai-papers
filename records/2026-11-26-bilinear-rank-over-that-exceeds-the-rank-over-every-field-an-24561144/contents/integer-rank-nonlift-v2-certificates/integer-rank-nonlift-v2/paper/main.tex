@@ -1,0 +1,497 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,amsmath}
+\usepackage[margin=1.0in]{geometry}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\m}{\mathfrak{m}}
+\DeclareMathOperator{\Stab}{Stab}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\spn}{span}
+
+\title[Integer rank and 2-adic non-liftability]{Bilinear rank over $\mathbb{Z}$ that exceeds the rank over every field, and 2-adic non-liftability of matrix multiplication schemes}
+\author{Aditya Reddy Pullagurla}
+\address{Independent Researcher}
+\email{aditya@outlook.com.au}
+\date{Version 2 --- \today}
+
+\begin{document}
+
+\begin{abstract}
+We show that the multiplication of $\Z[x]/(x^4+1)$ has tensor rank $9$ over $\Z$ (and over
+$\Z_2$ and $\Z/4$), although its rank is $7$ over $\Q$ and at most $8$ over every finite
+field; similarly $\Z[\sqrt[3]2]$ has rank $6$ over $\Z$ but $5$ over $\Q$ and over every
+$\F_p$, and $\Z[y]/(y^4-2)$ has rank $9$ over $\Z$ and $\Z/4$. In degree $5$, we prove that
+every monic $2$-Eisenstein quintic $g(y)\in\Z[y]$ (covering all $16$ mod-$4$ deformations
+$(\Z/4)[y]/(y^5-2f(y))$ with $f(0)=1$) satisfies $12\le R_R(R[y]/(g))\le 13$ over every
+commutative ring $R$ mapping to $\Z/4$, whereas $\Q[y]/(y^5-2)$ has rank $9$ and
+$\F_p[y]/(y^5-2)$ has rank at most $11$ for every prime $p$; the rank-$13$ integral upper
+bound follows from Montgomery's $5$-term Karatsuba-like formula. All algebra proofs are
+complete enumerations over $\F_2$ combined with an exact mod-$4$ lifting test certified by
+Farkas dual vectors; for degree $5$ we also classify all $32$ mod-$4$ deformations
+$(\Z/4)[y]/(y^5-2f(y))$ across all $1{,}707{,}520$ rank-$11$ decompositions of
+$\F_2[y]/(y^5)$. We also give a criterion, based on infinitesimal rigidity and a single dual
+vector, under which a matrix multiplication scheme over $\F_2$ does not lift to any ring in
+which $2\ne0$ locally, and a weaker version for rings of ramification index $e\le2$. It
+applies to the five known orbits of rank-$47$ schemes for $4\times4$ matrix multiplication
+over $\F_2$, and, for $e\le2$, to the $\F_2$ schemes of ranks $60$, $73$ and $89$ for the
+formats $4\times4\times5$, $4\times5\times5$ and $4\times5\times6$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+For a bilinear map $\beta$ over a commutative ring $R$, $R_R(\beta)$ is the least number of
+terms $\alpha_r(x)\beta_r(y)c_r$ needed to write $\beta(x,y)$, with $\alpha_r,\beta_r$
+linear forms and $c_r$ vectors over $R$. Any decomposition over $R$ maps to one over every
+quotient and every extension of $R$, so $R_\Z(\beta)\ge R_{\F_p}(\beta)$ for every $p$ and
+$R_\Z(\beta)\ge R_\Q(\beta)$. We give simple algebras for which $R_\Z$ is strictly larger
+than all of these.
+
+\begin{theorem}\label{thm:A}
+Let $R$ be a commutative ring with a unital map $R\to\Z/4$ (for example $\Z$, $\Z_{(2)}$,
+$\Z_2$, $\Z/2^k$ with $k\ge2$). Then
+\[
+R_R\bigl(R[x]/(x^4+1)\bigr)=9,\qquad R_R\bigl(R[y]/(y^3-2)\bigr)=6 .
+\]
+On the other hand $R_\Q(\Q[x]/(x^4+1))=7$, $R_{\F_2}(\F_2[x]/(x^4+1))=8$ and
+$R_{\F_p}(\F_p[x]/(x^4+1))\le7$ for odd $p$, while $R_{\Q}(\Q(\sqrt[3]2))=5$ and
+$R_{\F_p}(\F_p[y]/(y^3-2))\le5$ for every prime $p$.
+\end{theorem}
+
+In both cases the extra term is forced at the prime $2$, where the polynomial is
+$2$-Eisenstein up to a shift ($(x+1)^4+1\equiv x^4+2x^2+2\pmod4$, and $y^3-2$). The rank-$9$
+upper bound for $x^4+1$ is two-level Karatsuba; we found no earlier determination of the
+rank over $\Z$, only the bounds $[8,9]$ from the rank over $\F_2$ \cite{BDEZ,Cov} and
+Karatsuba.
+
+In this second version we extend the $2$-Eisenstein lower-bound method to degree $5$ (and
+record the companion small-degree Eisenstein algebras $y^n-2$ for $n=2,3,4$).
+
+\begin{theorem}\label{thm:quintic}
+Let $f(y)=\sum_{r=0}^4 f_r y^r\in\F_2[y]/(y^5)$ and set $A_f:=(\Z/4)[y]/(y^5-2f(y))$.
+\begin{enumerate}
+\item If $f_0=f(0)=1$ (all $16$ mod-$4$ $2$-Eisenstein deformations), then
+\[
+12 \le R_{\Z/4}(A_f) \le 13 .
+\]
+Consequently, for every monic $2$-Eisenstein quintic $g(y)\in\Z[y]$ (in particular
+$g(y)=y^5-2$) and every commutative ring $R$ with a unital map $R\to\Z/4$,
+\[
+12 \le R_R\bigl(R[y]/(g)\bigr) \le 13 .
+\]
+On the other hand $R_\Q(\Q[y]/(y^5-2))=9$, $R_{\F_2}(\F_2[y]/(y^5))=11$, and
+$R_{\F_p}(\F_p[y]/(y^5-2))\le10$ for every odd prime $p$.
+\item Across all $32$ deformations $A_f$, rank-$11$ liftability over $\Z/4$ depends solely
+on $(f_0,f_1)$:
+\begin{itemize}
+\item $f_0=1$ ($16$ rings): $0/15{,}434$ $H_{\mathrm{lift}}$-orbit rank-$1$ bases lift
+($R_{\Z/4}(A_f)\ge12$);
+\item $(f_0,f_1)=(0,1)$ ($8$ rings, e.g.\ $y^5-2y$): $5{,}427/15{,}434$ bases lift
+($R_{\Z/4}(A_f)=11$);
+\item $(f_0,f_1)=(0,0)$ ($8$ rings, e.g.\ $y^5$): $15{,}434/15{,}434$ bases lift
+($R_{\Z/4}(A_f)=11$).
+\end{itemize}
+\end{enumerate}
+\end{theorem}
+
+Note that the equalities $R_{\Z/4}(A_f)=11$ in part~(2) hold over $\Z/4$ only and do not
+determine $R_\Z$ for non-Eisenstein lifts such as $\Z[y]/(y^5)$. Whether $12$ or $13$ is the
+exact rank of $\Z[y]/(y^5-2)$ over $\Z/4$ or $\Z$ remains open.
+
+\begin{proposition}\label{prop:small_eisenstein}
+Let $R$ be a commutative ring with a unital map $R\to\Z/4$. Then for $n\in\{2,3,4\}$,
+\[
+R_R\bigl(R[y]/(y^2-2)\bigr)=3,\qquad
+R_R\bigl(R[y]/(y^3-2)\bigr)=6,\qquad
+R_R\bigl(R[y]/(y^4-2)\bigr)=9 .
+\]
+\end{proposition}
+
+Here $n=3$ is repeated from Theorem~\ref{thm:A} for completeness, $n=2$ lifts at its mod-$2$
+rank $3$, and $n=4$ is the $y^4-2$ counterpart of $x^4+1$. Table~\ref{tab:summary} summarizes
+the bilinear ranks of the algebras studied in this paper.
+
+\begin{table}[ht]
+\centering
+\caption{Bilinear tensor ranks of the algebras in Theorems~\ref{thm:A}, \ref{thm:quintic},
+Proposition~\ref{prop:small_eisenstein}, and Remark~\ref{rem:ss}.}\label{tab:summary}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Algebra / Tensor & $R_\Q$ & $\max_p R_{\F_p}$ & $R_{\F_2}$ & $R_{\Z/4}$ & $R_\Z$ \\
+\midrule
+$R[y]/(y^2-2)$ & $3$ & $3$ & $3$ & $3$ & $3$ \\
+$R[y]/(y^3-2)$ & $5$ & $5$ & $5$ & $6$ & $6$ \\
+$R[x]/(x^4+1)$ & $7$ & $8$ & $8$ & $9$ & $9$ \\
+$R[y]/(y^4-2)$ & $7$ & $8$ & $8$ & $9$ & $9$ \\
+$R[y]/(y^5-2)$ & $9$ & $11$ & $11$ & $[12,13]$ & $[12,13]$ \\
+$\langle2,2,2\rangle_{\mathrm{ss}}$ & $\le5$ & $6$ & $6$ & $6$ & $6$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Our second topic is the lifting of matrix multiplication schemes found over $\F_2$. Several
+record ranks are known only over $\F_2$, and for many of them it has been observed by
+computation that they do not lift to $\Z/4$ \cite{KM,KW}. We prove a stronger statement for
+whole orbits.
+
+\begin{theorem}\label{thm:B}
+Let $X_0$ be one of the five pairwise inequivalent rank-$47$ schemes for $4\times4$ matrix
+multiplication over $\F_2$ catalogued in \cite{Tomar} (they include the scheme of
+\cite{AT} and one of \cite{KM}). Let $B$ be a commutative ring and $\varphi\colon B\to k$ a
+homomorphism to a field of characteristic $2$. If $X$ is a rank-$47$ scheme over $B$ whose
+image under $\varphi$ lies in the orbit of $X_0$ under the de Groote group and the
+symmetries of the tensor, then $2=0$ in the localization $B_{\ker\varphi}$.
+\end{theorem}
+
+So no scheme in these orbits lifts to $\Z/4$, to any discrete valuation ring of mixed
+characteristic $(0,2)$ of any ramification index, or to $\mathcal O_{\overline{\Q}_2}$;
+and no rank-$47$ scheme over a domain of characteristic $0$ reduces into these orbits at a
+prime over $2$.
+
+\begin{theorem}\label{thm:C}
+Let $X_0$ be one of the $\F_2$ schemes $4\times4\times5$ of rank $60$ \cite{KM},
+$4\times5\times5$ of rank $73$ \cite{AIH}, or one of the two inequivalent
+$4\times5\times6$ schemes of rank $89$ \cite{KW}. Let $\mathcal O$ be a discrete valuation
+ring with uniformizer $\pi$, residue field of characteristic $2$ and ramification index
+$e\in\{1,2\}$. Then no scheme over $\mathcal O/(\pi^{e+1})$ reduces into the orbit of
+$X_0$.
+\end{theorem}
+
+For $e=1$ and the schemes of \cite{KM,KW} this was observed by computation; the case $e=2$
+(for instance $\Z_2[i]$, $\Z_2[\sqrt{\pm2}]$) is new.
+
+\section{Lifting from $\F_2$ to $\Z/4$}
+
+Fix a tensor $T$ with integer entries and a rank $n$. Write a decomposition as a point $X$
+of affine space, and let $F(X)=\sum_r a_r\otimes b_r\otimes c_r-T$, a polynomial map with
+integer coefficients. Let $X_0$ have entries in $\{0,1\}$ with $F(X_0)\equiv0\pmod2$, write
+$F(X_0)=2s$, and let $J$ be the Jacobian of $F$ at $X_0$.
+
+\begin{lemma}\label{lem:lift}
+There is a decomposition over $\Z/4$ reducing to $X_0$ modulo $2$ if and only if
+$s\bmod2$ lies in the column space of $J$ over $\F_2$, equivalently if and only if there is
+no Farkas dual vector $w\in\F_2^N$ satisfying $w^TJ\equiv0$ and $w^Ts\equiv1\pmod2$.
+\end{lemma}
+
+\begin{proof}
+Every such lift is $X_0+2X_1$, and $F(X_0+2X_1)\equiv 2(s+JX_1)\pmod4$. The dual
+characterization is the Fredholm alternative over $\F_2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A}]
+The upper bounds are explicit integer decompositions (rank $9$ with coefficients in
+$\{-1,0,1\}$, rank $6$ with coefficients in $\{-2,\dots,2\}$). For the lower bounds it
+suffices to take $R=\Z/4$. A decomposition of rank $r$ over $\Z/4$ reduces to one over
+$\F_2$ of $\F_2[x]/(x^4+1)=\F_2[x]/((x+1)^4)$, resp.\ $\F_2[y]/(y^3)$. We enumerated, by an
+exhaustive search over sets of linearly independent rank-one matrices whose span contains
+the slices of the tensor, all decompositions over $\F_2$: there are none of rank $7$
+(resp.\ $4$), and exactly $9248$ of rank $8$ (resp.\ $40$ of rank $5$), lying in $1440$
+(resp.\ $12$) subspaces. Since the rank over $\F_2$ is $8$ (resp.\ $5$), a decomposition of
+that rank over $\Z/4$ reduces to one of these. By Lemma~\ref{lem:lift}, none of the $9248$
+lifts to $(\Z/4)[x]/(x^4+1)$, while all of them lift to $(\Z/4)[x]/(x^4-1)$; none of the $40$
+lifts to $(\Z/4)[y]/(y^3-2)$, while all lift to $(\Z/4)[y]/(y^3)$. (The count $1440$ agrees
+with Covanov's table \cite{Cov}.)
+
+Over $\Q$ (and any field with at least $2n-2$ elements) the algebra $F[x]/(f)$ with
+$\deg f=n$ has rank at most $2n-1$, and $2n-1$ for a field \cite{Win}, giving $7$ and $5$.
+Over $\F_3$ and $\F_5$, $x^4+1$ factors into two quadratics, so the rank is at most $3+3=6$.
+Over $\F_3$, $y^3-2=(y+1)^3$ and we exhibit a rank-$5$ decomposition; over $\F_p$ with
+$p\ge5$ interpolation at $0,\pm1,\dots$ and $\infty$ gives $5$.
+\end{proof}
+
+\section{Quintic $2$-Eisenstein algebras and the mod-$4$ dichotomy}\label{sec:quintic}
+
+We now prove Theorem~\ref{thm:quintic} and Proposition~\ref{prop:small_eisenstein}. Let
+$T_n/\F_2$ denote the multiplication tensor of $A_{2,n}:=\F_2[y]/(y^n)$ in the monomial basis
+$\{1,y,\dots,y^{n-1}\}$, with slices $M^{(2)}_m$ ($0\le m<n$) given by
+$(M^{(2)}_m)_{i,j}=\mathbf{1}_{i+j=m}$.
+
+\subsection{Mod-$4$ tensors and reduction to rank-$1$ bases}
+For $f(y)=\sum_{r=0}^4 f_r y^r\in\F_2[y]/(y^5)$, in the free $\Z/4$-basis
+$\{1,y,y^2,y^3,y^4\}$ of $A_f=(\Z/4)[y]/(y^5-2f(y))$ we have $y^iy^j=y^{i+j}$ for $i+j<5$,
+and for $i+j\ge5$ with $s=i+j-5\in\{0,1,2,3\}$,
+\[
+y^iy^j \equiv 2 y^s f(y) \equiv 2\sum_{\substack{0\le r\le 4\\ s+r<5}} f_r y^{s+r} \pmod{4,\; y^5-2f(y)},
+\]
+because any term with $s+r\ge5$ wraps a second time and acquires a factor of $4$. Thus the
+structure tensor $T^{(4,f)}\in(\Z/4)^{5\times5\times5}$ takes the form
+\[
+T^{(4,f)}_{i,j,m} = \mathbf{1}_{i+j=m} + 2\,\Delta^{(f)}_{i,j,m} \pmod 4,
+\qquad
+\Delta^{(f)}_{i,j,m} = \sum_{r=0}^4 f_r\,\Delta^{(r)}_{i,j,m}\pmod 2,
+\]
+where $\Delta^{(r)}_{i,j,m}:=\mathbf{1}_{i+j\ge5\text{ and }(i+j-5)+r=m}$. Any monic
+$2$-Eisenstein quintic $g(y)\in\Z[y]$ satisfies $g(y)\equiv y^5-2f(y)\pmod4$ with $f_0=1$, so
+base change $R\to\Z/4$ reduces its lower bound to $A_f$.
+
+Suppose $A_f$ admits a rank-$11$ bilinear decomposition over $\Z/4$ with factors
+$U',V',W'\in(\Z/4)^{5\times 11}$ (allowing arbitrary entries in $\Z/4$, including columns
+vanishing modulo $2$). Reducing modulo $2$ gives a decomposition
+$\sum_{k=1}^{11} u_k\otimes v_k\otimes w_k$ of $T_5/\F_2$. Since $R_{\F_2}(T_5/\F_2)=11$
+\cite{CO,Cov} (re-verified below via $|S_{10}(T_5/\F_2)|=0$), no factor $u_k,v_k,w_k$ can
+vanish modulo $2$, and the $11$ rank-$1$ matrices $N_k=u_kv_k^T\in M_5(\F_2)$ must be
+linearly independent over $\F_2$ (otherwise their span would have dimension $d\le10$ and
+could be extended by $10-d$ standard rank-$1$ matrices to a subspace in $S_{10}(T_5/\F_2)$).
+Because $|\F_2^\times|=1$, each $N_k$ determines $(u_k,v_k)$ uniquely, and the basis
+$B=\{N_1,\dots,N_{11}\}$ of $V:=\spn(B)\in S_{11}(T_5/\F_2)$ determines $W\in\F_2^{5\times11}$
+uniquely from $M^{(2)}_m=\sum_k W_{m,k}N_k$. Hence unordered rank-$11$ decompositions of
+$T_5/\F_2$ are in exact bijection with pairs $(V,B)$ where $V\in S_{11}(T_5/\F_2)$ and $B$
+is an $11$-element rank-$1$ basis of $V$. Note that a single $V$ may contain up to $17$
+rank-$1$ matrices and up to $512$ distinct rank-$1$ bases; all of them must be tested.
+
+\subsection{Classification of $S_{10}$ and $S_{11}$, symmetries, and Covanov's Table~6}
+We implement Covanov's covering-sets algorithm \cite[Algorithms~4, 6, 7]{Cov} directly in
+$M_5(\F_2)$ modulo $G_{5,5}=(\mathrm{GL}_5(\F_2)\times\mathrm{GL}_5(\F_2))\rtimes\langle\tau\rangle$
+(in both C++20 and pure Python~3 stdlib, matching on every count and subspace set):
+\begin{itemize}
+\item Enumerating rank-$1$-spanned subspaces $S_{5,5,d}/G_{5,5}$ for $d=1,\dots,7$ gives
+$1, 2, 6, 19, 80, 481,$ and $4{,}825$ classes respectively. Applying Algorithm~6 to all
+$4{,}825$ classes of $S_{5,5,7}/G_{5,5}$ checks $772$ nilpotent index-$5$ pairs and finds
+$|S_{10}(T_5/\F_2)|=0$, confirming $R_{\F_2}(T_5/\F_2)\ge11$.
+\item Extending the $4{,}120$ parents of $S_{5,5,7}/G_{5,5}$ containing a matrix of rank
+$\ge4$ to rank-$5$-containing $8$-spaces gives $35{,}107$ classes in
+$S_{5,5,8}^{\mathrm{rk5}}/G_{5,5}$. Algorithm~6 inspects $353{,}141$ nilpotent pairs and
+expands under the full stabilizer $\Stab_{\mathrm{tr}}(T_5/\F_2)$ to exactly $146{,}944$
+distinct subspaces in $S_{11}(T_5/\F_2)$, matching \cite[Table~6]{Cov} identically.
+\end{itemize}
+
+By \cite[Theorem~15(4)]{Cov}, the $\F_2$-stabilizer of $T_n/\F_2$ inside
+$\mathrm{GL}_n(\F_2)^2$ is $(A_{2,n}^\times\times A_{2,n}^\times)\rtimes\Aut_{\mathrm{alg}}(A_{2,n})$
+of order $2^{3n-4}$ ($2{,}048$ for $n=5$, or $4{,}096$ with transposition $\tau$). On
+$S_{11}(T_5/\F_2)$ this full group has $212$ orbits ($128$ with $\tau$). By contrast, an
+algebra automorphism $\bar\psi(y)=y+\sum_{k=2}^4 c_k y^k\in\Aut_{\mathrm{alg}}(A_{2,5})$
+lifts to $(\Z/4)[y]/(y^5-2)$ iff a lift $z=2h_0+y(1+c_2y+c_3y^2+c_4y^3+2h_+)$ satisfies
+$z^5\equiv 2\pmod{4,y^5-2}$; expanding gives
+$z^5\equiv 2(1+c_2y+c_3y^2+c_4y^3+(c_2+h_0)y^4)$, forcing $c_2=c_3=c_4=h_0=0$. Thus only the
+identity algebra automorphism ($1/8$) lifts modulo $4$, whereas every unit multiplication
+and transposition lifts to every $A_f$. Mod-$4$ liftability is therefore invariant under the
+index-$8$ subgroup $H_{\mathrm{lift}}=(A_{2,5}^\times\times A_{2,5}^\times)\rtimes\langle\tau\rangle$
+of order $512$, which partitions $S_{11}(T_5/\F_2)$ into $658$ orbits ($1{,}144$ without
+$\tau$).
+
+\begin{remark}[Reconciliation of \protect{\cite[Table~6]{Cov}}]
+While $|\Stab(T_n/\F_2)|=2^{3n-4}$ gives $16$ orbits on $S_8(T_4/\F_2)$ ($11$ with $\tau$)
+and $212$ on $S_{11}(T_5/\F_2)$ ($128$ with $\tau$), \cite[Table~6]{Cov} records $220$ and
+$11{,}424$ classes respectively. Computing orbit counts under subgroups of $\Stab(T_n/\F_2)$
+shows that the one-sided unit subgroup ($P=I$ or $Q=I$, of order $2^{n-1}=8$ for $n=4$ and
+$16$ for $n=5$) yields exactly $220$ orbits on $S_8(T_4/\F_2)$ and $11{,}424$ orbits on
+$S_{11}(T_5/\F_2)$, matching Table~6 to the single integer.
+\end{remark}
+
+\subsection{Proof of Theorem~\ref{thm:quintic} and Proposition~\ref{prop:small_eisenstein}}
+\begin{proof}[Proof of Theorem~\ref{thm:quintic}]
+Enumerating all $11$-element rank-$1$ bases of the $658$ $H_{\mathrm{lift}}$-orbit
+representatives yields $15{,}434$ bases ($\max|\mathcal G\cap V|=17$, at most $512$ bases per
+subspace), whose orbit-weighted sum across all $146{,}944$ subspaces is $1{,}707{,}520$
+unordered rank-$11$ decompositions of $T_5/\F_2$. For each basis $(U,V,W)$, the linearized
+lifting map $J=L_{U,V,W}\colon\F_2^{165}\to\F_2^{125}$ of Lemma~\ref{lem:lift} has rank in
+$[102,112]$. Every basis vector of $\im(L_{U,V,W})^\perp$ ($284{,}596$ dual tensors in total)
+is directly verified against all $165$ orthogonality conditions without trusting Gaussian
+elimination. Testing all $32$ deformations $A_f$ across all $15{,}434$ bases produces the
+exact three-way split of part~(2):
+\begin{itemize}
+\item For all $16$ rings with $f_0=1$, $0/15{,}434$ bases lift and all $15{,}434$ have
+directly verified Farkas dual certificates satisfying Lemma~\ref{lem:lift}; hence
+$R_{\Z/4}(A_f)\ge12$. For $A_1=(\Z/4)[y]/(y^5-2)$, restricting the linear system to output
+slice $m=0$ eliminates $15{,}290/15{,}434$ bases, and slices $m\in\{0,1\}$ eliminate all
+$15{,}434$; a minimal-weight Farkas witness has weight $1$, supported at $(i,j,m)=(3,2,0)$.
+Moreover, to remove even the dependence on $H_{\mathrm{lift}}$-symmetry, the C++20 verifier
+independently exhausts all $146{,}944$ subspaces ($1{,}707{,}520$ decompositions) directly:
+$0/1{,}707{,}520$ lift to $(\Z/4)[y]/(y^5-2)$ (all $1{,}707{,}520$ Farkas-certified UNSAT),
+whereas $1{,}707{,}520/1{,}707{,}520$ lift to $(\Z/4)[y]/(y^5)$.
+\item For all $8$ rings with $(f_0,f_1)=(0,1)$, $5{,}427/15{,}434$ bases lift (giving
+$557{,}312/1{,}707{,}520$ lifts without symmetry reduction), and for all $8$ rings with
+$(f_0,f_1)=(0,0)$, all $15{,}434/15{,}434$ bases lift. Explicit rank-$11$ lifts over $\Z/4$
+are reconstructed and checked on all $125/125$ entries modulo $4$ for $y^5$, $y^5-2y$,
+$y^5-2y^2$, $y^5-2y^3$, and $y^5-2y^4$ (and only $\Delta^{(4)}$, via $y\mapsto y+2$, lies in
+the $61$-dimensional $\mathrm{GL}_5(\Z/4)^3$-isotopy tangent space at $T_5/\F_2$, so
+$y^5-2y$ is not $\Z/4$-isotopic to $y^5$ despite sharing rank $11$).
+\end{itemize}
+
+For the upper bound $R_R(R[y]/(g))\le13$, Montgomery's $5$-term Karatsuba-like formula
+\cite{Mont} computes the full degree-$8$ product of two degree-$4$ polynomials over $\Z$
+using $13$ symmetric products whose input linear forms lie in $\{-1,0,1\}^5$ and whose
+output coefficients are integers (division-free, verified on all $225/225$ entries over
+$\Z$). Composing the output map with linear reduction modulo any monic quintic $g(y)\in R[y]$
+gives an exact $13$-term decomposition over $R$; for $\Z[y]/(y^5-2)$ this gives an explicit
+integer scheme with coefficients in $\{-5,\dots,6\}$ verified on all $125/125$ entries over
+$\Z$.
+
+Finally, for $y^5-2$ over fields: $R_\Q(\Q[y]/(y^5-2))=2(5)-1=9$ \cite{Win} since $y^5-2$ is
+irreducible over $\Q$; $R_{\F_2}(\F_2[y]/(y^5))=11$ \cite{CO,Cov}; over $\F_3$,
+$y^5-2=(y+1)(y^4-y^3+y^2-y+1)$ splits into factors of degrees $1$ and $4$, giving rank at
+most $1+9=10$ (in fact $9$ via \cite{BDEZ}); over $\F_5$, $y^5-2=(y-2)^5$, and writing
+$A(t)=A_0(t)+a_4t^4$, $B(t)=B_0(t)+b_4t^4$ reduces multiplication mod $t^5$ to
+$A_0B_0$ (degree $\le6$, computed in $4+3+1=8$ multiplications via Chinese remaindering
+modulo $t(t-1)(t-2)(t-3)(t^2+2)$ and $\infty$) plus $a_4b_0$ and $a_0b_4$, giving rank
+$\le10$; over $\F_7$, $y^5-2=(y-4)(y^4+4y^3+2y^2+y+4)$ has rank $\le1+7=8$; and for
+$p\ge11$, interpolation at $8$ finite points and $\infty$ gives rank $\le9$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:small_eisenstein}]
+For $n=2$, $|S_2(T_2)|=0$ and $|S_3(T_2)|=3$ ($2$ $H_{\mathrm{lift}}$-orbits), and $5/9$
+orbit bases ($6/10$ total) lift to $(\Z/4)[y]/(y^2-2)$ (also attained over $\Z$ by standard
+Karatsuba), giving rank $3$. For $n=3$, this is Theorem~\ref{thm:A}. For $n=4$,
+$|S_7(T_4)|=0$ and $|S_8(T_4)|=1{,}440$ ($11$ $H_{\mathrm{lift}}$-orbits, $200$ orbit
+rank-$1$ bases), and $0/200$ lift to $(\Z/4)[y]/(y^4-2)$ (all $200$ Farkas-certified UNSAT),
+while two-level Karatsuba reduced modulo $y^4-2$ gives an explicit rank-$9$ integer
+decomposition (coefficients in $\{-2,\dots,2\}$, verified on all $64/64$ entries over $\Z$).
+\end{proof}
+
+\section{Rigidity and a dual witness}
+
+Let $G=\mathrm{GL}_n\times\mathrm{GL}_m\times\mathrm{GL}_p\times(\mathbb G_m^2)^R$ act on
+rank-$R$ schemes for $\langle n,m,p\rangle$ by the de Groote action and rescaling of the
+factors of each term; it preserves $\{F=0\}$, as do the symmetries of the tensor and the
+permutations of the terms. Let $D_\Phi$ be the matrix of the infinitesimal action at $X_0$.
+
+\begin{theorem}\label{thm:crit}
+Suppose $X_0$ over $\F_2$ has $F(X_0)=2s$, and that:
+\begin{enumerate}
+\item there are index sets $I_{\mathrm{gauge}}$ (of size $d$) of coordinates and $L$ of Lie
+algebra generators such that the $d\times d$ block $(D_\Phi)_{I_{\mathrm{gauge}},L}$ is
+invertible over $\F_2$;
+\item for the complementary coordinates $I_{\mathrm{free}}$ there is a set of equations
+such that the corresponding square block of $J$ is invertible over $\F_2$;
+\item there is $w\in\{0,1\}^{N}$ with $w^TJ\equiv0$ and $w^Ts\equiv1\pmod2$.
+\end{enumerate}
+Then the conclusion of Theorem~\ref{thm:B} holds for $X_0$.
+\end{theorem}
+
+Conditions (1) and (2) say that $X_0$ is infinitesimally rigid over $\F_2$: the kernel of
+$J$ is exactly the tangent space of the orbit. Condition (3) says that $s\notin\im J$.
+
+\begin{proof}
+Let $X$ be as in Theorem~\ref{thm:B} and let $\mathcal O=B_{\ker\varphi}$, a local ring with
+$2\in\m$. Adjoining to $\mathcal O$ (by localized polynomial rings and monic extensions,
+both injective) the finitely many residue-field elements needed to lift the group element
+relating $\varphi(X)$ to $X_0$, and then passing to a finitely generated subring, its
+localization and its completion (injective by Krull's intersection theorem), we may assume
+that $\mathcal O$ is a complete Noetherian local ring and that $X\equiv X_0\pmod\m$; it
+suffices to show $2=0$ in this ring.
+
+\emph{Gauge fixing.} Parametrize group elements near the identity by $t\in\m^d$ using the
+generators $L$, and impose $\Phi(g(t),X)_i=(X_0)_i$ for $i\in I_{\mathrm{gauge}}$ (after
+clearing unit denominators). This system vanishes modulo $\m$ at $t=0$ and its Jacobian there
+is congruent to $(D_\Phi)_{I_{\mathrm{gauge}},L}$, which is invertible; by Hensel's lemma it has
+a solution. Replacing $X$ by $\Phi(g(t),X)$ we get $X=X_0+\Delta$ with $\Delta\in\m^N$ and
+$\Delta_i=0$ for $i\in I_{\mathrm{gauge}}$.
+
+\emph{Nakayama.} Expanding, $0=F(X_0+\Delta)=2s+J\Delta+Q(\Delta)+C(\Delta)$ with $Q,C$
+quadratic and cubic in $\Delta_{\mathrm{free}}$. By (2) we can solve for $\Delta_{\mathrm{free}}$,
+so the ideal $I$ generated by its entries satisfies $I\subseteq(2)+I^2$. Hence the module
+$M=(I+(2))/(2)$ satisfies $M=IM\subseteq\m M$, so $M=0$ by Nakayama and $\Delta=2Z$.
+
+\emph{Witness.} By (3), $w^TJ=2v^T$ and $w^Ts=2c+1$ over $\Z$. Then
+$0=w^TF(X_0+2Z)=2\bigl(1+2(c+v^TZ+w^TQ(Z)+2w^TC(Z))\bigr)$, and the bracket is a unit, so
+$2=0$.
+\end{proof}
+
+\begin{theorem}\label{thm:crit2}
+Suppose $X_0$ satisfies (3), and moreover the quadratic form $q_w(X_1)=w^TQ(X_0;X_1)$ vanishes
+identically on $\ker J$ over $\F_2$ (equivalently, $q_w$ and its polar form vanish on a basis
+of $\ker J$). Then the conclusion of Theorem~\ref{thm:C} holds for $X_0$.
+\end{theorem}
+
+\begin{proof}
+Lift the group element as before and write $2=u\pi^e$ modulo $\pi^{e+1}$ with $u$ a unit. For
+$e=1$, $X=X_0+\pi X_1$ gives $us+JX_1\equiv0\pmod\pi$, and $w^T$ of this is $u\equiv0$, a
+contradiction. For $e=2$, $X=X_0+\pi X_1+\pi^2X_2$; the order-$\pi$ terms give $JX_1=\pi y$,
+so $\bar X_1\in\ker J$, and the order-$\pi^2$ terms give $us+y+JX_2+Q(X_0;X_1)\equiv0\pmod\pi$.
+Applying $w^T$: $w^TJX_2\equiv0$, writing $w^TJ=2v^T$ over $\Z$, $w^Ty=\pi^{-1}w^TJX_1=\pi^{-1}\cdot2v^TX_1\equiv0$, and
+$q_w(\bar X_1)=0$, so $u\equiv0\pmod\pi$, a contradiction.
+\end{proof}
+
+\begin{proof}[Proofs of Theorems~\ref{thm:B} and~\ref{thm:C}]
+For the five $4\times4\times4$ schemes the certificates give conditions (1)--(3) with
+$d=139$: the Jacobian over $\F_2$ has rank $2117$ out of $2256$ variables, and the orbit
+tangent space has dimension $139$, equal to $\dim\ker J$. For the four larger schemes, $\ker J$
+is larger than the orbit tangent space (by $23$, $9$, $33$ and $32$), so Theorem~\ref{thm:crit}
+does not apply, but Theorem~\ref{thm:crit2} does: in each case a dual vector $w$ with
+$w^TJ\equiv0$, $w^Ts\equiv1$ and $q_w\equiv0$ on $\ker J$ is given.
+\end{proof}
+
+\begin{remark}\label{rem:ss}
+For the product of two symmetric $2\times2$ matrices, $\langle2,2,2\rangle_{\mathrm{ss}}$
+(a $3\times3\times4$ tensor), the same enumeration shows that there is no decomposition of
+rank $5$ over $\F_2$, and an integer decomposition of rank $6$ exists; so its rank over $\F_2$
+and over $\Z$ is $6$, while over $\Q$ it is at most $5$ \cite{KGP}.
+\end{remark}
+
+\section*{Verification}
+
+The accompanying files contain: (i)~the v1 exhaustive enumerator, exact lifting test of
+Lemma~\ref{lem:lift}, integer upper-bound decompositions, and the nine matrix-multiplication
+certificates with two independent checkers; (ii)~the v2 quintic $2$-Eisenstein C++20
+self-certifying verifier (including zero-symmetry exhaustion of all $1{,}707{,}520$
+decompositions), an independent pure Python~3 standard-library re-implementation of the
+$S_{10}/S_{11}$ classification, orbit audit, and $32$-ring Farkas checks, and a clean-room
+Python~3 verifier with adversarial tamper tests (corrupted rank-$13$ scheme, single-bit
+Farkas dual flips, and positive-control lifts for $y^5$ and $y^5-2y$); and (iii)~explicit
+exact integer upper-bound schemes in \texttt{data/upper/}, including the rank-$13$ scheme
+for $\Z[y]/(y^5-2)$ derived from \cite{Mont} and the rank-$9$ scheme for $\Z[y]/(y^4-2)$.
+A single script \texttt{run\_all.sh} re-runs every v1 and v2 check in exact integer and
+$\F_2$/$\Z/4$ arithmetic.
+
+\subsection*{Version 2 changelog}
+Relative to version~1 (\texttt{doi:10.5281/zenodo.24529725}), version~2 retains all v1
+theorems, certificates, and verifiers unchanged and adds: Theorem~\ref{thm:quintic}
+($12\le R_R(R[y]/(g))\le 13$ for all monic $2$-Eisenstein quintics and the $32$-ring mod-$4$
+dichotomy), Proposition~\ref{prop:small_eisenstein}, Table~\ref{tab:summary}, the Covanov
+Table~6 orbit-count reconciliation, the explicit rank-$13$ integer scheme from \cite{Mont},
+and the C++20, Python~3, and clean-room tamper-test verification suite.
+
+\subsection*{Use of AI}
+The search and verification code were written with substantial help from AI assistants. The
+author directed the work, checked the arguments, and takes full responsibility for the paper.
+
+\begin{thebibliography}{12}
+\bibitem{AIH} Y.~Arai, Y.~Ichikawa, K.~Hukushima,
+\emph{Adaptive flip graph algorithm for matrix multiplication}, ISSAC 2024,
+doi:10.1145/3666000.3669701.
+\bibitem{BDEZ} R.~Barbulescu, J.~Detrey, N.~Estibals, P.~Zimmermann,
+\emph{Finding optimal formulae for bilinear maps}, in: Arithmetic of Finite Fields (WAIFI
+2012), LNCS 7369, Springer, 2012.
+\bibitem{CO} M.~Cenk, F.~\"Ozbudak,
+\emph{Multiplication of polynomials modulo $x^n$},
+Theoret.\ Comput.\ Sci.\ \textbf{412} (2011), no.~29, 3451--3462.
+\bibitem{Cov} S.~Covanov,
+\emph{Improved method for finding optimal formulae for bilinear maps in a finite field},
+Theoret.\ Comput.\ Sci.\ \textbf{790} (2019), 41--65; arXiv:1705.07728.
+\bibitem{AT} A.~Fawzi et al.,
+\emph{Discovering faster matrix multiplication algorithms with reinforcement learning},
+Nature \textbf{610} (2022), 47--53.
+\bibitem{KM} M.~Kauers, J.~Moosbauer,
+\emph{Flip graphs for matrix multiplication}, arXiv:2212.01175.
+\bibitem{KW} M.~Kauers, I.~Wood,
+\emph{Exploring the meta flip graph for matrix multiplication}, arXiv:2510.19787.
+\bibitem{KGP} K.~Khoruzhii, P.~Gel\ss, S.~Pokutta,
+\emph{Faster algorithms for structured matrix multiplication via flip graph search},
+arXiv:2511.10786.
+\bibitem{Mont} P.~L.~Montgomery,
+\emph{Five, six, and seven-term Karatsuba-like formulae},
+IEEE Trans.\ Comput.\ \textbf{54} (2005), no.~3, 362--369.
+\bibitem{Tomar} T.~S.~Tomar,
+\emph{Programs, certificates and Lean formalization for local optimality of rank-47 schemes
+for $4\times4$ matrix multiplication over $\F_2$}, Zenodo (2026), doi:10.5281/zenodo.23652770.
+\bibitem{Win} S.~Winograd,
+\emph{Some bilinear forms whose multiplicative complexity depends on the field of constants},
+Math.\ Systems Theory \textbf{10} (1977), 169--180.
+\end{thebibliography}
+
+\end{document}

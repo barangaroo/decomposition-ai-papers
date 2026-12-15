@@ -1,0 +1,9 @@
+import BistochasticWielandt
+
+#print axioms BistochasticWielandt.krausSpanPow_finrank_mono
+#print axioms BistochasticWielandt.krausSpanPow_plateau_step
+#print axioms BistochasticWielandt.krausSpanPow_plateau_forever
+#print axioms BistochasticWielandt.theoremA1_bistochastic_strict_growth
+#print axioms BistochasticWielandt.theoremA1_bistochastic_wielandt_bound
+#print axioms BistochasticWielandt.singularFamily_bistochastic
+#print axioms BistochasticWielandt.singularFamily_completely_singular

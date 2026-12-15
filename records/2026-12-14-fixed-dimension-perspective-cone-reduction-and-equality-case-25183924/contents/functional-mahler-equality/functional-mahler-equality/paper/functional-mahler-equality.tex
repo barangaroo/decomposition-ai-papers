@@ -1,0 +1,591 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,xurl}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\urlstyle{same}
+\hyphenation{Open-Alex}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\epi}{\operatorname{epi}}
+\newcommand{\intr}{\operatorname{int}}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\cone}{\operatorname{cone}}
+\newcommand{\barc}{\operatorname{bar}}
+
+\title{Fixed-Dimension Perspective-Cone Reduction and Equality Cases of the General Functional Mahler Inequality}
+\author{Aditya Reddy Pullagurla\\
+\small decomposition.ai}
+\date{December 14, 2026\\[4pt]
+\small doi:10.5281/zenodo.25183924 \quad $\cdot$ \quad Preprint, not peer reviewed}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a proper lower-semicontinuous convex function $\varphi:\R^n\to\R\cup\{+\infty\}$ satisfying $0<\int_{\R^n} e^{-\varphi(x)}\,dx<\infty$, with Fenchel--Legendre conjugate $\varphi^*$, the general functional Mahler inequality states that
+\begin{align*}
+  M(\varphi) &:= \left(\int_{\R^n} e^{-\varphi(x)}\,dx\right)\left(\int_{\R^n} e^{-\varphi^*(y)}\,dy\right)\\
+  &\ge \mathcal{P}(\varphi) := \inf_{z\in\R^n} M(\varphi(\cdot+z)) \ge e^n.
+\end{align*}
+Earlier reductions from the geometric Mahler conjecture to this functional inequality (Fradelizi--Meyer, 2008) used auxiliary convex bodies in dimensions $n+m$ with $m\to\infty$, which required the geometric inequality in all higher dimensions and did not transfer equality cases. We prove a fixed-dimension reduction: for every $n\ge 1$, the general geometric Mahler inequality in dimension $n+1$ implies the general functional Mahler inequality in dimension $n$, and simplex rigidity in dimension $n+1$ implies the complete equality classification in dimension $n$. Specifically, letting $\varphi_0(x) = \sum_{i=1}^n x_i + \iota_{[-1,\infty)^n}(x)$, we show that $M(\varphi)=e^n$ if and only if $\varphi(x)=\varphi_0(Bx)+d$ for some $B\in\GL_n(\R)$ and $d\in\R$, and $\mathcal{P}(\varphi)=e^n$ if and only if $\varphi(x)=\varphi_0(Bx+a)+d$ for some $B\in\GL_n(\R)$, $a\in\R^n$, and $d\in\R$ (i.e.\ $\varphi$ is affine on a closed shifted simplicial cone). Combining this reduction with the all-dimensional geometric Mahler theorem and its simplex equality characterization (OpenAI, September 22, 2026) yields the complete equality classification in every dimension $n\ge 1$; in dimension $n=2$, combining it with the three-dimensional geometric theorem of Chen--Li--Xi--Xu (2026) gives the full planar functional inequality and equality classification independently. The proof is complete on paper: it lifts $\varphi$ and $\varphi^*$ to mutually dual perspective cones in $\R^{n+2}$, bounds their Laplace integrals by Pr\'ekopa--Leindler log-concavity of the perspective marginals, passes to an $(n+1)$-dimensional projective slice body, and characterizes equality by comparing the polynomial degrees of simplicial-cone Laplace transforms. Companion Python scripts independently verify the exact rational dual-basis identities and projective slice simplices of the extremizer for $n=1,\dots,10$, exact rational polytope volume products in low dimensions, and numerical evaluations of the three-step inequality chain for 19 convex functions across dimensions $n=1,\dots,4$.
+\end{abstract}
+
+\section{Introduction and prior work}\label{sec:intro}
+
+For a convex body $K\subset\R^d$ (a compact convex set with nonempty interior) and an interior point $z\in\intr K$, the polar body of $K-z$ is
+\[
+  (K-z)^\circ = \{y\in\R^d : \langle y, x-z\rangle \le 1 \text{ for all } x\in K\},
+\]
+and the volume product of $K$ is $P(K) = \inf_{z\in\intr K} |K|\,|(K-z)^\circ|$, where $|\cdot|$ denotes Lebesgue measure. The infimum is attained at a unique point $s(K)\in\intr K$, the Santal\'o point \cite{Santalo1949}. The general Mahler conjecture asserts that every convex body $K\subset\R^d$ satisfies
+\begin{equation}\label{eq:geom-mahler}
+  P(K) \ge \frac{(d+1)^{d+1}}{(d!)^2},
+\end{equation}
+with equality if and only if $K$ is a simplex. Inequality \eqref{eq:geom-mahler} and its equality characterization were established for $d=2$ by Mahler \cite{Mahler1938} and Meyer \cite{Meyer1991}, for $d=3$ by Chen, Li, Xi, and Xu \cite{ChenLiXiXu2026}, and for every $d\ge 1$ (with a Lean 4 formalization) in the September 22, 2026 preprint of OpenAI \cite{OpenAIGeneralMahler2026}.
+
+In the functional setting, convex bodies are replaced by log-concave densities $e^{-\varphi}$ and polarity by the Fenchel--Legendre conjugate. Throughout this paper, for a proper convex function $\varphi:\R^n\to\R\cup\{+\infty\}$, we write $\dom\varphi = \{x\in\R^n:\varphi(x)<\infty\}$, $\epi\varphi = \{(x,s)\in\R^n\times\R : s\ge\varphi(x)\}$, and
+\[
+  \varphi^*(y) = \sup_{x\in\R^n}\{\langle x,y\rangle - \varphi(x)\}, \qquad y\in\R^n.
+\]
+With the convention $e^{-\infty}=0$, whenever $0<\int_{\R^n} e^{-\varphi(x)}\,dx<\infty$ we define the un-translated functional Mahler volume and the translation-minimized functional volume product by
+\begin{align*}
+  M(\varphi) &= \left(\int_{\R^n} e^{-\varphi(x)}\,dx\right)\left(\int_{\R^n} e^{-\varphi^*(y)}\,dy\right),\\
+  \mathcal{P}(\varphi) &= \inf_{z\in\R^n} M(\varphi(\cdot+z))
+    = \left(\int_{\R^n} e^{-\varphi(x)}\,dx\right)\inf_{z\in\R^n}\left(\int_{\R^n} e^{-\varphi^*(y)+\langle z,y\rangle}\,dy\right),
+\end{align*}
+allowing $M(\varphi)=+\infty$ if $\int_{\R^n} e^{-\varphi^*(y)}\,dy=+\infty$. Note that $(\varphi(\cdot+z))^*(y) = \varphi^*(y) - \langle z, y\rangle$, so the two expressions for $\mathcal{P}(\varphi)$ coincide.
+
+For a set $A\subset\R^n$, let $\iota_A(x)=0$ for $x\in A$ and $\iota_A(x)=+\infty$ for $x\notin A$. Define the canonical model potential
+\begin{equation}\label{eq:phi0}
+  \varphi_0(x) := \sum_{i=1}^n x_i + \iota_{[-1,\infty)^n}(x), \qquad x\in\R^n.
+\end{equation}
+A direct calculation gives $\varphi_0^*(y) = n - \sum_{i=1}^n y_i + \iota_{(-\infty,1]^n}(y)$, $\int_{\R^n} e^{-\varphi_0}=e^n$, and $\int_{\R^n} e^{-\varphi_0^*}=1$, so $M(\varphi_0)=\mathcal{P}(\varphi_0)=e^n$.
+
+In dimension $n=1$, the general functional Mahler inequality $M(\varphi)\ge \mathcal{P}(\varphi)\ge e$ together with its equality classification was established by Fradelizi and Meyer \cite{FradeliziMeyer2008,FradeliziMeyer2010} (as recorded in \cite[Section~5.2, Conjecture~3 and Theorem~16]{FradeliziMeyerZvavitch2023}), and reproved via entropy--transport methods by Fradelizi, Gozlan, and Zugmeyer \cite{FradeliziGozlanZugmeyer2021}. As recorded in \cite[Section~5.2, Theorem~16]{FradeliziMeyerZvavitch2023}, Conjecture~3 of \cite{FradeliziMeyerZvavitch2023} (including its equality case) also holds in every dimension $n\ge 1$ when there exists an invertible affine map $T$ such that $\dom(\varphi\circ T)=\R_{\ge 0}^n$ and $\varphi\circ T$ is coordinatewise non-decreasing \cite{FradeliziMeyer2008}. Regarding reductions between the geometric and functional problems, the converse one-extra-dimension implication---from the general functional Mahler inequality in dimension $n+1$ to the geometric Mahler inequality \eqref{eq:geom-mahler} in dimension $n$---is recorded in \cite[Section~5.2, Remark~11]{FradeliziMeyerZvavitch2023}. In the opposite direction (geometric to functional), Fradelizi and Meyer \cite{FradeliziMeyer2008} showed that the validity of \eqref{eq:geom-mahler} in all dimensions $d=n+m$ ($m\ge 1$) implies $\mathcal{P}(\varphi)\ge e^n$ in dimension $n$ by letting $m\to\infty$ on auxiliary convex bodies in $\R^{n+m}$ (as cited in \cite[Section~8.1]{OpenAIGeneralMahler2026}, \cite[Section~1]{FradeliziGozlanZugmeyer2021}, and \cite[Section~5.2, Remark~11]{FradeliziMeyerZvavitch2023}). Applying this limiting implication to their all-dimensional geometric theorem, OpenAI \cite[Corollary~1.2]{OpenAIGeneralMahler2026} deduced $M(\varphi)\ge e^n$ for all $n\ge 1$, and explicitly noted in \cite[Section~8.1]{OpenAIGeneralMahler2026} that the $m\to\infty$ reduction does not transfer the simplex equality characterization to the functional setting. Connections between local minimizers of $M(\varphi)$ and functional slicing were investigated by Fradelizi and Mar\'in Sola \cite{FradeliziMarinSola2026}. For the separate centrally symmetric problem (even $\varphi$, constant $4^n$), the two-dimensional case and its equality cases were proved by Fradelizi and Nakhle \cite{FradeliziNakhle2023}.
+
+Theorem~\ref{thm:reduction} below operates in the opposite fixed-dimension direction to \cite[Section~5.2, Remark~11]{FradeliziMeyerZvavitch2023}: the geometric Mahler inequality in dimension $n+1$ implies the general functional Mahler inequality in dimension $n$, and simplex rigidity transfers directly to the functional equality classification. We found no earlier proof of either this fixed-dimension ($n+1\Rightarrow n$) geometric-to-functional reduction or the general ($e^n$) functional equality classification for $n\ge 2$; we searched arXiv, OpenAlex (with Crossref follow-up when rate-limited), Zenodo, GitHub, ProofAtlas, and the web on 2026-12-14. This is not a claim of priority.
+
+\section{Main results}\label{sec:results}
+
+Our main theorem gives a direct reduction from dimension $n+1$ to dimension $n$ that preserves both the sharp constant and equality rigidity.
+
+\begin{theorem}[Fixed-dimension reduction from geometric to functional Mahler]\label{thm:reduction}
+Let $n\ge 1$ be an integer, and let $\varphi_0$ be defined by \eqref{eq:phi0}.
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item Suppose every convex body $K\subset\R^{n+1}$ satisfies the geometric Mahler inequality
+  \begin{equation}\label{eq:geom-np1}
+    P(K) \ge \frac{(n+2)^{n+2}}{((n+1)!)^2}.
+  \end{equation}
+  Then every proper lower-semicontinuous convex function $\varphi:\R^n\to\R\cup\{+\infty\}$ with $0<\int_{\R^n} e^{-\varphi(x)}\,dx<\infty$ satisfies
+  \begin{equation}\label{eq:func-mahler}
+    M(\varphi) \ge \mathcal{P}(\varphi) \ge e^n.
+  \end{equation}
+  \item Suppose in addition that equality holds in \eqref{eq:geom-np1} only when $K\subset\R^{n+1}$ is a simplex. Then, for every proper lower-semicontinuous convex function $\varphi:\R^n\to\R\cup\{+\infty\}$ with $0<\int_{\R^n} e^{-\varphi(x)}\,dx<\infty$:
+  \begin{enumerate}[label=\textup{(\roman*)}]
+    \item $M(\varphi) = e^n$ if and only if there exist $B\in\GL_n(\R)$ and $d\in\R$ such that
+    \begin{equation}\label{eq:eq-M}
+      \varphi(x) = \varphi_0(Bx) + d \qquad \text{for all } x\in\R^n.
+    \end{equation}
+    \item $\mathcal{P}(\varphi) = e^n$ if and only if there exist $B\in\GL_n(\R)$, $a\in\R^n$, and $d\in\R$ such that
+    \begin{equation}\label{eq:eq-P}
+      \varphi(x) = \varphi_0(Bx + a) + d \qquad \text{for all } x\in\R^n.
+    \end{equation}
+  \end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Geometric description of the extremizers]
+Condition \eqref{eq:eq-P} holds if and only if $\dom\varphi = x_0 + C$ for a closed simplicial cone $C\subset\R^n$ (an invertible linear image of $\R_{\ge 0}^n$) and a point $x_0\in\R^n$, and $\varphi(x) = \langle v,x\rangle + c$ on $x_0+C$ for some $v\in\intr(C^*)$ and $c\in\R$. Indeed, writing $\mathbf{1}=(1,\dots,1)\in\R^n$, \eqref{eq:eq-P} has $C=B^{-1}\R_{\ge 0}^n$, $x_0=-B^{-1}(a+\mathbf{1})$, and $v=B^{\mathsf{T}}\mathbf{1}\in\intr(C^*)$; conversely, if $C=A^{-1}\R_{\ge 0}^n$ and $v=A^{\mathsf{T}}\gamma$ with $\gamma_i>0$, setting $(Bx)_i=\gamma_i(Ax)_i$ and $a_i=-\gamma_i(Ax_0)_i-1$ puts $\varphi$ in the form \eqref{eq:eq-P}. Moreover, under $u=Bx+a\in[-1,\infty)^n$, since $\int_{-1}^\infty u_i e^{-u_i}\,du_i = 0$, the barycenter of $e^{-\varphi}$ is $\barc(e^{-\varphi}) = -B^{-1}a$, so $a=0$ in \eqref{eq:eq-M} holds if and only if $\barc(e^{-\varphi})=0$.
+\end{remark}
+
+\begin{corollary}[Complete equality classification in all dimensions]\label{cor:all-dim}
+Combined with Theorem~1.1 of \cite{OpenAIGeneralMahler2026}, for every integer $n\ge 1$ and every proper lower-semicontinuous convex function $\varphi:\R^n\to\R\cup\{+\infty\}$ with $0<\int_{\R^n} e^{-\varphi(x)}\,dx<\infty$, the inequality $M(\varphi)\ge\mathcal{P}(\varphi)\ge e^n$ holds, with $M(\varphi)=e^n$ if and only if \eqref{eq:eq-M} holds, and $\mathcal{P}(\varphi)=e^n$ if and only if \eqref{eq:eq-P} holds.
+\end{corollary}
+
+\begin{corollary}[Low-dimensional consequences without the all-dimensional geometric theorem]\label{cor:low-dim}
+\leavevmode
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item For $n=1$, Theorem~\ref{thm:reduction} combined with the planar Mahler inequality and triangle equality classification \cite{Mahler1938,Meyer1991} recovers the known one-dimensional inequality \eqref{eq:func-mahler} and equality characterizations \eqref{eq:eq-M}--\eqref{eq:eq-P} of Fradelizi and Meyer \cite{FradeliziMeyer2008,FradeliziMeyer2010}.
+  \item For $n=2$, Theorem~\ref{thm:reduction} combined with the three-dimensional general Mahler theorem and tetrahedron equality classification \cite[Main Result, Section~1]{ChenLiXiXu2026} yields $M(\varphi)\ge\mathcal{P}(\varphi)\ge e^2$ and the equality characterizations \eqref{eq:eq-M}--\eqref{eq:eq-P} independently of \cite{OpenAIGeneralMahler2026}.
+\end{enumerate}
+\end{corollary}
+
+\begin{corollary}[Convex functions without lower semicontinuity]\label{cor:non-lsc}
+For every integer $n\ge 1$ \textup{(}using Corollary~\ref{cor:all-dim}\textup{)}, if $\varphi:\R^n\to\R\cup\{+\infty\}$ is an arbitrary \textup{(}not necessarily lower-semicontinuous\textup{)} convex function with $0<\int_{\R^n} e^{-\varphi(x)}\,dx<\infty$, then \eqref{eq:func-mahler} holds, and $M(\varphi)=e^n$ \textup{(}resp.\ $\mathcal{P}(\varphi)=e^n$\textup{)} if and only if \eqref{eq:eq-M} \textup{(}resp.\ \eqref{eq:eq-P}\textup{)} holds for Lebesgue-almost every $x\in\R^n$ \textup{(}equivalently, for every $x\notin\partial\dom\varphi$, with the biconjugate $\varphi^{**}$ satisfying \eqref{eq:eq-M}, resp.\ \eqref{eq:eq-P}, everywhere\textup{)}.
+\end{corollary}
+
+\section{Proofs}\label{sec:proofs}
+
+We organize the proof of Theorem~\ref{thm:reduction} into four self-contained lemmas. Throughout, $\langle\cdot,\cdot\rangle$ and $|\cdot|$ denote the Euclidean inner product and norm, and $B(x_0,r)=\{x\in\R^n:|x-x_0|<r\}$.
+
+\subsection{Coercivity, interiority, and the functional Santal\'o point}\label{subsec:coercivity}
+
+\begin{lemma}[Coercivity, interiority, and attainment of $\mathcal{P}(\varphi)$]\label{lem:coercivity}
+Let $\varphi:\R^n\to\R\cup\{+\infty\}$ be a proper lower-semicontinuous convex function with $0<\int_{\R^n} e^{-\varphi(x)}\,dx<\infty$. Then:
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item There exist $c_1>0$ and $C_1\in\R$ such that $\varphi(x)\ge c_1|x|-C_1$ for all $x\in\R^n$.
+  \item We have $0\in\intr(\dom\varphi^*)$, $\varphi^*(0)=-\inf_{\R^n}\varphi\in\R$, and $\int_{\R^n} e^{-\varphi^*(y)}\,dy>0$.
+  \item The function $F(z) := \int_{\R^n} e^{-\varphi^*(y)+\langle z,y\rangle}\,dy$ attains its infimum over $z\in\R^n$ at a unique point $z_*\in\intr(\dom\varphi)$, with $0<F(z_*)<\infty$.
+  \item If moreover $\int_{\R^n} e^{-\varphi^*(y)}\,dy<\infty$, then there exist $c_2>0$ and $C_2\in\R$ such that $\varphi^*(y)\ge c_2|y|-C_2$ for all $y\in\R^n$, $0\in\intr(\dom\varphi)$, and $\varphi(0)=-\inf_{\R^n}\varphi^*\in\R$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Since $\int_{\R^n} e^{-\varphi}>0$, the set $\dom\varphi = \bigcup_{k=1}^\infty \{x:\varphi(x)\le k\}$ has positive Lebesgue measure, so there exists $M_0\in\R$ such that $K_0 := \{x\in\R^n:\varphi(x)\le M_0\}$ has positive measure. Because $K_0$ is convex and does not lie in any proper affine hyperplane (which has measure zero), it contains $n+1$ affinely independent points and hence a closed ball $\overline{B(x_0,r_0)}$ with $r_0>0$. Set $K_1 := \{x\in\R^n:\varphi(x)\le M_0+1\}$. Then $\overline{B(x_0,r_0)}\subset K_1$, $\varphi(x_0)\le M_0$, and $|K_1|\le e^{M_0+1}\int_{\R^n} e^{-\varphi}<\infty$. For any $x\in K_1$, the cone inside $\conv(\{x\}\cup\overline{B(x_0,r_0)})\subset K_1$ with apex $x$ and base the $(n-1)$-dimensional ball of radius $r_0$ centered at $x_0$ orthogonal to $x-x_0$ has volume $\frac{1}{n}\omega_{n-1} r_0^{n-1}|x-x_0|$ (where $\omega_{n-1}$ is the volume of the $(n-1)$-dimensional unit ball, with $\omega_0=1$ for $n=1$). Thus $K_1$ is bounded, so $K_1\subset B(x_0,R_1)$ for some $R_1>r_0$.
+
+For any $x\in\R^n$ with $|x-x_0|>R_1$, put $\lambda = R_1/|x-x_0|\in(0,1)$ and $w = x_0+\lambda(x-x_0)$. Since $|w-x_0|=R_1$, we have $w\notin K_1$, so $\varphi(w)>M_0+1$. Convexity of $\varphi$ gives
+\[
+  M_0+1 < \varphi(w) \le (1-\lambda)\varphi(x_0) + \lambda\varphi(x) \le (1-\lambda)M_0 + \lambda\varphi(x),
+\]
+whence $\varphi(x) > M_0 + |x-x_0|/R_1$. On the compact ball $\overline{B(x_0,R_1)}$, lower semicontinuity and properness of $\varphi$ imply $\varphi\ge m_0$ for some $m_0\in\R$. Combining both regions gives $\varphi(x)\ge c_1|x|-C_1$ for all $x\in\R^n$, with $c_1=1/R_1>0$ and suitable $C_1\in\R$.
+
+(b) For every $y\in\R^n$ with $|y|\le c_1/2$, part (a) yields
+\[
+  \varphi^*(y) = \sup_{x\in\R^n}\{\langle x,y\rangle-\varphi(x)\}
+  \le \sup_{x\in\R^n}\left\{\left(\tfrac{c_1}{2}-c_1\right)|x|+C_1\right\} = C_1 < \infty.
+\]
+Hence $B(0,c_1/2)\subset\dom\varphi^*$, so $0\in\intr(\dom\varphi^*)$ and $\int_{\R^n} e^{-\varphi^*}\ge |B(0,c_1/2)|e^{-C_1}>0$. By definition $\varphi^*(0)=\sup_x(-\varphi(x))=-\inf_{\R^n}\varphi$, which is finite because $\varphi$ is proper and bounded below by $-C_1$.
+
+(c) Using the ball $\overline{B(x_0,r_0)}\subset K_0$ from part (a), we have for all $y\in\R^n$:
+\[
+  \varphi^*(y)-\langle x_0,y\rangle = \sup_{x\in\R^n}\{\langle x-x_0,y\rangle-\varphi(x)\}
+  \ge \sup_{|u|\le r_0}\{\langle u,y\rangle-M_0\} = r_0|y|-M_0.
+\]
+Hence $F(x_0)\le e^{M_0}\int_{\R^n} e^{-r_0|y|}\,dy<\infty$. On the other hand, for any $z\neq 0$, the spherical cap $H_z := \{y\in B(0,c_1/2):\langle y,z/|z|\rangle\ge c_1/4\}$ has a positive volume $v_0>0$ independent of $z$, and on $H_z$ we have $-\varphi^*(y)+\langle z,y\rangle \ge -C_1 + \frac{c_1}{4}|z|$. Therefore $F(z)\ge v_0 e^{-C_1 + (c_1/4)|z|}\to+\infty$ as $|z|\to\infty$.
+
+By Fatou's lemma, $F:\R^n\to(0,+\infty]$ is lower semicontinuous. For distinct $z_1,z_2$ with $F(z_1),F(z_2)<\infty$ and $\theta\in(0,1)$, strict convexity of $t\mapsto e^t$ implies strict pointwise inequality for all $y\in B(0,c_1/2)$ outside the hyperplane $\langle z_1-z_2,y\rangle=0$, so $F$ is strictly convex on $\{z:F(z)<\infty\}$. Being coercive, lower semicontinuous, proper, and strictly convex, $F$ attains its global minimum at a unique point $z_*\in\R^n$, with $0<F(z_*)<\infty$. Finally, applying part (d) below to $\psi(x)=\varphi(x+z_*)$ (which satisfies $\int e^{-\psi^*}=F(z_*)<\infty$) yields $0\in\intr(\dom\psi)$, i.e.\ $z_*\in\intr(\dom\varphi)$.
+
+(d) Because $\varphi$ is proper, lower semicontinuous, and convex, the Fenchel--Moreau theorem gives $\varphi=(\varphi^*)^*$, and $\varphi^*$ is proper, lower semicontinuous, and convex with $0<\int e^{-\varphi^*}<\infty$. Applying parts (a) and (b) to $\varphi^*$ directly gives part (d).
+\end{proof}
+
+\subsection{Perspective marginals and strict positivity of \texorpdfstring{$p+q$}{p+q}}\label{subsec:marginals}
+
+Assume henceforth in Sections~\ref{subsec:marginals}--\ref{subsec:poly-rigidity} that $\varphi:\R^n\to\R\cup\{+\infty\}$ is proper, lower semicontinuous, and convex with $0<\int_{\R^n} e^{-\varphi}<\infty$ and $0<\int_{\R^n} e^{-\varphi^*}<\infty$. Define the perspective marginals for $t>0$ and $\rho>0$:
+\begin{equation}\label{eq:IJ-def}
+  I(t) := t^n \int_{\R^n} e^{-t\varphi(x)}\,dx = \int_{\R^n} e^{-t\varphi(z/t)}\,dz,
+  \qquad
+  J(\rho) := \rho^n \int_{\R^n} e^{-\rho\varphi^*(y)}\,dy = \int_{\R^n} e^{-\rho\varphi^*(w/\rho)}\,dw.
+\end{equation}
+
+\begin{lemma}[Log-concavity and strict positivity of $s=p+q$]\label{lem:IJ}
+The functions $I,J:(0,\infty)\to(0,\infty)$ are smooth and log-concave. Their logarithmic derivatives at $1$,
+\[
+  p := (\log I)'(1) = n - \frac{\int_{\R^n} \varphi(x) e^{-\varphi(x)}\,dx}{\int_{\R^n} e^{-\varphi(x)}\,dx},
+  \qquad
+  q := (\log J)'(1) = n - \frac{\int_{\R^n} \varphi^*(y) e^{-\varphi^*(y)}\,dy}{\int_{\R^n} e^{-\varphi^*(y)}\,dy},
+\]
+satisfy $p\ge\varphi^*(0)$, $q\ge\varphi(0)$, and
+\begin{equation}\label{eq:s-pos}
+  s := p + q > 0.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:coercivity}(a), $\varphi(x)\ge c_1|x|-C_1$, so $e^{-t\varphi(x)}\le e^{t C_1 - t c_1|x|}$ is integrable for every $t>0$. Moreover, for $t$ in any compact interval $[a_0,b_0]\subset(0,\infty)$ and any integer $k\ge 1$, the set $\{x:\varphi(x)<0\}$ is bounded (contained in $\{c_1|x|<C_1\}$) with $\varphi(x)\ge -C_1$, while on $\{\varphi\ge 0\}$ the function $u^k e^{-(a_0/2)u}$ is bounded; hence $|\varphi(x)|^k e^{-t\varphi(x)}$ is uniformly dominated by an $L^1(\R^n)$ function on $[a_0,b_0]$. Dominated convergence yields $I\in C^\infty(0,\infty)$ and the displayed formula for $p$. The same argument applies to $J$ and $q$.
+
+For log-concavity, let $t_1,t_2>0$, $\theta\in(0,1)$, and $t=\theta t_1+(1-\theta)t_2$. Put $\lambda=\theta t_1/t\in(0,1)$, so $1-\lambda=(1-\theta)t_2/t$. For any $z_1,z_2\in\R^n$, convexity of $\varphi$ implies
+\[
+  t\,\varphi\!\left(\frac{\theta z_1+(1-\theta)z_2}{t}\right)
+  = t\,\varphi\!\left(\lambda\frac{z_1}{t_1}+(1-\lambda)\frac{z_2}{t_2}\right)
+  \le \theta t_1\varphi\!\left(\frac{z_1}{t_1}\right) + (1-\theta)t_2\varphi\!\left(\frac{z_2}{t_2}\right),
+\]
+which holds also when either right-hand term is $+\infty$. Thus $h(\theta z_1+(1-\theta)z_2)\ge f(z_1)^\theta g(z_2)^{1-\theta}$ for $f(z)=e^{-t_1\varphi(z/t_1)}$, $g(z)=e^{-t_2\varphi(z/t_2)}$, and $h(z)=e^{-t\varphi(z/t)}$. The Pr\'ekopa--Leindler inequality \cite{Leindler1972,Prekopa1973,Gardner2002} therefore gives $I(t)\ge I(t_1)^\theta I(t_2)^{1-\theta}$, so $\log I$ is concave on $(0,\infty)$. Identically, $\log J$ is concave on $(0,\infty)$.
+
+To prove $p\ge\varphi^*(0)$, note that since $\varphi$ is lower semicontinuous and coercive, it attains its global minimum $m_1 := \inf_{\R^n}\varphi = -\varphi^*(0)$ at some point $x_1\in\R^n$. Set $\tilde\varphi(x) := \varphi(x+x_1)-m_1 \ge 0$, so $\tilde\varphi(0)=0$. For every $t\ge 1$ and $x\in\R^n$, convexity gives $\tilde\varphi(x) = \tilde\varphi(\frac{1}{t}(tx)+(1-\frac{1}{t})0) \le \frac{1}{t}\tilde\varphi(tx)$, hence $t\tilde\varphi(x)\le\tilde\varphi(tx)$ everywhere. Integrating yields
+\begin{equation}\label{eq:homog-mono}
+  e^{t m_1} I(t) = t^n \int_{\R^n} e^{-t\tilde\varphi(x)}\,dx
+  \ge t^n \int_{\R^n} e^{-\tilde\varphi(tx)}\,dx
+  = \int_{\R^n} e^{-\tilde\varphi(u)}\,du = e^{m_1} I(1) \qquad (t\ge 1).
+\end{equation}
+Thus $g(t) := \log I(t) + t m_1$ satisfies $g(t)\ge g(1)$ for all $t\ge 1$, so $g'(1) = p + m_1 \ge 0$, i.e.\ $p\ge -m_1 = \varphi^*(0)$. Applying the same argument to $\varphi^*$ gives $q\ge -\inf_{\R^n}\varphi^* = \varphi(0)$.
+
+By the Fenchel--Young inequality at $(0,0)$, $\varphi(0)+\varphi^*(0)\ge 0$, so $s=p+q\ge\varphi^*(0)+\varphi(0)\ge 0$. Suppose for contradiction that $s=0$. Then $p=\varphi^*(0)$, $q=\varphi(0)$, and $\varphi(0)+\varphi^*(0)=0$. In particular $m_1=-\varphi^*(0)=\varphi(0)$, so we may choose $x_1=0$ and $\tilde\varphi(x)=\varphi(x)-\varphi(0)$. The function $g(t)=\log I(t)+t m_1$ is concave on $(0,\infty)$ with $g'(1)=0$, whence $g(t)\le g(1)$ for all $t>0$; combined with \eqref{eq:homog-mono}, this forces $g(t)=g(1)$ for all $t\ge 1$, i.e.
+\[
+  \int_{\R^n} \bigl(e^{-t\tilde\varphi(x)} - e^{-\tilde\varphi(tx)}\bigr)\,dx = 0 \qquad \text{for every } t\ge 1.
+\]
+Since $e^{-t\tilde\varphi(x)}\ge e^{-\tilde\varphi(tx)}$ everywhere, for each fixed $t\ge 1$ we have $t\tilde\varphi(x)=\tilde\varphi(tx)$ for Lebesgue-almost every $x\in\R^n$.
+
+Let $U := \intr(\dom\tilde\varphi)$. By Lemma~\ref{lem:coercivity}(d), $0\in U$, so $B(0,r)\subset U$ for some $r>0$. Fix any $x\in U$ and choose $\delta>0$ with $B(x,\delta)\subset U$. On $B(x,\delta)$ we have $e^{-2\tilde\varphi}>0$, so the a.e.\ equality at $t=2$ implies that $2 B(x,\delta)\cap\dom\tilde\varphi$ is dense in $2 B(x,\delta)$. Choose $\theta>1$ close enough to $1$ that $2\theta x\in 2 B(x,\delta)$, and then choose $y\in 2 B(x,\delta)\cap\dom\tilde\varphi$ with $|y-2\theta x|<(\theta-1)r$. Then $w := (2\theta x - y)/(\theta-1)$ lies in $B(0,r)\subset U$, and $2x = \frac{1}{\theta}y + (1-\frac{1}{\theta})w$; since $y\in\dom\tilde\varphi$ and $w$ is interior to $\dom\tilde\varphi$, convexity places $2x$ in $\intr(\dom\tilde\varphi)=U$. Thus $2U\subset U$. By induction $B(0,2^k r)\subset U$ for all $k\ge 1$, so $\dom\tilde\varphi=\R^n$.
+
+Being finite and convex on $\R^n$, $\tilde\varphi$ is continuous on $\R^n$. Hence $t\tilde\varphi(x)=\tilde\varphi(tx)$ holds for all $x\in\R^n$ and all $t\ge 1$; for $0<t<1$, substituting $x\mapsto tx$ with parameter $t^{-1}>1$ gives $\tilde\varphi(tx)=t\tilde\varphi(x)$, extending the identity to all $t>0$. Thus $\tilde\varphi$ is positively $1$-homogeneous. Defining $K_*:=\{y\in\R^n:\langle x,y\rangle\le\tilde\varphi(x)\text{ for all }x\in\R^n\}$, positive homogeneity gives
+\[
+  \varphi^*(y) = \sup_{x\in\R^n}\{\langle x,y\rangle - \tilde\varphi(x) - \varphi(0)\} = -\varphi(0) + \iota_{K_*}(y).
+\]
+Since $0<\int e^{-\varphi^*}<\infty$, we have $0<|K_*|<\infty$, and therefore $J(\rho) = |K_*|\,\rho^n e^{\rho\varphi(0)}$ for all $\rho>0$. Differentiating $\log J$ at $\rho=1$ gives $q = n + \varphi(0) > \varphi(0)$, contradicting $q=\varphi(0)$. Hence $s=p+q>0$.
+\end{proof}
+
+\subsection{The perspective cone and projective slice in \texorpdfstring{$\R^{n+1}$}{R\^{}(n+1)}}\label{subsec:cone-slice}
+
+Set $m := n+2$, and define the perspective cone $C_\varphi\subset\R^n\times\R\times\R=\R^m$ by
+\begin{equation}\label{eq:Cphi}
+  C_\varphi := \cl\bigl\{(tx,t\sigma,t) : t>0,\ x\in\dom\varphi,\ \sigma\ge\varphi(x)\bigr\},
+\end{equation}
+together with its positive dual cone
+\[
+  D_\varphi := C_\varphi^* = \{w\in\R^m : \langle w,z\rangle \ge 0 \text{ for all } z\in C_\varphi\}.
+\]
+For $V\in\intr D_\varphi$ and $U\in\intr C_\varphi$, write $\chi_{C_\varphi}(V)=\int_{C_\varphi} e^{-\langle V,z\rangle}\,dz$ and $\chi_{D_\varphi}(U)=\int_{D_\varphi} e^{-\langle U,w\rangle}\,dw$ using $m$-dimensional Lebesgue measure.
+
+\begin{lemma}[Perspective-cone duality and reduction to $\R^{n+1}$]\label{lem:cone-slice}
+With $p,q\in\R$ and $s=p+q>0$ from Lemma~\ref{lem:IJ}, set $\varepsilon := s/n > 0$ and define
+\[
+  V := (0,1,p+\varepsilon)\in\R^n\times\R\times\R,
+  \qquad
+  U := (0,q+\varepsilon,1)\in\R^n\times\R\times\R.
+\]
+Then:
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item $C_\varphi$ is a closed, convex, solid, pointed cone in $\R^{n+2}$, and $C_\varphi\cap\{t>0\} = \{(tx,t\sigma,t) : t>0,\, x\in\dom\varphi,\, \sigma\ge\varphi(x)\}$.
+  \item $D_\varphi\cap\{\rho>0\} = \{(w,\rho,\tau)\in\R^n\times(0,\infty)\times\R : \tau\ge \rho\,\varphi^*(-w/\rho)\}$.
+  \item $V\in\intr D_\varphi$, $U\in\intr C_\varphi$, $\langle U,V\rangle = \frac{n+2}{n}s$, and
+  \begin{equation}\label{eq:chi-IJ}
+    \chi_{C_\varphi}(V) = \int_0^\infty e^{-(p+\varepsilon)t} I(t)\,dt,
+    \qquad
+    \chi_{D_\varphi}(U) = \int_0^\infty e^{-(q+\varepsilon)\rho} J(\rho)\,d\rho.
+  \end{equation}
+  \item There exists a convex body $K\subset\R^{n+1}$ with $0\in\intr K$ such that
+  \begin{equation}\label{eq:slice-identity}
+    \frac{((n+1)!)^2}{(n+2)^{n+2}}\,|K|\,|K^\circ|
+    = \left(\frac{s}{n}\right)^{n+2} \chi_{C_\varphi}(V)\,\chi_{D_\varphi}(U).
+  \end{equation}
+  Moreover, $K$ is a simplex in $\R^{n+1}$ if and only if $C_\varphi$ is a simplicial cone \textup{(}an invertible linear image of $\R_{\ge 0}^{n+2}$\textup{)}.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Put $C_\varphi^+ := \{(tx,t\sigma,t) : t>0,\, x\in\dom\varphi,\, \sigma\ge\varphi(x)\}$. Convexity of $\varphi$ implies that $C_\varphi^+$ is a convex cone, so its closure $C_\varphi$ is a closed convex cone. If $(t_k x_k, t_k \sigma_k, t_k)\in C_\varphi^+$ converges to $(y,r,t)$ with $t>0$, then $x_k\to y/t$ and $\sigma_k\to r/t$; lower semicontinuity of $\varphi$ gives $\varphi(y/t)\le\liminf\varphi(x_k)\le\liminf \sigma_k = r/t$, so $(y,r,t)\in C_\varphi^+$. Hence $C_\varphi\cap\{t>0\}=C_\varphi^+$.
+
+Because $0\in\intr(\dom\varphi)$ (Lemma~\ref{lem:coercivity}(d)), $\varphi$ is bounded above by some $M>0$ on a ball $B(0,\delta)$. Then $\{(y,r,t):t\in(1/2,2),\,|y|<\delta/2,\,r>2M\}\subset C_\varphi^+$ (since $|y/t|<\delta$ and $t\varphi(y/t)\le tM<2M<r$), so $C_\varphi$ is solid. To see that $C_\varphi$ is pointed, note first that $t\ge 0$ on $C_\varphi$, so any vector $(y,r,t)\in C_\varphi\cap(-C_\varphi)$ has $t=0$. Choose $(t_k x_k, t_k \sigma_k, t_k)\in C_\varphi^+$ converging to $(y,r,0)$ (so $t_k\downarrow 0$). Lemma~\ref{lem:coercivity}(a) gives $t_k \sigma_k \ge c_1|t_k x_k|-t_k C_1$; letting $k\to\infty$ gives $r\ge c_1|y|$. Applying the same estimate to $(-y,-r,0)\in C_\varphi$ gives $-r\ge c_1|y|$. Adding yields $0\ge 2c_1|y|$, hence $y=0$ and $r=0$.
+
+(b) By density of $C_\varphi^+$ in $C_\varphi$, a vector $(w,\rho,\tau)\in\R^n\times\R\times\R$ belongs to $D_\varphi$ if and only if $\langle w,x\rangle+\rho\sigma+\tau\ge 0$ for all $x\in\dom\varphi$ and $\sigma\ge\varphi(x)$. Letting $\sigma\to+\infty$ forces $\rho\ge 0$; for $\rho>0$, dividing by $\rho$ gives $\tau/\rho \ge \sup_{x\in\dom\varphi}\{\langle -w/\rho,x\rangle-\varphi(x)\}=\varphi^*(-w/\rho)$.
+
+(c) By Lemmas~\ref{lem:coercivity}(b) and~\ref{lem:IJ}, $0\in\intr(\dom\varphi^*)$ and $p+\varepsilon > p\ge\varphi^*(0)$. Since $\varphi^*$ is convex and finite on a neighborhood of $0$, it is continuous at $0$. Hence for $(w,\rho,\tau)$ sufficiently close to $(0,1,p+\varepsilon)$ we have $\rho>0$, $-w/\rho\in\intr(\dom\varphi^*)$, and $\tau > \rho\,\varphi^*(-w/\rho)$, so $(w,\rho,\tau)\in D_\varphi$ by (b). Thus $V\in\intr D_\varphi$. Symmetrically, $0\in\intr(\dom\varphi)$ and $q+\varepsilon > q\ge\varphi(0)$ imply $U\in\intr C_\varphi$. Direct evaluation gives $\langle U,V\rangle = (q+\varepsilon)+(p+\varepsilon) = s+2s/n = \frac{n+2}{n}s$.
+
+Since $\{t=0\}$ and $\{\rho=0\}$ have $(n+2)$-dimensional Lebesgue measure zero, parts (a), (b), and Tonelli's theorem give
+\begin{align*}
+  \chi_{C_\varphi}(V) &= \int_0^\infty dt\int_{\R^n} dy\int_{t\varphi(y/t)}^\infty e^{-r-(p+\varepsilon)t}\,dr
+    = \int_0^\infty e^{-(p+\varepsilon)t}\!\left(\int_{\R^n} e^{-t\varphi(y/t)}\,dy\right)dt\\
+    &= \int_0^\infty e^{-(p+\varepsilon)t} I(t)\,dt,\\
+  \chi_{D_\varphi}(U) &= \int_0^\infty d\rho\int_{\R^n} dw\int_{\rho\varphi^*(-w/\rho)}^\infty e^{-(q+\varepsilon)\rho-\tau}\,d\tau
+    = \int_0^\infty e^{-(q+\varepsilon)\rho}\!\left(\int_{\R^n} e^{-\rho\varphi^*(-w/\rho)}\,dw\right)d\rho,
+\end{align*}
+and substituting $z=-w$ in the inner integral produces $J(\rho)$, proving \eqref{eq:chi-IJ}.
+
+(d) Rescale $V$ to $\widetilde{V} := \frac{n}{s}V\in\intr D_\varphi$, so that $\langle U,\widetilde{V}\rangle = n+2 = m$. The change of variables $u=\frac{n}{s}z$ in $\R^m$ gives $\chi_{C_\varphi}(\widetilde{V}) = (s/n)^{n+2}\chi_{C_\varphi}(V)$. Choose any basis $e'_1,\dots,e'_{n+1}$ of the hyperplane $\widetilde{V}^\perp\subset\R^m$. Since $\langle \widetilde{V},U\rangle=m\neq 0$, the vectors $e'_1,\dots,e'_{n+1},\frac{1}{m}U$ form a basis of $\R^m$. Let $B\in\GL_m(\R)$ be the unique invertible linear map whose inverse has columns $e'_1,\dots,e'_{n+1},\frac{1}{m}U$. Then
+\[
+  BU = (0,m)\in\R^{n+1}\times\R,
+  \qquad
+  B^{-\mathsf{T}}\widetilde{V} = (0,1)\in\R^{n+1}\times\R,
+\]
+since $(B^{-\mathsf{T}}\widetilde{V})_j = \langle\widetilde{V}, B^{-1}e_j\rangle = \delta_{j,m}$.
+
+Set $\widetilde{C} := B C_\varphi$, $\widetilde{D} := \widetilde{C}^* = B^{-\mathsf{T}} D_\varphi$, and define the height-one slice
+\[
+  K := \{x\in\R^{n+1} : (x,1)\in\widetilde{C}\}\subset\R^{n+1}.
+\]
+Because $(0,1)=B^{-\mathsf{T}}\widetilde{V}\in\intr\widetilde{D}$, there exists $c>0$ such that $t = \langle(0,1),(y,t)\rangle \ge c|(y,t)|$ for all $(y,t)\in\widetilde{C}$. Thus $K$ is bounded (every $x\in K$ satisfies $|x|\le 1/c$), closed, and convex. Because $(0,m)=BU\in\intr\widetilde{C}$, dividing by $m$ yields $(0,1)\in\intr\widetilde{C}$, so $0\in\intr K$. Hence $K\subset\R^{n+1}$ is a convex body with $0\in\intr K$, and $\widetilde{C} = \{(tx,t):t\ge 0,\,x\in K\}$. For its dual cone,
+\[
+  (w,\tau)\in\widetilde{D}
+  \iff \langle w,x\rangle+\tau\ge 0\ \text{for all } x\in K
+  \iff \tau\ge 0 \text{ and } -w\in\tau K^\circ.
+\]
+Using the cone-Laplace correspondence of Klartag \cite[Lemma~2.1]{Klartag2018} (see also \cite[Lemma~2.1]{OpenAIGeneralMahler2026}), slice integration and linear invariance $|\det B|\cdot|\det B^{-\mathsf{T}}|=1$ give
+\begin{align*}
+  \chi_{\widetilde{C}}(0,1) &= \int_0^\infty e^{-t} |t K|\,dt = (n+1)!\,|K|,\\
+  \chi_{\widetilde{D}}(0,m) &= \int_0^\infty e^{-m\tau} |\tau K^\circ|\,d\tau = \frac{(n+1)!}{m^m}\,|K^\circ|,
+\end{align*}
+and hence
+\[
+  \left(\frac{s}{n}\right)^{n+2}\chi_{C_\varphi}(V)\chi_{D_\varphi}(U)
+  = \chi_{C_\varphi}(\widetilde{V})\chi_{D_\varphi}(U)
+  = \chi_{\widetilde{C}}(0,1)\chi_{\widetilde{D}}(0,m)
+  = \frac{((n+1)!)^2}{(n+2)^{n+2}}\,|K|\,|K^\circ|,
+\]
+proving \eqref{eq:slice-identity}. Finally, if $K=\conv\{p_0,\dots,p_{n+1}\}$ is a simplex in $\R^{n+1}$, then $(p_0,1),\dots,(p_{n+1},1)\in\R^{n+2}$ are linearly independent and generate $\widetilde{C}$, so $C_\varphi=B^{-1}\widetilde{C}$ is a simplicial cone; conversely, if $C_\varphi$ is generated by $n+2$ linearly independent rays, each mapped ray in $\widetilde{C}$ has positive last coordinate (since $t\ge c|(y,t)|$ on $\widetilde{C}\setminus\{0\}$), so normalizing to height $1$ produces $n+2$ affinely independent points whose convex hull is $K$.
+\end{proof}
+
+\subsection{Polynomial degree rigidity for simplicial perspective cones}\label{subsec:poly-rigidity}
+
+\begin{lemma}[Simplicial perspective cone with affine log-marginals]\label{lem:poly-rigidity}
+Suppose that $C_\varphi\subset\R^{n+2}$ is a simplicial cone and that
+\begin{equation}\label{eq:affine-IJ}
+  I(t) = I(1)\,e^{p(t-1)} \quad (t>0),
+  \qquad
+  J(\rho) = J(1)\,e^{q(\rho-1)} \quad (\rho>0).
+\end{equation}
+Then there exist $B\in\GL_n(\R)$, $a\in\R^n$, and $d\in\R$ such that
+\begin{equation}\label{eq:phi-shifted-form}
+  \varphi(x) = \varphi_0(Bx+a) + d \qquad \text{for all } x\in\R^n.
+\end{equation}
+Moreover, for any function of the form \eqref{eq:phi-shifted-form}, one has $1+a_i>0$ for every $i=1,\dots,n$ whenever $M(\varphi)<\infty$, and
+\begin{equation}\label{eq:M-exact}
+  M(\varphi) = e^n \prod_{i=1}^n \frac{e^{a_i}}{1+a_i} \ge e^n,
+\end{equation}
+with equality if and only if $a=0$.
+\end{lemma}
+
+\begin{proof}
+Since $C_\varphi$ is a simplicial cone in $\R^{n+2}$, there exists $R\in\GL_{n+2}(\R)$ with columns $r_1,\dots,r_{n+2}$ such that $C_\varphi = R(\R_{\ge 0}^{n+2})$. Let $v_1,\dots,v_{n+2}$ be the columns of $R^{-\mathsf{T}}$; then $\langle v_i,r_j\rangle=\delta_{ij}$ and $D_\varphi = C_\varphi^* = R^{-\mathsf{T}}(\R_{\ge 0}^{n+2})$.
+
+For any $\lambda>p$, since $p\ge\varphi^*(0)$ and $0\in\intr(\dom\varphi^*)$, the vector $V_\lambda := (0,1,\lambda)$ belongs to $\intr D_\varphi$ by the argument of Lemma~\ref{lem:cone-slice}(c). Hence $\langle V_\lambda, r_j\rangle > 0$ for every $j=1,\dots,n+2$. Changing variables $z=R\xi$ ($\xi\in\R_{\ge 0}^{n+2}$) evaluates $\chi_{C_\varphi}(V_\lambda)$ directly, while Tonelli's theorem and \eqref{eq:affine-IJ} evaluate it via $I(t)$:
+\[
+  \frac{|\det R|}{\prod_{j=1}^{n+2}\langle V_\lambda, r_j\rangle}
+  = \chi_{C_\varphi}(V_\lambda)
+  = \int_0^\infty e^{-\lambda t} I(1)e^{p(t-1)}\,dt
+  = \frac{I(1)e^{-p}}{\lambda-p}
+  \qquad (\lambda>p).
+\]
+Writing $u_j := \langle(0,1,0),r_j\rangle$ and $w_j := \langle(0,0,1),r_j\rangle$, we obtain the identity
+\[
+  \prod_{j=1}^{n+2} (u_j + \lambda w_j) = \frac{|\det R|}{I(1)e^{-p}}(\lambda - p) \qquad \text{for all } \lambda>p.
+\]
+Both sides are real polynomials in $\lambda$ agreeing on the infinite interval $(p,\infty)$, so they are identical polynomials. The right-hand side has degree $1$, and each linear factor on the left-hand side is strictly positive on $(p,\infty)$ and hence nonzero. Therefore the degree of the left-hand side is the number of indices $j$ with $w_j\neq 0$, so there is a unique index $j_0$ with $w_{j_0}\neq 0$, and letting $\lambda\to+\infty$ gives $w_{j_0}>0$. Expanding $(0,0,1)$ in the dual basis $\{v_j\}$ gives
+\[
+  (0,0,1) = \sum_{j=1}^{n+2} \langle(0,0,1),r_j\rangle v_j = \sum_{j=1}^{n+2} w_j v_j = w_{j_0} v_{j_0}.
+\]
+Relabeling so that $j_0=n+2$ and replacing $v_{n+2}\leftarrow w_{n+2}v_{n+2}$, $r_{n+2}\leftarrow w_{n+2}^{-1}r_{n+2}$ (which preserves $C_\varphi$, $D_\varphi$, and $\langle v_i,r_j\rangle=\delta_{ij}$), we obtain $v_{n+2}=(0,0,1)$.
+
+We apply the dual argument to $U_\mu := (0,\mu,1)\in\intr C_\varphi$ for all $\mu>q$. Changing variables $w=R^{-\mathsf{T}}\eta$ and using \eqref{eq:affine-IJ} for $J(\rho)$ yields
+\[
+  \frac{|\det R|^{-1}}{\prod_{i=1}^{n+2}\langle U_\mu, v_i\rangle}
+  = \chi_{D_\varphi}(U_\mu)
+  = \int_0^\infty e^{-\mu\rho} J(1)e^{q(\rho-1)}\,d\rho
+  = \frac{J(1)e^{-q}}{\mu-q}
+  \qquad (\mu>q).
+\]
+As polynomials in $\mu$, $\prod_{i=1}^{n+2}(\langle(0,0,1),v_i\rangle + \mu\langle(0,1,0),v_i\rangle)$ has degree $1$, so there is a unique index $i_0\in\{1,\dots,n+2\}$ with $\tilde{w}_{i_0}:=\langle(0,1,0),v_{i_0}\rangle\neq 0$, and $\tilde{w}_{i_0}>0$. Since $v_{n+2}=(0,0,1)$, we have $\langle(0,1,0),v_{n+2}\rangle=0$, so $i_0\neq n+2$. Relabeling $\{1,\dots,n+1\}$ so that $i_0=n+1$ and rescaling $v_{n+1}\leftarrow\tilde{w}_{n+1}^{-1}v_{n+1}$, $r_{n+1}\leftarrow\tilde{w}_{n+1}r_{n+1}$, we achieve
+\[
+  v_i = (g_i, 0, c_i) \quad (1\le i\le n),
+  \qquad
+  v_{n+1} = (g_{n+1}, 1, c_{n+1}),
+  \qquad
+  v_{n+2} = (0, 0, 1),
+\]
+for vectors $g_1,\dots,g_{n+1}\in\R^n$ and scalars $c_1,\dots,c_{n+1}\in\R$. Expanding the determinant of the $(n+2)\times(n+2)$ matrix $R^{-1}$ (whose rows are $v_1^{\mathsf{T}},\dots,v_{n+2}^{\mathsf{T}}$) along its last row $(0,0,1)$ and then along its $(n+1)$-st column $(0,\dots,0,1)^{\mathsf{T}}$ gives $\det(R^{-1}) = \det A_n \neq 0$, where $A_n$ is the $n\times n$ matrix with rows $g_1^{\mathsf{T}},\dots,g_n^{\mathsf{T}}$. Hence $A_n\in\GL_n(\R)$.
+
+By Lemma~\ref{lem:cone-slice}(a) and $C_\varphi = D_\varphi^* = \{z\in\R^{n+2}:\langle v_i,z\rangle\ge 0\text{ for all }i\}$, we have for every $(x,\sigma)\in\R^n\times\R$:
+\[
+  (x,\sigma)\in\epi\varphi \iff (x,\sigma,1)\in C_\varphi
+  \iff \begin{cases}
+    \langle g_i,x\rangle + c_i \ge 0 & (1\le i\le n),\\
+    \langle g_{n+1},x\rangle + \sigma + c_{n+1} \ge 0.
+  \end{cases}
+\]
+Consequently, for every $x\in\R^n$,
+\[
+  \varphi(x) = -\langle g_{n+1},x\rangle - c_{n+1} + \iota_E(x),
+  \qquad E := \{x\in\R^n : \langle g_i,x\rangle + c_i \ge 0\ \text{for } 1\le i\le n\}.
+\]
+Since $A_n\in\GL_n(\R)$, we can write $-g_{n+1} = \sum_{i=1}^n \gamma_i g_i$ uniquely for $\gamma_1,\dots,\gamma_n\in\R$. Under the affine change of variables $\zeta = A_n x + c\in\R_{\ge 0}^n$ (where $c=(c_1,\dots,c_n)$), we have $\varphi(x) = \sum_{i=1}^n \gamma_i\zeta_i + d_0$ on $E$, where $d_0 := -c_{n+1}-\sum_{i=1}^n \gamma_i c_i$. Finiteness of
+\[
+  \int_{\R^n} e^{-\varphi(x)}\,dx = |\det A_n|^{-1} e^{-d_0} \prod_{i=1}^n \int_0^\infty e^{-\gamma_i\zeta_i}\,d\zeta_i
+\]
+forces $\gamma_i>0$ for every $i=1,\dots,n$. Define $B\in\GL_n(\R)$ to be the matrix with $i$-th row $\gamma_i g_i^{\mathsf{T}}$, set $a := (\gamma_1 c_1 - 1,\dots,\gamma_n c_n - 1)\in\R^n$, and set $d := d_0 + n$. Then $(Bx+a)_i = \gamma_i\zeta_i - 1$, so $x\in E \iff Bx+a\in[-1,\infty)^n$, and on $E$,
+\[
+  \sum_{i=1}^n (Bx+a)_i + d = \sum_{i=1}^n (\gamma_i\zeta_i - 1) + d_0 + n = \sum_{i=1}^n \gamma_i\zeta_i + d_0 = \varphi(x).
+\]
+This proves \eqref{eq:phi-shifted-form} for all $x\in\R^n$.
+
+Finally, let $\varphi(x)=\varphi_0(Bx+a)+d$ with $B\in\GL_n(\R)$, $a\in\R^n$, $d\in\R$. Substituting $u=Bx+a$ gives
+\[
+  \int_{\R^n} e^{-\varphi(x)}\,dx = |\det B|^{-1} e^{-d} \int_{[-1,\infty)^n} e^{-\sum_{i=1}^n u_i}\,du = |\det B|^{-1} e^{n-d}.
+\]
+For the conjugate, substituting $u=Bx+a$ yields
+\[
+  \varphi^*(y) = \sup_{u\in[-1,\infty)^n}\left\{\langle B^{-1}(u-a),y\rangle - \sum_{i=1}^n u_i - d\right\}
+  = \varphi_0^*(B^{-\mathsf{T}}y) - \langle a, B^{-\mathsf{T}}y\rangle - d,
+\]
+where $\varphi_0^*(v) = n - \sum_{i=1}^n v_i + \iota_{(-\infty,1]^n}(v)$. Changing variables $v=B^{-\mathsf{T}}y$ gives
+\[
+  \int_{\R^n} e^{-\varphi^*(y)}\,dy
+  = |\det B|\,e^{d-n} \prod_{i=1}^n \int_{-\infty}^1 e^{(1+a_i)v_i}\,dv_i.
+\]
+The $i$-th one-dimensional integral is finite if and only if $1+a_i>0$, in which case it equals $e^{1+a_i}/(1+a_i)$. Multiplying the primal and dual integrals yields \eqref{eq:M-exact}. Since $e^t \ge 1+t$ for all $t>-1$ with strict inequality for $t\neq 0$, equality in \eqref{eq:M-exact} holds if and only if $a=0$.
+\end{proof}
+
+\subsection{Proofs of Theorem~\ref{thm:reduction} and the corollaries}\label{subsec:proof-main}
+
+\begin{proof}[Proof of Theorem~\ref{thm:reduction}]
+Let $\varphi:\R^n\to\R\cup\{+\infty\}$ be proper, lower semicontinuous, and convex with $0<\int_{\R^n} e^{-\varphi}<\infty$. We first prove $M(\varphi)\ge e^n$ under hypothesis (a), together with the equality characterization (b)(i) under hypothesis (b).
+
+By Lemma~\ref{lem:coercivity}(b), $\int_{\R^n} e^{-\varphi^*}>0$. If $\int_{\R^n} e^{-\varphi^*}=+\infty$, then $M(\varphi)=+\infty>e^n$ and equality cannot hold. Assume therefore that $0<\int_{\R^n} e^{-\varphi^*}<\infty$. Let $I,J$, $p,q\in\R$, and $s=p+q>0$ be given by Lemma~\ref{lem:IJ}, let $\varepsilon=s/n>0$, and let $C_\varphi,D_\varphi,U,V,K$ be given by Lemma~\ref{lem:cone-slice}.
+
+Since $\log I$ and $\log J$ are concave on $(0,\infty)$, their tangent lines at $1$ bound them from above:
+\begin{equation}\label{eq:tangent-bounds}
+  I(t) \le I(1)\,e^{p(t-1)} \quad (t>0),
+  \qquad
+  J(\rho) \le J(1)\,e^{q(\rho-1)} \quad (\rho>0).
+\end{equation}
+Integrating \eqref{eq:tangent-bounds} in \eqref{eq:chi-IJ} yields
+\begin{align*}
+  \chi_{C_\varphi}(V) &= \int_0^\infty e^{-(p+\varepsilon)t} I(t)\,dt
+    \le I(1)e^{-p}\int_0^\infty e^{-\varepsilon t}\,dt = \frac{I(1)e^{-p}}{\varepsilon},\\
+  \chi_{D_\varphi}(U) &= \int_0^\infty e^{-(q+\varepsilon)\rho} J(\rho)\,d\rho
+    \le J(1)e^{-q}\int_0^\infty e^{-\varepsilon\rho}\,d\rho = \frac{J(1)e^{-q}}{\varepsilon}.
+\end{align*}
+Combining hypothesis \eqref{eq:geom-np1} for the convex body $K\subset\R^{n+1}$ (with $0\in\intr K$, so $|K|\,|K^\circ|\ge P(K)$), identity \eqref{eq:slice-identity}, the two integral bounds above, $\varepsilon=s/n$, and $I(1)J(1)=M(\varphi)$, we obtain the chain
+\begin{align}
+  1 &\le \frac{((n+1)!)^2}{(n+2)^{n+2}}\,P(K)
+     \le \frac{((n+1)!)^2}{(n+2)^{n+2}}\,|K|\,|K^\circ|
+     = \left(\frac{s}{n}\right)^{n+2}\chi_{C_\varphi}(V)\chi_{D_\varphi}(U)\nonumber\\
+    &\le \left(\frac{s}{n}\right)^{n+2}\frac{I(1)J(1)e^{-s}}{(s/n)^2}
+     = e^{-s}\left(\frac{s}{n}\right)^n M(\varphi)
+     \le e^{-n} M(\varphi),\label{eq:master-chain}
+\end{align}
+where the final inequality follows from $x e^{1-x}\le 1$ for $x=s/n>0$ (with equality if and only if $x=1$, i.e.\ $s=n$). Thus $M(\varphi)\ge e^n$. Applying this inequality to $\varphi(\cdot+z)$ for every $z\in\R^n$ and taking the infimum over $z$ yields $\mathcal{P}(\varphi)\ge e^n$, proving part (a).
+
+Now assume hypothesis (b). For (b)(i), the sufficiency of \eqref{eq:eq-M} is given by \eqref{eq:M-exact} at $a=0$. Conversely, suppose $M(\varphi)=e^n$. Then every inequality in \eqref{eq:master-chain} is an equality. In particular:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item $P(K) = (n+2)^{n+2}/((n+1)!)^2$, so by hypothesis (b), $K\subset\R^{n+1}$ is a simplex; by Lemma~\ref{lem:cone-slice}(d), $C_\varphi\subset\R^{n+2}$ is a simplicial cone.
+  \item $\int_0^\infty e^{-(p+\varepsilon)t}\bigl(I(1)e^{p(t-1)}-I(t)\bigr)\,dt = 0$ and $\int_0^\infty e^{-(q+\varepsilon)\rho}\bigl(J(1)e^{q(\rho-1)}-J(\rho)\bigr)\,d\rho = 0$. Since both integrands are continuous and nonnegative by \eqref{eq:tangent-bounds}, equality holds in \eqref{eq:affine-IJ} for all $t,\rho>0$.
+\end{enumerate}
+Lemma~\ref{lem:poly-rigidity} then yields $\varphi(x)=\varphi_0(Bx+a)+d$ for some $B\in\GL_n(\R)$, $a\in\R^n$, $d\in\R$, and since $M(\varphi)=e^n$, \eqref{eq:M-exact} forces $a=0$. This proves (b)(i).
+
+For (b)(ii), if $\varphi(x)=\varphi_0(Bx+a)+d$, then setting $z=-B^{-1}a$ gives $\varphi(x+z)=\varphi_0(Bx)+d$, so $\mathcal{P}(\varphi)\le M(\varphi(\cdot+z))=e^n$; together with (a), $\mathcal{P}(\varphi)=e^n$. Conversely, suppose $\mathcal{P}(\varphi)=e^n$. By Lemma~\ref{lem:coercivity}(c), the infimum defining $\mathcal{P}(\varphi)$ is attained at a unique point $z_*\in\R^n$, so $\psi(x):=\varphi(x+z_*)$ is proper, lower semicontinuous, convex, and satisfies $M(\psi)=e^n$. By (b)(i), $\psi(x)=\varphi_0(Bx)+d$ for some $B\in\GL_n(\R)$ and $d\in\R$, and hence $\varphi(x)=\varphi_0(Bx - Bz_*)+d$ for all $x\in\R^n$, which is \eqref{eq:eq-P} with $a=-Bz_*$.
+\end{proof}
+
+\begin{proof}[Proof of Corollaries~\ref{cor:all-dim} and~\ref{cor:low-dim}]
+For Corollary~\ref{cor:all-dim}, Theorem~1.1 of \cite{OpenAIGeneralMahler2026} establishes both \eqref{eq:geom-np1} and its simplex equality characterization in every dimension $d=n+1\ge 2$; applying Theorem~\ref{thm:reduction} gives the result. For Corollary~\ref{cor:low-dim}(a), \cite{Mahler1938} and \cite{Meyer1991} supply \eqref{eq:geom-np1} and triangle rigidity in dimension $n+1=2$. For Corollary~\ref{cor:low-dim}(b), the Main Result of \cite{ChenLiXiXu2026} supplies \eqref{eq:geom-np1} and tetrahedron rigidity in dimension $n+1=3$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:non-lsc}]
+Let $\varphi:\R^n\to\R\cup\{+\infty\}$ be convex with $0<\int_{\R^n} e^{-\varphi}<\infty$. Because $\dom\varphi=\bigcup_{k=1}^\infty\{\varphi\le k\}$ has positive Lebesgue measure, some convex sublevel set $\{\varphi\le M_0\}$ has positive measure and therefore contains a ball $B(x_1,r_1)$, so $\intr(\dom\varphi)\neq\emptyset$. At any interior point $x_0\in\intr(\dom\varphi)$, the convex function $\varphi$ is continuous and admits a supporting affine minorant $\varphi(x)\ge\varphi(x_0)+\langle y_0,x-x_0\rangle$ for all $x\in\R^n$. Hence $\varphi^*(y_0)=\langle x_0,y_0\rangle-\varphi(x_0)<\infty$ and $\varphi^*(y)\ge\langle x_0,y\rangle-\varphi(x_0)>-\infty$ for all $y\in\R^n$, so $\varphi^*$ is proper. Consequently, the biconjugate $\bar\varphi := (\varphi^*)^*$ is proper, lower semicontinuous, and convex, and satisfies $\bar\varphi\le\varphi$ and $\bar\varphi^*=\varphi^*$ everywhere.
+
+We check that $\bar\varphi(x)=\varphi(x)$ for every $x\notin\partial\dom\varphi$. For $x_0\in\intr(\dom\varphi)$, the supporting minorant above gives $\bar\varphi(x_0)\ge\langle x_0,y_0\rangle-\varphi^*(y_0)=\varphi(x_0)\ge\bar\varphi(x_0)$. For $x_0\notin\cl(\dom\varphi)$, strictly separating $x_0$ from the closed convex set $\cl(\dom\varphi)$ gives $u\in\R^n$ and $\alpha\in\R$ with $\langle u,x_0\rangle>\alpha>\langle u,x\rangle$ for all $x\in\dom\varphi$. Picking a supporting affine minorant $\varphi(x)\ge\langle y_0,x\rangle-c_0$ (from an interior point of $\dom\varphi$), we have $\varphi^*(y_0+tu)\le c_0+t\alpha$ for all $t>0$, so $\bar\varphi(x_0)\ge\langle x_0,y_0\rangle-c_0+t(\langle u,x_0\rangle-\alpha)\to+\infty$ as $t\to\infty$, hence $\bar\varphi(x_0)=+\infty=\varphi(x_0)$.
+
+Since $\dom\varphi$ is convex, its boundary $\partial\dom\varphi$ has $n$-dimensional Lebesgue measure zero. Therefore $\bar\varphi=\varphi$ Lebesgue-almost everywhere, whence $\int e^{-\bar\varphi}=\int e^{-\varphi}$, $M(\bar\varphi)=M(\varphi)$, and $\mathcal{P}(\bar\varphi)=\mathcal{P}(\varphi)$. Applying Corollary~\ref{cor:all-dim} to $\bar\varphi$ yields \eqref{eq:func-mahler} and the necessity of \eqref{eq:eq-M}--\eqref{eq:eq-P} outside $\partial\dom\varphi$ (with $\bar\varphi$ satisfying \eqref{eq:eq-M}, resp.\ \eqref{eq:eq-P}, everywhere).
+
+Conversely, suppose $\varphi$ is convex and agrees Lebesgue-almost everywhere with a proper lower-semicontinuous convex function $\psi$ of the form \eqref{eq:eq-P}. Every $x\in\intr(\dom\psi)$ is a convex combination of points of $\intr(\dom\psi)$ at which $\varphi=\psi<\infty$, so $\intr(\dom\psi)\subset\intr(\dom\varphi)$; by continuity of convex functions on open domains, $\varphi=\psi$ everywhere on $\intr(\dom\psi)$. If $\varphi(x_0)<\infty$ for some $x_0\notin\cl(\dom\psi)$, then $\conv(\{x_0\}\cup\intr(\dom\psi))$ would contain a nonempty open subset outside $\cl(\dom\psi)$ on which $\varphi<\infty=\psi$, contradicting a.e.\ equality. Thus $\intr(\dom\psi)\subset\dom\varphi\subset\cl(\dom\psi)$, so $\partial\dom\varphi=\partial\dom\psi$ and $\bar\varphi=\varphi=\psi$ on $\intr(\dom\psi)$ and outside $\cl(\dom\psi)$. Fix $x_0\in\intr(\dom\psi)$. For any $x\in\partial\dom\psi$, convexity of $\cl(\dom\psi)$ and $x_0\in\intr(\dom\psi)$ imply $(1-t)x_0+tx\in\intr(\dom\psi)$ for every $t\in[0,1)$, so $\bar\varphi$ and $\psi$ agree along the entire half-open segment $\{(1-t)x_0+tx:t\in[0,1)\}$. Any proper lower-semicontinuous convex function $f$ with $x_0\in\dom f$ satisfies $f(x)=\lim_{t\uparrow 1} f((1-t)x_0+tx)$ (the upper bound follows from convexity and the lower bound from lower semicontinuity). Applying this radial limit to both $\bar\varphi$ and $\psi$ gives $\bar\varphi(x)=\psi(x)$ for every $x\in\partial\dom\psi$ as well, so $\bar\varphi=\psi$ everywhere on $\R^n$, hence $M(\varphi)=M(\bar\varphi)=M(\psi)$ and $\mathcal{P}(\varphi)=\mathcal{P}(\bar\varphi)=\mathcal{P}(\psi)$.
+\end{proof}
+
+\section{Verification}\label{sec:verification}
+
+All proofs in Section~\ref{sec:proofs} are complete on paper and do not depend on computation. Two pure-standard-library Python scripts accompany this preprint as independent companion checks: the verifier \texttt{verify/verify.py} (checking exact rational and high-precision numerical identities and inequalities) and the stress suite \texttt{verify/stress.py} (running independent recomputations, boundary and excluded-hypothesis checks, live mutation tests calling \texttt{verify.py} checkers, and optimization-flag refusal). Each script inspects \texttt{\_\_debug\_\_} at startup and raises \texttt{RuntimeError} under \texttt{-O} so assertions cannot be disabled.
+
+\paragraph{Commands and runtimes.}
+Run from a fresh unzip of the archive on Apple M5 Max (18 CPU cores, arm64) (runtimes vary by hardware; archived logs in \texttt{logs/}):
+\begin{verbatim}
+shasum -a 256 -c SHA256SUMS
+cd verify
+python3 -B -I verify.py            # Python 3.12.13: 0.47 s
+python3 -B -I stress.py            # Python 3.12.13: 0.13 s
+/usr/bin/python3 -B -I verify.py   # Python 3.9.6:   0.90 s
+/usr/bin/python3 -B -I stress.py   # Python 3.9.6:   0.22 s
+\end{verbatim}
+
+\paragraph{What the scripts check.}
+\begin{itemize}[itemsep=2pt]
+  \item \emph{Exact rational extremizer cone and slice simplex ($n=1,\dots,10$):} constructs the exact rational ray matrix $R$, dual normal matrix $V=R^{-\mathsf{T}}$, and coordinate map $B$ for $C_{\varphi_0}\subset\R^{n+2}$; asserts $V^{\mathsf{T}}R=I_{n+2}$, $|\det R|=1$, degree-$1$ facet-normal counts, the polynomial denominator identities $\prod_j\langle(0,1,\lambda),r_j\rangle=\lambda-n$ and $\prod_i\langle(0,\mu,1),v_i\rangle=\mu$, centroid $0$ of the slice simplex $K\subset\R^{n+1}$, exact volumes $|K|=1/(n+1)!$ and $|K^\circ|=(n+2)^{n+2}/(n+1)!$, and $|K|\,|K^\circ|=(n+2)^{n+2}/((n+1)!)^2$.
+  \item \emph{Exact rational affine-transformed extremizers (6 cases, $n=1,2,3$):} checks $M(\varphi)/e^n = \prod_i e^{a_i}/(1+a_i)\ge 1$ (with equality if and only if $a=0$) and exact barycenter $\barc(e^{-\varphi})=-B^{-1}a$.
+  \item \emph{Exact rational 2D polygon polar-volume recomputations ($n=1$):} independently computes $|K|$ and $|K^\circ|$ from explicit rational vertex coordinates via shoelace areas and edge-dual polarity for five 1D functions, including the 4-vertex trapezoid slice of $\varphi(x)=(|x|-1)_+$ evaluated at the rational interior pair $U=(0,1,1)$, $V=(0,1,2)$ ($\langle U,V\rangle=3$, distinct from the Lemma~\ref{lem:IJ} $(p,q)$ slice checked numerically below), verifying $|K|=3/4$, $|K^\circ|=27/2$, and $(4/27)|K|\,|K^\circ|=\chi_{C_\varphi}(V)\chi_{D_\varphi}(U)=3/2$.
+  \item \emph{Exact rational 3D non-simplicial cone exponential:} for $C_4=\{(x_1,x_2,x_3):x_3\ge |x_1|+|x_2|\}$, verifies $M(\varphi)/e^3 = 32/27 > 1$ via exact polygon polarity on the cross-section.
+  \item \emph{Numerical sanity checks of the master chain \eqref{eq:master-chain}:} verifies $1\le (s/n)^{n+2}\chi_{C_\varphi}(V)\chi_{D_\varphi}(U)\le e^{-s}(s/n)^n M(\varphi)\le e^{-n} M(\varphi)$ across 19 convex functions in dimensions $n=1,2,3,4$ (extremizers including constant shifts with $p<0$ or $q<0$, shifted extremizers, Gaussians, norms, simplex norms, non-symmetric $e^x-x$, quadratically perturbed extremizers, and 3D non-simplicial cones) using composite 16-point Gauss--Legendre quadrature; note that these 19 chain checks take hand-derived closed-form expressions (or 1D quadrature definitions) for $\log I$, $\log J$, $p$, and $q$ rather than recomputing them from $\varphi$ directly.
+  \item \emph{Stress and live mutation checks} (\texttt{verify/stress.py}): independently recomputes $|K|^2$ and $|K^\circ|^2$ via Gram determinants ($n=1,\dots,6$); verifies degree $n+1\ge 2$ on simplex-norm epigraph cones ($n=1,\dots,6$); performs an independent geometric slice-identity check for two non-symmetric, non-polyhedral potentials ($\varphi(x)=e^x-x$ and $\varphi(x)=\frac{1}{2}x^2+x+\iota_{[-1,\infty)}(x)$), computing $p,q,s$ and $s^3\chi_{C_\varphi}(V)\chi_{D_\varphi}(U)$ directly from $\varphi$ and $\varphi^*$ by quadrature and independently constructing the projected 2D slice body $K\subset\R^2$ from boundary rays of $C_\varphi$ to confirm $(4/27)|K|\,|K^\circ| = s^3\chi_{C_\varphi}(V)\chi_{D_\varphi}(U)$ within $10^{-4}$; evaluates the paper's closed-form formulas on golden-section Santal\'o minimization for shifted extremizers, shift divergence as $a\to -1^+$, and regular $k$-gonal cones ($k=3,4,5,6,8,12,50$) (formula evaluations rather than independent recomputations); exhibits an explicit non-convex bump perturbation of $\varphi_0$ with $M(\varphi)<e$ (showing convexity is essential); verifies strictness on small perturbations $\varphi_0+\delta x^2$; confirms 7/7 live deliberate corruptions passed into \texttt{verify.py} checkers are rejected; and verifies subprocess refusal under \texttt{python3 -O}.
+\end{itemize}
+
+\paragraph{What the scripts do not check.}
+The scripts verify finite-dimensional algebraic, geometric, and quantitative formulas on tested families and dimensions; they do not formally check the prose proof of Theorem~\ref{thm:reduction} or Corollaries~\ref{cor:all-dim}--\ref{cor:non-lsc}, nor do they re-prove \eqref{eq:geom-np1}.
+
+\section{Scope and limits}\label{sec:scope}
+
+\begin{enumerate}[itemsep=3pt]
+  \item \emph{Dependencies.} Theorem~\ref{thm:reduction} is self-contained given standard convex analysis (Fenchel--Moreau duality) and the Pr\'ekopa--Leindler inequality. Corollary~\ref{cor:all-dim} (and hence Corollary~\ref{cor:non-lsc}) depends on Theorem~1.1 of the September 22, 2026 preprint \cite{OpenAIGeneralMahler2026} (unrefereed, accompanied by a Lean 4 formalization). Corollary~\ref{cor:low-dim}(b) depends on the June 2026 preprint \cite{ChenLiXiXu2026} (also unrefereed).
+  \item \emph{Even functional Mahler conjecture.} The perspective cone $C_\varphi\subset\R^{n+2}$ is not centrally symmetric even when $\varphi$ is even, so Theorem~\ref{thm:reduction} applies to the general ($e^n$) inequality and does not address the even ($4^n$) functional Mahler equality classification for $n\ge 3$.
+  \item \emph{Unread primary sources.} The full texts of \cite{Mahler1938,Meyer1991,Santalo1949,FradeliziMeyer2008,FradeliziMeyer2010,Gardner2002,Leindler1972,Prekopa1973} were not read directly in this work (several are behind paywalls or in archival print volumes); historical attributions to them follow the citing sources \cite{OpenAIGeneralMahler2026,ChenLiXiXu2026,FradeliziGozlanZugmeyer2021,FradeliziMeyerZvavitch2023}, whose LaTeX sources were checked directly. The Pr\'ekopa--Leindler inequality \cite{Leindler1972,Prekopa1973,Gardner2002} is used as a standard theorem in convex analysis.
+  \item \emph{Peer review and formalization.} The proofs of Theorem~\ref{thm:reduction} and Corollaries~\ref{cor:all-dim}--\ref{cor:non-lsc} are on paper only; they were reviewed by independent AI referees during pre-release preparation, and have not been formalized in a proof assistant or peer reviewed by human specialists.
+\end{enumerate}
+
+\section*{AI disclosure}
+Text and code were produced with substantial help from AI systems; the author directed the work.
+
+\begin{thebibliography}{99}
+
+\bibitem{ChenLiXiXu2026}
+S.~Chen, Y.~Li, D.~Xi, and Z.-F.~Xu,
+\emph{The Mahler Conjecture in Three Dimensions},
+arXiv:2605.09334v3 (2026).
+
+\bibitem{FradeliziGozlanZugmeyer2021}
+M.~Fradelizi, N.~Gozlan, and S.~Zugmeyer,
+\emph{Transport proofs of some functional inverse Santal\'o inequalities},
+arXiv:2109.00871v3 (2021); published in \emph{High Dimensional Probability IX}, Progr.\ Probab., Birkh\"auser (2023), 123--142, \nolinkurl{doi:10.1007/978-3-031-26979-0_4}.
+
+\bibitem{FradeliziMarinSola2026}
+M.~Fradelizi and F.~Mar\'in Sola,
+\emph{Entropy, slicing problem and functional Mahler's conjecture},
+arXiv:2406.07406v1 (2024).
+
+\bibitem{FradeliziMeyer2008}
+M.~Fradelizi and M.~Meyer,
+\emph{Some functional inverse Santal\'o inequalities},
+Adv.\ Math.\ \textbf{218} (2008), no.~5, 1430--1452, doi:10.1016/j.aim.2008.03.013.
+
+\bibitem{FradeliziMeyer2010}
+M.~Fradelizi and M.~Meyer,
+\emph{Functional inequalities related to Mahler's conjecture},
+Monatsh.\ Math.\ \textbf{159} (2010), no.~1--2, 13--25, doi:10.1007/s00605-008-0064-0.
+
+\bibitem{FradeliziMeyerZvavitch2023}
+M.~Fradelizi, M.~Meyer, and A.~Zvavitch,
+\emph{Volume product},
+arXiv:2301.06131v1 (2023).
+
+\bibitem{FradeliziNakhle2023}
+M.~Fradelizi and E.~Nakhle,
+\emph{The functional form of Mahler's conjecture for even log-concave functions in dimension 2},
+Int.\ Math.\ Res.\ Not.\ IMRN (2023), no.~12, 10067--10097, doi:10.1093/imrn/rnac120, arXiv:2101.08065v2.
+
+\bibitem{Gardner2002}
+R.~J.~Gardner,
+\emph{The Brunn--Minkowski inequality},
+Bull.\ Amer.\ Math.\ Soc.\ \textbf{39} (2002), no.~3, 355--405, doi:10.1090/S0273-0979-02-00941-2.
+
+\bibitem{Klartag2018}
+B.~Klartag,
+\emph{Isotropic constants and Mahler volumes},
+Adv.\ Math.\ \textbf{330} (2018), 74--108, doi:10.1016/j.aim.2018.03.009, arXiv:1710.08084v2.
+
+\bibitem{Leindler1972}
+L.~Leindler,
+\emph{On a certain converse of H\"older's inequality. II},
+Acta Sci.\ Math.\ (Szeged) \textbf{33} (1972), 217--223.
+
+\bibitem{Mahler1938}
+K.~Mahler,
+\emph{Ein Minimalproblem f\"ur konvexe Polygone},
+Mathematica (Zutphen), Series B \textbf{7} (1938), 118--127.
+
+\bibitem{Meyer1991}
+M.~Meyer,
+\emph{Convex bodies with minimal volume product in $\R^2$},
+Monatsh.\ Math.\ \textbf{112} (1991), no.~4, 297--301, doi:10.1007/BF01351770.
+
+\bibitem{OpenAIGeneralMahler2026}
+OpenAI,
+\emph{The Mahler Conjecture for General Convex Bodies},
+Preprint, September 22, 2026 (repository commit \texttt{adc7f1241b42}),
+\url{https://github.com/openai/math/blob/adc7f1241b42/preprints/The-Mahler-Conjecture-for-General-Convex-Bodies-September-22-2026/paper.pdf}.
+
+\bibitem{Prekopa1973}
+A.~Pr\'ekopa,
+\emph{On logarithmic concave measures and functions},
+Acta Sci.\ Math.\ (Szeged) \textbf{34} (1973), 335--343.
+
+\bibitem{Santalo1949}
+L.~A.~Santal\'o,
+\emph{Un invariante af\'in para los cuerpos convexos del espacio de $n$ dimensiones},
+Portugal.\ Math.\ \textbf{8} (1949), no.~4, 155--161.
+
+\end{thebibliography}
+
+\end{document}

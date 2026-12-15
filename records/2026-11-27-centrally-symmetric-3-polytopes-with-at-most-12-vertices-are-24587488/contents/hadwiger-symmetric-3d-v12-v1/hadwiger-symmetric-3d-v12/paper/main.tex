@@ -1,0 +1,797 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,amsmath}
+\usepackage[margin=1.0in]{geometry}
+\usepackage{hyperref}
+\usepackage{url}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\cpm}{c_{\pm}}
+\newcommand{\inner}[2]{\langle #1,#2\rangle}
+\newcommand{\interior}{\operatorname{int}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\St}{\operatorname{St}}
+
+\title[Symmetric $3$-polytopes with at most $12$ vertices]{Centrally symmetric $3$-polytopes with at most $12$ vertices are illuminated by three pairs of opposite directions}
+\author{Aditya Reddy Pullagurla}
+\address{Independent Researcher}
+\email{aditya@outlook.com.au}
+\date{Version 1 --- November 27, 2026}
+
+\begin{document}
+\sloppy\emergencystretch=3em
+
+\begin{abstract}
+Let $P$ be a centrally symmetric convex polytope in $\R^3$ with at most $12$ vertices that is
+not a parallelepiped. We prove that $P$ is illuminated, in the sense of Boltyanski and
+Hadwiger, by three pairs of opposite directions. Equivalently, the X-ray number of $P$ is
+$3$; in particular the illumination number of $P$ is at most $6$. The proof starts from a
+criterion valid in every dimension: two vertices $u,w$ of a centrally symmetric polytope are
+illuminated by a common direction if and only if $u$ and $-w$ lie on no common facet. Together
+with the Danzer--Gr\"unbaum theorem on antipodal sets, a structure lemma for polytopes in
+which one vertex shares a facet with every vertex except its opposite, and a count with
+Euler's formula, this reduces the theorem to four finite case tables. The proof is written
+out in full; only the finite tables are checked by machine (in the Lean~4 kernel, and by
+three independent enumerations), and no geometric notion is formalised. We also state, as a
+conjecture, that three pairs of opposite directions suffice for every centrally symmetric
+convex body in $\R^3$ other than a parallelepiped. Exact computations on $55{,}341$
+polytopes with up to $28$ vertices found no exception; this is evidence only. The case of
+$14$ or more vertices is open.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $K\subset\R^d$ be a convex body (compact, convex, with interior points). A nonzero
+vector $u$ \emph{illuminates} a boundary point $x$ of $K$ if the ray $\{x+tu:t>0\}$ meets
+$\interior K$. The \emph{illumination number} $c(K)$ is the least size of a set of directions
+that together illuminate every boundary point; it equals the least number of smaller
+homothetic copies of $K$ that cover $K$ \cite{BMS,BezdekKhan}. The Hadwiger--Boltyanski
+conjecture states that $c(K)\le 2^d$, with equality only for parallelotopes. It is open for
+every $d\ge 3$. In $\R^3$ the best general bound is $c(K)\le 14$ \cite{Prymak}, after
+$16$ \cite{Papadoperakis}.
+
+For centrally symmetric bodies in $\R^3$ the bound $c(K)\le 8$ is a theorem of
+Lassak \cite{Lassak}. His proof gives more: $K$ is illuminated by \emph{four pairs of opposite
+directions}; see the review of \cite{Lassak} in zbMATH (Zbl~0561.52017) and the discussion in
+\cite{SV1}. We write
+\[
+  \cpm(K)=\min\bigl\{2k:\ \text{some } \pm u_1,\dots,\pm u_k \text{ illuminate } K\bigr\}.
+\]
+This is not a new invariant. A boundary point $x$ is illuminated by $u$ or by $-u$ exactly
+when the line through $x$ parallel to $u$ meets $\interior K$, that is, when $x$ is
+\emph{X-rayed} along that line in the sense of Bezdek and Zamfirescu \cite{BZ}; so
+$\cpm(K)=2X(K)$, where $X(K)$ is the X-ray number \cite{BezdekKiss,BezdekKhan}. Clearly
+$c(K)\le\cpm(K)$. Lassak's theorem reads $\cpm(K)\le 8$ for symmetric $K\subset\R^3$, and
+equality holds for the cube.
+
+What is not known is whether the parallelepipeds are the only symmetric bodies in $\R^3$
+with $c(K)=8$, or with $c(K)>6$. The bound $c(K)\le 6$ has been proved for several classes of
+bodies in $\R^3$: belt polytopes and belt bodies other than parallelotopes
+\cite{Martini,Boltyanski}, centrally symmetric cap bodies \cite{IvanovStrachan} and then all
+cap bodies \cite{AKP}, and $1$-unconditional bodies other than
+parallelepipeds \cite{SV1}, where three pairs of opposite directions are used. This note
+adds a class defined only by symmetry and the number of vertices.
+
+\begin{theorem}\label{thm:main}
+Let $P\subset\R^3$ be a centrally symmetric convex polytope with nonempty interior and at most
+$12$ vertices. If $P$ is not a parallelepiped, then $P$ is illuminated by three pairs of
+opposite directions, and by no two pairs. That is,
+\[
+   c(P)\ \le\ \cpm(P)\ =\ 6,\qquad\text{equivalently}\qquad X(P)=3 .
+\]
+\end{theorem}
+
+The bound $c(P)\le 6$ cannot be improved in this class: the octahedron has $c=6$. The
+polytopes of Theorem~\ref{thm:main} with $12$ vertices include the cuboctahedron, the
+icosahedron, and the pentagonal trapezohedron; the last one has $c=\cpm=6$, and for it the
+simple matching argument of Section~\ref{sec:pair} is not enough (Remark~\ref{rem:trap}).
+
+\begin{conjecture}\label{conj}
+Every centrally symmetric convex body $K\subset\R^3$ that is not a parallelepiped satisfies
+$\cpm(K)=6$; that is, $X(K)=3$.
+\end{conjecture}
+
+Since $\cpm$ is even and at least $6$ (Proposition~\ref{prop:lower}),
+Conjecture~\ref{conj} says that $\cpm$ takes only the values $6$ and $8$ on symmetric bodies
+in $\R^3$, and the value $8$ only on parallelepipeds. It would imply $c(K)\le 6$ for all
+these bodies. We have not found this statement in the literature we could read, and we do
+not claim that the question is new: Lassak asked whether his four-pairs theorem extends to
+higher dimensions (see \cite{SV1,SV2}), and the survey of Martini and Soltan
+\cite{MartiniSoltan}, which we were not able to consult, may contain it or a variant. The
+evidence for the conjecture is described in Section~\ref{sec:evidence}.
+
+\subsection*{Method} Write the vertices of $P$ as $\pm v_1,\dots,\pm v_m$ and call
+$C_i=\{v_i,-v_i\}$ a \emph{class}. The pair criterion (Lemma~\ref{lem:pair}) turns the
+question ``can one pair $\pm d$ illuminate both $C_i$ and $C_j$?'' into the combinatorial
+question whether $v_i$ shares a facet with both $v_j$ and $-v_j$. This defines a \emph{link
+graph} $G(P)$ on the $m$ classes, and a matching of size $\nu$ in $G(P)$ gives
+$\cpm(P)\le 2(m-\nu)$. The Danzer--Gr\"unbaum theorem shows that $G(P)$ has no four
+independent classes unless $P$ is a parallelepiped. For $m\le 5$ this almost finishes the
+proof. For $m=6$ a matching of size $3$ need not exist, and we go through the graphs
+without one: either some class is isolated, and then $P$ has a rigid two-apex structure in
+which three pairs can be found directly (Sections~\ref{sec:apex}--\ref{sec:tables}), or the
+graph cannot come from a polytope (Section~\ref{sec:proof}).
+
+\subsection*{What is proved by hand and what by machine} All geometric statements are
+proved in the text. The finite tables T1--T4 of Section~\ref{sec:tables} are statements about
+graphs on six vertices and about subsets of $\Z_8$, $\Z_9$ and $\Z_{10}$; they are checked by
+exhaustive enumeration. Section~\ref{sec:machine} says exactly what the machine checks cover.
+The written proof was drafted and checked with AI assistance, and its
+lemmas have been tested in exact arithmetic on several hundred polytopes, but it has not been
+refereed.
+
+\section{Preliminaries}\label{sec:prelim}
+
+Throughout, $P\subset\R^d$ is a convex polytope with $0\in\interior P$ and $P=-P$. Each facet
+$F$ has a unique outer normal $n_F$ with $P\subseteq\{x:\inner{n_F}{x}\le 1\}$ and
+$F=P\cap\{x:\inner{n_F}{x}=1\}$. The set $-F$ is a facet with $n_{-F}=-n_F$. No facet contains
+two opposite points $x,-x$, since then $\inner{n_F}{x}=1=-\inner{n_F}{x}$.
+
+For a boundary point $x$ of $P$, a vector $u$ illuminates $x$ if and only if
+\begin{equation}\label{eq:ill}
+  \inner{n_F}{u}<0\qquad\text{for every facet } F\ni x .
+\end{equation}
+Indeed, $x+tu\in\interior P$ for small $t>0$ exactly when $\inner{n_F}{x+tu}<1$ for all
+facets $F$, and the facets not containing $x$ impose no condition for small $t$; if
+\eqref{eq:ill} fails for some $F\ni x$, then $\inner{n_F}{x+tu}\ge 1$ for all $t>0$. If $x$
+lies in the relative interior of a face and $v$ is a vertex of that face, every facet through
+$x$ passes through $v$. Hence:
+\begin{equation}\label{eq:vert}
+  \text{a set of directions illuminates } P \iff \text{it illuminates every vertex of } P .
+\end{equation}
+By \eqref{eq:ill}, $u$ illuminates $x$ if and only if $-u$ illuminates $-x$, and $u$ never
+illuminates both $x$ and $-x$: otherwise $u$ and $-u$ would both illuminate $x$, which
+contradicts \eqref{eq:ill}. So a
+pair $\pm u$ illuminates both vertices of a class $C=\{v,-v\}$ if and only if $u$ illuminates
+$v$ or $u$ illuminates $-v$; we then say that $\pm u$ \emph{covers} $C$. By
+\eqref{eq:vert},
+\begin{equation}\label{eq:cover}
+  \cpm(P)\le 2k \iff \text{there are } u_1,\dots,u_k \text{ such that every class is covered
+  by some } \pm u_i .
+\end{equation}
+Every class $\{v,-v\}$ is covered by the pair $\pm v$, because $v+t(-v)\in\interior P$ for
+$0<t<2$.
+
+\begin{proposition}\label{prop:lower}
+For every convex body $K\subset\R^d$, $\cpm(K)\ge 2d$. For every centrally symmetric convex
+body $K\subset\R^3$, $\cpm(K)\in\{6,8\}$.
+\end{proposition}
+
+\begin{proof}
+Let $u_1,\dots,u_k$ with $k\le d-1$. Choose $h\ne 0$ orthogonal to all $u_i$ and a point $x$
+of $K$ where $\inner{h}{\cdot}$ is maximal. Then $x\in\partial K$, and
+$\inner{h}{x\pm tu_i}=\max_K\inner{h}{\cdot}$ for all $t$, so no point $x\pm tu_i$ is interior
+to $K$. Hence $k$ pairs do not illuminate $K$. The second statement follows from the first
+and Lassak's theorem \cite{Lassak} that four pairs of opposite directions illuminate $K$.
+\end{proof}
+
+Only the first statement of Proposition~\ref{prop:lower} is used in the proof of
+Theorem~\ref{thm:main}.
+
+\section{The pair criterion and the link graph}\label{sec:pair}
+
+\begin{lemma}[Pair criterion]\label{lem:pair}
+Let $P=-P\subset\R^d$ be a convex polytope with $0\in\interior P$, and let $u,w$ be vertices of
+$P$ (not necessarily distinct). There is a direction that illuminates both $u$ and $w$ if and
+only if $u$ and $-w$ do not lie on a common facet of $P$.
+\end{lemma}
+
+\begin{proof}
+If $u,-w\in F$ for a facet $F$, then $w\in -F$. A direction $d$ illuminating $u$ has
+$\inner{n_F}{d}<0$ by \eqref{eq:ill}, and one illuminating $w$ has $\inner{-n_F}{d}<0$. Both
+cannot hold.
+
+Conversely, suppose no direction illuminates both. Let $\mathcal F_u$ and $\mathcal F_w$ be
+the sets of facets through $u$ and through $w$. By \eqref{eq:ill} the system
+$\inner{n_F}{d}<0$ $(F\in\mathcal F_u)$, $\inner{n_G}{d}<0$ $(G\in\mathcal F_w)$ has no
+solution. By Gordan's theorem of the alternative there are numbers $\alpha_F\ge 0$ and
+$\beta_G\ge 0$, not all zero, with
+\[
+   h:=\sum_{F\in\mathcal F_u}\alpha_F n_F=-\sum_{G\in\mathcal F_w}\beta_G n_G .
+\]
+For every $x\in P$ we have $\inner{n_F}{x}\le 1=\inner{n_F}{u}$ for $F\in\mathcal F_u$, so
+\begin{equation}\label{eq:hu}
+  \inner{h}{x}\le \sum_F\alpha_F=\inner{h}{u}\qquad(x\in P).
+\end{equation}
+Also $-x\in P$, so $\inner{n_G}{-x}\le 1=\inner{n_G}{w}$ for $G\in\mathcal F_w$, and therefore
+\begin{equation}\label{eq:hw}
+  \inner{h}{x}=\sum_G\beta_G\inner{n_G}{-x}\le\sum_G\beta_G=\inner{h}{-w}\qquad(x\in P).
+\end{equation}
+Putting $x=-w$ in \eqref{eq:hu} and $x=u$ in \eqref{eq:hw} gives
+$\inner{h}{u}=\inner{h}{-w}=\sum_F\alpha_F=\sum_G\beta_G$. This common value is positive,
+because the $\alpha_F,\beta_G$ are not all zero. Now
+\[
+  0=\inner{h}{u}-\inner{h}{-w}=\sum_{F\in\mathcal F_u}\alpha_F\bigl(1-\inner{n_F}{-w}\bigr),
+\]
+and every term is nonnegative. Choose $F$ with $\alpha_F>0$. Then $\inner{n_F}{-w}=1$, that
+is, $-w\in F$, and $u\in F$ as well.
+\end{proof}
+
+Central symmetry is essential here: any two vertices of a tetrahedron lie on a common facet,
+and no direction illuminates two vertices of a tetrahedron.
+
+\begin{definition}\label{def:link}
+Let $P$ be as above with classes $C_i=\{v_i,-v_i\}$, $i=1,\dots,m$. The \emph{link graph}
+$G(P)$ has vertex set $\{1,\dots,m\}$; $i\ne j$ are \emph{linked} (adjacent) unless $v_i$
+shares a facet of $P$ with $v_j$ and also shares a facet with $-v_j$. (Since $F\mapsto -F$
+permutes the facets, the definition does not depend on the choice of signs and is symmetric
+in $i,j$.)
+\end{definition}
+
+\begin{corollary}\label{cor:match}
+(a) Classes $C_i\ne C_j$ are linked if and only if some pair $\pm d$ covers both.
+
+(b) If $G(P)$ has a matching of size $\nu$, then $\cpm(P)\le 2(m-\nu)$.
+\end{corollary}
+
+\begin{proof}
+(a) A pair $\pm d$ covers both classes if and only if, after replacing $d$ by $-d$ if
+necessary, $d$ illuminates $v_i$ and one of $v_j,-v_j$. By Lemma~\ref{lem:pair} such a $d$
+exists if and only if $v_i$ and $-v_j$ share no facet, or $v_i$ and $v_j$ share no facet.
+(b) Use one pair for each edge of the matching and the pair $\pm v_r$ for each unmatched
+class $C_r$; this is $\nu+(m-2\nu)$ pairs, and \eqref{eq:cover} applies.
+\end{proof}
+
+\begin{lemma}\label{lem:alpha}
+Let $P=-P\subset\R^3$ be a convex polytope with $0\in\interior P$. If $G(P)$ has four pairwise
+non-linked classes, then $P$ is a parallelepiped.
+\end{lemma}
+
+\begin{proof}
+Let $X$ be the set of the eight vertices in four pairwise non-linked classes. Call two points
+of $X$ \emph{antipodal} if they lie in two distinct parallel planes that both support
+$\conv X$. We claim that any two points $x\ne y$ of $X$ are antipodal. If $y=-x$, take a
+facet $F\ni x$ and the planes $\inner{n_F}{\cdot}=\pm 1$. Otherwise $x$ and $y$ are in
+different, non-linked classes, so $x$ and $-y$ lie on a common facet $F$; the planes
+$\inner{n_F}{\cdot}=1$ and $\inner{n_F}{\cdot}=-1$ support $P\supseteq\conv X$ and contain
+$x$ and $y$ respectively. By the theorem of Danzer and Gr\"unbaum \cite{DG}, a set in $\R^3$
+in which any two points are antipodal has at most $8$ points, and if it has $8$ points it is
+the vertex set of a parallelepiped. So $Q:=\conv X$ is a parallelepiped, $Q\subseteq P$, and
+$Q=-Q$.
+
+It remains to show $P\subseteq Q$. Let $A$ be a facet of $Q$ and $a$ its centre. The point $a$
+is the midpoint of a diagonal $[x,y]$ of the parallelogram $A$. Since $Q=-Q$, the vertex
+opposite to $x$ in $Q$ is $-x$, which is not in $A$; so $y\ne -x$, the classes of $x$ and $y$
+are different, hence non-linked, and $x,y$ lie on a common facet of $P$. Therefore
+$a\in\partial P$. A plane supporting $P$ at $a$ also supports $Q$ at $a$, and $a$ is a
+relative interior point of the facet $A$ of $Q$; so this plane is the plane of $A$. Thus $P$
+lies on the inner side of the plane of every facet of $Q$, that is, $P\subseteq Q$.
+\end{proof}
+
+\section{Polytopes with an isolated class}\label{sec:apex}
+
+From now on $d=3$. We use the following standard facts. The boundary $\partial P$ is a
+$2$-sphere. For a vertex $v$ of $P$, let $F_0,\dots,F_{k-1}$ $(k\ge 3)$ be the facets through
+$v$ in their cyclic order around $v$, so that $F_r\cap F_{r+1}$ is an edge $[v,b_{r+1}]$ and
+two non-consecutive $F_r,F_s$ meet only in $v$. The \emph{star} $\St(v)=F_0\cup\dots\cup
+F_{k-1}$ is a closed disc. Its boundary $\gamma(v)$ is a simple closed polygon made of edges
+of $P$; its vertices are exactly the vertices of $\St(v)$ other than $v$. Two vertices of
+$P$ are joined by at most one edge, and two distinct facets meet in the empty set, a vertex,
+or an edge. A vertex of $P$ that lies in a facet is a vertex of that facet.
+
+We also need two consequences of the Jordan--Schoenflies theorem.
+
+\begin{lemma}\label{lem:jordan}
+Let $D$ be a closed disc and $J\subset D$ a simple closed curve. Let $x_1,\dots,x_n$
+$(n\ge 4)$ be distinct points of $J\cap\partial D$. Then the cyclic order of
+$x_1,\dots,x_n$ along $J$ agrees, up to reversal, with their cyclic order along
+$\partial D$.
+\end{lemma}
+
+\begin{proof}
+A cyclic order up to reversal is determined by its restrictions to four points, and for four
+points $a,b,c,d$ it is determined by which of the three splittings into two pairs is the
+\emph{separating} one (each pair separates the other on the circle). Suppose $\{a,b\}$
+separates $\{c,d\}$ on $\partial D$ but not on $J$. Then $J$ contains an arc $\alpha$ from $a$
+to $b$ and an arc $\beta$ from $c$ to $d$ with $\alpha\cap\beta=\emptyset$. Enlarge $D$ to a
+closed disc $D^+$ by attaching a collar, and extend $\alpha$ and $\beta$ through the collar
+by disjoint segments to arcs $\alpha^+,\beta^+$ whose endpoints lie on $\partial D^+$ and
+which otherwise lie in the interior of $D^+$. The endpoints of $\alpha^+$ separate those of
+$\beta^+$ on $\partial D^+$. An arc that joins two boundary points of a closed disc through
+its interior cuts the disc into two parts, each containing one of the two open boundary arcs
+between its endpoints. So $\beta^+$ must meet $\alpha^+$, a contradiction.
+\end{proof}
+
+\begin{lemma}\label{lem:schoen}
+Let $\Lambda$ be a simple closed curve on the $2$-sphere $\partial P$, and let $S\subset
+\partial P$ be a closed disc with boundary $\Lambda$. Then $S$ is the closure of one of the
+two components of $\partial P\setminus\Lambda$.
+\end{lemma}
+
+\begin{proof}
+$S\setminus\Lambda$ is connected, open in $\partial P$ (invariance of domain), and closed in
+$\partial P\setminus\Lambda$. So it is a component of $\partial P\setminus\Lambda$.
+\end{proof}
+
+\begin{lemma}[Two-apex structure]\label{lem:apex}
+Let $P=-P\subset\R^3$ have $2m\ge 8$ vertices, and suppose the class $C_0=\{v_0,-v_0\}$ is
+isolated in $G(P)$. Put $N=2m-2$ and $h=m-1$. Then:
+\begin{enumerate}
+\item[(i)] every facet of $P$ contains $v_0$ or $-v_0$;
+\item[(ii)] the other $N$ vertices can be numbered $e_t$ $(t\in\Z_N)$ so that
+$\gamma(v_0)=\gamma(-v_0)$ is the cycle $e_0e_1\cdots e_{N-1}$, and $-e_t=e_{t+h}$ for all
+$t$;
+\item[(iii)] let $B=\{b_0<b_1<\dots<b_{k-1}\}\subseteq\Z_N$ be the set of $t$ for which
+$[v_0,e_t]$ is an edge $(k\ge 3)$, and let $A_r=\{b_r,b_r+1,\dots,b_{r+1}\}$ $(r\in\Z_k)$ be
+the arcs between consecutive elements of $B$. Then the facets of $P$ are exactly
+\[
+  F_r=\conv\bigl(\{v_0\}\cup\{e_t:t\in A_r\}\bigr)\quad\text{and}\quad
+  -F_r=\conv\bigl(\{-v_0\}\cup\{e_{t+h}:t\in A_r\}\bigr)\qquad(r\in\Z_k),
+\]
+and $F_0,\dots,F_{k-1}$ is the cyclic order of the facets around $v_0$;
+\item[(iv)] $B$ is \emph{proper} in the following sense: \textup{(P1)} $|A_r|\le h$ for all
+$r$; \textup{(P2)} for all $r,s\in\Z_k$ the set $A_r\cap(A_s+h)$ is empty, a single element,
+or of the form $\{t,t+1\}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $W$ be the set of the $N$ vertices other than $\pm v_0$. Since $C_0$ is linked to no
+class, $v_0$ shares a facet with every $x\in W$, and so does $-v_0$ (apply the same to $-x$
+and use $F\mapsto -F$). No facet contains both $v_0$ and $-v_0$. So the vertex set of
+$\gamma_+:=\gamma(v_0)$ is exactly $W$, and so is that of $\gamma_-:=\gamma(-v_0)=-\gamma_+$.
+
+Let $D'$ be the closure of $\partial P\setminus\St(v_0)$; by the Jordan--Schoenflies
+theorem it is a closed disc with boundary $\gamma_+$. A facet through $-v_0$ is not a facet
+through $v_0$, so its relative interior is disjoint from $\St(v_0)$; hence
+$\St(-v_0)\subseteq D'$ and $\gamma_-\subseteq D'$. By
+Lemma~\ref{lem:jordan}, applied to $J=\gamma_-$ and the $N\ge 6$ points of $W$, the cycle
+$\gamma_-$ visits the points of $W$ in the same cyclic order as $\gamma_+$, up to reversal.
+Both are cycles in the graph of $P$ with vertex set $W$. So every edge of $\gamma_-$ joins two
+vertices that are consecutive on $\gamma_+$, and since two vertices are joined by at most
+one edge, it is an edge of $\gamma_+$. Hence $\gamma_-=\gamma_+=:\gamma$. By
+Lemma~\ref{lem:schoen}, $\St(v_0)$ and $\St(-v_0)$ are closures of components of
+$\partial P\setminus\gamma$; they are different because $v_0\notin\St(-v_0)$. So
+$\partial P=\St(v_0)\cup\St(-v_0)$, which is (i).
+
+(ii) Number the vertices of $\gamma$ cyclically as $e_0,\dots,e_{N-1}$. The map $x\mapsto -x$
+maps $\gamma=\gamma_+$ to $\gamma_-=\gamma$, so it induces an automorphism of the cycle of
+length $N$; it is an involution without fixed vertex. Such an automorphism is the rotation
+by $N/2=h$ or a reflection. A reflection of an even cycle without fixed vertex exchanges the
+endpoints of an edge $[e,e']$ of $\gamma$; then $e'=-e$ and the edge contains $0$, which is
+impossible. So $-e_t=e_{t+h}$.
+
+(iii) The facets through $v_0$ are polygons $F_r$ whose boundary consists of two edges
+$[v_0,e_{b_r}]$, $[v_0,e_{b_{r+1}}]$ and a path of $\gamma$ between $e_{b_r}$ and
+$e_{b_{r+1}}$; these paths are the arcs $A_r$ in cyclic order. The facets through $-v_0$ are
+the sets $-F_r$, and by (i) there are no others.
+
+(iv) (P1): if $|A_r|\ge h+1$ then $F_r$ contains $e_{b_r}$ and $e_{b_r+h}=-e_{b_r}$, but no
+facet contains two opposite points. (P2): $F_r$ and $-F_s$ are distinct facets, and
+$F_r\cap(-F_s)$ contains neither $v_0$ nor $-v_0$. If it is an edge, it is an edge of the
+polygon $F_r$ not through $v_0$, so it joins two consecutive vertices $e_t,e_{t+1}$.
+\end{proof}
+
+\begin{lemma}[Cutting off an interval of facets]\label{lem:polar}
+Let $v$ be a vertex of a convex polytope $P\subset\R^3$ with $0\in\interior P$, and let
+$F_0,\dots,F_{k-1}$ be the facets through $v$ in cyclic order, with normals $n_0,\dots,
+n_{k-1}$. For every cyclic interval $J=\{r_0,r_0+1,\dots,r_1\}\subsetneq\Z_k$, $J\ne
+\emptyset$, there is a vector $u$ with
+\[
+   \inner{n_r}{u}<0\ \ (r\in J),\qquad \inner{n_s}{u}>0\ \ (s\in\Z_k\setminus J).
+\]
+\end{lemma}
+
+\begin{proof}
+All $n_r$ lie in the plane $H=\{y:\inner{y}{v}=1\}$, which does not contain $0$. By polar
+duality \cite[Section~2.3]{Ziegler}, the face of the polar polytope $P^{\circ}$ that
+corresponds to the vertex $v$ is the polygon $Q=P^{\circ}\cap H=\conv\{n_0,\dots,n_{k-1}\}$;
+its vertices are the points $n_r$, and $n_r,n_s$ span an edge of $Q$ exactly when
+$F_r\cap F_s$ is an edge of $P$. So $n_0,\dots,n_{k-1}$ are the vertices of the convex
+polygon $Q$ in cyclic order. The edges $[n_{r_0-1},n_{r_0}]$ and $[n_{r_1},n_{r_1+1}]$ of $Q$
+are distinct because $J$ is neither empty nor all of $\Z_k$. The line $\ell\subset H$ through
+their midpoints separates the vertices $\{n_r:r\in J\}$ strictly from the other vertices of
+$Q$. The plane through $\ell$ and $0$ meets $H$ in $\ell$; a suitably oriented normal $u$ of
+this plane has the required signs.
+\end{proof}
+
+\begin{corollary}\label{cor:interval}
+In the situation of Lemma~\ref{lem:apex}, define for $t\in\Z_N$
+\[
+  I_+(t)=\{r\in\Z_k:\ t\in A_r\},\qquad I_-(t)=\{r\in\Z_k:\ t+h\in A_r\},
+\]
+and for a nonempty cyclic interval $J\subsetneq\Z_k$
+\[
+  \mathcal C_B(J)=\bigl\{\,t \bmod h:\ t\in\Z_N,\ I_+(t)\subseteq J,\ I_-(t)\cap J=\emptyset
+  \,\bigr\}\subseteq\Z_h .
+\]
+Then there is a direction $u$ such that $\pm u$ covers the class $\{e_t,e_{t+h}\}$ for every
+$t \bmod h\in\mathcal C_B(J)$. Consequently, if $\mathcal C_B(J_1)\cup\mathcal C_B(J_2)=\Z_h$
+for two such intervals, then $\cpm(P)\le 6$.
+\end{corollary}
+
+\begin{proof}
+Take $u$ from Lemma~\ref{lem:polar} for $v=v_0$ and $J$. By Lemma~\ref{lem:apex}(iii), the
+facets through $e_t$ are the $F_r$ with $r\in I_+(t)$, with normals $n_r$, and the $-F_s$ with
+$t\in A_s+h$, that is $s\in I_-(t)$ (recall $2h=N$), with normals $-n_s$. By \eqref{eq:ill},
+$u$ illuminates $e_t$ if and only if $I_+(t)\subseteq J$ and $I_-(t)\cap J=\emptyset$. For
+the last statement use the two pairs for $J_1,J_2$ and the pair $\pm v_0$, and apply
+\eqref{eq:cover}.
+\end{proof}
+
+\section{The finite tables}\label{sec:tables}
+
+The proof uses four statements about finitely many finite objects. They contain no geometry.
+Each was checked by exhaustive enumeration; see Section~\ref{sec:machine}.
+
+\medskip\noindent\textbf{T1 (graphs on six vertices).} \emph{Let $G$ be a graph on $6$
+vertices with no independent set of size $4$ and no perfect matching. Then $G$ has an
+isolated vertex, or a vertex of degree $1$, or its vertex set splits into two sets of size
+$3$ with no edge between them.} (There are $2^{15}$ labelled graphs; $2{,}803$ satisfy the
+hypothesis.)
+
+\medskip\noindent\textbf{T3 and T4 (proper sets on $\Z_{10}$ and $\Z_{8}$).} \emph{Let
+$h\in\{4,5\}$, $N=2h$, and let $B\subseteq\Z_N$ with $|B|=k\ge 3$ be proper, that is, satisfy
+\textup{(P1)} and \textup{(P2)} of Lemma~\ref{lem:apex}. Then there are nonempty cyclic
+intervals $J_1,J_2\subsetneq\Z_k$ with $\mathcal C_B(J_1)\cup\mathcal C_B(J_2)=\Z_h$, where
+$\mathcal C_B$ is defined in Corollary~\ref{cor:interval}.} (T3 is the case $h=5$, with $223$
+proper sets among the $2^{10}$ subsets; T4 is the case $h=4$, with $65$ proper sets.)
+
+\medskip\noindent\textbf{T2 (nine-cycle with two triangles).} Consider twelve symbols
+$w_0,\dots,w_7,z,z',a,a'$ with the involution $w_i\leftrightarrow w_{i+4}$ (indices mod $8$),
+$z\leftrightarrow z'$, $a\leftrightarrow a'$, written $x\mapsto -x$. Let $\Gamma$ be the
+cyclic sequence $(w_0,w_1,\dots,w_7,z)$. For a set $B$ of at least three terms of $\Gamma$,
+cut $\Gamma$ at the elements of $B$ into arcs (each arc contains both of its end elements),
+and let $\mathcal F(B)$ consist of the sets $U=\{a\}\cup(\text{arc})$, their images $-U$, and
+the two sets $T_+=\{w_7,z,w_0\}$, $T_-=\{w_3,z',w_4\}$. Let $\mathcal E(B)$ consist of the
+pairs of consecutive terms of $\Gamma$, the images of these pairs under $x\mapsto -x$, the
+pairs $\{a,b\}$ with $b\in B$, and their images. Call $B$ \emph{admissible} if no member of
+$\mathcal F(B)$ contains a pair $\{x,-x\}$, and any two members of $\mathcal F(B)$ meet in at
+most one symbol or in a pair belonging to $\mathcal E(B)$. On the six classes $\{x,-x\}$,
+define a graph $G_B$ in which two classes $\{x,-x\},\{y,-y\}$ are adjacent unless some member
+of $\mathcal F(B)$ contains $\{x,y\}$ and some member contains $\{x,-y\}$.
+\emph{Statement: for no admissible $B$ does $G_B$ have all three properties: no independent
+set of size $4$, no perfect matching, no isolated vertex.} (Of the $2^9$ sets $B$, $116$ are
+admissible.)
+
+\begin{remark}
+The Lean file and the enumerators also contain a table T5 for $\Z_6$ (polytopes with $8$
+vertices and an isolated class): of the $15$ proper sets, all but $\{0,2,4\}$ and
+$\{1,3,5\}$, which describe the cube, have the two-interval property. T5 is not used in the
+proof; it is a consistency check. The tables T3 and T4 as checked also state that no proper
+set has a second isolated class; this is not used either.
+\end{remark}
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
+
+Let $P$ have $2m$ vertices. Since $P$ is $3$-dimensional and symmetric, $m\ge 3$, so
+$m\in\{3,4,5,6\}$. By Proposition~\ref{prop:lower}, $\cpm(P)\ge 6$, and $c(P)\le\cpm(P)$. We
+must show $\cpm(P)\le 6$. Let $G=G(P)$. By Lemma~\ref{lem:alpha}, $G$ has no independent set
+of size $4$.
+
+\subsection*{$m=3$} The three pairs $\pm v_1,\pm v_2,\pm v_3$ cover all classes.
+
+\subsection*{$m=4$} The four classes are not independent, so $G$ has an edge, and
+Corollary~\ref{cor:match}(b) with $\nu=1$ gives $\cpm(P)\le 6$.
+
+\subsection*{$m=5$} If $G$ has two disjoint edges, Corollary~\ref{cor:match}(b) gives
+$\cpm(P)\le 2(5-2)=6$. Otherwise all edges of $G$ pass through one vertex or form a
+triangle. In the first case the other four vertices are independent, which is excluded. In
+the second case the two classes outside the triangle are isolated. By Lemma~\ref{lem:apex}
+(with $N=8$, $h=4$) $P$ determines a proper set $B\subseteq\Z_8$, by T4 there are intervals
+$J_1,J_2$ with $\mathcal C_B(J_1)\cup\mathcal C_B(J_2)=\Z_4$, and by
+Corollary~\ref{cor:interval} $\cpm(P)\le 6$.
+
+\subsection*{$m=6$} If $G$ has a perfect matching, Corollary~\ref{cor:match}(b) gives
+$\cpm(P)\le 2(6-3)=6$. If $G$ has an isolated vertex, then Lemma~\ref{lem:apex} (with
+$N=10$, $h=5$), T3 and Corollary~\ref{cor:interval} give $\cpm(P)\le 6$. Assume neither. By
+T1, either (III) the classes split into two triples with no link between them, or (IV) some
+class has degree $1$ in $G$. We show that both are impossible.
+
+\subsection*{Case III is impossible} Colour the six vertices in the first triple of classes
+red and the other six blue. By Definition~\ref{def:link}, every red vertex shares a facet
+with every blue vertex. For a facet $F$ let $r_F,b_F$ be its numbers of red and blue
+vertices, and $s_F=r_F+b_F$. A facet contains at most one vertex of each class, so
+$r_F,b_F\le 3$.
+
+Let $E$ be the number of edges and $2f$ the number of facets of $P$ (facets come in pairs
+$\pm F$). Every vertex has degree at least $3$, so $E\ge 18$; Euler's formula $12-E+2f=2$
+gives $E=10+2f$ and $f\ge 4$. Choose one facet $F_t$ from each pair, $t=1,\dots,f$, and write
+$s_{F_t}=3+\delta_t$ with $0\le\delta_t\le 3$. Counting incidences,
+$2\sum_t s_{F_t}=2E=20+4f$, hence
+\begin{equation}\label{eq:delta}
+   \sum_{t=1}^{f}(1+\delta_t)=10 .
+\end{equation}
+Call a facet \emph{mixed} if $r_Fb_F>0$, and let $f_{\rm mix}$ be the number of pairs
+$\pm F_t$ of mixed facets. Since $r,b\le 3$, the product $r_Fb_F$ is at most $2,4,6,9$ for
+$s_F=3,4,5,6$. So
+\begin{equation}\label{eq:rb}
+  2r_{F_t}b_{F_t}\le 4(1+\delta_t)+2\,[\delta_t=3],\qquad\text{and}\qquad
+  2r_{F_t}b_{F_t}=0\le 4(1+\delta_t)-4\ \text{ if } F_t \text{ is not mixed.}
+\end{equation}
+Let $\eta$ be the number of pairs $\pm F_t$ of hexagons $(\delta_t=3)$. A hexagonal facet $H$
+has one vertex in each class, so $H\cup(-H)$ is the whole vertex set and
+$H\cap(-H)=\emptyset$. If $H'\ne\pm H$ were another hexagonal facet, then
+$|H'\cap H|+|H'\cap(-H)|=6$, so $H'$ would share at least three vertices with $H$ or with
+$-H$; but two distinct facets share at most two vertices. Hence $\eta\le 1$. Summing
+\eqref{eq:rb} and using \eqref{eq:delta},
+\begin{equation}\label{eq:upper}
+  \sum_{F}r_Fb_F\ \le\ 40+2\eta-4(f-f_{\rm mix}),
+\end{equation}
+the sum being over all $2f$ facets.
+
+Let $E_{rb}$ be the number of edges of $P$ with one red and one blue end. The sum
+$\sum_F r_Fb_F$ counts the triples (red vertex, blue vertex, facet containing both). Each of
+the $36$ red--blue pairs lies in at least one facet, and a pair that spans an edge lies in
+two. So
+\begin{equation}\label{eq:lower}
+  \sum_F r_Fb_F\ \ge\ 36+E_{rb}.
+\end{equation}
+Going around the boundary of a mixed facet, the colour changes at least twice, so a mixed
+facet has at least two red--blue edges; each edge lies in two facets. Hence
+$2E_{rb}\ge 2\cdot 2f_{\rm mix}$, that is,
+\begin{equation}\label{eq:erb}
+   E_{rb}\ge 2f_{\rm mix}.
+\end{equation}
+
+\emph{If $\eta=0$:} by \eqref{eq:upper} and \eqref{eq:lower}, $E_{rb}\le 4-4(f-f_{\rm
+mix})\le 4$, so $f_{\rm mix}\le 2$ by \eqref{eq:erb}, so $f-f_{\rm mix}\ge 2$, and then
+\eqref{eq:upper} and \eqref{eq:lower} give $36\le 40-8$, a contradiction.
+
+\emph{If $\eta=1$:} by \eqref{eq:upper} and \eqref{eq:lower}, $36+E_{rb}\le 42-4(f-f_{\rm
+mix})$. If $f=f_{\rm mix}$, then $E_{rb}\ge 2f\ge 8$ by \eqref{eq:erb}, and $44\le 42$, a
+contradiction. So $f-f_{\rm mix}\ge 1$ and $E_{rb}\le 2$. But the hexagon pair $H,-H$
+consists of two mixed facets ($r=b=3$) with no common vertex, each with at least two
+red--blue edges, and these edges are different. So $E_{rb}\ge 4$, a contradiction.
+
+\subsection*{Case IV is impossible} Let $C_0=\{\pm v_0\}$ have degree $1$ in $G$, with
+neighbour $C_5=\{\pm v_5\}$, and let $W$ be the set of the eight vertices in the other four
+classes. As in the proof of Lemma~\ref{lem:apex}, $v_0$ and $-v_0$ each share a facet with
+every vertex of $W$. Since $C_0$ and $C_5$ are linked, $v_0$ fails to share a facet with
+$v_5$ or with $-v_5$. Put $\gamma_\pm=\gamma(\pm v_0)$, $S_\pm=\St(\pm v_0)$, and let $D'$ be
+the closure of $\partial P\setminus S_+$, a closed disc with boundary $\gamma_+$ containing
+$S_-$.
+
+\emph{Subcase (a): $v_0$ shares a facet with neither $v_5$ nor $-v_5$.} Then $\gamma_+$ and
+$\gamma_-$ both have vertex set $W$. The argument in the proof of Lemma~\ref{lem:apex}(i)
+applies word for word and gives $\partial P=S_+\cup S_-$. Then $\pm v_5$ lie in no facet,
+which is absurd.
+
+\emph{Subcase (b): $v_0$ shares a facet with exactly one of $\pm v_5$.} Name it $z=v_5$ and
+put $z'=-z$. Then $\gamma_+$ is a $9$-cycle with vertex set $W\cup\{z\}$; write it as
+$(w_0,w_1,\dots,w_7,z)$. The cycle $\gamma_-=-\gamma_+=(-w_0,\dots,-w_7,z')$ lies in $D'$ and
+passes through the eight points of $W\subset\partial D'$. By Lemma~\ref{lem:jordan} the
+cyclic sequence $(-w_0,\dots,-w_7)$ is, up to reversal, the cyclic sequence
+$(w_0,\dots,w_7)$. So there is a map $\pi$ of $\Z_8$ with $-w_i=w_{\pi(i)}$ which is a
+rotation $i\mapsto i+c$ or a reflection $i\mapsto s-i$, and which is an involution without
+fixed point. A reflection without fixed point has $s$ odd, and it exchanges $i$ and $i+1$ for
+$i=(s-1)/2\in\{0,1,2,3\}$. For this $i$, $[w_i,w_{i+1}]$ is an edge of $\gamma_+$ with
+$w_{i+1}=-w_i$; it would contain $0$. So
+$\pi$ is the rotation by $4$:
+\[
+  -w_i=w_{i+4}\ (i\in\Z_8),\qquad
+  \gamma_-=(w_4,w_5,w_6,w_7,w_0,w_1,w_2,w_3,z').
+\]
+In particular $[w_7,w_0]$ is an edge of $P$ (an edge of $\gamma_-$), and so is $[w_3,w_4]$
+(an edge of $\gamma_+$).
+
+\emph{The triangle $w_7zw_0$ is a facet.} The edge $\sigma=[w_7,w_0]$ lies in $D'$, has its
+endpoints on $\partial D'=\gamma_+$, and is not an edge of $\gamma_+$; since edges meet only
+in common endpoints, its relative interior lies in the interior of $D'$. So $\sigma$ cuts
+$D'$ into two closed discs: $D_1$, bounded by $\sigma$ and the path $w_7zw_0$, and $D_2$,
+bounded by $\sigma$ and the path $w_0w_1\cdots w_7$. The set $\gamma_-\setminus\sigma$ (an open path from $w_0$ through $w_1$ to $w_7$) is
+connected, disjoint from $\sigma$, and contains $w_1\notin D_1$; so it lies in
+$D_2\setminus\sigma$, and $\gamma_-\subseteq D_2$. The interior of $D_1$ is connected and disjoint
+from $\gamma_-$, so it lies in $S_-$ or is disjoint from $S_-$. The first is impossible:
+then $z\in D_1\subseteq S_-$, and $z$ would be a vertex of a facet through $-v_0$, so $z'=-z$
+would share a facet with $v_0$. Hence the interior of $D_1$ is disjoint from $S_+\cup S_-$.
+It contains no vertex of $P$: the vertices are $\pm v_0$, the points of $\gamma_+$, and
+$z'\in\gamma_-\subseteq D_2$ with $z'\notin\sigma$. It meets no edge of $P$: an edge meeting
+it would have its relative interior inside it (edges meet $\partial D_1$ only in vertices),
+so its endpoints would be two of $w_7,z,w_0$, and these three pairs are already joined by
+the edges on $\partial D_1$. So the interior of $D_1$ lies in the relative interior of one
+facet $T_+$. Conversely the relative interior of $T_+$ is connected and meets no edge, in
+particular not $\partial D_1$, so it lies in the interior of $D_1$. Hence $T_+=D_1$, a
+triangular facet with vertices $w_7,z,w_0$. By
+symmetry $T_-=-T_+$ is a facet with vertices $w_3,z',w_4$.
+
+\emph{There are no other facets.} Let $\Lambda$ be the $8$-cycle $w_0w_1\cdots w_7$ in the
+graph of $P$ (it uses the edge $\sigma$). The disc $D_2$ has boundary $\Lambda$, and
+$\partial P=S_+\cup T_+\cup D_2$. By Lemma~\ref{lem:schoen}, $D_2$ is the closure of one
+component of $\partial P\setminus\Lambda$, and $S_+\cup T_+$ is the closure of the other
+component, $\Omega$, which contains $v_0$. Now $-\Lambda=\Lambda$, so $-\Omega$ is a
+component of $\partial P\setminus\Lambda$; it contains $-v_0\notin S_+\cup T_+$, so
+$-\Omega\ne\Omega$, and the closure of $-\Omega$ is $D_2$. Therefore
+$D_2=-(S_+\cup T_+)=S_-\cup T_-$, and
+\[
+   \partial P=S_+\cup S_-\cup T_+\cup T_- .
+\]
+
+\emph{Reduction to T2.} Identify $v_0,-v_0$ with the symbols $a,a'$ of T2, and let $B$ be the
+set of vertices of $\gamma_+$ joined to $v_0$ by an edge; $|B|\ge 3$. As in
+Lemma~\ref{lem:apex}(iii), the facets through $v_0$ are the sets $\{a\}\cup(\text{arc})$ for
+the arcs of $\gamma_+=\Gamma$ cut at $B$. So the vertex sets of the facets of $P$ are exactly
+the members of $\mathcal F(B)$. Every edge of $P$ is an edge of a facet, hence an edge of
+$\gamma_+$, of $\gamma_-=-\gamma_+$, of the form $[v_0,b]$ with $b\in B$, or the image of such
+an edge; so the edges of $P$ are exactly the pairs in $\mathcal E(B)$. Since no facet
+contains opposite points and two distinct facets meet in at most a vertex or an edge, $B$ is
+admissible. By Definition~\ref{def:link}, $G_B=G(P)$. But $G(P)$ has no independent set of
+size $4$ (Lemma~\ref{lem:alpha}), no perfect matching and no isolated vertex (our
+assumptions). This contradicts T2.
+
+\medskip
+All cases are covered, and Theorem~\ref{thm:main} is proved. \qed
+
+\begin{remark}\label{rem:trap}
+For the pentagonal trapezohedron ($m=6$, ten kite facets) each apex shares a facet with all
+ten other vertices, so its class is isolated, and the link graph is $K_1\sqcup K_5$ with
+matching number $2$. Corollary~\ref{cor:match} gives only four pairs; the third pair in
+Theorem~\ref{thm:main} comes from Corollary~\ref{cor:interval}, where one pair covers three
+or more classes at once. For $m\ge 7$ a matching can never give three pairs, since
+$m-\nu\ge\lceil m/2\rceil\ge 4$. This is why the method stops at $12$ vertices: beyond that,
+one needs to understand which \emph{sets} of classes a single pair can cover, not only which
+pairs of classes.
+\end{remark}
+
+\section{What is and is not machine-checked}\label{sec:machine}
+
+\subsection*{Checked by machine}
+\begin{itemize}
+\item The file \texttt{lean/X60Lean.lean} (Lean~4, no Mathlib, no \texttt{sorry}, no
+\texttt{native\_decide}) contains five theorems, each of the form ``for all Boolean
+$b_1,\dots,b_n$, a certain Boolean function equals \emph{true}'', each proved by
+\texttt{decide +kernel}, i.e.\ by evaluation in the Lean kernel:
+
+\smallskip
+\begin{tabular}{@{}ll@{}}
+T1 & \texttt{thm\_m6\_graph\_dichotomy} ($15$ Booleans: the edges of a graph on $6$ vertices)\\
+T2 & \texttt{thm\_m6\_family\_iv\_impossible} ($9$ Booleans: the set $B$ on the $9$-cycle)\\
+T3 & \texttt{thm\_m6\_family\_i\_ii\_polar\_cover} ($10$ Booleans: $B\subseteq\Z_{10}$)\\
+T4 & \texttt{thm\_m5\_all\_proper\_polar\_cover} ($8$ Booleans: $B\subseteq\Z_8$)\\
+T5 & \texttt{thm\_m4\_cube\_characterization} ($6$ Booleans: $B\subseteq\Z_6$; not used)
+\end{tabular}
+
+\smallskip
+\noindent Lean reports that the first depends on no axioms and the others on
+\texttt{propext} and \texttt{Quot.sound} only.
+\item The same tables are recomputed by two enumerators in \texttt{verify/enum\_v12\_dual.py}
+and a third time, written independently from the definitions in Section~\ref{sec:tables}, in
+\texttt{verify/referee\_check.py}. All agree on the counts quoted in
+Section~\ref{sec:tables}.
+\end{itemize}
+
+\subsection*{Not checked by machine}
+\begin{itemize}
+\item Lean defines no polytope, facet, cone or illumination number. That the Boolean
+functions in the Lean file express the statements T1--T4 of Section~\ref{sec:tables} is a
+matter of reading the definitions (a few dozen lines each); it is not itself proved.
+\item Proposition~\ref{prop:lower}, Lemmas~\ref{lem:pair}--\ref{lem:polar},
+Corollaries~\ref{cor:match} and~\ref{cor:interval}, the Euler count in Case~III, and the
+reduction of Case~IV to T2 are proved only in the text above. The proof also relies on the
+cited theorem of Danzer and Gr\"unbaum and on standard facts about $3$-polytopes and the
+Jordan--Schoenflies theorem.
+\item As a test, not a proof, \texttt{referee\_check.py} checks the pair criterion, the
+independence bound, the two-apex structure, the interval lemma and the final three-pair
+cover in exact rational arithmetic on $607$ polytopes with at most $12$ vertices ($400$
+random ones, $150$ with an isolated class, $57$ from the benchmark suite); on each
+non-parallelepiped it builds three pairs by following the proof and verifies them against
+\eqref{eq:ill} at every vertex.
+\end{itemize}
+
+\section{Evidence for Conjecture~\ref{conj}}\label{sec:evidence}
+
+The following computations support Conjecture~\ref{conj}. They prove nothing beyond the
+individual polytopes examined.
+
+\begin{itemize}
+\item \emph{Benchmark suite.} A suite of $109$ rational polytopes ($106$ centrally symmetric
+non-parallelepipeds with $6$ to $28$ vertices, two parallelepipeds, one asymmetric control)
+was processed by two exact programs written independently: a Python program using rational
+arithmetic and a C++ program using big integers. They compute $c$ and $\cpm$ by different
+algorithms and agree on every body. All $106$ have $\cpm=6$; $c$ takes the values $4$ ($26$
+bodies), $5$ ($8$) and $6$ ($72$). The suite contains Platonic and Archimedean examples,
+zonotopes, trapezohedra, bipyramids, truncated cubes close to the cube, and the hardest
+bodies found by the search below.
+\item \emph{Search.} A deterministic evolutionary search (six seeds, exact integer
+arithmetic) tried to minimise the number of triples of pairs that illuminate the polytope,
+over symmetric polytopes with $8$ to $28$ vertices. It evaluated $55{,}341$
+non-parallelepipeds; all have $\cpm=6$ and $c\le 6$. The search often reached polytopes with
+a \emph{unique} illuminating triple of pairs (for every vertex number from $8$ to $22$), but
+never one with none. The search values come from a single program; only the $49$ bodies it
+exported to the suite were confirmed by the two verifiers.
+\end{itemize}
+
+All these bodies are polytopes with few vertices and small rational coordinates. The search
+is not a uniform sample of anything, and a counterexample could have many vertices or be
+non-polytopal.
+
+\subsection*{Open questions} (1) Prove Theorem~\ref{thm:main} for $14$ vertices, or for all
+symmetric $3$-polytopes. The tables behind T3--T4 extend (the analogue for $\Z_{12}$ holds
+for all $705$ proper sets, by the three enumerations but not checked in Lean, so a polytope with $14$ vertices and an isolated class has
+$\cpm=6$ by the argument above), but for $m=7$ there is no reduction to matchings
+(Remark~\ref{rem:trap}). (2) Decide Conjecture~\ref{conj}, or the weaker statement
+$c(K)\le 6$, for all symmetric bodies in $\R^3$ other than parallelepipeds. (3) Is there a
+criterion like Lemma~\ref{lem:pair} for three or more vertices?
+
+\section{Reproducibility}\label{sec:repro}
+
+The accompanying archive contains this paper, the Lean file, the programs and the data.
+\begin{itemize}
+\item \texttt{verify/run\_verify.sh} runs everything with one command. It needs
+\texttt{python3} (standard library only) and a C++20 compiler; the Lean step runs if
+\texttt{lake} is installed and is skipped with a message otherwise. It writes nothing into
+the package. On a laptop it takes about three minutes.
+\item The script recomputes the tables T1--T5 (three enumerations and, if available, Lean),
+runs the self-tests and tamper tests of the two verifiers, recomputes $c$ and $\cpm$ for the
+$109$ bodies of \texttt{data/x60\_benchmark\_suite.json} with both verifiers and compares
+them with each other and with the stored results, reruns the search and compares it with
+\texttt{data/search\_x60\_results.json}, and runs \texttt{referee\_check.py}.
+\item \texttt{logs/run\_verify.log} is the output of one complete run, including the Lean
+step (Lean 4.34.1).
+\end{itemize}
+
+\subsection*{Acknowledgements} The programs, the Lean file and the draft of this paper were
+produced with substantial help from AI assistants, including Claude (Anthropic). Correctness
+rests on the written arguments and on the exact checks, not on how they were found.
+
+\begin{thebibliography}{99}
+
+\bibitem{AKP} A. Arman, J. S. Kaire, A. Prymak, Illumination number of $3$-dimensional cap
+bodies, \emph{Discrete Math.} \textbf{349} (2026), no.~7, 115025. arXiv:2507.08712.
+
+\bibitem{BezdekKhan} K. Bezdek, M. A. Khan, The geometry of homothetic covering and
+illumination, in: \emph{Discrete Geometry and Symmetry}, Springer Proc. Math. Stat.
+\textbf{234}, Springer, 2018, 1--30. arXiv:1602.06040.
+
+\bibitem{BezdekKiss} K. Bezdek, Gy. Kiss, On the X-ray number of almost smooth convex bodies
+and of convex bodies of constant width, \emph{Canad. Math. Bull.} \textbf{52} (2009),
+342--348. arXiv:0903.4830.
+
+\bibitem{BZ} K. Bezdek, T. Zamfirescu, A characterization of $3$-dimensional convex sets with
+an infinite X-ray number, in: \emph{Intuitive Geometry (Szeged, 1991)}, Colloq. Math. Soc.
+J\'anos Bolyai \textbf{63}, North-Holland, Amsterdam, 1994, 33--38.
+
+\bibitem{Boltyanski} V. Boltyanski, Solution of the illumination problem for belt-bodies,
+\emph{Mat. Zametki} \textbf{58} (1995), 505--511 (in Russian).
+
+\bibitem{BMS} V. Boltyanski, H. Martini, P. S. Soltan, \emph{Excursions into Combinatorial
+Geometry}, Universitext, Springer, Berlin, 1997.
+
+\bibitem{DG} L. Danzer, B. Gr\"unbaum, \"Uber zwei Probleme bez\"uglich konvexer K\"orper von
+P.~Erd\H{o}s und von V.~L.~Klee, \emph{Math. Z.} \textbf{79} (1962), 95--99.
+
+\bibitem{IvanovStrachan} I. Ivanov, C. Strachan, On the illumination of centrally symmetric
+cap bodies in small dimensions, \emph{J. Geom.} \textbf{112} (2021), Paper No.~5.
+arXiv:2007.09765.
+
+\bibitem{Lassak} M. Lassak, Solution of Hadwiger's covering problem for centrally symmetric
+convex bodies in $E^3$, \emph{J. London Math. Soc. (2)} \textbf{30} (1984), 501--511.
+
+\bibitem{Martini} H. Martini, Some results and problems around zonotopes, in: \emph{Intuitive
+Geometry (Si\'ofok, 1985)}, Colloq. Math. Soc. J\'anos Bolyai \textbf{48}, North-Holland,
+Amsterdam, 1987, 383--418.
+
+\bibitem{MartiniSoltan} H. Martini, V. Soltan, Combinatorial problems on the illumination of
+convex bodies, \emph{Aequationes Math.} \textbf{57} (1999), 121--152.
+
+\bibitem{Papadoperakis} I. Papadoperakis, An estimate for the problem of illumination of the
+boundary of a convex body in $E^3$, \emph{Geom. Dedicata} \textbf{75} (1999), 275--285.
+
+\bibitem{Prymak} A. Prymak, Every $3$-dimensional convex body can be covered by $14$ smaller
+homothetic copies, \emph{SIAM J. Discrete Math.} \textbf{37} (2023), 17--24.
+arXiv:2112.10698.
+
+\bibitem{SV1} W. R. Sun, B.-H. Vritsiou, Illuminating $1$-unconditional convex bodies in
+$\R^3$ and $\R^4$, and certain cases in higher dimensions, arXiv:2407.11331.
+
+\bibitem{SV2} W. R. Sun, B.-H. Vritsiou, On the illumination of $1$-symmetric convex bodies,
+arXiv:2407.10314.
+
+\bibitem{Ziegler} G. M. Ziegler, \emph{Lectures on Polytopes}, Graduate Texts in Mathematics
+\textbf{152}, Springer, New York, 1995.
+
+\end{thebibliography}
+
+\end{document}

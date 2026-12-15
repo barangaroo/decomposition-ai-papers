@@ -1,0 +1,65 @@
+Build completed successfully (12014 jobs).
+warning: belyi: repository '01_LITERATURE/ai-lab-proofs/openai-math/lean/.lake/packages/belyi' has local changes
+warning: formal-schemes: repository '01_LITERATURE/ai-lab-proofs/openai-math/lean/.lake/packages/formal-schemes' has local changes
+warning: elliptic-curves: repository '01_LITERATURE/ai-lab-proofs/openai-math/lean/.lake/packages/elliptic-curves' has local changes
+warning: tempered-fundamental-groups: repository '01_LITERATURE/ai-lab-proofs/openai-math/lean/.lake/packages/tempered-fundamental-groups' has local changes
+warning: oka: repository '01_LITERATURE/ai-lab-proofs/openai-math/lean/.lake/packages/oka' has local changes
+warning: orbicurve-cores: repository '01_LITERATURE/ai-lab-proofs/openai-math/lean/.lake/packages/orbicurve-cores' has local changes
+warning: pi1: repository '01_LITERATURE/ai-lab-proofs/openai-math/lean/.lake/packages/pi1' has local changes
+warning: heights: repository '01_LITERATURE/ai-lab-proofs/openai-math/lean/.lake/packages/heights' has local changes
+warning: genl: repository '01_LITERATURE/ai-lab-proofs/openai-math/lean/.lake/packages/genl' has local changes
+warning: tate-curves-theta: repository '01_LITERATURE/ai-lab-proofs/openai-math/lean/.lake/packages/tate-curves-theta' has local changes
+warning: iut: repository '01_LITERATURE/ai-lab-proofs/openai-math/lean/.lake/packages/iut' has local changes
+OAI.Algorithms.SubexponentialSAT.SqrtLogSpace.exact_count_and_sat : ∀ (k : ℕ),
+  2 ≤ k →
+    ∃ machine countTape answerTape C A S d e,
+      0 < C ∧
+        0 < A ∧
+          0 < S ∧
+            0 < d ∧
+              0 < e ∧
+                ∀ (n : ℕ) (F : OAI.Algorithms.SubexponentialSAT.SAT.CNF (Fin n)),
+                  OAI.Algorithms.SubexponentialSAT.SAT.WidthAtMost k F →
+                    ∃ time final,
+                      OAI.Algorithms.SubexponentialSAT.Computation.Trace
+                          (OAI.Algorithms.SubexponentialSAT.SqrtLogSpace.locatedStep machine) time
+                          (OAI.Algorithms.SubexponentialSAT.SqrtLogSpace.locatedInit machine
+                            (OAI.Algorithms.SubexponentialSAT.Encoding.encodeCNF F))
+                          final ∧
+                        final.config.tapes countTape =
+                            Turing.Tape.mk₁
+                              (List.map some
+                                (OAI.Algorithms.SubexponentialSAT.SqrtLogSpace.countWord
+                                  (OAI.Algorithms.SubexponentialSAT.SAT.count F))) ∧
+                          final.config.tapes answerTape =
+                              Turing.Tape.mk₁ [some (decide (0 < OAI.Algorithms.SubexponentialSAT.SAT.count F))] ∧
+                            final.config.state = Sum.inl (decide (0 < OAI.Algorithms.SubexponentialSAT.SAT.count F)) ∧
+                              OAI.Algorithms.SubexponentialSAT.BinaryArithmetic.toNat
+                                    (OAI.Algorithms.SubexponentialSAT.SqrtLogSpace.countWord
+                                      (OAI.Algorithms.SubexponentialSAT.SAT.count F)) =
+                                  OAI.Algorithms.SubexponentialSAT.SAT.count F ∧
+                                (OAI.Algorithms.SubexponentialSAT.SqrtLogSpace.countWord
+                                        (OAI.Algorithms.SubexponentialSAT.SAT.count F)).length ≤
+                                    n + 1 ∧
+                                  ↑time ≤
+                                      OAI.Algorithms.SubexponentialSAT.SqrtLog.Statement.runtimeBound C A d
+                                        (OAI.Algorithms.SubexponentialSAT.Encoding.formulaBitLength F) n ∧
+                                    ∀ (prefixSteps : ℕ)
+                                      (intermediate : OAI.Algorithms.SubexponentialSAT.SqrtLogSpace.LocatedCfg machine),
+                                      prefixSteps ≤ time →
+                                        OAI.Algorithms.SubexponentialSAT.Computation.Trace
+                                            (OAI.Algorithms.SubexponentialSAT.SqrtLogSpace.locatedStep machine)
+                                            prefixSteps
+                                            (OAI.Algorithms.SubexponentialSAT.SqrtLogSpace.locatedInit machine
+                                              (OAI.Algorithms.SubexponentialSAT.Encoding.encodeCNF F))
+                                            intermediate →
+                                          ↑(OAI.Algorithms.SubexponentialSAT.SqrtLogSpace.visitedSpace intermediate) ≤
+                                            S *
+                                              (↑(OAI.Algorithms.SubexponentialSAT.Encoding.formulaBitLength F) + 1) ^ e
+'OAI.Algorithms.SubexponentialSAT.SqrtLogSpace.exact_count_and_sat' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.Algorithms.SubexponentialSAT.SqrtLog.Execution.Final.mainTheorem : OAI.Algorithms.SubexponentialSAT.SqrtLog.Statement.MainTheorem
+'OAI.Algorithms.SubexponentialSAT.SqrtLog.Execution.Final.mainTheorem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

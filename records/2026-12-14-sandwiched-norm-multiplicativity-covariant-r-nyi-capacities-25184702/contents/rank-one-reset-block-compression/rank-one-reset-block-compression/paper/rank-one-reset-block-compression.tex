@@ -1,0 +1,898 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\ran}{ran}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\artanh}{artanh}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\M}{\mathbb{M}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\ketbra}[2]{\lvert #1\rangle\langle #2\rvert}
+\newcommand{\braket}[2]{\langle #1\vert #2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+
+\title{Sandwiched Norm Multiplicativity, $\mathbb{Z}_2$-Covariant R\'enyi Capacities, and Strong-Converse Exponents for Rank-One-Reset Channels, with Schur-Weighted Schatten Compression and a Scalar $3\times 3$ Support-Graph Classification (computer-assisted)}
+
+\author{Aditya Reddy Pullagurla\\[2pt]
+\small decomposition.ai}
+
+\date{December 14, 2026\\[3pt]
+\small \href{https://doi.org/10.5281/zenodo.25184702}{\texttt{doi:10.5281/zenodo.25184702}}\\[2pt]
+\small\textit{Preprint, not peer reviewed.}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We establish four unconditional exact results: three in arbitrary finite dimensions on sandwiched norm multiplicativity, quantum channel capacities, and Schur-weighted block Schatten compression, and one fixed-dimension classification and obstruction result for $3\times 3$ support graphs and $4$-level bosonic pure loss.
+First, for every finite-dimensional rank-one-reset channel $\cA(\rho)=K_0\rho K_0^\dagger+\Tr((I-K_0^\dagger K_0)\rho)\ketbra{0}{0}$ (with arbitrary contraction $K_0$, not assumed diagonal or phase-covariant), every positive semidefinite sandwiching operator $H=h_0\ketbra{0}{0}+H_\perp\ge 0$ commuting with $\ketbra{0}{0}$, every finite-dimensional completely positive map $\Phi$, and every $p\in[1,\infty]$, we prove exact multiplicativity of the sandwiched maximum output $p$-norm, $\nu_p(\cA_H\otimes\Phi)=\nu_p(\cA_H)\nu_p(\Phi)$. The proof extends Fang's method for diagonally sandwiched qubit generalized amplitude-damping channels (\texttt{arXiv:2609.14621v2}, Theorem~4)---combining $2\times 2$ triangular block factorization with the triangular Schatten-$2p$ compression inequality (\texttt{arXiv:2609.14621v2}, Theorem~3; Audenaert, \texttt{arXiv:math/0702186v2}, Section~4.4)---by supplying the new ingredient Lemma~3 (a self-contained elementary proof of joint numerical range realizability for three Hermitian observables in dimension $d\ge 3$, originally due to Au-Yeung and Poon, 1979, and Bloch-ray dominance in dimension $d=2$) alongside the standard auxiliary identity $\nu_p(\id_k\otimes\Phi)=\nu_p(\Phi)$ (Lemma~2(ii)).
+Second, we deduce strong additivity of the minimum output R\'enyi entropy $S_p^{\min}(\cA\otimes\cM)=S_p^{\min}(\cA)+S_p^{\min}(\cM)$ for all $p\in[1,\infty]$ without covariance assumptions; and for every $\mathbb{Z}_2$-covariant rank-one-reset channel (including all $d$-level V-type amplitude-damping channels $\cA_{\mathrm{V}}^{(d)}$ for all $d\ge 2$), we prove strong additivity of the sandwiched R\'enyi Holevo capacity $\widetilde{\chi}_\alpha(\cA\otimes\cM)=\widetilde{\chi}_\alpha(\cA)+\widetilde{\chi}_\alpha(\cM)$ for all $\alpha>1$, the single-letter strong-converse exponent $E_{\mathrm{sc,c}}(r,\cA)=\sup_{\alpha>1}\frac{\alpha-1}{\alpha}[r-\widetilde{\chi}_\alpha(\cA)]$, and closed-form scalar formulas for $\widetilde{\chi}_\alpha$ and $C=\chi$ of the symmetric $d$-level V-type channel $\cA_{\mathrm{V},\gamma}^{(d)}$.
+Third, we prove Schur-weighted block Schatten-$s$ compression inequalities for $C\odot H$ ($0<s\le 2$), for rank-one $H$ with arbitrary block-diagonal $W\ge 0$ ($0<s\le 2$), and for arbitrary $H,W\ge 0$ at $s=2$.
+Fourth, we prove an exact graph-theoretic classification of all $25$ non-isomorphic nonempty bipartite support graphs $G\subseteq K_{3,3}$: scalar Schatten-$q$ compression ($q\in(0,2)\cup(2,4)$) and scalar entropy compression hold on $G$ if and only if $G$ is $C_6$-free, equivalently $G$ embeds into the unique $7$-edge maximal $C_6$-free graph $G_{\max}=K_{2,3}+e$. As consequences, tridiagonal $3\times 3$ and anti-triangular $4\times 4$ patterns fail scalar (and hence block) compression; the positive-diagonal-block entropy functional $F_{C_6}$ fails concavity with a certified outward-rounded rational-interval gap in $[-0.0075903040,-0.0075903039]$ nats; and the $4$-level Fock-truncated bosonic pure-loss channel $\cA_{1/2}^{(4)}$ realizes the $C_6$ obstruction, violating the positive-phase branch inequality $S_p(\cA_{1/2}^{(4)}(\ketbra{\psi}{\psi}))\ge S_p(\cA_{1/2}^{(4)}(\ketbra{\psi_+}{\psi_+}))$ (where $\ket{\psi_+}=\sum_n|\braket{n}{\psi}|\ket{n}$) strictly for every R\'enyi order $p\in(0,2)$ including von Neumann entropy (certified outward-rounded gap in $[-0.0937363376,-0.0937363375]$ nats) while preserving output purity $\Tr(\rho^2)=125/256$.
+All finite graph enumerations, algebraic identities, rational characteristic polynomials, and certified rational-interval bounds are independently verified by pure-Python scripts with live mutations of the verifier.
+\end{abstract}
+
+\section{Introduction and prior work}
+
+Determining when the classical capacity $C(\cN)$ of a finite-dimensional quantum channel $\cN$ reduces to its single-letter Holevo information $\chi(\cN)$---and more generally when the sandwiched R\'enyi Holevo information $\widetilde{\chi}_\alpha(\cN)$ ($\alpha>1$) or the minimum output R\'enyi entropy $S_p^{\min}(\cN)$ ($p\ge 1$) is additive under tensor products---is a central problem in quantum information theory \cite{Holevo1998,SchumacherWestmoreland1997,Hastings2009,WildeWinterYang2014,MosonyiOgawa2017}. Although additivity of $S_p^{\min}$ and $\chi$ fails for general high-dimensional channels \cite{Hastings2009}, a series of preprints in September--October 2026 established exact block-matrix entropy and Schatten-norm compression inequalities that yield single-letter capacities for structured low-rank and covariant channel families.
+
+\paragraph{Credit to prior work.}
+The block-compression program builds on King's trace-norm inequality for $2\times 2$ positive semidefinite (PSD) block matrices \cite{King2003} and Audenaert's study of Schatten-$p$ norm compression for $2\times N$ partitioned block matrices \cite{Audenaert2008}, which proved $2\times N$ compression for $p\ge 4$ ($q=p/2\ge 2$) via King's $2\times 2$ PSD inequality (Section~4.4), formulated the $2\times N$ compression conjecture (Conjecture~1), and constructed a limiting ($\varepsilon\to 0$) $3\times 3$ counterexample at $p=3/2$ to the differential convexity inequality~(13) for $g_p(B)=\norm{B^{\circ 1/p}}_p^p$ using $C=\bigl(\begin{smallmatrix}\varepsilon&1&\varepsilon\\1&\varepsilon&1\\\varepsilon&1&1\end{smallmatrix}\bigr)$ and any nonnegative $A$ with $A_{11}>0$ (Section~5; taking $A$ supported at $(1,1)$ gives combined limiting support equal to a $6$-cycle and yields a $3\times 3$ positive-diagonal-block counterexample to Conjecture~1 at $p=3/2$).
+In September 2026, Tang, Zhu, Bai, and Wang \cite{TangEtAl2026} proved a $2\times 2$ triangular block entropy inequality and established Holevo additivity for qubit amplitude-damping channels (channels with a pure output), and OpenAI \cite{OpenAI2026} proved a $2\times 2$ triangular block entropy inequality (Theorem~2.1), its thermal $2\times 2$ extension (Theorem~3.1), and exact classical capacity $C(\cA_{\gamma,\nu})=\chi(\cA_{\gamma,\nu})$ with partner additivity for all qubit generalized amplitude-damping channels (Theorem~1.1, Corollary~1.2).
+Shortly thereafter, Fang \cite{Fang2026} extended the $2\times 2$ triangular compression to Schatten-$p$ norms for all $2\le p\le\infty$ (Theorem~3), deduced sandwiched $p$-norm multiplicativity for diagonally sandwiched qubit generalized amplitude-damping channels (Theorem~4), and obtained $\widetilde{\chi}_\alpha(\cA_{\gamma,N}^{\otimes n})=n\widetilde{\chi}_\alpha(\cA_{\gamma,N})$ ($\alpha>1$) and the exact single-letter strong-converse exponent for all qubit generalized amplitude-damping channels (Theorem~1, Corollary~2), using the general regularized strong-converse characterization of Cheng and Tomamichel \cite{ChengTomamichel2026} (Theorem~5) and Mosonyi and Ogawa \cite{MosonyiOgawa2017} (Theorem~VI.1 in \texttt{arXiv:1409.3562v8}, whose Roman section numbering we use throughout).
+Our Theorem~\ref{thm:mult} extends Fang's Theorem~4 method (triangular block factorization paired with Theorem~3 of \cite{Fang2026}) from qubit generalized amplitude-damping channels to arbitrary finite-dimensional rank-one-reset channels, with Lemma~\ref{lem:jnr} (three-observable joint numerical range realizability / $d=2$ dominance) as the new ingredient alongside the standard auxiliary identity Lemma~\ref{lem:mono-id}(ii).
+Vuong and Osaka \cite{VuongOsaka2026} studied three-point trace positivity and Schatten-norm compression inequalities for $3\times 3$ PSD block matrices at $1\le p\le 2$.
+In October 2026, Wu \cite{Wu2026} proved a general Schur-weighted block von Neumann entropy inequality for $C\odot H+W$ (Theorem~3.1) and deduced strong Holevo additivity $\chi(\cA\otimes\cM)=\chi(\cA)+\chi(\cM)$ and $C(\cA)=\chi(\cA)$ for all diagonal-unitary phase-covariant channels in every finite dimension $d$ (Theorem~4.2)---which already covers $d$-level V-type, $\Lambda$-type, incoherent ladder/cascade amplitude-damping, and thermal generalized multilevel amplitude-damping channels---as well as for qubit-output channels with a single coherent Kraus operator (Theorem~5.2, which includes all qubit-to-qubit channels $\M_2\to\M_2$, whereas general $\M_d\to\M_2$ channels for $d>2$ are noted as open in Section~6). Wu's companion repository \cite{WuRepo2026} also treats $2\times 2$ triangular Schatten-$q$ compression for $1\le q<2$ and $S_p^{\min}$ strong additivity for qubit-to-qubit channels at $p=0$ and $1/2\le p\le\infty$.
+
+\paragraph{Scope of the present results and literature search.}
+In light of Wu \cite{Wu2026} (Theorem~4.2), classical Holevo additivity $\chi(\cA\otimes\cM)=\chi(\cA)+\chi(\cM)$ and $C(\cA)=\chi(\cA)$ are already known for all phase-covariant channels in every finite dimension. By contrast, three natural questions remained open:
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt]
+\item Does sandwiched $p$-norm multiplicativity $\nu_p(\cA_H\otimes\Phi)=\nu_p(\cA_H)\nu_p(\Phi)$ ($1\le p\le\infty$), $S_p^{\min}$ strong additivity ($1\le p\le\infty$), $\widetilde{\chi}_\alpha$ strong additivity ($\alpha>1$), and the single-letter strong-converse exponent $E_{\mathrm{sc,c}}$ hold in arbitrary finite dimension $d\ge 3$ for rank-one-reset channels (including non-phase-covariant contractions $K_0$ and all $d$-level V-type amplitude-damping channels)?
+\item Does Wu's Schur-weighted block entropy inequality \cite[Theorem~3.1]{Wu2026} have an exact Schatten-$s$ counterpart?
+\item Which sparse $3\times 3$ (and higher) block support graphs $G$---such as $3\times 3$ ladder/tridiagonal and $4\times 4$ anti-triangular patterns arising from multilevel bosonic amplitude-damping channels---satisfy scalar or block Schatten-$q$ and von Neumann entropy compression, and where exactly does compression break down?
+\end{enumerate}
+We found no earlier proofs of Theorems~\ref{thm:mult}, \ref{thm:cap}(a)--(b) (for $d\ge 3$ sandwiched R\'enyi capacities, strong-converse exponents, and non-phase-covariant rank-one-reset channels), \ref{thm:schur}, or \ref{thm:graph}; we searched arXiv, Crossref, DataCite/Zenodo, GitHub, and the web on December 14, 2026 (including all 2026 works citing \cite{Audenaert2008,OpenAI2026,Fang2026,TangEtAl2026,Wu2026,VuongOsaka2026}; dated search log archived in \nolinkurl{PRIOR_WORK_SWEEP_2026-12-14.md}, noting external online queries are not offline-reproducible). OpenAlex returned HTTP~429 rate-limit responses during that search and was supplemented by manual queries across the remaining channels. This is not a claim of priority.
+
+\section{Preliminaries and main results}
+
+For a finite-dimensional complex Hilbert space $\cH\cong\C^d$, let $\M_d(\C)$ denote the $d\times d$ complex matrices, $\M_d^+(\C)$ the positive semidefinite matrices, and $\cD(\cH)=\{\rho\in\M_d^+(\C):\Tr\rho=1\}$ the density matrices. For any rectangular matrix $X$ and $p\in(0,\infty)$, write $\norm{X}_p=(\Tr[(X^\dagger X)^{p/2}])^{1/p}$ for the Schatten-$p$ norm (quasinorm for $0<p<1$), and $\norm{X}_\infty$ for the operator norm. For a completely positive (CP) map $\Phi:\M_{d_1}(\C)\to\M_{d_2}(\C)$ and $p\in[1,\infty]$, the maximum output $p$-norm is
+\[
+\nu_p(\Phi):=\sup_{\rho\in\cD(\C^{d_1})}\norm{\Phi(\rho)}_p.
+\]
+For a quantum channel (completely positive trace-preserving map) $\cN:\M_{d_1}(\C)\to\M_{d_2}(\C)$, the minimum output R\'enyi entropy is $S_p^{\min}(\cN):=\inf_{\rho\in\cD(\C^{d_1})} S_p(\cN(\rho))$, where $S_p(\omega):=\frac{1}{1-p}\ln\Tr(\omega^p)$ for $p\in(0,1)\cup(1,\infty)$, $S_1(\omega)=S(\omega):=-\Tr(\omega\ln\omega)$ (with $0\ln 0:=0$, in nats unless $\log_2$ is written explicitly for bits), and $S_\infty(\omega):=-\ln\norm{\omega}_\infty$. For $p\in(1,\infty]$, $S_p^{\min}(\cN)=\frac{p}{1-p}\ln\nu_p(\cN)$.
+
+For $\alpha\in(1,\infty)$ and $\rho,\sigma\in\M_d^+(\C)$ with $\Tr\rho=1$, the sandwiched R\'enyi divergence \cite{MullerLennertEtAl2013,WildeWinterYang2014} is
+\[
+\widetilde{D}_\alpha(\rho\|\sigma)
+:=\begin{cases}
+\dfrac{1}{\alpha-1}\ln\widetilde{Q}_\alpha(\rho\|\sigma), & \supp(\rho)\subseteq\supp(\sigma),\\[6pt]
++\infty, & \text{otherwise},
+\end{cases}
+\qquad
+\widetilde{Q}_\alpha(\rho\|\sigma):=\Tr\!\Big[\big(\sigma^{\frac{1-\alpha}{2\alpha}}\rho\,\sigma^{\frac{1-\alpha}{2\alpha}}\big)^\alpha\Big].
+\]
+The sandwiched R\'enyi Holevo capacity of a quantum channel $\cN$ is
+\[
+\widetilde{\chi}_\alpha(\cN)
+:=\sup_{\{p_x,\rho_x\}}\inf_{\sigma\in\cD(\cH_{\mathrm{out}})}\widetilde{D}_\alpha\!\left(\sum_x p_x\ketbra{x}{x}\otimes\cN(\rho_x)\,\middle\|\,\sum_x p_x\ketbra{x}{x}\otimes\sigma\right).
+\]
+By Mosonyi and Ogawa \cite[Proposition~IV.2]{MosonyiOgawa2017} (\texttt{arXiv:1409.3562v8}), for every $\alpha\in[1/2,\infty)$,
+\begin{equation}\label{eq:minimax}
+\widetilde{\chi}_\alpha(\cN)
+=\inf_{\sigma\in\cD(\cH_{\mathrm{out}})}\sup_{\rho\in\cD(\cH_{\mathrm{in}})}\widetilde{D}_\alpha(\cN(\rho)\|\sigma)
+=\sup_{\varepsilon>0}\inf_{\sigma\in\cD(\cH_{\mathrm{out}})}\sup_{\rho\in\cD(\cH_{\mathrm{in}})}\widetilde{D}_\alpha(\cN(\rho)\|\sigma+\varepsilon I),
+\end{equation}
+and by \cite[Lemma~IV.6]{MosonyiOgawa2017}, $\lim_{\alpha\downarrow 1}\widetilde{\chi}_\alpha(\cN)=\chi(\cN)$, the Holevo information of $\cN$. The classical capacity is $C(\cN)=\lim_{n\to\infty}\frac{1}{n}\chi(\cN^{\otimes n})$ \cite{Holevo1998,SchumacherWestmoreland1997}, and $E_{\mathrm{sc,c}}(r,\cN)$ denotes the classical strong-converse exponent at rate $r\ge 0$ (in the same logarithmic base as $\widetilde{\chi}_\alpha$) \cite{MosonyiOgawa2017,ChengTomamichel2026}.
+
+\begin{definition}[Rank-one-reset channel]\label{def:ror}
+Let $d_{\mathrm{in}},d_{\mathrm{out}}\ge 2$, let $K_0:\C^{d_{\mathrm{in}}}\to\C^{d_{\mathrm{out}}}$ be any contraction ($K_0^\dagger K_0\le I_{d_{\mathrm{in}}}$), and let $\ket{0}\in\C^{d_{\mathrm{out}}}$ be a unit vector with $P_0:=\ketbra{0}{0}$ and $P_\perp:=I_{d_{\mathrm{out}}}-P_0$. The \emph{rank-one-reset channel} associated with $(K_0,\ket{0})$ is the quantum channel $\cA:\M_{d_{\mathrm{in}}}(\C)\to\M_{d_{\mathrm{out}}}(\C)$ defined by
+\begin{equation}\label{eq:ror}
+\cA(\rho):=K_0\rho K_0^\dagger+\Tr\!\big((I_{d_{\mathrm{in}}}-K_0^\dagger K_0)\rho\big)\ketbra{0}{0}.
+\end{equation}
+For any $H\in\M_{d_{\mathrm{out}}}^+(\C)$, define the sandwiched CP map $\cA_H(\rho):=H\cA(\rho)H$.
+\end{definition}
+
+Note that $\cA$ is completely positive and trace-preserving: writing $I-K_0^\dagger K_0=\sum_{j=1}^r\ketbra{w_j}{w_j}$ gives Kraus operators $K_0$ and $K_j=\ketbra{0}{w_j}$ ($1\le j\le r$). For $d_{\mathrm{in}}=d_{\mathrm{out}}=d$ and $K_0=\ketbra{0}{0}+\sum_{k=1}^{d-1}\sqrt{1-\gamma_k}\ketbra{k}{k}$ ($\gamma_k\in[0,1]$), $\cA$ is the $d$-level V-type amplitude-damping channel $\cA_{\mathrm{V}}^{(d)}$. More generally, Definition~\ref{def:ror} allows arbitrary non-diagonal, non-phase-covariant contractions $K_0$, unequal input/output dimensions, and channels having no pure output state: since $P_\perp K_0:\C^{d_{\mathrm{in}}}\to\cH_\perp\cong\C^{d_{\mathrm{out}}-1}$ can be injective only when $d_{\mathrm{out}}\ge d_{\mathrm{in}}+1$, channels with $d_{\mathrm{out}}>d_{\mathrm{in}}$, injective $P_\perp K_0$, and $I-K_0^\dagger K_0>0$ have strictly positive $S_p^{\min}(\cA)>0$ (whereas for $d_{\mathrm{out}}\le d_{\mathrm{in}}$, $\ker(P_\perp K_0)\ne\{0\}$ produces the pure output $\ketbra{0}{0}$ so $S_p^{\min}(\cA)=0$ and Theorem~\ref{thm:cap}(a) is immediate there, while Theorem~\ref{thm:mult} for $H\ne I$ and Theorem~\ref{thm:cap}(b) remain nontrivial).
+
+\begin{theorem}[Sandwiched $p$-norm multiplicativity for rank-one-reset channels]\label{thm:mult}
+Let $\cA:\M_{d_{\mathrm{in}}}(\C)\to\M_{d_{\mathrm{out}}}(\C)$ ($d_{\mathrm{in}},d_{\mathrm{out}}\ge 2$) be any rank-one-reset channel \eqref{eq:ror}, let $H=h_0 P_0+H_\perp\in\M_{d_{\mathrm{out}}}^+(\C)$ be any positive semidefinite operator commuting with $P_0=\ketbra{0}{0}$ (so $h_0\ge 0$ and $H_\perp=P_\perp H P_\perp\ge 0$), and let $\Phi:\M_{d_B}(\C)\to\M_{d_{B'}}(\C)$ be any finite-dimensional completely positive map. Then for every $p\in[1,\infty]$,
+\begin{equation}\label{eq:mult}
+\nu_p(\cA_H\otimes\Phi)=\nu_p(\cA_H)\,\nu_p(\Phi).
+\end{equation}
+\end{theorem}
+
+\begin{theorem}[Strong additivity of $S_p^{\min}$, $\widetilde{\chi}_\alpha$, $E_{\mathrm{sc,c}}$, and closed-form V-type capacities]\label{thm:cap}
+Let $\cA:\M_{d_{\mathrm{in}}}(\C)\to\M_{d_{\mathrm{out}}}(\C)$ ($d_{\mathrm{in}},d_{\mathrm{out}}\ge 2$) be a rank-one-reset channel \eqref{eq:ror}, and let $\cM$ be any finite-dimensional quantum channel.
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=3pt]
+\item \textbf{Minimum output R\'enyi entropies (no covariance required).} For every $p\in[1,\infty]$,
+\[
+S_p^{\min}(\cA\otimes\cM)=S_p^{\min}(\cA)+S_p^{\min}(\cM).
+\]
+\item \textbf{Sandwiched R\'enyi capacities and strong-converse exponents.} Suppose in addition that $\cA$ is $\mathbb{Z}_2$-covariant with respect to $Z_0:=2P_0-I_{d_{\mathrm{out}}}$ and some unitary involution $Z_{\mathrm{in}}$ on $\C^{d_{\mathrm{in}}}$, i.e., $\cA(Z_{\mathrm{in}}\rho Z_{\mathrm{in}})=Z_0\cA(\rho)Z_0$ for all $\rho\in\M_{d_{\mathrm{in}}}(\C)$ (in particular, this holds whenever $K_0=\sqrt{\lambda_0}\ketbra{0}{0_{\mathrm{in}}}+L_\perp$ with $P_0 L_\perp=0$ and $L_\perp\ket{0_{\mathrm{in}}}=0$, including all $d$-level V-type amplitude-damping channels $\cA_{\mathrm{V}}^{(d)}$). Then for every $\alpha\in(1,\infty)$ and every integer $n\ge 1$,
+\begin{equation}\label{eq:chi-add}
+\widetilde{\chi}_\alpha(\cA\otimes\cM)=\widetilde{\chi}_\alpha(\cA)+\widetilde{\chi}_\alpha(\cM),
+\qquad
+\widetilde{\chi}_\alpha(\cA^{\otimes n})=n\,\widetilde{\chi}_\alpha(\cA),
+\end{equation}
+and for every rate $r\ge 0$,
+\begin{equation}\label{eq:sc-exp}
+E_{\mathrm{sc,c}}(r,\cA)=\sup_{\alpha>1}\frac{\alpha-1}{\alpha}\big[r-\widetilde{\chi}_\alpha(\cA)\big].
+\end{equation}
+Taking $\alpha\downarrow 1$ recovers $\chi(\cA\otimes\cM)=\chi(\cA)+\chi(\cM)$, $C(\cA\otimes\cM)=C(\cA)+C(\cM)$, and $C(\cA)=\chi(\cA)$.
+\item \textbf{Closed-form formulas for symmetric $d$-level V-type amplitude damping.} For the symmetric $d$-level V-type channel $\cA_{\mathrm{V},\gamma}^{(d)}$ ($d\ge 2$, $\gamma\in[0,1]$, $K_0=\ketbra{0}{0}+\sqrt{1-\gamma}\sum_{k=1}^{d-1}\ketbra{k}{k}$):
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+\item For every $\alpha\in(1,\infty)$,
+\begin{equation}\label{eq:vtype-renyi}
+\widetilde{\chi}_\alpha(\cA_{\mathrm{V},\gamma}^{(d)})
+=\inf_{s\in(0,1)}\sup_{q\in[0,1]}\frac{1}{\alpha-1}\ln\!\big(\mu_+(s,q)^\alpha+\mu_-(s,q)^\alpha\big),
+\end{equation}
+where $\mu_\pm(s,q)=\frac{1}{2}\big(T_\alpha(s,q)\pm\sqrt{T_\alpha(s,q)^2-4D_\alpha(s,q)}\big)$ with
+\begin{align*}
+T_\alpha(s,q)&=\big(1-(1-\gamma)q\big)(1-s)^{\frac{1-\alpha}{\alpha}}+(1-\gamma)q\left(\frac{s}{d-1}\right)^{\frac{1-\alpha}{\alpha}},\\
+D_\alpha(s,q)&=\gamma(1-\gamma)q^2\left(\frac{(1-s)s}{d-1}\right)^{\frac{1-\alpha}{\alpha}}.
+\end{align*}
+\item The exact classical capacity (in bits) is
+\begin{equation}\label{eq:vtype-cap}
+\begin{aligned}
+C(\cA_{\mathrm{V},\gamma}^{(d)})=\chi(\cA_{\mathrm{V},\gamma}^{(d)})=\max_{q\in[0,1]}\Big[&h_2\big((1-\gamma)q\big)+(1-\gamma)q\log_2(d-1)\\
+&-h_2\!\left(\tfrac{1}{2}\big(1+\sqrt{1-4\gamma(1-\gamma)q^2}\big)\right)\Big],
+\end{aligned}
+\end{equation}
+where $h_2(x)=-x\log_2 x-(1-x)\log_2(1-x)$, attained by the uniform $2(d-1)$-state pure ensemble $\ket{\phi_{k,\pm}}=\sqrt{1-q^*}\ket{0}\pm\sqrt{q^*}\ket{k}$ ($k=1,\dots,d-1$), where $q^*\in[0,1]$ maximizes \eqref{eq:vtype-cap}.
+\end{itemize}
+\end{enumerate}
+\end{theorem}
+
+For context, in Theorem~\ref{thm:cap}(b) the $\alpha\downarrow 1$ classical capacity statement $C(\cA)=\chi(\cA)$ and $\chi(\cA\otimes\cM)=\chi(\cA)+\chi(\cM)$ for phase-covariant instances (including $\cA_{\mathrm{V}}^{(d)}$) was already proved by Wu \cite[Theorem~4.2]{Wu2026}; the additional content of Theorem~\ref{thm:cap} is Part~(a) for all $p\in[1,\infty]$ without covariance, the $\alpha>1$ sandwiched R\'enyi additivity \eqref{eq:chi-add} and strong-converse exponent \eqref{eq:sc-exp} for $d\ge 3$ and $\mathbb{Z}_2$-covariant rank-one-reset channels, and the explicit scalar reductions \eqref{eq:vtype-renyi}--\eqref{eq:vtype-cap}.
+
+Next we establish the Schatten-$s$ counterpart of Wu's Schur-weighted block entropy inequality \cite[Theorem~3.1]{Wu2026}. For $C=(c_{ij})\in\M_m^+(\C)$ and a block matrix $H=(H_{ij})_{i,j=1}^m\in\M_m(\M_d(\C))$, write $C\odot H:=(c_{ij}H_{ij})_{i,j=1}^m$ for the block Schur product.
+
+\begin{theorem}[Schur-weighted block Schatten-$s$ compression]\label{thm:schur}
+Let $m,d\ge 1$, let $C=(c_{ij})\in\M_m^+(\C)$, let $H=(H_{ij})_{i,j=1}^m\in\M_{md}^+(\C)$ be block positive semidefinite, and let $W=\bigoplus_{i=1}^m W_i\in\M_{md}^+(\C)$ be block-diagonal positive semidefinite. For a given $s>0$, set $r_i:=\norm{H_{ii}}_s$, $y_i:=\norm{W_i}_s$, $D_{\mathbf{r}}:=\diag(r_1,\dots,r_m)$, and $D_{\mathbf{y}}:=\diag(y_1,\dots,y_m)$.
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=2pt]
+\item \textbf{Pure Schur product ($W=0$, $0<s\le 2$).} For arbitrary $H\in\M_{md}^+(\C)$,
+\begin{align*}
+\norm{C\odot H}_s &\le \norm{D_{\mathbf{r}}^{1/2} C D_{\mathbf{r}}^{1/2}}_s && (1\le s\le 2),\\
+\norm{C\odot H}_s &\ge \norm{D_{\mathbf{r}}^{1/2} C D_{\mathbf{r}}^{1/2}}_s && (0<s\le 1).
+\end{align*}
+\item \textbf{Rank-one $H$ with arbitrary block-diagonal $W\ge 0$ ($0<s\le 2$).} If $\rank(H)=1$, then
+\begin{align*}
+\norm{C\odot H+W}_s &\le \norm{D_{\mathbf{r}}^{1/2} C D_{\mathbf{r}}^{1/2}+D_{\mathbf{y}}}_s && (1\le s\le 2),\\
+\norm{C\odot H+W}_s &\ge \norm{D_{\mathbf{r}}^{1/2} C D_{\mathbf{r}}^{1/2}+D_{\mathbf{y}}}_s && (0<s\le 1).
+\end{align*}
+\item \textbf{Hilbert--Schmidt norm ($s=2$, general $H,W\ge 0$).} For arbitrary $H\in\M_{md}^+(\C)$ and $W=\bigoplus_{i=1}^m W_i\in\M_{md}^+(\C)$,
+\[
+\norm{C\odot H+W}_2 \le \norm{D_{\mathbf{r}}^{1/2} C D_{\mathbf{r}}^{1/2}+D_{\mathbf{y}}}_2.
+\]
+\end{enumerate}
+\end{theorem}
+
+Finally, we determine the exact combinatorial boundary for scalar $3\times 3$ support-graph compression, establish explicit scalar (and hence block) compression obstructions for $3\times 3$ tridiagonal and $4\times 4$ anti-triangular patterns and positive-diagonal-block entropy failure on $C_6$, and refute the positive-phase branch entropy inequality for $4$-level bosonic pure loss. Let $G\subseteq K_{3,3}$ be a nonempty bipartite graph on $\{1,2,3\}\times\{1,2,3\}$. A matrix $M=(m_{ij})\in\M_3(\C)$ is \emph{supported on $G$} if $m_{ij}=0$ whenever $(i,j)\notin G$; let $|M|:=(|m_{ij}|)$. We say that $G$ satisfies \emph{scalar Schatten-$q$ compression} if every $M\in\M_3(\C)$ supported on $G$ obeys $\norm{M}_q\le\norm{|M|}_q$ (when $q\in(2,4)$) or $\norm{M}_q\ge\norm{|M|}_q$ (when $q\in(0,2)$), and \emph{scalar entropy compression} if $S(MM^*)\ge S(|M||M|^T)$ for every $M$ supported on $G$ (equivalently $S(MM^*/\norm{M}_2^2)\ge S(|M||M|^T/\norm{M}_2^2)$ for $M\ne 0$). Recall also the $d$-level Fock-truncated bosonic pure-loss channel $\cA_\gamma^{(d)}(\rho)=\sum_{k=0}^{d-1}A_k\rho A_k^\dagger$ with Kraus operators
+\begin{equation}\label{eq:bosonic}
+A_k:=\sum_{n=k}^{d-1}\sqrt{\binom{n}{k}(1-\gamma)^{n-k}\gamma^k}\,\ketbra{n-k}{n}, \qquad \gamma\in[0,1].
+\end{equation}
+
+\begin{theorem}[Exact scalar $K_{3,3}$ compression classification and obstructions for ladder and bosonic channels]\label{thm:graph}
+Let $G\subseteq K_{3,3}$ be a nonempty bipartite graph.
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=3pt]
+\item \textbf{Exact scalar $3\times 3$ support-graph equivalence.} The following four conditions are equivalent:
+\begin{enumerate}[label=(\roman*),leftmargin=1.8em,itemsep=1pt]
+\item $G$ satisfies scalar Schatten-$q$ compression for some (equivalently, every) $q\in(0,2)\cup(2,4)$;
+\item $G$ satisfies scalar entropy compression;
+\item $G$ contains no $6$-cycle $C_6$;
+\item Some row or column of $G$ has degree at most $1$; equivalently, up to row permutation, column permutation, and transposition, $G$ is a subgraph of the unique $7$-edge maximal $C_6$-free graph $G_{\max}:=K_{2,3}+e$ with edge set $\{(1,1),(1,2),(1,3),(2,1),(2,2),(2,3),(3,1)\}$.
+\end{enumerate}
+Out of $25$ non-isomorphic nonempty subgraphs of $K_{3,3}$ ($511$ labeled), exactly $21$ classes ($477$ labeled) are $C_6$-free and $4$ classes ($34$ labeled) contain $C_6$.
+\item \textbf{Tridiagonal $3\times 3$ and anti-triangular $4\times 4$ patterns.} Both the tridiagonal pattern $\mathrm{ladder}_{3\times 3}:=\{(i,j)\in\{1,2,3\}^2:|i-j|\le 1\}$ and the anti-triangular pattern $\mathrm{antitri}_{4\times 4}:=\{(i,j)\in\{1,2,3,4\}^2:i+j\le 5\}$ contain $C_6$, and therefore fail scalar (and hence block) Schatten-$q$ compression for every $q\in(0,2)\cup(2,4)$ as well as entropy compression.
+\item \textbf{Positive-diagonal-block entropy failure on $C_6$.} Define the homogeneous functional $F_{C_6}:\R_{\ge 0}^6\to\R$ on edge-weights $w=(w_e)_{e\in E(C_6)}$ by $F_{C_6}(w):=\Tr(M_w M_w^T\ln(M_w M_w^T))-\sum_{e=1}^6 w_e\ln w_e$, where $(M_w)_{ij}=\sqrt{w_{ij}}$ on $C_6$ and $0$ elsewhere. For $a=(1,1,1,1,1,0)$ and $b=(0,0,0,0,0,1/100)$,
+\[
+F_{C_6}(a+b)-F_{C_6}(a)-F_{C_6}(b)\in[-0.0075903040,-0.0075903039]\text{ nats}<0.
+\]
+Consequently $F_{C_6}$ is not concave, and the $3\times 3$ block matrix $M$ with $2\times 2$ nonnegative diagonal rank-one blocks $M_e=\diag(\sqrt{a_e},\sqrt{b_e})$ supported on $C_6$ satisfies $S(MM^*)<S(\widetilde{M}\widetilde{M}^T)$ (where $\widetilde{M}_{ij}=\norm{M_{ij}}_2$, holding both for unnormalized $S(\omega)=-\Tr(\omega\ln\omega)$ and after normalizing by the common trace $501/100$).
+\item \textbf{Exact obstruction for $4$-level bosonic pure loss.} For $\cA_{1/2}^{(4)}$ in \eqref{eq:bosonic} and the two pure states with identical Fock populations $\mathbf{r}=(1/4,0,1/2,1/4)$,
+\[
+\ket{\psi_+}:=\tfrac{1}{2}\ket{0}+\tfrac{1}{\sqrt{2}}\ket{2}+\tfrac{1}{2}\ket{3},
+\qquad
+\ket{\psi_i}:=\tfrac{1}{2}\ket{0}+\tfrac{1}{\sqrt{2}}\ket{2}+\tfrac{i}{2}\ket{3},
+\]
+the outputs $\rho_+:=\cA_{1/2}^{(4)}(\ketbra{\psi_+}{\psi_+})$ and $\rho_i:=\cA_{1/2}^{(4)}(\ketbra{\psi_i}{\psi_i})$ have exact dyadic-rational characteristic polynomials
+\begin{align*}
+\det(\lambda I-\rho_+) &= \lambda^4-\lambda^3+\tfrac{131}{512}\lambda^2-\tfrac{1}{64}\lambda+\tfrac{9}{2^{20}},\\
+\det(\lambda I-\rho_i) &= \lambda^4-\lambda^3+\tfrac{131}{512}\lambda^2-\tfrac{1}{256}\lambda+\tfrac{9}{2^{20}},
+\end{align*}
+so they satisfy
+\begin{gather*}
+S_p(\rho_i)<S_p(\rho_+)\quad\text{for all }p\in(0,2),\qquad
+S_2(\rho_i)=S_2(\rho_+)=-\ln\tfrac{125}{256},\\
+S_p(\rho_i)>S_p(\rho_+)\quad\text{for all }p>2.
+\end{gather*}
+In particular, at $p=1$ (von Neumann entropy), $S(\rho_i)-S(\rho_+)<-\frac{1}{512}$ analytically and lies in the certified outward-rounded rational interval $[-0.0937363376,-0.0937363375]$ nats, refuting the positive-phase branch entropy inequality $S_p(\cA_{1/2}^{(4)}(\ketbra{\psi}{\psi}))\ge S_p(\cA_{1/2}^{(4)}(\ketbra{\psi_+}{\psi_+}))$ (where $\ket{\psi_+}:=\sum_{n=0}^{3}|\braket{n}{\psi}|\ket{n}$) for all $p\in(0,2)$.
+\end{enumerate}
+\end{theorem}
+
+Theorem~\ref{thm:graph}(c) gives an explicit finite-parameter ($a,b$ supported on $C_6$) entropic ($q\to 2$) counterpart to Audenaert's limiting ($\varepsilon\to 0$) $p=3/2$ counterexample to the differential convexity inequality~(13) in \cite[Section~5]{Audenaert2008}, while Theorem~\ref{thm:graph}(d) shows that the same $C_6$ obstruction is realized inside the $\mathrm{antitri}_{4\times 4}$ Kraus structure of $\cA_{1/2}^{(4)}$: setting population $r_1=0$ isolates a $C_6$-type coherence loop with phase holonomy $-1$.
+
+\section{Auxiliary lemmas}
+
+We collect three lemmas used in the proof of Theorem~\ref{thm:mult}. The first is recalled directly from Fang \cite{Fang2026} and Audenaert \cite{Audenaert2008}; the second and third are proved completely here.
+
+\begin{lemma}[$2\times 2$ triangular Schatten-$2p$ compression]\label{lem:tri}
+{\rm(Fang~\cite[Theorem~3]{Fang2026}; Audenaert~\cite[Section~4.4]{Audenaert2008}).} Let $U\in\C^{d_1\times e_1}$, $B\in\C^{d_1\times e_2}$, and $C\in\C^{d_2\times e_1}$ be compatible rectangular matrices, and form the $2\times 2$ block matrix
+\[
+M=\begin{pmatrix} U & B \\ C & 0 \end{pmatrix}.
+\]
+Then for every $p\in[1,\infty]$,
+\[
+\norm{M}_{2p} \le \left\|\begin{pmatrix} \norm{U}_{2p} & \norm{B}_{2p} \\ \norm{C}_{2p} & 0 \end{pmatrix}\right\|_{2p}.
+\]
+\end{lemma}
+
+\begin{proof}[Attribution]
+Swapping the two block rows of $M$ via the unitary $\begin{pmatrix}0&I_{d_2}\\I_{d_1}&0\end{pmatrix}$ yields $\begin{pmatrix}C&0\\U&B\end{pmatrix}$ without changing singular values. Setting $q=2p\in[2,\infty]$ gives Theorem~3 of Fang \cite{Fang2026} (which proves $2<q<4$ via fractional-power integral convexity extending \cite[Appendix~A]{TangEtAl2026}, cites Audenaert \cite[Section~4.4]{Audenaert2008} and King \cite{King2003} for $4\le q<\infty$, and notes equality at $q=2$ and continuity as $q\to\infty$).
+\end{proof}
+
+\begin{lemma}[$2\times 2$ entrywise monotonicity and identity-tensor norm multiplicativity]\label{lem:mono-id}
+\leavevmode
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt]
+\item {\cite[Lemma~2]{Audenaert2008}} Let $G_1=\begin{pmatrix}a_1&c_1\\c_1&b_1\end{pmatrix}$ and $G_2=\begin{pmatrix}a_2&c_2\\c_2&b_2\end{pmatrix}$ be $2\times 2$ PSD matrices with nonnegative entries satisfying $a_1\le a_2$, $b_1\le b_2$, and $c_1\le c_2$. Then $\norm{G_1}_p\le\norm{G_2}_p$ for every $p\in[1,\infty]$.
+\item Let $\Phi:\M_{d_B}(\C)\to\M_{d_{B'}}(\C)$ be any finite-dimensional completely positive map, let $k\ge 1$, and let $p\in[1,\infty]$. Then $\nu_p(\id_k\otimes\Phi)=\nu_p(\Phi)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Since $G_1,G_2\ge 0$, $\norm{G_1}_1=\Tr G_1=a_1+b_1\le a_2+b_2=\norm{G_2}_1$. For the operator norm, every unit vector $x=(x_1,x_2)^T\in\C^2$ satisfies
+\[
+x^\dagger G_1 x = a_1|x_1|^2+b_1|x_2|^2+2c_1\operatorname{Re}(\bar{x}_1 x_2) \le a_2|x_1|^2+b_2|x_2|^2+2c_2|x_1||x_2| = \tilde{x}^\dagger G_2\tilde{x}\le\norm{G_2}_\infty,
+\]
+where $\tilde{x}=(|x_1|,|x_2|)^T$, so $\norm{G_1}_\infty\le\norm{G_2}_\infty$. Since the singular values of $2\times 2$ PSD matrices $G_1,G_2$ are ordered as $\lambda_1\ge\lambda_2\ge 0$, the inequalities $\lambda_1(G_1)\le\lambda_1(G_2)$ and $\lambda_1(G_1)+\lambda_2(G_1)\le\lambda_1(G_2)+\lambda_2(G_2)$ imply weak majorization, hence $\norm{G_1}_p\le\norm{G_2}_p$ for every $p\in[1,\infty]$.
+
+(ii) Product states $\ketbra{0}{0}\otimes\rho_B$ give $\nu_p(\id_k\otimes\Phi)\ge\nu_p(\Phi)$. For the reverse inequality, convexity of $\norm{\cdot}_p$ reduces the supremum to pure states $\ket{\psi}=\sum_{j=1}^k\ket{j}\otimes\ket{w_j}\in\C^k\otimes\C^{d_B}$ with $\sum_{j=1}^k\norm{w_j}^2=1$. Write a Kraus decomposition $\Phi(X)=\sum_{\ell=1}^s E_\ell X E_\ell^\dagger$. Define $Z:=\sum_{j=1}^k\sum_{\ell=1}^s (\ket{j}\otimes E_\ell\ket{w_j})\bra{\ell}\in\C^{(kd_{B'})\times s}$ and $Z_j:=\sum_{\ell=1}^s (E_\ell\ket{w_j})\bra{\ell}\in\C^{d_{B'}\times s}$. Direct expansion yields $ZZ^\dagger=(\id_k\otimes\Phi)(\ketbra{\psi}{\psi})$, $Z_j Z_j^\dagger=\Phi(\ketbra{w_j}{w_j})$, and $Z^\dagger Z=\sum_{j=1}^k Z_j^\dagger Z_j$. Since $XX^\dagger$ and $X^\dagger X$ share the same nonzero eigenvalues, the triangle inequality for $\norm{\cdot}_p$ ($p\in[1,\infty]$) gives
+\[
+\norm{(\id_k\otimes\Phi)(\ketbra{\psi}{\psi})}_p
+=\norm{Z^\dagger Z}_p
+\le\sum_{j=1}^k\norm{Z_j^\dagger Z_j}_p
+=\sum_{j=1}^k\norm{\Phi(\ketbra{w_j}{w_j})}_p
+\le\sum_{j=1}^k\norm{w_j}^2\nu_p(\Phi)=\nu_p(\Phi).\qedhere
+\]
+\end{proof}
+
+The next lemma supplies the pure-state realizability step needed for $d_{\mathrm{in}}\ge 3$ and $d_{\mathrm{in}}=2$. Part~(a) is the classical joint numerical range convexity theorem of Au-Yeung and Poon \cite{AuYeungPoon1979}; because we did not obtain the 1979 print original, we give a complete elementary self-contained proof.
+
+\begin{lemma}[Joint numerical range realizability and $d=2$ dominance]\label{lem:jnr}
+Let $A_1,A_2,A_3\in\M_d(\C)$ be Hermitian matrices, let $\rho\in\cD(\C^d)$, and put $c_k:=\Tr(A_k\rho)$ for $k=1,2,3$.
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=2pt]
+\item If $d\ge 3$, there exists a unit vector $v\in\C^d$ such that $\langle v,A_k v\rangle=c_k$ for all $k\in\{1,2,3\}$.
+\item If $d=2$, there exists a unit vector $v\in\C^2$ such that $\langle v,A_1 v\rangle=c_1$, $\langle v,A_2 v\rangle=c_2$, and $\langle v,A_3 v\rangle\ge c_3$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(b) Expand $A_k=\alpha_k I_2+\mathbf{v}_k\cdot\boldsymbol{\sigma}$ ($\alpha_k\in\R$, $\mathbf{v}_k\in\R^3$) and $\rho=\frac{1}{2}(I_2+\mathbf{r}\cdot\boldsymbol{\sigma})$ with $\norm{\mathbf{r}}\le 1$, where $\boldsymbol{\sigma}=(\sigma_x,\sigma_y,\sigma_z)$ are the Pauli matrices, so $c_k=\alpha_k+\mathbf{v}_k\cdot\mathbf{r}$. Since $\dim\operatorname{span}\{\mathbf{v}_1,\mathbf{v}_2\}\le 2<3$, there exists a nonzero vector $\mathbf{u}\in\R^3$ orthogonal to $\mathbf{v}_1$ and $\mathbf{v}_2$; replacing $\mathbf{u}$ by $-\mathbf{u}$ if necessary, assume $\mathbf{v}_3\cdot\mathbf{u}\ge 0$. Because $\norm{\mathbf{r}}\le 1$ and $\mathbf{u}\ne 0$, there exists $s_*\ge 0$ such that $\mathbf{r}_*:=\mathbf{r}+s_*\mathbf{u}$ satisfies $\norm{\mathbf{r}_*}=1$. Taking a unit vector $v\in\C^2$ with $\ketbra{v}{v}=\frac{1}{2}(I_2+\mathbf{r}_*\cdot\boldsymbol{\sigma})$ gives $\langle v,A_k v\rangle=\alpha_k+\mathbf{v}_k\cdot\mathbf{r}+s_*(\mathbf{v}_k\cdot\mathbf{u})$, which equals $c_1,c_2$ for $k=1,2$ and is $\ge c_3$ for $k=3$.
+
+(a) Consider the nonempty set $\cK:=\{\sigma\in\cD(\C^d):\Tr(A_k\sigma)=c_k\text{ for }k=1,2,3\}$, and choose $\sigma_*\in\cK$ of minimum rank $r:=\rank(\sigma_*)\ge 1$. If $r=1$, then $\sigma_*=\ketbra{v}{v}$ for a unit vector $v$ and we are done.
+
+Let $V:=\ran(\sigma_*)$ ($\dim V=r$), let $P$ be the orthogonal projection onto $V$, and let $\cH(V)$ be the real vector space of Hermitian operators on $V$ ($\dim_\R\cH(V)=r^2$). Consider the real linear map $L:\cH(V)\to\R^4$ defined by $L(X)=(\Tr X,\Tr(PA_1 PX),\Tr(PA_2 PX),\Tr(PA_3 PX))$. If there existed a nonzero $X\in\ker L$ (identifying $X\in\cH(V)$ with $X\oplus 0$ on $V\oplus V^\perp$), then $\Tr X=0$ and $X\ne 0$ would imply $\lambda_{\min}((\sigma_*|_V)^{-1/2}X(\sigma_*|_V)^{-1/2})<0$; setting $t_0:=(-\lambda_{\min}((\sigma_*|_V)^{-1/2}X(\sigma_*|_V)^{-1/2}))^{-1}>0$ would produce $\sigma_*+t_0 X\in\cK$ of rank strictly smaller than $r$, contradicting minimality. Hence $\ker L=\{0\}$, so $r^2\le 4$, which forces $r=2$ and implies that $\{P,PA_1P,PA_2P,PA_3P\}$ is a real basis of $\cH(V)$.
+
+Since $d\ge 3$, pick a unit vector $e_3\in V^\perp$ and restrict to $W:=V\oplus\C e_3\cong\C^3$. Define the invertible positive operator $D:=(\sigma_*|_V)^{1/2}\oplus 1$ on $W$ and set $\widetilde{B}_k:=D(A_k-c_k I)|_W D$ ($k=1,2,3$). Then
+\[
+\Tr(\widetilde{B}_k|_V)=\Tr\big((\sigma_*|_V)^{1/2}P(A_k-c_k I)P(\sigma_*|_V)^{1/2}\big)=\Tr\big(\sigma_*(A_k-c_k I)\big)=0,
+\]
+and $\{\widetilde{B}_1|_V,\widetilde{B}_2|_V,\widetilde{B}_3|_V\}$ is linearly independent in the $3$-dimensional space $\cH_0(V)$ of traceless $2\times 2$ Hermitian matrices (if $\sum_k \alpha_k\widetilde{B}_k|_V=0$, conjugating by $(\sigma_*|_V)^{-1/2}$ gives $\sum_k\alpha_k PA_kP-(\sum_k\alpha_k c_k)P=0$, forcing $\alpha_1=\alpha_2=\alpha_3=0$). Hence there exists an invertible $3\times 3$ real matrix $T=(t_{jk})$ such that $C_j:=\sum_{k=1}^3 t_{jk}\widetilde{B}_k$ satisfies $(C_1|_V,C_2|_V,C_3|_V)=(\sigma_x,\sigma_y,\sigma_z)$.
+
+Let $\mathbf{d}=(d_1,d_2,d_3)^T\in\R^3$ with $d_j:=\langle e_3,C_j e_3\rangle$. If $\mathbf{d}=0$, then $w=e_3$ satisfies $\langle w,C_j w\rangle=0$ for $j=1,2,3$, so $v=Dw/\norm{Dw}$ satisfies $\langle v,A_k v\rangle=c_k$ for $k=1,2,3$. Otherwise $\delta:=\norm{\mathbf{d}}>0$; choose $R\in SO(3)$ with $R\mathbf{d}=(0,0,\delta)^T$ and $U\in SU(2)$ such that $U^\dagger(\sum_{m=1}^3 R_{jm}\sigma_m)U=\sigma_j$ ($j=1,2,3$). Defining $B_j:=(U^\dagger\oplus 1)(\sum_{m=1}^3 R_{jm}C_m)(U\oplus 1)$, it suffices to find a nonzero $w\in\C^3$ with $\langle w,B_j w\rangle=0$ ($j=1,2,3$), for then $\tilde{w}=(U\oplus 1)w\ne 0$ and $v=D\tilde{w}/\norm{D\tilde{w}}$ satisfy $\langle v,A_k v\rangle=c_k$.
+
+In the basis of $W$, the matrices $B_j$ have the form
+\[
+B_1=\begin{pmatrix}0&1&\alpha_1\\1&0&\beta_1\\\bar{\alpha}_1&\bar{\beta}_1&0\end{pmatrix},\qquad
+B_2=\begin{pmatrix}0&-i&\alpha_2\\i&0&\beta_2\\\bar{\alpha}_2&\bar{\beta}_2&0\end{pmatrix},\qquad
+B_3=\begin{pmatrix}1&0&\alpha_3\\0&-1&\beta_3\\\bar{\alpha}_3&\bar{\beta}_3&\delta\end{pmatrix},
+\]
+with $\alpha_j,\beta_j\in\C$ and $\delta>0$. For $w=(z,\sin t,\cos t)^T$ with $z=x+iy\in\C$ ($x,y\in\R$) and $t\in[0,\pi/2]$ (note $\norm{w}\ge 1$), expanding $w^\dagger B_j w$ gives
+\begin{align*}
+\langle w,B_1 w\rangle &= 2\operatorname{Re}\big(\bar{z}(\sin t+\alpha_1\cos t)\big)+2\operatorname{Re}(\beta_1)\sin t\cos t,\\
+\langle w,B_2 w\rangle &= 2\operatorname{Re}\big(\bar{z}(-i\sin t+\alpha_2\cos t)\big)+2\operatorname{Re}(\beta_2)\sin t\cos t,\\
+\langle w,B_3 w\rangle &= |z|^2-\sin^2 t+\delta\cos^2 t+2\operatorname{Re}(\bar{z}\alpha_3)\cos t+2\operatorname{Re}(\beta_3)\sin t\cos t.
+\end{align*}
+Writing $\alpha_1=a_1+ib_1$ and $\alpha_2=a_2+ib_2$, the system $\langle w,B_1 w\rangle=\langle w,B_2 w\rangle=0$ is the $2\times 2$ real linear system $M(t)\binom{x}{y}=b(t)$ with
+\[
+M(t)=\begin{pmatrix}\sin t+a_1\cos t & b_1\cos t\\ a_2\cos t & -\sin t+b_2\cos t\end{pmatrix},
+\qquad
+b(t)=-\sin t\cos t\begin{pmatrix}\operatorname{Re}\beta_1\\ \operatorname{Re}\beta_2\end{pmatrix}.
+\]
+At $t=\pi/2$, $\det M(\pi/2)=-1\ne 0$ and $b(\pi/2)=0$, giving the unique solution $z(\pi/2)=0$, $w(\pi/2)=(0,1,0)^T$, and $g(\pi/2):=\langle w(\pi/2),B_3 w(\pi/2)\rangle=-1<0$. Let
+\[
+t_0:=\inf\big\{\tau\in[0,\pi/2]:\det M(t)\ne 0\text{ for all }t\in(\tau,\pi/2]\big\}\in[0,\pi/2).
+\]
+On $(t_0,\pi/2]$, $z(t)=M(t)^{-1}b(t)$ is continuous, $w(t)=(z(t),\sin t,\cos t)^T$ satisfies $\langle w(t),B_1 w(t)\rangle=\langle w(t),B_2 w(t)\rangle=0$, and $g(t):=\langle w(t),B_3 w(t)\rangle$ is continuous.
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+\item If $\limsup_{t\downarrow t_0}|z(t)|=+\infty$, then because $g(t)\ge |z(t)|^2-2|\alpha_3||z(t)|-1-|\beta_3|$, there exists $t_1\in(t_0,\pi/2)$ with $g(t_1)>0$. By the Intermediate Value Theorem on $[t_1,\pi/2]$, some $t_*\in(t_1,\pi/2)$ satisfies $g(t_*)=0$, and $w(t_*)$ works.
+\item Otherwise $z(t)$ is bounded on $(t_0,\pi/2]$; choose $t_n\downarrow t_0$ with $z(t_n)\to z_*\in\C$. By continuity, $M(t_0)z_*=b(t_0)$ (identifying $\C\cong\R^2$), so $w_*:=(z_*,\sin t_0,\cos t_0)^T$ satisfies $\langle w_*,B_1 w_*\rangle=\langle w_*,B_2 w_*\rangle=0$. If $\langle w_*,B_3 w_*\rangle\ge 0$, then either $w_*$ works directly (when $=0$) or $g(t_n)>0$ for large $n$ and the Intermediate Value Theorem yields $t_*\in(t_n,\pi/2)$ with $g(t_*)=0$. If $\langle w_*,B_3 w_*\rangle<0$, then necessarily $\det M(t_0)=0$: when $t_0>0$ this holds by definition of $t_0$, and when $t_0=0$ we have $b(0)=0$, so $\det M(0)\ne 0$ would force $z_*=0$ and $\langle w_*,B_3 w_*\rangle=\delta>0$, a contradiction. Thus there exists a nonzero $v_0\in\C$ with $M(t_0)v_0=0$. For every $\lambda\in\R$, $w(\lambda):=(z_*+\lambda v_0,\sin t_0,\cos t_0)^T\ne 0$ satisfies $\langle w(\lambda),B_1 w(\lambda)\rangle=\langle w(\lambda),B_2 w(\lambda)\rangle=0$, while $q(\lambda):=\langle w(\lambda),B_3 w(\lambda)\rangle=|v_0|^2\lambda^2+O(\lambda)+\langle w_*,B_3 w_*\rangle$ obeys $q(0)<0$ and $\lim_{\lambda\to+\infty}q(\lambda)=+\infty$. By the Intermediate Value Theorem, some $\lambda_*>0$ satisfies $q(\lambda_*)=0$, and $w(\lambda_*)$ completes the proof.\qedhere
+\end{itemize}
+\end{proof}
+
+\section{Proofs of Theorems~\ref{thm:mult} and \ref{thm:cap}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:mult}]
+We extend the triangular-factorization method of Fang~\cite[Theorem~4]{Fang2026} (pairing a $2\times 2$ block factorization with Lemma~\ref{lem:tri}) using Lemma~\ref{lem:mono-id}(ii) and Lemma~\ref{lem:jnr} to handle arbitrary finite input and output dimensions. Restricting to product states $\rho_A\otimes\rho_B$ yields $\nu_p(\cA_H\otimes\Phi)\ge\nu_p(\cA_H)\nu_p(\Phi)$.
+
+For the reverse inequality, assume first $p\in[1,\infty)$. By convexity of $\norm{\cdot}_p$, the supremum defining $\nu_p(\cA_H\otimes\Phi)$ is attained on a pure bipartite state $\ketbra{\psi}{\psi}\in\cD(\C^{d_{\mathrm{in}}}\otimes\C^{d_B})$. Let $\rho_A:=\Tr_B(\ketbra{\psi}{\psi})\in\cD(\C^{d_{\mathrm{in}}})$.
+
+Decompose $K_0=\ketbra{0}{a}+L$, where $\ket{a}:=K_0^\dagger\ket{0}\in\C^{d_{\mathrm{in}}}$ and $L:=P_\perp K_0$ (so $\bra{0}L=0$). Since $I-K_0^\dagger K_0\ge 0$, write $I-K_0^\dagger K_0=\sum_{j=1}^r\ketbra{w_j}{w_j}$ with $r\ge 1$ (taking $r=1$, $\ket{w_1}=0$ if $I-K_0^\dagger K_0=0$), and fix a Kraus representation $\Phi(X)=\sum_{\ell=1}^s E_\ell X E_\ell^\dagger$ with $s\ge 1$ (taking $s=1$, $E_1=0$ if $\Phi=0$). Relative to the orthogonal decomposition $\C^{d_{\mathrm{out}}}=\C\ket{0}\oplus\cH_\perp$ (with $\cH_\perp=\ran P_\perp$), define three rectangular matrices:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item $U\in\C^{d_{B'}\times s}$ with column $\ell$ equal to $(\bra{a}\otimes E_\ell)\ket{\psi}\in\C^{d_{B'}}$;
+\item $B\in\C^{d_{B'}\times (rs)}$ with column $(j,\ell)$ equal to $(\bra{w_j}\otimes E_\ell)\ket{\psi}\in\C^{d_{B'}}$;
+\item $C\in\C^{((d_{\mathrm{out}}-1)d_{B'})\times s}$ with column $\ell$ equal to $(H_\perp L\otimes E_\ell)\ket{\psi}\in\cH_\perp\otimes\C^{d_{B'}}$.
+\end{itemize}
+Form the $2\times 2$ block matrix
+\[
+M:=\begin{pmatrix} h_0 U & h_0 B \\ C & 0 \end{pmatrix}.
+\]
+Because $HK_0=h_0\ketbra{0}{a}+H_\perp L$ and $H\ket{0}=h_0\ket{0}$, direct block multiplication gives
+\[
+MM^\dagger
+=\begin{pmatrix} h_0^2(UU^\dagger+BB^\dagger) & h_0 UC^\dagger \\ h_0 CU^\dagger & CC^\dagger \end{pmatrix}
+=(\cA_H\otimes\Phi)(\ketbra{\psi}{\psi}).
+\]
+Applying Lemma~\ref{lem:tri} yields
+\begin{equation}\label{eq:thm1-step1}
+\begin{aligned}
+\norm{(\cA_H\otimes\Phi)(\ketbra{\psi}{\psi})}_p
+=\norm{M}_{2p}^2
+&\le\left\|\begin{pmatrix} h_0\norm{U}_{2p} & h_0\norm{B}_{2p}\\ \norm{C}_{2p} & 0 \end{pmatrix}\right\|_{2p}^2\\
+&=\left\|\begin{pmatrix} h_0^2(\norm{U}_{2p}^2+\norm{B}_{2p}^2) & h_0\norm{U}_{2p}\norm{C}_{2p}\\ h_0\norm{U}_{2p}\norm{C}_{2p} & \norm{C}_{2p}^2 \end{pmatrix}\right\|_p.
+\end{aligned}
+\end{equation}
+Define three positive semidefinite observables on $\C^{d_{\mathrm{in}}}$:
+\[
+A_1:=\ketbra{a}{a},\qquad A_2:=I_{d_{\mathrm{in}}}-K_0^\dagger K_0,\qquad A_3:=L^\dagger H_\perp^2 L,
+\]
+and set $c_k:=\Tr(A_k\rho_A)\ge 0$ for $k=1,2,3$. We bound each block norm in \eqref{eq:thm1-step1}:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+\item Putting $\ket{\eta_1}:=(\bra{a}\otimes I_B)\ket{\psi}\in\C^{d_B}$, we have $UU^\dagger=\Phi(\ketbra{\eta_1}{\eta_1})$ and $\norm{\eta_1}^2=\Tr(A_1\rho_A)=c_1$, so $\norm{U}_{2p}^2=\norm{UU^\dagger}_p\le \nu_p(\Phi)c_1$.
+\item Putting $\ket{\eta_{2,j}}:=(\bra{w_j}\otimes I_B)\ket{\psi}\in\C^{d_B}$, we have $BB^\dagger=\sum_{j=1}^r\Phi(\ketbra{\eta_{2,j}}{\eta_{2,j}})$ and $\sum_{j=1}^r\norm{\eta_{2,j}}^2=\Tr(A_2\rho_A)=c_2$, so by the triangle inequality $\norm{B}_{2p}^2=\norm{BB^\dagger}_p\le\sum_{j=1}^r\norm{\Phi(\ketbra{\eta_{2,j}}{\eta_{2,j}})}_p\le\nu_p(\Phi)c_2$.
+\item Putting $\ket{\eta_3}:=(H_\perp L\otimes I_B)\ket{\psi}\in\cH_\perp\otimes\C^{d_B}$, we have $CC^\dagger=(\id_{\cH_\perp}\otimes\Phi)(\ketbra{\eta_3}{\eta_3})$ and $\norm{\eta_3}^2=\Tr(A_3\rho_A)=c_3$. By Lemma~\ref{lem:mono-id}(ii), $\norm{C}_{2p}^2=\norm{CC^\dagger}_p\le\nu_p(\id_{\cH_\perp}\otimes\Phi)c_3=\nu_p(\Phi)c_3$.
+\end{itemize}
+
+Next apply Lemma~\ref{lem:jnr} to $(A_1,A_2,A_3)$ and $\rho_A\in\cD(\C^{d_{\mathrm{in}}})$: there exists a unit vector $\ket{\phi}\in\C^{d_{\mathrm{in}}}$ whose expectations $c_k':=\bra{\phi}A_k\ket{\phi}\ge 0$ satisfy $c_1'=c_1$, $c_2'=c_2$, and $c_3'\ge c_3$ (with equality $c_3'=c_3$ when $d_{\mathrm{in}}\ge 3$). Consequently, the $2\times 2$ nonnegative PSD matrix on the right-hand side of \eqref{eq:thm1-step1} is entrywise bounded above by $G:=\nu_p(\Phi)G_0$, where
+\[
+G_0:=\begin{pmatrix} h_0^2(c_1'+c_2') & h_0\sqrt{c_1' c_3'}\\ h_0\sqrt{c_1' c_3'} & c_3' \end{pmatrix}
+\]
+is $2\times 2$ PSD with nonnegative entries (its determinant is $h_0^2 c_2' c_3'\ge 0$). Applying Lemma~\ref{lem:mono-id}(i) then yields $\norm{(\cA_H\otimes\Phi)(\ketbra{\psi}{\psi})}_p\le\norm{G}_p=\nu_p(\Phi)\norm{G_0}_p$.
+
+Now evaluate $\cA_H(\ketbra{\phi}{\phi})$. Setting $\ket{u_\perp}:=H_\perp L\ket{\phi}\in\cH_\perp$, we have $\braket{0}{u_\perp}=0$, $\norm{u_\perp}^2=c_3'$, $|\braket{a}{\phi}|^2=c_1'$, and $\bra{\phi}(I-K_0^\dagger K_0)\ket{\phi}=c_2'$. If $c_3'=0$, then $\cA_H(\ketbra{\phi}{\phi})=h_0^2(c_1'+c_2')\ketbra{0}{0}$, whose nonzero eigenvalue agrees with $G_0$. If $c_3'>0$, let $\ket{e_1}:=e^{i\theta}\ket{u_\perp}/\sqrt{c_3'}\in\cH_\perp$ with phase $e^{i\theta}$ chosen so that $\braket{a}{\phi}e^{i\theta}=\sqrt{c_1'}$ (taking $\theta=0$ if $c_1'=0$); then $\ket{u_\perp}=e^{-i\theta}\sqrt{c_3'}\ket{e_1}$, so $\cA_H(\ketbra{\phi}{\phi})$ is supported on $\operatorname{span}\{\ket{0},\ket{e_1}\}$, where its matrix in the orthonormal basis $\{\ket{0},\ket{e_1}\}$ equals $G_0$ (with $(0,e_1)$ entry $h_0\braket{a}{\phi}\braket{u_\perp}{e_1}=h_0\braket{a}{\phi}e^{i\theta}\sqrt{c_3'}=h_0\sqrt{c_1' c_3'}$). Thus in every case $\norm{G_0}_p=\norm{\cA_H(\ketbra{\phi}{\phi})}_p\le\nu_p(\cA_H)$, so $\norm{(\cA_H\otimes\Phi)(\ketbra{\psi}{\psi})}_p\le\nu_p(\Phi)\nu_p(\cA_H)$, proving \eqref{eq:mult} for all $p\in[1,\infty)$.
+
+For $p=\infty$, any finite-dimensional CP map $\Psi$ with output dimension $N$ satisfies $\norm{X}_\infty\le\norm{X}_p\le N^{1/p}\norm{X}_\infty$ for all $X\ge 0$, whence $\nu_\infty(\Psi)\le\nu_p(\Psi)\le N^{1/p}\nu_\infty(\Psi)$ and therefore $\nu_\infty(\Psi)=\lim_{p\to\infty}\nu_p(\Psi)$. Passing to $p\to\infty$ in \eqref{eq:mult} gives $\nu_\infty(\cA_H\otimes\Phi)=\nu_\infty(\cA_H)\nu_\infty(\Phi)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cap}]
+(a) Set $H=I_{d_{\mathrm{out}}}$ in Theorem~\ref{thm:mult} (which commutes with $P_0$). For $p\in(1,\infty]$, taking $\frac{p}{1-p}\ln$ (or $-\ln$ for $p=\infty$) of $\nu_p(\cA\otimes\cM)=\nu_p(\cA)\nu_p(\cM)$ yields $S_p^{\min}(\cA\otimes\cM)=S_p^{\min}(\cA)+S_p^{\min}(\cM)$. For $p=1$, note that for any finite-dimensional channel $\cN$, $S_p(\omega)$ increases monotonically to $S(\omega)$ as $p\downarrow 1$, so $S_p^{\min}(\cN)\le S^{\min}(\cN)$. Picking a sequence $p_n\downarrow 1$ and minimizers $\rho_n\in\cD(\cH_{\mathrm{in}})$ attaining $S_{p_n}^{\min}(\cN)$, compactness yields a convergent subsequence $\rho_{n_k}\to\rho_*$; for any fixed $q>1$ and all $k$ with $p_{n_k}\le q$, $S_q(\cN(\rho_{n_k}))\le S_{p_{n_k}}(\cN(\rho_{n_k}))=S_{p_{n_k}}^{\min}(\cN)$. Letting $k\to\infty$ gives $S_q(\cN(\rho_*))\le\lim_{p\downarrow 1}S_p^{\min}(\cN)$, and then letting $q\downarrow 1$ yields $S^{\min}(\cN)\le S(\cN(\rho_*))\le\lim_{p\downarrow 1}S_p^{\min}(\cN)\le S^{\min}(\cN)$. Letting $p\downarrow 1$ in $S_p^{\min}(\cA\otimes\cM)=S_p^{\min}(\cA)+S_p^{\min}(\cM)$ gives $S^{\min}(\cA\otimes\cM)=S^{\min}(\cA)+S^{\min}(\cM)$.
+
+(b) Fix $\alpha\in(1,\infty)$. The lower bound $\widetilde{\chi}_\alpha(\cA\otimes\cM)\ge\widetilde{\chi}_\alpha(\cA)+\widetilde{\chi}_\alpha(\cM)$ is Theorem~12 of Beigi \cite{Beigi2013}.
+
+For the upper bound, fix any $\varepsilon>0$ and any $\sigma\in\cD(\C^{d_{\mathrm{out}}})$, $\tau\in\cD(\cH_{\cM,\mathrm{out}})$. Put $\bar{\sigma}:=\frac{1}{2}(\sigma+Z_0\sigma Z_0)\in\cD(\C^{d_{\mathrm{out}}})$. Because $Z_0=2P_0-I_{d_{\mathrm{out}}}$ satisfies $Z_0^2=I$, $\bar{\sigma}$ commutes with $Z_0$ and hence with $P_0$. Set the strictly positive definite density matrices
+\[
+\sigma_\varepsilon:=\frac{\bar{\sigma}+\varepsilon I_{d_{\mathrm{out}}}}{1+\varepsilon d_{\mathrm{out}}}\in\cD(\C^{d_{\mathrm{out}}}),
+\qquad
+\tau_\varepsilon:=\frac{\tau+\varepsilon I_{d_{\cM}}}{1+\varepsilon d_{\cM}}\in\cD(\cH_{\cM,\mathrm{out}}),
+\]
+where $d_{\cM}:=\dim\cH_{\cM,\mathrm{out}}$. Then $H_1:=\sigma_\varepsilon^{\frac{1-\alpha}{2\alpha}}>0$ commutes with $P_0$, and $H_2:=\tau_\varepsilon^{\frac{1-\alpha}{2\alpha}}>0$. Using $\sigma_\varepsilon\otimes\tau_\varepsilon$ in the minimax representation \eqref{eq:minimax} and applying Theorem~\ref{thm:mult} with $p=\alpha$, $H=H_1$, and $\Phi=\cM_{H_2}$, we obtain
+\begin{align*}
+\widetilde{\chi}_\alpha(\cA\otimes\cM)
+&\le\sup_{\rho_{AB}}\widetilde{D}_\alpha\big((\cA\otimes\cM)(\rho_{AB})\,\|\,\sigma_\varepsilon\otimes\tau_\varepsilon\big)
+=\frac{\alpha}{\alpha-1}\ln\nu_\alpha(\cA_{H_1}\otimes\cM_{H_2})\\
+&=\frac{\alpha}{\alpha-1}\ln\nu_\alpha(\cA_{H_1})+\frac{\alpha}{\alpha-1}\ln\nu_\alpha(\cM_{H_2})
+=\sup_{\rho_A}\widetilde{D}_\alpha(\cA(\rho_A)\|\sigma_\varepsilon)+\sup_{\rho_B}\widetilde{D}_\alpha(\cM(\rho_B)\|\tau_\varepsilon).
+\end{align*}
+By the scaling identity $\widetilde{D}_\alpha(\omega\|c\,\eta)=\widetilde{D}_\alpha(\omega\|\eta)-\ln c$,
+\[
+\sup_{\rho_A}\widetilde{D}_\alpha(\cA(\rho_A)\|\sigma_\varepsilon)=\sup_{\rho_A}\widetilde{D}_\alpha(\cA(\rho_A)\|\bar{\sigma}+\varepsilon I)+\ln(1+\varepsilon d_{\mathrm{out}}),
+\]
+and analogously for $\cM$ with $\ln(1+\varepsilon d_{\cM})$. Moreover, for every $\rho_A$, convexity of $Y\mapsto\widetilde{Q}_\alpha(\omega\|Y)$ on positive definite matrices for $\alpha>1$ \cite{FrankLieb2013} (see also \cite[Proposition~III.18]{MosonyiOgawa2017}) together with unitary invariance and $\mathbb{Z}_2$-covariance $\cA(Z_{\mathrm{in}}\rho_A Z_{\mathrm{in}})=Z_0\cA(\rho_A)Z_0$ gives
+\begin{align*}
+\widetilde{Q}_\alpha\big(\cA(\rho_A)\,\|\,\bar{\sigma}+\varepsilon I\big)
+&\le\tfrac{1}{2}\widetilde{Q}_\alpha\big(\cA(\rho_A)\,\|\,\sigma+\varepsilon I\big)+\tfrac{1}{2}\widetilde{Q}_\alpha\big(\cA(\rho_A)\,\|\,Z_0(\sigma+\varepsilon I)Z_0\big)\\
+&=\tfrac{1}{2}\widetilde{Q}_\alpha\big(\cA(\rho_A)\,\|\,\sigma+\varepsilon I\big)+\tfrac{1}{2}\widetilde{Q}_\alpha\big(\cA(Z_{\mathrm{in}}\rho_A Z_{\mathrm{in}})\,\|\,\sigma+\varepsilon I\big)\\
+&\le\sup_{\tilde{\rho}_A}\widetilde{Q}_\alpha\big(\cA(\tilde{\rho}_A)\,\|\,\sigma+\varepsilon I\big).
+\end{align*}
+Taking $\frac{1}{\alpha-1}\ln$, then $\sup_{\rho_A}$, and then taking the infimum over $\sigma$ and $\tau$ yields
+\begin{align*}
+\widetilde{\chi}_\alpha(\cA\otimes\cM)
+&\le\inf_\sigma\sup_{\rho_A}\widetilde{D}_\alpha(\cA(\rho_A)\|\sigma+\varepsilon I)+\inf_\tau\sup_{\rho_B}\widetilde{D}_\alpha(\cM(\rho_B)\|\tau+\varepsilon I)\\
+&\quad+\ln(1+\varepsilon d_{\mathrm{out}})+\ln(1+\varepsilon d_{\cM})\\
+&\le\widetilde{\chi}_\alpha(\cA)+\widetilde{\chi}_\alpha(\cM)+\ln(1+\varepsilon d_{\mathrm{out}})+\ln(1+\varepsilon d_{\cM}),
+\end{align*}
+where the last step uses \eqref{eq:minimax}. Letting $\varepsilon\downarrow 0$ proves $\widetilde{\chi}_\alpha(\cA\otimes\cM)\le\widetilde{\chi}_\alpha(\cA)+\widetilde{\chi}_\alpha(\cM)$, establishing \eqref{eq:chi-add} (with $\widetilde{\chi}_\alpha(\cA^{\otimes n})=n\widetilde{\chi}_\alpha(\cA)$ by induction on $n$).
+
+The strong-converse exponent \eqref{eq:sc-exp} follows directly from \eqref{eq:chi-add} and Theorem~VI.1 of Mosonyi and Ogawa \cite{MosonyiOgawa2017} (\texttt{arXiv:1409.3562v8}) for $r>0$ (and Theorem~5 of Cheng and Tomamichel \cite{ChengTomamichel2026} for all $r\ge 0$; at $r=0$ both sides vanish since $\widetilde{\chi}_\alpha(\cA)\ge 0$). Taking $\alpha\downarrow 1$ in \eqref{eq:chi-add} using \cite[Lemma~IV.6]{MosonyiOgawa2017} yields $\chi(\cA\otimes\cM)=\chi(\cA)+\chi(\cM)$, and hence by \cite{Holevo1998,SchumacherWestmoreland1997}, $C(\cA)=\chi(\cA)$ and $C(\cA\otimes\cM)=C(\cA)+C(\cM)$.
+
+Finally, if $K_0=\sqrt{\lambda_0}\ketbra{0}{0_{\mathrm{in}}}+L_\perp$ with $P_0 L_\perp=0$ and $L_\perp\ket{0_{\mathrm{in}}}=0$, then $Z_{\mathrm{in}}:=2\ketbra{0_{\mathrm{in}}}{0_{\mathrm{in}}}-I_{d_{\mathrm{in}}}$ satisfies $Z_0 K_0 Z_{\mathrm{in}}=K_0$ and $Z_{\mathrm{in}}(I-K_0^\dagger K_0)Z_{\mathrm{in}}=I-K_0^\dagger K_0$, so $\cA(Z_{\mathrm{in}}\rho Z_{\mathrm{in}})=Z_0\cA(\rho)Z_0$.
+
+(c) The symmetric $d$-level V-type channel $\cA_{\mathrm{V},\gamma}^{(d)}$ is covariant under the compact group $G=\{1\oplus V:V\in U(d-1)\}$. By convexity of $\widetilde{Q}_\alpha(\omega\|\cdot)$ and Haar averaging over $G$ (justified identically to the $\mathbb{Z}_2$-averaging in Part~(b)), the infimum over $\sigma$ in \eqref{eq:minimax} restricts to $G$-invariant states $\sigma_s=\diag(1-s,\frac{s}{d-1},\dots,\frac{s}{d-1})$ ($s\in[0,1]$). By convexity of $\norm{\cdot}_\alpha$, the supremum over $\rho$ restricts to pure states $\ket{\phi}=\sqrt{1-q}\ket{0}+\sqrt{q}\ket{\eta_\perp}$ ($q\in[0,1]$, $\ket{\eta_\perp}\in\cH_\perp$ unit vector). For $s\in(0,1)$, $\sigma_s^{\frac{1-\alpha}{2\alpha}}\cA_{\mathrm{V},\gamma}^{(d)}(\ketbra{\phi}{\phi})\sigma_s^{\frac{1-\alpha}{2\alpha}}$ is supported on $\operatorname{span}\{\ket{0},\ket{\eta_\perp}\}$, where its $2\times 2$ matrix is
+\[
+M_\alpha(s,q)=\begin{pmatrix}
+(1-(1-\gamma)q)(1-s)^{\frac{1-\alpha}{\alpha}} & \sqrt{(1-\gamma)q(1-q)}\left(\frac{(1-s)s}{d-1}\right)^{\frac{1-\alpha}{2\alpha}}\\
+\sqrt{(1-\gamma)q(1-q)}\left(\frac{(1-s)s}{d-1}\right)^{\frac{1-\alpha}{2\alpha}} & (1-\gamma)q\left(\frac{s}{d-1}\right)^{\frac{1-\alpha}{\alpha}}
+\end{pmatrix}.
+\]
+Its trace is $T_\alpha(s,q)$ and its determinant is $\big[(1-(1-\gamma)q)(1-\gamma)q-(1-\gamma)q(1-q)\big]\big(\frac{(1-s)s}{d-1}\big)^{\frac{1-\alpha}{\alpha}}=D_\alpha(s,q)$, giving eigenvalues $\mu_\pm(s,q)$ and \eqref{eq:vtype-renyi} (at the endpoints $s\in\{0,1\}$, $\sup_q\widetilde{D}_\alpha=+\infty$ for $\gamma\in[0,1)$, while for $\gamma=1$, $\widetilde{\chi}_\alpha=0$ matches the $s\downarrow 0$ limit).
+
+For $\alpha=1$, write any ensemble as pure states $\{p_x,\ketbra{\phi_x}{\phi_x}\}$ with excited-subspace weights $q_x=1-|\braket{0}{\phi_x}|^2$ and mean $\bar{q}=\sum_x p_x q_x\in[0,1]$. By $G$-covariance and concavity of $S$, replacing the ensemble by its $G$-twirl produces average output state $\sigma_{(1-\gamma)\bar{q}}$ of entropy $h_2((1-\gamma)\bar{q})+(1-\gamma)\bar{q}\log_2(d-1)$ bits, without increasing the average output entropy $\sum_x p_x e_\gamma(q_x)$, where (putting $\alpha=1$ in $M_\alpha$)
+\[
+e_\gamma(q):=h_2\!\left(\frac{1+\sqrt{1-4\gamma(1-\gamma)q^2}}{2}\right).
+\]
+To see that $q\mapsto e_\gamma(q)$ is convex on $[0,1]$, set $c:=4\gamma(1-\gamma)\in[0,1]$ and $r(q):=\sqrt{1-cq^2}$. For $c=0$, $e_\gamma\equiv 0$; for $c>0$ and $q\in(0,1)$, working in nats ($e_\gamma^{\mathrm{nat}}(q)=e_\gamma(q)\ln 2$) gives
+\begin{align*}
+(e_\gamma^{\mathrm{nat}})'(q)&=\frac{cq}{r}\artanh(r),\\
+(e_\gamma^{\mathrm{nat}})''(q)&=\frac{c}{r}\artanh(r)-\frac{c(1-r^2)}{r^3}\!\left(\frac{r}{1-r^2}-\artanh(r)\right)=\frac{c}{r^3}\big(\artanh(r)-r\big)>0,
+\end{align*}
+since $cq^2=1-r^2$ and $\artanh(r)=\sum_{k=0}^\infty\frac{r^{2k+1}}{2k+1}>r$ for $r\in(0,1)$. By Jensen's inequality, $\sum_x p_x e_\gamma(q_x)\ge e_\gamma(\bar{q})$, so every ensemble has Holevo information bounded above by \eqref{eq:vtype-cap}. Conversely, the uniform $2(d-1)$-state pure ensemble $\ket{\phi_{k,\pm}}=\sqrt{1-q}\ket{0}\pm\sqrt{q}\ket{k}$ ($k=1,\dots,d-1$) has average output $\sigma_{(1-\gamma)q}$ and every signal output has entropy $e_\gamma(q)$, attaining \eqref{eq:vtype-cap}.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:schur}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:schur}]
+(a) By continuity of eigenvalues and $x\mapsto x^s$ on $[0,\infty)$, replace $H$ by $H+\varepsilon I_{md}$ ($\varepsilon>0$) so that $H_{ii}>0$ and $r_i=\norm{H_{ii}}_s>0$ for all $i=1,\dots,m$, and let $\varepsilon\downarrow 0$ at the end.
+
+Define the strictly positive states $\rho_i:=H_{ii}^s/r_i^s\in\cD(\C^d)$ ($\Tr\rho_i=1$), the positive block-diagonal matrix $X:=\bigoplus_{i=1}^m\rho_i^{1/(2s)}$, the normalized block PSD matrix $\widehat{H}:=(\bigoplus_{i=1}^m H_{ii}^{-1/2})H(\bigoplus_{i=1}^m H_{ii}^{-1/2})\in\M_{md}^+(\C)$ (whose diagonal blocks satisfy $\widehat{H}_{ii}=I_d$), and $\widetilde{C}:=D_{\mathbf{r}}^{1/2} C D_{\mathbf{r}}^{1/2}\in\M_m^+(\C)$. Because $r_i^{1/2}\rho_i^{1/(2s)}=H_{ii}^{1/2}$, direct block multiplication gives the identity
+\[
+C\odot H = X\,(\widetilde{C}\odot\widehat{H})\,X.
+\]
+Apply the Araki--Lieb--Thirring inequality \cite{Araki1990} with $B=X^2=\bigoplus_{i=1}^m\rho_i^{1/s}$, $A=\widetilde{C}\odot\widehat{H}$, and exponent $s$:
+\begin{align}
+\Tr[(C\odot H)^s] &\le \Tr\!\Big[(\widetilde{C}\odot\widehat{H})^s\Big(\bigoplus_{i=1}^m\rho_i\Big)\Big] && (s\ge 1),\label{eq:alt-ge}\\
+\Tr[(C\odot H)^s] &\ge \Tr\!\Big[(\widetilde{C}\odot\widehat{H})^s\Big(\bigoplus_{i=1}^m\rho_i\Big)\Big] && (0<s\le 1).\label{eq:alt-le}
+\end{align}
+Since $\widehat{H}\ge 0$, write $\widehat{H}=K^\dagger K$ with $K=[K_1,\dots,K_m]\in\C^{(md)\times(md)}$, so $K_i^\dagger K_j=\widehat{H}_{ij}$ and in particular $K_i^\dagger K_i=I_d$. Define $V:\C^m\otimes\C^d\to\C^m\otimes\C^{md}$ by $V(\ket{i}\otimes\ket{v}):=\ket{i}\otimes K_i\ket{v}$. Then $V^\dagger V=\bigoplus_{i=1}^m K_i^\dagger K_i=I_{md}$ (so $V$ is an isometry) and $V^\dagger(\widetilde{C}\otimes I_{md})V=\widetilde{C}\odot\widehat{H}$.
+
+By the Hansen--Pedersen--Jensen operator inequality \cite{HansenPedersen2003}, because $t\mapsto t^s$ is operator convex on $[0,\infty)$ for $1\le s\le 2$ and operator concave on $[0,\infty)$ for $0<s\le 1$,
+\begin{align*}
+(\widetilde{C}\odot\widehat{H})^s &= \big(V^\dagger(\widetilde{C}\otimes I_{md})V\big)^s \le V^\dagger(\widetilde{C}^s\otimes I_{md})V = \widetilde{C}^s\odot\widehat{H} && (1\le s\le 2),\\
+(\widetilde{C}\odot\widehat{H})^s &\ge \widetilde{C}^s\odot\widehat{H} && (0<s\le 1).
+\end{align*}
+Multiplying by $\bigoplus_{i=1}^m\rho_i\ge 0$, taking the trace, and substituting into \eqref{eq:alt-ge}--\eqref{eq:alt-le} yields (for $1\le s\le 2$, and reversed for $0<s\le 1$)
+\[
+\Tr[(C\odot H)^s]\le \Tr\!\Big[(\widetilde{C}^s\odot\widehat{H})\Big(\bigoplus_{i=1}^m\rho_i\Big)\Big]=\sum_{i=1}^m(\widetilde{C}^s)_{ii}\Tr(\widehat{H}_{ii}\rho_i)=\sum_{i=1}^m(\widetilde{C}^s)_{ii}=\Tr(\widetilde{C}^s).
+\]
+Taking $s$-th roots and letting $\varepsilon\downarrow 0$ proves Part~(a).
+
+(b) Write $H=\ketbra{u}{u}$ with $\ket{u}=\bigoplus_{i=1}^m\ket{u_i}\in\C^m\otimes\C^d$, so $r_i=\norm{u_i}^2$. Set $\ket{e_i}:=\ket{u_i}/\norm{u_i}$ if $\ket{u_i}\ne 0$ and pick any unit vector $\ket{e_i}\in\C^d$ otherwise. Define the isometry $V:\C^m\to\C^m\otimes\C^d$ by $V\ket{i}:=\ket{i}\otimes\ket{e_i}$, so $V^\dagger V=I_m$, $P:=VV^\dagger=\bigoplus_{i=1}^m\ketbra{e_i}{e_i}$, and $J:=C\odot H=V\widetilde{C}V^\dagger$ where $\widetilde{C}=D_{\mathbf{r}}^{1/2} C D_{\mathbf{r}}^{1/2}$.
+
+By continuity, replace $W$ by $W_\varepsilon:=W+\varepsilon I_{md}>0$ ($\varepsilon>0$), let $y_i(\varepsilon):=\norm{W_i+\varepsilon I_d}_s>0$, and let $Y_\varepsilon:=\bigoplus_{i=1}^m y_i(\varepsilon)I_d$. For every $s>0$ and every $i$, $\norm{W_i+\varepsilon I_d}_\infty\le\norm{W_i+\varepsilon I_d}_s=y_i(\varepsilon)$, so $Y_\varepsilon\ge W_\varepsilon>0$. Define for $t\in[0,1]$ the $C^\infty$ path $W_t:=W_\varepsilon+t(Y_\varepsilon-W_\varepsilon)>0$ and the scalar function
+\[
+f(t):=\Tr[(J+W_t)^s]-\Tr[W_t^s].
+\]
+Its derivative is
+\[
+f'(t)=s\Tr\!\Big[\big((J+W_t)^{s-1}-W_t^{s-1}\big)(Y_\varepsilon-W_\varepsilon)\Big].
+\]
+Since $J+W_t\ge W_t>0$ and $Y_\varepsilon-W_\varepsilon\ge 0$:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item For $1\le s\le 2$, $x\mapsto x^{s-1}$ is operator monotone on $(0,\infty)$ (L\"owner--Heinz), so $(J+W_t)^{s-1}\ge W_t^{s-1}$, hence $f'(t)\ge 0$ and $f(0)\le f(1)$.
+\item For $0<s\le 1$, $x\mapsto x^{s-1}=(x^{-1})^{1-s}$ is operator antitone on $(0,\infty)$ (composition of $x\mapsto x^{-1}$ and $x\mapsto x^{1-s}$), so $(J+W_t)^{s-1}\le W_t^{s-1}$, hence $f'(t)\le 0$ and $f(0)\ge f(1)$.
+\end{itemize}
+Because $Y_\varepsilon=\bigoplus_i y_i(\varepsilon)I_d$ commutes with $P=\bigoplus_i\ketbra{e_i}{e_i}$, we have the orthogonal decompositions $J+Y_\varepsilon=V(\widetilde{C}+D_{\mathbf{y}(\varepsilon)})V^\dagger+P^\perp Y_\varepsilon P^\perp$ and $Y_\varepsilon=V D_{\mathbf{y}(\varepsilon)}V^\dagger+P^\perp Y_\varepsilon P^\perp$, so the $P^\perp$ terms cancel:
+\[
+f(1)=\Tr[(\widetilde{C}+D_{\mathbf{y}(\varepsilon)})^s]-\Tr[D_{\mathbf{y}(\varepsilon)}^s].
+\]
+Since $\Tr[W_\varepsilon^s]=\sum_{i=1}^m\Tr[(W_i+\varepsilon I_d)^s]=\sum_{i=1}^m y_i(\varepsilon)^s=\Tr[D_{\mathbf{y}(\varepsilon)}^s]$, adding $\Tr[W_\varepsilon^s]=\Tr[D_{\mathbf{y}(\varepsilon)}^s]$ to $f(0)\le f(1)$ (for $1\le s\le 2$) or $f(0)\ge f(1)$ (for $0<s\le 1$) and letting $\varepsilon\downarrow 0$ yields Part~(b).
+
+(c) Expanding $\norm{C\odot H+W}_2^2=\Tr[(C\odot H+W)^2]$ gives
+\[
+\Tr[(C\odot H+W)^2]=\sum_{i,j=1}^m |c_{ij}|^2\Tr(H_{ij}H_{ij}^\dagger)+2\sum_{i=1}^m c_{ii}\Tr(H_{ii}W_i)+\sum_{i=1}^m\Tr(W_i^2).
+\]
+Because $H\ge 0$, every $2\times 2$ principal block $\begin{pmatrix}H_{ii}&H_{ij}\\H_{ij}^\dagger&H_{jj}\end{pmatrix}\ge 0$, so $H_{ij}=H_{ii}^{1/2}K_{ij}H_{jj}^{1/2}$ for a contraction $\norm{K_{ij}}_\infty\le 1$; hence by Cauchy--Schwarz,
+\[
+\Tr(H_{ij}H_{ij}^\dagger)=\Tr\big((K_{ij}^\dagger H_{ii}K_{ij})H_{jj}\big)\le\norm{K_{ij}^\dagger H_{ii}K_{ij}}_2\norm{H_{jj}}_2\le\norm{H_{ii}}_2\norm{H_{jj}}_2=r_i r_j.
+\]
+Likewise $c_{ii}\ge 0$ and $\Tr(H_{ii}W_i)\le\norm{H_{ii}}_2\norm{W_i}_2=r_i y_i$, while $\Tr(W_i^2)=y_i^2$. Summing gives
+\[
+\Tr[(C\odot H+W)^2]\le\sum_{i,j=1}^m |c_{ij}|^2 r_i r_j+2\sum_{i=1}^m c_{ii}r_i y_i+\sum_{i=1}^m y_i^2=\Tr[(D_{\mathbf{r}}^{1/2} C D_{\mathbf{r}}^{1/2}+D_{\mathbf{y}})^2].\qedhere
+\]
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:graph}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:graph}]
+(a) We prove (iii)$\iff$(iv)$\implies$(i),(ii)$\implies$(iii).
+
+\emph{(iii)$\iff$(iv).} Every $6$-cycle $C_6$ in $K_{3,3}$ is a $2$-regular spanning subgraph and hence the complement $K_{3,3}\setminus M$ of a perfect matching $M$ ($3$ vertex-disjoint edges). Therefore $G\subseteq K_{3,3}$ contains a $C_6$ if and only if its complement $\overline{G}:=K_{3,3}\setminus G$ is contained in some perfect matching $M$. In $K_{3,3}$, every matching of size $0,1,2$, or $3$ extends to a perfect matching, so $\overline{G}$ is contained in a perfect matching if and only if $\overline{G}$ is itself a matching, i.e., every vertex of $\overline{G}$ has degree $\le 1$. Equivalently, $G$ is $C_6$-free if and only if some row or column of $G$ has degree $\le 1$ in $G$. Permuting that row (or column, after transposition) to row $3$ and placing its at-most-one incident edge at $(3,1)$ embeds $G$ into $G_{\max}=K_{2,3}+e$. Counting matchings in $K_{3,3}$ by size gives $1+9+18+6=34$ labeled $C_6$-containing subgraphs ($4$ isomorphism classes: $K_{3,3}$, $K_{3,3}-e$, $K_{3,3}-2e_{\mathrm{disj}}$, and $C_6$) and $511-34=477$ nonempty labeled $C_6$-free subgraphs ($21$ isomorphism classes, confirmed exhaustively by \texttt{verify/verify.py}).
+
+\emph{(iv)$\implies$(i) and (ii).} By unitary invariance of singular values under row/column permutations and transposition, assume $M\in\M_3(\C)$ is supported on $G_{\max}$, so $m_{32}=m_{33}=0$. If $M=0$ the claim is trivial; assume $e_1:=\norm{M}_2^2>0$. Set $A:=MM^*\ge 0$ and $B:=|M||M|^T\ge 0$, with characteristic polynomials $\det(\lambda I-A)=\lambda^3-e_1\lambda^2+e_2(A)\lambda-e_3(A)$ and $\det(\lambda I-B)=\lambda^3-e_1\lambda^2+e_2(B)\lambda-e_3(B)$.
+
+We compare the elementary symmetric polynomials:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item $e_1(A)=\sum_{i,j}|m_{ij}|^2=e_1(B)=e_1$.
+\item By Cauchy--Binet, $e_2(A)=\sum_{i<j,k<l}|\det M[\{i,j\},\{k,l\}]|^2$. Because $m_{32}=m_{33}=0$, every $2\times 2$ minor using row $3$ has at most one nonzero product term, so its modulus squared is identical for $M$ and $|M|$; for rows $\{1,2\}$, $|m_{1k}m_{2l}-m_{1l}m_{2k}|^2\ge(|m_{1k}||m_{2l}|-|m_{1l}||m_{2k}|)^2$. Hence $e_2(A)\ge e_2(B)$.
+\item Expanding $\det M$ along row $3$ gives $e_3(A)=|m_{31}|^2|m_{12}m_{23}-m_{13}m_{22}|^2\ge |m_{31}|^2(|m_{12}||m_{23}|-|m_{13}||m_{22}|)^2=e_3(B)$.
+\end{itemize}
+
+Let $\Omega_{e_1}\subset\R_{\ge 0}^2$ be the set of pairs $(u,v)$ for which $p_{u,v}(x):=x^3-e_1 x^2+ux-v$ has three real nonnegative roots $0\le\lambda_3\le\lambda_2\le\lambda_1$. For $u\in[0,e_1^2/3]$, the critical points of $p_{u,v}$ are $x_\pm(u)=\frac{1}{3}(e_1\pm\sqrt{e_1^2-3u})\in[0,e_1]$, and $(u,v)\in\Omega_{e_1}$ if and only if
+\[
+e_3^{\min}(u):=\max\big(0,\,x_+(u)^3-e_1 x_+(u)^2+ux_+(u)\big)\le v\le x_-(u)^3-e_1 x_-(u)^2+ux_-(u)=:e_3^{\max}(u).
+\]
+Differentiating and using $p_{u,v}'(x_\pm(u))=0$ gives $\frac{d}{du}e_3^{\max}(u)=x_-(u)\ge 0$ and $\frac{d}{du}(x_+^3-e_1 x_+^2+ux_+)=x_+(u)\ge 0$, so both $e_3^{\min}$ and $e_3^{\max}$ are continuous, piecewise smooth, and nondecreasing on $[0,e_1^2/3]$, with $e_3^{\min}(u)<e_3^{\max}(u)$ strictly for all $0<u<e_1^2/3$.
+
+Set $(u_0,v_0):=(e_2(B),e_3(B))\in\Omega_{e_1}$ and $(u_1,v_1):=(e_2(A),e_3(A))\in\Omega_{e_1}$, so $u_0\le u_1$ and $v_0\le v_1$. For any $C^3$ function $f$ on $(0,\infty)$ continuous on $[0,\infty)$, write $\Phi_f(u,v):=\sum_{i=1}^3 f(\lambda_i(u,v))$ on $\Omega_{e_1}$. Whenever $0\le e_3^{\min}(u)<v<e_3^{\max}(u)$, all three roots $\lambda_1,\lambda_2,\lambda_3$ are strictly positive and distinct; implicit differentiation of $p_{u,v}(\lambda_i)=0$ gives $\partial_u\lambda_i=-\lambda_i/p'_{u,v}(\lambda_i)$ and $\partial_v\lambda_i=1/p'_{u,v}(\lambda_i)$, so by the second divided-difference mean value theorem there exist $\xi,\eta\in(\lambda_3,\lambda_1)$ such that
+\begin{align*}
+\frac{\partial\Phi_f}{\partial u} &= -\sum_{i=1}^3\frac{\lambda_i f'(\lambda_i)}{p'_{u,v}(\lambda_i)} = -(xf'(x))[\lambda_1,\lambda_2,\lambda_3] = -\frac{1}{2}(xf'(x))''(\xi),\\
+\frac{\partial\Phi_f}{\partial v} &= \sum_{i=1}^3\frac{f'(\lambda_i)}{p'_{u,v}(\lambda_i)} = f'[\lambda_1,\lambda_2,\lambda_3] = \frac{1}{2}f'''(\eta).
+\end{align*}
+Observe the signs on $(0,\infty)$:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item For $f(x)=-x\ln x$: $(xf'(x))''=-1/x<0$ and $f'''(x)=1/x^2>0$, so $\partial_u\Phi_f>0$ and $\partial_v\Phi_f>0$.
+\item For $f(x)=x^{q/2}$ ($p=q/2$): $(xf'(x))''=p^2(p-1)x^{p-2}$ and $f'''(x)=p(p-1)(p-2)x^{p-3}$, so $\partial_u\Phi_f>0,\partial_v\Phi_f>0$ when $q\in(0,2)$ ($p\in(0,1)$), and $\partial_u\Phi_f<0,\partial_v\Phi_f<0$ when $q\in(2,4)$ ($p\in(1,2)$).
+\end{itemize}
+
+To integrate along a monotone interior path (note that $\Omega_{e_1}$ itself is not convex), define on $[u_0,u_1]$ the nondecreasing curve $v(u):=\min(v_1,\max(v_0,e_3^{\min}(u)))$. Because $e_3^{\min}(u)\le e_3^{\min}(u_1)\le v_1$ and $v_0\le e_3^{\max}(u_0)\le e_3^{\max}(u)$, we have $e_3^{\min}(u)\le v(u)\le e_3^{\max}(u)$ on $[u_0,u_1]$, with $v(u_0)=v_0$ and $v(u_1)\le v_1$. If $u_0<u_1$, then every $u\in(u_0,u_1)$ satisfies $0<u<e_1^2/3$, so for each $\delta\in(0,1)$ the curve
+\[
+v_\delta(u):=(1-\delta)v(u)+\delta\,\frac{e_3^{\min}(u)+e_3^{\max}(u)}{2}
+\]
+is continuous, piecewise smooth, nondecreasing, and satisfies $0\le e_3^{\min}(u)<v_\delta(u)<e_3^{\max}(u)$ strictly for every $u\in(u_0,u_1)$. Hence $u\mapsto\Phi_f(u,v_\delta(u))$ is continuous on the closed interval $[u_0,u_1]$ and piecewise-$C^1$ on the open interior $(u_0,u_1)$ with derivative $\partial_u\Phi_f+\partial_v\Phi_f\cdot v_\delta'(u)$ of constant sign; by the Mean Value Theorem on each smooth subinterval and continuity up to the endpoints (avoiding any integrability assumption near $0$), $\Phi_f(u_1,v_\delta(u_1))-\Phi_f(u_0,v_\delta(u_0))$ has that sign. Letting $\delta\downarrow 0$ gives the same sign for $\Phi_f(u_1,v(u_1))-\Phi_f(u_0,v_0)$. Finally, on the vertical segment $(u_1,t)$ for $t\in[v(u_1),v_1]$ (whose open interior $(v(u_1),v_1)$ satisfies $0\le e_3^{\min}(u_1)<t<e_3^{\max}(u_1)$ whenever $v(u_1)<v_1$), continuity on $[v(u_1),v_1]$ and constant-sign derivative $\partial_v\Phi_f$ on $(v(u_1),v_1)$ give that $\Phi_f(u_1,v_1)-\Phi_f(u_1,v(u_1))$ also has the same sign. Thus $\Phi_f(A)\ge\Phi_f(B)$ for $f(x)=-x\ln x$ and $f(x)=x^{q/2}$ ($q\in(0,2)$), and $\Phi_f(A)\le\Phi_f(B)$ for $f(x)=x^{q/2}$ ($q\in(2,4)$), proving (i) and (ii).
+
+\emph{(i) or (ii)$\implies$(iii).} Suppose $G$ contains a $C_6$. After permuting rows and columns, $G$ contains the support of
+\[
+M_{C_6}:=\begin{pmatrix}1&1&0\\1&0&1\\0&1&-1\end{pmatrix},
+\qquad
+|M_{C_6}|=\begin{pmatrix}1&1&0\\1&0&1\\0&1&1\end{pmatrix}.
+\]
+Direct computation gives $M_{C_6}M_{C_6}^T=\begin{pmatrix}2&1&1\\1&2&-1\\1&-1&2\end{pmatrix}$ with eigenvalues $(3,3,0)$ (characteristic polynomial $\lambda^3-6\lambda^2+9\lambda$) and $|M_{C_6}||M_{C_6}|^T=\begin{pmatrix}2&1&1\\1&2&1\\1&1&2\end{pmatrix}$ with eigenvalues $(4,1,1)$ (characteristic polynomial $\lambda^3-6\lambda^2+9\lambda-4$).
+For von Neumann entropy (normalized by trace $6$),
+\[
+S\!\left(\tfrac{1}{6}M_{C_6}M_{C_6}^T\right)-S\!\left(\tfrac{1}{6}|M_{C_6}||M_{C_6}|^T\right)
+=\ln 2-\left(\tfrac{2}{3}\ln\tfrac{3}{2}+\tfrac{1}{3}\ln 6\right)
+=\tfrac{1}{3}\ln\tfrac{16}{27}<0,
+\]
+since $16<27$ (outward-rounded enclosure $[-0.1744160480,-0.1744160479]$ nats). For Schatten-$q$ with $p=q/2\in(0,1)\cup(1,2)$, define
+\[
+\psi(p):=3^{-p}\big(\norm{M_{C_6}}_{2p}^{2p}-\norm{|M_{C_6}|}_{2p}^{2p}\big)=2-\left(\tfrac{4}{3}\right)^p-2\left(\tfrac{1}{3}\right)^p.
+\]
+Then $\psi''(p)=-(4/3)^p(\ln\frac{4}{3})^2-2(1/3)^p(\ln 3)^2<0$ on $\R$, so $\psi$ is strictly concave with $\psi(1)=2-\frac{4}{3}-\frac{2}{3}=0$ and $\psi(2)=2-\frac{16}{9}-\frac{2}{9}=0$. Hence $\psi(p)<0$ for all $p\in(0,1)$ (giving $\norm{M_{C_6}}_q<\norm{|M_{C_6}|}_q$ for all $q\in(0,2)$) and $\psi(p)>0$ for all $p\in(1,2)$ (giving $\norm{M_{C_6}}_q>\norm{|M_{C_6}|}_q$ for all $q\in(2,4)$). Thus $G$ fails both scalar entropy compression and scalar Schatten-$q$ compression for every $q\in(0,2)\cup(2,4)$.
+
+(b) In $\mathrm{ladder}_{3\times 3}$, the $6$ edges $\{(1,1),(1,2),(2,1),(2,3),(3,2),(3,3)\}$ form a $C_6$ (complement of the matching $\{(1,3),(2,2),(3,1)\}$). In $\mathrm{antitri}_{4\times 4}$, restricting to rows $\{1,2,3\}$ and columns $\{1,2,3\}$ already contains the $C_6$ $\{(1,2),(1,3),(2,1),(2,3),(3,1),(3,2)\}$. Embedding $M_{C_6}$ into either pattern yields immediate failure of scalar (and $1\times 1$ block) compression for all $q\in(0,2)\cup(2,4)$ and von Neumann entropy.
+
+(c) Order the $6$ edges of $C_6$ as $(1,1),(1,2),(2,1),(2,3),(3,2),(3,3)$, and set $a=(1,1,1,1,1,0)$, $b=(0,0,0,0,0,1/100)$. Then $F_{C_6}(b)=0$, while $G_a:=M_a M_a^T$ and $G_{a+b}:=M_{a+b}M_{a+b}^T$ have exact characteristic polynomials
+\[
+p_a(\lambda)=\lambda^3-5\lambda^2+6\lambda-1,
+\qquad
+p_{a+b}(\lambda)=\lambda^3-\tfrac{501}{100}\lambda^2+\tfrac{603}{100}\lambda-\tfrac{121}{100}.
+\]
+Exact rational root bisection and certified rational-interval evaluation of $x\ln x$ (implemented in \texttt{verify/verify.py}, Check~3) isolate all three roots of $p_a$ in $(\frac{1}{10},\frac{1}{2}),(1,2),(3,4)$ and of $p_{a+b}$ in $(\frac{1}{5},\frac{1}{2}),(1,2),(3,4)$, certifying
+\[
+F_{C_6}(a+b)-F_{C_6}(a)-F_{C_6}(b)\in[-0.0075903040,-0.0075903039]\text{ nats}<0.
+\]
+Since $F_{C_6}$ is positively homogeneous of degree $1$, $F_{C_6}(a+b)<F_{C_6}(a)+F_{C_6}(b)$ implies non-concavity of $F_{C_6}$. Forming the block matrix $M$ with $2\times 2$ diagonal blocks $M_e=\diag(\sqrt{a_e},\sqrt{b_e})$ supported on $C_6$, we have $M M^*\cong G_a\oplus G_b$ and $\widetilde{M}\widetilde{M}^T=G_{a+b}$. Because $a$ and $b$ have disjoint supports, every block $M_e$ is rank $1$, so $\sum_{e=1}^6(a_e\ln a_e+b_e\ln b_e)=\sum_{e=1}^6(a_e+b_e)\ln(a_e+b_e)$, whence
+\[
+S(MM^*)-S(\widetilde{M}\widetilde{M}^T)=F_{C_6}(a+b)-F_{C_6}(a)-F_{C_6}(b)<0.
+\]
+
+(d) Evaluating $\cA_{1/2}^{(4)}(\ketbra{\psi}{\psi})=\sum_{k=0}^3 A_k\ketbra{\psi}{\psi}A_k^\dagger$ directly from \eqref{eq:bosonic} for $\ket{\psi_+}$ and $\ket{\psi_i}$ yields
+\[
+\rho_+=\begin{pmatrix}
+\frac{13}{32} & \frac{\sqrt{3}}{16} & \frac{\sqrt{2}}{8} & \frac{\sqrt{2}}{16}\\[3pt]
+\frac{\sqrt{3}}{16} & \frac{11}{32} & \frac{\sqrt{6}}{16} & 0\\[3pt]
+\frac{\sqrt{2}}{8} & \frac{\sqrt{6}}{16} & \frac{7}{32} & \frac{1}{16}\\[3pt]
+\frac{\sqrt{2}}{16} & 0 & \frac{1}{16} & \frac{1}{32}
+\end{pmatrix},
+\qquad
+\rho_i=\begin{pmatrix}
+\frac{13}{32} & -\frac{i\sqrt{3}}{16} & \frac{\sqrt{2}}{8} & -\frac{i\sqrt{2}}{16}\\[3pt]
+\frac{i\sqrt{3}}{16} & \frac{11}{32} & -\frac{i\sqrt{6}}{16} & 0\\[3pt]
+\frac{\sqrt{2}}{8} & \frac{i\sqrt{6}}{16} & \frac{7}{32} & -\frac{i}{16}\\[3pt]
+\frac{i\sqrt{2}}{16} & 0 & \frac{i}{16} & \frac{1}{32}
+\end{pmatrix}.
+\]
+Applying the diagonal similarity matrices $S_+:=\diag(1,\sqrt{3},\sqrt{2},\sqrt{2})$ and $S_i:=\diag(1,i\sqrt{3},\sqrt{2},i\sqrt{2})$ removes all square roots and imaginary units:
+\[
+S_+^{-1}\rho_+ S_+=\begin{pmatrix}
+\frac{13}{32}&\frac{3}{16}&\frac{1}{4}&\frac{1}{8}\\[2pt]
+\frac{1}{16}&\frac{11}{32}&\frac{1}{8}&0\\[2pt]
+\frac{1}{8}&\frac{3}{16}&\frac{7}{32}&\frac{1}{16}\\[2pt]
+\frac{1}{16}&0&\frac{1}{16}&\frac{1}{32}
+\end{pmatrix},
+\qquad
+S_i^{-1}\rho_i S_i=\begin{pmatrix}
+\frac{13}{32}&\frac{3}{16}&\frac{1}{4}&\frac{1}{8}\\[2pt]
+\frac{1}{16}&\frac{11}{32}&-\frac{1}{8}&0\\[2pt]
+\frac{1}{8}&-\frac{3}{16}&\frac{7}{32}&\frac{1}{16}\\[2pt]
+\frac{1}{16}&0&\frac{1}{16}&\frac{1}{32}
+\end{pmatrix}.
+\]
+Exact computation of $S_+^{-1}\rho_+ S_+$ and $S_i^{-1}\rho_i S_i$ directly from \eqref{eq:bosonic} and of their characteristic polynomials (\texttt{verify/verify.py}, Check~4) yields the claimed dyadic-rational quartics $p_{1/64}(\lambda)=\det(\lambda I-\rho_+)$ and $p_{1/256}(\lambda)=\det(\lambda I-\rho_i)$, where for $t\in[\frac{1}{256},\frac{1}{64}]$ we set
+\[
+p_t(\lambda):=\lambda^4-\lambda^3+\tfrac{131}{512}\lambda^2-t\lambda+\tfrac{9}{2^{20}}.
+\]
+In particular, $\Tr(\rho_+^2)=\Tr(\rho_i^2)=1^2-2\cdot\frac{131}{512}=\frac{125}{256}$, giving $S_2(\rho_i)=S_2(\rho_+)=-\ln\frac{125}{256}$.
+
+Evaluating $p_t$ at the five rational points $x\in\{0,\frac{1}{200},\frac{1}{5},\frac{1}{2},1\}$ gives strict alternating signs $+,-,+,-,+$ at both endpoints $t=\frac{1}{256}$ and $t=\frac{1}{64}$ (verified in exact rational arithmetic in \texttt{verify/verify.py}, Check~4). Because $t\mapsto p_t(x)$ is affine, the same strict sign sequence holds for every $t\in[\frac{1}{256},\frac{1}{64}]$. By the Intermediate Value Theorem, $p_t$ has four simple roots $0<\lambda_4(t)<\lambda_3(t)<\lambda_2(t)<\lambda_1(t)<1$ smoothly varying on $[\frac{1}{256},\frac{1}{64}]$.
+
+Implicitly differentiating $p_t(\lambda_j(t))=0$ yields $\lambda_j'(t)=\lambda_j(t)/p_t'(\lambda_j(t))$. Hence for any $C^4$ function $f$ on $(0,1)$, the third divided-difference mean value theorem yields $\xi_t\in(\lambda_4(t),\lambda_1(t))\subset(0,1)$ with
+\[
+\frac{d}{dt}\sum_{j=1}^4 f(\lambda_j(t))
+=\sum_{j=1}^4\frac{\lambda_j(t)f'(\lambda_j(t))}{p_t'(\lambda_j(t))}
+=(xf'(x))[\lambda_1(t),\lambda_2(t),\lambda_3(t),\lambda_4(t)]
+=\frac{1}{6}(xf'(x))'''(\xi_t).
+\]
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item For $f(x)=-x\ln x$: $(xf'(x))'''=x^{-2}>1$ on $(0,1)$, so $\frac{d}{dt}S(p_t)=\frac{1}{6\xi_t^2}>\frac{1}{6}$, integrating to $S(\rho_+)-S(\rho_i)>\frac{1}{6}(\frac{1}{64}-\frac{1}{256})=\frac{1}{512}>0$. Certified outward-rounded rational-interval bisection (\texttt{verify/verify.py}, Check~4) refines this to $S(\rho_i)-S(\rho_+)\in[-0.0937363376,-0.0937363375]$ nats.
+\item For $f(x)=x^p$ ($p>0$, $p\ne 1,2$): $(xf'(x))'''=p^2(p-1)(p-2)x^{p-3}$. Thus for $p\in(0,1)$, $\Tr(\rho_t^p)$ increases strictly with $t$ and $(1-p)^{-1}>0$, so $S_p(\rho_i)<S_p(\rho_+)$; for $p\in(1,2)$, $\Tr(\rho_t^p)$ decreases strictly with $t$ and $(1-p)^{-1}<0$, so again $S_p(\rho_i)<S_p(\rho_+)$; and for $p>2$, $\Tr(\rho_t^p)$ increases strictly with $t$ (for example $\Tr(\rho_i^3)=\frac{125}{512}<\frac{143}{512}=\Tr(\rho_+^3)$) while $(1-p)^{-1}<0$, giving $S_p(\rho_i)>S_p(\rho_+)$.\qedhere
+\end{itemize}
+\end{proof}
+
+\section{Verification}
+
+\begin{table}[t]
+\centering
+\caption{Exact classical capacity $C(\cA_{\mathrm{V},\gamma}^{(d)})=\chi(\cA_{\mathrm{V},\gamma}^{(d)})$ (in bits) and maximizing excited-state weight $q^*$ from Theorem~\ref{thm:cap}(c), Eq.~\eqref{eq:vtype-cap}, computed by \texttt{verify/verify.py} (Check~6, floating-point golden-section search, $90$ iterations).}
+\label{tab:vtype}
+\smallskip
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+& \multicolumn{2}{c}{$\gamma = 0.2$} & \multicolumn{2}{c}{$\gamma = 0.5$} & \multicolumn{2}{c}{$\gamma = 0.8$}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+$d$ & $C$ (bits) & $q^*$ & $C$ (bits) & $q^*$ & $C$ (bits) & $q^*$\\
+\midrule
+$2$ & $0.73164546$ & $0.432786$ & $0.47172939$ & $0.403895$ & $0.22674228$ & $0.400412$\\
+$3$ & $1.14611402$ & $0.607145$ & $0.71345565$ & $0.570246$ & $0.31948866$ & $0.532371$\\
+$4$ & $1.45554244$ & $0.715361$ & $0.89711042$ & $0.688153$ & $0.38710620$ & $0.625775$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two standalone pure-Python scripts (standard library only, no third-party dependencies) accompany this preprint: \texttt{verify/verify.py} and \texttt{verify/stress.py}. Both refuse execution under \texttt{python3 -O} (\texttt{RuntimeError} if \texttt{not \_\_debug\_\_}) so assertions cannot be stripped.
+
+\paragraph{What the scripts check and do not check.}
+The scripts verify the finite combinatorial, algebraic, and rational-interval ingredients of Theorems~\ref{thm:mult}--\ref{thm:graph}; they do \emph{not} formally verify the human-written proofs of Theorems~\ref{thm:mult}, \ref{thm:cap}, \ref{thm:schur}, or the analytic homotopy arguments of Theorem~\ref{thm:graph}. Specifically:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+\item \textbf{Exact and certified checks (\texttt{verify/verify.py}, Checks~1--5):} exhaustive enumeration of all $511$ nonempty subgraphs of $K_{3,3}$ into $25$ isomorphism classes ($21$ $C_6$-free, $4$ containing $C_6$) and uniqueness of $G_{\max}$; exact integer/rational derivation of $S_+^{-1}\rho_+ S_+$ and $S_i^{-1}\rho_i S_i$ directly from the Kraus binomial formula \eqref{eq:bosonic} via exact perfect-square \texttt{Fraction} roots (\texttt{math.comb}, \texttt{math.isqrt}); exact integer/rational characteristic polynomials of $M_{C_6}$, $G_a$, $G_{a+b}$, $S_+^{-1}\rho_+ S_+$, and $S_i^{-1}\rho_i S_i$; exact rational sign-change isolation on $\{0,\frac{1}{200},\frac{1}{5},\frac{1}{2},1\}$ for $p_{1/256}$ and $p_{1/64}$; $80$-step exact \texttt{Fraction} root bisection, $45$-term remainder-bounded rational-interval $\ln$, and exact integer floor/ceil outward decimal rounding certifying the gaps in Theorem~\ref{thm:graph}(a),(c),(d); an independent exact Gaussian-rational ($\mathbb{Q}[i]$) identity check of the $2\times 2$ triangular factorization $MM^\dagger=(\cA_H\otimes\Phi)(\ketbra{\psi}{\psi})$ with explicit CPTP and $[H,P_0]=0$ checks (Check~5a, which verifies only the algebraic factorization identity and does \emph{not} test the cited norm-compression inequality Lemma~\ref{lem:tri}); and pure exact integer arithmetic (zero floats, zero tolerances) verifying the $G_{\max}$ minor inequalities over $\mathbb{Z}[i]$ (Check~5b).
+\item \textbf{Floating-point sanity checks and capacity table (\texttt{verify/verify.py}, Check~6):} small random-sampling sanity checks (with verified eigensolver eigenpair residual and eigenvector unitarity error $<10^{-10}$; not an optimization proof) of Theorem~\ref{thm:mult} ($60$ random entangled states per $p\in\{1.5,2.5\}$ on a non-diagonal $3\to 3$ rank-one-reset channel, plus a non-square $2\to 3$ no-pure-output channel with $S_2^{\min}(\cA)>0.617$) and Theorem~\ref{thm:schur}(a)--(c) ($s\in\{0.5,0.75,1.25,1.5,2.0\}$); and golden-section evaluation of the exact scalar formula \eqref{eq:vtype-cap} for $d\in\{2,3,4\}$ and $\gamma\in\{0.2,0.5,0.8\}$ (Table~\ref{tab:vtype}), cross-checked against the analytic first-order stationarity derivative from Section~4 ($|f'(q^*)|<10^{-6}$).
+\item \textbf{Adversarial stress suite (\texttt{verify/stress.py}):} subprocess check that both scripts reject \texttt{-O}; independent DFS $C_6$-count ($34$ labeled / $4$ classes) and Newton--Vieta recomputation of $F_{C_6}$ and Bosonic4 purity; boundary and excluded checks at $q\in\{2,4\}$, all $21$ $C_6$-free classes, $\gamma\in\{0,1\}$, constructive execution of the Lemma~\ref{lem:jnr} proof ($30/30$ random $d=3$ normal-form triples, a deterministic degenerate $\det M(t_0)=0$ bounded-$z$ instance, and $30/30$ random $d=2$ triples), and the excluded $[H,P_0]\ne 0$ case confirming both rejection by the $\mathbb{Q}[i]$ factorization checker (\nolinkurl{check_triangular_factorization_qi}) and failure of the triangular block form on the full Kraus output; and 12/12 live mutations of \texttt{verify/verify.py} ($9$ corrupted-witness calls passed directly into \texttt{verify.py} checkers plus $3$ live source-code mutations of \texttt{verify.py} executed in an isolated temporary copy, all rejected with \texttt{AssertionError}).
+\end{itemize}
+
+\paragraph{How to verify.}
+From a fresh unzip of the accompanying archive on Apple M5 Max (arm64), running
+\begin{verbatim}
+shasum -a 256 -c SHA256SUMS
+python3 -B -I verify/verify.py
+python3 -B -I verify/stress.py
+\end{verbatim}
+takes 0.16 s and 0.48 s under Python~3.12.13 (0.42 s and 1.32 s under Python~3.9.6; runtimes vary by hardware) and prints the following key check lines (headers, per-parameter capacity rows reproduced in Table~\ref{tab:vtype}, and summary timings omitted; long lines wrapped):
+{\small
+\begin{verbatim}
+[OK] Check 1 (K_{3,3} graph classification): 25 classes = 21 C6-free + 4 with C6;
+     unique maximal G_max has 7 edges.
+[OK] Check 2 (C6 / ladder3x3 / antitri4x4 exact certificates): 16<27, 12<16, 108>100;
+     entropy gap in [-0.1744160480, -0.1744160479] nats.
+[OK] Check 3 (F_{C_6} rational interval non-concavity):
+     gap in [-0.0075903040, -0.0075903039] nats (< 0).
+[OK] Check 4 (Bosonic4 gamma=1/2 certified rational witness): S(pos) in [0.86132518,
+     0.86132519], S(imag) in [0.76758885, 0.76758886],
+     diff in [-0.0937363376, -0.0937363375] nats.
+[OK] Check 5 (Exact Q[i] triangular factorization identity & Z[i] G_max minor
+     inequalities): all identities hold exactly.
+[OK] Check 6 (Floating-point sanity checks for Thms 1 & 3; Thm 2(c) V-type capacity
+     table): [Table 1 rows]
+[OK] Stress 1 (-O refusal): 2/2 scripts refused Python -O with RuntimeError.
+[OK] Stress 2 (Independent recomputation): DFS C6 count (34 labeled / 4 classes),
+     Newton+Vieta F_{C6}, Bosonic4 purity matched.
+[OK] Stress 3 (Boundary, excluded & JNR checks): q=2,4 endpoints, all 21 C6-free
+     classes, gamma=0,1, d=3 IVT (30/30 + degenerate), d=2 ellipsoid (30/30),
+     [H,P0]!=0 excluded.
+[OK] Stress 4 (Live mutations of verify.py): 12/12 rejected (9 corrupted-witness
+     calls + 3 live patched-source runs).
+\end{verbatim}}
+
+\section{Scope and limits}
+
+\begin{enumerate}[label=(\arabic*),leftmargin=2em,itemsep=2pt]
+\item \textbf{Unformalized proofs.} Theorems~\ref{thm:mult}--\ref{thm:graph} are proved on paper (with finite combinatorial, algebraic, and rational-interval steps checked in \texttt{verify/verify.py}); none of the general proofs have been formalized in a proof assistant such as Lean~4. The paper proofs underwent machine-assisted review and have not been peer reviewed by human specialists.
+\item \textbf{Unread print and abstract-only sources.} Primary TeX or PDF sources were read verbatim for \cite{Audenaert2008,Beigi2013,ChengTomamichel2026,Fang2026,MosonyiOgawa2017,OpenAI2026,WildeWinterYang2014,Wu2026}, Appendix~A of \cite{TangEtAl2026}, and the README of \cite{WuRepo2026}. For \cite{Ma2026a,Ma2026b,Ma2026c,Ma2026d,Ma2026e,Vuong2026,VuongOsaka2026}, only abstracts and DataCite/Zenodo or arXiv metadata were consulted. The print journal papers \cite{Araki1990,AuYeungPoon1979,FrankLieb2013,HansenPedersen2003,Hastings2009,Holevo1998,King2003,MullerLennertEtAl2013,SchumacherWestmoreland1997} were not read directly in original print; in particular, Lemma~\ref{lem:jnr}(a) gives a self-contained proof independent of \cite{AuYeungPoon1979}, and Lemma~\ref{lem:tri} relies on \cite[Theorem~3]{Fang2026} and \cite[Section~4.4]{Audenaert2008} (which cites \cite{King2003}).
+\item \textbf{Open boundaries not proved here.}
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item \emph{Schur-weighted Schatten-$s$ compression with general $H,W\ge 0$:} Theorem~\ref{thm:schur} leaves open whether $\norm{C\odot H+W}_s\le\norm{D_{\mathbf{r}}^{1/2}CD_{\mathbf{r}}^{1/2}+D_{\mathbf{y}}}_s$ holds for higher-rank $H$ and nonzero $W$ at $s\in(1,2)$ (and reversed at $s\in(0,1)$); Wu's entropic proof \cite[Theorem~3.1, Lemmas~3.2--3.3]{Wu2026} uses the concavity of $\widehat{G}_\Lambda(J)=\min_{W\ge 0}(\Delta(J,W)-\Tr(\Lambda W))$ paired with joint convexity of $f_C(\mathbf{r},\mathbf{y})$, which does not directly carry over to $s\ne 1$.
+\item \emph{Non-commuting block compression on $G_{\max}$:} Theorem~\ref{thm:graph}(a) classifies \emph{scalar} ($1\times 1$ block) compression on $K_{3,3}$. For two block rows ($2\times N$, including $K_{2,2}$), recent unreviewed Zenodo preprints by Ma \cite{Ma2026a,Ma2026b,Ma2026c,Ma2026d,Ma2026e} (December~3--5, 2026; trace-norm endpoint, diagonal blocks and paired row Gram matrices, restricted exponent interval $398/299\le p\le 3/2$ with two-column reduction, and local stability) and by Vuong \cite{Vuong2026} (December~14, 2026; claiming the full $1\le p\le\infty$ range) address Conjecture~1 of Audenaert \cite{Audenaert2008}; whether non-commuting block compression extends to the $3$-row graph $G_{\max}=K_{2,3}+e$ for $q\in(2,4)$ or $q\in(0,2)$ remains open.
+\item \emph{Sandwiched R\'enyi additivity for bosonic truncation $d=3$:} While $C(\cA_\gamma^{(d)})=\chi(\cA_\gamma^{(d)})$ holds for every $d\ge 2$ by Wu \cite[Theorem~4.2]{Wu2026}, Theorem~\ref{thm:graph}(d) rules out positive-phase branch entropy inequalities ($S_p(\cA_\gamma^{(d)}(\ketbra{\psi}{\psi}))\ge S_p(\cA_\gamma^{(d)}(\ketbra{\psi_+}{\psi_+}))$) for every $d\ge 4$ (by embedding $\ket{\psi_+},\ket{\psi_i}$ in the invariant subspace $\operatorname{span}\{\ket{0},\dots,\ket{3}\}$) and every $p\in(0,2)$, and whether $\widetilde{\chi}_\alpha(\cA_\gamma^{(3)}\otimes\cM)=\widetilde{\chi}_\alpha(\cA_\gamma^{(3)})+\widetilde{\chi}_\alpha(\cM)$ holds for $\alpha>1$ remains open.
+\item \emph{Theorem~\ref{thm:cap}(b) covariance hypothesis:} Theorem~\ref{thm:mult} and Theorem~\ref{thm:cap}(a) require no covariance of $K_0$, whereas Theorem~\ref{thm:cap}(b) uses $\mathbb{Z}_2$-covariance to ensure that the minimizing reference state in \eqref{eq:minimax} commutes with $P_0$.
+\end{itemize}
+\end{enumerate}
+
+\paragraph{AI disclosure.}
+Text and code were produced with substantial help from AI systems; the author directed the work.
+
+\begin{thebibliography}{99}
+
+\bibitem{Araki1990}
+H.~Araki,
+On an inequality of Lieb and Thirring,
+\emph{Lett.\ Math.\ Phys.} \textbf{19} (1990), 167--170.
+\href{https://doi.org/10.1007/bf01045887}{doi:10.1007/bf01045887}.
+
+\bibitem{Audenaert2008}
+K.~M.~R.~Audenaert,
+On a norm compression inequality for $2\times N$ partitioned block matrices,
+\emph{Linear Algebra Appl.} \textbf{428} (2008), 781--795.
+\href{https://doi.org/10.1016/j.laa.2007.08.007}{doi:10.1016/j.laa.2007.08.007},
+\href{https://arxiv.org/abs/math/0702186v2}{arXiv:math/0702186v2}.
+
+\bibitem{AuYeungPoon1979}
+Y.-H.~Au-Yeung and Y.-T.~Poon,
+A remark on the convexity and positive definiteness concerning Hermitian matrices,
+\emph{Southeast Asian Bull.\ Math.} \textbf{3} (1979), 85--92.
+
+\bibitem{Beigi2013}
+S.~Beigi,
+Sandwiched R\'enyi divergence satisfies data processing inequality,
+\emph{J.\ Math.\ Phys.} \textbf{54} (2013), 122202.
+\href{https://doi.org/10.1063/1.4838855}{doi:10.1063/1.4838855},
+\href{https://arxiv.org/abs/1306.5920v6}{arXiv:1306.5920v6}.
+
+\bibitem{ChengTomamichel2026}
+H.-C.~Cheng and M.~Tomamichel,
+No information transmission through quantum channels above capacity,
+preprint (2026),
+\href{https://arxiv.org/abs/2609.08998v1}{arXiv:2609.08998v1}.
+
+\bibitem{Fang2026}
+K.~Fang,
+The classical capacity of generalized amplitude-damping channels and its strong-converse exponent,
+preprint (2026),
+\href{https://arxiv.org/abs/2609.14621v2}{arXiv:2609.14621v2}.
+
+\bibitem{FrankLieb2013}
+R.~L.~Frank and E.~H.~Lieb,
+Monotonicity of a relative R\'enyi entropy,
+\emph{J.\ Math.\ Phys.} \textbf{54} (2013), 122201.
+\href{https://doi.org/10.1063/1.4838835}{doi:10.1063/1.4838835}.
+
+\bibitem{HansenPedersen2003}
+F.~Hansen and G.~K.~Pedersen,
+Jensen's operator inequality,
+\emph{Bull.\ London Math.\ Soc.} \textbf{35} (2003), 553--564.
+\href{https://doi.org/10.1112/s0024609303002200}{doi:10.1112/s0024609303002200}.
+
+\bibitem{Hastings2009}
+M.~B.~Hastings,
+Superadditivity of communication capacity using entangled inputs,
+\emph{Nature Phys.} \textbf{5} (2009), 255--257.
+\href{https://doi.org/10.1038/nphys1224}{doi:10.1038/nphys1224}.
+
+\bibitem{Holevo1998}
+A.~S.~Holevo,
+The capacity of the quantum channel with general signal states,
+\emph{IEEE Trans.\ Inf.\ Theory} \textbf{44} (1998), 269--273.
+\href{https://doi.org/10.1109/18.651037}{doi:10.1109/18.651037}.
+
+\bibitem{King2003}
+C.~King,
+Inequalities for trace norms of $2\times 2$ block matrices,
+\emph{Commun.\ Math.\ Phys.} \textbf{242} (2003), 531--545.
+\href{https://doi.org/10.1007/s00220-003-0955-9}{doi:10.1007/s00220-003-0955-9}.
+
+\bibitem{Ma2026a}
+Y.~Ma,
+The trace-norm endpoint of Audenaert's two-row norm-compression conjecture,
+unreviewed preprint (December 3, 2026),
+\href{https://doi.org/10.5281/zenodo.24771247}{doi:10.5281/zenodo.24771247}.
+
+\bibitem{Ma2026b}
+Y.~Ma,
+Schatten norm compression for two rows of diagonal blocks,
+unreviewed preprint (December 4, 2026),
+\href{https://doi.org/10.5281/zenodo.24819496}{doi:10.5281/zenodo.24819496}.
+
+\bibitem{Ma2026c}
+Y.~Ma,
+Two-row Schatten norm compression: Diagonal blocks and paired row Gram matrices,
+unreviewed preprint (December 5, 2026),
+\href{https://doi.org/10.5281/zenodo.24859002}{doi:10.5281/zenodo.24859002}.
+
+\bibitem{Ma2026d}
+Y.~Ma,
+Sharp two-row Schatten norm compression on a restricted exponent interval and a two-column reduction,
+unreviewed preprint (December 5, 2026),
+\href{https://doi.org/10.5281/zenodo.24859135}{doi:10.5281/zenodo.24859135}.
+
+\bibitem{Ma2026e}
+Y.~Ma,
+Local stability of two-row Schatten norm compression near tensor equality points,
+unreviewed preprint (December 5, 2026),
+\href{https://doi.org/10.5281/zenodo.24860975}{doi:10.5281/zenodo.24860975}.
+
+\bibitem{MosonyiOgawa2017}
+M.~Mosonyi and T.~Ogawa,
+Strong converse exponent for classical-quantum channel coding,
+\emph{Commun.\ Math.\ Phys.} \textbf{355} (2017), 373--426.
+\href{https://doi.org/10.1007/s00220-017-2928-4}{doi:10.1007/s00220-017-2928-4},
+\href{https://arxiv.org/abs/1409.3562v8}{arXiv:1409.3562v8}.
+
+\bibitem{MullerLennertEtAl2013}
+M.~M\"uller-Lennert, F.~Dupuis, O.~Szehr, S.~Fehr, and M.~Tomamichel,
+On quantum R\'enyi entropies: A new generalization and some properties,
+\emph{J.\ Math.\ Phys.} \textbf{54} (2013), 122203.
+\href{https://doi.org/10.1063/1.4838856}{doi:10.1063/1.4838856}.
+
+\bibitem{OpenAI2026}
+\mbox{OpenAI},
+Classical capacity and entropy inequalities for generalized amplitude damping,
+\mbox{OpenAI} Math Release preprint, September 24, 2026,
+\url{https://github.com/openai/math/blob/main/preprints/Classical-capacity-and-entropy-inequalities-for-generalized-amplitude-damping-September-24-2026/paper.pdf}.
+
+\bibitem{SchumacherWestmoreland1997}
+B.~Schumacher and M.~D.~Westmoreland,
+Sending classical information via noisy quantum channels,
+\emph{Phys.\ Rev.\ A} \textbf{56} (1997), 131--138.
+\href{https://doi.org/10.1103/PhysRevA.56.131}{doi:10.1103/PhysRevA.56.131}.
+
+\bibitem{TangEtAl2026}
+Z.~Tang, C.~Zhu, G.~Bai, and X.~Wang,
+Classical capacity and entanglement cost of the amplitude damping channel,
+preprint (2026),
+\href{https://arxiv.org/abs/2609.28592v1}{arXiv:2609.28592v1}.
+
+\bibitem{Vuong2026}
+T.~D.~Vuong,
+Schatten norm compression for two block rows,
+unreviewed preprint (December 14, 2026),
+\href{https://doi.org/10.5281/zenodo.25179211}{doi:10.5281/zenodo.25179211}.
+
+\bibitem{VuongOsaka2026}
+T.~D.~Vuong and H.~Osaka,
+Three-point trace positivity: Schatten norm compression and interpolating metrics,
+preprint (2026),
+\href{https://arxiv.org/abs/2610.11021v2}{arXiv:2610.11021v2}.
+
+\bibitem{WildeWinterYang2014}
+M.~M.~Wilde, A.~Winter, and D.~Yang,
+Strong converse for the classical capacity of entanglement-breaking and Hadamard channels via a sandwiched R\'enyi relative entropy,
+\emph{Commun.\ Math.\ Phys.} \textbf{331} (2014), 593--622.
+\href{https://doi.org/10.1007/s00220-014-2122-x}{doi:10.1007/s00220-014-2122-x},
+\href{https://arxiv.org/abs/1306.1586v4}{arXiv:1306.1586v4}.
+
+\bibitem{Wu2026}
+P.~Wu,
+Classical communication over quantum channels: does entanglement help in nature?,
+preprint (2026),
+\href{https://arxiv.org/abs/2610.40585v1}{arXiv:2610.40585v1}.
+
+\bibitem{WuRepo2026}
+P.~Wu,
+Additivity of classical communication (companion Lean~4 and manuscript repository),
+GitHub, \url{https://github.com/pxwu24/additivity-of-classical-communication}, accessed December 14, 2026.
+
+\end{thebibliography}
+
+\end{document}

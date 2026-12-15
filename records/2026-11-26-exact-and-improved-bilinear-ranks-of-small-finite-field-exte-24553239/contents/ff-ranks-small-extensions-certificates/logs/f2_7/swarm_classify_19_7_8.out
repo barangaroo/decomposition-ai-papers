@@ -1,0 +1,68 @@
+=== 1. Exact Algebraic Verification of [19, 7, >=8]_2 Weight Enumerator ===
+  [OK] Griesmer g_2(7, 10) = 23 > 19 => d(E) = 8.
+  [OK] Residual codes kill w=10 (Hamming 640 > 512) and w=14 (k=6 > n=5).
+  [OK] Weight-18 exclusion verified: E is doubly even with weights in {0, 8, 12, 16}.
+  [OK] Exact MacWilliams identity: 2*(B_1 + B_2) = A_16 - 1 and A_16 <= 1
+       => UNIQUE W(E) = 1 + 78 y^8 + 48 y^12 + y^16, B_1=0, B_2=0, B_3=1, B_4=20.
+  [OK] K = ker(pi_{T_3}) is [16, 5, 8]_2 with B_2(K^perp) = 0 => all 16 columns of G_K
+       are distinct in {1} x F_2^4 => K = RM(1, 4) uniquely up to permutation!
+
+=== 2. Lossless Exhaustive Classification of ALL Even [19, 7, 8]_2 Codes ===
+  Scanned ALL 2048 cosets of RM(1,4) in F_2^16: found 28 bent cosets (every word weight in {6, 10}).
+  Found 336 ordered bent pairs (f1, f2) with f1+f2 bent (56 unordered 2D bent subspaces).
+  EXACT number of inequivalent even [19, 7, 8]_2 codes: 1
+  [OK] Explicit permutation equivalence verified between E_0 and 5x-shortened G_24!
+  Exact |Aut(E_0)| = 5760
+  [OK] Orbit-stabilizer check EXACT: distinct even [19,7,8]_2 codes on [19] = 21118941043200
+  Aut(E_0) coordinate orbits on [19]: 2 orbits:
+    Orbit 0 (size 16): {0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15}
+    Orbit 1 (size 3): {16,17,18}
+
+=== 3. Exact Classification of ALL [18, 7, >=7]_2 Codes ===
+
+--- C_A (punct in T_3) (punctured pos=16) ---
+  |Aut(C)| = 1920 (matches |Aut(E_0)| / 3 = 1920)
+  Distinct codes on [18]: 3334569638400
+  Weight dist: 0:1 7:32 8:46 11:32 12:16 16:1 
+  Dual weight dist (d^perp=4): 0:1 4:20 5:80 6:200 7:192 8:246 
+  Generator basis (7 rows, 18-bit hex & binary):
+    row 0: 0x18e81  100000010111000110
+    row 1: 0x1b242  010000100100110110
+    row 2: 0x2e284  001000010100011101
+    row 3: 0x22e48  000100100111010001
+    row 4: 0x3c650  000010100110001111
+    row 5: 0x336a0  000001010110110011
+    row 6: 0x0ff00  000000001111111100
+  Aut(C) coordinate orbits on [18]: [size 16:0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15] [size 2:16,17] 
+  r=2-subsets: covered by W7 = 152/153 (uncovered=1), covered by W7uW8 = 153/153
+  r=3-subsets: covered by W7 = 720/816 (uncovered=96), covered by W7uW8 = 816/816
+  r=4-subsets: covered by W7 = 1120/3060 (uncovered=1940), covered by W7uW8 = 2900/3060
+  Self-disjoint pairs (u & v == 0 in C x C): 30
+  B_4(C^perp) = 20
+
+--- C_B (punct in supp(w_16)) (punctured pos=0) ---
+  |Aut(C)| = 360 (matches |Aut(E_0)| / 16 = 360)
+  Distinct codes on [18]: 17784371404800
+  Weight dist: 0:1 7:33 8:45 11:30 12:18 15:1 
+  Dual weight dist (d^perp=3): 0:1 3:1 4:15 5:90 6:190 7:195 8:255 
+  Generator basis (7 rows, 18-bit hex & binary):
+    row 0: 0x1d921  100001001001101110
+    row 1: 0x33602  010000000110110011
+    row 2: 0x29724  001001001110100101
+    row 3: 0x36328  000101001100011011
+    row 4: 0x2dc10  000010000011101101
+    row 5: 0x1c740  000000101110001110
+    row 6: 0x07f80  000000011111111000
+  Aut(C) coordinate orbits on [18]: [size 15:0,1,2,3,4,5,6,7,8,9,10,11,12,13,14] [size 3:15,16,17] 
+  r=2-subsets: covered by W7 = 153/153 (uncovered=0), covered by W7uW8 = 153/153
+  r=3-subsets: covered by W7 = 770/816 (uncovered=46), covered by W7uW8 = 815/816
+  r=4-subsets: covered by W7 = 1155/3060 (uncovered=1905), covered by W7uW8 = 2850/3060
+  Self-disjoint pairs (u & v == 0 in C x C): 30
+  Weight-3 dual codewords: {15,16,17} 
+  B_4(C^perp) = 15
+
+=== 4. Global Orbit-Stabilizer Identity ===
+  Distinct C_A + Distinct C_B = 21118941043200
+  Distinct even [19,7,8]_2    = 21118941043200
+  [OK] EXACT MATCH (bijection via overall parity check)!
+  Summary: 19!/5760 = 18!/1920 + 18!/360 (since 19/5760 = 3/5760 + 16/5760).

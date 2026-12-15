@@ -1,0 +1,164 @@
+================================================================================
+EXACT CLASSIFICATION & ORBIT DECOMPOSITION OF ALL [10, 5, >=5]_4 LINEAR CODES
+================================================================================
+
+1. GRIESMER BOUND & NMDS AUDIT
+   - g_4(5, 6) = 6 + 2 + 1 + 1 + 1 = 11 > 10  => every [10, 5, >=5]_4 code has d = 5.
+   - For w in {1,2,3,4}: g_4(6-w, 5) = 11 - w > 10 - w => no dual codeword of weight w.
+   - Since C^perp is [10, 5, >=5]_4, d(C^perp) = 5 as well: every [10,5,>=5]_4 code is NMDS.
+   - Consequence: S_5(C^perp) = S_5(C)^c = {[10]\B : B in S_5(C)}.
+
+2. SYSTEMATIC ENUMERATION AUDIT (100% LOSSLESS)
+   - Valid candidate rows (wt>=4, wt(row + s*row0)>=3): 150
+   - Semilinear row1 reps (S_4 x Frob): 8 reps
+       r1=(1,0,1,1,2)  orbit_size=24
+       r1=(1,0,1,2,2)  orbit_size=24
+       r1=(1,0,1,2,3)  orbit_size=24
+       r1=(1,0,2,2,3)  orbit_size=24
+       r1=(1,1,1,2,2)  orbit_size=12
+       r1=(1,1,1,2,3)  orbit_size=12
+       r1=(1,1,2,2,3)  orbit_size=24
+       r1=(1,2,2,3,3)  orbit_size=6
+   - Semilinear systematic enum (classify_gf4_10_5_5.cpp): nodes=16108, solutions=9144
+   - Monomial-only row1 reps (S_4 only): 13 reps, nodes=26557, solutions=15048
+   - Direct min-weight check on all 15,048 solutions: 15,048/15,048 have d=5 and d^perp=5.
+
+3. EXACT EQUIVALENCE CLASSES (4 MONOMIAL = 4 SEMILINEAR CLASSES)
+
+--- Class M_0 ---
+  |S_5| = 30,  |S_5 cap S_5^c| = 0,  |Aut(S_5)| = 8
+  Weight distribution: 0:1 5:90 6:180 7:180 8:315 9:210 10:48 
+  S_5 point degrees:  [14,15,15,15,15,15,15,15,15,16]
+  |PAut_mon| = 4 (C_4),  |Aut_mon| = 12,  induced S_10 subgroup = 4,  diag aut = 3 (proj = 1)
+  |PAut_semi| = 8 (C_8),  |Aut_semi| = 24  (self-conjugate: bar(M_0) ~_mon M_0)
+  Euclidean dual M_0^perp ~_mon M_0 (monomially self-dual); dim W(G,G) = 10, dim W(G,bar(G)) = 10
+  Distinct [10,5,5]_4 codes on [10] in M_0: 17856417600
+  Normalized systematic matrices |N(M_0)| = 324000 (raw_mon=4680, raw_9144=2880)
+  Generator matrix G_0 (5x10):
+    1 0 0 0 0 0 1 1 1 1
+    0 1 0 0 0 1 0 1 1 2
+    0 0 1 0 0 1 1 0 2 1
+    0 0 0 1 0 1 1 2 1 0
+    0 0 0 0 1 1 2 1 0 1
+  Parity-check matrix H_0 (5x10):
+    1 0 0 0 2 0 2 0 2 1
+    0 1 0 0 1 0 0 3 1 2
+    0 0 1 0 1 0 2 1 0 3
+    0 0 0 1 1 0 1 1 2 2
+    0 0 0 0 0 1 3 3 3 3
+  Sample Frobenius witness (bar(M_0) -> M_0): pi=[0,6,7,9,8,5,3,4,1,2] d=[1,3,3,3,3,2,3,3,3,3]
+  Sample Dual witness (M_0^perp -> M_0): pi=[5,6,7,8,9,0,1,2,3,4] d=[1,1,1,1,1,1,1,1,1,1]
+
+--- Class M_1 ---
+  |S_5| = 30,  |S_5 cap S_5^c| = 0,  |Aut(S_5)| = 10
+  Weight distribution: 0:1 5:90 6:180 7:180 8:315 9:210 10:48 
+  S_5 point degrees:  [15,15,15,15,15,15,15,15,15,15]
+  |PAut_mon| = 5 (C_5),  |Aut_mon| = 15,  induced S_10 subgroup = 5,  diag aut = 3 (proj = 1)
+  |PAut_semi| = 10 (C_10),  |Aut_semi| = 30  (self-conjugate: bar(M_1) ~_mon M_1)
+  Euclidean dual M_1^perp ~_mon M_1 (monomially self-dual); dim W(G,G) = 10, dim W(G,bar(G)) = 10
+  Distinct [10,5,5]_4 codes on [10] in M_1: 14285134080
+  Normalized systematic matrices |N(M_1)| = 259200 (raw_mon=3744, raw_9144=2304)
+  Generator matrix G_1 (5x10):
+    1 0 0 0 0 0 1 1 1 1
+    0 1 0 0 0 1 0 1 1 2
+    0 0 1 0 0 1 1 0 2 1
+    0 0 0 1 0 1 1 2 1 0
+    0 0 0 0 1 1 2 1 3 1
+  Parity-check matrix H_1 (5x10):
+    1 0 0 0 0 2 3 1 3 0
+    0 1 0 0 0 1 3 0 2 1
+    0 0 1 0 0 3 0 3 2 1
+    0 0 0 1 0 0 1 1 2 2
+    0 0 0 0 1 3 2 2 2 2
+  Sample Frobenius witness (bar(M_1) -> M_1): pi=[2,7,4,1,3,0,5,9,6,8] d=[1,1,1,1,3,1,1,1,1,2]
+  Sample Dual witness (M_1^perp -> M_1): pi=[2,8,0,6,5,4,3,9,1,7] d=[1,2,1,3,1,1,3,1,2,1]
+
+--- Class M_2 ---
+  |S_5| = 31,  |S_5 cap S_5^c| = 0,  |Aut(S_5)| = 10
+  Weight distribution: 0:1 5:93 6:165 7:210 8:285 9:225 10:45 
+  S_5 point degrees:  [15,15,15,15,15,16,16,16,16,16]
+  |PAut_mon| = 5 (C_5),  |Aut_mon| = 15,  induced S_10 subgroup = 5,  diag aut = 3 (proj = 1)
+  |PAut_semi| = 10 (D_5),  |Aut_semi| = 30  (self-conjugate: bar(M_2) ~_mon M_2)
+  Euclidean dual M_2^perp ~_mon M_2 (monomially self-dual); dim W(G,G) = 10, dim W(G,bar(G)) = 10
+  Distinct [10,5,5]_4 codes on [10] in M_2: 14285134080
+  Normalized systematic matrices |N(M_2)| = 267840 (raw_mon=3984, raw_9144=2400)
+  Generator matrix G_2 (5x10):
+    1 0 0 0 0 0 1 1 1 1
+    0 1 0 0 0 1 0 1 1 2
+    0 0 1 0 0 1 1 0 2 1
+    0 0 0 1 0 1 1 2 1 0
+    0 0 0 0 1 1 2 2 3 3
+  Parity-check matrix H_2 (5x10):
+    1 0 0 0 0 1 1 3 1 2
+    0 1 0 0 0 3 2 1 3 0
+    0 0 1 0 0 3 0 3 2 1
+    0 0 0 1 0 0 1 1 2 2
+    0 0 0 0 1 1 3 3 3 3
+  Sample Frobenius witness (bar(M_2) -> M_2): pi=[0,9,8,3,5,4,7,6,2,1] d=[1,2,2,1,3,3,3,3,2,2]
+  Sample Dual witness (M_2^perp -> M_2): pi=[1,0,7,8,9,6,5,2,3,4] d=[1,1,1,1,1,1,1,1,1,1]
+
+--- Class M_3 ---
+  |S_5| = 32,  |S_5 cap S_5^c| = 0,  |Aut(S_5)| = 16
+  Weight distribution: 0:1 5:96 6:150 7:240 8:255 9:240 10:42 
+  S_5 point degrees:  [16,16,16,16,16,16,16,16,16,16]
+  |PAut_mon| = 8 (Q_8),  |Aut_mon| = 24,  induced S_10 subgroup = 8,  diag aut = 3 (proj = 1)
+  |PAut_semi| = 16 (SD_16),  |Aut_semi| = 48  (self-conjugate: bar(M_3) ~_mon M_3)
+  Euclidean dual M_3^perp ~_mon M_3 (monomially self-dual); dim W(G,G) = 10, dim W(G,bar(G)) = 10
+  Distinct [10,5,5]_4 codes on [10] in M_3: 8928208800
+  Normalized systematic matrices |N(M_3)| = 172800 (raw_mon=2640, raw_9144=1560)
+  Generator matrix G_3 (5x10):
+    1 0 0 0 0 0 1 1 1 1
+    0 1 0 0 0 1 0 1 1 2
+    0 0 1 0 0 1 1 0 2 1
+    0 0 0 1 0 1 1 3 0 2
+    0 0 0 0 1 1 3 3 1 0
+  Parity-check matrix H_3 (5x10):
+    1 0 0 0 3 0 2 0 2 1
+    0 1 0 0 1 0 1 2 3 0
+    0 0 1 0 2 0 2 1 0 3
+    0 0 0 1 2 0 1 1 2 2
+    0 0 0 0 0 1 2 2 1 1
+  Sample Frobenius witness (bar(M_3) -> M_3): pi=[0,8,3,2,6,9,4,7,1,5] d=[1,3,1,1,2,1,2,3,3,1]
+  Sample Dual witness (M_3^perp -> M_3): pi=[0,1,2,3,9,6,5,7,8,4] d=[1,1,3,2,2,1,1,3,2,2]
+
+TOTAL distinct [10,5,5]_4 codes on [10]: 55354894560
+TOTAL normalized systematic matrices |N|: 1023840  (sum of raw_9144 = 9,144; sum of raw_mon = 15,048)
+
+4. EXACT PAIR ORBIT DECOMPOSITION (MODULO DIAGONAL GAUGE D_1, D_2 ABSORBED INTO D_3)
+   Fixing C_1 = M_a and C_2 = sigma(M_b), distinct C_2 modulo D_2 correspond bijectively
+   to left cosets sigma*A_mon(M_b) in S_10 / A_mon(M_b) (each coset represents 3^9 = 19,683
+   diagonally scaled codes, since |ProjDiagAut(M_b)| = 1 for all b).
+   The semilinear stabilizer A_semi(M_a) acts by g.(sigma A_b) = (g sigma) A_b for g in A_mon(M_a)
+   and g.(sigma A_b) = (g sigma f_b^{-1}) A_b for g in A_semi(M_a)\A_mon(M_a).
+
+   Pair     | TotalCosets | MonOrbs | SemiOrbs |  MI_Cosets | MI_MonOrbs | MI_SemiOrbs | UnordOrbs | 3ModeKilled | FullTriples
+   ---------+-------------+---------+----------+------------+------------+-------------+-----------+-------------+-------------
+   (M_0,M_0) |      907200 |  226864 |   113440 |      49868 |      12480 |        6242 |      3376 |           0 | 680483976
+   (M_0,M_1) |      725760 |  181440 |    90720 |      38656 |       9664 |        4832 |      4832 |           0 | 511306400
+   (M_0,M_2) |      725760 |  181440 |    90720 |      36752 |       9188 |        4594 |      4594 |           0 | 447426336
+   (M_0,M_3) |      453600 |  113432 |    56720 |      21656 |       5424 |        2714 |      2714 |           0 | 254664320
+   (M_1,M_0) |      907200 |  181440 |    90720 |      48320 |       9664 |        4832 |         - |           0 | 639133000
+   (M_1,M_1) |      725760 |  145184 |    72672 |      38328 |       7680 |        3854 |      2138 |           0 | 494964880
+   (M_1,M_2) |      725760 |  145184 |    72592 |      36196 |       7252 |        3626 |      3626 |           0 | 435968472
+   (M_1,M_3) |      453600 |   90720 |    45360 |      21860 |       4372 |        2186 |      2186 |           0 | 254129800
+   (M_2,M_0) |      907200 |  181440 |    90720 |      45940 |       9188 |        4594 |         - |           0 | 559282920
+   (M_2,M_1) |      725760 |  145184 |    72592 |      36196 |       7252 |        3626 |         - |           0 | 435968472
+   (M_2,M_2) |      725760 |  145184 |    72976 |      34730 |       6962 |        3518 |      1959 |           0 | 403900308
+   (M_2,M_3) |      453600 |   90720 |    45552 |      21370 |       4274 |        2161 |      2161 |           0 | 244558620
+   (M_3,M_0) |      907200 |  113432 |    56720 |      43312 |       5424 |        2714 |         - |           0 | 509328640
+   (M_3,M_1) |      725760 |   90720 |    45360 |      34976 |       4372 |        2186 |         - |           0 | 406607680
+   (M_3,M_2) |      725760 |   90720 |    45552 |      34192 |       4274 |        2161 |         - |           0 | 391293792
+   (M_3,M_3) |      453600 |   56732 |    28464 |      18920 |       2378 |        1214 |       732 |           0 | 215503736
+   ---------+-------------+---------+----------+------------+------------+-------------+-----------+-------------+-------------
+   TOTAL    |    11249280 | 2179836 |  1090880 |     561272 |     109848 |       55054 |     28318 |           0 | 6884521352
+
+5. BILINEAR SPAN DIMENSION dim W(G_1, G_2) ACROSS ALL 28318 UNORDERED MI PAIR ORBITS
+   dim W(G_1, G_2) = 10: 28318 unordered orbits
+
+6. SEARCH SPACE CONCLUSION
+   - Pure 2-mode support intersection reduces 11249280 cosets -> 561272 MI cosets (55054 ordered
+     semilinear orbits, 28318 unordered semilinear+transpose orbits), eliminating NO code classes.
+   - Pure 3-mode support intersection eliminates 0 / 55054 MI pair orbits (leaving 683307900
+     orbit-rep triples / 6884521352 full coset triples).
+   - Therefore, testing rank <= 10 exhaustively via the pair spread-set condition I(G_1, G_2)
+     requires checking EXACTLY 28318 unordered (or 55054 ordered) MI pair orbits!

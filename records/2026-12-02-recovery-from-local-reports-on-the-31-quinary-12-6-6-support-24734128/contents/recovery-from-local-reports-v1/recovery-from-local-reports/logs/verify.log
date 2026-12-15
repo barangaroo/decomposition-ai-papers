@@ -1,0 +1,34 @@
+[codes] 31 codes: rank 6, d = 6, dual rank 6, dual d = 6  ok
+    (check_codes: 10.8s)
+[uniform] every 5-site projection of every code is onto (OA strength 5); with d = 6 every code state is 5-uniform  ok
+    (check_uniform: 0.6s)
+[crosstab] upper bounds: 279 single-deletion lists and 2046 pair-deletion lists identify; nested 7<9<12 on 31/31
+[crosstab] counting: 8*3124=24992 < 2*15624=31248; 10*3124=31240 < 31248; 11*3124=34364 < 3*15624=46872  ok
+[crosstab] no projective line lies entirely in the set of weight-6 normals, on all 31 supports  ok
+    (check_crosstab: 15.0s)
+[star] A={1,2,3,4,5,8}: A and complement information sets in all 31 codes; six primal lines span C, each a unit direction in B-coordinates (star graph = H(6,5)); six dual lines span C-perp; oriented splits that work in all 31: 168
+    (check_star: 0.6s)
+[hidden] supports whose stored quadratic-phase state has all 924 six-site marginals diagonal: ['M_16', 'M_25', 'M_30']
+[hidden] character orthogonality: lambda.u is balanced (3125 each) for nonzero lambda, so the 15,625 states Q(u)+lambda.u are pairwise orthogonal  ok
+    (check_hidden: 2.0s)
+[cuts] 63 states; rank tables differing from data/cut_counts.csv: none; distinct fingerprints 63/63; stored quadratic phase misses the support ceiling only on ['M_28']; M_28 rational: 18,750 unordered-cut blocks (37,500 ordered) full rank, 8 needed the second prime
+    (check_cuts: 17.8s)
+[design] 31 factors: 6 batches x 1024 runs, shifts (0,1,2,4,8,16), rank 4992 for all 6 irreducible quintics x {trace, dot}; all 31 nonzero label differences occur inside alias groups; counting: 4992/1024 > 4 so >= 5 batches
+[design] 127 factors: 0 + Frobenius orbits of 8, 10, 27 in F_2[x]/(x^7+x+1), trace pairing: 22 batches x 16384 runs, all 2324 Frobenius-orbit representative groups of size 21 full rank -> rank 341504  ok
+    (check_design: 12.2s)
+[precision] source convention (x^5+x^2+1, dot pairing): coordinate design (0,1,2,4,8,16) worst-group trace 15/4, (0,9,20,26,13,15) 13/4; the same shifts under the trace pairing give 19/4
+    (check_precision: 1.6s)
+[frontier] data/frontier.csv equals d(k)=max{0,floor(k/2)-2,k-16}; the published ordering attains d(k) at all 32 prefixes (optimality over all 2^31 subsets: verify/cleanroom/frontier_exhaustive.c)  ok
+    (check_frontier: 0.0s)
+[control] lambda=1/2 update noise: Var(A)=1.079640404 Var(B)=1.078913729 (intervals disjoint) lower=B
+[control] lambda=1/2 gradient noise: Var(A)=2.849475195 Var(B)=2.856160634 (intervals disjoint) lower=A
+[control] lambda=1 update noise: Var(A)=2.427607258 Var(B)=2.618492238 (intervals disjoint) lower=A
+[control] lambda=1 gradient noise: Var(A)=6.960192959 Var(B)=7.811555216 (intervals disjoint) lower=A
+[control] lambda=1 update: 1 - Var(A)/Var(B) = 7.29%
+[control] lambda=1 gradient: 1 - Var(A)/Var(B) = 10.90%
+[control] Var(A)-Var(B) = (1-lam c)^2 (1-lam d)^2 lam (a-b) [U(2-lam a-lam b) - 2abG]: exact at 200 random rational points  ok
+    (check_control: 0.1s)
+ALL CHECKS PASSED  (60.7s)
+--- with --full:
+[design] 127 factors: 0 + Frobenius orbits of 8, 10, 27 in F_2[x]/(x^7+x+1), trace pairing: 22 batches x 16384 runs, all 16256 groups of size 21 full rank -> rank 341504  ok
+ALL CHECKS PASSED  (125.7s)

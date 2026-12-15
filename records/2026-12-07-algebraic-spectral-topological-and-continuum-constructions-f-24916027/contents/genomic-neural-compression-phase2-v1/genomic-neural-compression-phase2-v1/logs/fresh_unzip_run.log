@@ -1,0 +1,667 @@
+# Fresh unzip of genomic-neural-compression-phase2-v1.zip, 2026-12-07T05:09Z, Apple M5 Max
+$ PYTORCH_ENABLE_MPS_FALLBACK=0 bash phase2/reproduce_and_verify_p2.sh
+
+========================================================================
+[STEP] 1. Core-Lean 4 clean build + 55/55 P2 axiom audit
+========================================================================
+✔ [2/20] Built P2Laws.ToeplitzObstruction (317ms)
+✔ [4/20] Built P2Laws.CommutantAlternation (436ms)
+✔ [6/20] Built P2Laws.CayleyDiracConservation (323ms)
+✔ [8/20] Built P2Laws.OrthogonalPCHessian (295ms)
+✔ [10/20] Built P2Laws.GershgorinFrameBound (315ms)
+✔ [12/20] Built P2Laws.NyquistParityObstruction (378ms)
+✔ [14/20] Built P2Laws.CauchyTrace2Unitary (1.1s)
+✔ [16/20] Built P2Laws.NonAbelianAndRelu (6.6s)
+✔ [18/20] Built P2Laws (138ms)
+Build completed successfully (20 jobs).
+  [PASS] P2Laws.toeplitz_rowStochastic_periodic | transitive_consts=1928 | axioms=[Classical.choice, propext, Quot.sound]
+  [PASS] P2Laws.toeplitz_reversal_odd_exact | transitive_consts=1947 | axioms=[Classical.choice, propext, Quot.sound]
+  [PASS] P2Laws.toeplitz_reversal_even_upper_bound | transitive_consts=2064 | axioms=[Classical.choice, propext, Quot.sound]
+  [PASS] P2Laws.CommDomain.k3_nonshift_perm_impossible | transitive_consts=1524 | axioms=[Quot.sound, propext]
+  [PASS] P2Laws.CommDomain.k3_automorphism_impossible | transitive_consts=1551 | axioms=[Quot.sound, propext]
+  [PASS] P2Laws.CommDomain.k3_std_reversal_impossible | transitive_consts=1537 | axioms=[Quot.sound, propext]
+  [PASS] P2Laws.CommDomain.k3_walsh_nonshift_impossible | transitive_consts=262 | axioms=[Quot.sound, propext]
+  [PASS] P2Laws.CommDomain.sl2_three_shear_diagonal_impossible | transitive_consts=47 | axioms=[]
+  [PASS] P2Laws.CommDomain.sl2_four_shear_diagonal_exact | transitive_consts=52 | axioms=[]
+  [PASS] P2Laws.relu_binary_mul_exact | transitive_consts=1451 | axioms=[Quot.sound, propext]
+  [PASS] P2Laws.relu_ternary_mul_exact | transitive_consts=1451 | axioms=[Quot.sound, propext]
+  [PASS] P2Laws.relu_parity_exact_all_n | transitive_consts=1556 | axioms=[Quot.sound, propext]
+  [PASS] P2Laws.relu_majority_exact_all_n | transitive_consts=1479 | axioms=[Quot.sound, propext]
+  [PASS] P2Laws.symmetric_mul_accuracy_ceiling | transitive_consts=1470 | axioms=[Quot.sound, propext]
+  [PASS] P2Laws.abelian_hom_kills_commutator | transitive_consts=17 | axioms=[]
+  [PASS] P2Laws.mat3_reluMlpMul_eq_mul | transitive_consts=1467 | axioms=[Quot.sound, propext]
+  [PASS] P2Laws.s4_commPairs_eq_120 | transitive_consts=319 | axioms=[]
+  [PASS] P2Laws.s4_symmetric_ceiling_348 | transitive_consts=1553 | axioms=[Quot.sound, propext]
+  [PASS] P2Laws.s4_cube_rep_faithful_and_margin2 | transitive_consts=401 | axioms=[]
+  [PASS] P2Laws.s4_relu_mlp_576_exact_margin2 | transitive_consts=1549 | axioms=[Quot.sound, propext]
+  [PASS] P2Laws.hodge_dirac_is_skew | transitive_consts=2006 | axioms=[Classical.choice, propext, Quot.sound]
+  [PASS] P2Laws.skew_quad_form_zero | transitive_consts=2185 | axioms=[Classical.choice, propext, Quot.sound]
+  [PASS] P2Laws.cayley_dirac_gram_eq | transitive_consts=2161 | axioms=[Classical.choice, propext, Quot.sound]
+  [PASS] P2Laws.cayley_dirac_norm_conserved | transitive_consts=2190 | axioms=[Classical.choice, propext, Quot.sound]
+  [PASS] P2Laws.cayley_dirac_iterated_norm_conserved | transitive_consts=2191 | axioms=[Classical.choice, Quot.sound, propext]
+  [PASS] P2Laws.rope_2x2_commutant_iff | transitive_consts=2171 | axioms=[Classical.choice, propext, Quot.sound]
+  [PASS] P2Laws.rope_offdiag_block_zero | transitive_consts=2184 | axioms=[Classical.choice, propext, Quot.sound]
+  [PASS] P2Laws.rope_2h_sheaf_endomorphism_iff_Ah | transitive_consts=2193 | axioms=[Classical.choice, propext, Quot.sound]
+  [PASS] P2Laws.pc_hessian_trace_eq | transitive_consts=2065 | axioms=[Classical.choice, Quot.sound, propext]
+  [PASS] P2Laws.pc_hessian_spectral_sandwich | transitive_consts=2265 | axioms=[Classical.choice, propext, Quot.sound]
+  [PASS] P2Laws.pc_hessian_optimal_iff_tight_frame | transitive_consts=2103 | axioms=[Classical.choice, Quot.sound, propext]
+  [PASS] P2Laws.gershgorin_deviation_bound | transitive_consts=2270 | axioms=[Classical.choice, propext, Quot.sound]
+  [PASS] P2Laws.gershgorin_quad_sandwich | transitive_consts=2271 | axioms=[Classical.choice, propext, Quot.sound]
+  [PASS] P2Laws.gershgorin_gram_frame_sandwich | transitive_consts=2274 | axioms=[Classical.choice, propext, Quot.sound]
+  [PASS] P2Laws.gershgorin_full_rank | transitive_consts=2273 | axioms=[Classical.choice, propext, Quot.sound]
+  [PASS] P2Laws.Char2Field.sym2x2_char2_det_eq_sq | transitive_consts=24 | axioms=[]
+  [PASS] P2Laws.Char2Field.sym2x2_char2_injective_iff | transitive_consts=162 | axioms=[Quot.sound, propext, Classical.choice]
+  [PASS] P2Laws.Char2Field.char2_quad6_det_sum_zero | transitive_consts=23 | axioms=[]
+  [PASS] P2Laws.Char2Field.cauchyW2m_three_bipartitions_iff | transitive_consts=166 | axioms=[Quot.sound, propext, Classical.choice]
+  [PASS] P2Laws.quad_phase_f2_2unitary_impossible | transitive_consts=125 | axioms=[propext]
+  [PASS] P2Laws.cauchyW2m_f2_impossible | transitive_consts=196 | axioms=[Quot.sound, Classical.choice, propext]
+  [PASS] P2Laws.cauchyW2m_binMats_fullF2Rank | transitive_consts=2198 | axioms=[Classical.choice, Quot.sound, propext]
+  [PASS] P2Laws.cauchyW2m_exact_2unitary | transitive_consts=1710 | axioms=[Classical.choice, Quot.sound, propext]
+  [PASS] P2Laws.gf4_cauchyW2m_exact_2unitary | transitive_consts=2183 | axioms=[Classical.choice, Quot.sound, propext]
+  [PASS] P2Laws.gf8_cauchyW2m_exact_2unitary | transitive_consts=2189 | axioms=[Classical.choice, Quot.sound, propext]
+  [PASS] P2Laws.nyquist_pi_rotPowZ_exact | transitive_consts=2501 | axioms=[Classical.choice, propext, Quot.sound]
+  [PASS] P2Laws.nyquist_pi_kv_inner_product | transitive_consts=2520 | axioms=[Classical.choice, propext, Quot.sound]
+  [PASS] P2Laws.nyquist_pi_even_odd_margin | transitive_consts=2592 | axioms=[Classical.choice, propext, Quot.sound]
+  [PASS] P2Laws.so2_order2_iff_nyquist_pi | transitive_consts=2186 | axioms=[Classical.choice, propext, Quot.sound]
+  [PASS] P2Laws.non_nyquist_lag1_strict_deficit | transitive_consts=2222 | axioms=[Classical.choice, propext, Quot.sound]
+  [PASS] P2Laws.nyquist_pi_commutant_is_all_M2 | transitive_consts=2057 | axioms=[Classical.choice, propext, Quot.sound]
+  [PASS] P2Laws.nyquist_channel_overcomes_decay | transitive_consts=2156 | axioms=[Classical.choice, propext, Quot.sound]
+  [PASS] P2Laws.collision_ceiling_geom_identity | transitive_consts=2051 | axioms=[Classical.choice, propext, Quot.sound]
+  [PASS] P2Laws.collision_ceiling_strictly_lt_one | transitive_consts=2239 | axioms=[Classical.choice, propext, Quot.sound]
+  [PASS] P2Laws.collision_ceiling_strictly_decreasing | transitive_consts=2244 | axioms=[Classical.choice, propext, Quot.sound]
+All 55/55 Phase 2 theorems verified: 0 sorryAx, 0 ofReduceBool, 0 trustCompiler.
+
+========================================================================
+[STEP] 2a. phase2/infra/run_selftest.py (MPS)
+========================================================================
+
+
+
+
+NOTE: lab engine kit not present; LLL probe skipped (not used by any reported result)
+{
+  "status": "PASS",
+  "device": "mps",
+  "reference_env": {
+    "reference": {
+      "python_version": "3.12.13",
+      "torch_version": "2.15.0",
+      "device_family": "Apple M5 Max MPS",
+      "archive_format": "GMDL02",
+      "mps_fallback_expected": "0"
+    },
+    "observed": {
+      "python_version": "3.12.13",
+      "torch_version": "2.15.0",
+      "mps_available": true,
+      "mps_fallback_env": "0",
+      "machine": "arm64",
+      "platform": "macOS-27.2.1-arm64-arm-64bit"
+    },
+    "matches_reference_env": true,
+    "mps_fallback_disabled": true
+  },
+  "peak_mps_memory_mb": 1075.81,
+  "timings_sec": {
+    "accounting_selftest": 1.785,
+    "stage1_exact": 0.493,
+    "stage2_continuous_scaling": 0.16,
+    "stage3_heldout_adaptation": 20.629,
+    "total": 23.085
+  },
+  "accounting": {
+    "status": "PASS",
+    "exact_parity_report": {
+      "passed": true,
+      "shared_decoder_code_bits": 2136,
+      "marginal_genome_total_bits": 8,
+      "total_executable_bits": 2920,
+      "reconstruct_ms": 3.344,
+      "infer_ms": 0.071
+    },
+    "non_conflation_guard_blocked": true,
+    "learning_rule_report": {
+      "passed": true,
+      "shared_decoder_code_bits": 2184,
+      "marginal_genome_total_bits": 8,
+      "total_executable_bits": 2944,
+      "reconstruct_ms": 1.132,
+      "infer_ms": 0.015
+    },
+    "e11_dual_ast_blocked": true
+  },
+  "stage1": {
+    "boolean": {
+      "parity": {
+        "all_exact": true,
+        "n8_exhaustive": true
+      },
+      "majority": {
+        "all_exact": true,
+        "n8_exhaustive": true
+      },
+      "inner_product": {
+        "all_exact": true,
+        "n8_exhaustive": true
+      },
+      "threshold_k": {
+        "all_exact": true,
+        "n8_exhaustive": true
+      }
+    },
+    "algorithmic": {
+      "z_p_add": {
+        "order": 31,
+        "n_train": 673,
+        "n_test": 144
+      },
+      "z_p_mul": {
+        "order": 31,
+        "n_train": 673,
+        "n_test": 144
+      },
+      "d_n": {
+        "order": 16,
+        "n_train": 179,
+        "n_test": 39
+      },
+      "s_4": {
+        "order": 24,
+        "n_train": 403,
+        "n_test": 87
+      },
+      "dyck1": {
+        "vocab": 2,
+        "eval_lengths": [
+          16,
+          32,
+          64,
+          128
+        ],
+        "label_integrity_ok": true
+      },
+      "dyck2": {
+        "vocab": 4,
+        "eval_lengths": [
+          16,
+          32,
+          64,
+          128
+        ],
+        "label_integrity_ok": true
+      },
+      "associative_recall_V64": {
+        "L16": {
+          "seq_total": 18,
+          "ambiguous_rows": 0
+        },
+        "L32": {
+          "seq_total": 34,
+          "ambiguous_rows": 0
+        },
+        "L64": {
+          "seq_total": 66,
+          "ambiguous_rows": 0
+        },
+        "L128": {
+          "seq_total": 130,
+          "ambiguous_rows": 0
+        },
+        "L256": {
+          "seq_total": 258,
+          "ambiguous_rows": 0
+        }
+      }
+    },
+    "transforms": {
+      "dft": {
+        "size": 128,
+        "rel_l2": 0.0,
+        "max_abs_err": 0.0
+      },
+      "wht": {
+        "size": 128,
+        "rel_l2": 0.0,
+        "max_abs_err": 0.0
+      },
+      "conv1d": {
+        "size": 128,
+        "rel_l2": 0.0,
+        "max_abs_err": 0.0
+      },
+      "wavelet1d": {
+        "size": 128,
+        "rel_l2": 0.0,
+        "max_abs_err": 0.0
+      },
+      "conv2d": {
+        "size": 64,
+        "rel_l2": 0.0,
+        "max_abs_err": 0.0
+      },
+      "wavelet2d": {
+        "size": 64,
+        "rel_l2": 0.0,
+        "max_abs_err": 0.0
+      }
+    }
+  },
+  "stage2": {
+    "functions": {
+      "runge": {
+        "in_dim": 1,
+        "n_train": 2048,
+        "oracle_mse": 0.0
+      },
+      "chebyshev_sobolev": {
+        "in_dim": 1,
+        "n_train": 2048,
+        "oracle_mse": 0.0
+      },
+      "compositional_poly": {
+        "in_dim": 4,
+        "n_train": 2048,
+        "oracle_mse": 0.0
+      }
+    },
+    "pde": {
+      "burgers_1d": {
+        "id": [
+          64,
+          1,
+          32
+        ],
+        "ood_res64": [
+          64,
+          1,
+          64
+        ],
+        "ood_res128": [
+          64,
+          1,
+          128
+        ],
+        "ood_res256": [
+          64,
+          1,
+          256
+        ],
+        "ood_highfreq": [
+          64,
+          1,
+          32
+        ]
+      },
+      "rd_2d": {
+        "id": [
+          16,
+          1,
+          32,
+          32
+        ],
+        "ood_res64": [
+          16,
+          1,
+          64,
+          64
+        ],
+        "ood_res128": [
+          16,
+          1,
+          128,
+          128
+        ],
+        "ood_highfreq": [
+          16,
+          1,
+          32,
+          32
+        ]
+      }
+    },
+    "width_scaling": {
+      "widths": [
+        16,
+        32,
+        64,
+        128,
+        256,
+        512
+      ],
+      "empirical_alpha": 2.0917,
+      "H32_vs_H512_drift": 0.0004,
+      "no_collapse": true
+    }
+  },
+  "stage3_adaptation": {
+    "vision_permuted_rotated": {
+      "task": "vision_permuted_rotated",
+      "split": "held_out_test",
+      "n_episodes": 4,
+      "metric_name": "query_acc",
+      "mean": 0.2,
+      "std_ddof1": 0.0,
+      "min": 0.2,
+      "max": 0.2
+    },
+    "nonlinear_regression": {
+      "task": "nonlinear_regression",
+      "split": "held_out_test",
+      "n_episodes": 4,
+      "metric_name": "query_r2",
+      "mean": 0.50007,
+      "std_ddof1": 0.20015,
+      "min": 0.28988,
+      "max": 0.68429
+    },
+    "control_inverted_perturbed": {
+      "task": "control_inverted_perturbed",
+      "split": "held_out_test",
+      "n_episodes": 4,
+      "metric_name": "episode_return",
+      "mean": -1254.08513,
+      "std_ddof1": 168.92235,
+      "min": -1500.6288,
+      "max": -1128.085
+    },
+    "seq_remapped_recall": {
+      "task": "seq_remapped_recall",
+      "split": "held_out_test",
+      "n_episodes": 4,
+      "metric_name": "query_tok_acc",
+      "mean": 0.0,
+      "std_ddof1": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    }
+  },
+  "lab_engines": {
+    "engine_kit_exists": false,
+    "modules": {
+      "gpu_search": {
+        "available": false,
+        "error": "Engine Kit directory not found at <outside-archive>/02_DISCOVERIES/engines/engine-kit"
+      },
+      "algebraic_lift": {
+        "available": false,
+        "error": "Engine Kit directory not found at <outside-archive>/02_DISCOVERIES/engines/engine-kit"
+      },
+      "exact_alg": {
+        "available": false,
+        "error": "Engine Kit directory not found at <outside-archive>/02_DISCOVERIES/engines/engine-kit"
+      }
+    },
+    "lll_smoke_ok": false,
+    "lll_error": "Engine Kit directory not found at <outside-archive>/02_DISCOVERIES/engines/engine-kit",
+    "f2_rank_smoke_ok": true,
+    "rational_snap_smoke_ok": true
+  }
+}
+
+========================================================================
+[STEP] 2b. phase2/audit/redteam_p2_infra.py
+========================================================================
+[OK/BLOCKED] F1_tamper_ast_violations_crash (CRITICAL): No crash (cleanly returned passed=False)
+[OK/BLOCKED] F2_adaptation_suite_target_and_physics_leakage (CRITICAL): Leakage probe results: {"vision_permuted_rotated": {"query_y_visible": false, "cheat_score": 0.2}, "nonlinear_regression": {"query_y_visible": false, "cheat_score": -0.02634}, "seq_remapped_recall": {"query_y_visible": false, "cheat_score": 0.0}, "control_inverted_perturbed": {"secret_physics_visible": []}}
+[OK/BLOCKED] F3_zero_training_search_non_conflation_bypass (CRITICAL): ZERO_TRAINING_EXACT_CAPABILITY with n_search_trials=1024: passed=False, search_selection_bits=10, errors=['NON_CONFLATION_VIOLATION: ZERO_TRAINING_EXACT_CAPABILITY cannot hide discrete search (search_candidates_evaluated=1024 > 1)']
+[OK/BLOCKED] F4_learning_rule_false_deterministic_flag (MAJOR): verify_subprocess=False on hash()-nondeterministic rule: passed=True, cross_process_deterministic=False
+[OK/BLOCKED] F5_chebyshev_sobolev_ood_clamped_flat (MAJOR): ood_y std for x>1 (31 pts) = 7.24e-02, x<-1 (28 pts) = 8.07e-01 (clamped constant; _cheb_c_hf unused!)
+[OK/BLOCKED] F6_width_harness_scale_blind_collapse_threshold (MODERATE): Control -280.0->-280.1 (0.04% shift) no_collapse=True; PDE 0.02->0.068 (3.4x blowup) no_collapse=False
+
+Math sanity checks (D_n associativity/Latin-square, WHT/Haar orthogonality, LongRangeAR L=16..256 unique query key, Dyck-1/2 exactness): ALL PASS.
+Wrote report to <unzip-dir>/genomic-neural-compression-phase2-v1/phase2/audit/p2_infra_redteam_report.json
+ALL 6/6 PHASE 2 INFRA RED-TEAM CHECKS BLOCKED/FIXED.
+
+========================================================================
+[STEP] 3. Stream 1 verify_p2_stream1_gmdl02.py
+========================================================================
+=== [GMDL02] Stage 1A Exact Zero-Training Boolean Circuits (n=8..256) ===
+  parity       (n=8,16,32,64,256): ALL 100.00% EXACT | params(n=256)=66048 | marginal=64 b | decoder_code=7272 b (3510 B) | GMDL02=8184 b | det=True
+  majority     (n=8,16,32,64,256): ALL 100.00% EXACT | params(n=256)=516 | marginal=64 b | decoder_code=7272 b (3510 B) | GMDL02=8224 b | det=True
+  threshold_k  (n=8,16,32,64,256): ALL 100.00% EXACT | params(n=256)=516 | marginal=64 b | decoder_code=7272 b (3510 B) | GMDL02=8216 b | det=True
+
+=== [GMDL02] Stage 1B Exact Non-Abelian Solvable S_4 & Non-Solvable S_5 ===
+  S_4 (official load_group_task): train=100.00%, val=100.00%, test=100.00% (576/576), margin=2.0, hid=64 ReLUs (4672 params), marginal=16 b, GMDL02=8080 b, PASS!
+  S_5 (NON-SOLVABLE, 120 elems, 14,400 pairs): pairwise=100.00%, margin=2.0, hid=125 ReLUs (45125 params), logT-tree(T=4..32)=100.00%, marginal=16 b, GMDL02=8144 b, PASS!
+
+=== [Fixes #1 & #2] Universal k=4 Reversal (N=3..32) & All-Pairs RoPE Horizon ===
+  Universal R_std = (N/G_N^2)(S_1 C(2)) D(-1) C(2) D(-1) (N=3..32): max_err=8.996e-13 PASS!
+  Theorem P2-3C all-pairs (4,032 pairs): non-uniform guar Delta=344 (0 viols), shared-freq guar Delta=533 (exact 533.2, 0 viols) PASS!
+
+Saved updated GMDL02 audited Stream 1 results to <unzip-dir>/genomic-neural-compression-phase2-v1/phase2/stream1_algebraic/p2_stream1_gmdl02_results.json
+
+========================================================================
+[STEP] 4a. Stream 2 verify_stream2_round1.py
+========================================================================
+PASS [1/4] Phase 1 immutability: 79/79 SHA-256 unchanged
+PASS [2/4] Decoder decoder_group_polar.py   | 1594 B raw (<=4096) |  7544 b coded | dual-AST PASS
+PASS [2/4] Decoder decoder_char_relu.py     | 1697 B raw (<=4096) |  5488 b coded | dual-AST PASS
+PASS [2/4] Decoder decoder_rope_exact.py    | 2384 B raw (<=4096) | 10184 b coded | dual-AST PASS
+PASS [2/4] Decoder decoder_gsf_v2.py        | 4081 B raw (<=4096) | 20960 b coded | dual-AST PASS
+PASS [3/4] Live GMDL02 + CPU/MPS check: S5_nonsolvable             | cpu_mps_err=0.00e+00 | det=True
+PASS [3/4] Live GMDL02 + CPU/MPS check: Parity_n256_uint16         | cpu_mps_err=0.00e+00 | det=True
+PASS [3/4] Live GMDL02 + CPU/MPS check: Dyck1_RNN_L16_256          | cpu_mps_err=0.00e+00 | det=True
+PASS [3/4] Live GMDL02 + CPU/MPS check: NyquistPiRoPE_V64_L16_256  | cpu_mps_err=1.15e-05 | det=True
+PASS [3/4] Live GMDL02 + CPU/MPS check: GSFv2_K2_Universal_4081B   | cpu_mps_err=1.19e-07 | det=True
+PASS [4/4] JSON schema & P2 ledger audit: h_spec1_p2_verified.json     | 31/31 records PASS + deterministic
+PASS [4/4] JSON schema & P2 ledger audit: h_spec2_results.json         | 41/41 records PASS + deterministic
+PASS [4/4] H-Spec-3 invariants JSON complete
+
+ALL STREAM 2 LIVE VERIFICATION CHECKS PASSED (7.64s) -> <unzip-dir>/genomic-neural-compression-phase2-v1/phase2/stream2_spectral_operator/verify_stream2_report.json
+
+========================================================================
+[STEP] 4b. Stream 2 round2 verify_round2.py
+========================================================================
+PASS [1/4] decoder_rope_period_p.py   | 2534 B raw (<=4096) | 10688 b coded | dual-AST PASS
+PASS [1/4] decoder_pc_2unitary.py     | 1855 B raw (<=4096) |  8712 b coded | dual-AST PASS
+PASS [2/4] Live Period-2 Resonant w=2pi/2 | CPU=100% MPS=100% (m=8..64) | rel_err=1.99e-05 | det=True
+PASS [2/4] Live Period-3 Resonant w=2pi/3 | CPU=100% MPS=100% (m=8..64) | rel_err=4.86e-05 | det=True
+PASS [2/4] Live Period-4 Resonant w=2pi/4 | CPU=100% MPS=100% (m=8..64) | rel_err=2.11e-05 | det=True
+PASS [3/4] Live PC 2-Unitary Rule | requires_grad=False | delta_W1=1.481e-02 | cpu_mps_err=3.05e-07 | det=True
+<unzip-dir>/genomic-neural-compression-phase2-v1/.venv/lib/python3.12/site-packages/scipy/stats/_axis_nan_policy.py:601: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  res = hypotest_fun_out(*samples, **kwds)
+PASS [4/4] r2_b1_period_p_resonance.json | 6 exact + 60 trained runs | 36 Welch/MWU recomputed | p2 m32 w=pi/2=45.20% vs w=pi=34.26% (pW=0.1094)
+PASS [4/4] r2_b2_2unitary_pc.json        | 90 vision + 50 regression runs | 18 Welch/MWU recomputed | PC FLOPs=16,888,627,200 (+7.51% vs BP 15,708,979,200) | standalone=Cauchy_W2m_Full != Hybrid_GaborW1_2UnitaryW2
+
+ALL ROUND 2 STREAM 2 LIVE VERIFICATION CHECKS PASSED (4.67s) -> <unzip-dir>/genomic-neural-compression-phase2-v1/phase2/stream2_spectral_operator/round2_cross_pollination/verify_round2_report.json
+
+========================================================================
+[STEP] 5a. Stream 3 verify_stream3_p2_infra.py
+========================================================================
+
+
+
+
+Device: mps | RefEnv match: True | MPS fallback disabled: True
+
+=== STAGE 5a DECODER SIZE (<= 4,096 B) & DUAL-AST AUDIT ===
+  [OK] decoder_scmio_compact.py        : 3812 B (<=4096), coded=11000 b, dual_ast=True
+  [OK] decoder_pc_learner.py           : 3287 B (<=4096), coded=9680 b, dual_ast=True
+  [OK] decoder_fw_delta.py             : 1607 B (<=4096), coded=5152 b, dual_ast=True
+  [OK] decoder_wm_delta.py             : 2847 B (<=4096), coded=7744 b, dual_ast=True
+  [OK] decoder_hamiltonian_module.py   : 3413 B (<=4096), coded=8160 b, dual_ast=True
+
+=== PART A: H-MORPH-1 COMPACT DOUBLY-CONTINUUM SC-MIO + PHASE 2 INFRA ===
+  [A0] Nyquist Cliff (B=8, H_crit=17): H16=1.000e+00 -> H17=5.047e-07, H31=5.973e-07
+  [A1] Deep-stack (L=2,4,8) & odd/prime width + effective rank stress test...
+    L=2: max_drift(H>=31)=2.56e-04 erank(H32->512)=8.64->8.64 rms@512=0.0596 vs naive_unscaled=20501.8828
+    L=4: max_drift(H>=31)=8.25e-03 erank(H32->512)=8.57->8.57 rms@512=0.0509 vs naive_unscaled=5986450944.0
+    L=8: max_drift(H>=31)=3.48e-03 erank(H32->512)=8.43->8.43 rms@512=0.0009 vs naive_unscaled=inf
+  [A2] MultiscaleFunctionBenchmark('chebyshev_sobolev') + WidthScalingHarness + GMDL02...
+    Cheb-Sobolev: marginal=1072b, id_relL2 H32=0.0230 -> H512=0.0229, alpha_hat=5.1242, GMDL02_pass=True
+  [A3] Compact Doubly-Continuum 2D-Fourier Vision SC-MIO (MNIST & FMNIST, 3 seeds)...
+    mnist Bi3_B5_4b_compact: bits=3456b, H32=89.06% -> H512=89.06% (res56=86.42%), erank=8.68->8.69, GMDL02_pass=True
+    mnist Bi4_B5_4b_mid: bits=4677b, H32=90.43% -> H512=90.44% (res56=87.63%), erank=8.63->8.63, GMDL02_pass=True
+    fmnist Bi3_B5_4b_compact: bits=3437b, H32=77.15% -> H512=77.11% (res56=78.10%), erank=8.28->8.28, GMDL02_pass=True
+    fmnist Bi4_B5_4b_mid: bits=4512b, H32=78.56% -> H512=78.57% (res56=79.53%), erank=8.21->8.21, GMDL02_pass=True
+  [A4] Pendulum Control SC-MIO (EMA-SHAC) + WidthScalingHarness + GMDL02...
+    Pendulum: marginal=1008b, H32=-261.6 -> H512=-261.4 (OOD=-268.0), alpha_hat=2.9918, GMDL02_pass=True
+
+=== PART B: H-MORPH-2 OFFICIAL ZERO-LEAKAGE HELD-OUT ADAPTATION SUITE + GMDL02 ===
+  [B0] Selecting plasticity step sizes strictly on split='meta_train' (K=4, zero leakage)...
+    meta_train vision best (K=4): cfg=(128, 80, 6, 0.008, 0.025, 0.002, 0.2, 0.2), meta_train_acc=77.29%
+    meta_train regression best (K=4): cfg=(64, 80, 8, 0.03, 0.1, 0.002, 0.2, 0.25), meta_train_r2=0.5497
+    meta_train control WM best (K=4): cfg=(160, 16, 0.25, 0.001, 0.96, 3.0), meta_train_ret=-218.9
+  [B1] HeldOutAdaptationSuite('vision_permuted_rotated', split='held_out_test')...
+    mnist held_out_test (16 eps, [45..315 deg]): P3_2Layer=83.44% ReadoutOnly=83.33% SmoothSeed=31.87% NoPlast=19.17% SignFlip=20.00% (marginal=162b, GMDL02=True)
+    fmnist held_out_test (16 eps, [45..315 deg]): P3_2Layer=77.50% ReadoutOnly=78.33% SmoothSeed=36.77% NoPlast=18.65% SignFlip=20.00% (marginal=162b, GMDL02=True)
+  [B2] HeldOutAdaptationSuite('nonlinear_regression', split='held_out_test')...
+    regression held_out_test (16 eps, R^2): P3_2Layer=0.3202 ReadoutOnly=0.3207 SmoothSeed=0.2690 NoPlast=-0.0287 SignFlip=nan (marginal=162b, GMDL02=True)
+  [B3] HeldOutAdaptationSuite('seq_remapped_recall', split='held_out_test')...
+    seq_remapped_recall (k_support=32): P2_Delta=42.38% (seen_ceiling=42.38%, theo=40.57%) NoPlast=1.07% SignFlip=0.00%
+    seq_remapped_recall (k_support=256): P2_Delta=99.51% (seen_ceiling=99.51%, theo=98.44%) NoPlast=1.07% SignFlip=0.00%
+  [B4] HeldOutAdaptationSuite('control_inverted_perturbed', split='held_out_test') [Physics-Free WM]...
+    control_inverted_perturbed (16 eps, action_sign=-1, ZERO ODE physics): LocalDelta_WM=-329.9 vs NoPlast=-1858.7 vs SignFlip=-1448.2 | dt_stress={'dt_0.025': -988.49, 'dt_0.05': -173.21, 'dt_0.1': -619.56} | 4D_LQ={'LocalDelta_GenericWorldModel': -1933.23, 'ZeroAction': -4671.08, 'Ablat_NoPlasticity': -2914.84, 'Ablat_SignFlipped': -7024.53} (marginal=130b, GMDL02=True)
+
+=== PART C: H-MORPH-3 HAMILTONIAN SELF-ASSEMBLY GMDL02 AUDIT ===
+  H3A SH-Stiefel Conv2d (EXACT Table 3.1 genome): marginal=152b, params=1568, det=True, max_w_err=0.0, GMDL02=True
+  H3B Frame-Potential Linear (EXACT Table 3.2 L^8 genome): marginal=128b, params=2048, det=True, max_w_err=0.0, GMDL02=True
+
+ALL PHASE 2 INFRA VERIFICATIONS PASSED! Saved -> <unzip-dir>/genomic-neural-compression-phase2-v1/phase2/stream3_morpho_plasticity/results/stream3_p2_infra_verified.json (113.15s, peak 2199.62 MB MPS)
+
+========================================================================
+[STEP] 5b. Stream 3 round2 verify_r2_hybrid_c.py
+========================================================================
+[1/4] Dual AST & Size OK: decoder_scmio_r2.py = 3927 B (<=4096), coded = 13664 b
+  [2/4] Live GMDL02 live_kind0_pendulum_B4_4b: marginal=736b, tot=15640b, sv_err(H31 vs H512)=1.05e-07, det=True
+  [2/4] Live GMDL02 live_kind1_disk_Bi5_B6_4b: marginal=4928b, tot=20128b, sv_err(H31 vs H512)=1.89e-07, det=True
+  [2/4] Live GMDL02 live_kind2_dyadic_Bi3_Bq2_B6_4b: marginal=4776b, tot=20000b, sv_err(H31 vs H512)=1.56e-07, det=True
+[3/4] Statistical & GMDL02 Schema Re-Verification OK: 34 5-seed/5-episode series independently recomputed!
+[4/4] ALL ROUND 2 HYBRID C LIVE & STATISTICAL ASSERTIONS SUCCEEDED!
+
+========================================================================
+[STEP] 6a. Stream 4 verify_stream4_round1.py
+========================================================================
+  [AST PASS] decoder_operad_ca.py     raw=4076 B (<=4096) | zlib=16384 b | magic_floats=0
+  [AST PASS] decoder_sheaf.py         raw=3533 B (<=4096) | zlib=15120 b | magic_floats=0
+  [AST PASS] decoder_meyer_qc.py      raw=3677 B (<=4096) | zlib=10456 b | magic_floats=0
+  [LIVE PASS] Rule 60 (L=16..256) & Rule 184+232 (N=8..64): 0.0 max abs err on BOTH CPU & MPS!
+  [LIVE PASS] All 3 decoders GMDL02 subprocess verified (S_5 L=17 exact, Cayley-Dirac T=1024 err=1.19e-07, Meyer init)!
+  [LIVE PASS] exp1_operad_ca_results.json + LIVE trained S_4 GMDL02 replay: unseen_acc=1.0000
+  [JSON PASS] exp2_cellular_sheaf_results.json (4/4 full P2AccountingReport incl. native Cayley-Dirac T=1024)
+  [JSON PASS] exp3_meyer_quasicrystal_results.json (both GENERATES_ARCHITECTURE & GENERATES_TRAINED_PARAMS verified)
+  [JSON PASS] exp4_stress_and_discoveries_results.json (full P2AccountingReport preserved)
+
+ALL STREAM 4 LIVE + SCHEMA VERIFICATION CHECKS PASSED.
+
+========================================================================
+[STEP] 6b. Stream 4 round2 verify_stream4_round2.py
+========================================================================
+=== Stream 4 Round 2 LIVE Independent Verification (device=mps) ===
+  [AST PASS] decoder_h4_nyquist.py       : 4068 B <= 4096 B | magic_floats=0 | zlib=18136b
+  [AST PASS] decoder_sheaf_2unitary.py   : 2212 B <= 4096 B | magic_floats=0 | zlib=10376b
+  [AST PASS] ../decoder_operad_ca.py     : 4076 B <= 4096 B | magic_floats=0 | zlib=16384b
+  [SCHEMA PASS] hybrid1_h4_nyquist_results.json           : 50/50 full P2AccountingReport records verified
+  [SCHEMA PASS] hybrid1b_decoupled_nyquist_results.json   : 10/10 full P2AccountingReport records verified
+  [SCHEMA PASS] hybrid1c_curriculum_cure_results.json     : 10/10 full P2AccountingReport records verified
+  [SCHEMA PASS] hybrid2_2unitary_sheaf_results.json       :  2/ 2 full P2AccountingReport records verified
+  [SCHEMA PASS] hybrid3_stasheff_s4_s5_results.json       : 15/15 full P2AccountingReport records verified
+  [STATS PASS] Recomputed 5-seed means/stds across Hybrid 1C, S_5, and Dyck-1 match saved JSONs
+  [LIVE H1 PASS               ] H4_Q4_ord2_StdRoPE_s2500        : cod=5968b tot=26048b | {'L16': 90.8, 'L32': 82.8, 'L64': 63.7, 'L128': 42.0, 'L256': 20.9}
+  [LIVE H1 SADDLE-WITNESS PASS] H4_Q4_ord2_NyquistPi_s2500      : cod=6520b tot=27072b | {'L16': 16.8, 'L32': 9.8, 'L64': 5.7, 'L128': 3.9, 'L256': 1.6}
+  [LIVE H1 PASS               ] H4_Q4_DecoupledNyquistPi_s2500  : cod=5912b tot=26080b | {'L16': 99.0, 'L32': 90.6, 'L64': 80.7, 'L128': 62.3, 'L256': 43.4}
+  [LIVE H1 PASS               ] H4_Q4_ord1_NyquistPi_Curr_s2500 : cod=4816b tot=25184b | {'L16': 99.2, 'L32': 93.2, 'L64': 86.1, 'L128': 68.0, 'L256': 47.3}
+  [LIVE H1 PASS               ] H4_Q4_ord2_NyquistPi_Curr_s2500 : cod=6216b tot=26496b | {'L16': 99.0, 'L32': 93.6, 'L64': 79.5, 'L128': 63.5, 'L256': 41.8}
+  [LIVE H2 PASS] sheaf_2unitary_mobius_curved_T1024    : cod=512b | 2U_err=0.0e+00 1hop=2.0000b | CPU_err=1.19e-07 MPS_err=1.19e-07 | lam_min=0.2261 h0=0
+  [LIVE H2 PASS] sheaf_2unitary_mobius_untwisted_T1024 : cod=512b | 2U_err=0.0e+00 1hop=2.0000b | CPU_err=1.79e-07 MPS_err=1.19e-07 | lam_min=0.0000 h0=1
+  [LIVE H3a PASS] trained_s4_k4_qmax7            : cod=2000b | unseen=98.85%
+  [LIVE H3b PASS] trained_s5_k4_frac50_qmax7     : cod=8496b | unseen=100.00% (7,200/7,200 exact!)
+  [LIVE H3c PASS] trained_dyck1_stasheff_int16   : cod=3512b params=270 | {'L16': 100.0, 'L32': 100.0, 'L64': 100.0, 'L128': 100.0}
+
+ALL ROUND 2 STREAM 4 LIVE CHECKS PASSED in 10.31 s.
+
+========================================================================
+ALL PHASE 2 VERIFICATION STAGES SUCCEEDED (10/10)
+========================================================================
+  [OK] 1. Core-Lean 4 clean build + 55/55 P2 axiom audit        (  9.02s)
+  [OK] 2a. phase2/infra/run_selftest.py (MPS)                   ( 25.92s)
+  [OK] 2b. phase2/audit/redteam_p2_infra.py                     (  1.20s)
+  [OK] 3. Stream 1 verify_p2_stream1_gmdl02.py                  (  7.76s)
+  [OK] 4a. Stream 2 verify_stream2_round1.py                    (  8.16s)
+  [OK] 4b. Stream 2 round2 verify_round2.py                     (  5.47s)
+  [OK] 5a. Stream 3 verify_stream3_p2_infra.py                  (113.74s)
+  [OK] 5b. Stream 3 round2 verify_r2_hybrid_c.py                (  3.31s)
+  [OK] 6a. Stream 4 verify_stream4_round1.py                    (  3.51s)
+  [OK] 6b. Stream 4 round2 verify_stream4_round2.py             ( 10.82s)
+------------------------------------------------------------------------
+  Total wall-clock time: 189.14s | PYTORCH_ENABLE_MPS_FALLBACK=0
+========================================================================
+exit=0 wall=189s
+$ python phase2/heldout_seeds_5_9/compare_heldout_p2.py phase2 phase2/heldout_seeds_5_9 out.json --p1-base . --p1-heldout heldout_seeds_5_9
+period2_m16_resonant_vs_std                L14,143,210  W | 0-4: n=5v5 0.9129 vs 0.7164 d=+0.1965 pW=0.00389 pU=0.00794 | 5-9: n=5v5 0.8977 vs 0.7383 d=+0.1594 pW=0.00018 pU=0.00794 | holds
+period3_m16_resonant_vs_std                L14,143,210  W | 0-4: n=5v5 0.8863 vs 0.4992 d=+0.3871 pW=0.00177 pU=0.00794 | 5-9: n=5v5 0.8551 vs 0.4785 d=+0.3766 pW=0.00442 pU=0.00794 | holds
+period4_m16_resonant_vs_std                L14,143,210  W | 0-4: n=5v5 0.7363 vs 0.4375 d=+0.2988 pW=0.0248 pU=0.0317 | 5-9: n=5v5 0.834 vs 0.4238 d=+0.4102 pW=0.00322 pU=0.00794 | holds
+period2_m32_resonant_vs_std                L210         W | 0-4: n=5v5 0.3426 vs 0.1828 d=+0.1598 pW=0.00207 pU=0.00794 | 5-9: n=5v5 0.3328 vs 0.1957 d=+0.1371 pW=0.0192 pU=0.0361 | holds
+period3_m32_resonant_vs_std                L210         W | 0-4: n=5v5 0.3457 vs 0.1508 d=+0.1949 pW=0.0122 pU=0.00794 | 5-9: n=5v5 0.3305 vs 0.1238 d=+0.2066 pW=0.0247 pU=0.0159 | holds
+period4_m32_resonant_vs_std                L210         W | 0-4: n=5v5 0.2559 vs 0.1184 d=+0.1375 pW=0.0471 pU=0.0556 | 5-9: n=5v5 0.3348 vs 0.132 d=+0.2027 pW=0.016 pU=0.0556 | holds
+period4_id_subharmonic_pi_vs_std           L14,145,307  W | 0-4: n=5v5 0.1152 vs 0.7617 d=-0.6465 pW=0.00462 pU=0.00794 | 5-9: n=5v5 0.1055 vs 0.7559 d=-0.6504 pW=0.00327 pU=0.00794 | holds
+period2_m32_pi2_vs_pi                      L145         W | 0-4: n=5v5 0.452 vs 0.3426 d=+0.1094 pW=0.109 pU=0.151 | 5-9: n=5v5 0.3965 vs 0.3328 d=+0.06367 pW=0.308 pU=0.421 | n.s. on both
+h4ord2curr_vs_h4ord2std_L64                L208         W | 0-4: n=5v5 0.7695 vs 0.6121 d=+0.1574 pW=0.00022 pU=0.00794 | 5-9: n=5v5 0.732 vs 0.4996 d=+0.2324 pW=0.105 pU=0.00794 | loses significance
+h4ord2curr_vs_h4ord2std_L128               L208         W | 0-4: n=5v5 0.5547 vs 0.3977 d=+0.157 pW=0.00351 pU=0.0119 | 5-9: n=5v5 0.5297 vs 0.3367 d=+0.193 pW=0.0777 pU=0.0159 | loses significance
+h4ord2curr_vs_h4ord2std_L256               L208         W | 0-4: n=5v5 0.3582 vs 0.2016 d=+0.1566 pW=0.00208 pU=0.00794 | 5-9: n=5v5 0.3203 vs 0.1535 d=+0.1668 pW=0.00565 pU=0.00794 | holds
+h4ord2curr_vs_densenyq_L64                 L14,147,208  W | 0-4: n=5v5 0.7695 vs 0.302 d=+0.4676 pW=7.84e-08 pU=0.00794 | 5-9: n=5v5 0.732 vs 0.3047 d=+0.4273 pW=0.000157 pU=0.00794 | holds
+h4ord2curr_vs_densenyq_L128                L14,147,208  W | 0-4: n=5v5 0.5547 vs 0.06797 d=+0.4867 pW=2.54e-05 pU=0.0119 | 5-9: n=5v5 0.5297 vs 0.07656 d=+0.4531 pW=1.62e-07 pU=0.0119 | holds
+h4ord2curr_vs_densenyq_L256                L14,147,208  W | 0-4: n=5v5 0.3582 vs 0.03008 d=+0.3281 pW=0.000168 pU=0.0119 | 5-9: n=5v5 0.3203 vs 0.04102 d=+0.2793 pW=0.000394 pU=0.00794 | holds
+h4ord1curr_vs_h4ord1std_L16                L209         W | 0-4: n=5v5 0.9785 vs 0.8984 d=+0.08008 pW=2.54e-06 pU=0.0119 | 5-9: n=5v5 0.9578 vs 0.9199 d=+0.03789 pW=0.114 pU=0.151 | loses significance
+h4ord1curr_vs_h4ord1std_L32                L209         W | 0-4: n=5v5 0.9156 vs 0.8176 d=+0.09805 pW=9.16e-05 pU=0.0117 | 5-9: n=5v5 0.8637 vs 0.7957 d=+0.06797 pW=0.229 pU=0.151 | loses significance
+h4ord1curr_vs_h4ord1std_L64                L209         W | 0-4: n=5v5 0.7781 vs 0.625 d=+0.1531 pW=0.00608 pU=0.00794 | 5-9: n=5v5 0.7184 vs 0.6051 d=+0.1133 pW=0.188 pU=0.151 | loses significance
+h4ord1curr_vs_h4ord1std_L128               L209         W | 0-4: n=5v5 0.5574 vs 0.3637 d=+0.1938 pW=0.012 pU=0.016 | 5-9: n=5v5 0.4691 vs 0.373 d=+0.09609 pW=0.373 pU=0.548 | loses significance
+h4ord1curr_vs_h4ord1std_L256               L209         W | 0-4: n=5v5 0.3316 vs 0.1465 d=+0.1852 pW=0.0209 pU=0.0361 | 5-9: n=5v5 0.282 vs 0.1332 d=+0.1488 pW=0.135 pU=0.151 | loses significance
+h4ord2std_noB6_vs_B6_L16                   L131         U | 0-4: n=5v5 0.8457 vs 0.909 d=-0.06328 pW=0.127 pU=0.00794 | 5-9: n=5v5 0.8766 vs 0.7715 d=+0.1051 pW=0.542 pU=0.222 | reverses (n.s.)
+h4ord2std_noB6_vs_B6_L64                   L131         W | 0-4: n=5v5 0.5156 vs 0.6121 d=-0.09649 pW=0.055 pU=0.0556 | 5-9: n=5v5 0.5023 vs 0.4996 d=+0.002736 pW=0.982 pU=0.222 | n.s. on both (sign of difference flips)
+h4ord2std_noB6_vs_B6_L128                  L131         W | 0-4: n=5v5 0.3137 vs 0.3977 d=-0.08398 pW=0.0353 pU=0.0593 | 5-9: n=5v5 0.3199 vs 0.3367 d=-0.0168 pW=0.85 pU=0.222 | loses significance
+gsf_pend_K1_4b_vs_B1_tiny8                 L212         W | 0-4: n=5v5 -289.8 vs -300.4 d=+10.6 pW=0.814 pU=0.151 | 5-9: n=5v5 -280.1 vs -259.4 d=-20.74 pW=0.027 pU=0.00794 | n.s. on 0-4, significant on 5-9 (opposite direction)
+gsf_burgers_K1_vs_fno_hf                   L213         W | 0-4: n=5v5 0.6912 vs 1.304 d=-0.6129 pW=0.0154 pU=0.0159 | 5-9: n=5v5 0.7269 vs 1.16 d=-0.433 pW=0.00111 pU=0.00794 | holds
+gsf_burgers_K1_vs_fno_r128                 L213         W | 0-4: n=5v5 0.07126 vs 0.05255 d=+0.01871 pW=0.139 pU=0.0952 | 5-9: n=5v5 0.06836 vs 0.05976 d=+0.0086 pW=0.109 pU=0.151 | n.s. on both
+gsf_mnist_K1_vs_sublora_id                 L216         W | 0-4: n=5v5 0.8938 vs 0.8779 d=+0.01594 pW=0.0244 pU=0.0317 | 5-9: n=5v5 0.8978 vs 0.8775 d=+0.02028 pW=0.0156 pU=0.00794 | holds
+gsf_mnist_K2_vs_K1_id                      L216,311     W | 0-4: n=5v5 0.91 vs 0.8938 d=+0.01616 pW=0.0227 pU=0.0317 | 5-9: n=5v5 0.9065 vs 0.8978 d=+0.0087 pW=0.218 pU=0.31 | loses significance
+gsf_burgers_K2_vs_K1_r256                  L311         W | 0-4: n=5v5 0.06893 vs 0.07297 d=-0.004034 pW=0.695 pU=0.841 | 5-9: n=5v5 0.06074 vs 0.06849 d=-0.007744 pW=0.134 pU=0.151 | n.s. on both
+scmio_pend_B5_vs_gsfK1                     L211         U | 0-4: n=5v5 -265 vs -289.8 d=+24.82 pW=0.154 pU=0.00794 | 5-9: n=5v5 -273 vs -285.9 d=+12.94 pW=0.0789 pU=0.0317 | holds
+scmio_mnist_dyadic_vs_B1cnn_id             L214         W | 0-4: n=5v5 0.918 vs 0.9176 d=+0.00034 pW=0.957 pU=0.69 | 5-9: n=5v5 0.9195 vs 0.8982 d=+0.02138 pW=0.099 pU=0.151 | n.s. on both
+scmio_mnist_dyadic_vs_disk_ood             L16,214,278  W | 0-4: n=5v5 0.7518 vs 0.7432 d=+0.008582 pW=0.0235 pU=0.0317 | 5-9: n=5v5 0.7556 vs 0.748 d=+0.007614 pW=0.0117 pU=0.0159 | holds
+scmio_mnist_dyadic_vs_sublora_id           L214         W | 0-4: n=5v5 0.918 vs 0.8779 d=+0.0401 pW=7.16e-05 pU=0.00794 | 5-9: n=5v5 0.9195 vs 0.8775 d=+0.04202 pW=5.19e-06 pU=0.00794 | holds
+scmio_mnist_dyadic_vs_sublora_ood          L214         W | 0-4: n=5v5 0.7518 vs 0.688 d=+0.06379 pW=3.09e-08 pU=0.00794 | 5-9: n=5v5 0.7556 vs 0.6832 d=+0.07235 pW=8.4e-08 pU=0.00794 | holds
+scmio_fmnist_disk_vs_B1cnn_id              L215         W | 0-4: n=5v5 0.8074 vs 0.7466 d=+0.06082 pW=0.00403 pU=0.00794 | 5-9: n=5v5 0.8051 vs 0.6964 d=+0.1087 pW=0.0086 pU=0.0119 | holds
+scmio_fmnist_dyadic_vs_B1cnn_id            L215         W | 0-4: n=5v5 0.8022 vs 0.7466 d=+0.05562 pW=0.00441 pU=0.00794 | 5-9: n=5v5 0.8003 vs 0.6964 d=+0.1039 pW=0.00799 pU=0.00794 | holds
+scmio_fmnist_dyadic_vs_disk_ood            L16,215,278  W | 0-4: n=5v5 0.6791 vs 0.6626 d=+0.01653 pW=0.0327 pU=0.0317 | 5-9: n=5v5 0.6751 vs 0.6576 d=+0.01759 pW=0.0227 pU=0.0952 | holds
+pc_mnist_P3_vs_readoutonly                 L225         W | 0-4: n=5v5 0.9429 vs 0.9035 d=+0.03944 pW=6.17e-09 pU=0.00794 | 5-9: n=5v5 0.9441 vs 0.9035 d=+0.04056 pW=5.53e-09 pU=0.00794 | holds
+pc_mnist_P3_vs_smoothseed                  L225         W | 0-4: n=5v5 0.9429 vs 0.9106 d=+0.03234 pW=1.73e-09 pU=0.0119 | 5-9: n=5v5 0.9441 vs 0.9084 d=+0.03564 pW=5.4e-09 pU=0.00794 | holds
+pc_mnist_P3_vs_randomseed                  L225         W | 0-4: n=5v5 0.9429 vs 0.9386 d=+0.00432 pW=0.00207 pU=0.00794 | 5-9: n=5v5 0.9441 vs 0.9396 d=+0.00452 pW=0.00776 pU=0.0159 | holds
+pc_fmnist_P3_vs_readoutonly                L225         W | 0-4: n=5v5 0.8419 vs 0.8077 d=+0.03418 pW=1.11e-06 pU=0.00794 | 5-9: n=5v5 0.8396 vs 0.8063 d=+0.0333 pW=1.05e-08 pU=0.00794 | holds
+pc_fmnist_P3_vs_smoothseed                 L225         W | 0-4: n=5v5 0.8419 vs 0.7554 d=+0.0865 pW=2.37e-06 pU=0.00794 | 5-9: n=5v5 0.8396 vs 0.7569 d=+0.08272 pW=2.68e-06 pU=0.00794 | holds
+pc_fmnist_P3_vs_randomseed                 L225         W | 0-4: n=5v5 0.8419 vs 0.8354 d=+0.00648 pW=0.00424 pU=0.00794 | 5-9: n=5v5 0.8396 vs 0.8348 d=+0.00476 pW=0.00424 pU=0.00794 | holds
+pc2u_mnist_cauchy_vs_smooth                L226         W | 0-4: n=5v5 0.9373 vs 0.9143 d=+0.02304 pW=0.00017 pU=0.00794 | 5-9: n=5v5 0.9379 vs 0.913 d=+0.0249 pW=4.26e-06 pU=0.0119 | holds
+pc2u_mnist_cauchy_vs_Walsh_H_Full          L226,289,315 W | 0-4: n=5v5 0.9373 vs 0.9382 d=-0.00084 pW=0.36 pU=0.53 | 5-9: n=5v5 0.9379 vs 0.938 d=-6e-05 pW=0.927 pU=0.673 | n.s. on both
+pc2u_mnist_cauchy_vs_DCT_Orth_Full         L226,289,315 W | 0-4: n=5v5 0.9373 vs 0.9357 d=+0.00162 pW=0.109 pU=0.151 | 5-9: n=5v5 0.9379 vs 0.9368 d=+0.00116 pW=0.133 pU=0.401 | n.s. on both
+pc2u_mnist_cauchy_vs_Random_Gaussian       L226,289,315 W | 0-4: n=5v5 0.9373 vs 0.9394 d=-0.00212 pW=0.209 pU=0.421 | 5-9: n=5v5 0.9379 vs 0.9398 d=-0.00182 pW=0.0941 pU=0.142 | n.s. on both
+pc2u_fmnist_cauchy_vs_smooth               L226         W | 0-4: n=5v5 0.8361 vs 0.7585 d=+0.07756 pW=3.12e-05 pU=0.00794 | 5-9: n=5v5 0.8359 vs 0.7567 d=+0.07926 pW=1.91e-05 pU=0.00794 | holds
+pc2u_fmnist_cauchy_vs_Walsh_H_Full         L226,289,315 W | 0-4: n=5v5 0.8361 vs 0.8338 d=+0.00232 pW=0.188 pU=0.222 | 5-9: n=5v5 0.8359 vs 0.8342 d=+0.00172 pW=0.458 pU=0.421 | n.s. on both
+pc2u_fmnist_cauchy_vs_DCT_Orth_Full        L226,289,315 W | 0-4: n=5v5 0.8361 vs 0.8336 d=+0.00252 pW=0.13 pU=0.0952 | 5-9: n=5v5 0.8359 vs 0.8334 d=+0.0025 pW=0.116 pU=0.151 | n.s. on both
+pc2u_fmnist_cauchy_vs_Random_Gaussian      L226,289,315 W | 0-4: n=5v5 0.8361 vs 0.8353 d=+0.0008 pW=0.698 pU=0.421 | 5-9: n=5v5 0.8359 vs 0.8355 d=+0.00046 pW=0.786 pU=0.6 | n.s. on both
+reg4d_cauchy_vs_gaussian                   L227,310     W | 0-4: n=5v5 0.2835 vs 0.5874 d=-0.3038 pW=0.0833 pU=0.0952 | 5-9: n=5v5 0.4793 vs 0.6472 d=-0.168 pW=0.19 pU=0.222 | n.s. on both
+reg16d_cauchy_vs_gaussian                  L227,310     W | 0-4: n=5v5 0.2937 vs 0.2799 d=+0.0138 pW=0.805 pU=0.69 | 5-9: n=5v5 0.2149 vs 0.2511 d=-0.03615 pW=0.788 pU=0.69 | n.s. on both (sign of difference flips)
+reg16d_cauchy_vs_smooth                    L227         W | 0-4: n=5v5 0.2937 vs 0.05339 d=+0.2404 pW=0.00138 pU=0.00794 | 5-9: n=5v5 0.2149 vs 0.02417 d=+0.1908 pW=0.117 pU=0.0556 | loses significance
+s4_k4q7_vs_mlp                             L217         W | 0-4: n=5v5 0.9931 vs 0 d=+0.9931 pW=2.76e-09 pU=  n/a   | 5-9: n=5v5 0.9816 vs 0 d=+0.9816 pW=2.89e-09 pU=  n/a   | holds
+s5_k4_vs_k3_frac50                         L15,171,218  U | 0-4: n=5v5 1 vs 0.6728 d=+0.3272 pW=0.0319 pU=0.0097 | 5-9: n=5v5 0.9988 vs 0.7275 d=+0.2712 pW=0.00836 pU=0.0112 | holds
+s5_k4_ortho_vs_noortho_frac10              L172,218     U | 0-4: n=5v5 0.9946 vs 0.8337 d=+0.1609 pW=0.0811 pU=0.00794 | 5-9: n=5v5 0.9773 vs 0.8707 d=+0.1066 pW=0.207 pU=0.31 | loses significance
+s5_k4_vs_k5_frac075                        L172         U | 0-4: n=5v5 0.9586 vs 0.8134 d=+0.1452 pW=0.0849 pU=0.0556 | 5-9: n=5v5 0.9585 vs 0.8556 d=+0.1028 pW=0.157 pU=0.151 | n.s. on both
+dyck_stasheff2_vs_lam0_L32_bal             L174,219     W | 0-4: n=5v5 0.9445 vs 0.7234 d=+0.2211 pW=0.0366 pU=0.0345 | 5-9: n=5v5 0.873 vs 0.9215 d=-0.04844 pW=0.578 pU=0.675 | reverses (n.s.)
+dyck_stasheff2_vs_lam0_L64_bal             L174,219     W | 0-4: n=5v5 0.8902 vs 0.5891 d=+0.3012 pW=0.0318 pU=0.0361 | 5-9: n=5v5 0.7867 vs 0.6566 d=+0.1301 pW=0.275 pU=0.421 | loses significance
+dyck_stasheff2_vs_lam0_L128_bal            L174,219     W | 0-4: n=5v5 0.8191 vs 0.5273 d=+0.2918 pW=0.0199 pU=0.0361 | 5-9: n=5v5 0.7066 vs 0.5188 d=+0.1879 pW=0.193 pU=0.31 | loses significance
+dyck_stasheff2_vs_lam0_L16_lf              L174,219     W | 0-4: n=5v5 0.8965 vs 0.5105 d=+0.3859 pW=0.0109 pU=0.0212 | 5-9: n=5v5 0.816 vs 0.5719 d=+0.2441 pW=0.0731 pU=0.209 | loses significance
+dyck_stasheff2_vs_lam0_L16_rf              L174,219     W | 0-4: n=5v5 0.9078 vs 0.5 d=+0.4078 pW=0.00751 pU=0.00729 | 5-9: n=5v5 0.8156 vs 0.5215 d=+0.2941 pW=0.047 pU=0.138 | holds
+
+62 comparisons recomputed (1 not recomputable, listed below)
+  holds: 31
+  loses significance: 14
+  n.s. on 0-4, significant on 5-9 (opposite direction): 1
+  n.s. on both: 12
+  n.s. on both (sign of difference flips): 2
+  reverses (n.s.): 2
+  not_recomputable: sheaf_W22_vs_haar_stalk_entropy (line 15,153): One side is deterministic (all 1,632 W_{2,2} values = 2.0 exactly, by theorem); the 1,600 Haar per-sample entropies are not stored (hybrid2_2unitary_sheaf_results.json keeps only n/mean/std/min/max and the MWU p rounded to 0.0), so p_U cannot be recomputed. Excluded per task rules.
+
+Paper self-check on seeds 0-4: ALL MATCH
+Held-out layout: every comparison found its fields
+exit=0
+$ python phase2/heldout_seeds_5_9/make_heldout_table.py out.json | diff - phase2/heldout_seeds_5_9/heldout_table.md
+exit=0

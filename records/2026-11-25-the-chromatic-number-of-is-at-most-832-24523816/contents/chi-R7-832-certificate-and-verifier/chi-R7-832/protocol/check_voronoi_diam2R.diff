@@ -1,0 +1,16 @@
+121,127c121,127
+<     D2 = F(0)
+<     for i in range(len(verts)):
+<         xi = verts[i]
+<         for j in range(i + 1, len(verts)):
+<             q = sum((a - b) ** 2 for a, b in zip(xi, verts[j]))
+<             if q > D2:
+<                 D2 = q
+---
+>     # DIAMETER PATCH (7D): V = -V for a lattice Voronoi cell, so for x, y in V
+>     # |x - y| <= |x| + |y| <= 2R, with equality at a max-norm vertex x and y = -x.
+>     # Hence diam(V)^2 = 4 * max |vertex|^2 exactly; O(V) instead of O(V^2).
+>     # The vertex list's closure under negation is checked exactly first.
+>     vset = {tuple(x) for x in verts}
+>     assert all(tuple(-a for a in x) in vset for x in verts), "vertex list not centrally symmetric"
+>     D2 = 4 * max(sum(a * a for a in x) for x in verts)

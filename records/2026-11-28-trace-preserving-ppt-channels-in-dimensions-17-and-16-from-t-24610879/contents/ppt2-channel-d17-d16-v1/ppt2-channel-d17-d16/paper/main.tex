@@ -1,0 +1,473 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,amsmath,mathrsfs}
+\usepackage[margin=1.0in]{geometry}
+\usepackage{hyperref}
+\usepackage{url}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Mat}[1]{M_{#1}}
+\newcommand{\T}{T}
+\newcommand{\tS}{\widetilde S}
+\newcommand{\tR}{\widetilde R}
+\newcommand{\tZ}{\widetilde Z}
+\newcommand{\tU}{\widetilde U}
+\newcommand{\tV}{\widetilde V}
+
+\title[PPT channels in dimensions 17 and 16]{Trace-preserving PPT channels in dimensions $17$ and $16$ from the dimension-ten pair of OpenAI, with squares that are not entanglement breaking if OpenAI's Theorem 1.2 holds}
+\author{Aditya Reddy Pullagurla}
+\address{Independent Researcher}
+\email{aditya@outlook.com.au}
+\date{Version 1 --- November 28, 2026}
+
+\begin{document}
+\sloppy\emergencystretch=3em
+
+\begin{abstract}
+A preprint of OpenAI (27 September 2026) gives two PPT maps on $\Mat{10}$ whose composition
+is not entanglement breaking, and from them a trace-preserving PPT channel on $\Mat{21}$
+whose square is not entanglement breaking. The two maps factor through $\Mat6$. Applying the
+same completion to the rectangular factors $\Mat{10}\to\Mat6\to\Mat{10}$ gives a
+trace-preserving PPT channel on $\Mat{17}$ with a rational Choi matrix and, after a
+rescaling, one on $\Mat{16}$ with real algebraic entries. That their squares are not
+entanglement breaking is conditional on Theorem~1.2 of the OpenAI preprint, which we did not
+verify. The finite statements for $\Mat{17}$ are checked in exact rational arithmetic; for
+$\Mat{16}$ the programs check two positive definite integer matrices, not the channel. We also prove that the Choi matrix $\Omega$ of a composition of two PPT maps
+satisfies $\|\Omega^R\|_1\le\tr\Omega$, where $R$ is realignment. We claim neither
+minimality of $16$ nor priority.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+A linear map $F:\Mat a\to\Mat b$ is \emph{PPT} if $F$ and $\T_b\circ F$ are completely
+positive (CP), where $\T_b$ is the transpose. A CP map is \emph{entanglement breaking} if
+its Choi matrix is separable~\cite{HSR}. The PPT-squared conjecture of Christandl
+(see~\cite{BIRS,CMHW}) said that the square of a PPT channel is entanglement breaking.
+
+OpenAI~\cite{OAI} announced a counterexample. Their Theorem~1.2 gives explicit PPT maps
+$\Phi_1,\Phi_2:\Mat{10}\to\Mat{10}$ such that $Z=J(\Phi_2\circ\Phi_1)$ is nonzero and its
+range contains no nonzero product vector; in particular $Z$ is not separable. Their
+Theorem~1.3 gives a trace-preserving PPT channel $\Theta$ on $\Mat{21}$ with
+$\Theta\circ\Theta$ not entanglement breaking. It is obtained from the pair by a general
+completion (their Proposition~8.1): a two-block switch, as in~\cite{CMHW}, and a
+one-dimensional flag that absorbs the missing trace, as in~\cite{Filippov}, on
+$\C^{10}\oplus\C^{10}\oplus\C$. The authors state that they do not claim that either
+dimension is minimal.
+
+In~\cite{OAI} the maps are $\Phi_1(A)=E\,S(A^{\T})E^*$ and $\Phi_2(B)=R^\dagger(E^*BE)$,
+where $S,R:\Mat{10}\to\Mat6$ and $E:\C^6\to\C^{10}$ is a coordinate inclusion that is there
+only to make both maps endomorphisms of $\Mat{10}$. So the pair factors as
+\[
+ \Mat{10}\xrightarrow{\ \Psi_1=S\circ \T_{10}\ }\Mat6\xrightarrow{\ \Psi_2=R^\dagger\ }\Mat{10},
+ \qquad \Psi_2\circ\Psi_1=\Phi_2\circ\Phi_1 .
+\]
+This note records what follows from using $\Psi_1,\Psi_2$ in place of $\Phi_1,\Phi_2$.
+
+\begin{itemize}
+\item The completion of~\cite{OAI} works for a rectangular pair $\Mat a\to\Mat b\to\Mat a$ on
+$\C^a\oplus\C^b\oplus\C$ (Proposition~\ref{prop:flag}). With $a=10$, $b=6$ this gives a channel
+on $\Mat{17}$. With unnormalised integer embeddings its Choi matrix is rational
+(Theorem~\ref{thm:17}).
+\item If two positivity conditions hold, the pair can be rescaled so that both maps preserve
+the trace, and then no flag is needed (Proposition~\ref{prop:noflag}). The conditions hold
+here, which gives a channel on $\Mat{16}$ (Theorem~\ref{thm:16}).
+\item For every pair of PPT maps $F,G$, the Choi matrix $\Omega=J(G\circ F)$ satisfies
+$\|\Omega^R\|_1\le\tr\Omega$ (Theorem~\ref{thm:realign}), so the realignment criterion does
+not detect entanglement of $\Omega$.
+\end{itemize}
+
+\subsection*{What is and is not claimed}
+Theorems~\ref{thm:17} and~\ref{thm:16} have the form ``if $Z$ is not separable, then \dots''.
+That $Z$ is not separable is Theorem~1.2 of~\cite{OAI}. Its proof there uses a Galois-theoretic
+argument about twenty points in projective $3$-space; we read it but did not verify it, and
+our programs do not check it. As far as we know~\cite{OAI} has not been refereed. Everything
+else in Theorems~\ref{thm:17} and~\ref{thm:16} (complete positivity, PPT, trace preservation,
+the corner identity, the two positive definite matrices) is proved here and the finite
+computations are checked in exact arithmetic. Section~\ref{sec:notshown} lists the limits. Theorem~\ref{thm:realign} is unconditional and
+its proof is complete here. The steps from~\cite{OAI} to dimensions $17$ and $16$ are short;
+the note is a record of them with certificates, not a new method.
+
+\subsection*{Prior work}
+On 28 November 2026 we ran three web searches with a general search engine: ``PPT squared
+conjecture counterexample trace-preserving channel dimension 16 OR 17 2026''; ``PPT-squared
+conjecture false OpenAI counterexample smaller dimension than 21 follow-up''; and, for
+Theorem~\ref{thm:realign}, ``realignment criterion composition of two PPT maps Choi matrix
+trace norm bound''. None returned a channel in dimension below $21$ or the inequality of
+Theorem~\ref{thm:realign}. This is weak evidence: the searches did not return the
+preprint~\cite{OAI} itself, and the steps from it to dimensions $17$ and $16$ are short
+enough that others may have made them. We claim no priority for dimension $17$ or~$16$, or
+for Theorem~\ref{thm:realign}. Park~\cite{Park} proved that every PPT channel has a finite
+entanglement-breaking index; this is consistent with the examples here.
+
+\section{The maps}
+
+We use the conventions of~\cite{OAI}. The Choi matrix of $F:\Mat a\to\Mat b$ is
+$J(F)=\sum_{i,j}E_{ij}\otimes F(E_{ij})$, the adjoint $F^\dagger$ is taken for the inner
+product $\tr(X^*Y)$, and $\Ad_G(X)=GXG^*$. Let $M_0,\dots,M_3$ be the four integer
+$6\times4$ matrices of~\cite[Equation~(7.1)]{OAI}; they are reproduced in the programs. They
+satisfy $M_i^{\T}M_j=M_j^{\T}M_i$ and $M_0^{\T}M_0=36\,I_4$. Let $L:\Mat4\to\Mat4$ be the map
+with $L(E_{ij})=M_i^{\T}M_j$; it is PPT~\cite[Lemma~7.1]{OAI}.
+
+Index a basis of $\C^{10}$ by pairs $0\le i\le j<4$ and a basis of $\C^6$ by pairs
+$0\le i<j<4$. In~\cite{OAI}, $U:\C^{10}\to\C^4\otimes\C^4$ and $V:\C^6\to\C^4\otimes\C^4$ are
+the isometries onto the symmetric and antisymmetric tensors, $K$ is a real signed
+permutation of $\C^6$ with $K=K^*=K^{-1}$, and
+\[
+ S(A)=V^*(L\otimes L)(UAU^*)V,\qquad R(A)=K\,S(A)^{\T}K^* .
+\]
+We use the integer matrices
+\[
+ \tU e_{ii}=e_i\otimes e_i,\quad \tU e_{ij}=e_i\otimes e_j+e_j\otimes e_i\ (i<j),\qquad
+ \tV e_{ij}=e_i\otimes e_j-e_j\otimes e_i\ (i<j),
+\]
+so that $\tU=UD$ with $D=\operatorname{diag}(1,\sqrt2)$ on the basis vectors $e_{ii}$,
+$e_{ij}$ respectively, and $\tV=\sqrt2\,V$. Put
+\[
+ \tS(A)=\tV^*(L\otimes L)(\tU A\tU^*)\tV,\qquad \tR(A)=K\,\tS(A)^{\T}K^*,
+\]
+\begin{equation}\label{eq:psi}
+ \Psi_1=\tS\circ \T_{10}:\Mat{10}\to\Mat6,\qquad \Psi_2=\tR^\dagger:\Mat6\to\Mat{10},\qquad
+ \tZ=J(\Psi_2\circ\Psi_1).
+\end{equation}
+
+\begin{lemma}\label{lem:psi}
+\begin{enumerate}
+\item $\Psi_1$ and $\Psi_2$ are PPT, and $J(\Psi_1)$, $J(\Psi_2)$, $\tZ$ have integer entries.
+\item $\tZ=4\,(D\otimes D)\,Z\,(D\otimes D)$, where $Z=J(\Phi_2\circ\Phi_1)$ is the matrix
+of~\cite[Theorem~1.2]{OAI}.
+\item $\tZ_{00,00}=4\cdot6\cdot36^4=40{,}310{,}784$ and $\tr\tZ=1{,}381{,}419{,}987{,}480$.
+\end{enumerate}
+Consequently, if $Z$ is not separable, then $\tZ$ is not separable; and if the range of $Z$
+contains no nonzero product vector, neither does the range of $\tZ$.
+\end{lemma}
+
+\begin{proof}
+(2) Since $D$ is real and diagonal, $\tS=2\,S\circ\Ad_D$, $\tS\circ \T=2\,(S\circ \T)\circ\Ad_D$
+and $\tR^\dagger=2\,\Ad_D\circ R^\dagger$. So $\Psi_2\circ\Psi_1=4\,\Ad_D\circ(R^\dagger\circ
+S\circ \T_{10})\circ\Ad_D$, and $R^\dagger\circ S\circ \T_{10}=\Phi_2\circ\Phi_1$
+by~\cite[Section~6]{OAI}. For a real symmetric $D$, $J(\Ad_D\circ F\circ\Ad_D)=(D\otimes
+D)J(F)(D\otimes D)$.
+
+(1) $S\circ \T_{10}$ and $R^\dagger$ are PPT by~\cite[Section~6]{OAI}, and composition with
+$\Ad_D$ preserves this. Independently of~\cite{OAI}, the program
+\texttt{check\_from\_definitions.py} builds $J(\Psi_i)$ and $J(\T\circ\Psi_i)$ from
+\eqref{eq:psi} and checks that all four are positive semidefinite. The entries are integers
+because all matrices in~\eqref{eq:psi} are.
+
+(3) is computed by all three programs.
+
+The last sentence holds because $D\otimes D$ is an invertible product operator: it maps
+separable matrices to separable matrices and product vectors to product vectors, and so does
+its inverse.
+\end{proof}
+
+\section{A channel on $\Mat{17}$ with a rational Choi matrix}
+
+The following is~\cite[Proposition~8.1]{OAI} with a rectangular pair; the proof is the same.
+
+\begin{proposition}\label{prop:flag}
+Let $\Psi_1:\Mat a\to\Mat b$ and $\Psi_2:\Mat b\to\Mat a$ be PPT maps. Put
+$A_1=\Psi_1^\dagger(I_b)\in\Mat a$, $A_2=\Psi_2^\dagger(I_a)\in\Mat b$,
+$c_i=1/(1+\tr A_i)$ and $F_i=I-c_iA_i$. On $\C^{a+b+1}=\C^a\oplus\C^b\oplus\C e_\star$ with
+coordinate inclusions $W_0,W_1$, write $X_{00}=W_0^*XW_0$, $X_{11}=W_1^*XW_1$,
+$x_\star=e_\star^*Xe_\star$, $P_\star=e_\star e_\star^*$, and define
+\begin{equation}\label{eq:theta}
+ \Theta(X)=c_1\,W_1\Psi_1(X_{00})W_1^*+c_2\,W_0\Psi_2(X_{11})W_0^*
+ +\bigl(\tr(F_1X_{00})+\tr(F_2X_{11})+x_\star\bigr)P_\star .
+\end{equation}
+Then $\Theta$ is a trace-preserving PPT channel on $\Mat{a+b+1}$, and
+\begin{equation}\label{eq:corner}
+ (W_0^*\otimes W_0^*)\,J(\Theta\circ\Theta)\,(W_0\otimes W_0)=c_1c_2\,J(\Psi_2\circ\Psi_1).
+\end{equation}
+If $J(\Psi_2\circ\Psi_1)$ is not separable, then $\Theta\circ\Theta$ is not entanglement
+breaking.
+\end{proposition}
+
+\begin{proof}
+$A_i\succeq0$ and $A_i\preceq(\tr A_i)I$, so $F_i\succeq c_iI\succ0$. The maps
+$X\mapsto\tr(F_iX_{ii})P_\star$ and $X\mapsto P_\star XP_\star$ are CP, so $\Theta$ is CP.
+Since $\tr\Psi_i(B)=\tr(A_iB)$ and $c_iA_i+F_i=I$, we get $\tr\Theta(X)=\tr X_{00}+\tr
+X_{11}+x_\star=\tr X$. The inclusions are real, so $\T\circ\Theta$ is given
+by~\eqref{eq:theta} with $\T\circ\Psi_i$ in place of $\Psi_i$, and it is CP. For
+$B\in\Mat a$,
+\[
+ \Theta\bigl(\Theta(W_0BW_0^*)\bigr)=c_1c_2\,W_0\Psi_2(\Psi_1(B))W_0^*
+ +\bigl(\tr(F_1B)+c_1\tr(F_2\Psi_1(B))\bigr)P_\star ,
+\]
+which gives~\eqref{eq:corner}. A local compression of a separable matrix is separable, so if
+$J(\Theta\circ\Theta)$ were separable, $J(\Psi_2\circ\Psi_1)$ would be.
+\end{proof}
+
+\begin{theorem}\label{thm:17}
+Let $\Psi_1,\Psi_2$ be the maps~\eqref{eq:psi} and let $\Theta_{17}$ be the
+map~\eqref{eq:theta} for them, on $\C^{17}=\C^{10}\oplus\C^6\oplus\C$. Then
+\begin{enumerate}
+\item $\tr A_1=\tr A_2=4{,}923{,}190$, so $c_1=c_2=1/4{,}923{,}191$;
+\item $\Theta_{17}$ is a trace-preserving PPT channel, and all entries of its Choi matrix
+$J(\Theta_{17})$ are rational;
+\item the corner of $J(\Theta_{17}\circ\Theta_{17})$ in~\eqref{eq:corner} equals
+$\tZ/4{,}923{,}191^2$.
+\end{enumerate}
+If the matrix $Z$ of~\cite[Theorem~1.2]{OAI} is not separable, then
+$\Theta_{17}\circ\Theta_{17}$ is not entanglement breaking.
+\end{theorem}
+
+\begin{proof}
+Proposition~\ref{prop:flag} and Lemma~\ref{lem:psi}. In addition, each of the three programs
+builds the $289\times289$ matrix $J(\Theta_{17})$ and checks (1)--(3) directly: the partial
+trace over the output is $I_{17}$; $J(\Theta_{17})$ and $J(\T\circ\Theta_{17})$ are zero
+outside five diagonal blocks of sizes $60,60,10,6,1$, and each block has an exact
+$LDL^{\T}$ factorisation with nonnegative pivots; and the $10{,}000$ entries of the corner
+agree.
+\end{proof}
+
+\begin{remark}
+The channel of~\cite[Theorem~1.3]{OAI} on $\Mat{21}$ uses the normalised $U,V$, whose entries
+involve $\sqrt2$. The dimension drops from $21$ to $17$ because the second block is $\C^6$
+instead of $\C^{10}$; the rational entries come from using $\tU,\tV$.
+\end{remark}
+
+\section{A channel on $\Mat{16}$ without a flag}
+
+\begin{proposition}\label{prop:noflag}
+Let $\Psi_1:\Mat a\to\Mat b$ and $\Psi_2:\Mat b\to\Mat a$ be PPT maps. Suppose that
+$A_2=\Psi_2^\dagger(I_a)\in\Mat b$ and $\widetilde A_1=\Psi_1^\dagger(A_2)\in\Mat a$ are
+positive definite. Let $G=A_2^{1/2}$ and $H=\widetilde A_1^{-1/2}$ be the positive definite
+square roots, and put
+\[
+ \widehat\Phi_1=\Ad_G\circ\Psi_1\circ\Ad_H:\Mat a\to\Mat b,\qquad
+ \widehat\Phi_2=\Psi_2\circ\Ad_{G^{-1}}:\Mat b\to\Mat a .
+\]
+Then $\widehat\Phi_1$ and $\widehat\Phi_2$ are trace-preserving PPT maps,
+$\widehat\Phi_2\circ\widehat\Phi_1=\Psi_2\circ\Psi_1\circ\Ad_H$, and
+\[
+ \Theta(X)=W_1\widehat\Phi_1(X_{00})W_1^*+W_0\widehat\Phi_2(X_{11})W_0^*
+\]
+is a trace-preserving PPT channel on $\Mat{a+b}$, in the notation of
+Proposition~\ref{prop:flag} without the flag. If $J(\Psi_2\circ\Psi_1)$ is not separable,
+then $\Theta\circ\Theta$ is not entanglement breaking.
+\end{proposition}
+
+\begin{proof}
+For an invertible $G$ and a PPT map $\Psi$, the maps $\Ad_G\circ\Psi$ and $\Psi\circ\Ad_G$
+are PPT, because $\T\circ\Ad_G=\Ad_{\overline G}\circ \T$. Trace preservation is
+$\widehat\Phi^\dagger(I)=I$:
+\[
+ \widehat\Phi_2^\dagger(I_a)=G^{-1}\Psi_2^\dagger(I_a)G^{-1}=G^{-1}A_2G^{-1}=I_b,\qquad
+ \widehat\Phi_1^\dagger(I_b)=H\,\Psi_1^\dagger(G\,I_b\,G)\,H=H\widetilde A_1H=I_a .
+\]
+In the composition the factors $G^{-1}G$ cancel. The map $\Theta$ is CP, it preserves the
+trace because both $\widehat\Phi_i$ do, and it is PPT because the inclusions are real. For
+$B\in\Mat a$ we have $\Theta(\Theta(W_0BW_0^*))=W_0\,\widehat\Phi_2(\widehat\Phi_1(B))\,W_0^*$,
+so the corner of $J(\Theta\circ\Theta)$ on the first block is
+\[
+ J(\Psi_2\circ\Psi_1\circ\Ad_H)=(H^{\T}\otimes I)\,J(\Psi_2\circ\Psi_1)\,(\overline H\otimes I).
+\]
+This is $J(\Psi_2\circ\Psi_1)$ conjugated by an invertible product operator, so it is
+separable only if $J(\Psi_2\circ\Psi_1)$ is. A local compression of a separable matrix is
+separable.
+\end{proof}
+
+\begin{theorem}\label{thm:16}
+For the maps~\eqref{eq:psi}, the integer matrices $A_2=\Psi_2^\dagger(I_{10})\in\Mat6(\Z)$
+and $\widetilde A_1=\Psi_1^\dagger(A_2)\in\Mat{10}(\Z)$ are positive definite. Hence
+Proposition~\ref{prop:noflag} gives a trace-preserving PPT channel $\Theta_{16}$ on
+$\Mat{16}$, $\C^{16}=\C^{10}\oplus\C^6$. If the matrix $Z$ of~\cite[Theorem~1.2]{OAI} is not
+separable, then $\Theta_{16}\circ\Theta_{16}$ is not entanglement breaking.
+\end{theorem}
+
+\begin{proof}
+The three programs compute $A_2$ and $\widetilde A_1$ and find exact $LDL^{\T}$
+factorisations with positive pivots. The rest is Proposition~\ref{prop:noflag} and
+Lemma~\ref{lem:psi}.
+\end{proof}
+
+\begin{remark}
+(a) The entries of $J(\Theta_{16})$ are real algebraic numbers, because of the square roots
+$A_2^{1/2}$ and $\widetilde A_1^{-1/2}$. They are not rational in general, and the programs
+do not compute them: what is checked is the positive definiteness of the two integer
+matrices, which is the only hypothesis of Proposition~\ref{prop:noflag} that is specific to
+the example.
+(b) We do not know whether a trace-preserving PPT channel with a square that is not
+entanglement breaking exists in dimension less than $16$. In floating-point searches within
+the symmetric--exterior construction of~\cite{OAI}, restricted to subspaces of dimension at
+most $9$ of the symmetric square, we found no example. This is numerical and proves nothing.
+\end{remark}
+
+\section{Realignment does not detect compositions of PPT maps}
+
+For $X=\sum X_{ij,kl}\,E_{ij}\otimes E_{kl}$ on $\C^p\otimes\C^q$, the \emph{realignment} $X^R$
+is the $p^2\times q^2$ matrix with entries $(X^R)_{(i,j),(k,l)}=X_{ij,kl}$. If $\sigma$ is a
+separable state, then $\|\sigma^R\|_1\le1$, where $\|\cdot\|_1$ is the trace
+norm~\cite{ChenWu,Rudolph}. Some PPT entangled states violate this inequality.
+
+\begin{theorem}\label{thm:realign}
+Let $F:\Mat a\to\Mat r$ and $G:\Mat r\to\Mat b$ be PPT maps, and let $\Omega=J(G\circ F)$.
+Then
+\[
+ \|\Omega^R\|_1\le\tr\Omega .
+\]
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: reduction to a balanced pair.} For $\varepsilon>0$ let
+$F_\varepsilon(A)=F(A)+\varepsilon\tr(A)I_r$ and $G_\varepsilon(B)=G(B)+\varepsilon\tr(B)I_b$.
+These are PPT, and $H_1=F_\varepsilon(I_a)$ and $H_2=G_\varepsilon^\dagger(I_b)$ are positive
+definite elements of $\Mat r$. Let $M=H_1^{1/2}H_2H_1^{1/2}\succ0$ and $s=H_1^{1/2}M^{-1/4}$,
+and put
+\[
+ F'=\Ad_{s^{-1}}\circ F_\varepsilon,\qquad G'=G_\varepsilon\circ\Ad_s .
+\]
+These are PPT, $G'\circ F'=G_\varepsilon\circ F_\varepsilon$, and
+\[
+ F'(I_a)=s^{-1}H_1s^{-*}=M^{1/2},\qquad (G')^\dagger(I_b)=s^*H_2s=M^{-1/4}MM^{-1/4}=M^{1/2}.
+\]
+Hence $\tr J(G_\varepsilon\circ F_\varepsilon)=\tr\,(G'\circ F')(I_a)=
+\tr\bigl((G')^\dagger(I_b)\,F'(I_a)\bigr)=\tr M$.
+
+\emph{Step 2: two Hilbert--Schmidt bounds.} Let $\rho_1=J(F')$ on $\C^a\otimes\C^r$. It is
+positive semidefinite with positive semidefinite partial transpose, and its partial trace
+over the first factor is $F'(I_a)=M^{1/2}$. A positive semidefinite matrix with positive
+semidefinite partial transpose satisfies the reduction
+criterion~\cite{HH99}: $\rho_1\preceq I_a\otimes M^{1/2}$. (Indeed
+$X\mapsto\tr(X)I-X^{\T}$ is CP, and applying it to the first factor of the partial transpose
+of $\rho_1$ gives $I_a\otimes M^{1/2}-\rho_1$.) Therefore
+\[
+ \|J(F')\|_2^2=\tr\rho_1^2\le\tr\bigl(\rho_1\,(I_a\otimes M^{1/2})\bigr)=\tr(M^{1/2}M^{1/2})=\tr M .
+\]
+In the same way $\rho_2=J(G')$ on $\C^r\otimes\C^b$ has partial trace
+$\bigl((G')^\dagger(I_b)\bigr)^{\T}=(M^{1/2})^{\T}$ over the second factor,
+$\rho_2\preceq(M^{1/2})^{\T}\otimes I_b$, and $\|J(G')\|_2^2\le\tr M$.
+
+\emph{Step 3: realignment is multiplicative.} By definition $(J(F)^R)_{(i,j),(k,l)}=
+F(E_{ij})_{kl}$, so $J(F)^R$ is the matrix of the linear map $F$ in the bases of matrix
+units, and $J(G'\circ F')^R=J(F')^R\,J(G')^R$. Realignment permutes entries, so it preserves
+the Hilbert--Schmidt norm. With $\|XY\|_1\le\|X\|_2\|Y\|_2$,
+\[
+ \|J(G_\varepsilon\circ F_\varepsilon)^R\|_1\le\|J(F')\|_2\,\|J(G')\|_2\le\tr M
+ =\tr J(G_\varepsilon\circ F_\varepsilon).
+\]
+Both sides are continuous in $\varepsilon$; let $\varepsilon\to0$.
+\end{proof}
+
+\begin{corollary}\label{cor:class}
+Every state $\omega$ in the class $\mathscr C$ of~\cite[Definition~2.4]{OAI} satisfies
+$\|\omega^R\|_1\le1$. In particular the state $Z/\tr Z$ of~\cite[Theorem~1.1]{OAI} is not
+detected by the realignment criterion, and no state with $\|\omega^R\|_1>1$ belongs to
+$\mathscr C$.
+\end{corollary}
+
+\begin{proof}
+By definition $\omega=(\mathcal L\otimes\mathcal M)(\chi\chi^*)$ with
+$\chi\in\C^r\otimes\C^s$ and $\mathcal L$, $\mathcal L\circ \T$, $\mathcal M$,
+$\mathcal M\circ \T$ all CP. Write $\chi=(I_r\otimes X)\Omega_r$ with
+$\Omega_r=\sum_ke_k\otimes e_k$ and an $s\times r$ matrix $X$. Put
+$G=\mathcal M\circ\Ad_X:\Mat r\to\Mat b$ and
+$F=\T_r\circ\mathcal L^\dagger\circ \T_a:\Mat a\to\Mat r$. Both are CP. The map $\T\circ\mathcal M=\T\circ(\mathcal M\circ \T)\circ \T$ is CP, because
+conjugating a CP map by the transpose on both sides gives a CP map; hence
+$\T\circ G=(\T\circ\mathcal M)\circ\Ad_X$ is CP. Likewise
+$\T\circ F=\mathcal L^\dagger\circ \T=(\T\circ\mathcal L)^\dagger$ is CP since
+$\T\circ\mathcal L=\T\circ(\mathcal L\circ \T)\circ \T$ is. So $F$ and $G$ are PPT. By the
+identity $J(G\circ F)=\bigl((\T\circ F^\dagger\circ \T)\otimes G\bigr)(\Omega_r\Omega_r^*)$
+\cite[Lemma~2.6]{OAI} and $\T\circ F^\dagger\circ \T=\mathcal L$, we get
+$\omega=J(G\circ F)$, and Theorem~\ref{thm:realign} applies with $\tr\omega=1$.
+\end{proof}
+
+\begin{remark}
+We do not know whether Theorem~\ref{thm:realign} is in the literature; see ``Prior work'' in
+the Introduction for the search we made.
+\end{remark}
+
+\section{What this paper does not show}\label{sec:notshown}
+\begin{itemize}
+\item \emph{That $Z$ is not separable.} This is Theorem~1.2 of~\cite{OAI}. We did not verify
+its proof, and no program here checks it. So the statements ``$\Theta_{17}\circ\Theta_{17}$
+and $\Theta_{16}\circ\Theta_{16}$ are not entanglement breaking'' are conditional.
+\item \emph{The channel $\Theta_{16}$ in exact form.} Its entries are real algebraic. The
+programs check only that $A_2$ and $\widetilde A_1$ are positive definite; the rest of
+Theorem~\ref{thm:16} is the written proof of Proposition~\ref{prop:noflag}.
+\item \emph{Any lower bound on the dimension.} The remark on searches below dimension $16$ is
+floating-point and proves nothing.
+\item \emph{Priority.} The literature search was three web queries (Introduction).
+\item \emph{Independent verification.} The Python verifier and the C++ verifier are a program
+and a port of it, with the same construction and constants; they are not independent checks.
+The definition-level script is a single implementation; it imports nothing from the other
+two, but it uses the same four integer matrices and the same matrix $K$, transcribed
+from~\cite{OAI}. Nobody outside this project has rerun or refereed the work.
+\end{itemize}
+
+\section{How to verify}
+
+From the root of the archive that accompanies this note, run
+\begin{verbatim}
+    ./verify/run_verify.sh
+\end{verbatim}
+It needs \texttt{python3} (standard library only) and a C++20 compiler. The expected last
+line of output is
+\begin{verbatim}
+    == ALL CHECKS PASSED ==
+\end{verbatim}
+On an Apple M5 Max (18 cores, 128\,GB; Python 3.9.6, Apple clang 21.0.0) the run took
+$64$ seconds. The log of our run is in \texttt{logs/}. The script runs three programs,
+none of which uses floating-point arithmetic.
+\begin{itemize}
+\item \texttt{verify/check\_from\_definitions.py} builds $\Psi_1,\Psi_2,\tZ,\Theta_{17}$,
+$A_2,\widetilde A_1$ by applying the definitions of this note to matrix units, and checks
+Lemma~\ref{lem:psi}(1),(3), Theorem~\ref{thm:17}(1)--(3) and the positive definiteness in
+Theorem~\ref{thm:16}. It imports nothing from the other two programs; it shares with them
+the integer matrices $M_0,\dots,M_3$ and $K$.
+\item \texttt{verify/verifier\_v1\_py.py} (Python) and \texttt{verify/verifier\_v2\_cpp.cpp}
+(a C++20 port of it, with its own big-integer and rational types) are not independent
+checks. Their
+``Suite~4'' checks the same statements from Kraus operators, and also recomputes the table of
+reductions modulo $41$, $131$, $139$ of~\cite[Table~1]{OAI}. That recomputation reproduces
+data used in~\cite{OAI}; it is not a proof that $Z$ is not separable. Their ``Suites~1--3''
+belong to a companion record on a different problem (\href{https://doi.org/10.5281/zenodo.24610109}{doi:10.5281/zenodo.24610109}); they are left in so that the programs are the files that were
+run.
+\end{itemize}
+Theorem~\ref{thm:realign} has a written proof only; no program is involved.
+
+\subsection*{Use of AI tools}
+The constructions were found, and the programs and this text were produced, with substantial
+help from AI assistants, including Claude (Anthropic) and Gemini (Google). The claims rest on
+the written proofs and the exact checks. The note has not been refereed.
+
+\begin{thebibliography}{9}
+\bibitem{OAI} OpenAI, \emph{Entanglement with zero distillable secret key in local dimension
+ ten}, preprint, 27 September 2026, \url{https://github.com/openai/math/tree/main/preprints}.
+ Statement numbers are those of the \TeX{} source of that version.
+\bibitem{CMHW} M. Christandl, A. M\"uller-Hermes and M. M. Wolf, \emph{When do composed maps
+ become entanglement breaking?}, Ann.\ Henri Poincar\'e \textbf{20} (2019), 2295--2322.
+\bibitem{BIRS} M. B. Ruskai, M. Junge, D. Kribs, P. Hayden and A. Winter (organisers),
+ \emph{Operator structures in quantum information theory}, Banff International Research
+ Station workshop report 12w5084 (2012), Problem~G.
+\bibitem{Filippov} S. N. Filippov, \emph{Capacity of trace decreasing quantum operations and
+ superadditivity of coherent information for a generalized erasure channel}, J. Phys.\ A
+ \textbf{54} (2021), 255301.
+\bibitem{HSR} M. Horodecki, P. W. Shor and M. B. Ruskai, \emph{Entanglement breaking
+ channels}, Rev.\ Math.\ Phys.\ \textbf{15} (2003), 629--641.
+\bibitem{Park} S.-J. Park, \emph{Every PPT channel has finite entanglement breaking index},
+ arXiv:2608.13551 (2026).
+\bibitem{HH99} M. Horodecki and P. Horodecki, \emph{Reduction criterion of separability and
+ limits for a class of distillation protocols}, Phys.\ Rev.\ A \textbf{59} (1999), 4206--4216.
+\bibitem{ChenWu} K. Chen and L.-A. Wu, \emph{A matrix realignment method for recognizing
+ entanglement}, Quantum Inf.\ Comput.\ \textbf{3} (2003), 193--202.
+\bibitem{Rudolph} O. Rudolph, \emph{Further results on the cross norm criterion for
+ separability}, Quantum Inf.\ Process.\ \textbf{4} (2005), 219--239.
+\end{thebibliography}
+
+\end{document}

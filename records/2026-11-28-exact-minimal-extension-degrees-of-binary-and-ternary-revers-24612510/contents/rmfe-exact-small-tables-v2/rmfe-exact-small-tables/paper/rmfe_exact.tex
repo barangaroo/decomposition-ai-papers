@@ -1,0 +1,466 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref,enumitem}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\mm}[1]{m_{\min,#1}}
+% --- statistics of the two-chain run on (7,14), filled from logs/chain_7_14_poly4053.out
+\input{stats.tex}
+
+\title{Exact minimal extension degrees of binary and ternary reverse
+multiplication-friendly embeddings for small $k$}
+\author{Aditya Reddy Pullagurla\\ \small Independent Researcher}
+\date{28 November 2026 \quad (v2; v1 27 November 2026)}
+
+\emergencystretch=1.5em
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A $(k,m)_q$ reverse multiplication-friendly embedding (RMFE) packs $k$ parallel
+multiplications in $\F_q$ into one multiplication in $\F_{q^m}$. Let $\mm{q}(k)$
+be the least $m$ for which one exists. We determine
+$\mm{2}(k)=3,5,8,10,13$ for $k=2,\dots,6$ and
+$\mm{3}(k)=3,5,7,10,12$ for $k=2,\dots,6$, and show
+$\mm{2}(7)\in\{15,16\}$ and $\mm{2}(8)\in\{16,\dots,19\}$.
+Our contributions are computer-assisted proofs that no $(6,12)_2$- and no
+$(7,14)_2$-RMFE exists, each obtained by two exhaustive searches that use
+different decompositions of the search space, different field polynomials and
+independent code, together with explicit $(6,13)_2$, $(7,16)_2$ and $(8,19)_2$
+embeddings. Hence over $\F_2$ rate $1/2$ is attained for $k\le 5$ and is
+impossible for $k=6$ and $k=7$. In each case of Table~\ref{tab:main} where the minimum is determined, it equals
+$2k+g_q(k)-1$, where $g_q(k)$ is the least genus of a curve over $\F_q$ with
+at least $k$ rational points; whether this holds in general is left open.
+All witnesses, search programs, verifiers and logs are in the accompanying
+archive.
+\end{abstract}
+
+\section{Introduction}
+
+\begin{definition}
+Let $q$ be a prime power and $k,m\ge 1$. A \emph{$(k,m)_q$-RMFE} is a pair of
+$\F_q$-linear maps $\phi\colon\F_q^k\to\F_{q^m}$, $\psi\colon\F_{q^m}\to\F_q^k$ with
+\[
+  \psi\bigl(\phi(x)\,\phi(y)\bigr)=x*y\qquad\text{for all }x,y\in\F_q^k,
+\]
+where $*$ is the coordinatewise product. We write $\mm{q}(k)$ for the least
+$m$ such that a $(k,m)_q$-RMFE exists.
+\end{definition}
+
+RMFEs were introduced by Cascudo, Cramer, Xing and Yuan~\cite{CCXY18} and,
+independently, by Block, Maji and Nguyen~\cite{BMN18}, to amortise secure
+computation over small fields; binary RMFEs are used in Boolean MPC
+protocols~\cite{CG20} and generalise to higher degree and to Galois
+rings~\cite{EHLXY23,CL22}. The known constructions are polynomial interpolation,
+which gives $(k,2k-1)_q$ for $k\le q+1$, constructions from algebraic curves,
+and concatenation~\cite{CCXY18}. For small $k$ over $\F_2$ and $\F_3$ we ask
+for the exact value of $\mm{q}(k)$. We did not find these values, or the
+nonexistence results below, in the literature; the values for $k\le 5$ over
+$\F_2$ follow from known constructions together with Corollary~\ref{cor:2k}.
+
+\begin{theorem}\label{thm:main}
+\begin{enumerate}[label=(\alph*),itemsep=0pt]
+\item $\mm{2}(2)=3$, $\mm{2}(3)=5$, $\mm{2}(4)=8$, $\mm{2}(5)=10$,
+      $\mm{2}(6)=13$.
+\item There is no $(7,14)_2$-RMFE, and there is a $(7,16)_2$-RMFE; hence
+      $\mm{2}(7)\in\{15,16\}$.
+\item There is an $(8,19)_2$-RMFE; hence $16\le \mm{2}(8)\le 19$.
+\item $\mm{3}(2)=3$, $\mm{3}(3)=5$, $\mm{3}(4)=7$, $\mm{3}(5)=10$,
+      $\mm{3}(6)=12$.
+\end{enumerate}
+\end{theorem}
+
+Parts (a) and (b) rely on exhaustive computer searches for the nonexistence of
+$(6,12)_2$ and $(7,14)_2$; everything else is proved by hand or by exhibiting a
+witness that is checked directly from the definition. Section~\ref{sec:status}
+states exactly what is checked how.
+
+Table~\ref{tab:main} summarises the results. Here $N_q(g)$ is the maximum
+number of rational points of a smooth projective curve of genus $g$ over
+$\F_q$ ($N_2(g)=3,5,6,7,8$ for $g=0,\dots,4$; $N_3(0)=4$,
+$N_3(1)=7$~\cite{GV00}) and $g_q(k)=\min\{g:N_q(g)\ge k\}$.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{ccccl}
+\toprule
+$q$ & $k$ & $\mm{q}(k)$ & $2k+g_q(k)-1$ & lower bound from \\
+\midrule
+2 & 2 & 3 & 3 & Prop.~\ref{prop:kneser}(a)\\
+2 & 3 & 5 & 5 & Prop.~\ref{prop:kneser}(a)\\
+2 & 4 & 8 & 8 & Cor.~\ref{cor:2k}\\
+2 & 5 & 10 & 10 & Cor.~\ref{cor:2k}\\
+2 & 6 & 13 & 13 & exhaustive search, no $(6,12)_2$\\
+2 & 7 & 15 or 16 & 16 & exhaustive search, no $(7,14)_2$\\
+2 & 8 & 16 to 19 & 19 & Cor.~\ref{cor:2k}\\
+\midrule
+3 & 2 & 3 & 3 & Prop.~\ref{prop:kneser}(a)\\
+3 & 3 & 5 & 5 & Prop.~\ref{prop:kneser}(a)\\
+3 & 4 & 7 & 7 & Prop.~\ref{prop:kneser}(a)\\
+3 & 5 & 10 & 10 & Cor.~\ref{cor:2k}\\
+3 & 6 & 12 & 12 & Cor.~\ref{cor:2k}\\
+\bottomrule
+\end{tabular}
+\caption{Exact minima and bounds. All upper bounds are explicit witnesses
+(Section~\ref{sec:witnesses}).}\label{tab:main}
+\end{table}
+
+\begin{question}\label{q:curve}
+Is $\mm{q}(k)=2k+g_q(k)-1$ for all $q$ and $k$? It holds in the ten
+cases of Table~\ref{tab:main} where $\mm{q}(k)$ is determined. The first open case is whether a
+$(7,15)_2$-RMFE exists.
+\end{question}
+
+We stress that Question~\ref{q:curve} is an observation on small cases, not a
+theorem: we prove no general lower bound beyond Corollary~\ref{cor:2k}.
+
+\section{Basic facts}
+
+Throughout, $L=\F_{q^m}$, $u_i=\phi(e_i)$, $U=\spn_{\F_q}(u_1,\dots,u_k)$,
+\[
+  W=\spn_{\F_q}\{u_iu_j: i<j\},\qquad U^2=\spn_{\F_q}\{ab:a,b\in U\}
+  =\spn(u_1^2,\dots,u_k^2)+W .
+\]
+
+\begin{lemma}[Criterion]\label{lem:crit}
+Elements $u_1,\dots,u_k\in L$ are the images $\phi(e_i)$ of a $(k,m)_q$-RMFE if
+and only if $u_1^2,\dots,u_k^2$ are linearly independent modulo $W$. In that
+case the $u_i$ are linearly independent, $\dim U^2=k+\dim W$, and
+$\dim W\le m-k$.
+\end{lemma}
+\begin{proof}
+By bilinearity the RMFE identity is equivalent to
+$\psi(u_iu_j)=\delta_{ij}e_i$ for all $i\le j$. A linear map with prescribed
+values on a spanning set of $U^2$ exists (and extends to $L$) if and only if
+every linear relation $\sum_{i\le j}c_{ij}u_iu_j=0$ implies the same relation
+among the prescribed values, i.e.\ $c_{ii}=0$ for all $i$. That is the stated
+independence. If $\sum c_iu_i=0$ with $c_r\ne0$ then multiplying by $u_r$ puts
+$u_r^2$ in $W+\spn(u_iu_r)_{i\neq r}=W$, a contradiction.
+\end{proof}
+
+The criterion is invariant under scaling all $u_i$ by a common nonzero factor,
+under permuting them, and under the Frobenius automorphism.
+
+\begin{lemma}[Trivial stabiliser]\label{lem:stab}
+For every $(k,m)_q$-RMFE, $\{\alpha\in L:\alpha U\subseteq U\}=\F_q$.
+\end{lemma}
+\begin{proof}
+Let $\alpha U\subseteq U$ and let $M$ be the matrix of $x\mapsto\phi^{-1}(\alpha\phi(x))$.
+Then $(Mx)*y=\psi(\alpha\phi(x)\phi(y))=x*(My)$. With $x=e_i$, $y=e_j$, $i\ne j$,
+this reads $M_{ji}e_j=M_{ij}e_i$, so $M$ is diagonal: $\alpha u_i=\lambda_iu_i$
+with $\lambda_i\in\F_q$, hence $\alpha=\lambda_i\in\F_q$.
+\end{proof}
+
+\begin{proposition}\label{prop:kneser}
+For every $(k,m)_q$-RMFE with $k\ge2$:
+\begin{enumerate}[label=(\alph*),itemsep=0pt]
+\item $\dim W\ge k-1$, so $\dim U^2\ge 2k-1$ and $m\ge 2k-1$;
+\item if $\dim U^2=2k-1$ then $k\le q+1$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) $W\supseteq u_rU_r$ where $U_r=\spn(u_i:i\ne r)$ has dimension $k-1$.
+
+(b) If $\dim W=k-1$ then $u_rU_r=W$, i.e.\ $u_r^{-1}W=U_r$, for every $r$. Let
+$T=\spn(u_1^{-1},\dots,u_k^{-1})$. Then $TW=\sum_rU_r=U$. By the linear
+analogue of Kneser's theorem~\cite{HLX02,BSZ18},
+$\dim(TW)\ge\dim T+\dim W-\dim H$, where $H$ is the stabiliser of $TW=U$, which
+is $\F_q$ by Lemma~\ref{lem:stab}. So $k\ge\dim T+(k-1)-1$, i.e.\ $\dim T\le2$.
+The $u_i^{-1}$ are pairwise non-proportional (the $u_i$ are independent), so
+they give $k$ distinct points of the projective line of $T$, which has $q+1$
+points.
+\end{proof}
+
+\begin{corollary}\label{cor:2k}
+If $k\ge q+2$ then $\dim U^2\ge 2k$ for every $(k,m)_q$-RMFE, and so
+$\mm{q}(k)\ge 2k$. In particular a $(k,2k-1)_q$-RMFE exists if and only if
+$k\le q+1$.
+\end{corollary}
+\begin{proof}
+The first claim is Proposition~\ref{prop:kneser}. Existence for $k\le q+1$ is
+the interpolation construction of~\cite{CCXY18}.
+\end{proof}
+
+The threshold $k\le q+1$ at $m=2k-1$ is presumably known to experts; we include
+the short proof because it also applies when $U^2$ is a proper subspace of a
+larger field. Corollary~\ref{cor:2k} gives $\mm{2}(4)\ge8$,
+$\mm{2}(5)\ge10$, $\mm{2}(8)\ge16$, $\mm{3}(5)\ge10$ and
+$\mm{3}(6)\ge12$.
+
+\section{Witnesses}\label{sec:witnesses}
+
+Table~\ref{tab:wit} lists one witness for each upper bound in
+Theorem~\ref{thm:main}. Field elements of $\F_{2^m}=\F_2[x]/(p)$ are written as
+integers whose binary digits are the coefficients (so $2$ is $x$), and $p$ in
+hexadecimal the same way. Ternary elements are written in base $3$ in the same
+manner. Each witness is certified by Lemma~\ref{lem:crit} and, for
+$q=2$, by evaluating $\psi(\phi(x)\phi(y))=x*y$ on all $4^k$ pairs.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{cll}
+\toprule
+$(k,m)_q$ & modulus & $u_1,\dots,u_k$ \\
+\midrule
+$(2,3)_2$ & \texttt{0xb} & 1, 2\\
+$(3,5)_2$ & \texttt{0x25} & 1, 2, 29\\
+$(4,8)_2$ & \texttt{0x11b} & 1, 2, 19, 228\\
+$(5,10)_2$ & \texttt{0x409} & 1, 2, 376, 453, 641\\
+$(6,13)_2$ & \texttt{0x201b} & 1, 1654, 6528, 1357, 5440, 2714\\
+$(7,16)_2$ & \texttt{0x1002d} & 1, 12612, 15341, 45665, 44336, 36634, 50881\\
+$(8,19)_2$ & \texttt{0x80027} & 1, 327787, 108058, 65657, 131313, 216116, 131314, 130991\\
+\midrule
+$(2,3)_3$ & $x^3+2x+1$ & 1, 3\\
+$(3,5)_3$ & $x^5+2x+1$ & 1, 3, 122\\
+$(4,7)_3$ & $x^7+2x^2+1$ & 1, 30, 104, 1231\\
+$(5,10)_3$ & $x^{10}+x^3+x+2$ & 1, 34, 108, 12328, 24636\\
+$(6,12)_3$ & $x^{12}+x^5+x+2$ & 1, 46414, 396415, 24381, 531319, 292206\\
+\bottomrule
+\end{tabular}
+\caption{Explicit witnesses. The maps $\psi$ are in the archive.}\label{tab:wit}
+\end{table}
+
+The witnesses with $m=2k$ and above were produced by the curve construction
+of~\cite{CCXY18}: take a curve of genus $g$ with $k$ rational points
+$P_1,\dots,P_k$, a divisor $D$ with $\dim L(D)=k$ on which evaluation at the
+$P_i$ is bijective, and a place $Q$ of degree $m$ with $L(2D-Q)=0$; then $\phi$
+is the inverse of evaluation followed by reduction at $Q$. With $\deg D=k+g-1$
+and a suitable $Q$ this allows $m=2k+g-1$. We used curves attaining $N_2(g)$
+for $g=1,2,3,4$ (for $g=3$ the plane quartic
+$X^3Y+X^3Z+X^2Y^2+XZ^3+Y^3Z+Y^2Z^2=0$, for $g=4$ a curve of bidegree $(3,3)$
+in $\mathbb{P}^1\times\mathbb{P}^1$) and the elliptic curve $y^2=x^3+2x+1$ over
+$\F_3$. No property of these curves is used in the proofs: the table entries
+are verified directly. The explicit $(6,13)_2$, $(7,16)_2$ and $(8,19)_2$
+embeddings may be of practical interest; for instance $(7,16)_2$ packs seven
+bit-multiplications into one multiplication in $\F_{2^{16}}$, whereas
+concatenating two RMFEs whose degrees multiply to $16$ gives at most
+$(4,16)_2$, since each factor has even degree and therefore rate at most
+$1/2$ by Proposition~\ref{prop:kneser}(a).
+
+\section{Nonexistence of $(6,12)_2$ and $(7,14)_2$}
+
+Let $m=2k$ and $q=2$. By Lemma~\ref{lem:crit} we must show that no
+$u_1,\dots,u_k\in\F_{2^{2k}}$ have squares independent modulo $W$; any solution
+has $\dim W\le k$. Each case was checked by two independent exhaustive searches (Methods A and B below).
+
+\subsection{Method A: enumeration of triples}
+
+Normalise $u_1=1$ and let $u_2$ run over representatives of the Frobenius orbits
+of $\F_{2^m}\setminus\{0,1\}$. For each ordered triple $(u_2,u_3,u_4)$, canonical
+under the remaining symmetries, the partial product space
+$W_4=\spn(u_iu_j:1\le i<j\le4)$ must satisfy $\dim W_4\le k$ and every further
+$u_j$ must satisfy $\dim(W_4+u_j\spn(1,u_2,u_3,u_4))\le k$. For $k=6$ this
+forces $u_5,u_6\in W_4$ in the generic case $\dim W_4=6$; for $k=7$ it forces
+each remaining $u_j$ into a union of nine explicit intersections
+$a^{-1}(W_4\cap ab^{-1}W_4)$. Degenerate triples are handled by an exact
+depth-first search. Every surviving tuple is tested with Lemma~\ref{lem:crit}.
+
+\begin{itemize}[itemsep=0pt]
+\item $(6,12)_2$: $963{,}247{,}339$ triples, no solution. Run three times: two
+independently written CPU programs (moduli \texttt{0x1053} and \texttt{0x1009})
+and a GPU program (\texttt{0x1053}).
+\item $(7,14)_2$: all $1180$ orbit representatives, $52{,}565{,}260{,}933$
+triples, no solution (GPU program, modulus \texttt{0x402b}).
+\end{itemize}
+
+\subsection{Method B: two chains}
+
+The second search was written independently of Method A and decomposes the
+problem differently. Let $D=k-2$.
+
+\begin{lemma}\label{lem:deg}
+Let $(k,m)\in\{(5,10),(6,12),(7,14)\}$. Any solution has indices $i\ne j$ such
+that $u_j/u_i$ has degree greater than $D$ over $\F_2$.
+\end{lemma}
+\begin{proof}
+For $m=14$ (resp.\ $10$) a degree at most $5$ (resp.\ $3$) means the ratio lies
+in $\F_4$; if all $u_j/u_1$ did, the $u_j$ would span at most $2$ dimensions.
+For $m=12$ a degree at most $4$ means the ratio lies in $\F_8$ or $\F_{16}$. Suppose every ratio has degree at most $4$. If
+$r\in\F_8\setminus\F_2$ and $r'\in\F_{16}\setminus\F_2$ were both of the form
+$u_j/u_1$, then $r'/r$ would be a ratio of two of the $u$'s lying in neither
+field, a contradiction. So all $u_j/u_1$ lie in one of the two fields and the
+$u_j$ span at most $4<6$ dimensions, which is impossible.
+\end{proof}
+
+So we may assume $u_1=1$ and $u_2=a$ with $\deg a>D$, $a$ minimal in its
+Frobenius orbit. Put $X=\spn(u_3,\dots,u_k)$, of dimension $D$. Then
+\begin{itemize}[itemsep=0pt]
+\item[(N1)] $\dim(\spn(1,a)+X)=k$;
+\item[(N2)] $W':=\spn(a)+X+aX\subseteq W$, so $\dim W'\le k$;
+\item[(N3)] $1$ and $a^2$ are independent modulo $W'$;
+\item[(N4)] $X$ has a basis $x_1,\dots,x_D$ such that $(1,a,x_1,\dots,x_D)$
+satisfies Lemma~\ref{lem:crit}.
+\end{itemize}
+Write $C_r=\spn(1,a,\dots,a^r)$.
+
+\begin{lemma}[Two chains]\label{lem:chain}
+Let $D\in\{3,4,5\}$, $\deg a>D$, and let $X$ be a $D$-dimensional $\F_2$-subspace
+with $\dim(X+aX)\le D+2$. Then $X=zC_s+yC_t$ for some $z,y$ and some
+$s\ge t\ge0$ with $s+t=D-2$.
+\end{lemma}
+\begin{proof}
+We give $D=5$; the other cases are the same argument, shorter. No nonzero
+subspace $Y\subseteq X$ has $aY=Y$, since it would be a vector space over
+$\F_2(a)$, of dimension a multiple of $\deg a>5$; and $\dim zC_r=r+1$ for
+$r<\deg a$. Let $Y_1=\{y\in X:ay\in X\}$, so $\dim Y_1=\dim(X\cap aX)\ge3$ and
+$\dim Y_1\ne5$. Let $Y_{i+1}=\{y\in Y_i:ay\in Y_i\}$. Since $Y_1,aY_1\subseteq X$
+we get $\dim Y_2\ge2\dim Y_1-5$. Moreover $Y_{i+1}\ne Y_i$ whenever $Y_i\ne0$, since $Y_{i+1}=Y_i$ means $aY_i=Y_i$.
+
+If $\dim Y_1=4$: $\dim Y_2=3$; as $Y_2,aY_2\subseteq Y_1$, $\dim Y_3\ge2$; as
+$Y_3,aY_3\subseteq Y_2$ and $Y_3\ne Y_2$, there is $z\ne0$ with $z,az\in Y_3$.
+Then $zC_4\subseteq X$, so $X=zC_3+\spn(a^4z)$.
+
+If $\dim Y_1=3$ and $\dim Y_2=2$: as $Y_2,aY_2\subseteq Y_1$ there is $z\ne0$
+with $z,az\in Y_2$, so $zC_3\subseteq X$ and $X=zC_3+\spn(y)$.
+
+If $\dim Y_1=3$ and $\dim Y_2=1$: $Y_2=\spn(z)$, $zC_2\subseteq X$ and
+$az\in Y_1$, so $Y_1=\spn(z,az,y)$. Since $Y_1\cap aY_1=aY_2$ has dimension
+$1$, $\dim(Y_1+aY_1)=5$, so $X=Y_1+aY_1=zC_2+yC_1$.
+\end{proof}
+
+By (N2), $\dim(X+aX)\le k=D+2$, so every solution has $X$ of this form.
+
+\begin{lemma}\label{lem:cand}
+Fix $a$, $z$, $(s,t)$ and let $W_0=\spn(a)+zC_{s+1}\subseteq W'$. If
+$k-\dim W_0<t+2$ there is a nonzero $f\in\F_2[T]$ of degree at most $t+1$ with
+$f(a)\,y\in W_0$.
+\end{lemma}
+\begin{proof}
+The $t+2$ elements $y,ay,\dots,a^{t+1}y$ lie in $W'$ and
+$\dim W'/W_0<t+2$, so they are dependent modulo $W_0$.
+\end{proof}
+
+Since $\deg a>t+1$, $f(a)\ne0$, so $y$ lies in the finite set
+$\bigcup_f f(a)^{-1}W_0$ of at most $(2^{t+2}-1)(2^{\dim W_0}-1)$ elements. In
+the rare case $k-\dim W_0\ge t+2$ (which needs $a\in zC_{s+1}$) all $y$ are
+enumerated.
+
+\emph{The search.} For every admissible $a$, every $(s,t)$, every $z\ne0$ with
+$1,a,zC_s$ independent and every $y$ allowed by Lemma~\ref{lem:cand}, test
+(N1)--(N3), then a necessary filter (a basis element $x$ of $X$ needs
+$\operatorname{rank}(xX \bmod W')\le k+1-\dim W'$, because the other $k-1$
+basis elements of $\spn(1,a)+X$ span a hyperplane $V$ with $xV\subseteq W$; the
+elements passing must span $X$), and finally decide (N4) exactly by enumerating
+bases of $X$ and applying Lemma~\ref{lem:crit}.
+
+\begin{itemize}[itemsep=0pt]
+\item $(6,12)_2$, modulus \texttt{0x1009}: $344$ classes of $a$,
+$286{,}437{,}792$ candidate subspaces, no solution.
+\item $(7,14)_2$, modulus \texttt{0x4053}: \StatReps\ classes of $a$,
+\StatCand\ candidate subspaces, of which \StatSq\ pass (N1)--(N3) and
+\StatF\ pass the filter; no solution.
+\end{itemize}
+
+\emph{Validation of the program.} (i) The implementation of
+Lemma~\ref{lem:crit} agrees with a direct $4^k$-pair check of the definition on
+every tuple for $(k,m)\in\{(2,2),(2,3),(3,4),(3,5),(4,7),(4,8)\}$.
+(ii) Lemma~\ref{lem:chain} is confirmed exhaustively in $\F_{2^7}$ for
+$D=3,4,5$. (iii) The candidate list of Lemma~\ref{lem:cand} equals brute force
+over all $y$ on random and degenerate $(a,z)$. (iv) At $(4,8)_2$ the whole
+pipeline returns exactly the same $497$ pairs $(a,X)$ as plain brute force over
+all $(1,a,b,c)$, and none at $(4,7)_2$. (v) At $(5,10)_2$ it finds witnesses,
+the filter does not change the solution set, and the solution set is closed
+under rescaling, relabelling and Frobenius. (vi) Applied to the
+$(7,16)_2$ witness in all $42$ normalisations, with the bound adjusted to
+$\dim W\le 9$, the filter accepts every basis element, as it must.
+
+\section{Verification status}\label{sec:status}
+
+\begin{itemize}[itemsep=2pt]
+\item \emph{Proved by hand:} Lemmas~\ref{lem:crit}--\ref{lem:cand},
+Proposition~\ref{prop:kneser}, Corollary~\ref{cor:2k}. The proof of
+Proposition~\ref{prop:kneser}(b) uses the linear Kneser theorem
+of~\cite{HLX02,BSZ18}.
+\item \emph{Witnesses:} every entry of Table~\ref{tab:wit} passes two
+independently written verifiers (Python and C++), and a third check written
+for this note.
+\item \emph{No $(6,12)_2$:} Method A (three runs, three programs, two moduli)
+and Method B.
+\item \emph{No $(7,14)_2$:} Method A (one GPU program, modulus \texttt{0x402b})
+and Method B (CPU program, modulus \texttt{0x4053}). These are the only two
+runs; they share no code and no case analysis.
+\end{itemize}
+
+No floating-point arithmetic is used anywhere. The nonexistence results depend
+on the correctness of the search programs and of the hardware they ran on; the
+archive contains the sources, the validation tests and the logs so that the
+searches can be repeated (Method B for $(7,14)_2$ takes about \StatTime\ on a
+laptop).
+
+\subsection*{How to verify}
+From the root of the archive, run \texttt{sh run\_all.sh} (needs \texttt{python3}, standard library only, and a C++20 compiler). It checks all witnesses with both verifiers, repeats both Method~A searches for $(6,12)_2$, runs the Method~B self-tests (which include the $(6,12)_2$ search) and the ternary and two-embedding searches, and ends with \texttt{ALL DONE}. Expected verdicts include \texttt{(6, 12)\_2: EXHAUSTIVELY IMPOSSIBLE!} in \texttt{logs/method\_a\_6\_12.log} and \texttt{SOLUTIONS=0} for $(6,12)_2$ in \texttt{logs/chain\_selftest.log}. On an Apple M5 Max (18 cores) this took $84$ seconds wall time. Running times and the particular witness each existence search finds first can differ between runs (the searches are multithreaded); the verdicts agreed with the archived logs.
+
+\texttt{sh run\_all.sh full} also repeats the exhaustive $(7,14)_2$ search with Method~B; expected output: \texttt{candidates=8060351400 \dots{} SOLUTIONS=0} and \texttt{VERDICT: EXHAUSTIVELY IMPOSSIBLE} (\texttt{logs/chain\_7\_14\_poly4053.out}), in about \StatTime. We did not repeat this step for this version. The Method~A $(7,14)_2$ run needs an NVIDIA GPU and is not part of the script.
+
+\section{What this paper does not show}
+
+\begin{itemize}[itemsep=2pt]
+\item $\mm{2}(7)$ and $\mm{2}(8)$ are not determined: whether a $(7,15)_2$-RMFE exists is open, and for $k=8$ we have only $16\le\mm{2}(8)\le19$.
+\item The formula $\mm{q}(k)=2k+g_q(k)-1$ is an observation on the ten determined cases of Table~\ref{tab:main}, not a theorem; we prove no general lower bound beyond Corollary~\ref{cor:2k}, and the conditional argument in the archive notes (Remark~2 of Section~\ref{sec:remarks}) is not claimed.
+\item The two nonexistence results are computer-assisted and depend on the correctness of the search programs and the hardware. ``No $(7,14)_2$'' rests on exactly two runs; the Method A run used an NVIDIA GPU and is not repeated by the archive's laptop script.
+\item The values $\mm{2}(k)$ for $k\le5$ follow from known constructions together with Corollary~\ref{cor:2k}; they are not new. Our literature search for the remaining values covered the works cited here and was not exhaustive.
+\item The results are for $q=2$ and $q=3$ and $k\le8$ only.
+\end{itemize}
+
+\section{Remarks and open problems}\label{sec:remarks}
+
+\begin{enumerate}[itemsep=2pt]
+\item Does a $(7,15)_2$-RMFE exist? Randomised search (about $2.7\times10^{10}$
+evaluations) found none, which proves nothing.
+\item For $k\ge8$ we know only $\mm{2}(k)\ge2k$. Whether rate $1/2$ is
+impossible over $\F_2$ for every $k\ge6$ is open. The archive contains a note
+that derives this, for $k\ge 6$, from the Castelnuovo--Fano classification of
+point sets imposing few conditions on quadrics, applied to the quadratic
+hull~\cite{R19} of the $3k$ points $e_1,\dots,e_k$ and the Frobenius orbit of
+$(u_1:\dots:u_k)$, \emph{under the additional hypothesis that these points are
+in linearly general position}, and relying on that classification in
+characteristic $2$, which we have not checked. We do not claim it as a
+theorem.
+\item The archive also contains notes and programs on the variant with two
+different embeddings ($\psi(\phi_1(x)\phi_2(y))=x*y$): $m\ge2k-1$ still holds,
+and exhaustive searches find no such $(4,7)_2$ or $(5,9)_2$. These are not part
+of Theorem~\ref{thm:main}.
+\item Question~\ref{q:curve}.
+\end{enumerate}
+
+\paragraph{Changes in v2.} We added the sections ``How to verify'' and ``What this paper does not show'', shortened the abstract, and reworded phrases that overstated a step. The results, witnesses, programs and logs are unchanged.
+
+\paragraph{Acknowledgement.} Search programs, verifiers and drafts were
+produced with substantial help from AI assistants, including Claude
+(Anthropic). The GPU run used Google Colab.
+
+\begin{thebibliography}{9}
+\bibitem{BSZ18} C. Bachoc, O. Serra, G. Z\'emor, Revisiting Kneser's theorem
+for field extensions, \emph{Combinatorica} 38 (2018), 759--777.
+\bibitem{BMN18} A. R. Block, H. K. Maji, H. H. Nguyen, Secure computation with
+constant communication overhead using multiplication embeddings,
+\emph{INDOCRYPT 2018}, LNCS 11356, Springer.
+\bibitem{CCXY18} I. Cascudo, R. Cramer, C. Xing, C. Yuan, Amortized complexity
+of information-theoretically secure MPC revisited, \emph{CRYPTO 2018}, LNCS
+10993, Springer.
+\bibitem{CG20} I. Cascudo, J. S. Gundersen, A secret-sharing based MPC protocol
+for Boolean circuits with good amortized complexity, \emph{TCC 2020}, LNCS
+12551, Springer.
+\bibitem{CL22} J. H. Cheon, K. Lee, Limits of polynomial packings for
+$\mathbb{Z}_{p^k}$ and $\mathbb{F}_{p^k}$, \emph{EUROCRYPT 2022}, LNCS 13275,
+Springer.
+\bibitem{EHLXY23} D. Escudero, C. Hong, H. Liu, C. Xing, C. Yuan, Degree-$D$
+reverse multiplication-friendly embeddings: constructions and applications,
+\emph{ASIACRYPT 2023}, LNCS 14438, Springer.
+\bibitem{GV00} G. van der Geer, M. van der Vlugt, Tables of curves with many
+points, \emph{Math. Comp.} 69 (2000), 797--810.
+\bibitem{HLX02} X.-D. Hou, K. H. Leung, Q. Xiang, A generalization of an
+addition theorem of Kneser, \emph{J. Number Theory} 97 (2002), 1--9.
+\bibitem{R19} H. Randriambololona, The quadratic hull of a code and the
+geometric view on multiplication algorithms, arXiv:1912.06627.
+\end{thebibliography}
+\end{document}

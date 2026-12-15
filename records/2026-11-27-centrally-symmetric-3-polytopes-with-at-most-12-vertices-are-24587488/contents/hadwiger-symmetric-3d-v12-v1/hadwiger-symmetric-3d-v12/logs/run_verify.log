@@ -1,0 +1,57 @@
+== hadwiger-symmetric-3d-v12: verification ==
+[1/8] No binary floating point in the two verifiers
+  PASS
+[2/8] Compile verifier V2 and the search program (C++20)
+  PASS
+[3/8] Self-tests of V1 (Python) and V2 (C++): controls and tamper tests
+[verify_x60_py V1] Self-tests (7 controls) + 5 adversarial tamper tests PASSED 100%.
+[verify_x60_cpp V2] Self-tests (7 controls) + 3 adversarial tamper tests PASSED 100%.
+[4/8] Finite case tables T1-T5, two enumerators (enum_v12_dual.py)
+[enum_v12_dual] 100% AGREEMENT between Enumerator Alpha (bitmasks) and Enumerator Beta (compositions):
+  - m=6 graphs (32,768 total): alpha<=3: 27626, nu<=2: 2803 -> iso=2313, split33=70, leaf1=420, unclassified=0
+  - Family IV-b (512 masks): proper=116, comb_hits=12, proper_hits=0
+  - Equator m=4 (|V|=8): proper=15, iso2=8, c_pm=6_by_2int=13, failures=[[0, 2, 4], [1, 3, 5]]
+  - Equator m=5 (|V|=10): proper=65, iso2=0, c_pm=6_by_2int=65, failures=[]
+  - Equator m=6 (|V|=12): proper=223, iso2=0, c_pm=6_by_2int=223, failures=[]
+  - Equator m=7 (|V|=14): proper=705, iso2=0, c_pm=6_by_2int=705, failures=[]
+  PASS: output equals data/v12_combinatorial_audit.json
+[5/8] Referee check: third recount of the tables and exact tests of the lemmas
+== Part A: independent recount of the finite case tables ==
+T1 graphs on 6 classes: {'alpha_le_3': 27626, 'alpha_le_3_no_pm': 2803, 'iso': 2313, 'split_noiso': 70, 'leaf_rest': 420, 'bad': 0}
+T2 family IV: proper complexes = 116, with alpha<=3, nu<=2, no isolated = 0
+T3 equator masks m=6: proper=223 second_isolated=0 two_interval_cover=223 failures=[]
+T4 equator masks m=5: proper=65 second_isolated=0 two_interval_cover=65 failures=[]
+T5 equator masks m=4: proper=15 second_isolated=8 two_interval_cover=13 failures=[[0, 2, 4], [1, 3, 5]]
+(not used in the proof) equator masks m=7: proper=705 two_interval_cover=705
+== Part B: geometric lemmas on explicit polytopes (exact rationals) ==
+random symmetric polytopes checked: 400
+apex-type polytopes (duals of drums) checked: 150 by m: {4: 57, 5: 57, 6: 36}
+benchmark bodies with <= 12 vertices checked: 57
+stats: {'bodies': 607, 'parallelepipeds': 25, 'pair_tests': 55176, 'via_matching': 544, 'via_isolated': 38, 'interval_tests': 4130, 'isolated_bodies': 179}
+REFEREE CHECK PASSED
+[6/8] Benchmark suite: V1 and V2 on data/x60_benchmark_suite.json
+[verify_x60_py V1] Verified 109 bodies (sym non-para=106, max_c=6, max_c_pm=6, c_pm>=8 exceptions=0).
+[verify_x60_cpp V2] Verified 109 bodies (sym non-para=106, max_c=6, max_c_pm=6, c_pm>=8 exceptions=0).
+bodies: 109; symmetric non-parallelepipeds: 106 (of these with <= 12 vertices: 56)
+vertex counts: [6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28]
+joint values: {'(c=4,c_pm=6)': 26, '(c=5,c_pm=6)': 8, '(c=6,c_pm=6)': 72}
+symmetric non-parallelepipeds with c_pm != 6 or c > 6: []
+CROSSCHECK PASS: V1 and V2 agree on all 109 bodies
+  PASS: outputs equal data/v1_verified_results.json and data/v2_verified_results.json
+[7/8] Deterministic search (evidence for the conjecture only; one program, exact integers)
+[search_x60_cpm] Evaluated 55341 valid symmetric non-parallelepipeds across |V| = 8..28 (exceptions c_pm>=8 or c>=7: 0).
+  (c=4, c_pm=6): 33928
+  (c=5, c_pm=6): 15571
+  (c=6, c_pm=6): 5842
+  PASS: output equals data/search_x60_results.json
+  bodies: 55341  exceptions: 0  joint (c,c_pm): {'(4,6)': 33928, '(5,6)': 15571, '(6,6)': 5842}
+[8/8] Lean 4 kernel check of the five case tables (lean/X60Lean.lean)
+ℹ [2/3] Built X60Lean (52s)
+info: X60Lean.lean:365:0: 'X60Lean.thm_m6_graph_dichotomy' does not depend on any axioms
+info: X60Lean.lean:366:0: 'X60Lean.thm_m6_family_iv_impossible' depends on axioms: [propext, Quot.sound]
+info: X60Lean.lean:367:0: 'X60Lean.thm_m6_family_i_ii_polar_cover' depends on axioms: [propext, Quot.sound]
+info: X60Lean.lean:368:0: 'X60Lean.thm_m5_all_proper_polar_cover' depends on axioms: [propext, Quot.sound]
+info: X60Lean.lean:369:0: 'X60Lean.thm_m4_cube_characterization' depends on axioms: [propext, Quot.sound]
+Build completed successfully (3 jobs).
+  PASS: lake build succeeded; 5 theorems, axioms listed above
+== ALL CHECKS PASSED ==

@@ -1,0 +1,46 @@
+$ bash ./reproduce.sh
+(7.19)-(7.21): 348 determinants compared with the printed products, 0 mismatches
+mutation test (sign exponent shifted by one): 42 of 42 comparisons fail
+Lemma 1: 324 cases, 0 mismatches
+Lemma 2 (0 <= a <= x+1, x <= 20): 250 cases, 0 mismatches
+for information, below the range (1 <= n < x <= 12): the printed formula fails at 187 of 198 cases
+All comparisons in the stated ranges agree; the mutated formula is rejected in every case.
+a = 0: exact agreement at n = x for 1 <= x <= 60; three-step quotient simplifies to 1
+a = 1: exact agreement at n = x for 1 <= x <= 60; three-step quotient simplifies to 1
+a = 2: exact agreement at n = x for 1 <= x <= 60; three-step quotient simplifies to 1
+mutation test (2^(3N+6) replaced by 2^(3N+5)):
+a = 0: exact agreement at n = x for 1 <= x <= 6; three-step quotient simplifies to 1/2
+a = 1: exact agreement at n = x for 1 <= x <= 6; three-step quotient simplifies to 1/2
+a = 2: exact agreement at n = x for 1 <= x <= 6; three-step quotient simplifies to 1/2
+Diagonal product: base values and three-step identity verified; the mutated identity is rejected.
+Residue 0: exact three-step quotient and three base values agree.
+Residue 1: exact three-step quotient and three base values agree.
+Residue 2: exact three-step quotient and three base values agree.
+x=1: finite-window checks pass for all three residues
+x=2: finite-window checks pass for all three residues
+x=3: finite-window checks pass for all three residues
+x=4: finite-window checks pass for all three residues
+x=5: finite-window checks pass for all three residues
+x=6: finite-window checks pass for all three residues
+x=7: finite-window checks pass for all three residues
+x=8: finite-window checks pass for all three residues
+x=9: finite-window checks pass for all three residues
+x=10: finite-window checks pass for all three residues
+x=11: finite-window checks pass for all three residues
+x=12: finite-window checks pass for all three residues
+x=13: finite-window checks pass for all three residues
+x=14: finite-window checks pass for all three residues
+x=15: finite-window checks pass for all three residues
+x=16: finite-window checks pass for all three residues
+x=17: finite-window checks pass for all three residues
+x=18: finite-window checks pass for all three residues
+x=19: finite-window checks pass for all three residues
+x=20: finite-window checks pass for all three residues
+x=21: finite-window checks pass for all three residues
+x=22: finite-window checks pass for all three residues
+x=23: finite-window checks pass for all three residues
+x=24: finite-window checks pass for all three residues
+=== ALL REPRODUCE CHECKS COMPLETED WITHOUT A FAILED ASSERTION ===
+real 44.35
+user 44.10
+sys 0.17

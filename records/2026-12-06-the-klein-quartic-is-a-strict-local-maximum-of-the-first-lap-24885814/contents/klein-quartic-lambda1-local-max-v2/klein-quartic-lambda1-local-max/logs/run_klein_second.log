@@ -1,0 +1,129 @@
+clean copy replay; host: Apple M5 Max (18 cores); start 2026-12-06T04:29:28Z; interpreter: python3 -I (3.9.6 venv with sympy, mpmath; no NumPy)
+python 3.9.6 sympy 1.14.0 mpmath 1.3.0
+Apple clang version 21.0.0 (clang-2100.4.1.1)
+=== 1. Build certify_klein_core.c (clang -O3 -std=c99 -Wall -Wextra -Werror, no -lm) ===
+=== 2. Static checks: no float/double/math.h/fenv.h in the C source, no libm symbols in the binary ===
+source scan: 0 matches
+symbol scan: 0 matches
+=== 2b. Representation stability certificate (exact representation within 1e-13 of the closed-form generators) ===
+=== Representation stability certificate (Klein quartic, PGL_2(F_7)) ===
+  [rep 8+    ] d= 8 |G|=336 L=16 eta<=7.40e-32 delta_e<=1.12e-29 gamma<=1.18e-30 delta<=1.79e-28 B<=2.52e-27 eps_D<=4.81e-31 closed-form<=3.60e-15 => ||sigma'-A||<=3.60e-15 <= omega=1e-13
+  [rep 7+    ] d= 7 |G|=336 L=16 eta<=5.93e-32 delta_e<=8.84e-30 gamma<=9.49e-31 delta<=1.42e-28 B<=1.98e-27 eps_D<=4.21e-31 closed-form<=1.97e-15 => ||sigma'-A||<=1.97e-15 <= omega=1e-13
+  [rep 6+    ] d= 6 |G|=336 L=16 eta<=4.62e-32 delta_e<=4.12e-30 gamma<=7.40e-31 delta<=6.59e-29 B<=9.25e-28 eps_D<=3.24e-31 closed-form<=1.47e-15 => ||sigma'-A||<=1.47e-15 <= omega=1e-13
+  [sign character 6- (orientation): (-1, -1, -1)] well defined on all 336 elements (exact)
+REPRESENTATION STABILITY CERTIFIED: every base generator interval widened by omega = 1e-13 encloses an exact orthogonal representation (0.6s)
+=== 3. Author verifier: Theorems 1-5, mpmath.iv cross-check of the C integrals, 9 mutation tests ===
+=== THEOREM 1: Exact Hurwitz Order, Systole, PGL_2(F_7) Reps & Identities (SymPy + mpmath.iv) ===
+  [1A] Exact Hurwitz order O_H, Sylvester PD at sigma_2/3, O_H/p_7 ~= M_2(F_7), 693-pt lattice systole = 2*acosh((eta^2+3eta+2)/2) (attained by [S,T]^4): PASSED
+  [1B] Exact 9x9 PGL_2(F_7) character table & Sym^2(8+) = 1+ + 6+ + 6- + 7+ + 2*8+: PASSED
+  [1C] Exact closed-form reps (8+,7+,6+,6-), 1008-edge PGL_2(F_7) homomorphism (rho(Gamma_3)=I), character match & G-invariant W+/W- (||W+||_F=0.14937, ||W-||_F=0.16961): PASSED
+  [1D] Exact Bochner gap L_2 L_2^* - L_1^* L_1 = 1/2 & 2-monomial radial Laplacian residual: PASSED (19.26s)
+
+[Cross-Check] Independent Python mpmath.iv Jet2 check matched C99 6/6 integrals + Q2_rho2_max (overlap on the 36x36 grid, agreement of the endpoints to 0.001 of the interval width on the same 6x6 grid) (29.75s)!
+
+=== THEOREM 2: Quasimodes & Zero-Enumeration Heat-Kernel Completeness (C99 i128 + mpmath.iv) ===
+  [7-gon 1-Ring Isolation] R_out <= 0.7865165 < r_inj >= 1.967973, 2*R_out <= 1.573033 < min(d_v1+a=1.732203, d_m24+a=1.725668), c_cov+3/20 <= 0.7706717 < R_out
+  [C99 Integer-Only Core (14.32s): N_pou=80, L_+=12053 boxes, N_quad=36x36]
+    max tau(T,0) <= 0.09129812 < 0.1, min tau(T,other) >= 0.1786578 > 0.14
+    ||grad chi1||+||grad chi2|| <= 22.497, ||Delta chi1||+||Delta chi2|| <= 829.904
+    rep8p: ||D||_inf <= 1.0537e-8, ||grad D||_inf <= 9.2259e-7
+    rep7p: ||D||_inf <= 9.8562e-9, ||grad D||_inf <= 9.2182e-7
+    Q_+:   ||mu_ov||_inf <= 3.7253e-9
+  [Quasimodes] eps1 <= 0.00050904, eps2 <= 0.0017285
+  [Heat Trace t=0.45] tr <= 3.8734415, known(1+8+7) >= 3.7520464, lam_other > 4.68601 >> lam1!
+  [THEOREM 2 PASSED] Exact m1 = 8 (8+), lam1 in [2.67742387, 2.67844194], lam2(7+) in [6.62078445, 6.62424154], lam_next >= 4.686011, Delta0_phi <= 0.00035871, Delta1_phi <= 0.00056066
+
+=== THEOREM 3: Certified L^infty(X_3; C^6) Holomorphic Quadratic Differentials Q_+ (6+) & Q_- (6-) ===
+  ||L_2 q_hat||_{K^1(C^6)} <= 2.1007e-7, ||q_hat - q^+||_{K^2(C^6)} <= 2.9709e-7
+  [THEOREM 3 PASSED] ||mu_exact - mu_poly||_{L^inf(X_3\d; C^6)} <= 0.00037119, ||mu_exact||_{L^inf(X_3; C^6)} <= 0.490753
+
+=== THEOREM 4: Certified Full 12D First-Order Conical Splitting (c_+^AB != 0 AND c_-^AB != 0) ===
+  E_entry <= 0.0037883
+  |c_+^AB| (Q_+ ~= 6+) in [0.856204336, 0.88226065] > 0.80 > 0!
+  |c_-^AB| (Q_- ~= 6-) in [1.95774703, 1.98234612] > 1.90 > 0!
+  [THEOREM 4 PASSED] Conical linear drop slope: lambda_min(M(v,w)) <= -0.11441512 * ||(v,w)|| < 0!
+
+==========================================================================
+THEOREM 5 (MAIN THEOREM — ALL ASSERTIONS PASSED in 63.57s):
+  The Klein quartic X_3 is a STRICT FIRST-ORDER CONICAL LOCAL MAXIMUM of lambda_1 in 12D T_3!
+  * Exact multiplicity m_1(X_3) = 8 (E_{lambda_1} ~= 8+)
+  * lambda_1(X_3) in [2.67742387, 2.67844194], lambda_next >= 4.686011
+  * 6+ first-order splitting: |c_+^AB| in [0.856204336, 0.88226065] > 0
+  * 6- first-order splitting: |c_-^AB| in [1.95774703, 1.98234612] > 0
+  * Strict 12D linear cone:   lambda_1(X(v,w)) <= lambda_1(X_3) - 0.1144151*||(v,w)|| + O(||(v,w)||^2)
+==========================================================================
+
+=== RUNNING 9 ADVERSARIAL MUTATION TESTS (EACH HITTING ITS TARGET THEOREM) ===
+  [PASS] corrupt_D7_mode    (Injected non-D7 mode m=1 in rep8p.cos0) -> CAUGHT: D7 congruence failed: rep8p.cos0 (0,1,1)
+  [PASS] corrupt_lam1       (Corrupted lambda_1 = 2.69) -> CAUGHT: rep8p quasimode residual too large: 1.45182
+  [PASS] corrupt_lam2       (Corrupted lambda_2 = 6.64) -> CAUGHT: rep7p quasimode residual too large: 1.87122
+  [PASS] corrupt_8p_coeff   (Corrupted rep8p polynomial coefficient) -> CAUGHT: rep8p quasimode residual too large: 6.43696
+  [PASS] corrupt_Q_coeff    (Corrupted Q_+ leading coeff (+0.0008)) -> CAUGHT: Holomorphic Q_+ L^inf error too large: 0.565419
+  [PASS] weaken_systole     (Weakened systole r_inj = 1.35) -> CAUGHT: Heat trace failed to isolate lam1: -1.11967 <= 2.67844 + 1.5
+  [PASS] zero_cp            (Zeroed 6+ splitting integral) -> CAUGHT: THEOREM 4 FAILED (Q_+): |c_+^AB| in [0.0, 0.0140666] not > 0.80!
+  [PASS] zero_cm            (Zeroed 6- splitting integral) -> CAUGHT: THEOREM 4 FAILED (Q_-): |c_-^AB| in [0.0, 0.0131701] not > 1.90!
+  [PASS] mixed_term_removed (C certifier without the mixed-term enclosure) -> CAUGHT: mixed-term cross-check failed on tot_0: C99 (same grid)=[0.2439415865784434478413800206908490508795, 0.2462180375223148864893829568245564587414] vs py=[0.2430028118142847465301916711061284205329, 0.247156631343611489700854747069297410299]
+ALL 9/9 TARGETED MUTATION TESTS PASSED!
+author verifier wall time: 149 s
+=== 4. Independent checks (written separately from the author code) ===
+=== CLEAN-ROOM KLEIN QUARTIC ALGEBRA, GEOMETRY & HEAT-KERNEL CHECK ===
+
+[1] Concrete SU(1,1) derivation of Hurwitz order O_H, mod-p_7 iso & exact systole...
+  Concrete SU(1,1) structure relations & [S,T]^4 trace verified to <1e-43 (t_sys = 7.29589694323977)
+  Inclusive <= 693-pt lattice scan: ONLY hits are +-2 and +-(2,3,1)! r_inj = [[1.9679731244151644119568541557531603945981793, 1.9679731244151644119568541557531603945981793], [1.96797312441516441195685415575316039459831705, 1.96797312441516441195685415575316039459831705]]
+
+[2] Direct 50-digit vertex geometry of central 7-gon P_0 & adjacent 7-gon P_0'...
+  d_v1+a = 1.7322029, d_M24_lo+a = 1.7256677 (exact 1.9943496) > 2*R_out = 1.573033
+  arg(v2) = 0.22439948 < pi/7 = 0.44879895; c_cov+0.15 = 0.77067174 < R_out = 0.78651651
+
+[3] Independent 40-digit heat-kernel trace at t = 9/20 (N_I=6000 on [0,12], N_B=600 on [3*rp, 20])...
+  Clean-room heat trace: tr <= [3.87020674608409897721313100093222383182268579, 3.87020674608409897721313100093222383182268579], known >= [3.75204644734972561211615049858001449789218674, 3.75204644734972561211615049858001449789218674], lam_other > [4.74602913898460104592648462163105730990180205, 4.74602913898460104592648462163105730990180205]
+
+[4] Exact SymPy check of Dirichlet energy E_t(phi) (checks the energy formula used in the paper) & worst-case 8x8 traceless cone...
+  Checked: an earlier draft formula omitted 1/(1 - t^2|mu|^2) factor! Error at O(t^2) is +t**2*(mi**2 + mr**2)*(px**2 + py**2) (O(t) term unaffected).
+  Worst-case traceless cone factor d(d-1) = 56 for d=8 verified!
+
+[5] Independent PGL_2(F_7) conjugacy classes, character table & Frobenius-Schur indicators...
+  All 9 irreps of PGL_2(F_7) have Frobenius-Schur indicator +1 (absolutely real irreducible)!
+
+ALL CLEAN-ROOM ALGEBRA, GEOMETRY & HEAT-KERNEL CHECKS PASSED!
+independent check A wall time: 1 s
+=== CLEAN-ROOM KLEIN QUARTIC 45-DIGIT QUADRATURE, EQUIVARIANCE & OVERLAP CHECK ===
+[1] 336-element Cayley reps, Schur tr(Wa Wb)=(||W||^2/6)delta_ab, and 1D uniqueness of W+/W- verified to <1e-38!
+    ||W+||_F = 0.1493712242, ||W-||_F = 0.1696065583
+[2] Pointwise D_7 equivariance of rep8p, rep7p & Q_+ under r_1 and r_2 verified to <1e-42!
+    Pointwise r_1, r_2 (<1e-40) and r_3 (<1e-12) invariance of I_+ and I_- densities verified!
+
+[3] Running 20x20 Gauss-Legendre 45-digit quadrature on T_{2,3,7}...
+  Area(T) = pi/42 verified to 1.131e-42
+  Rayleigh quotient 8+ = 2.6779329066479 (cert lam1 = 2.6779329066479)
+  GL |c_+^AB| = 0.869231703102, |c_-^AB| = 1.97004503743
+  GL Q2_rho2_max = 2.482873349e-6, mu0_norm_inf = 0.4903207133
+
+[4] Spot-checking 108 interior points on half-lens L_+ vs C99 Jet3 bounds...
+  Checked 97 interior L_+ points: ALL strictly below C99 Jet3 bounds!
+    rep8p: ||D||=4.581e-14 <= 1.05e-8, ||grad D||=2.044e-12 <= 9.23e-7
+    rep7p: ||D||=9.462e-14 <= 9.86e-9, ||grad D||=4.695e-12 <= 9.22e-7
+    Q_+:   ||mu_ov||=3.52e-15 <= 3.73e-9
+
+[5] Computing exact corrected 6-vector L^infty bound (independent 6-vector computation)...
+  Corrected 6-vector ||mu - mu_poly||_{L^inf(X_3\partial; C^6)} <= 0.0003711859 (vs single-component 0.00016387)
+  Corrected ||mu_a||_{L^inf(X_3)} <= 0.4906919 (vs single-component 0.490541)
+  With corrected Delta_mu_6D: E_entry <= 0.00378793, |c_+^AB| >= 0.85643619, |c_-^AB| >= 1.958065, slope <= -0.1144461
+
+[6] Direct C99 binary tamper check (bad D_7 mode -> exit 99)...
+  C99 binary directly rejected bad D_7 mode (exit 99): FATAL ERROR: D7 congruence failed: rep8p.cos0
+
+ALL CLEAN-ROOM 45-DIGIT QUADRATURE, EQUIVARIANCE & OVERLAP CHECKS PASSED!
+independent check B wall time: 13 s
+=== 5. SHA-256 of the checked files ===
+3fdf7f5a8e3066689d5409a39bec249e2d43a32af03a39d2987bfcb2d45c7357  data/klein_certificates.json
+8cdd9b7c48782b90f9c835924185f4e0c71cc0d3957de49eb26ef411f68bd61e  verify/certify_klein_core.c
+3ddb89c267c4e114311fbefbfc79e6778f7e73811d5b63735afcc83a1eee160a  verify/verify_klein_local_max.py
+7ba8dacc80a46fd977ba4c46085502abbe8192c7440beb08574d758881ad35c9  verify/certify_reps_klein.py
+a42137896795086453baee43f2b3b4eb71d8b666055d65797ca631d944b1a231  verify/rep_stability_klein.py
+779ca4fc478362c156a2d7e92cdd7d0cc4af3098e23138acda4632580626e22f  verify/cleanroom/cleanroom_verify_klein_algebra_and_geometry.py
+dbc947f08114eb259b26e845677b8da14b7a527c6f3137cb1e65160329c4966f  verify/cleanroom/cleanroom_verify_klein_intervals.py
+d0fcaff4a5c68fc4a9d597296a0488464c71fbaf0a2769102411d4e4cdc90500  verify/run_klein.sh
+run_klein.sh: all steps exited 0
+EXIT=0 WALL=166s

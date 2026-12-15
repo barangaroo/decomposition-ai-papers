@@ -1,0 +1,29 @@
+# cd ../verify && python3 stress.py  (fresh unzip, 2026-12-13T20:30Z, arm64)
+[S1] Independent from-scratch matrix construction of SU_3(3) (6048 matrices over F_9)...
+  S1 OK (all 14 irreps orthonormal, 28a+28b & 32a+32b universal, all C-irreps fail).
+[S2] Independent from-scratch matrix verification of GL_2(4), A_2, dual action, 7/7 Lemma 8(2) decompositions, w_0, Phi_t, GU_3(2), and k=1 E_1*E_1 ~= E_alpha / W_alpha^(2)...
+  S2 OK (180 GL_2(4), 60 SL_2(4), 16 A_2, 15360 dual triples, 7/7 exact A_4/S_3 decomp, Phi_t, 648 GU_3(2), 8 E_1, 256 U_2, equivariant Phi, 72-elem rho_1, 288-elem rho_alpha).
+[S3] Finite-field & Singer-torus checks (odd m in [3,25], Case 2 T_k incl. composite k=9,15)...
+  S3 OK (all gcds, oddness, subfield bounds, Z-eigenvalue avoidance, norm sums exact).
+[B1-B5] Boundary & negative tests (real HC, exhaustive HC-degree & 62-char d-param scan, J3 chi_9, 64 Singer chars & 776 Singer-Weil pairings, tau*bar >= St^2)...
+  B1-B5 OK (exhaustive HC-degree & 62-char d-param scan OK, 64/64 Singer chars & 776/776 Singer-Weil pairings verified, tau*bar >= St^2 on all 7 exceptional tables).
+[M1-M13] Running 13 adversarial mutation tests + python -O refusal...
+  [MUTATION OK] M1 corrupted CTblLib SHA-256: caught AssertionError: SHA-256 mismatch for ctounit2.tbl: got 4a443d293b05d123c4e7d3e44fa12c65ab3e046793b7dd0bf6e
+  [MUTATION OK] M2 corrupted class size: caught AssertionError: U3(3): class sizes sum != order
+  [MUTATION OK] M3 corrupted character entry: caught AssertionError: U3(3): row orth fail (1,2): 63 != 0
+  [MUTATION OK] M4 real HC witness U3(4) chi_14: caught AssertionError: U3(4) real chi_14: missed irrep chi_2 (deg 12)
+  [MUTATION OK] M5 bad-residue non-real HC U3(7) chi_27: caught AssertionError: U3(7) bad-res chi_27: missed irrep chi_2 (deg 42)
+  [MUTATION OK] M6 U3(3) Steinberg complex universality: caught AssertionError: U3(3) St chi_10: missed irrep chi_2 (deg 6)
+  [MUTATION OK] M7 J3 chi_9 (deg 816) even mult in rat^2: caught AssertionError: J3: <chi_6^2, chi_9> = 2 is even
+  [MUTATION OK] M8 M11 even-deg chi_8 in odd-deg checker: caught AssertionError: M11: expected odd degree for chi_8, got 44
+  [MUTATION OK] M9 J1 non-rational chi_2 in rational checker: caught AssertionError: J1: chi_2 is not rational-valued
+  [MUTATION OK] M10 2F4(2)' even-mult helper chi_8: caught AssertionError: 2F4(2)': <chi_8^2, chi_18> = 6 is even
+  [MUTATION OK] M11 Route B multiplicity mismatch: caught AssertionError: M11 mut Route B mismatch at chi_1: 1 != 2
+  [MUTATION OK] M12 swapped row 1 (trivial char not chars[0]): caught AssertionError: U3(3): row 1 (chars[0]) is not the trivial character 1_G
+  [MUTATION OK] M13 python -O verify.py: refused with rc=1
+  [MUTATION OK] M13 python -O stress.py: refused with rc=1
+all stress checks completed: 64 Singer chars, 776 Singer-Weil pairings, 13 mutations rejected, 0 failures
+Elapsed: 6.04 s
+real 6.09
+user 6.00
+sys 0.05

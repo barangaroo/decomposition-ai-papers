@@ -1,0 +1,127 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\sph}{\mathbb S}
+\title{Exponential rate for spherical polars\\and constant-width illumination}
+\author{Aditya Reddy Pullagurla\\ \small Independent Researcher}
+\date{2 December 2026 (internal proof draft, v1)}
+\begin{document}\maketitle
+\begin{abstract}
+For sets on the unit sphere of chord diameter at most $1+10^{-9}$ we bound the measure of directions making an acute angle with every point. The inverse exponential rate is at most $(19270714761/9170560000)^{1/4}<1.204$. An analytic calculation with a single outer shell gives $1.20893$. Keeping the latitude of a maximizing point sharpens this through a rigorous interval certificate. This implies the same upper rate for the illumination number of Euclidean constant-width bodies and for the Borsuk partition number, and the lower rate $C_*^{-1}/\sin(\pi/3)=0.95905580\ldots$ for spherical bodies of constant width $2\pi/3$. The gnomonic projection, antipodal outer-shell pairing and one-coordinate lift are taken from an October 2026 note \cite{first}, whose uniform polar base is $1.2230466619\ldots$; the new parts are the estimate of the projection event by conic intrinsic volumes, the integration over the extra lifted coordinate, and the latitude-dependent pairing threshold. All statements are asymptotic, with constants $c$ and $n_0$ that are not made explicit. This is an internal proof draft; it has not been externally reviewed. It is not a Borsuk record: an unverified note claims the stronger base $1.166373\ldots$ for $b(n)$ \cite{second}.
+\end{abstract}
+\section{Estimates and comparisons}
+Give $\sph^{n-1}$ its uniform probability measure $\sigma$. For nonempty compact $F\subset\sph^{n-1}$ let $F^+=\{y:\langle y,f\rangle>0\text{ for all }f\in F\}$. Let $I_{\rm cw}(n)$ be the supremum of the illumination numbers of convex bodies of constant width in $\R^n$. A light is a direction pointing strictly inside the body from a boundary point. Let $b(n)$ be the least number of parts of strictly smaller diameter that suffice for every bounded set of positive diameter in $\R^n$.
+\begin{theorem}\label{th:main}
+There are absolute constants $c>0$ and $n_0$ such that for all $n\ge n_0$ and every such $F$ of chord diameter at most $1+10^{-8}$,
+\[
+ \sigma(F^+)\ge c\,n^{-5/2} C^{-n},\qquad
+ C=\left(\frac{196756729}{92115136}\right)^{1/4}=1.2089258083\ldots .
+\]
+In particular $\limsup b(n)^{1/n}\le\limsup I_{\rm cw}(n)^{1/n}\le C$.
+\end{theorem}
+Schramm's illumination bound and the Borsuk bound of Bourgain and Lindenstrauss have base $\sqrt{3/2}$ \cite{schramm,tolm}. An October 2026 note gives a uniform polar estimate with inverse base $1.22304666\ldots$ and the corresponding Borsuk bound. The curator, Andriy Prymak, reports checking the complete argument \cite{first}. We use its central projection, antipodal outer-shell argument and affine lift. Theorem~\ref{th:latitude} below gives the stronger base $1.2039972407\ldots$. The estimate from the conic projection distribution and the integration over the extra coordinate below give a different probability argument.
+A separate note states a stronger bound $1.166373221598\ldots$ for $b(n)$, using vertex-dependent translations; the curator labels its proof unverified \cite{second}. Its theorem concerns partitions and does not state a uniform polar estimate. We make no overall Borsuk priority claim.
+\section{The outer shell}
+Set $t=1+10^{-8}$ and $m=1-t^2/2$. Every pair of elements of $F$ has scalar product at least $m$. The point of $\operatorname{conv}F$ closest to the origin can be written $hu$ with $u$ unit and $h\ge\sqrt m$, since every convex combination has squared norm at least $m$. The variational inequality for this closest point gives $\langle u,f\rangle\ge h$. Write $f=(u+v)/\sqrt{1+A}$, where $v\perp u$ and $A=|v|^2$. Write $V$ for the compact set of these vectors. For $v,v'\in V$ with squared lengths $A,B$,
+\[
+ 0\le A,B\le M=1/m-1,\qquad
+ 1+\langle v,v'\rangle\ge m\sqrt{(1+A)(1+B)}.                 \tag{1}
+\]
+Use the following rational parameters, with finite decimals denoting exact numbers:
+\[
+ a=.531,\qquad \tau=.4027,\qquad q=.3596,\qquad
+ s(a)=.527,\quad s(1)=.2376.
+\]
+Interpolate $s(A)$ affinely, continuing to $M$. The shell $E$ consists of the $v\in V$ with $A\ge a$. For a set $D$ let $h_D(\theta)=\sup_{v\in D}\langle v,\theta\rangle$, with empty supremum $-\infty$.
+
+We verify the pairing argument of \cite[\S3.3]{first} at these parameters. Put $T=\sqrt{\tau}$. If $\langle v,\theta\rangle>T$ and $\langle v',-\theta\rangle>T$ then $A,B>\tau$ and
+\[
+ 1+\langle v,v'\rangle\le 1-\tau+\sqrt{(A-\tau)(B-\tau)}.
+\]
+Cauchy--Schwarz on the vectors $((1-\tau)/\sqrt{1+\tau},\sqrt{A-\tau})$ and $(\sqrt{1+\tau},\sqrt{B-\tau})$ bounds the squared normalized right side by
+\[
+ \frac{(1-\tau)^2/(1+\tau)+A-\tau}{1+A}.
+\]
+This expression increases with $A$ and is strictly below $m^2$ at $A=a$. Equation (1) implies that both opposing maximizers must lie in $E$. Hence for every $H\ge T$ the set $\{h_E\le H\}$ lies in the union of $\{h_V\le H\}$ and its negative.
+
+The lifted vectors $(v,s(A))$, for $v\in E$, generate a closed convex cone $K$ (take the closure of the conical hull) in $u^\perp\times\R\simeq\R^n$. For an empty shell take $K=\{0\}$. Equation (1) bounds the inner product of generators from below by
+\[
+  m\sqrt{(1+A)(1+B)}+s(A)s(B)-1 .
+\]
+This is separately concave in $A,B$, hence bounded below by its smallest value on $\{a,M\}^2$. All four corner values are strictly positive. Also, on $[a,M]$,
+\[
+ 0<s(A)<1,\qquad qA+(q+\tau)s(A)^2<\tau .                  \tag{2}
+\]
+The last left side is convex, so only the endpoints have to be tested. For reproducibility the tests are just rational arithmetic: check the displayed mixed-direction fraction at $a$, check $(1-s(A)s(B))^2<m^2(1+A)(1+B)$ at the corners, and check (2) at the endpoints. The right sides to be squared are positive. Two local scripts reproduce these checks. In particular, $K$ is acute: every two points in it have nonnegative inner product.
+\section{Conic probability and the auxiliary coordinate}
+For uniform $\omega\in\sph^{n-1}$ in the auxiliary space, let $\mathcal E=\{|\Pi_K\omega|^2\le q\}$, where $\Pi_K$ is Euclidean nearest-point projection. Put $D_q=[4q(1-q)]^{1/4}$. Uniformly in $K$,
+\[
+ \Prob(\mathcal E)\ge c_1 n^{-3/2}D_q^n .                  \tag{3}
+\]
+Here is the argument. The master Steiner formula \cite[Corollary 3.2]{steiner} expresses the squared lengths of the Gaussian projections onto $K$ and its negative polar as a mixture of pairs of independent chi-squared variables, with degrees $J,n-J$. Dividing the first by their sum gives the spherical beta mixture, with the degenerate endpoints allowed. Its mixing variable has mean equal to the statistical dimension of $K$. Acuteness gives $K\subseteq-K^\circ$. Monotonicity of statistical dimension, its invariance under reflection, and the polar sum identity yield $\E J\le n/2$.
+
+Therefore $\Prob(J\le\lfloor n/2\rfloor)\ge1/(n+1)$. The beta variables increase stochastically with $J$, as seen by summing the first $J$ squared coordinates of one uniform sphere point. For $j=\lfloor n/2\rfloor$, integrate the density of $\operatorname{Beta}(j/2,(n-j)/2)$ over $[q-1/n,q]$. By Stirling's formula the inverse beta normalizer is of order $\sqrt n\,2^{n/2}$, while the density's two power exponents are $n/4+O(1)$. Moving its endpoint inward by $1/n$ costs a bounded factor. This gives $c_2 n^{-1/2}D_q^n$ before the mixing weight, proving (3).
+
+Write $\omega=(\sqrt{1-z^2}\,\theta,z)$. The conditional distribution of $\theta$ given $z$ is uniform on the transverse sphere. On $\mathcal E$, every generator obeys
+\[
+ \langle v,\theta\rangle \le
+ \frac{\sqrt{q(A+s(A)^2)}+|z|s(A)}{\sqrt{1-z^2}},
+\]
+by the support characterization of projection onto a closed cone. Let $H(z)$ be the larger of $T$ and the maximum of the right side over $a\le A\le M$. By the pairing proved above,
+\[
+ \Prob(\mathcal E\mid z)\le2\Prob_\theta\{h_V(\theta)\le H(z)\}.
+\]
+For $H\ge0$ let $P_n(H)$ be the axial cap probability $\Prob\{\alpha>H/\sqrt{1+H^2}\}$ for a uniform point of the original sphere. Using a new point $\alpha u-\sqrt{1-\alpha^2}\,\theta$, with independent $\alpha$ and $\theta$, gives
+\[
+ \Prob(\mathcal E\mid z)\le 2\,\sigma(F^+)/P_n(H(z)).       \tag{4}
+\]
+Strict inequality at the axial threshold puts the sampled point in the open polar.
+
+The quantity controlling the integral in (4) is bounded uniformly:
+\[
+ (1-z^2)(1+H(z)^2)\le1+\tau .                              \tag{5}
+\]
+For the branch $H=T$ this follows directly. For a shell point put $s=s(A)$ and $U=\sqrt{q(A+s^2)}$. Completing the square bounds
+\[
+ 1-z^2+(U+|z|s)^2\le 1+\frac{U^2}{1-s^2}<1+\tau
+\]
+by (2). This proves (5) even after maximization over $A$.
+
+Integrate (4) on $|z|\le1/2$. Here $H(z)$ ranges over a fixed bounded interval. Uniformly on that interval, integrating the axial density over a segment of length $1/n$ just above the cap threshold gives $P_n(H)\ge c_3 n^{-1/2}(1+H^2)^{-n/2}$. The density of $z$ on the strip is at most $c_4\sqrt n(1-z^2)^{n/2}$. Equation (5) bounds the integral by $c_5 n\,\sigma(F^+)(1+\tau)^{n/2}$. Outside the strip, the probability is at most a polynomial times $(3/4)^{n/2}$. This is exponentially smaller than (3), since $(3/4)^2<4q(1-q)$. Rearranging proves the uniform polar bound with
+\[
+ C^4=(1+\tau)^2/[4q(1-q)]=196756729/92115136 .
+\]
+\input{latitude-bound}
+\section{Illumination, partitions and spherical volume}
+Normalize a convex body $W$ to constant width one. Its diameter is one. At every boundary point $x$ with outward unit normal $v$, the opposite support point is $x-v$: the supporting planes are a unit apart and the diameter is one. Cover $\partial W$ with closed patches of diameter $\varepsilon=10^{-9}$. A maximal $\varepsilon/2$-separated boundary set supplies at most $(1+4/\varepsilon)^n$ patches, by packing disjoint open $\varepsilon/4$-balls around its centers in a ball of radius $1+\varepsilon/4$. The outward normals over any patch form a compact set of chord diameter at most $1+\varepsilon$, since $v-v'=(x-y)-((x-v)-(y-v'))$.
+
+A direction in the negative open polar illuminates the entire patch by the supporting-hyperplane criterion for entry into the interior. If $p$ is the uniform lower polar measure, then $\lceil(\log N+1)/p\rceil$ independent uniform directions miss some patch with probability less than one, where $N$ is the patch count. Hence $I_{\rm cw}(n)=O(n^{7/2}C_*^n)$. The Euclidean completion of a diameter-one set to a constant-width body and the usual illumination reduction \cite{schramm} give $b(n)\le I_{\rm cw}(n)$. Explicitly, assign each patch to a light hitting it. The compact union of patches assigned to one light has no diametral pair, because such a pair has opposite exterior normals. Coning these unions to an interior point covers the body without introducing diametral pairs, since each open segment from that point to the boundary is interior. Each compact cone has diameter strictly below one. Assign a point in overlapping cones to its first cone to obtain the partition.
+
+There is also a direct volume consequence. A spherical body of constant angular width $2\pi/3$ is the closed polar of a set of angular diameter $\pi/3$ \cite[\S5.2]{hps}. Applying the polar estimate gives a lower exponential rate for its normalized area of at least $C_*^{-1}=0.83056668\ldots$ in the limit inferior, uniformly over the bodies. With the effective-radius normalization of \cite{hps}, divide by $\sin(\pi/3)$ to obtain $0.95905580\ldots$. The checked October polar estimate gives raw area rate at least $0.81763029\ldots=1/1.2230466619\ldots$ by the same argument, hence $0.944118\ldots$ after normalization. The best bound we found stated in the literature is $\sigma_l(2\pi/3)\ge\max(\sqrt{8/9},\sigma^G)=\sqrt{8/9}=0.942809\ldots$ \cite[Remark 5.5]{hps}, with $\sigma^G=0.751113\ldots$. The exponent conventions $1/n$ and $1/(n-1)$ give the same limit here.
+
+\section{Statements, verification and limits}
+\paragraph{What is claimed.} (A) Theorem~\ref{th:latitude}: $\sigma(F^+)\ge c\,n^{-5/2}C_*^{-n}$ for $n\ge n_0$, uniformly in $F$ of chord diameter at most $1+10^{-9}$, with $C_*^4=X^2/[4q(1-q)]=19270714761/9170560000$ and $1.203997240<C_*<1.203997241<1.204$. It improves the uniform polar base $\sqrt{9536/6375}=1.2230466619\ldots$ of \cite[Proposition 1.2, Theorem 1.1]{first}. (B) Theorem~\ref{th:main}, the shorter route, with $1.208925808<C<1.208925809$. (C) $\limsup I_{\rm cw}(n)^{1/n}\le C_*$. The explicit illumination base in the literature we found is Schramm's $\sqrt{3/2}=1.22474\ldots$ \cite{schramm}; \cite{first} implies $1.22305$ through the same reduction but states its theorem for $b(n)$ only. (D) $\limsup b(n)^{1/n}\le C_*$. This improves the curator-checked $1.22304666\ldots$ of \cite{first} and is weaker than the unverified claim $1.166373221598\ldots$ of \cite{second}; we make no Borsuk record or priority claim. (E) $\liminf_n\sigma_n(2\pi/3)\ge C_*^{-1}/\sin(\pi/3)=0.95905580\ldots$ (raw area rate $C_*^{-1}=0.83056668\ldots$), against $0.942809\ldots$ in \cite[Remark 5.5]{hps}.
+
+\paragraph{Literature search.} On 1--2 December 2026 we read the live list of AI-originated mathematical notes curated by A.~Prymak (four notes; 2610-01v1 and 2610-02v1 are relevant), \cite{hps}, \cite{tolm}, arXiv listings for ``Borsuk'' and ``constant width'' through November 2026, the lower-bound papers \cite{abp,glazyrin}, the optimization-problems table of T.~Tao and collaborators, and the openai/math preprint list. We found no source stating a uniform polar base, a constant-width illumination base or a lower bound for $\sigma(2\pi/3)$ as strong as (A), (C) or (E). The only stronger asymptotic claim we found is the unverified Borsuk-only \cite{second}.
+
+\paragraph{Verification.} The proof has two parts. The scalar inequalities (the pairing threshold, acuteness of the lifted cones, inequalities (2), (5) and (6), and the constant identities) are checked in exact rational arithmetic by four scripts of the campaign (\texttt{check\_latitude.py}: 586 latitude intervals; \texttt{replay\_latitude.py}: 4872 latitude/coordinate boxes; \texttt{check\_averaged.py}; \texttt{replay\_averaged.py}) and by a fifth, separately written verifier (\texttt{gate\_verify.py}: 65 adaptive latitude intervals and 913 boxes in $d$, decided by sign tests and exact squaring, no square roots evaluated). All five pass; the logs are in the archive. The geometric and probabilistic chain (statistical dimension at most $n/2$, beta monotonicity, the support bound on $\mathcal E$, the cap independence, the cancellation leading to (5), the tail comparison, the pairing, the illumination reduction and $b(n)\le I_{\rm cw}(n)$) was checked by hand; a floating-point search over $120$ random sets in dimensions $4$--$8$ found no violation of the pointwise inequalities used. That search is not a proof.
+
+\paragraph{Limits.} The constants $c$ and $n_0$ are not explicit, and the Stirling, beta-tail and cap-integration steps are sketched; they suffice for the asymptotic statements only. No finite-$n$ bound for $b(n)$ is claimed. At the corner $(.707,1)$ the acuteness kernel equals $0$, so the lifted cones are acute in the non-strict sense used in the proof. The derivation in \texttt{latitude/proof.md} uses $1/(n+2)$ where the text above uses $1/(n+1)$; both are valid. No external referee has read this draft.
+
+\paragraph{Acknowledgement.} The proof, the programs and this text were produced with substantial help from AI assistants, including Claude (Anthropic); the author directed the work.
+\begin{thebibliography}{8}
+\bibitem{schramm} O. Schramm, Illuminating sets of constant width, \emph{Mathematika} 35 (1988), 180--189. \url{https://doi.org/10.1112/S0025579300015175}.
+\bibitem{tolm} A. Tolmachev, Novel upper bounds for Borsuk numbers from contact points and spherical partitions, 2026, \S1.1. \url{https://arxiv.org/abs/2611.16775}.
+\bibitem{first} \emph{An exponential improvement for Borsuk's problem}, AI-originated mathematical notes, curated by A. Prymak, 2610-01v1, October 6, 2026. \url{https://prymak.net/aiomn/2610-01v1.pdf}.
+\bibitem{second} \emph{An improved upper bound for Borsuk's partition question}, AI-originated mathematical notes, curated by A. Prymak, 2610-02v1, October 6, 2026. \url{https://prymak.net/aiomn/2610-02v1.pdf}.
+\bibitem{steiner} M. B. McCoy and J. A. Tropp, From Steiner formulas for cones to concentration of intrinsic volumes, \emph{Discrete Comput. Geom.} 51 (2014), 926--963. \url{https://arxiv.org/abs/1308.5265}.
+\bibitem{hps} A. Hall, A. Prymak and C. Sujsuntinukul, Exponential bounds for the spherical Blaschke--Lebesgue problem, v2 (2026). \url{https://arxiv.org/abs/2606.30960}.
+\bibitem{abp} A. Arman, A. Bondarenko and A. Prymak, Convex bodies of constant width with exponential illumination number, 2023. \url{https://arxiv.org/abs/2304.10418}.
+\bibitem{glazyrin} A. Glazyrin, Note on illuminating constant width bodies, 2023. \url{https://arxiv.org/abs/2305.04485}.
+\end{thebibliography}
+\end{document}

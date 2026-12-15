@@ -1,0 +1,17 @@
+1. Terracini ranks
+  ok: four ternary cubes: differential rank 10 of 10
+  ok: five quaternary cubes: differential rank 20 of 20
+2. Five-term Perazzo degeneration
+  ok: the five binary cubes have a one-dimensional space of dependences
+  ok: every dependence coefficient is nonzero: ['-3', '6', '3', '-1', '1']
+  MUTATION: changed c_5
+  ok: 3 sum c_i L_i^2 H_i = P
+Traceback (most recent call last):
+  File "./verify/verify_singular_hessian.py", line 163, in <module>
+    main()
+  File "./verify/verify_singular_hessian.py", line 85, in main
+    check(Lsum.is_zero(), "sum c_i L_i^3 = 0")
+  File "./verify/exact.py", line 272, in check
+    raise AssertionError(msg)
+AssertionError: sum c_i L_i^3 = 0
+exit=1

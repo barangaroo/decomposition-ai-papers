@@ -1,0 +1,43 @@
+{
+ "gate": "D-056 Lian-Xue special cases",
+ "date": "2026-12-02",
+ "source_dir": "02_DISCOVERIES/campaigns/x58-lian-xue-minimal-covering",
+ "source_sha256": {
+  "lean/X58MinimalCovering/LianXue.lean": "4595c5ba379d6c26e42c423cb6d8272e2fa142bc643adb838a2a427d812f7672",
+  "certs/x58_certificates.json": "9e36f7db056d43207e4cd0231b6e6fa87fe23f134d5c9b090e41b0fb1ac1509c",
+  "verify_x58_py.py": "1ae78175b00cc604741e5557dfdfa85862b89bdc3690b0265e134b74a57da7e4",
+  "verify_x58_cpp.cpp": "b31ca5d88c09a19a03c0342156ff770a91e8594fc22b78aa4aa05d33da4096c0"
+ },
+ "runs": [
+  {
+   "cmd": "~/.elan/toolchains/leanprover--lean4---v4.34.1/bin/lake --dir=lean env lean lean/X58MinimalCovering/LianXue.lean",
+   "log": "rerun_lean_direct.log",
+   "exit": 0,
+   "wall_s": 18.0,
+   "result": "file re-elaborated from source against Mathlib d13f23b7; 9 #print axioms, all [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "cmd": "python3 verify_x58_py.py certs/x58_certificates.json",
+   "log": "rerun_V1.log",
+   "exit": 0,
+   "wall_s": 54.8,
+   "result": "PASS 5/5 controls, 27/27 certificates, 10/10 tampers rejected"
+  },
+  {
+   "cmd": "clang++ -O3 -std=c++20 -Wall -Wextra verify_x58_cpp.cpp -o gate/verify_x58_cpp_runner && gate/verify_x58_cpp_runner certs/x58_certificates.json",
+   "log": "rerun_V2.log",
+   "exit": 0,
+   "wall_s": 944.8,
+   "result": "PASS 6/6 controls, 27/27 certificates, 10/10 tampers rejected (binary deleted after run)"
+  },
+  {
+   "cmd": "python3 -I gate/gate_6facet_check.py",
+   "log": "gate_6facet_check.log",
+   "exit": 0,
+   "wall_s": 24.6,
+   "sha256": "e9fdc9351c435b7a972af9a1254a2857da58adf7bd79bca448cb737e9ceaf7b1",
+   "result": "clean-room: 195 labelled simplicial 2-spheres on 6 vertices, 2 iso classes; wedge 180/180 eliminated, cube 15/15 forced to 3 antiparallel pairs; (STAR) exact cross-check on 3228 random rational hexahedra: 954 parallelepipeds all satisfy, 2274 non-parallelepipeds (1733 wedges) all violate; parallelotope cone step 2960 instances"
+  }
+ ],
+ "clean_room_note": "gate_6facet_check.py written without reading verify_x58_py.py, verify_x58_cpp.cpp or generate_and_search.cpp"
+}

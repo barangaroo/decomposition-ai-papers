@@ -1,0 +1,19 @@
+=== Check 0: Zero-float, zero-division, strict C11 compile & nm -u ===
+  AST issues: 0 | C static issues: 0 | C11 warnings: 0 | nm -u libm symbols: 0 (8 std symbols)
+=== Check 2a: Compiled C11 Radon verifier (Theorems 6 & 9, Lemma 10) ===
+  C11 Radon results verified: K8=156 (unique orbit), K7=0, K6=0, K5=0, sum39=[0,0,8,0]
+=== Check 1: Theorem 6 planar geometry (Lemma 9) & PGL(2,13) orbit completeness ===
+  PGL(2,13) orbits verified: k=5 (3/2002), k=6 (5/3003), k=7 (5/3432), k=8 (5/3003)
+  8-cap in <= 9 dirs: 0 masks (12063 DFS states)
+  7-cap in <= 8 dirs: 15 masks (all |D|=7, unique orbit [0,1,2,4,5,6,13]); all 7 size-8 supersets in [0,1,2,3,4,5,6,13] != K8 (3274 states)
+  K=8 kill: 0/14 normalized K8 masks have a 6-cap; 464/2197 valid cap lifts all have >= 8 dirs
+  5-cap<=5: 0 (34 states) | 6-cap<=6 & 5-cap<=6: same 10 masks, unique orbit [0,1,2,3,8,13] (162, 133 states)
+  Equal-chord cap <= 7 (3034 states; tight 7-witness verified); 7 * 43 = 301 < 325
+=== Check 2b: Independent pure-Python Radon cross-check ===
+  Python Radon cross-check: deg1..4=[0, 0, 0, 9], K8=156, sum39=[0, 0, 8, 0]
+=== Check 3: Theorem 8 all-prime identity (167 primes 5..1009) ===
+  Theorem 8 identity checked across 167 primes: (p+1)|(p-2)(p-1)^2 iff p in [5, 11]
+=== Check 4: 10 adversarial mutation tests ===
+  All 10 adversarial mutations caught as expected.
+Wrote verify/summary.json
+ALL_CHECKS_PASSED

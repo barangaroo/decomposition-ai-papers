@@ -1,0 +1,113 @@
+# Fresh unzip of the archive into /tmp/borsuk-4d/, 2026-12-05T15:49Z; Apple M5 Max (shared with other jobs).
+# SymPy 1.14.0 and mpmath 1.3.0 from a separate virtual environment (PYTHON_SYMBOLIC); its path is removed below.
+Compiler: Apple clang version 21.0.0 (clang-2100.4.1.1)
+Python:   Python 3.9.6
+[1] Compile verify/verify_3phase_exact.c (C99, -Werror, no -lm)
+[2] Static scans: no floating-point tokens in the C source, no float literals in the Python verifier
+  scans clean
+[3] C99 verifier on data/cert_r3092.txt (r = 773/2500)
+STEP 0 PASS: All exact rational constants & 10^-12 Taylor trig bounds verified.
+  r=773/2500, h0=13962/100000, beta=11200/100000, delta=2762/100000, [a2,b]=[17500,150000]/100000
+STEP 1 PASS: Concentration C(u) >= 92/100 certified (4 leaves)
+STEP 2 PASS: Outer 2-phase [17500, 150000]/100000 certified (1610 leaves)
+STEP 3 PASS: Full 12D asymmetric 3-phase tree verified (61003 nodes)!
+  Leaves: INFEAS=4810, ORDER_KILL=1273, D13_KILL=22013, SDP_CERT=2406, SPLIT=30501
+  3D Phi_k interval checks: 21790110 leaves (max_depth=48)
+ALL CHECKS PASSED: certificate accepted for r = 773/2500
+
+real	1m7.399s
+user	0m26.686s
+sys	0m0.077s
+  header and accepted radius are r = 773/2500
+[4] C99 verifier on data/cert_r3090.txt (r = 309/1000)
+STEP 0 PASS: All exact rational constants & 10^-12 Taylor trig bounds verified.
+  r=309/1000, h0=13962/100000, beta=10500/100000, delta=3462/100000, [a2,b]=[17500,150000]/100000
+STEP 1 PASS: Concentration C(u) >= 92/100 certified (4 leaves)
+STEP 2 PASS: Outer 2-phase [17500, 150000]/100000 certified (1136 leaves)
+STEP 3 PASS: Full 12D asymmetric 3-phase tree verified (54291 nodes)!
+  Leaves: INFEAS=4300, ORDER_KILL=1233, D13_KILL=21272, SDP_CERT=341, SPLIT=27145
+  3D Phi_k interval checks: 3688751 leaves (max_depth=54)
+ALL CHECKS PASSED: certificate accepted for r = 309/1000
+[5] C99 built-in mutations (each must exit 2)
+  mutation 1: exit=2
+  mutation 2: exit=2
+  mutation 3: exit=2
+  mutation 4: exit=2
+  mutation 5: exit=2
+  mutation 6: exit=2
+[6] Python verifier (Bareiss minors; ignores the stored Cholesky factor) + its 6 mutations on cert_r3092.txt
+CLEAN-ROOM EXACT PYTHON PASS (323.12s): r=773/2500, nodes=61003, conc=4, outer=1610, leaves={'I': 4810, 'O': 1273, 'D': 22013, 'C': 2406, 'S': 30501}, 3d_leaves=21790110
+  Verified via: Machin pi + Fraction 18-term Taylor + Bareiss exact-integer Sylvester PD (Lmat ignored!) + exact 3D int intervals.
+  [CLEAN-ROOM MUTATION 1 REJECTED] M bounds failed
+  [CLEAN-ROOM MUTATION 2 REJECTED] 45*meas < 2*pi failed
+  [CLEAN-ROOM MUTATION 3 REJECTED] Bareiss Sylvester PD check FAILED: leading principal minor Delta_17 = -2034796165825626467927628002911686111861360530394093532565636818124238361200750417571197702880060340578122908484091425645754430184111030600583255298423857480544909780025413812526136653839102527931457385158088448603206068945241017641267303756674168934367954206721683605289825870785671469506694710864831288505364643840000000000000 <= 0
+  [CLEAN-ROOM MUTATION 4 REJECTED] atomic box split
+  [CLEAN-ROOM MUTATION 5 REJECTED] invalid SPLIT mid
+  [CLEAN-ROOM MUTATION 6 REJECTED] sum(m)+ctot=7607606 >= 0
+CLEAN-ROOM SELF-TEST PASS: Genuine PASS + 6/6 adversarial mutations REJECTED!
+
+real	5m25.727s
+user	8m6.283s
+sys	0m1.286s
+[7] Separately written C99 verifier (verify/cleanroom/) on both certificates
+CLEANROOM C99 PASS: r=309/1000 nodes=54291 conc=4 outer=1136 I=4300 O=1233 D=21272 C=341 S=27145 3d=3688751
+
+real	0m15.385s
+user	0m6.075s
+sys	0m0.018s
+CLEANROOM C99 PASS: r=773/2500 nodes=61003 conc=4 outer=1610 I=4810 O=1273 D=22013 C=2406 S=30501 3d=21790110
+
+real	1m30.254s
+user	0m35.703s
+sys	0m0.107s
+[8] File-level tamper suite (8 cases; corrupted certificates must be rejected)
+=== INDEPENDENT FILE-LEVEL ADVERSARIAL TAMPER SUITE ===
+  [PASS] T1_last_C_leaf_Q00_tamper        -> Author C99 rc=2 (FAIL: 17x17 PSD Gershgorin check failed on row 0 (diag=-9798), Clean-room C99 rc=3
+  [PASS] T2_flip_D_to_I                   -> Author C99 rc=2 (FAIL: INFEAS leaf is actually feasible!), Clean-room C99 rc=3
+  [PASS] T3_flip_O_to_I                   -> Author C99 rc=2 (FAIL: INFEAS leaf is actually feasible!), Clean-room C99 rc=3
+  [PASS] T4_truncate_last_line            -> Author C99 rc=2 (FAIL: unexpected EOF reading tree node (incomplete partition), Clean-room C99 rc=3
+  [PASS] T5_trailing_garbage              -> Author C99 rc=2 (FAIL: unexpected trailing data 'I' after complete tree!), Clean-room C99 rc=3
+  [PASS] T6_header_h0_inflated            -> Author C99 rc=2 (FAIL: 45 * max(h0, beta+delta) < 2*pi (via 333/106) violated), Clean-room C99 rc=3
+  [PASS] T7_corrupt_Lmat_only (r3090)     -> C99s REJECT (rc=2,3), Python Bareiss IGNORES Lmat & PASSES (rc=0)!
+  [PASS] Bonus_cert_r3090_author_C99      -> 54291 nodes, 341 C-leaves, 3688751 3D leaves PASSED!
+
+ALL 8/8 INDEPENDENT FILE-LEVEL TAMPER & CROSS-CHECKS PASSED!
+
+real	11m2.654s
+user	4m42.375s
+sys	0m1.092s
+[9] Symbolic re-derivation of the reduction identities (SymPy, mpmath)
+=== CLEAN-ROOM 4D BORSUK LOW-RADIUS SYMBOLIC & GEOMETRIC AUDIT ===
+
+[1] Deriving regular 4-simplex cones, (C,Z,D,F), T_6, u_I, v_L, J, S, R(phi) from scratch...
+  Exact 4-simplex coordinates, J (det=+1 in SO(4)), S, R(phi), inner product & Lemma 1 derivative VERIFIED!
+
+[2] Verifying active-support reduction (1-ray, 3-ray, and s in [1/4, 2/5] all <= 3/8 < M^2)...
+  1-ray remainder (3/8 ||u||^2 - <-u,a4>^2 - SOS): -5*p4*(-S123 + 2*p4)/16
+  dual1 = 5*sqrt(6)*(-3*d + s - 1)/12   dual2 = 5*sqrt(6)*(3*d + s - 1)/12
+  d/ds mu^2(s, 0, (2-5s)/3) = -720*(s - 1)*(5*s - 2)/(215*s**2 - 190*s + 47)**2
+  Active-support 1-ray/3-ray <= 3/8 and 2-ray s in [1/4, 2/5] <= 8/23 < 3/8 PROVED symbolically!
+
+[3] Verifying d(mu^2)/ds < 0 on ALL of [0, 1/10] x [-1/3, 1/3] x [-1/10, 1/10]...
+  N'D - ND' = (-150*s**2 + 210*s - 60) + (50*s - 20)*b + (10 - 10*s)*c
+  Upper bound on N'D - ND' at s=u/10 (u in [0,1]): -3*u**2/2 + 417*u/20 - 117/2
+  d(mu^2)/ds < 0 STRICTLY across entire domain [0, 1/10] x [-1/3, 1/3] x [-1/10, 1/10]!
+
+[4] Verifying exact centered-form quadratic identity (RESULTS.md:138)...
+  Centered-form quadratic identity is EXACT!
+
+[5] Checking explicit 4-point sharpness witness at r = 0.30925 (RESULTS.md:31-37)...
+  x1: mu - M = 5.9664e-8
+  y3: mu - M = -1.1707e-7
+  x2: mu - M = 0.049275
+  y2: mu - M = 0.011947
+  d13^2 = 0.9921360452, d23^2 = 0.9999998429, d12^2 = 0.9999998851, d22^2 = 1.000075043
+
+ALL CLEAN-ROOM SYMBOLIC & GEOMETRIC CHECKS PASSED!
+
+real	0m1.495s
+user	0m0.600s
+sys	0m0.052s
+ALL STEPS EXITED 0
+PYTHON_SYMBOLIC=<venv>/bin/python bash  --symbolic  842.88s user 2.75s system 71% cpu 19:35.38 total
+exit 0

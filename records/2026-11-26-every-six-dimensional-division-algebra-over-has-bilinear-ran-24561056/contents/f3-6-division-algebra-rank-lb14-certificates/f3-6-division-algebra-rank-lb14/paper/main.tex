@@ -1,0 +1,67 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{url}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+
+\title{Every Six-Dimensional Division Algebra over $\mathbb{F}_3$ Has Bilinear Rank at Least $14$}
+\author{Aditya Reddy Pullagurla\\ \small Independent Researcher}
+\date{November 2026}
+
+\begin{document}
+\sloppy\emergencystretch=3em
+\maketitle
+
+\begin{abstract}
+We prove via exact computer-assisted coding classification and 3-mode mutual-intersection exclusion that every $6$-dimensional division algebra $D$ over $\mathbb{F}_3$ (without assuming associativity, commutativity, or an identity element) has bilinear complexity $R_{\mathbb{F}_3}(D) \ge 14$. In particular, $\mu_3(6) = R_{\mathbb{F}_3}(\mathbb{F}_{3^6}) \in [14, 15]$ (closing the gap to $1$, improving upon $[12,15]$ and $[13,15]$), and by the Chinese Remainder Theorem for $\Phi_7(x)$ over $\mathbb{F}_3$, $R_{\mathbb{F}_3}(\mathbb{F}_3[x]/(x^7 - 1)) = R_{\mathbb{F}_3}(\mathbb{F}_3[x]/(x^7 + 1)) \in [15, 16]$ (gap $1$, improving upon $[13,16]$ and $[14,16]$). The entire proof is verified independently by three zero-shared-code exact implementations (two C++20 verifiers using completely distinct search and determinant pipelines, plus a pure Python~3 standard-library verifier) with embedded positive controls and tamper tests.
+\end{abstract}
+
+\section{Context and prior bounds}
+For a finite-dimensional algebra $A$ over a field $\mathbb{F}$, $R_{\mathbb{F}}(A)$ denotes the tensor rank of its multiplication map (its bilinear complexity), and $\mu_q(n) = R_{\mathbb{F}_q}(\mathbb{F}_{q^n})$; see the survey \cite{BCPRRR}. For $\mu_3(6)$, Dumas, Lia and Sheekey \cite[Table~1]{DLS} record the interval $[12,15]$ (see also \cite{CO}), and the lower bound $13$ was proved in \cite{P}. For the cyclic and negacyclic algebras $C_7 = \mathbb{F}_3[x]/(x^7-1)$ and $C_7^- = \mathbb{F}_3[x]/(x^7+1)$, Wang \cite[v11, Tables~5 and~7]{Wang} gives $[13,16]$ and \cite{P} gives the lower bound $14$. This note raises each lower bound by one. The method is the code-classification and mutual-intersection technique of \cite{P,P2}: a bilinear algorithm of rank $r$ for a division algebra of dimension $n$ gives three $[r,n,\ge n]$ linear codes \cite{BD}, whose equivalence classes and relative positions are then enumerated exhaustively. Other automated approaches to such lower bounds are \cite{BDEZ,Wang}. Standard facts on the ternary Golay code, the Mathieu group $M_{12}$ and the Griesmer bound are in \cite{MS}.
+
+\section{Main Results}
+
+\begin{theorem}
+Let $D$ be any $6$-dimensional division algebra over $\mathbb{F}_3$ (meaning $x \cdot y = 0 \implies x = 0$ or $y = 0$). Then $R_{\mathbb{F}_3}(D) \ge 14$.
+\end{theorem}
+
+\begin{corollary}
+$\mu_3(6) = R_{\mathbb{F}_3}(\mathbb{F}_{3^6}) \in [14, 15]$, and $R_{\mathbb{F}_3}(C_7) = R_{\mathbb{F}_3}(C_7^-) \in [15, 16]$, where $C_7 = \mathbb{F}_3[x]/(x^7 - 1)$ and $C_7^- = \mathbb{F}_3[x]/(x^7 + 1)$.
+\end{corollary}
+
+\section{Proof Summary and Triple Verification}
+
+A rank-$13$ bilinear algorithm for $D/\mathbb{F}_3$ yields three $[13,6,\ge 6]_3$ linear codes $C_1, C_2, C_3$ that are pairwise mutually intersecting (no two codewords from distinct modes have disjoint supports) and admit a projective sign vector $d \in (\mathbb{F}_3^\times)^{13}/\{\pm 1\}$ making all $364$ projective $6\times 6$ slices $\sum_{k=1}^{13} d_k a_k u_k v_k^\top$ invertible.
+
+\begin{enumerate}
+\item \textbf{Exclusion of $d^\perp = 1$ (self-contained Golay LB-$13$).} Any zero column reduces to a rank-$12$ algorithm, forcing all three modes to be equivalent to the unique $[12,6,6]_3$ extended ternary Golay code $G_{12}$ ($|\operatorname{PAut}(G_{12})| = |M_{12}| = 95{,}040$). Exhaustive check of all $7! = 5{,}040$ cosets of $M_{12}$ in $S_{12}$ yields $144$ pairwise-MI cosets and $0$ mutually-intersecting triples, proving $R_{\mathbb{F}_3}(D) \ge 13$.
+\item \textbf{Complete lossless classification of $[13,6,\ge 6]_3$ codes.} By the Griesmer bound $g_3(6,7)=14>13$, every such code has $d=6$. Zero-symmetry enumeration from a fixed weight-$6$ row produces $347{,}136$ completions spanning exactly $10$ monomial equivalence classes ($9$ with $d^\perp \ge 2$, denoted $C_0,\dots,C_8$, and $C_9 = G_{12}\oplus 0$). All $10$ classes satisfy the exact Orbit--Stabilizer mass identity $\text{hits}\cdot|\operatorname{PAut}_{\mathrm{mon}}| = \text{frames}\cdot 960$, certifying completeness. Class $C_2$ ($d^\perp=5$, $|\operatorname{PAut}|=78$) is the unique self-intersecting class.
+\item \textbf{Exact $2$-mode double cosets.} Across all $45$ unordered pairs $\{C_a, C_b\}$ ($0\le a\le b\le 8$), $27$ admit no MI placements and $18$ yield $165{,}347{,}274$ MI permutations collapsing into exactly $235$ double cosets.
+\item \textbf{Exhaustive $3$-mode and determinant exclusion.} By $S_3$ isotopy symmetry ($0 \le i \le j \le k \le 8$):
+  \begin{itemize}
+  \item \emph{Verifier A} (\texttt{solve\_f3\_6\_full\_asym\_lb14.cpp}, $231.02\,\mathrm{s}$): bit-sliced classification, depth-$13$ 3-mode DFS ($19{,}874$ triples, $81{,}403{,}904$ scalings), Weight-$7$ Cauchy--Binet sieve ($1{,}156{,}319$ survivors) + exact $6\times 6$ determinant $\implies 0$ survivors.
+  \item \emph{Verifier B1} (\texttt{verify\_f3\_6\_lb14\_independent\_b.cpp}, $55.26\,\mathrm{s}$, zero shared code): plain-integer classification, exact right-coset set intersection across $326{,}223$ cosets ($20{,}036$ hits $\to 14{,}682$ $\mathrm{Stab}$-orbits), and direct $6\times 6$ Gaussian elimination \emph{without} Cauchy--Binet sieve across $60{,}137{,}472$ scalings $\implies 0$ survivors.
+  \item \emph{Verifier B2} (\texttt{verify\_f3\_6\_lb14\_py.py}, $10.96\,\mathrm{s}$, pure Python~3 stdlib): independently verifies the $[10,5,5]_3$ positive control ($12/512$ genuine $5\mathrm{D}$ division algebras, tamper rejected), Golay LB-$13$, $10$-class enumeration, and irreducibility of $\Phi_7(x)$ over $\mathbb{F}_3$.
+  \end{itemize}
+\end{enumerate}
+
+
+\section*{Acknowledgements}
+The proofs were found and the search and verification code were written with substantial help from AI assistants. The author directed the work, checked the arguments, and takes full responsibility for the paper.
+
+\begin{thebibliography}{99}
+\bibitem{BCPRRR} S.~Ballet, J.~Chaumine, J.~Pieltant, M.~Rambaud, H.~Randriambololona, R.~Rolland, \emph{On the tensor rank of multiplication in finite extensions of finite fields and related issues in algebraic geometry}, Russian Math. Surveys \textbf{76} (2021), 29--89; arXiv:1906.07456.
+\bibitem{BDEZ} R.~Barbulescu, J.~Detrey, N.~Estibals, P.~Zimmermann, \emph{Finding optimal formulae for bilinear maps}, in: Arithmetic of Finite Fields (WAIFI 2012), LNCS 7369, Springer, 2012, 168--186.
+\bibitem{BD} R.~W.~Brockett, D.~Dobkin, \emph{On the optimal evaluation of a set of bilinear forms}, Linear Algebra Appl. \textbf{19} (1978), 207--235.
+\bibitem{CO} M.~Cenk, F.~\"Ozbudak, \emph{On multiplication in finite fields}, J. Complexity \textbf{26} (2010), 172--186.
+\bibitem{DLS} J.-G.~Dumas, S.~Lia, J.~Sheekey, \emph{Computational explorations on semifields}, arXiv:2602.09577 (2026).
+\bibitem{MS} F.~J.~MacWilliams, N.~J.~A.~Sloane, \emph{The Theory of Error-Correcting Codes}, North-Holland, 1977.
+\bibitem{P} A.~R.~Pullagurla, \emph{Lower bounds for the tensor rank of multiplication in $\mathbb{F}_{2^8}$, $\mathbb{F}_{3^6}$ and $\mathbb{F}_{4^6}$}, Zenodo (2026), \url{https://doi.org/10.5281/zenodo.24528655}.
+\bibitem{P2} A.~R.~Pullagurla, \emph{Exact and improved bilinear ranks of small finite-field extensions}, Zenodo (2026), \url{https://doi.org/10.5281/zenodo.24553239}.
+\bibitem{Wang} C.~Wang, \emph{Automated lower bounds for bilinear complexity over finite fields}, arXiv:2603.07280 (2026).
+\end{thebibliography}
+
+\end{document}

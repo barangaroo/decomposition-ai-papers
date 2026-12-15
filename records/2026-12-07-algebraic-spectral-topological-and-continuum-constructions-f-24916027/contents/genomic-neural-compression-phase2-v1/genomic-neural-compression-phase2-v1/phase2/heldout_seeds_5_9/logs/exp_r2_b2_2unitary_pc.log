@@ -1,0 +1,57 @@
+PASS decoder_pc_2unitary.py (1855 B raw / 8712 b coded) | rule=168 b | tot=9728 b | det=True
+=== [R2-B2 Part 1] Float64 PC Activity-Hessian Relaxation Law (gamma=1.0, hid=64/128/256, dout=16) ===
+  --- hid = 64, dout = 16 ---
+    Cauchy_W2m       | kappa(I+W2^T W2)= 2.0000 | rel_err@5=4.11e-03 @20=2.87e-10
+    Walsh_H          | kappa(I+W2^T W2)= 2.0000 | rel_err@5=4.11e-03 @20=2.87e-10
+    DCT_Orth         | kappa(I+W2^T W2)= 2.0000 | rel_err@5=4.11e-03 @20=2.87e-10
+    Hartley_Circ     | kappa(I+W2^T W2)= 2.0000 | rel_err@5=4.11e-03 @20=2.87e-10
+    Random_Gaussian  | kappa(I+W2^T W2)= 3.1955 | rel_err@5=1.32e-02 @20=7.73e-07
+    RegimeI_Smooth   | kappa(I+W2^T W2)=11.8963 | rel_err@5=3.08e-01 @20=2.28e-02
+  --- hid = 128, dout = 16 ---
+    Cauchy_W2m       | kappa(I+W2^T W2)= 2.0000 | rel_err@5=4.11e-03 @20=2.87e-10
+    Walsh_H          | kappa(I+W2^T W2)= 2.0000 | rel_err@5=4.11e-03 @20=2.87e-10
+    DCT_Orth         | kappa(I+W2^T W2)= 2.0000 | rel_err@5=4.11e-03 @20=2.87e-10
+    Hartley_Circ     | kappa(I+W2^T W2)= 2.0000 | rel_err@5=4.11e-03 @20=2.87e-10
+    Random_Gaussian  | kappa(I+W2^T W2)= 2.8285 | rel_err@5=8.36e-03 @20=1.10e-07
+    RegimeI_Smooth   | kappa(I+W2^T W2)=11.8948 | rel_err@5=2.90e-01 @20=2.10e-02
+  --- hid = 256, dout = 16 ---
+    Cauchy_W2m       | kappa(I+W2^T W2)= 2.0000 | rel_err@5=4.11e-03 @20=2.87e-10
+    Walsh_H          | kappa(I+W2^T W2)= 2.0000 | rel_err@5=4.11e-03 @20=2.87e-10
+    DCT_Orth         | kappa(I+W2^T W2)= 2.0000 | rel_err@5=4.11e-03 @20=2.87e-10
+    Hartley_Circ     | kappa(I+W2^T W2)= 2.0000 | rel_err@5=4.11e-03 @20=2.87e-10
+    Random_Gaussian  | kappa(I+W2^T W2)= 2.5459 | rel_err@5=5.29e-03 @20=1.95e-08
+    RegimeI_Smooth   | kappa(I+W2^T W2)=11.8940 | rel_err@5=3.15e-01 @20=2.32e-02
+
+=== [R2-B2 Part 2] 5-Seed Held-Out Unseen Rotated & Permuted Vision (torch.no_grad() PC) ===
+  [mnist        ] PC Cauchy_W2m_Full            | acc=93.79±0.11% | flops=1.689e+10
+  [mnist        ] PC Walsh_H_Full               | acc=93.80±0.09% | flops=1.689e+10
+  [mnist        ] PC DCT_Orth_Full              | acc=93.68±0.11% | flops=1.689e+10
+  [mnist        ] PC Hybrid_GaborW1_2UnitaryW2  | acc=94.42±0.24% | flops=1.689e+10
+  [mnist        ] PC Stream3_OrthGabor_DCTW2    | acc=94.48±0.33% | flops=1.689e+10
+  [mnist        ] PC Random_Gaussian            | acc=93.98±0.18% | flops=1.689e+10
+  [mnist        ] PC RegimeI_Smooth             | acc=91.30±0.27% | flops=1.689e+10
+  [mnist        ] BP Ref_BP_SGD_2Unitary_lr060  | acc=93.70±0.14% | flops=1.571e+10
+  [mnist        ] BP Ref_BP_SGD_Gabor2U_lr060   | acc=94.84±0.21% | flops=1.571e+10
+  [fashion_mnist] PC Cauchy_W2m_Full            | acc=83.59±0.27% | flops=1.689e+10
+  [fashion_mnist] PC Walsh_H_Full               | acc=83.42±0.41% | flops=1.689e+10
+  [fashion_mnist] PC DCT_Orth_Full              | acc=83.34±0.14% | flops=1.689e+10
+  [fashion_mnist] PC Hybrid_GaborW1_2UnitaryW2  | acc=84.10±0.17% | flops=1.689e+10
+  [fashion_mnist] PC Stream3_OrthGabor_DCTW2    | acc=84.25±0.21% | flops=1.689e+10
+  [fashion_mnist] PC Random_Gaussian            | acc=83.55±0.25% | flops=1.689e+10
+  [fashion_mnist] PC RegimeI_Smooth             | acc=75.67±0.96% | flops=1.689e+10
+  [fashion_mnist] BP Ref_BP_SGD_2Unitary_lr060  | acc=83.62±0.10% | flops=1.571e+10
+  [fashion_mnist] BP Ref_BP_SGD_Gabor2U_lr060   | acc=84.65±0.15% | flops=1.571e+10
+
+=== [R2-B2 Part 3] 5-Seed Held-Out Nonlinear Regression (4D & Native 16D, torch.no_grad() PC) ===
+  [reg_ 4D] PC Cauchy_W2m_Full    | R^2=+0.4793±0.1995 | rel_l2=0.6477
+  [reg_ 4D] PC Walsh_H_Full       | R^2=+0.4820±0.1957 | rel_l2=0.6460
+  [reg_ 4D] PC DCT_Orth_Full      | R^2=+0.5404±0.1233 | rel_l2=0.6102
+  [reg_ 4D] PC Random_Gaussian    | R^2=+0.6472±0.1689 | rel_l2=0.5289
+  [reg_ 4D] PC RegimeI_Smooth     | R^2=+0.3466±0.1737 | rel_l2=0.7206
+  [reg_16D] PC Cauchy_W2m_Full    | R^2=+0.2149±0.2136 | rel_l2=0.8556
+  [reg_16D] PC Walsh_H_Full       | R^2=+0.2412±0.2137 | rel_l2=0.8410
+  [reg_16D] PC DCT_Orth_Full      | R^2=+0.2412±0.2080 | rel_l2=0.8413
+  [reg_16D] PC Random_Gaussian    | R^2=+0.2511±0.1963 | rel_l2=0.8361
+  [reg_16D] PC RegimeI_Smooth     | R^2=+0.0242±0.0622 | rel_l2=0.9624
+
+=== R2-B2 COMPLETE (36.34s) -> <archive-copy>/phase2/stream2_spectral_operator/round2_cross_pollination/r2_b2_2unitary_pc.json ===

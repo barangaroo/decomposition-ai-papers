@@ -1,0 +1,57 @@
+== f2_8 quick: building C/C++ into verify/f2_8/build (c++ -std=c++20 -O3 -pthread)
+c++ -std=c++20 -O3 -pthread swarm/track_b_lb22/verify_lb22_theorem.cpp -o build/verify_lb22_theorem
+c++ -std=c++20 -O3 -pthread swarm/verify/drat_verify.cpp -o build/drat_verify
+c++ -std=c++20 -O3 -pthread audit/mi_audit.cpp -o build/mi_audit
+c++ -std=c++20 -O3 -pthread audit/step4/mi_search.cpp -o build/mi_search
+c++ -std=c++20 -O3 -pthread audit/step4/mi_lemma.cpp -o build/mi_lemma
+c++ -std=c++20 -O3 -pthread audit/step4/iso.cpp -o build/iso
+PASS f2_8: build (6 C++ programs)
+== f2_8 quick: running 12 jobs with JOBS=2 (logs in verify/f2_8/build/work)
+PASS f2_8: swarm C++: [17,9,5] exists, [18,10,5] does not (11,630,486 nodes) => no [20,12,5]
+PASS f2_8: swarm C++: 47 inequivalent [13,7,>=4] residual codes
+PASS f2_8: swarm C++: 13 inequivalent [21,8,>=8] codes (1 with B1=1, 8 even, 4 odd)
+PASS f2_8: swarm C++: per-class W8, B1..B4 and |Aut| as published (13 classes)
+PASS f2_8: swarm C++: C20 codim-1 subcodes in 4 orbits 15+20+60+160
+PASS f2_8: swarm C++: 15 pairs excluded by cov2/cov3, AG(2,3) self-pair SAT with 7,776 leaves
+PASS f2_8: swarm C++ Part 5: 7,776 MI copies of AG(2,3) in 22 Aut-orbits, 0 MI triples
+PASS f2_8: swarm Python (independent code): [18,10,5] absent, 47 -> 13 classes, Aut orders, MacWilliams, 4,845 4-sets
+PASS f2_8: auditor: the 13 shipped codes have rank 8, d = 8, weight and dual distributions as in the theorem table
+PASS f2_8: auditor: equivalence invariants (cov2, cov3, W8-degree profile) as logged, 13 pairwise distinct
+PASS f2_8: auditor: every listed automorphism re-verified; |Aut| = 144,96,1152,24,432,24,144,768,384,128,1536,0,2304
+PASS f2_8: auditor: |Aut(C20)| = 23,040 recomputed by iso.cpp
+PASS f2_8: auditor: stored Aut(C20) list has 23,040 distinct valid automorphisms
+PASS f2_8: auditor: explicit isomorphisms A'_8 -> A'_6 and A'_10 -> A'_6 (C20/E8, C20/E10 reductions)
+PASS f2_8: auditor positive control: AG(2,3) self-pair has 7,776 distinct MI copies
+PASS f2_8: auditor Step 5: all 30,236,976 pairs of AG(2,3) copies tested, 0 MI triples
+PASS f2_8: auditor control F16 rank 9 ([9,4,4]): 224 MI copies, 5,896 MI (C2,C3) pairs found
+PASS f2_8: auditor controls F32 rank 13 and AES rank 24: all 6 pairs SAT
+PASS f2_8: step 4 SAT encoding: AG(2,3) self-pair has exactly 7,776 models (= MI bijections / 432)
+PASS f2_8: step 4 SAT encoding: 9 positive controls (F16, F32, AES-24) SAT with MI-rechecked witness
+PASS f2_8: step 4 exact search: AG(2,3) self-pair 7,776 canonical leaves
+PASS f2_8: step 4 exact search: 9 positive controls SAT, witnesses MI-rechecked
+PASS f2_8: step 4 exact search: pair (2,3) UNSAT with 21481 nodes (as logged)
+PASS f2_8: step 4 exact search: pair (2,4) UNSAT with 20875 nodes (as logged)
+PASS f2_8: step 4 exact search: pair (2,5) UNSAT with 22597 nodes (as logged)
+PASS f2_8: step 4 exact search: pair (7,9) UNSAT with 34792 nodes (as logged)
+PASS f2_8: step 4 exact search: pair (12,4) UNSAT with 21788 nodes (as logged)
+PASS f2_8: step 4 exact search: pair (2,9) UNSAT with 17598 nodes (as logged)
+PASS f2_8: step 4 exact search: pair (2,2) UNSAT with 69875 nodes (as logged)
+PASS f2_8: step 4 exact search: pair (12,5) UNSAT with 90183 nodes (as logged)
+PASS f2_8: step 4 exact search: pair (0,11) UNSAT with 1 nodes (as logged)
+PASS f2_8: step 4 exact search: pair (4,11) UNSAT with 1 nodes (as logged)
+PASS f2_8: step 4 exact search: non-DRAT pair (12,6) UNSAT, 7,799,999 nodes (as logged)
+PASS f2_8: step 4 exact search: C20/E6 lemma instance UNSAT, 15,140,989 nodes (as logged)
+PASS f2_8: DRAT regeneration: phase1/pair_7_4.cnf byte-identical to the manifest (SHA-256)
+PASS f2_8: DRAT regeneration: phase1/pair_7_4.drat byte-identical to the manifest (SHA-256)
+PASS f2_8: DRAT regeneration: branches/lemma_12_10_p12_s20.cnf byte-identical to the manifest (SHA-256)
+PASS f2_8: DRAT regeneration: branches/lemma_12_10_p12_s20.drat byte-identical to the manifest (SHA-256)
+PASS f2_8: DRAT sample phase1/pair_7_4: CNF and proof match the manifest (SHA-256)
+PASS f2_8: DRAT sample branches/lemma_12_10_p12_s20: CNF and proof match the manifest (SHA-256)
+PASS f2_8: DRAT sample cubes/C20_E10/c0: CNF and proof match the manifest (SHA-256)
+PASS f2_8: DRAT sample pair_7_4: proof valid by the swarm's drat_verify.cpp (RUP/RAT checker)
+PASS f2_8: DRAT sample lemma_12_10_p12_s20: proof valid by the swarm's drat_verify.cpp (RUP/RAT checker)
+PASS f2_8: DRAT sample C20_E10_c0: proof valid by the swarm's drat_verify.cpp (RUP/RAT checker)
+PASS f2_8: DRAT sample pair_7_4: drat-trim s VERIFIED
+PASS f2_8: DRAT sample lemma_12_10_p12_s20: drat-trim s VERIFIED
+PASS f2_8: DRAT sample C20_E10_c0: drat-trim s VERIFIED
+== f2_8 quick: 0 failure(s), wall 291 s, JOBS=2

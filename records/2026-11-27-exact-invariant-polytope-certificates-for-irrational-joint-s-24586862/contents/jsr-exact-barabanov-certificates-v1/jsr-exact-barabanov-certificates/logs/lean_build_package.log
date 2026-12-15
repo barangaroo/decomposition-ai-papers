@@ -1,0 +1,45 @@
+Fri Nov 27 11:25:49 UTC 2026
+Lake version 5.0.0-src+5045d00 (Lean version 4.34.1)
+$ lake build
+✔ [2077/2488] Built X56JSR.KernelChecker (601ms)
+✔ [3094/3098] Built X56JSR.CertData (1.2s)
+✔ [3095/3098] Built X56JSR.AlgebraicBarabanov (12s)
+✔ [3096/3098] Built X56JSR.IrrationalInstances (8.0s)
+ℹ [3097/3098] Built X56JSR (2.1s)
+info: X56JSR.lean:14:0: 'X56JSR.algebraic_barabanov_jsr_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: X56JSR.lean:15:0: 'X56JSR.elliptic_plane_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: X56JSR.lean:16:0: 'X56JSR.irrational_of_noProjRootMod' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: X56JSR.lean:17:0: 'X56JSR.soundness_of_checkBarabanovCert' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: X56JSR.lean:18:0: 'X56JSR.certEulerM3_kernel_ok' depends on axioms: [propext]
+info: X56JSR.lean:19:0: 'X56JSR.certDGL4ptW3_32_kernel_ok' depends on axioms: [propext]
+info: X56JSR.lean:20:0: 'X56JSR.certBJPCap3D_kernel_ok' depends on axioms: [propext]
+info: X56JSR.lean:21:0: 'X56JSR.certCDF3_5Wavelet_kernel_ok' depends on axioms: [propext]
+info: X56JSR.lean:22:0: 'X56JSR.certDaubechiesDB2_kernel_ok' depends on axioms: [propext]
+info: X56JSR.lean:23:0: 'X56JSR.tamper_euler_m3_reducible_rejected' depends on axioms: [propext]
+info: X56JSR.lean:24:0: 'X56JSR.euler_m3_irrational_jsr' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: X56JSR.lean:25:0: 'X56JSR.dgl_4pt_w3_32_irrational_jsr' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: X56JSR.lean:26:0: 'X56JSR.bjp_cap_3d_irrational_jsr' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: X56JSR.lean:27:0: 'X56JSR.cdf_3_5_wavelet_irrational_jsr' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: X56JSR.lean:28:0: 'X56JSR.daubechies_db2_irrational_jsr' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (3098 jobs).
+[lake build exit: ]
+$ lake env lean --run audit_axioms.lean
+=== X56JSR axiom audit (Lean 4.34.1) ===
+  [OK] X56JSR.algebraic_barabanov_jsr_exact -> axioms: [Classical.choice, Quot.sound, propext]
+  [OK] X56JSR.elliptic_plane_lower_bound -> axioms: [Classical.choice, Quot.sound, propext]
+  [OK] X56JSR.irrational_of_noProjRootMod -> axioms: [Classical.choice, Quot.sound, propext]
+  [OK] X56JSR.soundness_of_checkBarabanovCert -> axioms: [Classical.choice, Quot.sound, propext]
+  [OK] X56JSR.certEulerM3_kernel_ok -> axioms: [propext]
+  [OK] X56JSR.certDGL4ptW3_32_kernel_ok -> axioms: [propext]
+  [OK] X56JSR.certBJPCap3D_kernel_ok -> axioms: [propext]
+  [OK] X56JSR.certCDF3_5Wavelet_kernel_ok -> axioms: [propext]
+  [OK] X56JSR.certDaubechiesDB2_kernel_ok -> axioms: [propext]
+  [OK] X56JSR.tamper_euler_m3_reducible_rejected -> axioms: [propext]
+  [OK] X56JSR.euler_m3_irrational_jsr -> axioms: [Classical.choice, Quot.sound, propext]
+  [OK] X56JSR.dgl_4pt_w3_32_irrational_jsr -> axioms: [Classical.choice, Quot.sound, propext]
+  [OK] X56JSR.bjp_cap_3d_irrational_jsr -> axioms: [Classical.choice, Quot.sound, propext]
+  [OK] X56JSR.cdf_3_5_wavelet_irrational_jsr -> axioms: [Classical.choice, Quot.sound, propext]
+  [OK] X56JSR.daubechies_db2_irrational_jsr -> axioms: [Classical.choice, Quot.sound, propext]
+=== ALL 15 TARGET THEOREMS: no sorryAx, no native_decide, standard axioms only ===
+[audit exit: 0]
+Fri Nov 27 11:26:22 UTC 2026

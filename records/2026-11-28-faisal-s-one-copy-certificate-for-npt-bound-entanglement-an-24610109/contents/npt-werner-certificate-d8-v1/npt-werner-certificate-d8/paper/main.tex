@@ -1,0 +1,457 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,amsmath}
+\usepackage[margin=1.0in]{geometry}
+\usepackage{hyperref}
+\usepackage{url}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\swap}{F}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\uu}{\ket{u}\!\bra{u}}
+\newcommand{\Gin}{\Gamma_{\mathrm{in}}}
+
+\title[A one-copy certificate for NPT bound entanglement]{Faisal's one-copy certificate for NPT bound entanglement: an exact check, a further Werner state in dimension $8$, and no covariant certificate in dimensions $3$ to $7$}
+\author{Aditya Reddy Pullagurla}
+\address{Independent Researcher}
+\email{aditya@outlook.com.au}
+\date{Version 1 --- November 28, 2026}
+
+\begin{document}
+\sloppy\emergencystretch=3em
+
+\begin{abstract}
+Faisal (arXiv:2611.34921) announced a proof that the Werner state $(23\,I-3\,\swap)/1448$ on
+$\C^8\otimes\C^8$ is NPT and bound entangled. The proof reduces the claim to two completely
+positive maps $L,M$ and a Hermitian matrix $Q$ on one copy that satisfy four conditions.
+(1)~We check in exact rational arithmetic that Faisal's $Q$ satisfies them. (2)~We give
+integer data that satisfy them for $(151\,I-20\,\swap)/9504$; if Faisal's lemmas are correct,
+every Werner state $\propto I+\alpha\swap$ on $\C^8\otimes\C^8$ with $-20/151\le\alpha<-1/8$ is
+then bound entangled (Faisal's state gives $-3/23\le\alpha<-1/8$). (3)~For local dimension
+$D=3,\dots,7$ we prove that no unitarily covariant $L,M$ and no $Q$ satisfy the conditions
+for an NPT Werner state, by a symmetry reduction and $13$ exact infeasibility certificates.
+Statement~(3) concerns this construction only, not the existence of NPT bound entanglement
+in those dimensions.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+A bipartite state is \emph{bound entangled} if it is entangled and no protocol of local
+operations and classical communication can distil Bell pairs from any number of its copies.
+States with a positive partial transpose (PPT) cannot be distilled~\cite{HHH98}. Whether every
+state with a negative partial transpose (NPT) can be distilled has been open since
+1998~\cite{HHH98}. By~\cite{HH99}, an NPT bound entangled state exists if and only if some NPT
+Werner state~\cite{Werner} is bound entangled, and DiVincenzo, Shor, Smolin, Terhal and
+Thapliyal~\cite{DSSTT} and D\"ur, Cirac, Lewenstein and Bru\ss~\cite{DCLB} gave evidence that
+this is the case.
+
+On 24 November 2026, Faisal~\cite{Faisal} announced a proof that a specific Werner state on
+$\C^8\otimes\C^8$ is NPT and bound entangled. The proof builds on a method from a preprint of
+OpenAI~\cite{OpenAI}. Its structure is as follows. The state is written as the image of the
+unnormalised maximally entangled vector under a product $L\otimes M$ of two completely positive
+maps. A Hermitian matrix $Q$ on four copies of $\C^8$ is exhibited that satisfies four
+conditions, \eqref{c1}--\eqref{c4} below. From these conditions on \emph{one} copy, Lemmas~4
+to~6 of~\cite{Faisal} derive a bound on the fidelity with a Bell state that holds for
+\emph{every} number of copies.
+
+This note is about the finite object $(L,M,Q)$. We do three things.
+\begin{itemize}
+\item We check Faisal's $(L,M,Q)$ exactly (Theorem~\ref{thm:check}).
+\item We give a second triple, for a Werner state that is further from the separable states
+(Theorem~\ref{thm:new}, Corollary~\ref{cor:range}).
+\item We prove that in dimensions $3$ to $7$ no triple with unitarily covariant maps exists
+(Theorem~\ref{thm:lower}).
+\end{itemize}
+
+\subsection*{What this paper does not show}
+Theorems~\ref{thm:check}, \ref{thm:new} and~\ref{thm:lower} are finite statements about
+matrices with rational entries, and their proofs are complete here, given the certificates.
+Corollary~\ref{cor:range} is \emph{conditional}: it rests on Lemmas~4 to~6 of~\cite{Faisal},
+which is a first version by one author and, as far as we know, has not been refereed. We
+checked the proof of Lemma~4 line by line and found no gap. We read Lemmas~5 and~6 and
+Appendix~B and saw that they use the specific numbers of~\cite{Faisal} only through the
+statements listed in Proposition~\ref{prop:faisal}, but we did not verify them independently.
+Theorem~\ref{thm:lower} is a statement about one construction. It does not exclude NPT bound
+entangled states in dimensions $3$ to $7$, certificates built from other maps, or
+certificates on two or more copies. The two verifiers are a Python program and a C++ port of
+it; they share the construction of the matrices, so they are not independent checks of each
+other (Section~\ref{sec:files}).
+
+\subsection*{Related work}
+On 28 November 2026 we searched the web (two queries on the title of~\cite{Faisal}, its arXiv
+number, and the phrases ``NPT bound entanglement'' with ``Werner'', ``verification'',
+``comment'' and ``smaller dimension'') for a later version of~\cite{Faisal}, for comments on
+it, and for other work on its certificate. We found one news article and no other work. A lookup of the
+arXiv record on the same day returned version~1 as the current version.
+
+\section{The certificate}
+
+Fix $d\ge 2$. Let $\ket{u}=\sum_{i=1}^{d}\ket{i,i}\in\C^d\otimes\C^d$, so that
+$\langle u|u\rangle=d$, and let $\swap$ be the swap operator, $\swap\ket{i,j}=\ket{j,i}$. For a
+real number $\alpha$ with $-1\le\alpha\le1$ the \emph{Werner state} with parameter $\alpha$ is
+\[
+ \rho(d,\alpha)=\frac{I+\alpha \swap}{d^2+\alpha d}.
+\]
+Its partial transpose is $(I+\alpha\,\uu)/(d^2+\alpha d)$, with the eigenvalue
+$(1+\alpha d)/(d^2+\alpha d)$ on $\ket{u}$. So $\rho(d,\alpha)$ is NPT exactly when
+$\alpha<-1/d$, and it is separable exactly when $\alpha\ge-1/d$~\cite{Werner}.
+
+The Choi matrix of a linear map $\Lambda$ on $d\times d$ matrices is
+$J_\Lambda=\sum_{a,b}\ket{a}\!\bra{b}\otimes\Lambda(\ket{a}\!\bra{b})$. For two maps $L$
+(Alice) and $M$ (Bob) let $\mathcal C=L\otimes M$ and let $J=J_{\mathcal C}$, a matrix on
+$(\C^d)^{\otimes4}$. We order the four systems as in~\cite{Faisal}: Alice's input $A_1$, Bob's
+input $B_1$, Alice's output $A_2$, Bob's output $B_2$. In this order, $J$ is $J_L$ on
+$A_1A_2$ tensor $J_M$ on $B_1B_2$, and $\ket{u}$ lives on the two inputs $A_1B_1$. We write
+$\Gin$ for the partial transpose on $A_1B_1$.
+
+\begin{definition}\label{def:cert}
+A \emph{one-copy certificate} in dimension $d$ is a triple $(L,M,Q)$ in which $L$ and $M$ are
+completely positive maps on $d\times d$ matrices and $Q$ is a Hermitian matrix on
+$(\C^d)^{\otimes4}$ such that
+\begin{align}
+ J+Q&\succeq0,\label{c1}\\
+ J-Q&\succeq0,\label{c2}\\
+ Q^{\Gin}&\succeq0,\label{c3}\\
+ (J-Q)(\ket{u}\otimes I)&=0,\label{c4}
+\end{align}
+where $I$ is the identity on $A_2B_2$. It is a certificate \emph{for} the state $\rho$ if
+$(L\otimes M)(\uu)$ is a positive multiple of $\rho$.
+\end{definition}
+
+These are conditions (3a)--(3d) of~\cite{Faisal}.
+
+\begin{proposition}[Faisal~\cite{Faisal}, Lemmas 4--6]\label{prop:faisal}
+Suppose that $\rho$ has a one-copy certificate. Then for every $n$, every two-qubit state
+that a separable operation produces from $\rho^{\otimes n}$ with nonzero probability has
+fidelity at most $(1+\sqrt2)/4$ with a Bell state. In particular, if $\rho$ is also NPT, then
+$\rho$ is NPT and bound entangled.
+\end{proposition}
+
+In~\cite{Faisal} this is stated and proved for $d=8$ and one specific triple. The proof of
+Lemma~4 uses only that $Q$ is Hermitian and~\eqref{c1}--\eqref{c4}. The proofs of Lemmas~5
+and~6 use, in addition, that $L$ and $M$ are completely positive, that $\mathcal C$ is the
+product $L\otimes M$, and that $\rho^{\otimes n}$ is a positive multiple of
+$\mathcal C^{\otimes n}(\ket{u}\!\bra{u}^{\otimes n})$. See the paragraph ``What this paper does not show'' above for the status of this proposition.
+
+\subsection*{Covariant maps}
+All maps in this note have one of the two forms
+\begin{equation}\label{eq:forms}
+ X\mapsto a\,\tr(X)\,I+c\,X^{T}\qquad\text{or}\qquad X\mapsto a\,\tr(X)\,I+b\,X
+\end{equation}
+with real $a,b,c$. Their Choi matrices are $a\,I+c\,\swap$ and $a\,I+b\,\uu$. These are
+exactly the maps $\Lambda$ with $\Lambda(UXU^{\dagger})=\bar U\Lambda(X)U^{T}$ for all
+unitary $U$, respectively $\Lambda(UXU^{\dagger})=U\Lambda(X)U^{\dagger}$, that preserve
+Hermitian matrices. We call them \emph{unitarily covariant}. The first form is completely
+positive exactly when $a\ge|c|$, and the second exactly when $a\ge0$ and $a+db\ge0$.
+
+For $L(X)=a_1\tr(X)I+c_1X^{T}$ and $M(X)=a_2\tr(X)I+b_2X$ a direct computation gives
+\begin{equation}\label{eq:image}
+ (L\otimes M)(\uu)=(d\,a_1a_2+a_1b_2+c_1a_2)\,I+c_1b_2\,\swap .
+\end{equation}
+
+\subsection*{The matrices $B_\pi$}
+For a permutation $\pi$ of $\{1,2,3,4\}$ let $U_\pi$ be the permutation operator on
+$(\C^d)^{\otimes4}$ with the entries $(U_\pi)_{r,c}=\prod_{i=1}^{4}\delta_{r_i,c_{\pi(i)}}$,
+and let $B_\pi$ be its partial transpose on the second system, $B_1$. We order the $24$
+permutations lexicographically by the lists $(\pi(1),\pi(2),\pi(3),\pi(4))$. This is the
+convention of~\cite[Appendix~A]{Faisal}.
+
+\section{Exact check of Faisal's certificate}
+
+\begin{theorem}\label{thm:check}
+Let $d=8$, $L(X)=5\tr(X)I-3X^{T}$, $M(X)=18\tr(X)I+37X$, and
+$Q=\frac1{40}\sum_\pi m_\pi B_\pi$ with the $24$ integers $m_\pi$ of~\cite[Appendix~A]{Faisal}.
+Then $(L,M,Q)$ is a one-copy certificate for $\rho(8,-\tfrac{3}{23})=(23I-3\swap)/1448$.
+\end{theorem}
+
+\begin{proof}
+Complete positivity holds because $5\ge3$ and $18\ge0$, $18+8\cdot37\ge0$. By~\eqref{eq:image},
+$(L\otimes M)(\uu)=851\,I-111\,\swap=37\,(23I-3\swap)$. The matrix $Q$ is real, and it is
+symmetric because $m_\pi=m_{\pi^{-1}}$ for all $\pi$. The matrices $J\pm Q$ commute with the
+diagonal unitaries $\bar U\otimes U\otimes\bar U\otimes\bar U$, so they are block diagonal
+with the $708$ blocks of~\cite[Table~I]{Faisal}, of sizes $1,3,6,22,42$, and a permutation of
+the basis maps blocks of equal size to each other. The same holds for $Q^{\Gin}$ with the
+first two systems exchanged. For one block of each size, of each of the three matrices
+$40(J+Q)$, $40(J-Q)$, $40\,Q^{\Gin}$, which have integer entries, an $LDL^{T}$ factorisation
+over $\Q$ has only nonnegative pivots. Condition~\eqref{c4} is a set of $8^4\cdot8^2=262{,}144$
+integer equations, and all of them hold. These computations are carried out by the two
+verifiers of Section~\ref{sec:files}.
+\end{proof}
+
+\section{A further Werner state in dimension 8}
+
+\begin{theorem}\label{thm:new}
+Let $d=8$,
+\[
+ L(X)=161\,\tr(X)\,I-100\,X^{T},\qquad M(X)=\tr(X)\,I+2\,X ,
+\]
+and $Q=\frac{1}{1600}\sum_\pi m_\pi B_\pi$, where the coefficients $m_\pi$, in lexicographic
+order, are
+\begin{align*}
+ &784,\ 759,\ 96,\ 64,\ 64,\ 48,\ 28064,\ 3592,\ {-21320},\ 8712,\ {-38207},\ 53624,\\
+ &{-21320},\ {-38207},\ 67880,\ {-57896},\ 43488,\ {-57416},\ 8712,\ 53624,\\
+ &{-57896},\ 143576,\ {-57416},\ {-11864}.
+\end{align*}
+Then $(L,M,Q)$ is a one-copy certificate for
+\[
+ \rho\big(8,-\tfrac{20}{151}\big)=\frac{151\,I-20\,\swap}{9504}.
+\]
+\end{theorem}
+
+\begin{proof}
+Complete positivity holds because $161\ge100$ and $1\ge0$, $1+16\ge0$. By~\eqref{eq:image},
+$(L\otimes M)(\uu)=(1288+322-100)\,I-200\,\swap=10\,(151I-20\swap)$, and
+$\tr(151I-20\swap)=151\cdot64-20\cdot8=9504$. The four conditions are checked exactly as in
+the proof of Theorem~\ref{thm:check}, with $1600$ in place of $40$.
+\end{proof}
+
+Since $-\frac{20}{151}<-\frac{3}{23}<-\frac18$, the state $\rho(8,-\frac{20}{151})$ is NPT;
+its partial transpose has the eigenvalue $-9/9504$ on $\ket{u}$.
+
+\begin{corollary}[conditional on Proposition~\ref{prop:faisal}]\label{cor:range}
+Every Werner state $\rho(8,\alpha)$ with $-\frac{20}{151}\le\alpha<-\frac18$ is NPT and bound
+entangled.
+\end{corollary}
+
+\begin{proof}
+For $\alpha=-\frac{20}{151}$ this is Proposition~\ref{prop:faisal} and Theorem~\ref{thm:new}.
+Let $-\frac{20}{151}<\alpha<-\frac18$. The state $\rho(8,\alpha)$ is a mixture
+$p\,\rho(8,-\tfrac{20}{151})+(1-p)\,I/64$ with $0<p<1$. Alice and Bob can produce it from
+$\rho(8,-\frac{20}{151})$ with shared randomness: with probability $1-p$ they discard their
+systems and each prepares $I/8$. If Bell pairs could be distilled from copies of
+$\rho(8,\alpha)$, they could therefore be distilled from the same number of copies of
+$\rho(8,-\frac{20}{151})$.
+\end{proof}
+
+\begin{remark}
+The interval is short. The states $\rho(8,\alpha)$ with $-\frac12\le\alpha<-\frac18$ are
+those that are conjectured to be bound entangled~\cite{DSSTT,DCLB}. Faisal's state covers
+$[-\frac{3}{23},-\frac18)$, of length $\frac1{184}$; the corollary covers a length of
+$\frac{9}{1208}$. In floating-point optimisation over $a_1,a_2$ and $Q$ we found no
+certificate with unitarily covariant maps for $\alpha<-0.13248$, so $-\frac{20}{151}\approx
+-0.13245$ appears to be close to the limit of this family in dimension~$8$. This last
+statement is numerical and is not proved here.
+\end{remark}
+
+\section{No covariant certificate in dimensions 3 to 7}
+
+\begin{theorem}\label{thm:lower}
+Let $D\in\{3,4,5,6,7\}$. There is no one-copy certificate $(L,M,Q)$ in dimension $D$ in
+which $L$ and $M$ are unitarily covariant and $(L\otimes M)(\uu)$ is a positive multiple of
+$I+\alpha \swap$ with $\alpha\le-1/D$.
+\end{theorem}
+
+The theorem includes $\alpha=-1/D$, the separable Werner state on the boundary. In
+dimension~$8$ the theorem fails by Theorems~\ref{thm:check} and~\ref{thm:new}.
+
+The proof has three steps: a normal form for $(L,M)$, a symmetry reduction of $Q$, and exact
+infeasibility certificates for the resulting problem, which is a semidefinite feasibility
+problem in $27$ real variables once a product of two parameters is relaxed.
+
+\subsection*{Step 1: normal form}
+Suppose that a certificate as in the theorem exists. If both maps have the first form
+in~\eqref{eq:forms}, or both have the second, then $(L\otimes M)(\uu)$ lies in the span of $I$
+and $\uu$, which does not contain $I+\alpha \swap$ for $\alpha\neq0$. Conditions
+\eqref{c1}--\eqref{c4} are invariant under the exchange of Alice and Bob, which maps
+$\ket{u}$ and $\swap$ to themselves. So we may assume
+\[
+ L(X)=a_1\tr(X)I+c_1X^{T},\qquad M(X)=a_2\tr(X)I+b_2X ,
+\]
+with $a_1\ge|c_1|$, $a_2\ge0$ and $a_2+Db_2\ge0$. By~\eqref{eq:image}, the hypothesis on
+$(L\otimes M)(\uu)$ says $c_1b_2<0$ and
+\begin{equation}\label{eq:npt}
+ D\,a_1a_2+a_1b_2+c_1a_2+D\,c_1b_2\le0 .
+\end{equation}
+If $c_1>0$ and $b_2<0$, then $a_2\ge D|b_2|$ and $a_1\ge c_1$, and the left-hand side
+of~\eqref{eq:npt} equals $a_1(Da_2-|b_2|)+c_1(a_2-D|b_2|)\ge(D^2-1)\,c_1|b_2|>0$, a
+contradiction. So $c_1<0$ and $b_2>0$. Multiplying $L$, $M$ and $Q$ by positive numbers
+preserves the conditions, so we may take $c_1=-1$ and $b_2=1$. Then $a_1\ge1$, $a_2\ge0$,
+and~\eqref{eq:npt} becomes
+\begin{equation}\label{eq:g3}
+ D-a_1+a_2-D\,a_1a_2\ge0 ,\qquad\text{that is,}\qquad (Da_1-1)\,a_2\le D-a_1 .
+\end{equation}
+Hence $1\le a_1\le D$ and $0\le a_2\le(D-a_1)/(Da_1-1)$. The Choi matrix is
+\begin{equation}\label{eq:J}
+ J=(a_1I-\swap)_{A_1A_2}\otimes(a_2I+\uu)_{B_1B_2}
+ =p\,I\otimes I+a_1\,I\otimes\uu-a_2\,\swap\otimes I-\swap\otimes\uu ,\qquad p=a_1a_2 .
+\end{equation}
+
+\subsection*{Step 2: reduction of $Q$}
+
+\begin{lemma}\label{lem:twirl}
+Let $J$ be as in~\eqref{eq:J}. If some Hermitian $Q$ satisfies \eqref{c1}--\eqref{c4}, then
+so does a matrix of the form $Q=\sum_\pi m_\pi B_\pi$ with real $m_\pi$ and
+$m_\pi=m_{\pi^{-1}}$.
+\end{lemma}
+
+\begin{proof}
+For a unitary $U$ on $\C^D$ let $g(U)=U\otimes\bar U\otimes U\otimes U$ on
+$A_1B_1A_2B_2$. Then $g(U)$ commutes with $J$, because $U\otimes U$ commutes with $\swap$ and
+$(\bar U\otimes U)\ket{u}=\ket{u}$. Also $(U\otimes\bar U)\ket{u}=\ket{u}$ on $A_1B_1$, so
+$g(U)$ maps the range of $\ket{u}\otimes I$ to itself. Hence $g(U)Qg(U)^{\dagger}$
+satisfies \eqref{c1}, \eqref{c2} and~\eqref{c4}. It satisfies~\eqref{c3} because
+$(g(U)Qg(U)^{\dagger})^{\Gin}=\tilde g\,Q^{\Gin}\tilde g^{\dagger}$ with the unitary
+$\tilde g=\bar U\otimes U\otimes U\otimes U$. The matrix $J$ and the vector $\ket{u}$ are
+real, so the entrywise complex conjugate of a solution is a solution. The set of solutions
+is convex. So the average $\bar Q$ of $\tfrac12\big(g(U)Qg(U)^{\dagger}+
+\overline{g(U)Qg(U)^{\dagger}}\big)$ over the Haar measure is a solution; it is real and
+symmetric and commutes with every $g(U)$. Then $\bar Q^{\,\Gamma_{B_1}}$ commutes with
+$U^{\otimes4}$ for every $U$, and by Schur--Weyl duality it is a linear combination of the
+$U_\pi$. Since it is real and the $U_\pi$ are real, the coefficients can be taken real, and
+since it is symmetric and $U_\pi^{T}=U_{\pi^{-1}}$, they can be taken with
+$m_\pi=m_{\pi^{-1}}$.
+\end{proof}
+
+\subsection*{Step 3: infeasibility certificates}
+By Steps 1 and 2 it suffices to show that the following system has no solution: real
+numbers $a_1,a_2$ and $m_\pi$ with $1\le a_1\le D$, $a_2\ge0$, \eqref{eq:g3},
+$m_\pi=m_{\pi^{-1}}$, and \eqref{c1}--\eqref{c4} for $J$ as in~\eqref{eq:J} and
+$Q=\sum_\pi m_\pi B_\pi$.
+
+The system is linear in $x=(a_1,a_2,p,m)\in\R^{27}$ except for the equation $p=a_1a_2$. We
+cut $[1,D]$ into intervals $[a_{\mathrm{lo}},a_{\mathrm{hi}}]$ with rational endpoints. On
+such an interval put $b_{\mathrm{hi}}=(D-a_{\mathrm{lo}})/(Da_{\mathrm{lo}}-1)$, so that
+$0\le a_2\le b_{\mathrm{hi}}$, and replace $p=a_1a_2$ by its consequences
+\begin{align*}
+ (a_1-a_{\mathrm{lo}})\,a_2\ge0&:\quad p-a_{\mathrm{lo}}a_2\ge0,\\
+ (a_{\mathrm{hi}}-a_1)\,a_2\ge0&:\quad a_{\mathrm{hi}}a_2-p\ge0,\\
+ (a_{\mathrm{hi}}-a_1)(b_{\mathrm{hi}}-a_2)\ge0&:\quad
+   p-b_{\mathrm{hi}}a_1-a_{\mathrm{hi}}a_2+a_{\mathrm{hi}}b_{\mathrm{hi}}\ge0,\\
+ (a_1-a_{\mathrm{lo}})(b_{\mathrm{hi}}-a_2)\ge0&:\quad
+   b_{\mathrm{hi}}a_1+a_{\mathrm{lo}}a_2-p-a_{\mathrm{lo}}b_{\mathrm{hi}}\ge0 .
+\end{align*}
+The relaxed system on an interval consists of
+\begin{itemize}
+\item the linear equations $m_\pi=m_{\pi^{-1}}$ and~\eqref{c4};
+\item eight linear inequalities $g_i(x)\ge0$: $a_1\ge a_{\mathrm{lo}}$,
+ $a_1\le a_{\mathrm{hi}}$, $a_2\ge0$, the linear form $D-a_1+a_2-Dp\ge0$
+ of~\eqref{eq:g3}, and the four inequalities above;
+\item matrix inequalities $G_k(x)\succeq0$, where each $G_k(x)$ is a compression
+ $V_k^{T}\,(J\pm Q)\,V_k$ or $V_k^{T}\,Q^{\Gin}\,V_k$ to a subspace spanned by integer
+ vectors, and depends affinely on $x$.
+\end{itemize}
+A compression of a positive semidefinite matrix is positive semidefinite, so every solution
+of the original system with $a_1$ in the interval gives a solution of the relaxed system.
+We do not need the compressions to be a complete decomposition. For the same reason it
+does no harm that the verifiers use only those equations of~\eqref{c4} whose indices are at
+most $4$: fewer equations give a larger set of candidates.
+
+Let $x=x_0+Nz$ parametrise the solutions of the linear equations, with $x_0$ and $N$
+rational. An \emph{infeasibility certificate} for the interval consists of positive
+rational numbers $y_i$ and positive definite rational matrices $Y_k$ such that
+\[
+ \sum_i y_i\,g_i(x_0+Nz)+\sum_k\tr\big(Y_k\,G_k(x_0+Nz)\big)=c\qquad\text{for all }z,
+\]
+with a constant $c<0$. If the relaxed system had a solution, the left-hand side would be
+nonnegative, which contradicts $c<0$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:lower}]
+The file \texttt{exact\_certificates\_f2.json} contains infeasibility certificates for the
+$13$ intervals of Table~\ref{tab:intervals}, which cover $[1,D]$ for each $D$. The
+verifiers rebuild $x_0$, $N$, the $g_i$ and the $G_k$ from the definitions, check with exact
+$LDL^{T}$ factorisations that every $Y_k$ is positive definite, check that the coefficient
+of every coordinate of $z$ is exactly zero, and check that $c<0$.
+\end{proof}
+
+\begin{table}[ht]
+\caption{\label{tab:intervals}The intervals for $a_1$ and the constants $c$ of the
+certificates, rounded. The exact rational values are in the certificate file.}
+\begin{tabular}{clc}
+$D$ & intervals & largest $c$\\
+\hline
+$3$ & $[1,3]$ & $-1.0416$\\
+$4$ & $[1,4]$ & $-0.5444$\\
+$5$ & $[1,5]$ & $-0.1905$\\
+$6$ & $[1,\tfrac{13}{8}]$, $[\tfrac{13}{8},\tfrac94]$, $[\tfrac94,\tfrac72]$, $[\tfrac72,6]$ & $-0.0914$\\
+$7$ & $[1,\tfrac{11}{8}]$, $[\tfrac{11}{8},\tfrac{25}{16}]$, $[\tfrac{25}{16},\tfrac74]$,
+      $[\tfrac74,\tfrac52]$, $[\tfrac52,4]$, $[4,7]$ & $-0.0267$\\
+\end{tabular}
+\end{table}
+
+\begin{remark}[What Theorem~\ref{thm:lower} leaves open]
+(a) For $D=2$ there is nothing to ask: every NPT state of two qubits is
+distillable~\cite{HHH97}.
+(b) The theorem restricts $L$ and $M$ to unitarily covariant maps. The state is a Werner
+state, but a twirl of a product $L\otimes M$ is in general not a product, so this is a
+restriction.
+(c) In floating-point tests, conditions \eqref{c1}--\eqref{c4} become feasible for $D=3$ and
+$D=4$ when $L\otimes M$ is replaced by a sum $\sum_tL_t\otimes M_t$ of products of covariant
+maps. Lemma~4 of~\cite{Faisal} does not use the product form. Lemma~5 does, in Appendix~B,
+Part~2, where the pullback of $X_i\otimes Y_j$ is a product $E_i\otimes F_j$. We do not know
+whether this step can be replaced.
+(d) Certificates on two or more copies, and states other than Werner states, are not
+addressed.
+\end{remark}
+
+\section{How to verify}\label{sec:files}
+
+The archive that accompanies this note contains
+\begin{itemize}
+\item \texttt{data/exact\_certificates\_f2.json}: the $24$ integers of
+ Theorem~\ref{thm:new} and the $13$ infeasibility certificates, as integers and pairs
+ (numerator, denominator);
+\item \texttt{verify/verifier\_v1\_py.py}: a verifier in Python that uses only integers and
+ the \texttt{fractions} module of the standard library;
+\item \texttt{verify/verifier\_v2\_cpp.cpp}: a verifier in C++20 with its own
+ arbitrary-precision integer and rational types. It is a port of the Python verifier: the same
+ construction of the matrices in another language and with another arithmetic library, not
+ an independent derivation;
+\item \texttt{verify/run\_verify.sh}: one command that runs both; \texttt{logs/run\_verify.log} is the log of our run.
+\end{itemize}
+Neither verifier uses floating-point arithmetic. Each of them checks
+Theorem~\ref{thm:check} (``Suite~1''), Theorem~\ref{thm:new} (``Suite~2'') and
+Theorem~\ref{thm:lower} (``Suite~3''), and rejects eight deliberately corrupted inputs
+(``Suite~5''). ``Suite~4'' checks constructions for a different problem that are not part of
+this note.
+
+The command is \texttt{./verify/run\_verify.sh}, run from the root of the archive. It needs
+\texttt{python3} and a C++20 compiler. Each verifier prints one line
+\texttt{[PASS]} per suite and the line \texttt{ALL SUITES PASSED}; the script ends with
+\texttt{== ALL CHECKS PASSED ==}. On an Apple M5 Max the whole script took 60 seconds.
+
+\subsection*{Use of AI tools}
+The certificates were found by computer search, and the programs and this text were
+produced with substantial help from AI assistants, including Claude (Anthropic) and Gemini
+(Google). The claims rest on the exact certificates and on the written proofs above. The
+note has not been refereed.
+
+\begin{thebibliography}{9}
+\bibitem{Faisal} I. Faisal, \emph{Bound entanglement with negative partial transpose
+ exists}, arXiv:2611.34921v1 (24 November 2026).
+\bibitem{OpenAI} OpenAI, \emph{Entanglement with zero distillable secret key in local
+ dimension ten}, preprint, 27 September 2026,
+ \url{https://github.com/openai/math/tree/main/preprints}.
+\bibitem{HHH98} M. Horodecki, P. Horodecki and R. Horodecki, \emph{Mixed-state entanglement
+ and distillation: is there a ``bound'' entanglement in nature?}, Phys.\ Rev.\ Lett.\
+ \textbf{80} (1998), 5239--5242.
+\bibitem{HHH97} M. Horodecki, P. Horodecki and R. Horodecki, \emph{Inseparable two spin-$\frac12$
+ density matrices can be distilled to a singlet form}, Phys.\ Rev.\ Lett.\ \textbf{78}
+ (1997), 574--577.
+\bibitem{HH99} M. Horodecki and P. Horodecki, \emph{Reduction criterion of separability and
+ limits for a class of distillation protocols}, Phys.\ Rev.\ A \textbf{59} (1999),
+ 4206--4216.
+\bibitem{DSSTT} D. P. DiVincenzo, P. W. Shor, J. A. Smolin, B. M. Terhal and A. V.
+ Thapliyal, \emph{Evidence for bound entangled states with negative partial transpose},
+ Phys.\ Rev.\ A \textbf{61} (2000), 062312.
+\bibitem{DCLB} W. D\"ur, J. I. Cirac, M. Lewenstein and D. Bru\ss, \emph{Distillability and
+ partial transposition in bipartite systems}, Phys.\ Rev.\ A \textbf{61} (2000), 062313.
+\bibitem{Werner} R. F. Werner, \emph{Quantum states with Einstein--Podolsky--Rosen
+ correlations admitting a hidden-variable model}, Phys.\ Rev.\ A \textbf{40} (1989),
+ 4277--4281.
+\end{thebibliography}
+
+\end{document}

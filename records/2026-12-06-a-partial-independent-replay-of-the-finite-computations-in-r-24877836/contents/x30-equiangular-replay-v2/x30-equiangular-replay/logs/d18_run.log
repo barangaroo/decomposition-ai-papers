@@ -1,0 +1,236 @@
+=== 1. Numeric re-evaluation (audit_arith.py) ===
+PASS Lemma 2.2: q^2 <= 336/13 (paper 336/13)
+PASS Lemma 2.2: 25 <= 336/13 < 49, so odd q in {3,5}
+PASS Lemma 2.2: r >= 475/27 > 17 at q=5
+PASS Lemma 2.2: 57 > 2d and N_{1/3}(18)=34 < 57
+PASS (1): trF=290, trF^2=4756, ||F-16I||^2=84
+PASS Lemma 2.5: lambda_max(F) <= 16+sqrt84 < 26 < 58
+PASS (4): ||F-(290/18)I||^2 = 754/9
+PASS (4): 18^2*(754/9)/18 = 1508
+PASS (4): Cauchy-Schwarz constant algebra
+PASS (3): (5n)^2 <= d(n^2+24n) is the Gram trace inequality
+PASS (3): B(15..18) = [36, 42, 51, 61]
+PASS Sec 2.2.2: tr(P^2) <= 24n + n^2(1-h^2) (expansion)
+PASS Lemma 1.3, q=5: w^2=6, x^2=4, (x,w)=3
+PASS Lemma 1.3: nonpartner pairings [Fraction(1, 1), Fraction(2, 1)], partner pairing -1
+PASS Lemma 1.3 integrality/evenness for q=3
+PASS Lemma 1.3 integrality/evenness for q=5
+PASS Lemma 1.3 integrality/evenness for q=7
+PASS Lemma 1.3 integrality/evenness for q=9
+PASS Lemma 1.3 integrality/evenness for q=11
+PASS Lemma 1.2: complement dimension >= 4, so form of dim >= 5 for Meyer
+PASS Sec 2.5 A24 example m=0: sum z^2 = 4, feasible=True
+PASS Sec 2.5 A24 example m=5: sum z^2 = 5, feasible=True
+PASS Sec 2.5 A24 example m=10: sum z^2 = 8, feasible=False
+PASS Sec 2.5 A24 example m=15: sum z^2 = 13, feasible=False
+PASS Sec 2.5 A24 example m=20: sum z^2 = 20, feasible=True
+PASS Sec 2.5 A24 example: C(10,4)/5 = 42
+PASS Prop 2.8 r=16: 4B >= 8462/9 > 928
+PASS Prop 2.8 r=16..18 excluded by B <= 232
+PASS Prop 2.8 r=14: B >= 403/2 > 194
+PASS Prop 2.8 r=15: B >= 1964/9 > 210
+PASS Prop 2.8 r=14: at most four quintets, B <= 194
+PASS Prop 2.8 r=15: B <= 3*58+36 = 210
+PASS Prop 2.8 r=13: B >= 1664/9 (paper: 185)
+PASS Prop 2.8 r=13: 36+28^2/18+6(13/9)^2 = 2486/27 > 84
+PASS Prop 2.8 2<=r<=7: r(68-8r)+(2+2r)^2/18 > 84
+PASS Prop 2.8: (t-14)^2-8t = (t-18)^2-128
+PASS Prop 2.8 r=12 no quintet: E >= 720-696+400/6 > 84
+PASS Prop 2.8 r=8: 64+18^2/10 > 84
+PASS Prop 2.8 r=8 algebra with d/2+3t/4<=28
+PASS Prop 2.8 one quintet: 872-68r-100 >= 92 for r<=10
+PASS Prop 2.8 one quintet r=6: s-block completion = 872-68r-4a^2
+PASS Prop 2.8 one quintet r=7: s-block completion = 872-68r-4a^2
+PASS Prop 2.8 one quintet r=8: s-block completion = 872-68r-4a^2
+PASS Prop 2.8 one quintet r=9: s-block completion = 872-68r-4a^2
+PASS Prop 2.8 one quintet r=10: s-block completion = 872-68r-4a^2
+PASS Prop 2.8 one quintet r=11: s-block completion = 872-68r-4a^2
+PASS Prop 2.8 one quintet r=12: s-block completion = 872-68r-4a^2
+PASS Prop 2.8 two quintets: 864-68r > 84 exactly for r <= 11
+PASS Prop 2.8: (U-18)^2 - (128-8U) = (U-14)^2 >= 0
+PASS Prop 2.8: (U+14)^2/2 - 28U = (U-14)^2/2 >= 0
+PASS Prop 2.8 three quintets: 180-4n >= 120
+audit_arith: ALL PASS (numeric re-evaluation only; see the module docstring for what is not covered)
+PASS 1. Numeric re-evaluation (audit_arith.py): exit code 0
+
+=== 2. 57-line lower bound (lower57.py) ===
+PASS number of vectors = 57
+PASS vectors distinct
+PASS all squared norms = 5
+PASS off-diagonal Gram values = [Fraction(-1, 1), Fraction(1, 1)]
+PASS vectors lie in 1^perp + 1^perp (dim 18)
+PASS Gram matrix PSD (exact LDL^T, nonnegative pivots, zero pivot => zero row)
+PASS exact rank over Q = 18
+PASS trace ratio = 475/27 > 17
+lower57: ALL PASS
+PASS 2. 57-line lower bound (lower57.py): exit code 0
+
+=== T1. Theorem 2.4: type counts, ranks <= 5, tables of Section 2.3 (thm24_tables.py) ===
+PASS Table 1: ADE types of ranks 1..5: [1, 2, 3, 6, 9] (paper: 1, 2, 3, 6, 9)
+PASS Table 1 and Section 2.4.2: ranks 6..15: [16, 24, 39, 57, 88, 128, 193, 276, 403, 570], total 1794 (paper: [16, 24, 39, 57, 88, 128, 193, 276, 403, 570], 1794)
+PASS Table 1: ranks 16, 17, 18: [815, 1137, 1599] (paper: 815, 1137, 1599)
+PASS Section 2.4.1: of the 21 types of rank <= 5 exactly ['A5', 'D5'] satisfy R - 2h_j + 3 >= 2 and 84 >= sum_j d_j max(0, 60 - 8(R - 2h_j + 3)) (paper: only A5, D5 remain)
+PASS Section 2.4.1: B(6)+6+B(13) = 39 and 2+B(6)+B(13) = 35 (paper: 39, 35)
+PASS Section 2.4.2: bounds for A6..A10, D6, D7: {'A6': 36, 'A7': 34, 'A8': 34, 'A9': 34, 'A10': 33, 'D6': 33, 'D7': 31} (paper: 36, 34, 34, 34, 33 and 33, 31)
+PASS Section 2.4.2: root-energy lower bounds of A1^4 A2 and A1^2 A2^2: [104, 88] (paper: 104, 88; both > 84)
+PASS Section 2.4.2: the printed rows sum to 1794, 1097, 1078 and differ exactly by the ten pure types, A6..A10, D6, D7 and the two rank-six types, rank by rank [5, 3, 2, 2, 2, 1, 1, 1, 1, 1] (the rows 1097 and 1078 themselves are NOT recomputed here)
+PASS Lemma 2.7 / contribution table: all admissible sign-word sets enumerated; values by number of lines: size 2 [[0], [6], [-8]], size 3 [[0], [6], [0], [-18], [-48]], size 5 [[0], [0], [-8], [-24], [-48], [-80]] (paper: {2: [0, 6, -8], 3: [0, 6, 0, -18, -48], 5: [0, 0, -8, -24, -48, -80]}); the largest numbers of lines are 2, 4, 5
+PASS Section 2.3.1: triple capacities for a = 1..9: [8, 8, 7, 8, 9, 10, 6, 4, 0] (paper: [8, 8, 7, 8, 9, 10, 6, 4, 0])
+PASS Section 2.3.2: triple capacities for a = 1..10: [12, 9, 10, 10, 12, 13, 10, 8, 4, 0] (paper: [12, 9, 10, 10, 12, 13, 10, 8, 4, 0])
+PASS Section 2.3.2 table, m = 10: partitions with capacity >= 10 and the four bounds for d: 9 rows, all equal to the paper's nine rows: True
+PASS Section 2.3.2 table, m = 11: {(2, 2, 3, 3): (6, 10, 4, 4)} (paper: only (2,2,3,3) with (6,10,4,4))
+PASS Section 2.3.3: part sizes (z,a,b,c) [(0, 3, 4, 4), (1, 2, 4, 4), (2, 1, 4, 4), (2, 2, 3, 4)] with triple capacities [12, 13, 13, 12] (paper: [(2, 1, 4, 4), (2, 2, 3, 4), (1, 2, 4, 4), (0, 3, 4, 4)], [12, 13, 13, 12])
+PASS Section 2.3.3: a check word of weight b <= 4 is impossible (84 < (T-16b)^2/b + (2+16b-T)^2/(18-b) for every T <= 8 C(b,2)), and weight b >= 9 allows at most (11-b) floor(b/2) <= 8 triples
+THEOREM 2.4 TABLE CHECKS PASSED (Sections 2.2.4, 2.3 tables, 2.4.1, closed forms of 2.4.2)
+PASS T1. Theorem 2.4: type counts, ranks <= 5, tables of Section 2.3 (thm24_tables.py): exit code 0
+
+=== T2. Theorem 2.4: Section 2.4.5 integral branch, Type II codes (thm24_codes.py) ===
+(nine codes scanned after 163s)
+
+PASS a five-point support carries at most 5 lines (exact maximum over the 16 sign patterns up to negation; paper: 'each five-set contributes at most five lines')
+=== all ordered pairs (O, Z), no symmetry ===
+PASS g24: certified Type II code; 2691920 ordered pairs (O, Z) tested = C(24,3) C(21,3) = 2691920; singleton 0, capacity 2691920, two positions 0, trace 0, left 0
+PASS g24: no pair (O, Z) survives the four tests
+PASS g24: at most 9 supports for any (O, Z) (paper: <= 9, hence at most 45 lines)
+PASS d24: certified Type II code; 2691920 ordered pairs (O, Z) tested = C(24,3) C(21,3) = 2691920; singleton 300960, capacity 2390960, two positions 0, trace 0, left 0
+PASS d24: no pair (O, Z) survives the four tests
+PASS e8^3: certified Type II code; 2691920 ordered pairs (O, Z) tested = C(24,3) C(21,3) = 2691920; singleton 191520, capacity 2500400, two positions 0, trace 0, left 0
+PASS e8^3: no pair (O, Z) survives the four tests
+PASS d16e8: certified Type II code; 2691920 ordered pairs (O, Z) tested = C(24,3) C(21,3) = 2691920; singleton 191520, capacity 2497264, two positions 3136, trace 0, left 0
+PASS d16e8: no pair (O, Z) survives the four tests
+PASS d12^2: certified Type II code; 2691920 ordered pairs (O, Z) tested = C(24,3) C(21,3) = 2691920; singleton 136800, capacity 2524560, two positions 30560, trace 0, left 0
+PASS d12^2: no pair (O, Z) survives the four tests
+PASS d10e7^2: certified Type II code; 2691920 ordered pairs (O, Z) tested = C(24,3) C(21,3) = 2691920; singleton 109440, capacity 2450912, two positions 106088, trace 25480, left 0
+PASS d10e7^2: no pair (O, Z) survives the four tests
+PASS d8^3: certified Type II code; 2691920 ordered pairs (O, Z) tested = C(24,3) C(21,3) = 2691920; singleton 82080, capacity 2479568, two positions 125664, trace 4608, left 0
+PASS d8^3: no pair (O, Z) survives the four tests
+PASS d6^4: certified Type II code; 2691920 ordered pairs (O, Z) tested = C(24,3) C(21,3) = 2691920; singleton 54720, capacity 2531760, two positions 36288, trace 69120, left 32
+PASS d6^4: 32 pairs survive the four tests (paper: one representative left, orbit size 32)
+PASS d4^6: certified Type II code; 2691920 ordered pairs (O, Z) tested = C(24,3) C(21,3) = 2691920; singleton 27360, capacity 2650880, two positions 2160, trace 0, left 11520
+PASS d4^6: 11520 pairs survive the four tests (paper: one representative left, orbit size 11520)
+
+=== classes under the paper's coordinate permutations (table of Section 2.4.5) ===
+PASS d12^2: classes (cuts, singleton, capacity, two positions, trace, left) = (66, 8, 54, 4, 0, 0) (paper: (66, 8, 54, 4, 0, 0)); 1 verified component exchange(s)
+PASS d10e7^2: classes (cuts, singleton, capacity, two positions, trace, left) = (195, 23, 162, 8, 2, 0) (paper: (195, 23, 162, 8, 2, 0)); 1 verified component exchange(s)
+PASS d8^3: classes (cuts, singleton, capacity, two positions, trace, left) = (129, 10, 108, 10, 1, 0) (paper: (129, 10, 108, 10, 1, 0)); 3 verified component exchange(s)
+PASS d6^4: classes (cuts, singleton, capacity, two positions, trace, left) = (138, 9, 117, 7, 4, 1) (paper: (138, 9, 117, 7, 4, 1)); 4 verified component exchange(s)
+PASS d6^4: the surviving pairs form one class of size [32] (paper: 32)
+PASS d4^6: classes (cuts, singleton, capacity, two positions, trace, left) = (34, 3, 29, 1, 0, 1) (paper: (34, 3, 29, 1, 0, 1)); 12 verified component exchange(s)
+PASS d4^6: the surviving pairs form one class of size [11520] (paper: 11520)
+PASS table totals (562, 53, 470, 30, 7, 2) (paper: (562, 53, 470, 30, 7, 2))
+
+=== the two surviving cases: upper bound for the number of lines ===
+PASS d6^4: 32 surviving pair(s) treated; 36 supports; components (supports, line bound, method) [(12, 18, 'counting argument, ingredients checked'), (12, 18, 'counting argument, ingredients checked'), (12, 18, 'counting argument, ingredients checked')]; sum of the component bounds 54 for each (paper: at most 54) < 58
+PASS d4^6: 1 surviving pair(s) treated; 18 supports; components (supports, line bound, method) [(2, 8, 'exact clique number'), (2, 8, 'exact clique number'), (2, 8, 'exact clique number'), (4, 10, 'exact clique number'), (4, 10, 'exact clique number'), (4, 10, 'exact clique number')]; sum of the component bounds 54 for each (paper: at most 54) < 58
+
+runtime 172s
+SECTION 2.4.5 INTEGRAL BRANCH (TYPE II CODES) CHECKS PASSED
+PASS T2. Theorem 2.4: Section 2.4.5 integral branch, Type II codes (thm24_codes.py): exit code 0
+
+=== T3. Theorem 2.4: root rank 18, exact re-check of certificates (thm24_sieve_verify.py) ===
+rank 18: 1599 root types (Table 1: 1599); 1585 excluded (88 of them by the E8 block inequality, the others by exactly re-checked stored cuts; 2408 cuts stored); 0 FAILED verification; 14 left
+  left, only A1 and even-rank D factors (11): ['A1^10 D4^2', 'A1^10 D8', 'A1^12 D6', 'A1^14 D4', 'A1^18', 'A1^4 D4^2 D6', 'A1^4 D6 D8', 'A1^6 D4^3', 'A1^6 D6^2', 'A1^8 D4 D6', 'D6^3']
+  left, other (3): ['A1 A3 A7^2', 'A1^3 A5^3', 'A9^2']
+RANK 18 CERTIFICATES CONFIRMED: frontier = 11 integral types + A9^2, A1 A3 A7^2, A1^3 A5^3, as in the manuscript (these fourteen types are not excluded by the certificates)
+PASS T3. Theorem 2.4: root rank 18, exact re-check of certificates (thm24_sieve_verify.py): exit code 0
+
+=== T4. Theorem 2.4: root rank 17, exact re-check of certificates; four types stay open (thm24_sieve_verify.py) ===
+rank 17: 1137 root types (Table 1: 1137); 1131 excluded (57 of them by the E8 block inequality, the others by exactly re-checked stored cuts; 32900 cuts stored); 0 FAILED verification; 6 left
+  left (type, square class): [('A1^3 A3^2 D4^2', 6), ('A1^4 A3 D4 D6', 6), ('A1^6 A3 D4^2', 6), ('A1^7 A5^2', 6), ('A3 A5^2 D4', 6), ('A5 A7 D5', 3)]
+  A3 A5^2 D4, q = 6: 34 labels left, rows ["((0,), (0, 3), 'd', 0)", "((1,), (0, 0), 'd', 3)", "((1,), (1, 1), '0', 1)"] (manuscript: ['a', 'c', "d'"] = ["((0,), (0, 3), 'd', 0)", "((1,), (0, 0), 'd', 3)", "((1,), (1, 1), '0', 1)"]) OK
+  A5 A7 D5, q = 3: 17 labels left, rows ["((0,), (1,), 's', 3)", "((1,), (2,), '0', 2)", "((3,), (0,), 'v', 0)"] (manuscript: ['B', 'E', 'G'] = ["((0,), (1,), 's', 3)", "((1,), (2,), '0', 2)", "((3,), (0,), 'v', 0)"]) OK
+  NOT excluded by this replay and not terminal in the manuscript: [('A1^3 A3^2 D4^2', 6), ('A1^4 A3 D4 D6', 6), ('A1^6 A3 D4^2', 6), ('A1^7 A5^2', 6)]
+RANK 17 CERTIFICATES CONFIRMED; RANK 17 IS NOT CLOSED: the manuscript's two terminal types are left with exactly its rows, and FOUR FURTHER BRANCHES ARE NOT EXCLUDED BY THIS REPLAY (listed above)
+PASS T4. Theorem 2.4: root rank 17, exact re-check of certificates; four types stay open (thm24_sieve_verify.py): exit code 0
+
+PASS type lists: 18 ordinary types of Table 2 and the 4 exceptional types
+=== 3./4. Stage B (22 types) and Stage C (4 exceptional types), 6 worker process(es) ===
+(computations finished after 935s)
+
+=== 3. Stage B: eighteen ordinary types (Sec. 2.6.1, Table 2) ===
+PASS D24       det=1, N2=24h=1104, N4=170064, choices=3 (paper 3), bound=42 (paper 42) < 116
+PASS D16E8     det=1, N2=24h=720, N4=179280, choices=8 (paper 8), bound=59 (paper 59) < 116
+PASS E8^3      det=1, N2=24h=720, N4=179280, choices=10 (paper 10), bound=49 (paper 49) < 116
+PASS A24       det=1, N2=24h=600, N4=182160, choices=9 (paper 9), bound=60 (paper 60) < 116
+PASS D12^2     det=1, N2=24h=528, N4=183888, choices=13 (paper 13), bound=66 (paper 66) < 116
+PASS A17E7     det=1, N2=24h=432, N4=186192, choices=20 (paper 20), bound=72 (paper 72) < 116
+PASS D10E7^2   det=1, N2=24h=432, N4=186192, choices=24 (paper 24), bound=73 (paper 73) < 116
+PASS A15D9     det=1, N2=24h=384, N4=187344, choices=25 (paper 25), bound=75 (paper 75) < 116
+PASS D8^3      det=1, N2=24h=336, N4=188496, choices=38 (paper 38), bound=78 (paper 78) < 116
+PASS A12^2     det=1, N2=24h=312, N4=189072, choices=40 (paper 40), bound=80 (paper 80) < 116
+PASS A11D7E6   det=1, N2=24h=288, N4=189648, choices=51 (paper 51), bound=83 (paper 83) < 116
+PASS E6^4      det=1, N2=24h=288, N4=189648, choices=52 (paper 52), bound=80 (paper 80) < 116
+PASS A9^2D6    det=1, N2=24h=240, N4=190800, choices=83 (paper 83), bound=90 (paper 90) < 116
+PASS D6^4      det=1, N2=24h=240, N4=190800, choices=94 (paper 94), bound=91 (paper 91) < 116
+PASS A8^3      det=1, N2=24h=216, N4=191376, choices=108 (paper 108), bound=96 (paper 96) < 116
+PASS A7^2D5^2  det=1, N2=24h=192, N4=191952, choices=154 (paper 154), bound=101 (paper 101) < 116
+PASS A6^4      det=1, N2=24h=168, N4=192528, choices=228 (paper 228), bound=109 (paper 109) < 116
+PASS D4^6      det=1, N2=24h=144, N4=193104, choices=404 (paper 404), bound=112 (paper 112) < 116
+PASS total choices of w over the 18 types = 1364 (paper 1364)
+PASS D4^6: 218 choices need the mark, 2646 marked refinements, max 112 (paper 218, 2646, 112)
+
+=== 4. Stage B + C: four exceptional types (Secs. 2.6.2-2.7, Tables 3, 4) ===
+PASS A5^4D4: det=1, N2=24h=144, glue order 72 (paper 72)
+PASS A5^4D4: height pass agrees between the searched glue model and the manuscript glue model: choices 374, need mark 119, marks 1637, surviving marks 3
+PASS A5^4D4: 11 glue automorphisms, each verified on every glue word and on the norm-4 shell
+PASS A5^4D4: labels (w, K) by marked factor {'A5': 1604, 'D4': 347} (paper shapes x factors {'A5': 1604, 'D4': 347})
+PASS A5^4D4: orbits {'A5': 60, 'D4': 20} <= paper representatives {'A5': 131, 'D4': 35} (the manuscript's list may be finer than the orbits)
+PASS A5^4D4: 1 orbits of surviving marks (paper Table 3: 1 records need the rank test)
+PASS A5^4D4: all 3 surviving marks lie in the orbit of a tested representative
+PASS A5^4D4: every representative excluded by a completed test, zero passing
+PASS A5^4D4: rank d -> pairs tested {21: [3]} (paper Table 4 {21: [3]})
+PASS A4^6: det=1, N2=24h=120, glue order 125 (paper 125)
+PASS A4^6: height pass agrees between the searched glue model and the manuscript glue model: choices 666, need mark 654, marks 7278, surviving marks 396
+PASS A4^6: 11 glue automorphisms, each verified on every glue word and on the norm-4 shell
+PASS A4^6: labels (w, K) by marked factor {'A4': 3774} (paper shapes x factors {'A4': 3774})
+PASS A4^6: orbits {'A4': 28} (paper representatives {'A4': 28})
+PASS A4^6: 2 orbits of surviving marks (paper Table 3: 2 records need the rank test)
+PASS A4^6: all 396 surviving marks lie in the orbit of a tested representative
+PASS A4^6: every representative excluded by a completed test, zero passing
+PASS A4^6: rank d -> pairs tested {21: [0, 0]} (paper Table 4 {21: [0, 0]})
+PASS A3^8: det=1, N2=24h=96, glue order 256 (paper 256)
+PASS A3^8: height pass agrees between the searched glue model and the manuscript glue model: choices 1432, need mark 1416, marks 12560, surviving marks 5504
+PASS A3^8: 12 glue automorphisms, each verified on every glue word and on the norm-4 shell
+PASS A3^8: labels (w, K) by marked factor {'A3': 8640} (paper shapes x factors {'A3': 8640})
+PASS A3^8: orbits {'A3': 17} (paper representatives {'A3': 17})
+PASS A3^8: 8 orbits of surviving marks (paper Table 3: 8 records need the rank test)
+PASS A3^8: all 5504 surviving marks lie in the orbit of a tested representative
+PASS A3^8: every representative excluded by a completed test, zero passing
+PASS A3^8: rank d -> pairs tested {20: [0, 0], 21: [0, 0, 0, 0, 12, 36]} (paper Table 4 {20: [0, 0], 21: [0, 0, 0, 0, 12, 36]})
+PASS A2^12: det=1, N2=24h=72, glue order 729 (paper 729)
+PASS A2^12: height pass agrees between the searched glue model and the manuscript glue model: choices 3852, need mark 3828, marks 20724, surviving marks 20724
+PASS A2^12: 12 glue automorphisms, each verified on every glue word and on the norm-4 shell
+PASS A2^12: labels (w, K) by marked factor {'A2': 20988} (paper shapes x factors {'A2': 20988})
+PASS A2^12: orbits {'A2': 5} (paper representatives {'A2': 5})
+PASS A2^12: 4 orbits of surviving marks (paper Table 3: 4 records need the rank test)
+PASS A2^12: all 20724 surviving marks lie in the orbit of a tested representative
+PASS A2^12: every representative excluded by a completed test, zero passing
+PASS A2^12: rank d -> pairs tested {21: [0, 3, 36, 472614]} (paper Table 4 {21: [0, 3, 36, 472614]})
+PASS terminal records in total: 15 (paper 15)
+PASS plane tests with distinguished first normal: 472704 (paper 472704)
+PASS passing planes: 0 (paper 0)
+PASS largest cell: 36 axes (paper 36)
+
+Orbit table (Stage C)
+type     rep w#     mark orbit labels marks covered cands full bound axes   d  k   pairs passing
+A5^4D4      259 (20, 21)            1             3   444        124  222  21  3       3       0
+A4^6         68   (0, 1)          120           360   444        118  222  21  3       0       0
+A4^6        156   (0, 1)           12            36   432        130  216  21  3       0       0
+A3^8        128   (0, 1)         1344          2688   444        118  222  21  3       0       0
+A3^8        130 (21, 22)          224           224   576        126  288  20  2       0       0
+A3^8        134   (0, 1)          672          1344   432        122  216  21  3       0       0
+A3^8        137  (9, 10)          112           112   576        128  288  20  2       0       0
+A3^8        141   (0, 1)          168           336   432        128  216  21  3       0       0
+A3^8        317   (0, 1)          112           224   420        144  210  21  3      36       0
+A3^8        317   (3, 4)          448           448   378        118  189  21  3      12       0
+A3^8        753   (0, 1)          128           128   378        126  189  21  3       0       0
+A2^12         5   (0, 1)         1980          1980   444        124  222  21  3       3       0
+A2^12       244   (0, 1)         9504          9504   432        130  216  21  3       0       0
+A2^12       246   (0, 1)         7920          7920   420        144  210  21  3      36       0
+A2^12       424   (0, 1)         1320          1320   408        144  204  21  3  472614       0
+
+runtime 935s
+ALL d18 CHECKS PASSED (Prop. 2.3, Sections 2.5-2.7, and the covered parts of Theorem 2.4).
+Theorem 2.4 is covered only in part.  Of its 5,366 root types: 2,735 excluded by recomputation (19 of rank <= 5, 1,131 of rank 17, 1,585 of rank 18); 11 of rank 18 excluded by the Type II code scan, given the paper's reduction to codes; 7 only reduced to the paper's terminal cases (prose bounds, not checked); 4 of rank 17 not excluded (A1^7 A5^2, A1^6 A3 D4^2, A1^4 A3 D4 D6, A1^3 A3^2 D4^2); 2,609 of ranks 6-16 not touched.
+Lemmas 2.5-2.7 and Proposition 2.8 are prose (tables recomputed only).  Theorem 2.4 is NOT verified and N(18) <= 57 is NOT independently established.
+EXIT=0 (wall 936 s, 2026-12-06, three runners in parallel on a loaded 18-core Apple M5 Max)

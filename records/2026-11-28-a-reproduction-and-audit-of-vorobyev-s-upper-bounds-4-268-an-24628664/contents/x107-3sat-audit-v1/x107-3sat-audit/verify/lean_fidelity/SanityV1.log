@@ -1,0 +1,19 @@
+'FidelityV1.F8_unsat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FidelityV1.F7_sat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FidelityV1.prob_3_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FidelityV1.prob_3_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FidelityV1.clause_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+def SatUpper.satisfiabilityProbability : ℕ → ℕ → ℝ :=
+fun n M => ↑{F | Satisfiable F}.card / ↑(Fintype.card (Formula n M))
+def SatUpper.Satisfiable : {n M : ℕ} → Formula n M → Prop :=
+fun {n M} F => ∃ σ, Satisfies σ F
+def SatUpper.Satisfies : {n M : ℕ} → Assignment n → Formula n M → Prop :=
+fun {n M} σ F => ∀ (i : Fin M), ¬Violates σ (F i)
+def SatUpper.Violates : {n : ℕ} → Assignment n → Clause n → Prop :=
+fun {n} σ c => ∀ (j : Fin 3), σ (↑c.1 j) = c.2 j
+@[reducible] def SatUpper.Clause : ℕ → Type :=
+fun n => { v // Function.Injective v } × (Fin 3 → Bool)
+@[reducible] def SatUpper.Formula : ℕ → ℕ → Type :=
+fun n M => Fin M → Clause n
+@[reducible] def SatUpper.Assignment : ℕ → Type :=
+fun n => Fin n → Bool

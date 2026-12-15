@@ -1,0 +1,29 @@
+1325a1326
+>     _seen_keys = set()  # DEDUP PATCH (7D): hash lookup replaces O(V^2) linear scan
+1351,1357c1352,1359
+<         # Deduplicate
+<         is_dup = False
+<         for prev in verts_mp:
+<             if _mp_norm(_mp_sub(prev, y_vec)) < mp.mpf("1e-30"):
+<                 is_dup = True
+<                 break
+<         if not is_dup:
+---
+>         # Deduplicate. DEDUP PATCH (7D): the original compared y_vec with every earlier vertex
+>         # (O(V^2), ~27 h at V = 40320). Key each vertex by its coordinates rounded to 30
+>         # significant digits, i.e. the same 1e-30 tolerance; distinct Voronoi vertices differ by
+>         # far more. A rounding-boundary miss could only keep a duplicate, which does not change
+>         # any max/min the certificate computes.
+>         key = tuple(mp.nstr(c, 30) for c in y_vec)
+>         if key not in _seen_keys:
+>             _seen_keys.add(key)
+2109c2111,2117
+<     vor = Voronoi(all_pts)
+---
+>     # SEEDING-ONLY PATCH (7D): Qhull's default options hit a 'wide merge' precision error on
+>     # near-cospherical 7D lattice shells. Q12 allows that merge. The seed only proposes
+>     # candidate facet neighbours; the exact refinement + completeness check below decides.
+>     try:
+>         vor = Voronoi(all_pts)
+>     except Exception:
+>         vor = Voronoi(all_pts, qhull_options="Qbb Qc Qz Qx Q12")

@@ -1,0 +1,71 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{url}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+
+\title{Exact Bilinear Complexity of $\mathbb{Z}[\zeta_{12}]$, $C_6/\mathbb{F}_2$, and $(\mathbb{Z}/4\mathbb{Z})[x]/(x^6 \pm 1)$}
+\author{Aditya Reddy Pullagurla\\ \small Independent Researcher}
+\date{November 2026}
+
+\begin{document}
+\sloppy\emergencystretch=3em
+\maketitle
+
+\begin{abstract}
+We determine the exact bilinear complexity of the twelfth cyclotomic integer ring $\mathbb{Z}[\zeta_{12}] = \mathbb{Z}[x]/(x^4-x^2+1)$ and the degree-$6$ cyclic/negacyclic rings $C_6/\mathbb{F}_2 = \mathbb{F}_2[x]/(x^6\pm 1)$ and $(\mathbb{Z}/4\mathbb{Z})[x]/(x^6\pm 1)$. Specifically, $R_{\mathbb{F}_2}(\mathbb{F}_2[x]/(x^4+x^2+1)) = R_{\mathbb{Z}/4\mathbb{Z}}((\mathbb{Z}/4\mathbb{Z})[x]/(x^4-x^2+1)) = R_{\mathbb{Z}}(\mathbb{Z}[\zeta_{12}]) = 9$ (with $R_{\mathbb{F}_3} = 8$ exact), and $R_{\mathbb{F}_2}(C_6) = R_{\mathbb{Z}/4\mathbb{Z}}((\mathbb{Z}/4\mathbb{Z})[x]/(x^6\pm 1)) = 12$, closing the open $[11,12]$ entry for $C_6/\mathbb{F}_2$ in Wang (\texttt{arXiv:2603.07280v11}, Table~5) and proving zero mod-$4$ jump. In addition, we prove $R_{\mathbb{Z}}(\mathbb{Z}[y]/(y^3+1))=5$ exact, exhibit a rank-$15$ exact $\mathbb{Z}$-scheme for $\mathbb{Z}[x]/(x^6+1)$ and a rank-$14$ $\mathbb{F}_3$-scheme for $\mathbb{F}_3[x]/(x^6+1)$ (improving Wang Table~7), and document a structural weight-$1$ mod-$4$ Farkas lift obstruction on $400/400$ rank-$22$ $\mathbb{F}_2$-schemes of $(\mathbb{Z}/4\mathbb{Z})[x]/(x^8+1)$.
+\end{abstract}
+
+\section{Context and prior bounds}
+$R_{R}(A)$ denotes the bilinear complexity (tensor rank of the multiplication map) of an algebra $A$ that is free of finite rank over a commutative ring $R$. Wang \cite[v11, Table~5]{Wang} lists the interval $[11,12]$ for the cyclic algebra $C_6 = \mathbb{F}_2[x]/(x^6-1)$; Theorem~2 below gives the exact value $12$. The gap between the rank over $\mathbb{Z}$ and the rank over $\mathbb{Q}$ in Theorem~1 is a further instance of the phenomenon studied in \cite{P3}, where it is shown that the rank over $\mathbb{Z}$ can exceed the rank over every field; the mod-$4$ lifting test used here is the one introduced there. Upper bounds come from nested Karatsuba multiplication \cite{KO} and from flip-graph search. Related exhaustive methods over finite fields are \cite{BDEZ,Wang}.
+
+\section{Main Theorems}
+
+\begin{theorem}[{Exact rank of $\mathbb{Z}[\zeta_{12}]$ and $\mathbb{F}_2[x]/(x^4+x^2+1)$}]
+$R_{\mathbb{F}_2}(\mathbb{F}_2[x]/(x^4+x^2+1)) = R_{\mathbb{Z}/4\mathbb{Z}}((\mathbb{Z}/4\mathbb{Z})[x]/(x^4-x^2+1)) = R_{\mathbb{Z}}(\mathbb{Z}[\zeta_{12}]) = 9$, $R_{\mathbb{F}_3}(\mathbb{F}_3[x]/(x^4-x^2+1)) = 8$, and $R_{\mathbb{Z}}(\mathbb{Z}[x]/(x^4+x^2+1)) = 9$ (versus $R_{\mathbb{Q}} = 6$).
+\end{theorem}
+
+\noindent\textit{Verification.} Two independent, zero-shared-code exact verifiers confirm $R_{\mathbb{F}_2}(\mathbb{F}_2[x]/(x^4+x^2+1)) \ge 9$: (A) C++20 zero-symmetry rank-$1$ basis enumeration (\texttt{verify\_phase2c\_part1.cpp}, $82.47\,\mathrm{s}$, $137.58\times 10^6$ nodes) finds $|B_7|=|B_8|=0$ while recovering the exact $9{,}248$ rank-$8$ bases ($1{,}440$ subspaces) on positive control $\mathbb{F}_2[x]/(x^4+1)$; (B) pure Python~3 stdlib left-mode coding / rank-$1$ matrix equation solver (\texttt{verify\_phase2c\_part1.py}, $0.724\,\mathrm{s}$) enumerates all $255$ admissible $U$-multisets into $11$ $G_{\mathrm{dual}}$-orbits and proves $0/11$ admit rank-$8$ solutions (while recovering an explicit rank-$8$ decomposition on $\mathbb{F}_2[x]/(x^4+1)$). Nested Karatsuba ($3\times 3$) supplies exact $64/64$ $\mathbb{Z}$-schemes of rank~$9$.
+
+\begin{lemma}[{Substitution lemma for $T_2 = \mathbb{F}[u]/(u^2)$}]
+For any field $\mathbb{F}$ and any $3$-tensor $B$, $R_{\mathbb{F}}(T_2 \oplus B) = 3 + R_{\mathbb{F}}(B)$.
+\end{lemma}
+
+\begin{proof}
+This is a special case of the direct sum theorem of Ja'Ja' and Takche~\cite{JaJaTakche1986}. We include a short substitution proof for completeness. The inequality $\le$ is clear, since $R_{\mathbb{F}}(T_2)=3$. For $\ge$, write the trilinear form as
+\[
+(T_2\oplus B)\bigl((a',a''),(b',b''),(c',c'')\bigr) = T_2(a',b',c') + B(a'',b'',c'') = \sum_{k=1}^{r} \ell_k(a',a'')\, m_k(b',b'')\, n_k(c',c''),
+\]
+with linear forms $\ell_k = \langle u'_k,a'\rangle + \langle u''_k,a''\rangle$, and similarly $m_k$ (with $v'_k,v''_k$) and $n_k$ (with $w'_k,w''_k$), where $u'_k,v'_k,w'_k\in\mathbb{F}^2$. Setting $a''=b''=c''=0$ gives $T_2=\sum_k u'_k\otimes v'_k\otimes w'_k$. Since $T_2$ is concise, the $u'_k$ span $\mathbb{F}^2$; choose $k_1\neq k_2$ with $u'_{k_1},u'_{k_2}$ linearly independent. If $v'_k=0$ for every $k\notin\{k_1,k_2\}$, then $T_2$ would have rank $\le 2$, a contradiction. So there is a $k_3\notin\{k_1,k_2\}$ with $v'_{k_3}\neq 0$. Because $u'_{k_1},u'_{k_2}$ are independent, there is a unique linear map $L$ with $\ell_{k_1}(L(a''),a'')=\ell_{k_2}(L(a''),a'')=0$ for all $a''$. Because $v'_{k_3}\neq 0$, there is a linear map $M$ with $m_{k_3}(M(b''),b'')=0$ for all $b''$. Substituting $a'=L(a'')$, $b'=M(b'')$ and $c'=0$ kills the $T_2$ part, and also the terms $k_1,k_2,k_3$. This leaves $B(a'',b'',c'')$ written as a sum of $r-3$ products of linear forms, so $R_{\mathbb{F}}(B)\le r-3$.
+\end{proof}
+
+\begin{theorem}[{Exact rank $12$ of $C_6/\mathbb{F}_2$ and $(\mathbb{Z}/4\mathbb{Z})[x]/(x^6\pm 1)$}]
+$R_{\mathbb{F}_2}(\mathbb{F}_2[x]/(x^6-1)) = R_{\mathbb{F}_2}(\mathbb{F}_2[x]/(x^6+1)) = R_{\mathbb{Z}/4\mathbb{Z}}((\mathbb{Z}/4\mathbb{Z})[x]/(x^6+1)) = R_{\mathbb{Z}/4\mathbb{Z}}((\mathbb{Z}/4\mathbb{Z})[x]/(x^6-1)) = 12$.
+\end{theorem}
+
+\begin{proof}
+Over $\mathbb{F}_2$, $\mathbb{F}_2[x]/(x^6\pm 1) \cong T_2 \oplus \mathbb{F}_2[x]/(x^4+x^2+1)$, so Lemma~1 and Theorem~1 give $R_{\mathbb{F}_2} = 3 + 9 = 12$. Over $\mathbb{Z}/4\mathbb{Z}$ ($s \in \{+1,-1\}$), the exact B\'ezout identity $(x^4-sx^2+1)-(x^2-2s)(x^2+s) = 3 \equiv -1 \pmod 4$ yields orthogonal CRT idempotents $e_1 = -x^4+sx^2-1$ and $e_2 = x^4-sx^2-2$ splitting $(\mathbb{Z}/4\mathbb{Z})[x]/(x^6+s) \cong (\mathbb{Z}/4\mathbb{Z})[x]/(x^2+s)\times(\mathbb{Z}/4\mathbb{Z})[x]/(x^4-sx^2+1)$ of rank $3+9=12$.
+\end{proof}
+
+\begin{proposition}[{$\mathbb{Z}[y]/(y^3+1)=5$, $\mathbb{Z}[x]/(x^6+1)\le 15$, $\mathbb{F}_3[x]/(x^6+1)\le 14$}]
+In the unimodular shifted basis $z=y+1$ ($y^3+1=z^3-3z^2+3z$), the five integer products $a_0 b_0$, $(a_1+3a_2)(b_1+3b_2)$, $a_2 b_2$, $(a_0+a_1)(b_0+b_1)$, $(a_0+a_2)(b_0+b_2)$ recover $c_0,c_1,c_2$ identically over $\mathbb{Z}$, proving $R_{\mathbb{Z}}(\mathbb{Z}[y]/(y^3+1))=5$. Outer Karatsuba gives a dual-verified rank-$15$ $\mathbb{Z}$-scheme for $\mathbb{Z}[x]/(x^6+1)$ (\texttt{data/cert\_x6p1\_rank15\_Z.txt}), and flip-graph search yields a dual-verified rank-$14$ $\mathbb{F}_3$-scheme for $\mathbb{F}_3[x]/(x^6+1)$ (\texttt{data/best\_x6p1\_f3.txt}).
+\end{proposition}
+
+
+\section*{Acknowledgements}
+The proofs were found and the search and verification code were written with substantial help from AI assistants. The author directed the work, checked the arguments, and takes full responsibility for the paper.
+
+\begin{thebibliography}{9}
+\bibitem{JaJaTakche1986}
+J.~Ja'Ja' and J.~Takche, On the validity of the direct sum conjecture, \emph{SIAM J. Comput.} \textbf{15}(4) (1986), 1004--1020. doi:10.1137/0215071.
+\bibitem{BDEZ} R.~Barbulescu, J.~Detrey, N.~Estibals, P.~Zimmermann, \emph{Finding optimal formulae for bilinear maps}, in: Arithmetic of Finite Fields (WAIFI 2012), LNCS 7369, Springer, 2012, 168--186.
+\bibitem{KO} A.~Karatsuba, Yu.~Ofman, \emph{Multiplication of multidigit numbers on automata}, Soviet Physics Doklady \textbf{7} (1963), 595--596.
+\bibitem{P3} A.~R.~Pullagurla, \emph{Bilinear rank over $\mathbb{Z}$ that exceeds the rank over every field, and 2-adic non-liftability of matrix multiplication schemes}, Zenodo (2026), \url{https://doi.org/10.5281/zenodo.24529725}.
+\bibitem{Wang} C.~Wang, \emph{Automated lower bounds for bilinear complexity over finite fields}, arXiv:2603.07280 (2026).
+\end{thebibliography}
+
+\end{document}

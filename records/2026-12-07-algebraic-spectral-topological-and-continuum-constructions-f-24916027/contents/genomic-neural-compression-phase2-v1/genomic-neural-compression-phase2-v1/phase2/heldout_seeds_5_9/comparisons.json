@@ -1,0 +1,7175 @@
+{
+ "roots": {
+  "seeds0_4": {
+   "p2": "phase2",
+   "p1": "."
+  },
+  "seeds5_9": {
+   "p2": "phase2/heldout_seeds_5_9",
+   "p1": "heldout_seeds_5_9"
+  }
+ },
+ "self_check_mode": false,
+ "conventions": "sample sd ddof=1; two-sided Welch t (scipy ttest_ind equal_var=False) and Mann-Whitney U (scipy mannwhitneyu two-sided, default method); verdict uses the first test in 'tests'",
+ "comparisons": [
+  {
+   "id": "period2_m16_resonant_vs_std",
+   "desc": "Period-2: resonant omega_7=2pi/2 vs StdRoPE at m=16 (2x length)",
+   "line": "14,143,210",
+   "metric": "ood_m16_tok_acc",
+   "A": "w_2pi_2_pi",
+   "B": "StdRoPE",
+   "tests": [
+    "W"
+   ],
+   "claim": "A>B",
+   "higher_is_better": true,
+   "verdict_test": "Welch t (p_W)",
+   "seeds0_4": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.912888,
+    "A_sd": 0.013851529518432246,
+    "B_mean": 0.716406,
+    "B_sd": 0.07604077905965982,
+    "diff": 0.19648200000000005,
+    "p_W": 0.003886720996837699,
+    "p_U": 0.007936507936507936,
+    "A_vals": [
+     0.91992,
+     0.90234,
+     0.90039,
+     0.93359,
+     0.9082
+    ],
+    "B_vals": [
+     0.80664,
+     0.7793,
+     0.67578,
+     0.69922,
+     0.62109
+    ],
+    "A_ids": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "B_ids": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "A_src": "stream2_spectral_operator/round2_cross_pollination/r2_b1_period_p_resonance.json",
+    "B_src": "stream2_spectral_operator/round2_cross_pollination/r2_b1_period_p_resonance.json",
+    "kind": "per_seed"
+   },
+   "paper_check_0_4": {
+    "fields": [
+     {
+      "field": "A",
+      "paper": "91.29",
+      "recomputed": 91.28880000000001,
+      "match": true
+     },
+     {
+      "field": "diff",
+      "paper": "+19.65",
+      "recomputed": 19.648200000000003,
+      "match": true
+     },
+     {
+      "field": "W",
+      "paper": "0.0039",
+      "recomputed": 0.003886720996837699,
+      "match": true
+     }
+    ],
+    "all_match": true
+   },
+   "seeds5_9": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.897658,
+    "A_sd": 0.03898037159904967,
+    "B_mean": 0.738278,
+    "B_sd": 0.03804843912698652,
+    "diff": 0.15937999999999997,
+    "p_W": 0.00018033446552852844,
+    "p_U": 0.007936507936507936,
+    "A_vals": [
+     0.93555,
+     0.88867,
+     0.85938,
+     0.94141,
+     0.86328
+    ],
+    "B_vals": [
+     0.67773,
+     0.72656,
+     0.77148,
+     0.75,
+     0.76562
+    ],
+    "A_ids": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "B_ids": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "A_src": "stream2_spectral_operator/round2_cross_pollination/r2_b1_period_p_resonance.json",
+    "B_src": "stream2_spectral_operator/round2_cross_pollination/r2_b1_period_p_resonance.json",
+    "kind": "per_seed"
+   },
+   "verdict_5_9": "holds"
+  },
+  {
+   "id": "period3_m16_resonant_vs_std",
+   "desc": "Period-3: resonant omega_7=2pi/3 vs StdRoPE at m=16 (2x length)",
+   "line": "14,143,210",
+   "metric": "ood_m16_tok_acc",
+   "A": "w_2pi_3",
+   "B": "StdRoPE",
+   "tests": [
+    "W"
+   ],
+   "claim": "A>B",
+   "higher_is_better": true,
+   "verdict_test": "Welch t (p_W)",
+   "seeds0_4": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.8863260000000001,
+    "A_sd": 0.04452766308711922,
+    "B_mean": 0.499218,
+    "B_sd": 0.13307617807105823,
+    "diff": 0.38710800000000006,
+    "p_W": 0.001771674309625193,
+    "p_U": 0.007936507936507936,
+    "A_vals": [
+     0.89648,
+     0.82812,
+     0.86523,
+     0.94922,
+     0.89258
+    ],
+    "B_vals": [
+     0.36523,
+     0.61328,
+     0.41211,
+     0.66797,
+     0.4375
+    ],
+    "A_ids": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "B_ids": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "A_src": "stream2_spectral_operator/round2_cross_pollination/r2_b1_period_p_resonance.json",
+    "B_src": "stream2_spectral_operator/round2_cross_pollination/r2_b1_period_p_resonance.json",
+    "kind": "per_seed"
+   },
+   "paper_check_0_4": {
+    "fields": [
+     {
+      "field": "A",
+      "paper": "88.63",
+      "recomputed": 88.63260000000001,
+      "match": true
+     },
+     {
+      "field": "diff",
+      "paper": "+38.71",
+      "recomputed": 38.710800000000006,
+      "match": true
+     },
+     {
+      "field": "W",
+      "paper": "0.0018",
+      "recomputed": 0.001771674309625193,
+      "match": true
+     }
+    ],
+    "all_match": true
+   },
+   "seeds5_9": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.855078,
+    "A_sd": 0.06055174786907478,
+    "B_mean": 0.478516,
+    "B_sd": 0.16237123245821594,
+    "diff": 0.376562,
+    "p_W": 0.004418243376176735,
+    "p_U": 0.007936507936507936,
+    "A_vals": [
+     0.83984,
+     0.85742,
+     0.95703,
+     0.81641,
+     0.80469
+    ],
+    "B_vals": [
+     0.25391,
+     0.4707,
+     0.44922,
+     0.50977,
+     0.70898
+    ],
+    "A_ids": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "B_ids": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "A_src": "stream2_spectral_operator/round2_cross_pollination/r2_b1_period_p_resonance.json",
+    "B_src": "stream2_spectral_operator/round2_cross_pollination/r2_b1_period_p_resonance.json",
+    "kind": "per_seed"
+   },
+   "verdict_5_9": "holds"
+  },
+  {
+   "id": "period4_m16_resonant_vs_std",
+   "desc": "Period-4: resonant omega_7=2pi/4 vs StdRoPE at m=16 (2x length)",
+   "line": "14,143,210",
+   "metric": "ood_m16_tok_acc",
+   "A": "w_2pi_4_pi2",
+   "B": "StdRoPE",
+   "tests": [
+    "W"
+   ],
+   "claim": "A>B",
+   "higher_is_better": true,
+   "verdict_test": "Welch t (p_W)",
+   "seeds0_4": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.736326,
+    "A_sd": 0.13127379110088963,
+    "B_mean": 0.437498,
+    "B_sd": 0.1946041984901662,
+    "diff": 0.29882800000000004,
+    "p_W": 0.024751824666558005,
+    "p_U": 0.031746031746031744,
+    "A_vals": [
+     0.84375,
+     0.89648,
+     0.57617,
+     0.69531,
+     0.66992
+    ],
+    "B_vals": [
+     0.60742,
+     0.53125,
+     0.58203,
+     0.16406,
+     0.30273
+    ],
+    "A_ids": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "B_ids": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "A_src": "stream2_spectral_operator/round2_cross_pollination/r2_b1_period_p_resonance.json",
+    "B_src": "stream2_spectral_operator/round2_cross_pollination/r2_b1_period_p_resonance.json",
+    "kind": "per_seed"
+   },
+   "paper_check_0_4": {
+    "fields": [
+     {
+      "field": "A",
+      "paper": "73.63",
+      "recomputed": 73.6326,
+      "match": true
+     },
+     {
+      "field": "diff",
+      "paper": "+29.88",
+      "recomputed": 29.882800000000003,
+      "match": true
+     },
+     {
+      "field": "W",
+      "paper": "0.0248",
+      "recomputed": 0.024751824666558005,
+      "match": true
+     }
+    ],
+    "all_match": true
+   },
+   "seeds5_9": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.8339840000000001,
+    "A_sd": 0.05755832546209107,
+    "B_mean": 0.42383,
+    "B_sd": 0.1631068671147846,
+    "diff": 0.4101540000000001,
+    "p_W": 0.0032220783023844853,
+    "p_U": 0.007936507936507936,
+    "A_vals": [
+     0.89648,
+     0.89258,
+     0.79688,
+     0.76953,
+     0.81445
+    ],
+    "B_vals": [
+     0.47266,
+     0.63672,
+     0.19922,
+     0.34375,
+     0.4668
+    ],
+    "A_ids": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "B_ids": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "A_src": "stream2_spectral_operator/round2_cross_pollination/r2_b1_period_p_resonance.json",
+    "B_src": "stream2_spectral_operator/round2_cross_pollination/r2_b1_period_p_resonance.json",
+    "kind": "per_seed"
+   },
+   "verdict_5_9": "holds"
+  },
+  {
+   "id": "period2_m32_resonant_vs_std",
+   "desc": "Period-2: resonant omega_7=2pi/2 vs StdRoPE at m=32 (4x length)",
+   "line": "210",
+   "metric": "ood_m32_tok_acc",
+   "A": "w_2pi_2_pi",
+   "B": "StdRoPE",
+   "tests": [
+    "W"
+   ],
+   "claim": "A>B",
+   "higher_is_better": true,
+   "verdict_test": "Welch t (p_W)",
+   "seeds0_4": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.342578,
+    "A_sd": 0.058112573252266146,
+    "B_mean": 0.182814,
+    "B_sd": 0.05450505738002667,
+    "diff": 0.159764,
+    "p_W": 0.002066362221326635,
+    "p_U": 0.007936507936507936,
+    "A_vals": [
+     0.38867,
+     0.30078,
+     0.33789,
+     0.41211,
+     0.27344
+    ],
+    "B_vals": [
+     0.23828,
+     0.15625,
+     0.10938,
+     0.17578,
+     0.23438
+    ],
+    "A_ids": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "B_ids": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "A_src": "stream2_spectral_operator/round2_cross_pollination/r2_b1_period_p_resonance.json",
+    "B_src": "stream2_spectral_operator/round2_cross_pollination/r2_b1_period_p_resonance.json",
+    "kind": "per_seed"
+   },
+   "paper_check_0_4": {
+    "fields": [
+     {
+      "field": "A",
+      "paper": "34.26",
+      "recomputed": 34.257799999999996,
+      "match": true
+     },
+     {
+      "field": "diff",
+      "paper": "+15.98",
+      "recomputed": 15.976399999999998,
+      "match": true
+     },
+     {
+      "field": "W",
+      "paper": "<=0.047",
+      "recomputed": 0.002066362221326635,
+      "match": true
+     }
+    ],
+    "all_match": true
+   },
+   "seeds5_9": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.332812,
+    "A_sd": 0.04435730571168631,
+    "B_mean": 0.195706,
+    "B_sd": 0.08572867886535987,
+    "diff": 0.137106,
+    "p_W": 0.01917497312091174,
+    "p_U": 0.03614514204656229,
+    "A_vals": [
+     0.3418,
+     0.36523,
+     0.27344,
+     0.30273,
+     0.38086
+    ],
+    "B_vals": [
+     0.0918,
+     0.17188,
+     0.2168,
+     0.17188,
+     0.32617
+    ],
+    "A_ids": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "B_ids": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "A_src": "stream2_spectral_operator/round2_cross_pollination/r2_b1_period_p_resonance.json",
+    "B_src": "stream2_spectral_operator/round2_cross_pollination/r2_b1_period_p_resonance.json",
+    "kind": "per_seed"
+   },
+   "verdict_5_9": "holds"
+  },
+  {
+   "id": "period3_m32_resonant_vs_std",
+   "desc": "Period-3: resonant omega_7=2pi/3 vs StdRoPE at m=32 (4x length)",
+   "line": "210",
+   "metric": "ood_m32_tok_acc",
+   "A": "w_2pi_3",
+   "B": "StdRoPE",
+   "tests": [
+    "W"
+   ],
+   "claim": "A>B",
+   "higher_is_better": true,
+   "verdict_test": "Welch t (p_W)",
+   "seeds0_4": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.345704,
+    "A_sd": 0.10924361253638584,
+    "B_mean": 0.15078,
+    "B_sd": 0.05716594222087133,
+    "diff": 0.19492400000000001,
+    "p_W": 0.012164469161864937,
+    "p_U": 0.007936507936507936,
+    "A_vals": [
+     0.31055,
+     0.25977,
+     0.3125,
+     0.53711,
+     0.30859
+    ],
+    "B_vals": [
+     0.09375,
+     0.18359,
+     0.10742,
+     0.23242,
+     0.13672
+    ],
+    "A_ids": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "B_ids": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "A_src": "stream2_spectral_operator/round2_cross_pollination/r2_b1_period_p_resonance.json",
+    "B_src": "stream2_spectral_operator/round2_cross_pollination/r2_b1_period_p_resonance.json",
+    "kind": "per_seed"
+   },
+   "paper_check_0_4": {
+    "fields": [
+     {
+      "field": "A",
+      "paper": "34.57",
+      "recomputed": 34.5704,
+      "match": true
+     },
+     {
+      "field": "diff",
+      "paper": "+19.49",
+      "recomputed": 19.4924,
+      "match": true
+     },
+     {
+      "field": "W",
+      "paper": "<=0.047",
+      "recomputed": 0.012164469161864937,
+      "match": true
+     }
+    ],
+    "all_match": true
+   },
+   "seeds5_9": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.33047,
+    "A_sd": 0.13771672157004028,
+    "B_mean": 0.123826,
+    "B_sd": 0.056278973693556285,
+    "diff": 0.206644,
+    "p_W": 0.024683592096798986,
+    "p_U": 0.015873015873015872,
+    "A_vals": [
+     0.26562,
+     0.31836,
+     0.56641,
+     0.29102,
+     0.21094
+    ],
+    "B_vals": [
+     0.08398,
+     0.125,
+     0.09375,
+     0.0957,
+     0.2207
+    ],
+    "A_ids": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "B_ids": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "A_src": "stream2_spectral_operator/round2_cross_pollination/r2_b1_period_p_resonance.json",
+    "B_src": "stream2_spectral_operator/round2_cross_pollination/r2_b1_period_p_resonance.json",
+    "kind": "per_seed"
+   },
+   "verdict_5_9": "holds"
+  },
+  {
+   "id": "period4_m32_resonant_vs_std",
+   "desc": "Period-4: resonant omega_7=2pi/4 vs StdRoPE at m=32 (4x length)",
+   "line": "210",
+   "metric": "ood_m32_tok_acc",
+   "A": "w_2pi_4_pi2",
+   "B": "StdRoPE",
+   "tests": [
+    "W"
+   ],
+   "claim": "A>B",
+   "higher_is_better": true,
+   "verdict_test": "Welch t (p_W)",
+   "seeds0_4": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.255858,
+    "A_sd": 0.10733296893312884,
+    "B_mean": 0.118358,
+    "B_sd": 0.0675392120919396,
+    "diff": 0.13749999999999996,
+    "p_W": 0.04712052626399831,
+    "p_U": 0.05555555555555555,
+    "A_vals": [
+     0.36914,
+     0.37109,
+     0.14062,
+     0.21094,
+     0.1875
+    ],
+    "B_vals": [
+     0.20117,
+     0.125,
+     0.16406,
+     0.05859,
+     0.04297
+    ],
+    "A_ids": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "B_ids": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "A_src": "stream2_spectral_operator/round2_cross_pollination/r2_b1_period_p_resonance.json",
+    "B_src": "stream2_spectral_operator/round2_cross_pollination/r2_b1_period_p_resonance.json",
+    "kind": "per_seed"
+   },
+   "paper_check_0_4": {
+    "fields": [
+     {
+      "field": "A",
+      "paper": "25.59",
+      "recomputed": 25.5858,
+      "match": true
+     },
+     {
+      "field": "diff",
+      "paper": "+13.75",
+      "recomputed": 13.749999999999996,
+      "match": true
+     },
+     {
+      "field": "W",
+      "paper": "<=0.047",
+      "recomputed": 0.04712052626399831,
+      "match": true
+     }
+    ],
+    "all_match": true
+   },
+   "seeds5_9": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.334764,
+    "A_sd": 0.045396314057421006,
+    "B_mean": 0.13203,
+    "B_sd": 0.1199286312771058,
+    "diff": 0.202734,
+    "p_W": 0.015985728462238197,
+    "p_U": 0.05555555555555555,
+    "A_vals": [
+     0.39062,
+     0.36523,
+     0.33008,
+     0.31445,
+     0.27344
+    ],
+    "B_vals": [
+     0.14062,
+     0.33594,
+     0.05469,
+     0.04492,
+     0.08398
+    ],
+    "A_ids": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "B_ids": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "A_src": "stream2_spectral_operator/round2_cross_pollination/r2_b1_period_p_resonance.json",
+    "B_src": "stream2_spectral_operator/round2_cross_pollination/r2_b1_period_p_resonance.json",
+    "kind": "per_seed"
+   },
+   "verdict_5_9": "holds"
+  },
+  {
+   "id": "period4_id_subharmonic_pi_vs_std",
+   "desc": "Period-4: sub-harmonic omega=pi vs StdRoPE, ID accuracy (collapse)",
+   "line": "14,145,307",
+   "metric": "id_tok_acc",
+   "A": "w_2pi_2_pi",
+   "B": "StdRoPE",
+   "tests": [
+    "W",
+    "U"
+   ],
+   "claim": "A<B",
+   "higher_is_better": true,
+   "verdict_test": "Welch t (p_W)",
+   "seeds0_4": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.115236,
+    "A_sd": 0.006623830462806245,
+    "B_mean": 0.761718,
+    "B_sd": 0.2528690341263635,
+    "diff": -0.646482,
+    "p_W": 0.004618696565265766,
+    "p_U": 0.007936507936507936,
+    "A_vals": [
+     0.11719,
+     0.10938,
+     0.12305,
+     0.11914,
+     0.10742
+    ],
+    "B_vals": [
+     0.85156,
+     0.86914,
+     0.875,
+     0.31055,
+     0.90234
+    ],
+    "A_ids": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "B_ids": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "A_src": "stream2_spectral_operator/round2_cross_pollination/r2_b1_period_p_resonance.json",
+    "B_src": "stream2_spectral_operator/round2_cross_pollination/r2_b1_period_p_resonance.json",
+    "kind": "per_seed"
+   },
+   "paper_check_0_4": {
+    "fields": [
+     {
+      "field": "A",
+      "paper": "11.52",
+      "recomputed": 11.5236,
+      "match": true
+     },
+     {
+      "field": "B",
+      "paper": "76.17",
+      "recomputed": 76.1718,
+      "match": true
+     },
+     {
+      "field": "diff",
+      "paper": "-64.65",
+      "recomputed": -64.6482,
+      "match": true
+     },
+     {
+      "field": "W",
+      "paper": "0.00462",
+      "recomputed": 0.004618696565265766,
+      "match": true
+     },
+     {
+      "field": "U",
+      "paper": "0.00794",
+      "recomputed": 0.007936507936507936,
+      "match": true
+     }
+    ],
+    "all_match": true
+   },
+   "seeds5_9": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.10547,
+    "A_sd": 0.00690419075634502,
+    "B_mean": 0.75586,
+    "B_sd": 0.2316601343563454,
+    "diff": -0.65039,
+    "p_W": 0.003272933122079839,
+    "p_U": 0.007936507936507936,
+    "A_vals": [
+     0.10547,
+     0.11328,
+     0.09961,
+     0.11133,
+     0.09766
+    ],
+    "B_vals": [
+     0.85547,
+     0.85742,
+     0.3418,
+     0.84961,
+     0.875
+    ],
+    "A_ids": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "B_ids": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "A_src": "stream2_spectral_operator/round2_cross_pollination/r2_b1_period_p_resonance.json",
+    "B_src": "stream2_spectral_operator/round2_cross_pollination/r2_b1_period_p_resonance.json",
+    "kind": "per_seed"
+   },
+   "verdict_5_9": "holds"
+  },
+  {
+   "id": "period2_m32_pi2_vs_pi",
+   "desc": "Period-2 at m=32: off-diagonal omega=pi/2 vs resonant omega=pi",
+   "line": "145",
+   "metric": "ood_m32_tok_acc",
+   "A": "w_2pi_4_pi2",
+   "B": "w_2pi_2_pi",
+   "tests": [
+    "W",
+    "U"
+   ],
+   "claim": "n.s. (A>B)",
+   "higher_is_better": true,
+   "verdict_test": "Welch t (p_W)",
+   "seeds0_4": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.45195399999999997,
+    "A_sd": 0.11602168861898192,
+    "B_mean": 0.342578,
+    "B_sd": 0.058112573252266146,
+    "diff": 0.10937599999999997,
+    "p_W": 0.10936001056629825,
+    "p_U": 0.15079365079365079,
+    "A_vals": [
+     0.63867,
+     0.4043,
+     0.38086,
+     0.34961,
+     0.48633
+    ],
+    "B_vals": [
+     0.38867,
+     0.30078,
+     0.33789,
+     0.41211,
+     0.27344
+    ],
+    "A_ids": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "B_ids": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "A_src": "stream2_spectral_operator/round2_cross_pollination/r2_b1_period_p_resonance.json",
+    "B_src": "stream2_spectral_operator/round2_cross_pollination/r2_b1_period_p_resonance.json",
+    "kind": "per_seed"
+   },
+   "paper_check_0_4": {
+    "fields": [
+     {
+      "field": "A",
+      "paper": "45.20",
+      "recomputed": 45.1954,
+      "match": true
+     },
+     {
+      "field": "B",
+      "paper": "34.26",
+      "recomputed": 34.257799999999996,
+      "match": true
+     },
+     {
+      "field": "diff",
+      "paper": "+10.94",
+      "recomputed": 10.937599999999998,
+      "match": true
+     },
+     {
+      "field": "W",
+      "paper": "0.1094",
+      "recomputed": 0.10936001056629825,
+      "match": true
+     },
+     {
+      "field": "U",
+      "paper": "0.1508",
+      "recomputed": 0.15079365079365079,
+      "match": true
+     }
+    ],
+    "all_match": true
+   },
+   "seeds5_9": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.396484,
+    "A_sd": 0.11761644158024848,
+    "B_mean": 0.332812,
+    "B_sd": 0.04435730571168631,
+    "diff": 0.063672,
+    "p_W": 0.30765030799016413,
+    "p_U": 0.42063492063492064,
+    "A_vals": [
+     0.3457,
+     0.41211,
+     0.35352,
+     0.28125,
+     0.58984
+    ],
+    "B_vals": [
+     0.3418,
+     0.36523,
+     0.27344,
+     0.30273,
+     0.38086
+    ],
+    "A_ids": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "B_ids": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "A_src": "stream2_spectral_operator/round2_cross_pollination/r2_b1_period_p_resonance.json",
+    "B_src": "stream2_spectral_operator/round2_cross_pollination/r2_b1_period_p_resonance.json",
+    "kind": "per_seed"
+   },
+   "verdict_5_9": "n.s. on both"
+  },
+  {
+   "id": "h4ord2curr_vs_h4ord2std_L64",
+   "desc": "H4_Q4_ord2_NyquistPi_Curr vs H4_Q4_ord2_StdRoPE (s2500), L64",
+   "line": "208",
+   "metric": "L64_acc",
+   "A": "H4_Q4_ord2_NyquistPi_Curr_s2500",
+   "B": "H4_Q4_ord2_StdRoPE_s2500",
+   "tests": [
+    "W"
+   ],
+   "claim": "A>B",
+   "higher_is_better": true,
+   "verdict_test": "Welch t (p_W)",
+   "seeds0_4": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.769532,
+    "A_sd": 0.04145515251449452,
+    "B_mean": 0.6121099999999999,
+    "B_sd": 0.025523857467083588,
+    "diff": 0.15742200000000006,
+    "p_W": 0.00022029861205008443,
+    "p_U": 0.007936507936507936,
+    "A_vals": [
+     0.73047,
+     0.71875,
+     0.79688,
+     0.79492,
+     0.80664
+    ],
+    "B_vals": [
+     0.63672,
+     0.59766,
+     0.58203,
+     0.64062,
+     0.60352
+    ],
+    "A_ids": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "B_ids": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "A_src": "stream4_recursive_topo/round2_cross_pollination/hybrid1c_curriculum_cure_results.json",
+    "B_src": "stream4_recursive_topo/round2_cross_pollination/hybrid1_h4_nyquist_results.json",
+    "kind": "per_seed"
+   },
+   "paper_check_0_4": {
+    "fields": [
+     {
+      "field": "A",
+      "paper": "76.95",
+      "recomputed": 76.9532,
+      "match": true
+     },
+     {
+      "field": "diff",
+      "paper": "+15.74",
+      "recomputed": 15.742200000000006,
+      "match": true
+     },
+     {
+      "field": "W",
+      "paper": "<=0.0035",
+      "recomputed": 0.00022029861205008443,
+      "match": true
+     }
+    ],
+    "all_match": true
+   },
+   "seeds5_9": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.732032,
+    "A_sd": 0.026289767401025066,
+    "B_mean": 0.499608,
+    "B_sd": 0.24921787299469514,
+    "diff": 0.23242400000000002,
+    "p_W": 0.10524278757829608,
+    "p_U": 0.007936507936507936,
+    "A_vals": [
+     0.69141,
+     0.72656,
+     0.74609,
+     0.73438,
+     0.76172
+    ],
+    "B_vals": [
+     0.05664,
+     0.62109,
+     0.57617,
+     0.59375,
+     0.65039
+    ],
+    "A_ids": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "B_ids": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "A_src": "stream4_recursive_topo/round2_cross_pollination/hybrid1c_curriculum_cure_results.json",
+    "B_src": "stream4_recursive_topo/round2_cross_pollination/hybrid1_h4_nyquist_results.json",
+    "kind": "per_seed"
+   },
+   "verdict_5_9": "loses significance"
+  },
+  {
+   "id": "h4ord2curr_vs_h4ord2std_L128",
+   "desc": "H4_Q4_ord2_NyquistPi_Curr vs H4_Q4_ord2_StdRoPE (s2500), L128",
+   "line": "208",
+   "metric": "L128_acc",
+   "A": "H4_Q4_ord2_NyquistPi_Curr_s2500",
+   "B": "H4_Q4_ord2_StdRoPE_s2500",
+   "tests": [
+    "W"
+   ],
+   "claim": "A>B",
+   "higher_is_better": true,
+   "verdict_test": "Welch t (p_W)",
+   "seeds0_4": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.55469,
+    "A_sd": 0.06375628518036475,
+    "B_mean": 0.397656,
+    "B_sd": 0.02263247953716075,
+    "diff": 0.157034,
+    "p_W": 0.003511046706724407,
+    "p_U": 0.011925233593017595,
+    "A_vals": [
+     0.5,
+     0.48828,
+     0.54688,
+     0.63477,
+     0.60352
+    ],
+    "B_vals": [
+     0.41992,
+     0.38672,
+     0.36719,
+     0.41992,
+     0.39453
+    ],
+    "A_ids": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "B_ids": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "A_src": "stream4_recursive_topo/round2_cross_pollination/hybrid1c_curriculum_cure_results.json",
+    "B_src": "stream4_recursive_topo/round2_cross_pollination/hybrid1_h4_nyquist_results.json",
+    "kind": "per_seed"
+   },
+   "paper_check_0_4": {
+    "fields": [
+     {
+      "field": "A",
+      "paper": "55.47",
+      "recomputed": 55.469,
+      "match": true
+     },
+     {
+      "field": "diff",
+      "paper": "+15.70",
+      "recomputed": 15.7034,
+      "match": true
+     },
+     {
+      "field": "W",
+      "paper": "<=0.0035",
+      "recomputed": 0.003511046706724407,
+      "match": true
+     }
+    ],
+    "all_match": true
+   },
+   "seeds5_9": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.529686,
+    "A_sd": 0.03423285965267875,
+    "B_mean": 0.336718,
+    "B_sd": 0.18355881052131495,
+    "diff": 0.19296799999999997,
+    "p_W": 0.07767928919188272,
+    "p_U": 0.015873015873015872,
+    "A_vals": [
+     0.4707,
+     0.55273,
+     0.5293,
+     0.55078,
+     0.54492
+    ],
+    "B_vals": [
+     0.01758,
+     0.4082,
+     0.36133,
+     0.41406,
+     0.48242
+    ],
+    "A_ids": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "B_ids": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "A_src": "stream4_recursive_topo/round2_cross_pollination/hybrid1c_curriculum_cure_results.json",
+    "B_src": "stream4_recursive_topo/round2_cross_pollination/hybrid1_h4_nyquist_results.json",
+    "kind": "per_seed"
+   },
+   "verdict_5_9": "loses significance"
+  },
+  {
+   "id": "h4ord2curr_vs_h4ord2std_L256",
+   "desc": "H4_Q4_ord2_NyquistPi_Curr vs H4_Q4_ord2_StdRoPE (s2500), L256",
+   "line": "208",
+   "metric": "L256_acc",
+   "A": "H4_Q4_ord2_NyquistPi_Curr_s2500",
+   "B": "H4_Q4_ord2_StdRoPE_s2500",
+   "tests": [
+    "W"
+   ],
+   "claim": "A>B",
+   "higher_is_better": true,
+   "verdict_test": "Welch t (p_W)",
+   "seeds0_4": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.358202,
+    "A_sd": 0.05730380938471717,
+    "B_mean": 0.201562,
+    "B_sd": 0.022116452473215503,
+    "diff": 0.15664000000000003,
+    "p_W": 0.0020806322034091274,
+    "p_U": 0.007936507936507936,
+    "A_vals": [
+     0.29297,
+     0.30273,
+     0.40234,
+     0.41797,
+     0.375
+    ],
+    "B_vals": [
+     0.20898,
+     0.20117,
+     0.17773,
+     0.23438,
+     0.18555
+    ],
+    "A_ids": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "B_ids": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "A_src": "stream4_recursive_topo/round2_cross_pollination/hybrid1c_curriculum_cure_results.json",
+    "B_src": "stream4_recursive_topo/round2_cross_pollination/hybrid1_h4_nyquist_results.json",
+    "kind": "per_seed"
+   },
+   "paper_check_0_4": {
+    "fields": [
+     {
+      "field": "A",
+      "paper": "35.82",
+      "recomputed": 35.8202,
+      "match": true
+     },
+     {
+      "field": "diff",
+      "paper": "+15.66",
+      "recomputed": 15.664000000000003,
+      "match": true
+     },
+     {
+      "field": "W",
+      "paper": "<=0.0035",
+      "recomputed": 0.0020806322034091274,
+      "match": true
+     }
+    ],
+    "all_match": true
+   },
+   "seeds5_9": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.320314,
+    "A_sd": 0.06072084386765388,
+    "B_mean": 0.15351399999999998,
+    "B_sd": 0.0766512950314605,
+    "diff": 0.1668,
+    "p_W": 0.005645985495961322,
+    "p_U": 0.007936507936507936,
+    "A_vals": [
+     0.21875,
+     0.33203,
+     0.34961,
+     0.37891,
+     0.32227
+    ],
+    "B_vals": [
+     0.02344,
+     0.20312,
+     0.17773,
+     0.15039,
+     0.21289
+    ],
+    "A_ids": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "B_ids": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "A_src": "stream4_recursive_topo/round2_cross_pollination/hybrid1c_curriculum_cure_results.json",
+    "B_src": "stream4_recursive_topo/round2_cross_pollination/hybrid1_h4_nyquist_results.json",
+    "kind": "per_seed"
+   },
+   "verdict_5_9": "holds"
+  },
+  {
+   "id": "h4ord2curr_vs_densenyq_L64",
+   "desc": "H4_Q4_ord2_NyquistPi_Curr vs Dense_tf64_NyquistPi (s2500), L64",
+   "line": "14,147,208",
+   "metric": "L64_acc",
+   "A": "H4_Q4_ord2_NyquistPi_Curr_s2500",
+   "B": "Dense_tf64_NyquistPi_s2500",
+   "tests": [
+    "W"
+   ],
+   "claim": "A>B",
+   "higher_is_better": true,
+   "verdict_test": "Welch t (p_W)",
+   "seeds0_4": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.769532,
+    "A_sd": 0.04145515251449452,
+    "B_mean": 0.301954,
+    "B_sd": 0.03786075514302376,
+    "diff": 0.467578,
+    "p_W": 7.843748967986124e-08,
+    "p_U": 0.007936507936507936,
+    "A_vals": [
+     0.73047,
+     0.71875,
+     0.79688,
+     0.79492,
+     0.80664
+    ],
+    "B_vals": [
+     0.33594,
+     0.25977,
+     0.32812,
+     0.32422,
+     0.26172
+    ],
+    "A_ids": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "B_ids": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "A_src": "stream4_recursive_topo/round2_cross_pollination/hybrid1c_curriculum_cure_results.json",
+    "B_src": "stream4_recursive_topo/round2_cross_pollination/hybrid1_h4_nyquist_results.json",
+    "kind": "per_seed"
+   },
+   "paper_check_0_4": {
+    "fields": [
+     {
+      "field": "diff",
+      "paper": "+46.76",
+      "recomputed": 46.757799999999996,
+      "match": true
+     },
+     {
+      "field": "W",
+      "paper": "<=1.68e-4",
+      "recomputed": 7.843748967986124e-08,
+      "match": true
+     }
+    ],
+    "all_match": true
+   },
+   "seeds5_9": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.732032,
+    "A_sd": 0.026289767401025066,
+    "B_mean": 0.304688,
+    "B_sd": 0.08449466710982415,
+    "diff": 0.427344,
+    "p_W": 0.00015675262696835114,
+    "p_U": 0.007936507936507936,
+    "A_vals": [
+     0.69141,
+     0.72656,
+     0.74609,
+     0.73438,
+     0.76172
+    ],
+    "B_vals": [
+     0.37305,
+     0.16211,
+     0.35938,
+     0.30078,
+     0.32812
+    ],
+    "A_ids": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "B_ids": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "A_src": "stream4_recursive_topo/round2_cross_pollination/hybrid1c_curriculum_cure_results.json",
+    "B_src": "stream4_recursive_topo/round2_cross_pollination/hybrid1_h4_nyquist_results.json",
+    "kind": "per_seed"
+   },
+   "verdict_5_9": "holds"
+  },
+  {
+   "id": "h4ord2curr_vs_densenyq_L128",
+   "desc": "H4_Q4_ord2_NyquistPi_Curr vs Dense_tf64_NyquistPi (s2500), L128",
+   "line": "14,147,208",
+   "metric": "L128_acc",
+   "A": "H4_Q4_ord2_NyquistPi_Curr_s2500",
+   "B": "Dense_tf64_NyquistPi_s2500",
+   "tests": [
+    "W"
+   ],
+   "claim": "A>B",
+   "higher_is_better": true,
+   "verdict_test": "Welch t (p_W)",
+   "seeds0_4": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.55469,
+    "A_sd": 0.06375628518036475,
+    "B_mean": 0.067968,
+    "B_sd": 0.018855575302811633,
+    "diff": 0.486722,
+    "p_W": 2.5426404853719946e-05,
+    "p_U": 0.011925233593017595,
+    "A_vals": [
+     0.5,
+     0.48828,
+     0.54688,
+     0.63477,
+     0.60352
+    ],
+    "B_vals": [
+     0.07422,
+     0.03906,
+     0.08984,
+     0.07422,
+     0.0625
+    ],
+    "A_ids": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "B_ids": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "A_src": "stream4_recursive_topo/round2_cross_pollination/hybrid1c_curriculum_cure_results.json",
+    "B_src": "stream4_recursive_topo/round2_cross_pollination/hybrid1_h4_nyquist_results.json",
+    "kind": "per_seed"
+   },
+   "paper_check_0_4": {
+    "fields": [
+     {
+      "field": "diff",
+      "paper": "+48.67",
+      "recomputed": 48.6722,
+      "match": true
+     },
+     {
+      "field": "W",
+      "paper": "<=1.68e-4",
+      "recomputed": 2.5426404853719946e-05,
+      "match": true
+     }
+    ],
+    "all_match": true
+   },
+   "seeds5_9": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.529686,
+    "A_sd": 0.03423285965267875,
+    "B_mean": 0.076562,
+    "B_sd": 0.018395440195874628,
+    "diff": 0.45312399999999997,
+    "p_W": 1.6240715854198557e-07,
+    "p_U": 0.011925233593017595,
+    "A_vals": [
+     0.4707,
+     0.55273,
+     0.5293,
+     0.55078,
+     0.54492
+    ],
+    "B_vals": [
+     0.07617,
+     0.04492,
+     0.08984,
+     0.08594,
+     0.08594
+    ],
+    "A_ids": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "B_ids": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "A_src": "stream4_recursive_topo/round2_cross_pollination/hybrid1c_curriculum_cure_results.json",
+    "B_src": "stream4_recursive_topo/round2_cross_pollination/hybrid1_h4_nyquist_results.json",
+    "kind": "per_seed"
+   },
+   "verdict_5_9": "holds"
+  },
+  {
+   "id": "h4ord2curr_vs_densenyq_L256",
+   "desc": "H4_Q4_ord2_NyquistPi_Curr vs Dense_tf64_NyquistPi (s2500), L256",
+   "line": "14,147,208",
+   "metric": "L256_acc",
+   "A": "H4_Q4_ord2_NyquistPi_Curr_s2500",
+   "B": "Dense_tf64_NyquistPi_s2500",
+   "tests": [
+    "W"
+   ],
+   "claim": "A>B",
+   "higher_is_better": true,
+   "verdict_test": "Welch t (p_W)",
+   "seeds0_4": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.358202,
+    "A_sd": 0.05730380938471717,
+    "B_mean": 0.030076,
+    "B_sd": 0.009016309111826193,
+    "diff": 0.32812600000000003,
+    "p_W": 0.00016844296493105009,
+    "p_U": 0.011925233593017595,
+    "A_vals": [
+     0.29297,
+     0.30273,
+     0.40234,
+     0.41797,
+     0.375
+    ],
+    "B_vals": [
+     0.03125,
+     0.0332,
+     0.04297,
+     0.02148,
+     0.02148
+    ],
+    "A_ids": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "B_ids": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "A_src": "stream4_recursive_topo/round2_cross_pollination/hybrid1c_curriculum_cure_results.json",
+    "B_src": "stream4_recursive_topo/round2_cross_pollination/hybrid1_h4_nyquist_results.json",
+    "kind": "per_seed"
+   },
+   "paper_check_0_4": {
+    "fields": [
+     {
+      "field": "diff",
+      "paper": "+32.81",
+      "recomputed": 32.8126,
+      "match": true
+     },
+     {
+      "field": "W",
+      "paper": "1.68e-4",
+      "recomputed": 0.00016844296493105009,
+      "match": true
+     }
+    ],
+    "all_match": true
+   },
+   "seeds5_9": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.320314,
+    "A_sd": 0.06072084386765388,
+    "B_mean": 0.041016,
+    "B_sd": 0.010609162549419253,
+    "diff": 0.279298,
+    "p_W": 0.0003938483487012384,
+    "p_U": 0.007936507936507936,
+    "A_vals": [
+     0.21875,
+     0.33203,
+     0.34961,
+     0.37891,
+     0.32227
+    ],
+    "B_vals": [
+     0.03906,
+     0.0332,
+     0.04883,
+     0.05469,
+     0.0293
+    ],
+    "A_ids": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "B_ids": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "A_src": "stream4_recursive_topo/round2_cross_pollination/hybrid1c_curriculum_cure_results.json",
+    "B_src": "stream4_recursive_topo/round2_cross_pollination/hybrid1_h4_nyquist_results.json",
+    "kind": "per_seed"
+   },
+   "verdict_5_9": "holds"
+  },
+  {
+   "id": "h4ord1curr_vs_h4ord1std_L16",
+   "desc": "H4_Q4_ord1_NyquistPi_Curr vs H4_Q4_ord1_StdRoPE (s2500), L16",
+   "line": "209",
+   "metric": "L16_acc",
+   "A": "H4_Q4_ord1_NyquistPi_Curr_s2500",
+   "B": "H4_Q4_ord1_StdRoPE_s2500",
+   "tests": [
+    "W"
+   ],
+   "claim": "A>B",
+   "higher_is_better": true,
+   "verdict_test": "Welch t (p_W)",
+   "seeds0_4": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.978516,
+    "A_sd": 0.01087644840929244,
+    "B_mean": 0.898438,
+    "B_sd": 0.010699760277688462,
+    "diff": 0.0800780000000001,
+    "p_W": 2.544963073779985e-06,
+    "p_U": 0.011925233593017595,
+    "A_vals": [
+     0.97656,
+     0.99219,
+     0.98438,
+     0.97656,
+     0.96289
+    ],
+    "B_vals": [
+     0.89844,
+     0.91016,
+     0.88281,
+     0.90625,
+     0.89453
+    ],
+    "A_ids": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "B_ids": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "A_src": "stream4_recursive_topo/round2_cross_pollination/hybrid1c_curriculum_cure_results.json",
+    "B_src": "stream4_recursive_topo/round2_cross_pollination/hybrid1_h4_nyquist_results.json",
+    "kind": "per_seed"
+   },
+   "paper_check_0_4": {
+    "fields": [
+     {
+      "field": "diff",
+      "paper": "+8.01",
+      "recomputed": 8.00780000000001,
+      "match": true
+     },
+     {
+      "field": "W",
+      "paper": "<=0.0209",
+      "recomputed": 2.544963073779985e-06,
+      "match": true
+     }
+    ],
+    "all_match": true
+   },
+   "seeds5_9": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.957812,
+    "A_sd": 0.040749033976279755,
+    "B_mean": 0.919922,
+    "B_sd": 0.02080650787614297,
+    "diff": 0.03788999999999998,
+    "p_W": 0.11390047585419444,
+    "p_U": 0.15079365079365079,
+    "A_vals": [
+     0.96875,
+     0.88672,
+     0.98242,
+     0.96484,
+     0.98633
+    ],
+    "B_vals": [
+     0.90625,
+     0.94531,
+     0.92383,
+     0.93164,
+     0.89258
+    ],
+    "A_ids": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "B_ids": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "A_src": "stream4_recursive_topo/round2_cross_pollination/hybrid1c_curriculum_cure_results.json",
+    "B_src": "stream4_recursive_topo/round2_cross_pollination/hybrid1_h4_nyquist_results.json",
+    "kind": "per_seed"
+   },
+   "verdict_5_9": "loses significance"
+  },
+  {
+   "id": "h4ord1curr_vs_h4ord1std_L32",
+   "desc": "H4_Q4_ord1_NyquistPi_Curr vs H4_Q4_ord1_StdRoPE (s2500), L32",
+   "line": "209",
+   "metric": "L32_acc",
+   "A": "H4_Q4_ord1_NyquistPi_Curr_s2500",
+   "B": "H4_Q4_ord1_StdRoPE_s2500",
+   "tests": [
+    "W"
+   ],
+   "claim": "A>B",
+   "higher_is_better": true,
+   "verdict_test": "Welch t (p_W)",
+   "seeds0_4": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.915624,
+    "A_sd": 0.02137088510099664,
+    "B_mean": 0.817576,
+    "B_sd": 0.011437142562720819,
+    "diff": 0.09804800000000002,
+    "p_W": 9.161578324863144e-05,
+    "p_U": 0.011667312343319388,
+    "A_vals": [
+     0.93555,
+     0.93164,
+     0.92578,
+     0.89453,
+     0.89062
+    ],
+    "B_vals": [
+     0.83398,
+     0.82031,
+     0.80664,
+     0.82031,
+     0.80664
+    ],
+    "A_ids": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "B_ids": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "A_src": "stream4_recursive_topo/round2_cross_pollination/hybrid1c_curriculum_cure_results.json",
+    "B_src": "stream4_recursive_topo/round2_cross_pollination/hybrid1_h4_nyquist_results.json",
+    "kind": "per_seed"
+   },
+   "paper_check_0_4": {
+    "fields": [
+     {
+      "field": "W",
+      "paper": "<=0.0209",
+      "recomputed": 9.161578324863144e-05,
+      "match": true
+     }
+    ],
+    "all_match": true
+   },
+   "seeds5_9": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.863672,
+    "A_sd": 0.10613308659414364,
+    "B_mean": 0.795702,
+    "B_sd": 0.0243768480325082,
+    "diff": 0.06796999999999997,
+    "p_W": 0.22883942071079436,
+    "p_U": 0.15079365079365079,
+    "A_vals": [
+     0.9082,
+     0.67773,
+     0.88086,
+     0.91016,
+     0.94141
+    ],
+    "B_vals": [
+     0.76953,
+     0.82812,
+     0.80664,
+     0.80078,
+     0.77344
+    ],
+    "A_ids": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "B_ids": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "A_src": "stream4_recursive_topo/round2_cross_pollination/hybrid1c_curriculum_cure_results.json",
+    "B_src": "stream4_recursive_topo/round2_cross_pollination/hybrid1_h4_nyquist_results.json",
+    "kind": "per_seed"
+   },
+   "verdict_5_9": "loses significance"
+  },
+  {
+   "id": "h4ord1curr_vs_h4ord1std_L64",
+   "desc": "H4_Q4_ord1_NyquistPi_Curr vs H4_Q4_ord1_StdRoPE (s2500), L64",
+   "line": "209",
+   "metric": "L64_acc",
+   "A": "H4_Q4_ord1_NyquistPi_Curr_s2500",
+   "B": "H4_Q4_ord1_StdRoPE_s2500",
+   "tests": [
+    "W"
+   ],
+   "claim": "A>B",
+   "higher_is_better": true,
+   "verdict_test": "Welch t (p_W)",
+   "seeds0_4": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.778126,
+    "A_sd": 0.07241917308282388,
+    "B_mean": 0.624998,
+    "B_sd": 0.031614167235592336,
+    "diff": 0.15312799999999993,
+    "p_W": 0.006082138091407636,
+    "p_U": 0.007936507936507936,
+    "A_vals": [
+     0.79102,
+     0.86133,
+     0.79883,
+     0.66211,
+     0.77734
+    ],
+    "B_vals": [
+     0.63281,
+     0.65234,
+     0.59375,
+     0.58984,
+     0.65625
+    ],
+    "A_ids": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "B_ids": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "A_src": "stream4_recursive_topo/round2_cross_pollination/hybrid1c_curriculum_cure_results.json",
+    "B_src": "stream4_recursive_topo/round2_cross_pollination/hybrid1_h4_nyquist_results.json",
+    "kind": "per_seed"
+   },
+   "paper_check_0_4": {
+    "fields": [
+     {
+      "field": "W",
+      "paper": "<=0.0209",
+      "recomputed": 0.006082138091407636,
+      "match": true
+     }
+    ],
+    "all_match": true
+   },
+   "seeds5_9": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.718358,
+    "A_sd": 0.1584930576397591,
+    "B_mean": 0.6050760000000001,
+    "B_sd": 0.03649838804659736,
+    "diff": 0.113282,
+    "p_W": 0.18758666703978066,
+    "p_U": 0.15079365079365079,
+    "A_vals": [
+     0.72656,
+     0.44922,
+     0.75,
+     0.81445,
+     0.85156
+    ],
+    "B_vals": [
+     0.57812,
+     0.65625,
+     0.61328,
+     0.61523,
+     0.5625
+    ],
+    "A_ids": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "B_ids": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "A_src": "stream4_recursive_topo/round2_cross_pollination/hybrid1c_curriculum_cure_results.json",
+    "B_src": "stream4_recursive_topo/round2_cross_pollination/hybrid1_h4_nyquist_results.json",
+    "kind": "per_seed"
+   },
+   "verdict_5_9": "loses significance"
+  },
+  {
+   "id": "h4ord1curr_vs_h4ord1std_L128",
+   "desc": "H4_Q4_ord1_NyquistPi_Curr vs H4_Q4_ord1_StdRoPE (s2500), L128",
+   "line": "209",
+   "metric": "L128_acc",
+   "A": "H4_Q4_ord1_NyquistPi_Curr_s2500",
+   "B": "H4_Q4_ord1_StdRoPE_s2500",
+   "tests": [
+    "W"
+   ],
+   "claim": "A>B",
+   "higher_is_better": true,
+   "verdict_test": "Welch t (p_W)",
+   "seeds0_4": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.557424,
+    "A_sd": 0.10809216220429675,
+    "B_mean": 0.363674,
+    "B_sd": 0.05212182201343311,
+    "diff": 0.19375000000000003,
+    "p_W": 0.012028720787807399,
+    "p_U": 0.01597069635378012,
+    "A_vals": [
+     0.61719,
+     0.67969,
+     0.60352,
+     0.4375,
+     0.44922
+    ],
+    "B_vals": [
+     0.37891,
+     0.31055,
+     0.31641,
+     0.375,
+     0.4375
+    ],
+    "A_ids": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "B_ids": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "A_src": "stream4_recursive_topo/round2_cross_pollination/hybrid1c_curriculum_cure_results.json",
+    "B_src": "stream4_recursive_topo/round2_cross_pollination/hybrid1_h4_nyquist_results.json",
+    "kind": "per_seed"
+   },
+   "paper_check_0_4": {
+    "fields": [
+     {
+      "field": "diff",
+      "paper": "+19.37",
+      "recomputed": 19.375000000000004,
+      "match": true
+     },
+     {
+      "field": "W",
+      "paper": "<=0.0209",
+      "recomputed": 0.012028720787807399,
+      "match": true
+     }
+    ],
+    "all_match": true
+   },
+   "seeds5_9": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.46914,
+    "A_sd": 0.20590933781642834,
+    "B_mean": 0.373048,
+    "B_sd": 0.07783028793471088,
+    "diff": 0.09609200000000001,
+    "p_W": 0.3728451709515019,
+    "p_U": 0.5476190476190477,
+    "A_vals": [
+     0.26758,
+     0.25586,
+     0.47656,
+     0.6582,
+     0.6875
+    ],
+    "B_vals": [
+     0.33789,
+     0.46289,
+     0.38867,
+     0.41602,
+     0.25977
+    ],
+    "A_ids": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "B_ids": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "A_src": "stream4_recursive_topo/round2_cross_pollination/hybrid1c_curriculum_cure_results.json",
+    "B_src": "stream4_recursive_topo/round2_cross_pollination/hybrid1_h4_nyquist_results.json",
+    "kind": "per_seed"
+   },
+   "verdict_5_9": "loses significance"
+  },
+  {
+   "id": "h4ord1curr_vs_h4ord1std_L256",
+   "desc": "H4_Q4_ord1_NyquistPi_Curr vs H4_Q4_ord1_StdRoPE (s2500), L256",
+   "line": "209",
+   "metric": "L256_acc",
+   "A": "H4_Q4_ord1_NyquistPi_Curr_s2500",
+   "B": "H4_Q4_ord1_StdRoPE_s2500",
+   "tests": [
+    "W"
+   ],
+   "claim": "A>B",
+   "higher_is_better": true,
+   "verdict_test": "Welch t (p_W)",
+   "seeds0_4": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.331644,
+    "A_sd": 0.11797006518604626,
+    "B_mean": 0.146484,
+    "B_sd": 0.06549639096927402,
+    "diff": 0.18516,
+    "p_W": 0.02086493068305753,
+    "p_U": 0.03614514204656229,
+    "A_vals": [
+     0.35352,
+     0.47266,
+     0.41016,
+     0.21094,
+     0.21094
+    ],
+    "B_vals": [
+     0.12109,
+     0.0957,
+     0.08594,
+     0.19336,
+     0.23633
+    ],
+    "A_ids": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "B_ids": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "A_src": "stream4_recursive_topo/round2_cross_pollination/hybrid1c_curriculum_cure_results.json",
+    "B_src": "stream4_recursive_topo/round2_cross_pollination/hybrid1_h4_nyquist_results.json",
+    "kind": "per_seed"
+   },
+   "paper_check_0_4": {
+    "fields": [
+     {
+      "field": "W",
+      "paper": "<=0.0209",
+      "recomputed": 0.02086493068305753,
+      "match": true
+     }
+    ],
+    "all_match": true
+   },
+   "seeds5_9": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.28203,
+    "A_sd": 0.17445667786014957,
+    "B_mean": 0.133204,
+    "B_sd": 0.07360459550870449,
+    "diff": 0.148826,
+    "p_W": 0.13501242760038415,
+    "p_U": 0.15079365079365079,
+    "A_vals": [
+     0.13281,
+     0.08789,
+     0.27734,
+     0.43164,
+     0.48047
+    ],
+    "B_vals": [
+     0.06641,
+     0.21875,
+     0.10547,
+     0.20508,
+     0.07031
+    ],
+    "A_ids": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "B_ids": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "A_src": "stream4_recursive_topo/round2_cross_pollination/hybrid1c_curriculum_cure_results.json",
+    "B_src": "stream4_recursive_topo/round2_cross_pollination/hybrid1_h4_nyquist_results.json",
+    "kind": "per_seed"
+   },
+   "verdict_5_9": "loses significance"
+  },
+  {
+   "id": "h4ord2std_noB6_vs_B6_L16",
+   "desc": "B6 ablation inside H4_Q4_ord2_StdRoPE (s2500): NoB6 vs with B6, L16",
+   "line": "131",
+   "metric": "L16_acc",
+   "A": "H4_Q4_ord2_NoB6_StdRoPE_s2500",
+   "B": "H4_Q4_ord2_StdRoPE_s2500",
+   "tests": [
+    "U"
+   ],
+   "claim": "A<B",
+   "higher_is_better": true,
+   "verdict_test": "Mann-Whitney U (p_U)",
+   "seeds0_4": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.845702,
+    "A_sd": 0.0736398517787753,
+    "B_mean": 0.908984,
+    "B_sd": 0.01039010250190055,
+    "diff": -0.06328200000000006,
+    "p_W": 0.1270999333338014,
+    "p_U": 0.007936507936507936,
+    "A_vals": [
+     0.88867,
+     0.87109,
+     0.86914,
+     0.71484,
+     0.88477
+    ],
+    "B_vals": [
+     0.9082,
+     0.90039,
+     0.89844,
+     0.92383,
+     0.91406
+    ],
+    "A_ids": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "B_ids": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "A_src": "stream4_recursive_topo/round2_cross_pollination/hybrid1_h4_nyquist_results.json",
+    "B_src": "stream4_recursive_topo/round2_cross_pollination/hybrid1_h4_nyquist_results.json",
+    "kind": "per_seed"
+   },
+   "paper_check_0_4": {
+    "fields": [
+     {
+      "field": "diff",
+      "paper": "-6.33",
+      "recomputed": -6.328200000000006,
+      "match": true
+     },
+     {
+      "field": "U",
+      "paper": "0.0079",
+      "recomputed": 0.007936507936507936,
+      "match": true
+     }
+    ],
+    "all_match": true
+   },
+   "seeds5_9": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.8765620000000001,
+    "A_sd": 0.032459646794134996,
+    "B_mean": 0.771482,
+    "B_sd": 0.3520723655301563,
+    "diff": 0.10508000000000006,
+    "p_W": 0.542111073388603,
+    "p_U": 0.2222222222222222,
+    "A_vals": [
+     0.89844,
+     0.86523,
+     0.83789,
+     0.91992,
+     0.86133
+    ],
+    "B_vals": [
+     0.14258,
+     0.92773,
+     0.90039,
+     0.93359,
+     0.95312
+    ],
+    "A_ids": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "B_ids": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "A_src": "stream4_recursive_topo/round2_cross_pollination/hybrid1_h4_nyquist_results.json",
+    "B_src": "stream4_recursive_topo/round2_cross_pollination/hybrid1_h4_nyquist_results.json",
+    "kind": "per_seed"
+   },
+   "verdict_5_9": "reverses (n.s.)"
+  },
+  {
+   "id": "h4ord2std_noB6_vs_B6_L64",
+   "desc": "B6 ablation inside H4_Q4_ord2_StdRoPE (s2500): NoB6 vs with B6, L64",
+   "line": "131",
+   "metric": "L64_acc",
+   "A": "H4_Q4_ord2_NoB6_StdRoPE_s2500",
+   "B": "H4_Q4_ord2_StdRoPE_s2500",
+   "tests": [
+    "W"
+   ],
+   "claim": "A<B",
+   "higher_is_better": true,
+   "verdict_test": "Welch t (p_W)",
+   "seeds0_4": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.515622,
+    "A_sd": 0.0815183219895994,
+    "B_mean": 0.6121099999999999,
+    "B_sd": 0.025523857467083588,
+    "diff": -0.09648799999999991,
+    "p_W": 0.055044715656244914,
+    "p_U": 0.05555555555555555,
+    "A_vals": [
+     0.61523,
+     0.55664,
+     0.48828,
+     0.39648,
+     0.52148
+    ],
+    "B_vals": [
+     0.63672,
+     0.59766,
+     0.58203,
+     0.64062,
+     0.60352
+    ],
+    "A_ids": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "B_ids": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "A_src": "stream4_recursive_topo/round2_cross_pollination/hybrid1_h4_nyquist_results.json",
+    "B_src": "stream4_recursive_topo/round2_cross_pollination/hybrid1_h4_nyquist_results.json",
+    "kind": "per_seed"
+   },
+   "paper_check_0_4": {
+    "fields": [
+     {
+      "field": "diff",
+      "paper": "-9.65",
+      "recomputed": -9.64879999999999,
+      "match": true
+     },
+     {
+      "field": "W",
+      "paper": "0.055",
+      "recomputed": 0.055044715656244914,
+      "match": true
+     }
+    ],
+    "all_match": true
+   },
+   "seeds5_9": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.502344,
+    "A_sd": 0.053460644683729734,
+    "B_mean": 0.499608,
+    "B_sd": 0.24921787299469514,
+    "diff": 0.002736000000000016,
+    "p_W": 0.9819080020455222,
+    "p_U": 0.2222222222222222,
+    "A_vals": [
+     0.5,
+     0.48633,
+     0.43164,
+     0.58008,
+     0.51367
+    ],
+    "B_vals": [
+     0.05664,
+     0.62109,
+     0.57617,
+     0.59375,
+     0.65039
+    ],
+    "A_ids": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "B_ids": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "A_src": "stream4_recursive_topo/round2_cross_pollination/hybrid1_h4_nyquist_results.json",
+    "B_src": "stream4_recursive_topo/round2_cross_pollination/hybrid1_h4_nyquist_results.json",
+    "kind": "per_seed"
+   },
+   "verdict_5_9": "n.s. on both (sign of difference flips)"
+  },
+  {
+   "id": "h4ord2std_noB6_vs_B6_L128",
+   "desc": "B6 ablation inside H4_Q4_ord2_StdRoPE (s2500): NoB6 vs with B6, L128",
+   "line": "131",
+   "metric": "L128_acc",
+   "A": "H4_Q4_ord2_NoB6_StdRoPE_s2500",
+   "B": "H4_Q4_ord2_StdRoPE_s2500",
+   "tests": [
+    "W"
+   ],
+   "claim": "A<B",
+   "higher_is_better": true,
+   "verdict_test": "Welch t (p_W)",
+   "seeds0_4": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.313672,
+    "A_sd": 0.061850504201663555,
+    "B_mean": 0.397656,
+    "B_sd": 0.02263247953716075,
+    "diff": -0.083984,
+    "p_W": 0.03534388023372365,
+    "p_U": 0.05932706094652353,
+    "A_vals": [
+     0.40625,
+     0.33594,
+     0.27734,
+     0.24414,
+     0.30469
+    ],
+    "B_vals": [
+     0.41992,
+     0.38672,
+     0.36719,
+     0.41992,
+     0.39453
+    ],
+    "A_ids": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "B_ids": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "A_src": "stream4_recursive_topo/round2_cross_pollination/hybrid1_h4_nyquist_results.json",
+    "B_src": "stream4_recursive_topo/round2_cross_pollination/hybrid1_h4_nyquist_results.json",
+    "kind": "per_seed"
+   },
+   "paper_check_0_4": {
+    "fields": [
+     {
+      "field": "diff",
+      "paper": "-8.40",
+      "recomputed": -8.3984,
+      "match": true
+     },
+     {
+      "field": "W",
+      "paper": "0.0353",
+      "recomputed": 0.03534388023372365,
+      "match": true
+     }
+    ],
+    "all_match": true
+   },
+   "seeds5_9": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.319922,
+    "A_sd": 0.037730534981629926,
+    "B_mean": 0.336718,
+    "B_sd": 0.18355881052131495,
+    "diff": -0.016796000000000033,
+    "p_W": 0.8502071733726057,
+    "p_U": 0.2222222222222222,
+    "A_vals": [
+     0.3418,
+     0.27539,
+     0.28711,
+     0.36523,
+     0.33008
+    ],
+    "B_vals": [
+     0.01758,
+     0.4082,
+     0.36133,
+     0.41406,
+     0.48242
+    ],
+    "A_ids": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "B_ids": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "A_src": "stream4_recursive_topo/round2_cross_pollination/hybrid1_h4_nyquist_results.json",
+    "B_src": "stream4_recursive_topo/round2_cross_pollination/hybrid1_h4_nyquist_results.json",
+    "kind": "per_seed"
+   },
+   "verdict_5_9": "loses significance"
+  },
+  {
+   "id": "gsf_pend_K1_4b_vs_B1_tiny8",
+   "desc": "Pendulum GSFv2_K1_d128_4b vs Part I B1_mlp_tiny8_4bit (Part I start states)",
+   "line": "212",
+   "metric": "id_return",
+   "A": "GSFv2_K1_pendulum_d128_4b",
+   "B": "B1_mlp_tiny8_4bit",
+   "tests": [
+    "W",
+    "U"
+   ],
+   "claim": "n.s.",
+   "higher_is_better": true,
+   "verdict_test": "Welch t (p_W)",
+   "seeds0_4": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": -289.83526,
+    "A_sd": 31.58560745122688,
+    "B_mean": -300.438,
+    "B_sd": 90.16754721087293,
+    "diff": 10.602739999999983,
+    "p_W": 0.8139485078043431,
+    "p_U": 0.15079365079365079,
+    "A_vals": [
+     -289.6513,
+     -344.3228,
+     -275.9436,
+     -267.1659,
+     -272.0927
+    ],
+    "B_vals": [
+     -256.2658,
+     -260.5121,
+     -461.6654,
+     -263.71,
+     -260.0367
+    ],
+    "A_ids": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "B_ids": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "A_src": "stream2_spectral_operator/h_spec2_results.json",
+    "B_src": "PartI:harness/baseline_5seed_and_fno.json",
+    "kind": "per_seed"
+   },
+   "paper_check_0_4": {
+    "fields": [
+     {
+      "field": "A",
+      "paper": "-289.84",
+      "recomputed": -289.83526,
+      "match": true
+     },
+     {
+      "field": "B",
+      "paper": "-300.44",
+      "recomputed": -300.438,
+      "match": true
+     },
+     {
+      "field": "W",
+      "paper": "0.814",
+      "recomputed": 0.8139485078043431,
+      "match": true
+     },
+     {
+      "field": "U",
+      "paper": "0.151",
+      "recomputed": 0.15079365079365079,
+      "match": true
+     }
+    ],
+    "all_match": true
+   },
+   "seeds5_9": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": -280.12108,
+    "A_sd": 13.896269753858412,
+    "B_mean": -259.3766,
+    "B_sd": 3.2454056811129193,
+    "diff": -20.74448000000001,
+    "p_W": 0.026990713079120036,
+    "p_U": 0.007936507936507936,
+    "A_vals": [
+     -303.3691,
+     -275.7931,
+     -277.552,
+     -277.9849,
+     -265.9063
+    ],
+    "B_vals": [
+     -261.3602,
+     -254.6283,
+     -263.1776,
+     -258.2818,
+     -259.4351
+    ],
+    "A_ids": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "B_ids": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "A_src": "pendulum_gsf_eval100.json",
+    "B_src": "PartI:harness/baseline_5seed_and_fno.json",
+    "kind": "per_seed"
+   },
+   "verdict_5_9": "n.s. on 0-4, significant on 5-9 (opposite direction)"
+  },
+  {
+   "id": "gsf_burgers_K1_vs_fno_hf",
+   "desc": "Burgers GSFv2_K1_d160_4b vs Part I B2_fno1d_w8_m6_L2_4bit, high-freq OOD",
+   "line": "213",
+   "metric": "ood_highfreq_rel_l2",
+   "A": "GSFv2_K1_burgers_d160_4b",
+   "B": "B2_fno1d_w8_m6_L2_4bit",
+   "tests": [
+    "W"
+   ],
+   "claim": "A<B",
+   "higher_is_better": false,
+   "verdict_test": "Welch t (p_W)",
+   "seeds0_4": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.691182,
+    "A_sd": 0.17364327807318083,
+    "B_mean": 1.304052,
+    "B_sd": 0.36269274933475026,
+    "diff": -0.61287,
+    "p_W": 0.01536910083375756,
+    "p_U": 0.015873015873015872,
+    "A_vals": [
+     0.5079,
+     0.96982,
+     0.6326,
+     0.62147,
+     0.72412
+    ],
+    "B_vals": [
+     1.70954,
+     0.87767,
+     1.65725,
+     1.13821,
+     1.13759
+    ],
+    "A_ids": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "B_ids": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "A_src": "stream2_spectral_operator/h_spec2_results.json",
+    "B_src": "PartI:harness/baseline_5seed_and_fno.json",
+    "kind": "per_seed"
+   },
+   "paper_check_0_4": {
+    "fields": [
+     {
+      "field": "A",
+      "paper": "0.6912",
+      "recomputed": 0.691182,
+      "match": true
+     },
+     {
+      "field": "B",
+      "paper": "1.304",
+      "recomputed": 1.304052,
+      "match": true
+     },
+     {
+      "field": "W",
+      "paper": "0.0154",
+      "recomputed": 0.01536910083375756,
+      "match": true
+     }
+    ],
+    "all_match": true
+   },
+   "seeds5_9": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.726928,
+    "A_sd": 0.1298967082723808,
+    "B_mean": 1.159932,
+    "B_sd": 0.1444809001909941,
+    "diff": -0.43300399999999994,
+    "p_W": 0.0011111526519703631,
+    "p_U": 0.007936507936507936,
+    "A_vals": [
+     0.89992,
+     0.69287,
+     0.57953,
+     0.81673,
+     0.64559
+    ],
+    "B_vals": [
+     1.11699,
+     1.22356,
+     1.15727,
+     1.34769,
+     0.95415
+    ],
+    "A_ids": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "B_ids": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "A_src": "stream2_spectral_operator/h_spec2_results.json",
+    "B_src": "PartI:harness/baseline_5seed_and_fno.json",
+    "kind": "per_seed"
+   },
+   "verdict_5_9": "holds"
+  },
+  {
+   "id": "gsf_burgers_K1_vs_fno_r128",
+   "desc": "Burgers GSFv2_K1_d160_4b vs Part I B2_fno1d_w8_m6_L2_4bit, res-128 OOD",
+   "line": "213",
+   "metric": "ood_res128_rel_l2",
+   "A": "GSFv2_K1_burgers_d160_4b",
+   "B": "B2_fno1d_w8_m6_L2_4bit",
+   "tests": [
+    "W"
+   ],
+   "claim": "n.s.",
+   "higher_is_better": false,
+   "verdict_test": "Welch t (p_W)",
+   "seeds0_4": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.071264,
+    "A_sd": 0.01999223174135394,
+    "B_mean": 0.052552,
+    "B_sd": 0.015516113237534714,
+    "diff": 0.018711999999999993,
+    "p_W": 0.139181726771021,
+    "p_U": 0.09523809523809523,
+    "A_vals": [
+     0.04829,
+     0.09566,
+     0.08262,
+     0.05336,
+     0.07639
+    ],
+    "B_vals": [
+     0.0673,
+     0.0708,
+     0.0473,
+     0.03885,
+     0.03851
+    ],
+    "A_ids": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "B_ids": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "A_src": "stream2_spectral_operator/h_spec2_results.json",
+    "B_src": "PartI:harness/baseline_5seed_and_fno.json",
+    "kind": "per_seed"
+   },
+   "paper_check_0_4": {
+    "fields": [
+     {
+      "field": "A",
+      "paper": "0.0713",
+      "recomputed": 0.071264,
+      "match": true
+     },
+     {
+      "field": "W",
+      "paper": "0.139",
+      "recomputed": 0.139181726771021,
+      "match": true
+     }
+    ],
+    "all_match": true
+   },
+   "seeds5_9": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.068362,
+    "A_sd": 0.0053781195598461735,
+    "B_mean": 0.059762,
+    "B_sd": 0.008884237164776727,
+    "diff": 0.008600000000000003,
+    "p_W": 0.10916684519413544,
+    "p_U": 0.15079365079365079,
+    "A_vals": [
+     0.07195,
+     0.06453,
+     0.07075,
+     0.07362,
+     0.06096
+    ],
+    "B_vals": [
+     0.06626,
+     0.07077,
+     0.05442,
+     0.04869,
+     0.05867
+    ],
+    "A_ids": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "B_ids": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "A_src": "stream2_spectral_operator/h_spec2_results.json",
+    "B_src": "PartI:harness/baseline_5seed_and_fno.json",
+    "kind": "per_seed"
+   },
+   "verdict_5_9": "n.s. on both"
+  },
+  {
+   "id": "gsf_mnist_K1_vs_sublora_id",
+   "desc": "MNIST GSFv2_K1_cnns_d512_3b vs Part I PRNG B5_sublora_d768_4bit, ID",
+   "line": "216",
+   "metric": "id_acc",
+   "A": "GSFv2_K1_mnist_cnns_d512_3b",
+   "B": "B5_sublora_d768_4bit",
+   "tests": [
+    "W"
+   ],
+   "claim": "A>B",
+   "higher_is_better": true,
+   "verdict_test": "Welch t (p_W)",
+   "seeds0_4": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.8938,
+    "A_sd": 0.010438630178332797,
+    "B_mean": 0.87786,
+    "B_sd": 0.006589992412742217,
+    "diff": 0.015940000000000065,
+    "p_W": 0.024354767282718476,
+    "p_U": 0.031746031746031744,
+    "A_vals": [
+     0.8938,
+     0.8951,
+     0.91,
+     0.8881,
+     0.882
+    ],
+    "B_vals": [
+     0.883,
+     0.8842,
+     0.8727,
+     0.8692,
+     0.8802
+    ],
+    "A_ids": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "B_ids": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "A_src": "stream2_spectral_operator/h_spec2_results.json",
+    "B_src": "PartI:harness/baseline_5seed_and_fno.json",
+    "kind": "per_seed"
+   },
+   "paper_check_0_4": {
+    "fields": [
+     {
+      "field": "A",
+      "paper": "89.38",
+      "recomputed": 89.38000000000001,
+      "match": true
+     },
+     {
+      "field": "B",
+      "paper": "87.79",
+      "recomputed": 87.786,
+      "match": true
+     },
+     {
+      "field": "W",
+      "paper": "0.0244",
+      "recomputed": 0.024354767282718476,
+      "match": true
+     }
+    ],
+    "all_match": true
+   },
+   "seeds5_9": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.8978,
+    "A_sd": 0.011937545811430429,
+    "B_mean": 0.87752,
+    "B_sd": 0.004633788946423855,
+    "diff": 0.020280000000000076,
+    "p_W": 0.0155972361357237,
+    "p_U": 0.007936507936507936,
+    "A_vals": [
+     0.8894,
+     0.8828,
+     0.9129,
+     0.8995,
+     0.9044
+    ],
+    "B_vals": [
+     0.8698,
+     0.8814,
+     0.8808,
+     0.8782,
+     0.8774
+    ],
+    "A_ids": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "B_ids": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "A_src": "stream2_spectral_operator/h_spec2_results.json",
+    "B_src": "PartI:harness/baseline_5seed_and_fno.json",
+    "kind": "per_seed"
+   },
+   "verdict_5_9": "holds"
+  },
+  {
+   "id": "gsf_mnist_K2_vs_K1_id",
+   "desc": "MNIST GSFv2 K2 vs K1 (cnns_d512_3b), ID",
+   "line": "216,311",
+   "metric": "id_acc",
+   "A": "GSFv2_K2_mnist_cnns_d512_3b",
+   "B": "GSFv2_K1_mnist_cnns_d512_3b",
+   "tests": [
+    "W"
+   ],
+   "claim": "A>B",
+   "higher_is_better": true,
+   "verdict_test": "Welch t (p_W)",
+   "seeds0_4": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.90996,
+    "A_sd": 0.0034746222816300697,
+    "B_mean": 0.8938,
+    "B_sd": 0.010438630178332797,
+    "diff": 0.016159999999999952,
+    "p_W": 0.022672729141357623,
+    "p_U": 0.031746031746031744,
+    "A_vals": [
+     0.911,
+     0.9095,
+     0.9142,
+     0.9046,
+     0.9105
+    ],
+    "B_vals": [
+     0.8938,
+     0.8951,
+     0.91,
+     0.8881,
+     0.882
+    ],
+    "A_ids": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "B_ids": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "A_src": "stream2_spectral_operator/h_spec2_results.json",
+    "B_src": "stream2_spectral_operator/h_spec2_results.json",
+    "kind": "per_seed"
+   },
+   "paper_check_0_4": {
+    "fields": [
+     {
+      "field": "A",
+      "paper": "91.00",
+      "recomputed": 90.996,
+      "match": true
+     },
+     {
+      "field": "B",
+      "paper": "89.38",
+      "recomputed": 89.38000000000001,
+      "match": true
+     },
+     {
+      "field": "diff",
+      "paper": "+1.62",
+      "recomputed": 1.6159999999999952,
+      "match": true
+     },
+     {
+      "field": "W",
+      "paper": "0.0227",
+      "recomputed": 0.022672729141357623,
+      "match": true
+     }
+    ],
+    "all_match": true
+   },
+   "seeds5_9": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.9065,
+    "A_sd": 0.008037412518964025,
+    "B_mean": 0.8978,
+    "B_sd": 0.011937545811430429,
+    "diff": 0.00869999999999993,
+    "p_W": 0.21844416795286672,
+    "p_U": 0.30952380952380953,
+    "A_vals": [
+     0.907,
+     0.8979,
+     0.9142,
+     0.9146,
+     0.8988
+    ],
+    "B_vals": [
+     0.8894,
+     0.8828,
+     0.9129,
+     0.8995,
+     0.9044
+    ],
+    "A_ids": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "B_ids": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "A_src": "stream2_spectral_operator/h_spec2_results.json",
+    "B_src": "stream2_spectral_operator/h_spec2_results.json",
+    "kind": "per_seed"
+   },
+   "verdict_5_9": "loses significance"
+  },
+  {
+   "id": "gsf_burgers_K2_vs_K1_r256",
+   "desc": "Burgers GSFv2 K2 vs K1 (d160_4b), mean rel. L2 error at res 256",
+   "line": "311",
+   "metric": "ood_res256_rel_l2",
+   "A": "GSFv2_K2_burgers_d160_4b",
+   "B": "GSFv2_K1_burgers_d160_4b",
+   "tests": [
+    "W"
+   ],
+   "claim": "n.s.",
+   "higher_is_better": false,
+   "verdict_test": "Welch t (p_W)",
+   "seeds0_4": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.068934,
+    "A_sd": 0.010193344887719632,
+    "B_mean": 0.072968,
+    "B_sd": 0.01938084931059524,
+    "diff": -0.00403400000000001,
+    "p_W": 0.6945794059848737,
+    "p_U": 0.8412698412698413,
+    "A_vals": [
+     0.0851,
+     0.06974,
+     0.05921,
+     0.06126,
+     0.06936
+    ],
+    "B_vals": [
+     0.04923,
+     0.09561,
+     0.08639,
+     0.05758,
+     0.07603
+    ],
+    "A_ids": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "B_ids": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "A_src": "stream2_spectral_operator/h_spec2_results.json",
+    "B_src": "stream2_spectral_operator/h_spec2_results.json",
+    "kind": "per_seed"
+   },
+   "paper_check_0_4": {
+    "fields": [
+     {
+      "field": "B",
+      "paper": "0.0730",
+      "recomputed": 0.072968,
+      "match": true
+     },
+     {
+      "field": "W",
+      "paper": "0.695",
+      "recomputed": 0.6945794059848737,
+      "match": true
+     }
+    ],
+    "all_match": true
+   },
+   "seeds5_9": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.060744,
+    "A_sd": 0.009071407277815278,
+    "B_mean": 0.06848800000000001,
+    "B_sd": 0.0037539272768661864,
+    "diff": -0.007744000000000008,
+    "p_W": 0.13439862961160706,
+    "p_U": 0.15079365079365079,
+    "A_vals": [
+     0.05426,
+     0.06918,
+     0.07039,
+     0.06022,
+     0.04967
+    ],
+    "B_vals": [
+     0.06988,
+     0.06564,
+     0.07077,
+     0.07259,
+     0.06356
+    ],
+    "A_ids": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "B_ids": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "A_src": "stream2_spectral_operator/h_spec2_results.json",
+    "B_src": "stream2_spectral_operator/h_spec2_results.json",
+    "kind": "per_seed"
+   },
+   "verdict_5_9": "n.s. on both"
+  },
+  {
+   "id": "scmio_pend_B5_vs_gsfK1",
+   "desc": "Pendulum SCMIO_R2_B5_4b (H=512 return) vs GSFv2_K1_d128_4b",
+   "line": "211",
+   "metric": "id_return",
+   "A": "SCMIO_R2_B5_4b_LaplaceRANS",
+   "B": "GSFv2_K1_pendulum_d128_4b",
+   "tests": [
+    "U"
+   ],
+   "claim": "A>B",
+   "higher_is_better": true,
+   "verdict_test": "Mann-Whitney U (p_U)",
+   "seeds0_4": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": -265.01959999999997,
+    "A_sd": 1.536323968113493,
+    "B_mean": -289.83526,
+    "B_sd": 31.58560745122688,
+    "diff": 24.815660000000037,
+    "p_W": 0.1538260486001946,
+    "p_U": 0.007936507936507936,
+    "A_vals": [
+     -266.8051,
+     -264.6824,
+     -265.1146,
+     -265.8195,
+     -262.6764
+    ],
+    "B_vals": [
+     -289.6513,
+     -344.3228,
+     -275.9436,
+     -267.1659,
+     -272.0927
+    ],
+    "A_ids": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "B_ids": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "A_src": "stream3_morpho_plasticity/round2_cross_pollination/results/r2_hybrid_c_results.json",
+    "B_src": "stream2_spectral_operator/h_spec2_results.json",
+    "kind": "per_seed"
+   },
+   "paper_check_0_4": {
+    "fields": [
+     {
+      "field": "A",
+      "paper": "-265.02",
+      "recomputed": -265.01959999999997,
+      "match": true
+     },
+     {
+      "field": "B",
+      "paper": "-289.84",
+      "recomputed": -289.83526,
+      "match": true
+     },
+     {
+      "field": "U",
+      "paper": "0.0079",
+      "recomputed": 0.007936507936507936,
+      "match": true
+     }
+    ],
+    "all_match": true
+   },
+   "seeds5_9": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": -272.97736,
+    "A_sd": 3.0123176364719697,
+    "B_mean": -285.91448,
+    "B_sd": 12.394850787403618,
+    "diff": 12.93712000000005,
+    "p_W": 0.07891354348146151,
+    "p_U": 0.031746031746031744,
+    "A_vals": [
+     -271.3194,
+     -274.2907,
+     -269.8658,
+     -277.5487,
+     -271.8622
+    ],
+    "B_vals": [
+     -305.9284,
+     -282.2867,
+     -285.7669,
+     -283.6665,
+     -271.9239
+    ],
+    "A_ids": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "B_ids": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "A_src": "stream3_morpho_plasticity/round2_cross_pollination/results/r2_hybrid_c_results.json",
+    "B_src": "stream2_spectral_operator/h_spec2_results.json",
+    "kind": "per_seed"
+   },
+   "verdict_5_9": "holds"
+  },
+  {
+   "id": "scmio_mnist_dyadic_vs_B1cnn_id",
+   "desc": "MNIST Dyadic2S_B6_4b (H=512) vs Part I B1_cnn2d_s_p50_4bit, ID",
+   "line": "214",
+   "metric": "id_acc",
+   "A": "Dyadic2S_Bi3_Bq2_B6_4b",
+   "B": "B1_cnn2d_s_p50_4bit",
+   "tests": [
+    "W"
+   ],
+   "claim": "n.s.",
+   "higher_is_better": true,
+   "verdict_test": "Welch t (p_W)",
+   "seeds0_4": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.91796,
+    "A_sd": 0.0019603571103245588,
+    "B_mean": 0.91762,
+    "B_sd": 0.013021789431564316,
+    "diff": 0.00034000000000000696,
+    "p_W": 0.9566155637793547,
+    "p_U": 0.6904761904761905,
+    "A_vals": [
+     0.9184,
+     0.9191,
+     0.9166,
+     0.9203,
+     0.9154
+    ],
+    "B_vals": [
+     0.9089,
+     0.9067,
+     0.9272,
+     0.9096,
+     0.9357
+    ],
+    "A_ids": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "B_ids": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "A_src": "stream3_morpho_plasticity/round2_cross_pollination/results/r2_hybrid_c_results.json",
+    "B_src": "PartI:harness/baseline_5seed_and_fno.json",
+    "kind": "per_seed"
+   },
+   "paper_check_0_4": {
+    "fields": [
+     {
+      "field": "A",
+      "paper": "91.80",
+      "recomputed": 91.796,
+      "match": true
+     },
+     {
+      "field": "B",
+      "paper": "91.76",
+      "recomputed": 91.762,
+      "match": true
+     },
+     {
+      "field": "W",
+      "paper": "0.957",
+      "recomputed": 0.9566155637793547,
+      "match": true
+     }
+    ],
+    "all_match": true
+   },
+   "seeds5_9": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.91954,
+    "A_sd": 0.001842009771961029,
+    "B_mean": 0.89816,
+    "B_sd": 0.02234687897671617,
+    "diff": 0.021380000000000066,
+    "p_W": 0.09904920881454522,
+    "p_U": 0.15079365079365079,
+    "A_vals": [
+     0.9181,
+     0.9207,
+     0.9214,
+     0.9204,
+     0.9171
+    ],
+    "B_vals": [
+     0.8728,
+     0.8776,
+     0.9017,
+     0.9226,
+     0.9161
+    ],
+    "A_ids": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "B_ids": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "A_src": "stream3_morpho_plasticity/round2_cross_pollination/results/r2_hybrid_c_results.json",
+    "B_src": "PartI:harness/baseline_5seed_and_fno.json",
+    "kind": "per_seed"
+   },
+   "verdict_5_9": "n.s. on both"
+  },
+  {
+   "id": "scmio_mnist_dyadic_vs_disk_ood",
+   "desc": "MNIST Dyadic2S_B6_4b vs Disk_Bi5_B6_4b (81 modes), OOD",
+   "line": "16,214,278",
+   "metric": "ood_acc",
+   "A": "Dyadic2S_Bi3_Bq2_B6_4b",
+   "B": "Disk_Bi5_B6_4b",
+   "tests": [
+    "W"
+   ],
+   "claim": "A>B",
+   "higher_is_better": true,
+   "verdict_test": "Welch t (p_W)",
+   "seeds0_4": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.751814,
+    "A_sd": 0.005033277262380838,
+    "B_mean": 0.743232,
+    "B_sd": 0.004667506829132671,
+    "diff": 0.008581999999999979,
+    "p_W": 0.02348590768636414,
+    "p_U": 0.031746031746031744,
+    "A_vals": [
+     0.75123,
+     0.75917,
+     0.74887,
+     0.75383,
+     0.74597
+    ],
+    "B_vals": [
+     0.74407,
+     0.73933,
+     0.74513,
+     0.73803,
+     0.7496
+    ],
+    "A_ids": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "B_ids": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "A_src": "stream3_morpho_plasticity/round2_cross_pollination/results/r2_hybrid_c_results.json",
+    "B_src": "stream3_morpho_plasticity/round2_cross_pollination/results/r2_hybrid_c_results.json",
+    "kind": "per_seed"
+   },
+   "paper_check_0_4": {
+    "fields": [
+     {
+      "field": "A",
+      "paper": "75.18",
+      "recomputed": 75.1814,
+      "match": true
+     },
+     {
+      "field": "diff",
+      "paper": "+0.86",
+      "recomputed": 0.8581999999999979,
+      "match": true
+     },
+     {
+      "field": "W",
+      "paper": "0.0235",
+      "recomputed": 0.02348590768636414,
+      "match": true
+     }
+    ],
+    "all_match": true
+   },
+   "seeds5_9": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.7555999999999999,
+    "A_sd": 0.003319103794701213,
+    "B_mean": 0.747986,
+    "B_sd": 0.00398508845573096,
+    "diff": 0.007613999999999899,
+    "p_W": 0.011650379701626058,
+    "p_U": 0.015873015873015872,
+    "A_vals": [
+     0.75603,
+     0.75657,
+     0.7559,
+     0.7502,
+     0.7593
+    ],
+    "B_vals": [
+     0.74993,
+     0.7432,
+     0.74637,
+     0.74673,
+     0.7537
+    ],
+    "A_ids": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "B_ids": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "A_src": "stream3_morpho_plasticity/round2_cross_pollination/results/r2_hybrid_c_results.json",
+    "B_src": "stream3_morpho_plasticity/round2_cross_pollination/results/r2_hybrid_c_results.json",
+    "kind": "per_seed"
+   },
+   "verdict_5_9": "holds"
+  },
+  {
+   "id": "scmio_mnist_dyadic_vs_sublora_id",
+   "desc": "MNIST Dyadic2S_B6_4b vs Part I PRNG B5_sublora_d768_4bit, ID",
+   "line": "214",
+   "metric": "id_acc",
+   "A": "Dyadic2S_Bi3_Bq2_B6_4b",
+   "B": "B5_sublora_d768_4bit",
+   "tests": [
+    "W"
+   ],
+   "claim": "A>B",
+   "higher_is_better": true,
+   "verdict_test": "Welch t (p_W)",
+   "seeds0_4": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.91796,
+    "A_sd": 0.0019603571103245588,
+    "B_mean": 0.87786,
+    "B_sd": 0.006589992412742217,
+    "diff": 0.040100000000000025,
+    "p_W": 7.1639923239264e-05,
+    "p_U": 0.007936507936507936,
+    "A_vals": [
+     0.9184,
+     0.9191,
+     0.9166,
+     0.9203,
+     0.9154
+    ],
+    "B_vals": [
+     0.883,
+     0.8842,
+     0.8727,
+     0.8692,
+     0.8802
+    ],
+    "A_ids": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "B_ids": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "A_src": "stream3_morpho_plasticity/round2_cross_pollination/results/r2_hybrid_c_results.json",
+    "B_src": "PartI:harness/baseline_5seed_and_fno.json",
+    "kind": "per_seed"
+   },
+   "paper_check_0_4": {
+    "fields": [
+     {
+      "field": "diff",
+      "paper": "+4.01",
+      "recomputed": 4.0100000000000025,
+      "match": true
+     },
+     {
+      "field": "W",
+      "paper": "<1e-4",
+      "recomputed": 7.1639923239264e-05,
+      "match": true
+     }
+    ],
+    "all_match": true
+   },
+   "seeds5_9": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.91954,
+    "A_sd": 0.001842009771961029,
+    "B_mean": 0.87752,
+    "B_sd": 0.004633788946423855,
+    "diff": 0.04202000000000006,
+    "p_W": 5.189292800060008e-06,
+    "p_U": 0.007936507936507936,
+    "A_vals": [
+     0.9181,
+     0.9207,
+     0.9214,
+     0.9204,
+     0.9171
+    ],
+    "B_vals": [
+     0.8698,
+     0.8814,
+     0.8808,
+     0.8782,
+     0.8774
+    ],
+    "A_ids": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "B_ids": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "A_src": "stream3_morpho_plasticity/round2_cross_pollination/results/r2_hybrid_c_results.json",
+    "B_src": "PartI:harness/baseline_5seed_and_fno.json",
+    "kind": "per_seed"
+   },
+   "verdict_5_9": "holds"
+  },
+  {
+   "id": "scmio_mnist_dyadic_vs_sublora_ood",
+   "desc": "MNIST Dyadic2S_B6_4b vs Part I PRNG B5_sublora_d768_4bit, OOD",
+   "line": "214",
+   "metric": "ood_acc",
+   "A": "Dyadic2S_Bi3_Bq2_B6_4b",
+   "B": "B5_sublora_d768_4bit",
+   "tests": [
+    "W"
+   ],
+   "claim": "A>B",
+   "higher_is_better": true,
+   "verdict_test": "Welch t (p_W)",
+   "seeds0_4": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.751814,
+    "A_sd": 0.005033277262380838,
+    "B_mean": 0.68802,
+    "B_sd": 0.004270468358388824,
+    "diff": 0.06379400000000002,
+    "p_W": 3.0927439929735736e-08,
+    "p_U": 0.007936507936507936,
+    "A_vals": [
+     0.75123,
+     0.75917,
+     0.74887,
+     0.75383,
+     0.74597
+    ],
+    "B_vals": [
+     0.68793,
+     0.6915,
+     0.68977,
+     0.68073,
+     0.69017
+    ],
+    "A_ids": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "B_ids": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "A_src": "stream3_morpho_plasticity/round2_cross_pollination/results/r2_hybrid_c_results.json",
+    "B_src": "PartI:harness/baseline_5seed_and_fno.json",
+    "kind": "per_seed"
+   },
+   "paper_check_0_4": {
+    "fields": [
+     {
+      "field": "diff",
+      "paper": "+6.38",
+      "recomputed": 6.379400000000002,
+      "match": true
+     },
+     {
+      "field": "W",
+      "paper": "<1e-4",
+      "recomputed": 3.0927439929735736e-08,
+      "match": true
+     }
+    ],
+    "all_match": true
+   },
+   "seeds5_9": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.7555999999999999,
+    "A_sd": 0.003319103794701213,
+    "B_mean": 0.683246,
+    "B_sd": 0.0054814715177587,
+    "diff": 0.07235399999999992,
+    "p_W": 8.399098391693987e-08,
+    "p_U": 0.007936507936507936,
+    "A_vals": [
+     0.75603,
+     0.75657,
+     0.7559,
+     0.7502,
+     0.7593
+    ],
+    "B_vals": [
+     0.67693,
+     0.68803,
+     0.6899,
+     0.68077,
+     0.6806
+    ],
+    "A_ids": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "B_ids": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "A_src": "stream3_morpho_plasticity/round2_cross_pollination/results/r2_hybrid_c_results.json",
+    "B_src": "PartI:harness/baseline_5seed_and_fno.json",
+    "kind": "per_seed"
+   },
+   "verdict_5_9": "holds"
+  },
+  {
+   "id": "scmio_fmnist_disk_vs_B1cnn_id",
+   "desc": "FMNIST Disk_Bi5_B6_4b vs Part I B1_cnn2d_s_p50_4bit, ID",
+   "line": "215",
+   "metric": "id_acc",
+   "A": "Disk_Bi5_B6_4b",
+   "B": "B1_cnn2d_s_p50_4bit",
+   "tests": [
+    "W"
+   ],
+   "claim": "A>B",
+   "higher_is_better": true,
+   "verdict_test": "Welch t (p_W)",
+   "seeds0_4": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.8074,
+    "A_sd": 0.004320300915445586,
+    "B_mean": 0.74658,
+    "B_sd": 0.02376398535599617,
+    "diff": 0.060819999999999985,
+    "p_W": 0.004034049574403957,
+    "p_U": 0.007936507936507936,
+    "A_vals": [
+     0.8059,
+     0.8134,
+     0.8021,
+     0.8058,
+     0.8098
+    ],
+    "B_vals": [
+     0.757,
+     0.7607,
+     0.7155,
+     0.7718,
+     0.7279
+    ],
+    "A_ids": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "B_ids": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "A_src": "stream3_morpho_plasticity/round2_cross_pollination/results/r2_hybrid_c_results.json",
+    "B_src": "PartI:harness/baseline_5seed_and_fno.json",
+    "kind": "per_seed"
+   },
+   "paper_check_0_4": {
+    "fields": [
+     {
+      "field": "A",
+      "paper": "80.74",
+      "recomputed": 80.74,
+      "match": true
+     },
+     {
+      "field": "diff",
+      "paper": "+6.08",
+      "recomputed": 6.081999999999999,
+      "match": true
+     },
+     {
+      "field": "W",
+      "paper": "<=0.0044",
+      "recomputed": 0.004034049574403957,
+      "match": true
+     }
+    ],
+    "all_match": true
+   },
+   "seeds5_9": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.80508,
+    "A_sd": 0.0019867058161690872,
+    "B_mean": 0.69638,
+    "B_sd": 0.0506304453861508,
+    "diff": 0.10870000000000002,
+    "p_W": 0.008601064964372587,
+    "p_U": 0.011925233593017595,
+    "A_vals": [
+     0.807,
+     0.8048,
+     0.807,
+     0.8023,
+     0.8043
+    ],
+    "B_vals": [
+     0.72,
+     0.7027,
+     0.6108,
+     0.744,
+     0.7044
+    ],
+    "A_ids": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "B_ids": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "A_src": "stream3_morpho_plasticity/round2_cross_pollination/results/r2_hybrid_c_results.json",
+    "B_src": "PartI:harness/baseline_5seed_and_fno.json",
+    "kind": "per_seed"
+   },
+   "verdict_5_9": "holds"
+  },
+  {
+   "id": "scmio_fmnist_dyadic_vs_B1cnn_id",
+   "desc": "FMNIST Dyadic2S_B6_4b vs Part I B1_cnn2d_s_p50_4bit, ID",
+   "line": "215",
+   "metric": "id_acc",
+   "A": "Dyadic2S_Bi3_Bq2_B6_4b",
+   "B": "B1_cnn2d_s_p50_4bit",
+   "tests": [
+    "W"
+   ],
+   "claim": "A>B",
+   "higher_is_better": true,
+   "verdict_test": "Welch t (p_W)",
+   "seeds0_4": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.8022,
+    "A_sd": 0.008313543167627129,
+    "B_mean": 0.74658,
+    "B_sd": 0.02376398535599617,
+    "diff": 0.05562,
+    "p_W": 0.004406548818228045,
+    "p_U": 0.007936507936507936,
+    "A_vals": [
+     0.8054,
+     0.8107,
+     0.7999,
+     0.789,
+     0.806
+    ],
+    "B_vals": [
+     0.757,
+     0.7607,
+     0.7155,
+     0.7718,
+     0.7279
+    ],
+    "A_ids": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "B_ids": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "A_src": "stream3_morpho_plasticity/round2_cross_pollination/results/r2_hybrid_c_results.json",
+    "B_src": "PartI:harness/baseline_5seed_and_fno.json",
+    "kind": "per_seed"
+   },
+   "paper_check_0_4": {
+    "fields": [
+     {
+      "field": "A",
+      "paper": "80.22",
+      "recomputed": 80.22,
+      "match": true
+     },
+     {
+      "field": "diff",
+      "paper": "+5.56",
+      "recomputed": 5.562,
+      "match": true
+     },
+     {
+      "field": "W",
+      "paper": "<=0.0044",
+      "recomputed": 0.004406548818228045,
+      "match": true
+     }
+    ],
+    "all_match": true
+   },
+   "seeds5_9": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.80032,
+    "A_sd": 0.015598942271833652,
+    "B_mean": 0.69638,
+    "B_sd": 0.0506304453861508,
+    "diff": 0.10394000000000003,
+    "p_W": 0.007992181603732577,
+    "p_U": 0.007936507936507936,
+    "A_vals": [
+     0.8066,
+     0.8047,
+     0.8108,
+     0.8068,
+     0.7727
+    ],
+    "B_vals": [
+     0.72,
+     0.7027,
+     0.6108,
+     0.744,
+     0.7044
+    ],
+    "A_ids": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "B_ids": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "A_src": "stream3_morpho_plasticity/round2_cross_pollination/results/r2_hybrid_c_results.json",
+    "B_src": "PartI:harness/baseline_5seed_and_fno.json",
+    "kind": "per_seed"
+   },
+   "verdict_5_9": "holds"
+  },
+  {
+   "id": "scmio_fmnist_dyadic_vs_disk_ood",
+   "desc": "FMNIST Dyadic2S_B6_4b vs Disk_Bi5_B6_4b (81 modes), OOD",
+   "line": "16,215,278",
+   "metric": "ood_acc",
+   "A": "Dyadic2S_Bi3_Bq2_B6_4b",
+   "B": "Disk_Bi5_B6_4b",
+   "tests": [
+    "W",
+    "U"
+   ],
+   "claim": "A>B",
+   "higher_is_better": true,
+   "verdict_test": "Welch t (p_W)",
+   "seeds0_4": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.679126,
+    "A_sd": 0.009964076976820292,
+    "B_mean": 0.6626,
+    "B_sd": 0.010299582515811008,
+    "diff": 0.01652600000000004,
+    "p_W": 0.032714669028886874,
+    "p_U": 0.031746031746031744,
+    "A_vals": [
+     0.68313,
+     0.68333,
+     0.6862,
+     0.66157,
+     0.6814
+    ],
+    "B_vals": [
+     0.66303,
+     0.67977,
+     0.66063,
+     0.65607,
+     0.6535
+    ],
+    "A_ids": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "B_ids": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "A_src": "stream3_morpho_plasticity/round2_cross_pollination/results/r2_hybrid_c_results.json",
+    "B_src": "stream3_morpho_plasticity/round2_cross_pollination/results/r2_hybrid_c_results.json",
+    "kind": "per_seed"
+   },
+   "paper_check_0_4": {
+    "fields": [
+     {
+      "field": "A",
+      "paper": "67.91",
+      "recomputed": 67.9126,
+      "match": true
+     },
+     {
+      "field": "B",
+      "paper": "66.26",
+      "recomputed": 66.25999999999999,
+      "match": true
+     },
+     {
+      "field": "diff",
+      "paper": "+1.65",
+      "recomputed": 1.652600000000004,
+      "match": true
+     },
+     {
+      "field": "W",
+      "paper": "0.0327",
+      "recomputed": 0.032714669028886874,
+      "match": true
+     },
+     {
+      "field": "U",
+      "paper": "0.0317",
+      "recomputed": 0.031746031746031744,
+      "match": true
+     }
+    ],
+    "all_match": true
+   },
+   "seeds5_9": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.675146,
+    "A_sd": 0.011146346038052094,
+    "B_mean": 0.657552,
+    "B_sd": 0.0023569089927275573,
+    "diff": 0.017594,
+    "p_W": 0.022662526847829784,
+    "p_U": 0.09523809523809523,
+    "A_vals": [
+     0.6821,
+     0.67567,
+     0.6809,
+     0.68133,
+     0.65573
+    ],
+    "B_vals": [
+     0.66137,
+     0.65743,
+     0.6554,
+     0.65583,
+     0.65773
+    ],
+    "A_ids": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "B_ids": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "A_src": "stream3_morpho_plasticity/round2_cross_pollination/results/r2_hybrid_c_results.json",
+    "B_src": "stream3_morpho_plasticity/round2_cross_pollination/results/r2_hybrid_c_results.json",
+    "kind": "per_seed"
+   },
+   "verdict_5_9": "holds"
+  },
+  {
+   "id": "pc_mnist_P3_vs_readoutonly",
+   "desc": "MNIST rot+perm episodes: P3_PC_Morph_OrthGabor vs P2_FastWeight_Delta_Morph",
+   "line": "225",
+   "metric": "test_acc",
+   "A": "P3_PC_Morph_OrthGabor",
+   "B": "P2_FastWeight_Delta_Morph",
+   "tests": [
+    "W"
+   ],
+   "claim": "A>B",
+   "higher_is_better": true,
+   "verdict_test": "Welch t (p_W)",
+   "seeds0_4": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.94294,
+    "A_sd": 0.001186591757935342,
+    "B_mean": 0.9035,
+    "B_sd": 0.001981161275615887,
+    "diff": 0.03944000000000003,
+    "p_W": 6.172949988568347e-09,
+    "p_U": 0.007936507936507936,
+    "A_vals": [
+     0.941,
+     0.9429,
+     0.9442,
+     0.9432,
+     0.9434
+    ],
+    "B_vals": [
+     0.9009,
+     0.9037,
+     0.9026,
+     0.9063,
+     0.904
+    ],
+    "A_ids": null,
+    "B_ids": null,
+    "A_src": "stream3_morpho_plasticity/round2_cross_pollination/results/r2_hybrid_c_results.json",
+    "B_src": "stream3_morpho_plasticity/round2_cross_pollination/results/r2_hybrid_c_results.json",
+    "kind": "per_episode (angles [-45.0, -30.0, 30.0, 45.0, 60.0])"
+   },
+   "paper_check_0_4": {
+    "fields": [
+     {
+      "field": "A",
+      "paper": "94.29",
+      "recomputed": 94.294,
+      "match": true
+     },
+     {
+      "field": "diff",
+      "paper": "+3.94",
+      "recomputed": 3.944000000000003,
+      "match": true
+     },
+     {
+      "field": "W",
+      "paper": "<=1.2e-6",
+      "recomputed": 6.172949988568347e-09,
+      "match": true
+     }
+    ],
+    "all_match": true
+   },
+   "seeds5_9": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.94408,
+    "A_sd": 0.0022487774456357214,
+    "B_mean": 0.90352,
+    "B_sd": 0.002566515147042769,
+    "diff": 0.04056000000000004,
+    "p_W": 5.525049530620465e-09,
+    "p_U": 0.007936507936507936,
+    "A_vals": [
+     0.9404,
+     0.9448,
+     0.9436,
+     0.9457,
+     0.9459
+    ],
+    "B_vals": [
+     0.8999,
+     0.9028,
+     0.9036,
+     0.907,
+     0.9043
+    ],
+    "A_ids": null,
+    "B_ids": null,
+    "A_src": "stream3_morpho_plasticity/round2_cross_pollination/results/r2_hybrid_c_results.json",
+    "B_src": "stream3_morpho_plasticity/round2_cross_pollination/results/r2_hybrid_c_results.json",
+    "kind": "per_episode (angles [-45.0, -30.0, 30.0, 45.0, 60.0])"
+   },
+   "verdict_5_9": "holds"
+  },
+  {
+   "id": "pc_mnist_P3_vs_smoothseed",
+   "desc": "MNIST rot+perm episodes: P3_PC_Morph_OrthGabor vs P3_PC_Ablat_SmoothSeed",
+   "line": "225",
+   "metric": "test_acc",
+   "A": "P3_PC_Morph_OrthGabor",
+   "B": "P3_PC_Ablat_SmoothSeed",
+   "tests": [
+    "W"
+   ],
+   "claim": "A>B",
+   "higher_is_better": true,
+   "verdict_test": "Welch t (p_W)",
+   "seeds0_4": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.94294,
+    "A_sd": 0.001186591757935342,
+    "B_mean": 0.9106000000000001,
+    "B_sd": 0.0016294170736800197,
+    "diff": 0.032339999999999924,
+    "p_W": 1.729642198640247e-09,
+    "p_U": 0.011925233593017595,
+    "A_vals": [
+     0.941,
+     0.9429,
+     0.9442,
+     0.9432,
+     0.9434
+    ],
+    "B_vals": [
+     0.9088,
+     0.913,
+     0.9099,
+     0.9099,
+     0.9114
+    ],
+    "A_ids": null,
+    "B_ids": null,
+    "A_src": "stream3_morpho_plasticity/round2_cross_pollination/results/r2_hybrid_c_results.json",
+    "B_src": "stream3_morpho_plasticity/round2_cross_pollination/results/r2_hybrid_c_results.json",
+    "kind": "per_episode (angles [-45.0, -30.0, 30.0, 45.0, 60.0])"
+   },
+   "paper_check_0_4": {
+    "fields": [
+     {
+      "field": "A",
+      "paper": "94.29",
+      "recomputed": 94.294,
+      "match": true
+     },
+     {
+      "field": "diff",
+      "paper": "+3.23",
+      "recomputed": 3.2339999999999924,
+      "match": true
+     },
+     {
+      "field": "W",
+      "paper": "<=2.4e-6",
+      "recomputed": 1.729642198640247e-09,
+      "match": true
+     }
+    ],
+    "all_match": true
+   },
+   "seeds5_9": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.94408,
+    "A_sd": 0.0022487774456357214,
+    "B_mean": 0.90844,
+    "B_sd": 0.0019869574731231723,
+    "diff": 0.035640000000000005,
+    "p_W": 5.39804656640254e-09,
+    "p_U": 0.007936507936507936,
+    "A_vals": [
+     0.9404,
+     0.9448,
+     0.9436,
+     0.9457,
+     0.9459
+    ],
+    "B_vals": [
+     0.9095,
+     0.9067,
+     0.91,
+     0.9059,
+     0.9101
+    ],
+    "A_ids": null,
+    "B_ids": null,
+    "A_src": "stream3_morpho_plasticity/round2_cross_pollination/results/r2_hybrid_c_results.json",
+    "B_src": "stream3_morpho_plasticity/round2_cross_pollination/results/r2_hybrid_c_results.json",
+    "kind": "per_episode (angles [-45.0, -30.0, 30.0, 45.0, 60.0])"
+   },
+   "verdict_5_9": "holds"
+  },
+  {
+   "id": "pc_mnist_P3_vs_randomseed",
+   "desc": "MNIST rot+perm episodes: P3_PC_Morph_OrthGabor vs P3_PC_Ablat_RandomSeed",
+   "line": "225",
+   "metric": "test_acc",
+   "A": "P3_PC_Morph_OrthGabor",
+   "B": "P3_PC_Ablat_RandomSeed",
+   "tests": [
+    "W"
+   ],
+   "claim": "A>B",
+   "higher_is_better": true,
+   "verdict_test": "Welch t (p_W)",
+   "seeds0_4": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.94294,
+    "A_sd": 0.001186591757935342,
+    "B_mean": 0.93862,
+    "B_sd": 0.0016813684902483319,
+    "diff": 0.0043199999999999905,
+    "p_W": 0.0020683172974857982,
+    "p_U": 0.007936507936507936,
+    "A_vals": [
+     0.941,
+     0.9429,
+     0.9442,
+     0.9432,
+     0.9434
+    ],
+    "B_vals": [
+     0.9389,
+     0.938,
+     0.9361,
+     0.9405,
+     0.9396
+    ],
+    "A_ids": null,
+    "B_ids": null,
+    "A_src": "stream3_morpho_plasticity/round2_cross_pollination/results/r2_hybrid_c_results.json",
+    "B_src": "stream3_morpho_plasticity/round2_cross_pollination/results/r2_hybrid_c_results.json",
+    "kind": "per_episode (angles [-45.0, -30.0, 30.0, 45.0, 60.0])"
+   },
+   "paper_check_0_4": {
+    "fields": [
+     {
+      "field": "A",
+      "paper": "94.29",
+      "recomputed": 94.294,
+      "match": true
+     },
+     {
+      "field": "diff",
+      "paper": "+0.43",
+      "recomputed": 0.43199999999999905,
+      "match": true
+     },
+     {
+      "field": "W",
+      "paper": "<=0.0042",
+      "recomputed": 0.0020683172974857982,
+      "match": true
+     }
+    ],
+    "all_match": true
+   },
+   "seeds5_9": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.94408,
+    "A_sd": 0.0022487774456357214,
+    "B_mean": 0.93956,
+    "B_sd": 0.0009262828941527258,
+    "diff": 0.0045200000000000795,
+    "p_W": 0.007755697147560878,
+    "p_U": 0.015873015873015872,
+    "A_vals": [
+     0.9404,
+     0.9448,
+     0.9436,
+     0.9457,
+     0.9459
+    ],
+    "B_vals": [
+     0.9395,
+     0.941,
+     0.9385,
+     0.9391,
+     0.9397
+    ],
+    "A_ids": null,
+    "B_ids": null,
+    "A_src": "stream3_morpho_plasticity/round2_cross_pollination/results/r2_hybrid_c_results.json",
+    "B_src": "stream3_morpho_plasticity/round2_cross_pollination/results/r2_hybrid_c_results.json",
+    "kind": "per_episode (angles [-45.0, -30.0, 30.0, 45.0, 60.0])"
+   },
+   "verdict_5_9": "holds"
+  },
+  {
+   "id": "pc_fmnist_P3_vs_readoutonly",
+   "desc": "FMNIST rot+perm episodes: P3_PC_Morph_OrthGabor vs P2_FastWeight_Delta_Morph",
+   "line": "225",
+   "metric": "test_acc",
+   "A": "P3_PC_Morph_OrthGabor",
+   "B": "P2_FastWeight_Delta_Morph",
+   "tests": [
+    "W"
+   ],
+   "claim": "A>B",
+   "higher_is_better": true,
+   "verdict_test": "Welch t (p_W)",
+   "seeds0_4": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.84188,
+    "A_sd": 0.002880451353520861,
+    "B_mean": 0.8077,
+    "B_sd": 0.004146082488325613,
+    "diff": 0.03417999999999999,
+    "p_W": 1.1069692824164282e-06,
+    "p_U": 0.007936507936507936,
+    "A_vals": [
+     0.8408,
+     0.8454,
+     0.8444,
+     0.8401,
+     0.8387
+    ],
+    "B_vals": [
+     0.8081,
+     0.8086,
+     0.812,
+     0.809,
+     0.8008
+    ],
+    "A_ids": null,
+    "B_ids": null,
+    "A_src": "stream3_morpho_plasticity/round2_cross_pollination/results/r2_hybrid_c_results.json",
+    "B_src": "stream3_morpho_plasticity/round2_cross_pollination/results/r2_hybrid_c_results.json",
+    "kind": "per_episode (angles [-45.0, -30.0, 30.0, 45.0, 60.0])"
+   },
+   "paper_check_0_4": {
+    "fields": [
+     {
+      "field": "A",
+      "paper": "84.19",
+      "recomputed": 84.188,
+      "match": true
+     },
+     {
+      "field": "diff",
+      "paper": "+3.42",
+      "recomputed": 3.417999999999999,
+      "match": true
+     },
+     {
+      "field": "W",
+      "paper": "<=1.2e-6",
+      "recomputed": 1.1069692824164282e-06,
+      "match": true
+     }
+    ],
+    "all_match": true
+   },
+   "seeds5_9": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.8396,
+    "A_sd": 0.0021307275752662723,
+    "B_mean": 0.8063,
+    "B_sd": 0.0022704625079485586,
+    "diff": 0.033299999999999996,
+    "p_W": 1.0520335653248791e-08,
+    "p_U": 0.007936507936507936,
+    "A_vals": [
+     0.8401,
+     0.8399,
+     0.8427,
+     0.8371,
+     0.8382
+    ],
+    "B_vals": [
+     0.8059,
+     0.8085,
+     0.8075,
+     0.807,
+     0.8026
+    ],
+    "A_ids": null,
+    "B_ids": null,
+    "A_src": "stream3_morpho_plasticity/round2_cross_pollination/results/r2_hybrid_c_results.json",
+    "B_src": "stream3_morpho_plasticity/round2_cross_pollination/results/r2_hybrid_c_results.json",
+    "kind": "per_episode (angles [-45.0, -30.0, 30.0, 45.0, 60.0])"
+   },
+   "verdict_5_9": "holds"
+  },
+  {
+   "id": "pc_fmnist_P3_vs_smoothseed",
+   "desc": "FMNIST rot+perm episodes: P3_PC_Morph_OrthGabor vs P3_PC_Ablat_SmoothSeed",
+   "line": "225",
+   "metric": "test_acc",
+   "A": "P3_PC_Morph_OrthGabor",
+   "B": "P3_PC_Ablat_SmoothSeed",
+   "tests": [
+    "W"
+   ],
+   "claim": "A>B",
+   "higher_is_better": true,
+   "verdict_test": "Welch t (p_W)",
+   "seeds0_4": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.84188,
+    "A_sd": 0.002880451353520861,
+    "B_mean": 0.75538,
+    "B_sd": 0.007795319108285436,
+    "diff": 0.08649999999999991,
+    "p_W": 2.3688813670234477e-06,
+    "p_U": 0.007936507936507936,
+    "A_vals": [
+     0.8408,
+     0.8454,
+     0.8444,
+     0.8401,
+     0.8387
+    ],
+    "B_vals": [
+     0.7528,
+     0.7453,
+     0.7663,
+     0.7536,
+     0.7589
+    ],
+    "A_ids": null,
+    "B_ids": null,
+    "A_src": "stream3_morpho_plasticity/round2_cross_pollination/results/r2_hybrid_c_results.json",
+    "B_src": "stream3_morpho_plasticity/round2_cross_pollination/results/r2_hybrid_c_results.json",
+    "kind": "per_episode (angles [-45.0, -30.0, 30.0, 45.0, 60.0])"
+   },
+   "paper_check_0_4": {
+    "fields": [
+     {
+      "field": "A",
+      "paper": "84.19",
+      "recomputed": 84.188,
+      "match": true
+     },
+     {
+      "field": "diff",
+      "paper": "+8.65",
+      "recomputed": 8.649999999999991,
+      "match": true
+     },
+     {
+      "field": "W",
+      "paper": "<=2.4e-6",
+      "recomputed": 2.3688813670234477e-06,
+      "match": true
+     }
+    ],
+    "all_match": true
+   },
+   "seeds5_9": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.8396,
+    "A_sd": 0.0021307275752662723,
+    "B_mean": 0.75688,
+    "B_sd": 0.006863089683225788,
+    "diff": 0.08272000000000002,
+    "p_W": 2.6845385272042116e-06,
+    "p_U": 0.007936507936507936,
+    "A_vals": [
+     0.8401,
+     0.8399,
+     0.8427,
+     0.8371,
+     0.8382
+    ],
+    "B_vals": [
+     0.7535,
+     0.7488,
+     0.7543,
+     0.7621,
+     0.7657
+    ],
+    "A_ids": null,
+    "B_ids": null,
+    "A_src": "stream3_morpho_plasticity/round2_cross_pollination/results/r2_hybrid_c_results.json",
+    "B_src": "stream3_morpho_plasticity/round2_cross_pollination/results/r2_hybrid_c_results.json",
+    "kind": "per_episode (angles [-45.0, -30.0, 30.0, 45.0, 60.0])"
+   },
+   "verdict_5_9": "holds"
+  },
+  {
+   "id": "pc_fmnist_P3_vs_randomseed",
+   "desc": "FMNIST rot+perm episodes: P3_PC_Morph_OrthGabor vs P3_PC_Ablat_RandomSeed",
+   "line": "225",
+   "metric": "test_acc",
+   "A": "P3_PC_Morph_OrthGabor",
+   "B": "P3_PC_Ablat_RandomSeed",
+   "tests": [
+    "W"
+   ],
+   "claim": "A>B",
+   "higher_is_better": true,
+   "verdict_test": "Welch t (p_W)",
+   "seeds0_4": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.84188,
+    "A_sd": 0.002880451353520861,
+    "B_mean": 0.8354,
+    "B_sd": 0.0015016657417681548,
+    "diff": 0.00647999999999993,
+    "p_W": 0.004237679390216477,
+    "p_U": 0.007936507936507936,
+    "A_vals": [
+     0.8408,
+     0.8454,
+     0.8444,
+     0.8401,
+     0.8387
+    ],
+    "B_vals": [
+     0.8356,
+     0.836,
+     0.8372,
+     0.8331,
+     0.8351
+    ],
+    "A_ids": null,
+    "B_ids": null,
+    "A_src": "stream3_morpho_plasticity/round2_cross_pollination/results/r2_hybrid_c_results.json",
+    "B_src": "stream3_morpho_plasticity/round2_cross_pollination/results/r2_hybrid_c_results.json",
+    "kind": "per_episode (angles [-45.0, -30.0, 30.0, 45.0, 60.0])"
+   },
+   "paper_check_0_4": {
+    "fields": [
+     {
+      "field": "A",
+      "paper": "84.19",
+      "recomputed": 84.188,
+      "match": true
+     },
+     {
+      "field": "diff",
+      "paper": "+0.65",
+      "recomputed": 0.647999999999993,
+      "match": true
+     },
+     {
+      "field": "W",
+      "paper": "<=0.0042",
+      "recomputed": 0.004237679390216477,
+      "match": true
+     }
+    ],
+    "all_match": true
+   },
+   "seeds5_9": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.8396,
+    "A_sd": 0.0021307275752662723,
+    "B_mean": 0.83484,
+    "B_sd": 0.001281795615533162,
+    "diff": 0.0047599999999999865,
+    "p_W": 0.0042414803948086985,
+    "p_U": 0.007936507936507936,
+    "A_vals": [
+     0.8401,
+     0.8399,
+     0.8427,
+     0.8371,
+     0.8382
+    ],
+    "B_vals": [
+     0.835,
+     0.8348,
+     0.8367,
+     0.8331,
+     0.8346
+    ],
+    "A_ids": null,
+    "B_ids": null,
+    "A_src": "stream3_morpho_plasticity/round2_cross_pollination/results/r2_hybrid_c_results.json",
+    "B_src": "stream3_morpho_plasticity/round2_cross_pollination/results/r2_hybrid_c_results.json",
+    "kind": "per_episode (angles [-45.0, -30.0, 30.0, 45.0, 60.0])"
+   },
+   "verdict_5_9": "holds"
+  },
+  {
+   "id": "pc2u_mnist_cauchy_vs_smooth",
+   "desc": "MNIST PC episodes: Cauchy_W2m_Full vs RegimeI_Smooth",
+   "line": "226",
+   "metric": "test_acc",
+   "A": "Cauchy_W2m_Full",
+   "B": "RegimeI_Smooth",
+   "tests": [
+    "W"
+   ],
+   "claim": "A>B",
+   "higher_is_better": true,
+   "verdict_test": "Welch t (p_W)",
+   "seeds0_4": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.93732,
+    "A_sd": 0.0006760177512462395,
+    "B_mean": 0.91428,
+    "B_sd": 0.004057955150072505,
+    "diff": 0.02304000000000006,
+    "p_W": 0.0001695300799332533,
+    "p_U": 0.007936507936507936,
+    "A_vals": [
+     0.9375,
+     0.9382,
+     0.9365,
+     0.9376,
+     0.9368
+    ],
+    "B_vals": [
+     0.9081,
+     0.919,
+     0.913,
+     0.9156,
+     0.9157
+    ],
+    "A_ids": null,
+    "B_ids": null,
+    "A_src": "stream2_spectral_operator/round2_cross_pollination/r2_b2_2unitary_pc.json",
+    "B_src": "stream2_spectral_operator/round2_cross_pollination/r2_b2_2unitary_pc.json",
+    "kind": "per_episode"
+   },
+   "paper_check_0_4": {
+    "fields": [
+     {
+      "field": "A",
+      "paper": "93.73",
+      "recomputed": 93.732,
+      "match": true
+     },
+     {
+      "field": "diff",
+      "paper": "+2.30",
+      "recomputed": 2.304000000000006,
+      "match": true
+     },
+     {
+      "field": "W",
+      "paper": "<=0.00017",
+      "recomputed": 0.0001695300799332533,
+      "match": true
+     }
+    ],
+    "all_match": true
+   },
+   "seeds5_9": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.93794,
+    "A_sd": 0.0011282730166054867,
+    "B_mean": 0.9130400000000001,
+    "B_sd": 0.0027190071717448465,
+    "diff": 0.024899999999999922,
+    "p_W": 4.258437295957905e-06,
+    "p_U": 0.011925233593017595,
+    "A_vals": [
+     0.9388,
+     0.9377,
+     0.9369,
+     0.9369,
+     0.9394
+    ],
+    "B_vals": [
+     0.912,
+     0.9108,
+     0.9143,
+     0.9172,
+     0.9109
+    ],
+    "A_ids": null,
+    "B_ids": null,
+    "A_src": "stream2_spectral_operator/round2_cross_pollination/r2_b2_2unitary_pc.json",
+    "B_src": "stream2_spectral_operator/round2_cross_pollination/r2_b2_2unitary_pc.json",
+    "kind": "per_episode"
+   },
+   "verdict_5_9": "holds"
+  },
+  {
+   "id": "pc2u_mnist_cauchy_vs_Walsh_H_Full",
+   "desc": "MNIST PC episodes: Cauchy_W2m_Full vs Walsh_H_Full (tie claim)",
+   "line": "226,289,315",
+   "metric": "test_acc",
+   "A": "Cauchy_W2m_Full",
+   "B": "Walsh_H_Full",
+   "tests": [
+    "W"
+   ],
+   "claim": "n.s.",
+   "higher_is_better": true,
+   "verdict_test": "Welch t (p_W)",
+   "seeds0_4": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.93732,
+    "A_sd": 0.0006760177512462395,
+    "B_mean": 0.93816,
+    "B_sd": 0.0017444196742756122,
+    "diff": -0.0008399999999999519,
+    "p_W": 0.3599923056539926,
+    "p_U": 0.5296192990034517,
+    "A_vals": [
+     0.9375,
+     0.9382,
+     0.9365,
+     0.9376,
+     0.9368
+    ],
+    "B_vals": [
+     0.9371,
+     0.941,
+     0.937,
+     0.937,
+     0.9387
+    ],
+    "A_ids": null,
+    "B_ids": null,
+    "A_src": "stream2_spectral_operator/round2_cross_pollination/r2_b2_2unitary_pc.json",
+    "B_src": "stream2_spectral_operator/round2_cross_pollination/r2_b2_2unitary_pc.json",
+    "kind": "per_episode"
+   },
+   "paper_check_0_4": {
+    "fields": [
+     {
+      "field": "W",
+      "paper": ">=0.11",
+      "recomputed": 0.3599923056539926,
+      "match": true
+     }
+    ],
+    "all_match": true
+   },
+   "seeds5_9": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.93794,
+    "A_sd": 0.0011282730166054867,
+    "B_mean": 0.938,
+    "B_sd": 0.0008573214099740761,
+    "diff": -5.999999999994898e-05,
+    "p_W": 0.9270616194379719,
+    "p_U": 0.6732899796599957,
+    "A_vals": [
+     0.9388,
+     0.9377,
+     0.9369,
+     0.9369,
+     0.9394
+    ],
+    "B_vals": [
+     0.9372,
+     0.9372,
+     0.9389,
+     0.9378,
+     0.9389
+    ],
+    "A_ids": null,
+    "B_ids": null,
+    "A_src": "stream2_spectral_operator/round2_cross_pollination/r2_b2_2unitary_pc.json",
+    "B_src": "stream2_spectral_operator/round2_cross_pollination/r2_b2_2unitary_pc.json",
+    "kind": "per_episode"
+   },
+   "verdict_5_9": "n.s. on both"
+  },
+  {
+   "id": "pc2u_mnist_cauchy_vs_DCT_Orth_Full",
+   "desc": "MNIST PC episodes: Cauchy_W2m_Full vs DCT_Orth_Full (tie claim)",
+   "line": "226,289,315",
+   "metric": "test_acc",
+   "A": "Cauchy_W2m_Full",
+   "B": "DCT_Orth_Full",
+   "tests": [
+    "W"
+   ],
+   "claim": "n.s.",
+   "higher_is_better": true,
+   "verdict_test": "Welch t (p_W)",
+   "seeds0_4": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.93732,
+    "A_sd": 0.0006760177512462395,
+    "B_mean": 0.9357,
+    "B_sd": 0.001747855829294842,
+    "diff": 0.0016200000000000658,
+    "p_W": 0.10916540168986345,
+    "p_U": 0.15079365079365079,
+    "A_vals": [
+     0.9375,
+     0.9382,
+     0.9365,
+     0.9376,
+     0.9368
+    ],
+    "B_vals": [
+     0.9377,
+     0.9367,
+     0.9333,
+     0.9362,
+     0.9346
+    ],
+    "A_ids": null,
+    "B_ids": null,
+    "A_src": "stream2_spectral_operator/round2_cross_pollination/r2_b2_2unitary_pc.json",
+    "B_src": "stream2_spectral_operator/round2_cross_pollination/r2_b2_2unitary_pc.json",
+    "kind": "per_episode"
+   },
+   "paper_check_0_4": {
+    "fields": [
+     {
+      "field": "W",
+      "paper": ">=0.11",
+      "recomputed": 0.10916540168986345,
+      "match": true
+     }
+    ],
+    "all_match": true
+   },
+   "seeds5_9": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.93794,
+    "A_sd": 0.0011282730166054867,
+    "B_mean": 0.9367800000000001,
+    "B_sd": 0.0010616025621672477,
+    "diff": 0.0011599999999999389,
+    "p_W": 0.13274149768911225,
+    "p_U": 0.4005253601772628,
+    "A_vals": [
+     0.9388,
+     0.9377,
+     0.9369,
+     0.9369,
+     0.9394
+    ],
+    "B_vals": [
+     0.9373,
+     0.9349,
+     0.9374,
+     0.9373,
+     0.937
+    ],
+    "A_ids": null,
+    "B_ids": null,
+    "A_src": "stream2_spectral_operator/round2_cross_pollination/r2_b2_2unitary_pc.json",
+    "B_src": "stream2_spectral_operator/round2_cross_pollination/r2_b2_2unitary_pc.json",
+    "kind": "per_episode"
+   },
+   "verdict_5_9": "n.s. on both"
+  },
+  {
+   "id": "pc2u_mnist_cauchy_vs_Random_Gaussian",
+   "desc": "MNIST PC episodes: Cauchy_W2m_Full vs Random_Gaussian (tie claim)",
+   "line": "226,289,315",
+   "metric": "test_acc",
+   "A": "Cauchy_W2m_Full",
+   "B": "Random_Gaussian",
+   "tests": [
+    "W"
+   ],
+   "claim": "n.s.",
+   "higher_is_better": true,
+   "verdict_test": "Welch t (p_W)",
+   "seeds0_4": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.93732,
+    "A_sd": 0.0006760177512462395,
+    "B_mean": 0.93944,
+    "B_sd": 0.0031453139747885015,
+    "diff": -0.0021200000000000108,
+    "p_W": 0.2087562834188602,
+    "p_U": 0.42063492063492064,
+    "A_vals": [
+     0.9375,
+     0.9382,
+     0.9365,
+     0.9376,
+     0.9368
+    ],
+    "B_vals": [
+     0.941,
+     0.9428,
+     0.9353,
+     0.9411,
+     0.937
+    ],
+    "A_ids": null,
+    "B_ids": null,
+    "A_src": "stream2_spectral_operator/round2_cross_pollination/r2_b2_2unitary_pc.json",
+    "B_src": "stream2_spectral_operator/round2_cross_pollination/r2_b2_2unitary_pc.json",
+    "kind": "per_episode"
+   },
+   "paper_check_0_4": {
+    "fields": [
+     {
+      "field": "W",
+      "paper": ">=0.11",
+      "recomputed": 0.2087562834188602,
+      "match": true
+     }
+    ],
+    "all_match": true
+   },
+   "seeds5_9": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.93794,
+    "A_sd": 0.0011282730166054867,
+    "B_mean": 0.93976,
+    "B_sd": 0.0017629520696831069,
+    "diff": -0.0018200000000000438,
+    "p_W": 0.09412201684835293,
+    "p_U": 0.14245669739409877,
+    "A_vals": [
+     0.9388,
+     0.9377,
+     0.9369,
+     0.9369,
+     0.9394
+    ],
+    "B_vals": [
+     0.9373,
+     0.941,
+     0.9413,
+     0.9385,
+     0.9407
+    ],
+    "A_ids": null,
+    "B_ids": null,
+    "A_src": "stream2_spectral_operator/round2_cross_pollination/r2_b2_2unitary_pc.json",
+    "B_src": "stream2_spectral_operator/round2_cross_pollination/r2_b2_2unitary_pc.json",
+    "kind": "per_episode"
+   },
+   "verdict_5_9": "n.s. on both"
+  },
+  {
+   "id": "pc2u_fmnist_cauchy_vs_smooth",
+   "desc": "FMNIST PC episodes: Cauchy_W2m_Full vs RegimeI_Smooth",
+   "line": "226",
+   "metric": "test_acc",
+   "A": "Cauchy_W2m_Full",
+   "B": "RegimeI_Smooth",
+   "tests": [
+    "W"
+   ],
+   "claim": "A>B",
+   "higher_is_better": true,
+   "verdict_test": "Welch t (p_W)",
+   "seeds0_4": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.83608,
+    "A_sd": 0.002870888364252444,
+    "B_mean": 0.75852,
+    "B_sd": 0.010363011145415197,
+    "diff": 0.07756000000000007,
+    "p_W": 3.121770074797336e-05,
+    "p_U": 0.007936507936507936,
+    "A_vals": [
+     0.8355,
+     0.8377,
+     0.8357,
+     0.8396,
+     0.8319
+    ],
+    "B_vals": [
+     0.7517,
+     0.7487,
+     0.7528,
+     0.7683,
+     0.7711
+    ],
+    "A_ids": null,
+    "B_ids": null,
+    "A_src": "stream2_spectral_operator/round2_cross_pollination/r2_b2_2unitary_pc.json",
+    "B_src": "stream2_spectral_operator/round2_cross_pollination/r2_b2_2unitary_pc.json",
+    "kind": "per_episode"
+   },
+   "paper_check_0_4": {
+    "fields": [
+     {
+      "field": "A",
+      "paper": "83.61",
+      "recomputed": 83.608,
+      "match": true
+     },
+     {
+      "field": "diff",
+      "paper": "+7.76",
+      "recomputed": 7.756000000000007,
+      "match": true
+     },
+     {
+      "field": "W",
+      "paper": "<=0.00017",
+      "recomputed": 3.121770074797336e-05,
+      "match": true
+     }
+    ],
+    "all_match": true
+   },
+   "seeds5_9": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.83594,
+    "A_sd": 0.002698703392371961,
+    "B_mean": 0.75668,
+    "B_sd": 0.009572982816238617,
+    "diff": 0.07926,
+    "p_W": 1.9115677962895387e-05,
+    "p_U": 0.007936507936507936,
+    "A_vals": [
+     0.8339,
+     0.8392,
+     0.8369,
+     0.8325,
+     0.8372
+    ],
+    "B_vals": [
+     0.7531,
+     0.7474,
+     0.7509,
+     0.7605,
+     0.7715
+    ],
+    "A_ids": null,
+    "B_ids": null,
+    "A_src": "stream2_spectral_operator/round2_cross_pollination/r2_b2_2unitary_pc.json",
+    "B_src": "stream2_spectral_operator/round2_cross_pollination/r2_b2_2unitary_pc.json",
+    "kind": "per_episode"
+   },
+   "verdict_5_9": "holds"
+  },
+  {
+   "id": "pc2u_fmnist_cauchy_vs_Walsh_H_Full",
+   "desc": "FMNIST PC episodes: Cauchy_W2m_Full vs Walsh_H_Full (tie claim)",
+   "line": "226,289,315",
+   "metric": "test_acc",
+   "A": "Cauchy_W2m_Full",
+   "B": "Walsh_H_Full",
+   "tests": [
+    "W"
+   ],
+   "claim": "n.s.",
+   "higher_is_better": true,
+   "verdict_test": "Welch t (p_W)",
+   "seeds0_4": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.83608,
+    "A_sd": 0.002870888364252444,
+    "B_mean": 0.83376,
+    "B_sd": 0.0021384573879317755,
+    "diff": 0.0023200000000000998,
+    "p_W": 0.1883445045140051,
+    "p_U": 0.2222222222222222,
+    "A_vals": [
+     0.8355,
+     0.8377,
+     0.8357,
+     0.8396,
+     0.8319
+    ],
+    "B_vals": [
+     0.8321,
+     0.8368,
+     0.8346,
+     0.8314,
+     0.8339
+    ],
+    "A_ids": null,
+    "B_ids": null,
+    "A_src": "stream2_spectral_operator/round2_cross_pollination/r2_b2_2unitary_pc.json",
+    "B_src": "stream2_spectral_operator/round2_cross_pollination/r2_b2_2unitary_pc.json",
+    "kind": "per_episode"
+   },
+   "paper_check_0_4": {
+    "fields": [
+     {
+      "field": "W",
+      "paper": ">=0.11",
+      "recomputed": 0.1883445045140051,
+      "match": true
+     }
+    ],
+    "all_match": true
+   },
+   "seeds5_9": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.83594,
+    "A_sd": 0.002698703392371961,
+    "B_mean": 0.83422,
+    "B_sd": 0.004089254210733293,
+    "diff": 0.0017200000000000548,
+    "p_W": 0.4584559780805848,
+    "p_U": 0.42063492063492064,
+    "A_vals": [
+     0.8339,
+     0.8392,
+     0.8369,
+     0.8325,
+     0.8372
+    ],
+    "B_vals": [
+     0.8284,
+     0.8387,
+     0.8318,
+     0.836,
+     0.8362
+    ],
+    "A_ids": null,
+    "B_ids": null,
+    "A_src": "stream2_spectral_operator/round2_cross_pollination/r2_b2_2unitary_pc.json",
+    "B_src": "stream2_spectral_operator/round2_cross_pollination/r2_b2_2unitary_pc.json",
+    "kind": "per_episode"
+   },
+   "verdict_5_9": "n.s. on both"
+  },
+  {
+   "id": "pc2u_fmnist_cauchy_vs_DCT_Orth_Full",
+   "desc": "FMNIST PC episodes: Cauchy_W2m_Full vs DCT_Orth_Full (tie claim)",
+   "line": "226,289,315",
+   "metric": "test_acc",
+   "A": "Cauchy_W2m_Full",
+   "B": "DCT_Orth_Full",
+   "tests": [
+    "W"
+   ],
+   "claim": "n.s.",
+   "higher_is_better": true,
+   "verdict_test": "Welch t (p_W)",
+   "seeds0_4": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.83608,
+    "A_sd": 0.002870888364252444,
+    "B_mean": 0.83356,
+    "B_sd": 0.0014188023118109339,
+    "diff": 0.0025200000000000777,
+    "p_W": 0.1302835978488746,
+    "p_U": 0.09523809523809523,
+    "A_vals": [
+     0.8355,
+     0.8377,
+     0.8357,
+     0.8396,
+     0.8319
+    ],
+    "B_vals": [
+     0.8328,
+     0.8353,
+     0.8316,
+     0.8343,
+     0.8338
+    ],
+    "A_ids": null,
+    "B_ids": null,
+    "A_src": "stream2_spectral_operator/round2_cross_pollination/r2_b2_2unitary_pc.json",
+    "B_src": "stream2_spectral_operator/round2_cross_pollination/r2_b2_2unitary_pc.json",
+    "kind": "per_episode"
+   },
+   "paper_check_0_4": {
+    "fields": [
+     {
+      "field": "W",
+      "paper": ">=0.11",
+      "recomputed": 0.1302835978488746,
+      "match": true
+     }
+    ],
+    "all_match": true
+   },
+   "seeds5_9": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.83594,
+    "A_sd": 0.002698703392371961,
+    "B_mean": 0.83344,
+    "B_sd": 0.001425833089811013,
+    "diff": 0.0025000000000000577,
+    "p_W": 0.1161624323820082,
+    "p_U": 0.15079365079365079,
+    "A_vals": [
+     0.8339,
+     0.8392,
+     0.8369,
+     0.8325,
+     0.8372
+    ],
+    "B_vals": [
+     0.8356,
+     0.8335,
+     0.8317,
+     0.8336,
+     0.8328
+    ],
+    "A_ids": null,
+    "B_ids": null,
+    "A_src": "stream2_spectral_operator/round2_cross_pollination/r2_b2_2unitary_pc.json",
+    "B_src": "stream2_spectral_operator/round2_cross_pollination/r2_b2_2unitary_pc.json",
+    "kind": "per_episode"
+   },
+   "verdict_5_9": "n.s. on both"
+  },
+  {
+   "id": "pc2u_fmnist_cauchy_vs_Random_Gaussian",
+   "desc": "FMNIST PC episodes: Cauchy_W2m_Full vs Random_Gaussian (tie claim)",
+   "line": "226,289,315",
+   "metric": "test_acc",
+   "A": "Cauchy_W2m_Full",
+   "B": "Random_Gaussian",
+   "tests": [
+    "W"
+   ],
+   "claim": "n.s.",
+   "higher_is_better": true,
+   "verdict_test": "Welch t (p_W)",
+   "seeds0_4": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.83608,
+    "A_sd": 0.002870888364252444,
+    "B_mean": 0.83528,
+    "B_sd": 0.0033833415435039855,
+    "diff": 0.0008000000000000229,
+    "p_W": 0.6976732748484857,
+    "p_U": 0.42063492063492064,
+    "A_vals": [
+     0.8355,
+     0.8377,
+     0.8357,
+     0.8396,
+     0.8319
+    ],
+    "B_vals": [
+     0.8345,
+     0.8408,
+     0.8316,
+     0.8353,
+     0.8342
+    ],
+    "A_ids": null,
+    "B_ids": null,
+    "A_src": "stream2_spectral_operator/round2_cross_pollination/r2_b2_2unitary_pc.json",
+    "B_src": "stream2_spectral_operator/round2_cross_pollination/r2_b2_2unitary_pc.json",
+    "kind": "per_episode"
+   },
+   "paper_check_0_4": {
+    "fields": [
+     {
+      "field": "W",
+      "paper": ">=0.11",
+      "recomputed": 0.6976732748484857,
+      "match": true
+     }
+    ],
+    "all_match": true
+   },
+   "seeds5_9": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.83594,
+    "A_sd": 0.002698703392371961,
+    "B_mean": 0.83548,
+    "B_sd": 0.002484351021896854,
+    "diff": 0.00046000000000001595,
+    "p_W": 0.7863215893205477,
+    "p_U": 0.6004018480969686,
+    "A_vals": [
+     0.8339,
+     0.8392,
+     0.8369,
+     0.8325,
+     0.8372
+    ],
+    "B_vals": [
+     0.8323,
+     0.8388,
+     0.8363,
+     0.8339,
+     0.8361
+    ],
+    "A_ids": null,
+    "B_ids": null,
+    "A_src": "stream2_spectral_operator/round2_cross_pollination/r2_b2_2unitary_pc.json",
+    "B_src": "stream2_spectral_operator/round2_cross_pollination/r2_b2_2unitary_pc.json",
+    "kind": "per_episode"
+   },
+   "verdict_5_9": "n.s. on both"
+  },
+  {
+   "id": "reg4d_cauchy_vs_gaussian",
+   "desc": "4D regression episodes: Cauchy_W2m_Full vs Random_Gaussian (R^2)",
+   "line": "227,310",
+   "metric": "r2",
+   "A": "Cauchy_W2m_Full",
+   "B": "Random_Gaussian",
+   "tests": [
+    "W"
+   ],
+   "claim": "n.s. (A<B)",
+   "higher_is_better": true,
+   "verdict_test": "Welch t (p_W)",
+   "seeds0_4": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.28354799999999997,
+    "A_sd": 0.279296022563874,
+    "B_mean": 0.587384,
+    "B_sd": 0.18794425125552525,
+    "diff": -0.30383600000000005,
+    "p_W": 0.08332192241504725,
+    "p_U": 0.09523809523809523,
+    "A_vals": [
+     0.13934,
+     -0.04161,
+     0.56367,
+     0.58927,
+     0.16707
+    ],
+    "B_vals": [
+     0.54505,
+     0.28464,
+     0.63087,
+     0.75361,
+     0.72275
+    ],
+    "A_ids": null,
+    "B_ids": null,
+    "A_src": "stream2_spectral_operator/round2_cross_pollination/r2_b2_2unitary_pc.json",
+    "B_src": "stream2_spectral_operator/round2_cross_pollination/r2_b2_2unitary_pc.json",
+    "kind": "per_episode"
+   },
+   "paper_check_0_4": {
+    "fields": [
+     {
+      "field": "A",
+      "paper": "0.2835",
+      "recomputed": 0.28354799999999997,
+      "match": true
+     },
+     {
+      "field": "B",
+      "paper": "0.5874",
+      "recomputed": 0.587384,
+      "match": true
+     },
+     {
+      "field": "W",
+      "paper": "0.083",
+      "recomputed": 0.08332192241504725,
+      "match": true
+     }
+    ],
+    "all_match": true
+   },
+   "seeds5_9": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.479252,
+    "A_sd": 0.19950920209353754,
+    "B_mean": 0.647234,
+    "B_sd": 0.16894539200581943,
+    "diff": -0.16798199999999996,
+    "p_W": 0.18970895824923253,
+    "p_U": 0.2222222222222222,
+    "A_vals": [
+     0.71804,
+     0.16275,
+     0.50669,
+     0.50609,
+     0.50269
+    ],
+    "B_vals": [
+     0.7706,
+     0.36794,
+     0.63319,
+     0.78836,
+     0.67608
+    ],
+    "A_ids": null,
+    "B_ids": null,
+    "A_src": "stream2_spectral_operator/round2_cross_pollination/r2_b2_2unitary_pc.json",
+    "B_src": "stream2_spectral_operator/round2_cross_pollination/r2_b2_2unitary_pc.json",
+    "kind": "per_episode"
+   },
+   "verdict_5_9": "n.s. on both"
+  },
+  {
+   "id": "reg16d_cauchy_vs_gaussian",
+   "desc": "16D regression episodes: Cauchy_W2m_Full vs Random_Gaussian (R^2)",
+   "line": "227,310",
+   "metric": "r2",
+   "A": "Cauchy_W2m_Full",
+   "B": "Random_Gaussian",
+   "tests": [
+    "W"
+   ],
+   "claim": "n.s. (A>B)",
+   "higher_is_better": true,
+   "verdict_test": "Welch t (p_W)",
+   "seeds0_4": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.293744,
+    "A_sd": 0.08359752825293341,
+    "B_mean": 0.27994600000000003,
+    "B_sd": 0.08755431759770617,
+    "diff": 0.013797999999999977,
+    "p_W": 0.8052666260235967,
+    "p_U": 0.6904761904761905,
+    "A_vals": [
+     0.16487,
+     0.3233,
+     0.37536,
+     0.34534,
+     0.25985
+    ],
+    "B_vals": [
+     0.14947,
+     0.31356,
+     0.37706,
+     0.31905,
+     0.24059
+    ],
+    "A_ids": null,
+    "B_ids": null,
+    "A_src": "stream2_spectral_operator/round2_cross_pollination/r2_b2_2unitary_pc.json",
+    "B_src": "stream2_spectral_operator/round2_cross_pollination/r2_b2_2unitary_pc.json",
+    "kind": "per_episode"
+   },
+   "paper_check_0_4": {
+    "fields": [
+     {
+      "field": "A",
+      "paper": "0.2937",
+      "recomputed": 0.293744,
+      "match": true
+     },
+     {
+      "field": "B",
+      "paper": "0.2799",
+      "recomputed": 0.27994600000000003,
+      "match": true
+     },
+     {
+      "field": "W",
+      "paper": "0.805",
+      "recomputed": 0.8052666260235967,
+      "match": true
+     }
+    ],
+    "all_match": true
+   },
+   "seeds5_9": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.21494,
+    "A_sd": 0.21364047076806397,
+    "B_mean": 0.251088,
+    "B_sd": 0.19633216730836542,
+    "diff": -0.036147999999999986,
+    "p_W": 0.7876850086719086,
+    "p_U": 0.6904761904761905,
+    "A_vals": [
+     0.54492,
+     0.28148,
+     0.01861,
+     0.18789,
+     0.0418
+    ],
+    "B_vals": [
+     0.54643,
+     0.31713,
+     0.02034,
+     0.20601,
+     0.16553
+    ],
+    "A_ids": null,
+    "B_ids": null,
+    "A_src": "stream2_spectral_operator/round2_cross_pollination/r2_b2_2unitary_pc.json",
+    "B_src": "stream2_spectral_operator/round2_cross_pollination/r2_b2_2unitary_pc.json",
+    "kind": "per_episode"
+   },
+   "verdict_5_9": "n.s. on both (sign of difference flips)"
+  },
+  {
+   "id": "reg16d_cauchy_vs_smooth",
+   "desc": "16D regression episodes: Cauchy_W2m_Full vs RegimeI_Smooth (R^2)",
+   "line": "227",
+   "metric": "r2",
+   "A": "Cauchy_W2m_Full",
+   "B": "RegimeI_Smooth",
+   "tests": [
+    "W",
+    "U"
+   ],
+   "claim": "A>B",
+   "higher_is_better": true,
+   "verdict_test": "Welch t (p_W)",
+   "seeds0_4": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.293744,
+    "A_sd": 0.08359752825293341,
+    "B_mean": 0.05339,
+    "B_sd": 0.03881252310788362,
+    "diff": 0.240354,
+    "p_W": 0.0013838651626969407,
+    "p_U": 0.007936507936507936,
+    "A_vals": [
+     0.16487,
+     0.3233,
+     0.37536,
+     0.34534,
+     0.25985
+    ],
+    "B_vals": [
+     0.08315,
+     0.1046,
+     0.03335,
+     0.01153,
+     0.03432
+    ],
+    "A_ids": null,
+    "B_ids": null,
+    "A_src": "stream2_spectral_operator/round2_cross_pollination/r2_b2_2unitary_pc.json",
+    "B_src": "stream2_spectral_operator/round2_cross_pollination/r2_b2_2unitary_pc.json",
+    "kind": "per_episode"
+   },
+   "paper_check_0_4": {
+    "fields": [
+     {
+      "field": "A",
+      "paper": "0.2937",
+      "recomputed": 0.293744,
+      "match": true
+     },
+     {
+      "field": "B",
+      "paper": "0.0534",
+      "recomputed": 0.05339,
+      "match": true
+     },
+     {
+      "field": "W",
+      "paper": "0.00138",
+      "recomputed": 0.0013838651626969407,
+      "match": true
+     },
+     {
+      "field": "U",
+      "paper": "0.00794",
+      "recomputed": 0.007936507936507936,
+      "match": true
+     }
+    ],
+    "all_match": true
+   },
+   "seeds5_9": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.21494,
+    "A_sd": 0.21364047076806397,
+    "B_mean": 0.024174,
+    "B_sd": 0.06216707553038023,
+    "diff": 0.190766,
+    "p_W": 0.11738652722576648,
+    "p_U": 0.05555555555555555,
+    "A_vals": [
+     0.54492,
+     0.28148,
+     0.01861,
+     0.18789,
+     0.0418
+    ],
+    "B_vals": [
+     -0.00312,
+     0.12309,
+     -0.0444,
+     0.0332,
+     0.0121
+    ],
+    "A_ids": null,
+    "B_ids": null,
+    "A_src": "stream2_spectral_operator/round2_cross_pollination/r2_b2_2unitary_pc.json",
+    "B_src": "stream2_spectral_operator/round2_cross_pollination/r2_b2_2unitary_pc.json",
+    "kind": "per_episode"
+   },
+   "verdict_5_9": "loses significance"
+  },
+  {
+   "id": "s4_k4q7_vs_mlp",
+   "desc": "group_s4 OrthoOperad k=4 qmax=7 vs unstructured MLP, unseen accuracy (summary-stat Welch)",
+   "line": "217",
+   "metric": "unseen_acc",
+   "A": "k4_qmax7",
+   "B": "MLP_unstructured",
+   "tests": [
+    "W"
+   ],
+   "claim": "A>B",
+   "higher_is_better": true,
+   "verdict_test": "Welch t (p_W)",
+   "seeds0_4": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.9931,
+    "A_sd": 0.01028,
+    "B_mean": 0.0,
+    "B_sd": 0.0,
+    "diff": 0.9931,
+    "p_W": 2.7551784187841653e-09,
+    "p_U": null,
+    "A_vals": null,
+    "B_vals": null,
+    "A_ids": null,
+    "B_ids": null,
+    "A_src": "stream4_recursive_topo/round2_cross_pollination/hybrid3_stasheff_s4_s5_results.json",
+    "B_src": "stream4_recursive_topo/round2_cross_pollination/hybrid3_stasheff_s4_s5_results.json",
+    "kind": "summary_only"
+   },
+   "paper_check_0_4": {
+    "fields": [
+     {
+      "field": "A",
+      "paper": "99.31",
+      "recomputed": 99.31,
+      "match": true
+     },
+     {
+      "field": "B",
+      "paper": "0.00",
+      "recomputed": 0.0,
+      "match": true
+     },
+     {
+      "field": "W",
+      "paper": "2.76e-9",
+      "recomputed": 2.7551784187841653e-09,
+      "match": true
+     }
+    ],
+    "all_match": true
+   },
+   "seeds5_9": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.98161,
+    "A_sd": 0.01028,
+    "B_mean": 0.0,
+    "B_sd": 0.0,
+    "diff": 0.98161,
+    "p_W": 2.88645172461318e-09,
+    "p_U": null,
+    "A_vals": null,
+    "B_vals": null,
+    "A_ids": null,
+    "B_ids": null,
+    "A_src": "stream4_recursive_topo/round2_cross_pollination/hybrid3_stasheff_s4_s5_results.json",
+    "B_src": "stream4_recursive_topo/round2_cross_pollination/hybrid3_stasheff_s4_s5_results.json",
+    "kind": "summary_only"
+   },
+   "verdict_5_9": "holds"
+  },
+  {
+   "id": "s5_k4_vs_k3_frac50",
+   "desc": "group_s5 OrthoOperad k=4 vs k=3 at 50% train, unseen accuracy",
+   "line": "15,171,218",
+   "metric": "unseen_acc",
+   "A": "k4_ortho",
+   "B": "k3_ortho",
+   "tests": [
+    "U",
+    "W"
+   ],
+   "claim": "A>B",
+   "higher_is_better": true,
+   "verdict_test": "Mann-Whitney U (p_U)",
+   "seeds0_4": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.999972,
+    "A_sd": 6.260990337000708e-05,
+    "B_mean": 0.672776,
+    "B_sd": 0.22625458919102612,
+    "diff": 0.32719599999999993,
+    "p_W": 0.031864489968300304,
+    "p_U": 0.009700785068229596,
+    "A_vals": [
+     1.0,
+     0.99986,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "B_vals": [
+     0.58944,
+     0.39611,
+     0.81708,
+     0.97708,
+     0.58417
+    ],
+    "A_ids": null,
+    "B_ids": null,
+    "A_src": "stream4_recursive_topo/round2_cross_pollination/hybrid3_stasheff_s4_s5_results.json",
+    "B_src": "stream4_recursive_topo/round2_cross_pollination/hybrid3_stasheff_s4_s5_results.json",
+    "kind": "per_seed"
+   },
+   "paper_check_0_4": {
+    "fields": [
+     {
+      "field": "A",
+      "paper": "100.00",
+      "recomputed": 99.99719999999999,
+      "match": true
+     },
+     {
+      "field": "B",
+      "paper": "67.28",
+      "recomputed": 67.2776,
+      "match": true
+     },
+     {
+      "field": "W",
+      "paper": "0.0319",
+      "recomputed": 0.031864489968300304,
+      "match": true
+     },
+     {
+      "field": "U",
+      "paper": "0.0097",
+      "recomputed": 0.009700785068229596,
+      "match": true
+     }
+    ],
+    "all_match": true
+   },
+   "seeds5_9": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.9987779999999999,
+    "A_sd": 0.002654904894718464,
+    "B_mean": 0.72753,
+    "B_sd": 0.1251972579571933,
+    "diff": 0.27124799999999993,
+    "p_W": 0.00835984878104995,
+    "p_U": 0.011159425282914753,
+    "A_vals": [
+     1.0,
+     0.99403,
+     0.99986,
+     1.0,
+     1.0
+    ],
+    "B_vals": [
+     0.58431,
+     0.81153,
+     0.59681,
+     0.82375,
+     0.82125
+    ],
+    "A_ids": null,
+    "B_ids": null,
+    "A_src": "stream4_recursive_topo/round2_cross_pollination/hybrid3_stasheff_s4_s5_results.json",
+    "B_src": "stream4_recursive_topo/round2_cross_pollination/hybrid3_stasheff_s4_s5_results.json",
+    "kind": "per_seed"
+   },
+   "verdict_5_9": "holds"
+  },
+  {
+   "id": "s5_k4_ortho_vs_noortho_frac10",
+   "desc": "group_s5 k=4 ortho vs no_ortho at 10% train, unseen accuracy",
+   "line": "172,218",
+   "metric": "unseen_acc",
+   "A": "k4_ortho",
+   "B": "k4_no_ortho",
+   "tests": [
+    "U"
+   ],
+   "claim": "A>B",
+   "higher_is_better": true,
+   "verdict_test": "Mann-Whitney U (p_U)",
+   "seeds0_4": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.9945700000000001,
+    "A_sd": 0.011371532438506244,
+    "B_mean": 0.833674,
+    "B_sd": 0.1551536252557445,
+    "diff": 0.16089600000000004,
+    "p_W": 0.08109616339407806,
+    "p_U": 0.007936507936507936,
+    "A_vals": [
+     0.99977,
+     0.99954,
+     0.99946,
+     0.97423,
+     0.99985
+    ],
+    "B_vals": [
+     0.83534,
+     0.96451,
+     0.86443,
+     0.93218,
+     0.57191
+    ],
+    "A_ids": null,
+    "B_ids": null,
+    "A_src": "stream4_recursive_topo/round2_cross_pollination/hybrid3_stasheff_s4_s5_results.json",
+    "B_src": "stream4_recursive_topo/round2_cross_pollination/hybrid3_stasheff_s4_s5_results.json",
+    "kind": "per_seed"
+   },
+   "paper_check_0_4": {
+    "fields": [
+     {
+      "field": "A",
+      "paper": "99.46",
+      "recomputed": 99.45700000000001,
+      "match": true
+     },
+     {
+      "field": "B",
+      "paper": "83.37",
+      "recomputed": 83.3674,
+      "match": true
+     },
+     {
+      "field": "diff",
+      "paper": "+16.09",
+      "recomputed": 16.089600000000004,
+      "match": true
+     },
+     {
+      "field": "U",
+      "paper": "0.00794",
+      "recomputed": 0.007936507936507936,
+      "match": true
+     }
+    ],
+    "all_match": true
+   },
+   "seeds5_9": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.977268,
+    "A_sd": 0.0326967937266026,
+    "B_mean": 0.870664,
+    "B_sd": 0.15737564846570132,
+    "diff": 0.10660400000000003,
+    "p_W": 0.20669845888258712,
+    "p_U": 0.30952380952380953,
+    "A_vals": [
+     0.92083,
+     0.99992,
+     0.98125,
+     0.99985,
+     0.98449
+    ],
+    "B_vals": [
+     0.81289,
+     0.99174,
+     0.62168,
+     0.99383,
+     0.93318
+    ],
+    "A_ids": null,
+    "B_ids": null,
+    "A_src": "stream4_recursive_topo/round2_cross_pollination/hybrid3_stasheff_s4_s5_results.json",
+    "B_src": "stream4_recursive_topo/round2_cross_pollination/hybrid3_stasheff_s4_s5_results.json",
+    "kind": "per_seed"
+   },
+   "verdict_5_9": "loses significance"
+  },
+  {
+   "id": "s5_k4_vs_k5_frac075",
+   "desc": "group_s5 k=4 vs k=5 at 7.5% train, unseen accuracy",
+   "line": "172",
+   "metric": "unseen_acc",
+   "A": "k4_ortho",
+   "B": "k5_ortho",
+   "tests": [
+    "U"
+   ],
+   "claim": "n.s. (A>B)",
+   "higher_is_better": true,
+   "verdict_test": "Mann-Whitney U (p_U)",
+   "seeds0_4": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.95862,
+    "A_sd": 0.05539719893640832,
+    "B_mean": 0.813378,
+    "B_sd": 0.14240206220416896,
+    "diff": 0.14524199999999998,
+    "p_W": 0.0849401474892667,
+    "p_U": 0.05555555555555555,
+    "A_vals": [
+     0.86517,
+     0.95458,
+     0.9994,
+     0.97568,
+     0.99827
+    ],
+    "B_vals": [
+     0.80488,
+     0.94812,
+     0.96494,
+     0.64872,
+     0.70023
+    ],
+    "A_ids": null,
+    "B_ids": null,
+    "A_src": "stream4_recursive_topo/round2_cross_pollination/hybrid3_stasheff_s4_s5_results.json",
+    "B_src": "stream4_recursive_topo/round2_cross_pollination/hybrid3_stasheff_s4_s5_results.json",
+    "kind": "per_seed"
+   },
+   "paper_check_0_4": {
+    "fields": [
+     {
+      "field": "A",
+      "paper": "95.86",
+      "recomputed": 95.86200000000001,
+      "match": true
+     },
+     {
+      "field": "B",
+      "paper": "81.34",
+      "recomputed": 81.3378,
+      "match": true
+     },
+     {
+      "field": "U",
+      "paper": "0.0556",
+      "recomputed": 0.05555555555555555,
+      "match": true
+     }
+    ],
+    "all_match": true
+   },
+   "seeds5_9": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.958454,
+    "A_sd": 0.05599284534652618,
+    "B_mean": 0.855616,
+    "B_sd": 0.12847923754443752,
+    "diff": 0.10283799999999998,
+    "p_W": 0.15676534699626257,
+    "p_U": 0.15079365079365079,
+    "A_vals": [
+     0.98604,
+     0.86697,
+     0.99805,
+     0.94279,
+     0.99842
+    ],
+    "B_vals": [
+     0.96006,
+     0.94767,
+     0.93611,
+     0.68709,
+     0.74715
+    ],
+    "A_ids": null,
+    "B_ids": null,
+    "A_src": "stream4_recursive_topo/round2_cross_pollination/hybrid3_stasheff_s4_s5_results.json",
+    "B_src": "stream4_recursive_topo/round2_cross_pollination/hybrid3_stasheff_s4_s5_results.json",
+    "kind": "per_seed"
+   },
+   "verdict_5_9": "n.s. on both"
+  },
+  {
+   "id": "dyck_stasheff2_vs_lam0_L32_bal",
+   "desc": "Dyck-1 Stasheff lam=2.0 vs lam=0, L32_bal",
+   "line": "174,219",
+   "metric": "L32_bal",
+   "A": "stasheff_2.0_nowarmup_trap",
+   "B": "no_stasheff_matched",
+   "tests": [
+    "W"
+   ],
+   "claim": "A>B",
+   "higher_is_better": true,
+   "verdict_test": "Welch t (p_W)",
+   "seeds0_4": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.94453,
+    "A_sd": 0.11864854065684924,
+    "B_mean": 0.723438,
+    "B_sd": 0.1543368093489042,
+    "diff": 0.22109199999999996,
+    "p_W": 0.03655268652844718,
+    "p_U": 0.034453637039471276,
+    "A_vals": [
+     1.0,
+     0.99023,
+     0.73242,
+     1.0,
+     1.0
+    ],
+    "B_vals": [
+     0.76953,
+     0.56641,
+     0.62109,
+     0.69727,
+     0.96289
+    ],
+    "A_ids": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "B_ids": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "A_src": "stream4_recursive_topo/round2_cross_pollination/hybrid3_stasheff_s4_s5_results.json",
+    "B_src": "stream4_recursive_topo/round2_cross_pollination/hybrid3_stasheff_s4_s5_results.json",
+    "kind": "per_seed"
+   },
+   "paper_check_0_4": {
+    "fields": [
+     {
+      "field": "diff",
+      "paper": "+22.11",
+      "recomputed": 22.109199999999994,
+      "match": true
+     },
+     {
+      "field": "W",
+      "paper": "<=0.0366",
+      "recomputed": 0.03655268652844718,
+      "match": true
+     }
+    ],
+    "all_match": true
+   },
+   "seeds5_9": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.873046,
+    "A_sd": 0.17147730981094844,
+    "B_mean": 0.921486,
+    "B_sd": 0.06203169576917917,
+    "diff": -0.04844000000000004,
+    "p_W": 0.5782288273438816,
+    "p_U": 0.6751736149271245,
+    "A_vals": [
+     1.0,
+     0.71484,
+     0.6582,
+     1.0,
+     0.99219
+    ],
+    "B_vals": [
+     0.91016,
+     0.95508,
+     0.81836,
+     0.95117,
+     0.97266
+    ],
+    "A_ids": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "B_ids": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "A_src": "stream4_recursive_topo/round2_cross_pollination/hybrid3_stasheff_s4_s5_results.json",
+    "B_src": "stream4_recursive_topo/round2_cross_pollination/hybrid3_stasheff_s4_s5_results.json",
+    "kind": "per_seed"
+   },
+   "verdict_5_9": "reverses (n.s.)"
+  },
+  {
+   "id": "dyck_stasheff2_vs_lam0_L64_bal",
+   "desc": "Dyck-1 Stasheff lam=2.0 vs lam=0, L64_bal",
+   "line": "174,219",
+   "metric": "L64_bal",
+   "A": "stasheff_2.0_nowarmup_trap",
+   "B": "no_stasheff_matched",
+   "tests": [
+    "W"
+   ],
+   "claim": "A>B",
+   "higher_is_better": true,
+   "verdict_test": "Welch t (p_W)",
+   "seeds0_4": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.890232,
+    "A_sd": 0.20988027186946373,
+    "B_mean": 0.58906,
+    "B_sd": 0.13759351401864844,
+    "diff": 0.301172,
+    "p_W": 0.03179861555147993,
+    "p_U": 0.03614514204656229,
+    "A_vals": [
+     0.99414,
+     0.96484,
+     0.51562,
+     1.0,
+     0.97656
+    ],
+    "B_vals": [
+     0.49609,
+     0.50781,
+     0.49609,
+     0.63281,
+     0.8125
+    ],
+    "A_ids": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "B_ids": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "A_src": "stream4_recursive_topo/round2_cross_pollination/hybrid3_stasheff_s4_s5_results.json",
+    "B_src": "stream4_recursive_topo/round2_cross_pollination/hybrid3_stasheff_s4_s5_results.json",
+    "kind": "per_seed"
+   },
+   "paper_check_0_4": {
+    "fields": [
+     {
+      "field": "diff",
+      "paper": "+30.12",
+      "recomputed": 30.1172,
+      "match": true
+     },
+     {
+      "field": "W",
+      "paper": "<=0.0366",
+      "recomputed": 0.03179861555147993,
+      "match": true
+     }
+    ],
+    "all_match": true
+   },
+   "seeds5_9": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.786718,
+    "A_sd": 0.20203219228627897,
+    "B_mean": 0.656642,
+    "B_sd": 0.140187234868229,
+    "diff": 0.13007600000000008,
+    "p_W": 0.2748370893840584,
+    "p_U": 0.42063492063492064,
+    "A_vals": [
+     1.0,
+     0.5957,
+     0.60156,
+     0.99805,
+     0.73828
+    ],
+    "B_vals": [
+     0.57617,
+     0.78516,
+     0.45508,
+     0.77344,
+     0.69336
+    ],
+    "A_ids": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "B_ids": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "A_src": "stream4_recursive_topo/round2_cross_pollination/hybrid3_stasheff_s4_s5_results.json",
+    "B_src": "stream4_recursive_topo/round2_cross_pollination/hybrid3_stasheff_s4_s5_results.json",
+    "kind": "per_seed"
+   },
+   "verdict_5_9": "loses significance"
+  },
+  {
+   "id": "dyck_stasheff2_vs_lam0_L128_bal",
+   "desc": "Dyck-1 Stasheff lam=2.0 vs lam=0, L128_bal",
+   "line": "174,219",
+   "metric": "L128_bal",
+   "A": "stasheff_2.0_nowarmup_trap",
+   "B": "no_stasheff_matched",
+   "tests": [
+    "W"
+   ],
+   "claim": "A>B",
+   "higher_is_better": true,
+   "verdict_test": "Welch t (p_W)",
+   "seeds0_4": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.81914,
+    "A_sd": 0.1801207413098225,
+    "B_mean": 0.527342,
+    "B_sd": 0.05032744350749402,
+    "diff": 0.291798,
+    "p_W": 0.01989313217818414,
+    "p_U": 0.03614514204656229,
+    "A_vals": [
+     0.88086,
+     0.86719,
+     0.50781,
+     0.97656,
+     0.86328
+    ],
+    "B_vals": [
+     0.50195,
+     0.49414,
+     0.50195,
+     0.52344,
+     0.61523
+    ],
+    "A_ids": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "B_ids": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "A_src": "stream4_recursive_topo/round2_cross_pollination/hybrid3_stasheff_s4_s5_results.json",
+    "B_src": "stream4_recursive_topo/round2_cross_pollination/hybrid3_stasheff_s4_s5_results.json",
+    "kind": "per_seed"
+   },
+   "paper_check_0_4": {
+    "fields": [
+     {
+      "field": "W",
+      "paper": "<=0.0366",
+      "recomputed": 0.01989313217818414,
+      "match": true
+     }
+    ],
+    "all_match": true
+   },
+   "seeds5_9": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.70664,
+    "A_sd": 0.26837004164026956,
+    "B_mean": 0.51875,
+    "B_sd": 0.03350869514021694,
+    "diff": 0.18789,
+    "p_W": 0.19315081088276656,
+    "p_U": 0.30952380952380953,
+    "A_vals": [
+     1.0,
+     0.55078,
+     0.54297,
+     0.99414,
+     0.44531
+    ],
+    "B_vals": [
+     0.49414,
+     0.53125,
+     0.5,
+     0.57227,
+     0.49609
+    ],
+    "A_ids": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "B_ids": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "A_src": "stream4_recursive_topo/round2_cross_pollination/hybrid3_stasheff_s4_s5_results.json",
+    "B_src": "stream4_recursive_topo/round2_cross_pollination/hybrid3_stasheff_s4_s5_results.json",
+    "kind": "per_seed"
+   },
+   "verdict_5_9": "loses significance"
+  },
+  {
+   "id": "dyck_stasheff2_vs_lam0_L16_lf",
+   "desc": "Dyck-1 Stasheff lam=2.0 vs lam=0, L16_lf",
+   "line": "174,219",
+   "metric": "L16_lf",
+   "A": "stasheff_2.0_nowarmup_trap",
+   "B": "no_stasheff_matched",
+   "tests": [
+    "W"
+   ],
+   "claim": "A>B",
+   "higher_is_better": true,
+   "verdict_test": "Welch t (p_W)",
+   "seeds0_4": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.896484,
+    "A_sd": 0.2044118387716328,
+    "B_mean": 0.510548,
+    "B_sd": 0.06562268601634652,
+    "diff": 0.38593599999999995,
+    "p_W": 0.010927893353065828,
+    "p_U": 0.021176657854316622,
+    "A_vals": [
+     1.0,
+     0.98242,
+     0.53125,
+     0.97461,
+     0.99414
+    ],
+    "B_vals": [
+     0.42578,
+     0.51758,
+     0.5,
+     0.5,
+     0.60938
+    ],
+    "A_ids": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "B_ids": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "A_src": "stream4_recursive_topo/round2_cross_pollination/hybrid3_stasheff_s4_s5_results.json",
+    "B_src": "stream4_recursive_topo/round2_cross_pollination/hybrid3_stasheff_s4_s5_results.json",
+    "kind": "per_seed"
+   },
+   "paper_check_0_4": {
+    "fields": [
+     {
+      "field": "diff",
+      "paper": "+38.59",
+      "recomputed": 38.593599999999995,
+      "match": true
+     },
+     {
+      "field": "W",
+      "paper": "0.0109",
+      "recomputed": 0.010927893353065828,
+      "match": true
+     }
+    ],
+    "all_match": true
+   },
+   "seeds5_9": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.816016,
+    "A_sd": 0.22746287901545603,
+    "B_mean": 0.571876,
+    "B_sd": 0.0706589840713833,
+    "diff": 0.2441399999999999,
+    "p_W": 0.07306999784380895,
+    "p_U": 0.20869044313696405,
+    "A_vals": [
+     1.0,
+     0.55469,
+     0.58203,
+     1.0,
+     0.94336
+    ],
+    "B_vals": [
+     0.5,
+     0.63086,
+     0.60938,
+     0.62891,
+     0.49023
+    ],
+    "A_ids": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "B_ids": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "A_src": "stream4_recursive_topo/round2_cross_pollination/hybrid3_stasheff_s4_s5_results.json",
+    "B_src": "stream4_recursive_topo/round2_cross_pollination/hybrid3_stasheff_s4_s5_results.json",
+    "kind": "per_seed"
+   },
+   "verdict_5_9": "loses significance"
+  },
+  {
+   "id": "dyck_stasheff2_vs_lam0_L16_rf",
+   "desc": "Dyck-1 Stasheff lam=2.0 vs lam=0, L16_rf",
+   "line": "174,219",
+   "metric": "L16_rf",
+   "A": "stasheff_2.0_nowarmup_trap",
+   "B": "no_stasheff_matched",
+   "tests": [
+    "W"
+   ],
+   "claim": "A>B",
+   "higher_is_better": true,
+   "verdict_test": "Welch t (p_W)",
+   "seeds0_4": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.907814,
+    "A_sd": 0.18248225113692562,
+    "B_mean": 0.5,
+    "B_sd": 0.0,
+    "diff": 0.407814,
+    "p_W": 0.007505303718561253,
+    "p_U": 0.007290358091535636,
+    "A_vals": [
+     0.98438,
+     0.97266,
+     0.58203,
+     1.0,
+     1.0
+    ],
+    "B_vals": [
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "A_ids": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "B_ids": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "A_src": "stream4_recursive_topo/round2_cross_pollination/hybrid3_stasheff_s4_s5_results.json",
+    "B_src": "stream4_recursive_topo/round2_cross_pollination/hybrid3_stasheff_s4_s5_results.json",
+    "kind": "per_seed"
+   },
+   "paper_check_0_4": {
+    "fields": [
+     {
+      "field": "diff",
+      "paper": "+40.78",
+      "recomputed": 40.7814,
+      "match": true
+     },
+     {
+      "field": "W",
+      "paper": "0.0075",
+      "recomputed": 0.007505303718561253,
+      "match": true
+     }
+    ],
+    "all_match": true
+   },
+   "seeds5_9": {
+    "n": [
+     5,
+     5
+    ],
+    "A_mean": 0.815624,
+    "A_sd": 0.23455771758780394,
+    "B_mean": 0.5214840000000001,
+    "B_sd": 0.05137822184544734,
+    "diff": 0.29413999999999996,
+    "p_W": 0.047028558846788485,
+    "p_U": 0.13756389390990328,
+    "A_vals": [
+     1.0,
+     0.64648,
+     0.48828,
+     1.0,
+     0.94336
+    ],
+    "B_vals": [
+     0.61328,
+     0.49414,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "A_ids": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "B_ids": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "A_src": "stream4_recursive_topo/round2_cross_pollination/hybrid3_stasheff_s4_s5_results.json",
+    "B_src": "stream4_recursive_topo/round2_cross_pollination/hybrid3_stasheff_s4_s5_results.json",
+    "kind": "per_seed"
+   },
+   "verdict_5_9": "holds"
+  }
+ ],
+ "not_recomputable": [
+  {
+   "id": "sheaf_W22_vs_haar_stalk_entropy",
+   "line": "15,153",
+   "desc": "1-hop stalk entropy 2.0000 b (all 102 W_{2,2}) vs Haar O(16) 1.2530 b, p_U < 10^-300",
+   "reason": "One side is deterministic (all 1,632 W_{2,2} values = 2.0 exactly, by theorem); the 1,600 Haar per-sample entropies are not stored (hybrid2_2unitary_sheaf_results.json keeps only n/mean/std/min/max and the MWU p rounded to 0.0), so p_U cannot be recomputed. Excluded per task rules."
+  }
+ ],
+ "summary_counts": {
+  "holds": 31,
+  "n.s. on both": 12,
+  "loses significance": 14,
+  "reverses (n.s.)": 2,
+  "n.s. on both (sign of difference flips)": 2,
+  "n.s. on 0-4, significant on 5-9 (opposite direction)": 1
+ },
+ "paper_self_check_mismatches": [],
+ "heldout_layout_errors": [],
+ "heldout_stale_warnings": []
+}

@@ -1,0 +1,163 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{booktabs}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+
+\title{The six-ball puffed cube $K_R \subset \mathbb{R}^3$ has illumination number $4$}
+\author{Aditya Reddy Pullagurla\\ Independent Researcher}
+\date{2 December 2026 (version 1)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For $R>1$ let $K_R\subset\R^3$ be the intersection of the six closed balls of radius $R$ centred at $\pm(R-1)e_i$, $i=1,2,3$.
+We show that $c(K_R)=4$ for every $R>1$, where $c$ is the illumination number: the four directions
+$(-1,0,-\tfrac12)$, $(1,0,-\tfrac12)$, $(0,-1,\tfrac12)$, $(0,1,\tfrac12)$ illuminate $K_R$, and $c\ge 4$ holds for every convex body in $\R^3$.
+The same argument applies to every intersection of the six balls of radius $R$ centred at $\pm m e_i$ with $0<m<R$.
+The proof is a short case analysis.
+An attached standard-library program checks it independently and exactly over $\mathbb{Q}$: it reduces the claim to $846$ systems of linear inequalities and shows each one infeasible by Fourier--Motzkin elimination.
+The result is modest. For $R<1.6899$ it already follows from the standard regular-simplex argument, and it says nothing about the equality case $c(K)=8$ of the Hadwiger--Boltyanski conjecture.
+\end{abstract}
+
+\section{Statement}
+
+For a convex body $K\subset\R^3$, a direction $u\neq 0$ \emph{illuminates} a boundary point $x$ if $x+tu\in\operatorname{int}K$ for all small $t>0$.
+The illumination number $c(K)$ is the least number of directions that together illuminate every boundary point; it equals the least number of smaller positive homothets of $K$ that cover $K$ \cite{BK}.
+Every convex body in $\R^d$ has $c(K)\ge d+1$ \cite{BK}.
+
+For $0<m<R$ let $B_{s,i}=B(-s\,m\,e_i,R)$, $s\in\{+1,-1\}$, $i\in\{1,2,3\}$, be closed balls and
+\[
+K(R,m)=\bigcap_{s=\pm1}\ \bigcap_{i=1}^{3} B_{s,i},\qquad K_R=K(R,R-1)\quad(R>1).
+\]
+The ball $B_{s,i}$ carries the spherical face of $K(R,m)$ near the point $s\,e_i$. As $R\to\infty$, $K_R$ tends to the cube $[-1,1]^3$.
+
+\begin{theorem}\label{thm:main}
+For every $0<m<R$ the four directions
+\[
+u_1=(-1,0,-\tfrac12),\quad u_2=(1,0,-\tfrac12),\quad u_3=(0,-1,\tfrac12),\quad u_4=(0,1,\tfrac12)
+\]
+illuminate $K(R,m)$. Hence $c(K(R,m))=4$, and in particular $c(K_R)=4$ for every $R>1$.
+\end{theorem}
+
+\section{Proof}
+
+Write $K=K(R,m)$. Since $m<R$, the origin is an interior point of $K$, so $M(x)=\|x\|_\infty>0$ for every boundary point $x$.
+
+\begin{lemma}[active spheres]\label{lem:active}
+Let $x\in\partial K$ and $M=\|x\|_\infty$. The sphere of $B_{s,i}$ passes through $x$ if and only if $s\,x_i=M$.
+\end{lemma}
+\begin{proof}
+For all $s,t\in\{\pm1\}$ and $i,l$,
+\begin{equation}\label{eq:id}
+|x+t\,m\,e_l|^2-|x+s\,m\,e_i|^2=2m\,(t\,x_l-s\,x_i).
+\end{equation}
+If $|x+s m e_i|=R$, then $|x+t m e_l|\le R$ for all $(t,l)$ because $x\in K$, so \eqref{eq:id} gives $s x_i\ge t x_l$ for all $(t,l)$, that is $s x_i=M$.
+Conversely, a boundary point lies on at least one sphere, say that of $B_{s,i}$; then $s x_i=M$, and if also $t x_l=M$, \eqref{eq:id} gives $|x+t m e_l|=|x+s m e_i|=R$.
+\end{proof}
+
+Let $A(x)=\{(s,i): s x_i=M\}$ be the set of active spheres at $x$. The outer normal of $B_{s,i}$ at $x$ is $x+s\,m\,e_i$.
+Since $|x+tu-c|^2=|x-c|^2+2t\,u\cdot(x-c)+t^2|u|^2$, the point $x+tu$ lies in the interior of every active ball for small $t>0$ whenever $u\cdot(x+s m e_i)<0$ for all $(s,i)\in A(x)$; the inactive balls contain a neighbourhood of $x$.
+Dividing by $M$ and writing $y=x/M$ and $\mu=m/M>0$, it is therefore enough to find, for every $x\in\partial K$, an index $k$ with
+\begin{equation}\label{eq:crit}
+u_k\cdot y+\mu\,s\,(u_k)_i<0\qquad\text{for all }(s,i)\in A(x).
+\end{equation}
+Here $y\in[-1,1]^3$, and $s\,y_i=1$ exactly for $(s,i)\in A(x)$.
+
+\paragraph{Symmetries.} The reflection $\rho(y_1,y_2,y_3)=(-y_1,y_2,y_3)$ and the map $\sigma(y_1,y_2,y_3)=(y_2,y_1,-y_3)$ are orthogonal, permute the six balls, and permute the four directions ($\rho$ swaps $u_1,u_2$ and fixes $u_3,u_4$; $\sigma$ swaps $u_1\leftrightarrow u_3$ and $u_2\leftrightarrow u_4$).
+An orthogonal map $g$ with $gK=K$ carries a pair ($x$, a direction illuminating $x$) to a pair ($gx$, a direction illuminating $gx$).
+Applying $\sigma$ if $y_3<0$ and then $\rho$ if $y_1<0$, we may assume $y_1\ge0$ and $y_3\ge0$.
+
+\paragraph{Case $(y_1,y_3)\neq(0,0)$.} Take $u_1$. Since $y_1,y_3\ge0$, the spheres $(-1,1)$ and $(-1,3)$ are not active. For the others, the left side of \eqref{eq:crit} is
+\[
+(+1,1):\ -1-\tfrac{y_3}{2}-\mu,\qquad (\pm1,2):\ -y_1-\tfrac{y_3}{2},\qquad (+1,3):\ -y_1-\tfrac12-\tfrac{\mu}{2},
+\]
+and each is negative (the middle one because $y_1,y_3\ge0$ are not both $0$).
+
+\paragraph{Case $y_1=y_3=0$.} Then $y=(0,\pm1,0)$ and $A(x)=\{(\pm1,2)\}$. For $y=(0,1,0)$, $u_3$ gives $-1-\mu<0$; for $y=(0,-1,0)$, $u_4$ gives $-1-\mu<0$.
+
+So the four directions illuminate $K$ and $c(K)\le4$; with $c(K)\ge 4$ this proves Theorem~\ref{thm:main}. \qed
+
+\begin{remark}
+The proof uses only $\mu>0$, so it covers all $0<m<R$ at once. It does not use the size of the margin in \eqref{eq:crit}, and we make no claim about the exact minimum illumination margin of $K_R$.
+\end{remark}
+
+\section{Computer check}
+
+The attached program \texttt{verify/verify.py} (Python standard library, exact rational arithmetic) checks the theorem without using the case analysis above.
+It was written by a referee of this result without reading our earlier search programs.
+\begin{itemize}
+\item It checks identity \eqref{eq:id} for all $36$ pairs of spheres, and the expansion of $|x+tu-c|^2$, as polynomial identities over $\mathbb{Q}$.
+\item For each of the $26$ non-empty sets $A$ of spheres that contain no opposite pair (the possible active sets, by Lemma~\ref{lem:active}), and for each of the $|A|^4$ ways to assign to every direction $u_k$ one sphere of $A$ that blocks it, it forms the system: $y$ in the closed cube face $\{y\in[-1,1]^3: s y_i=1 \text{ for }(s,i)\in A\}$, $\mu>0$, and $u_k\cdot y+\mu\,s\,(u_k)_i\ge0$ for $k=1,\dots,4$.
+It shows all $846$ systems infeasible by Fourier--Motzkin elimination over $\mathbb{Q}$, keeping track of strict and non-strict inequalities.
+Since $\mu$ ranges over all of $(0,\infty)$, this covers every $0<m<R$ at once.
+\item Two negative controls are rejected, as they must be: three directions (the fourth replaced by a copy of $u_3$), and a quartet with $u_4$ replaced by $(0,-1,-\tfrac12)$.
+\end{itemize}
+Expected output: \texttt{quartet illuminates all: True}, \texttt{symbolic identities (F1),(F2): True}, and \texttt{ALL CHECKS PASSED}; runtime about $1$\,s on an Apple laptop.
+
+A floating-point sanity check, \texttt{verify/numeric\_crosscheck.py}, is \emph{not} part of the proof. For each of $9$ values $R\in\{1.05,1.2,1.5,1.6,2,5,20,100,1000\}$ it samples $88{,}020$ boundary points of $K_R$ ($40{,}000$ random points, the $8$ vertices and $48{,}012$ points on the edges) and finds every one illuminated.
+The sampled worst value of $\max_k\min_{(s,i)\in A}(-u_k\cdot n_{s,i})/(|u_k||n_{s,i}|)$, with $n_{s,i}$ the outer normals, is $0.305401$ at $R=1.05$, $0.184001$ at $R=2$ and $0.00044699$ at $R=1000$.
+The script also compares the active set found by a distance tolerance with Lemma~\ref{lem:active}: they agree at all points except one point at $R=1000$ that lies within $8.0\times10^{-6}$ of an edge, where the distance tolerance ($10^{-6}$) and the coordinate tolerance ($10^{-5}$) disagree.
+
+\section{Context and prior work}
+
+\paragraph{Overlap with a standard argument.} For $R<1.6899$ (bisection) the theorem also follows from the standard regular-simplex argument: if every normal cone of $K$ lies in a spherical cap of angular radius less than $\arcsin(1/3)\approx19.47^\circ$, the four vertices of any regular tetrahedron centred at the origin, negated, illuminate $K$.
+The widest normal cones of $K_R$ are at its $8$ vertices, with angular radius $15.79^\circ$ at $R=1.5$ and $24.09^\circ$ at $R=2$; along the edges the half-angle stays smaller ($13.63^\circ$ and $20.70^\circ$); these are floating-point values from \texttt{verify/geometry\_numbers.py}.
+So the part of the theorem not covered by that argument is $R\ge1.6899$.
+
+\paragraph{Ball-polyhedra.} Write $B[X]$ for the intersection of the closed unit balls centred at the points of $X$. Then $K_R/R=B[X]$ with $X$ the six points $\pm\frac{R-1}{R}e_i$, and $\operatorname{diam}X=2(R-1)/R\le1$ exactly when $R\le2$.
+Bezdek, L\'angi, Nasz\'odi and Papez \cite{BLNP} show that such $B[X]\subset\R^3$ with $\operatorname{diam}X\le1$ can be illuminated by $6$ directions (Theorem~11.3) and ask whether $4$ always suffice (Problem~11.7), which is open.
+For $1<R\le2$ the theorem answers that question for this one symmetric family only.
+
+\paragraph{Other bounds that apply to $K_R$.} $K_R$ is $1$-symmetric (invariant under permutations and sign changes of coordinates) and not a cube, so Sun and Vritsiou \cite{SV1,SV2} give $c(K_R)\le6$.
+Livshyts and Tikhomirov \cite{LT} prove $c(K)\le 2^n-1$ for non-parallelotopes close enough to the cube; for $K_R$ with $R$ large this gives $c(K_R)\le7$.
+Aiger, Har-Peled and \v{Z}u\v{z}i\'c \cite{AHPZ} prove that every convex body in $\R^3$ is covered by $8$ smaller homothets; they do not compute $c(K_R)$, and they leave open both $c(K)\le7$ for bodies that are not affine cubes and the equality case.
+
+\paragraph{The equality case.} The conjecture that $c(K)=2^d$ only for parallelotopes is not addressed here.
+Related known results are the antipodality bound of Danzer and Gr\"unbaum \cite{DG} in the form of Artstein-Avidan and Slomka \cite[Thm.~3.4]{AAS}, fractional illumination \cite{N09}, and the bound ``fractional illumination $\le 2^d$, with equality only for parallelotopes'' in \cite{G26}, which has a Lean formalisation (\url{https://github.com/egor1729/hadwiger-lean}).
+Our earlier record \cite{P030} treats centrally symmetric $3$-polytopes with at most $12$ vertices by a different method.
+
+\paragraph{Literature search.} We found no source that states $c(K_R)=4$ or illuminates any of the six-ball intersections $K(R,m)$ with four directions. On 2 December 2026 we searched the web, arXiv and GitHub repository search; we read the full texts of \cite{AHPZ} (version 3), \cite{BLNP}, \cite{AAS} and \cite{N09}, and the abstracts of \cite{LT}, \cite{SV1}, \cite{SV2} and \cite{G26}.
+
+\section{What this note does not show}
+
+\begin{itemize}
+\item It gives no information on the Hadwiger--Boltyanski conjecture in $\R^3$ or on its equality case.
+\item It treats one one-parameter family (two parameters with $m$). It does not answer Problem~11.7 in general of \cite{BLNP}.
+\item It does not determine the exact minimum illumination margin of $K_R$; the margins quoted above are sampled floating-point values.
+\item The proof has not been refereed by a specialist outside the lab.
+\end{itemize}
+
+\section{How to verify}
+
+\begin{verbatim}
+python3 verify/verify.py            # exact; ends with ALL CHECKS PASSED (~1 s)
+python3 verify/numeric_crosscheck.py  # floating point, sanity only (~25 s)
+python3 verify/geometry_numbers.py    # floating point, numbers of Section 4
+\end{verbatim}
+No packages are needed. The logs of these runs, including a run from the unpacked archive, are in \texttt{logs/}.
+
+\paragraph{Acknowledgement.} The programs and the text were produced with substantial help from AI assistants, including Claude (Anthropic); the author directed the work and is responsible for it.
+
+\begin{thebibliography}{99}
+\bibitem{AHPZ} D.~Aiger, S.~Har-Peled, G.~\v{Z}u\v{z}i\'c, Hadwiger's covering conjecture in three dimensions, arXiv:2611.32334 (v3), 2026.
+\bibitem{AAS} S.~Artstein-Avidan, B.~A.~Slomka, On weighted covering numbers and the Levi--Hadwiger conjecture, Israel J.\ Math.\ (2015), doi:10.1007/s11856-015-1213-5; arXiv:1310.7892.
+\bibitem{BK} K.~Bezdek, M.~A.~Khan, The geometry of homothetic covering and illumination, arXiv:1602.06040, 2016.
+\bibitem{BLNP} K.~Bezdek, Z.~L\'angi, M.~Nasz\'odi, P.~Papez, Ball-polyhedra, Discrete Comput.\ Geom.\ 38 (2007), doi:10.1007/s00454-007-1334-7.
+\bibitem{DG} L.~Danzer, B.~Gr\"unbaum, \"Uber zwei Probleme bez\"uglich konvexer K\"orper von P.~Erd\"os und von V.~L.~Klee, Math.\ Z.\ 79 (1962), doi:10.1007/BF01193107.
+\bibitem{G26} Y.~Gorodzha, Fractional illumination and the optimal exponential rate in Hadwiger's covering conjecture, arXiv:2609.23913, 2026.
+\bibitem{LT} G.~V.~Livshyts, K.~Tikhomirov, Cube is a strict local maximizer for the illumination number, Discrete Comput.\ Geom.\ (2019), doi:10.1007/s00454-019-00115-9; arXiv:1710.05070.
+\bibitem{N09} M.~Nasz\'odi, Fractional illumination of convex bodies, Contrib.\ Discrete Math.\ 4 (2009), doi:10.55016/ojs/cdm.v4i2.62022.
+\bibitem{P030} A.~R.~Pullagurla, Centrally symmetric $3$-polytopes with at most $12$ vertices are illuminated by three pairs of opposite directions, Zenodo, 2026, doi:10.5281/zenodo.24587488.
+\bibitem{SV1} W.~R.~Sun, B.-H.~Vritsiou, On the illumination of $1$-symmetric convex bodies, arXiv:2407.10314, 2024.
+\bibitem{SV2} W.~R.~Sun, B.-H.~Vritsiou, Illuminating $1$-unconditional convex bodies in $\R^3$ and $\R^4$, and certain cases in higher dimensions, Canad.\ J.\ Math.\ (2025), doi:10.4153/S0008414X25101260; arXiv:2407.11331.
+\end{thebibliography}
+\end{document}

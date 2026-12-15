@@ -1,0 +1,53 @@
+=== EARLIER-LAB Clean-Room C++17 Exact F_2 / F_3 Verifier ===
+[INIT] AES F_{2^8} (0x11b) irreducible verified; unique F_4={0,1,188,189}, |F_{16}|=16
+[INIT] Full AES centroid verified: dim=8 tag=F_{2^8}
+[AES FLIP] Verified 328/328 raw R=24 files -> 317 unique R=24 schemes.
+[AES OVERLAP] lit in 317 flip pool: 0, frob_sat C8 in 317 flip pool: 0
+
+--- Calibration: lit/rank24_seed*.json ---
+  - [lit] rank24_seed (R=24): exact=1, sym_uv=1, 222_blocks=8 (F4_lin=8), max_disj=8, 8x3_parts=1, class=8x3_canonical_F4_tower, B3(U,V,W)=(11,11,11), even(U,V,W)=(1,1,1), joint_flats=6665
+  - [lit] rank24_seed_elliptic_asym (R=24): exact=1, sym_uv=0, 222_blocks=8 (F4_lin=8), max_disj=8, 8x3_parts=1, class=8x3_canonical_F4_tower, B3(U,V,W)=(8,8,8), even(U,V,W)=(1,1,1), joint_flats=5926
+
+--- Frobenius-SAT C_8 Rank-24 Witnesses (3) ---
+  - [track_a_frob_sat] F_{2^8} pure C_8-invariant rank 24 (R=24): exact=1, sym_uv=0, 222_blocks=8 (F4_lin=8), max_disj=8, 8x3_parts=1, class=8x3_canonical_F4_tower, B3(U,V,W)=(8,8,8), even(U,V,W)=(1,1,1), joint_flats=5510
+  - [track_a_frob_sat] F_{2^8} swap C_8-invariant rank 24 #0 (R=24): exact=1, sym_uv=0, 222_blocks=8 (F4_lin=8), max_disj=8, 8x3_parts=1, class=8x3_canonical_F4_tower, B3(U,V,W)=(8,8,8), even(U,V,W)=(1,1,1), joint_flats=4782
+  - [track_a_frob_sat] F_{2^8} swap C_8-invariant rank 24 #1 (R=24): exact=1, sym_uv=0, 222_blocks=8 (F4_lin=8), max_disj=8, 8x3_parts=1, class=8x3_canonical_F4_tower, B3(U,V,W)=(8,8,8), even(U,V,W)=(1,1,1), joint_flats=8930
+
+--- Higher-Rank Reference Controls (R=27 Tower, R=26 CRT, R=26 Walked) ---
+  - [ref_r27_tower] aes_tower_r27 (R=27): exact=1, sym_uv=1, 222_blocks=9 (F4_lin=9), max_disj=9, 8x3_parts=0, class=9x3_plus_0_F4_subspace_preserved(0,0,0;centroid=), B3(U,V,W)=(27,27,24), even(U,V,W)=(1,1,1), joint_flats=3889
+  - [ref_r26_crt] seed_aes_crt_r26 (R=26): exact=1, sym_uv=1, 222_blocks=5 (F4_lin=0), max_disj=5, 8x3_parts=0, class=5x3_plus_11_F4_subspace_BROKEN(8,8,8;centroid=F_2^1), B3(U,V,W)=(13,13,13), even(U,V,W)=(0,0,0), joint_flats=2236
+  - [ref_r26_nonf4] v4_from_naive26_pool_0 (R=26): exact=1, sym_uv=0, 222_blocks=3 (F4_lin=0), max_disj=3, 8x3_parts=0, class=3x3_plus_17_F4_subspace_BROKEN(8,8,8;centroid=F_2^1), B3(U,V,W)=(8,12,12), even(U,V,W)=(0,0,0), joint_flats=1004
+
+--- 317 Unique track_a_flip R=24 AES Census by Tower/Shortening Class ---
+  * 5x3_plus_9_F4_subspace_preserved(4,4,4;centroid=F_{2^4}) : 261 / 317 schemes
+  * 8x3_canonical_F4_tower : 56 / 317 schemes
+  Fine (dim222, f4lin_222, max_disj, 8x3_parts, class) breakdown:
+    (5, 5, 5, 0, 5x3_plus_9_F4_subspace_preserved(4,4,4;centroid=F_{2^4})) -> 261
+    (8, 8, 8, 1, 8x3_canonical_F4_tower) -> 56
+
+--- (F_3 study) Decompilation: (F_3 record) F_3 Schemes ---
+  - T6_F3_rank13 (n=6, R=13): exact=1, proj_dist=(13,13,13), sym_uv=0, flip_edges=0, centroid=local(F_3 + rad_5), s3_(2,2,2)=1, s4_(2,2,2)=0, s4_(3,3,3)=10, s5_(3,3,3)=0, joint_flats=232, mat_comps=(1,1,2), U_eval(ptF3,jet2,F9,F27)=(1,0,0,3), circuits(U,V,W)=(190,169,167)
+  - T7_F3_rank16 (n=7, R=16): exact=1, proj_dist=(16,16,15), sym_uv=0, flip_edges=1, centroid=local(F_3 + rad_6), s3_(2,2,2)=2, s4_(2,2,2)=0, s4_(3,3,3)=29, s5_(3,3,3)=1, joint_flats=653, mat_comps=(2,2,1), U_eval(ptF3,jet2,F9,F27)=(1,0,0,3), circuits(U,V,W)=(583,561,634)
+  - T8_F3_rank19 (n=8, R=19): exact=1, proj_dist=(18,18,18), sym_uv=0, flip_edges=3, centroid=local(F_3 + rad_7), s3_(2,2,2)=4, s4_(2,2,2)=0, s4_(3,3,3)=65, s5_(3,3,3)=2, joint_flats=2133, mat_comps=(2,2,2), U_eval(ptF3,jet2,F9,F27)=(2,0,0,0), circuits(U,V,W)=(1829,1840,1916)
+  - T9_F3_rank23 (n=9, R=23): exact=1, proj_dist=(23,23,20), sym_uv=0, flip_edges=6, centroid=local(F_3 + rad_8), s3_(2,2,2)=3, s4_(2,2,2)=0, s4_(3,3,3)=60, s5_(3,3,3)=0, joint_flats=4097, mat_comps=(1,1,2), U_eval(ptF3,jet2,F9,F27)=(1,0,0,0), circuits(U,V,W)=(17924,18250,8757)
+  - T10_F3_rank28 (n=10, R=28): exact=1, proj_dist=(26,26,26), sym_uv=0, flip_edges=7, centroid=local(F_3 + rad_9), s3_(2,2,2)=3, s4_(2,2,2)=0, s4_(3,3,3)=90, s5_(3,3,3)=0, joint_flats=4098, mat_comps=(1,2,2), U_eval(ptF3,jet2,F9,F27)=(2,0,0,0), circuits(U,V,W)=(87745,92106,59080)
+  - T11_F3_rank31 (n=11, R=31): exact=1, proj_dist=(26,27,26), sym_uv=0, flip_edges=14, centroid=local(F_3 + rad_10), s3_(2,2,2)=9, s4_(2,2,2)=0, s4_(3,3,3)=262, s5_(3,3,3)=2, joint_flats=4096, mat_comps=(2,2,2), U_eval(ptF3,jet2,F9,F27)=(2,5,0,0), circuits(U,V,W)=(153293,169483,159695)
+  - C9_x9minus1_F3_rank23 (n=9, R=23): exact=1, proj_dist=(23,23,20), sym_uv=0, flip_edges=6, centroid=local(F_3 + rad_8), s3_(2,2,2)=3, s4_(2,2,2)=0, s4_(3,3,3)=60, s5_(3,3,3)=0, joint_flats=4097, mat_comps=(1,1,2), U_eval(ptF3,jet2,F9,F27)=(1,0,0,0), circuits(U,V,W)=(17924,18250,8757)
+  - C9_x9plus1_F3_rank23 (n=9, R=23): exact=1, proj_dist=(23,23,20), sym_uv=0, flip_edges=6, centroid=local(F_3 + rad_8), s3_(2,2,2)=3, s4_(2,2,2)=0, s4_(3,3,3)=60, s5_(3,3,3)=0, joint_flats=4097, mat_comps=(1,1,2), U_eval(ptF3,jet2,F9,F27)=(1,0,0,0), circuits(U,V,W)=(17924,18250,8757)
+
+--- Deterministic Tamper & Control Suite ---
+  Total checks: 188 / 188 PASS
+  F_2 1-bit corruptions rejected: 96/96
+  F_3 1-trit corruptions rejected: 48/48
+  Term-drop corruptions rejected: 16
+  Cross-modulus controls rejected: 3
+  Permutation invariance exact: 1
+  GL_8(F_2) non-F4 basis-change control: 1
+  Random F_2^8 R=24 controls (10 trials): max_222=0, max_centroid_dim=1
+  Random F_3^n controls (6 trials): max_centroid_dim=1
+
+[DONE] Clean-room results written to 02_DISCOVERIES/campaigns/earlier-block-shortening/verify/cleanroom_results.json
+real 120.65
+user 68.79
+sys 0.37
+exit=0

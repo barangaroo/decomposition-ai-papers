@@ -1,0 +1,24 @@
+=== Clean-Room V2 Verifier: X-46b (Complex-Weighted 3-Photon Quantum Hypergraphs) ===
+[PASS] K_{3,3,3} has exact perfect matching count (3!)^2 = 36
+[PASS] K_9^(3) has 84 triples and 280 perfect matchings
+[PASS] Positive control 1: g_3(2)=4 verified across all 4^6 = 4,096 basis states
+[PASS] Positive control 2: Li-Liu g_3(3)=6 verified on K_{3,3,3}
+[PASS] Positive control 3: Li-Liu f_3(9)=13 verified on F_3^2 (39 triples, 13 rigid matchings)
+[PASS] Positive control 4: Li-Liu g_3(4)>=6 (tau=(0->2->1->3->0), 24 triples) verified across all 576 PMs
+[PASS] Theorem 1 verified: 280-PM rainbow isolation & (2,1)-split exclusion hold on K_9^(3) -> g_3^{C,M1a}(3)=6, f_3^{C,M1a}(9)=13
+[PASS] Theorem 2 positive control: clean-room M1b CNF (C1)-(C4) at D=6 is SAT on Li-Liu witness
+[PASS] Theorem 2 verified: clean-room C++20 RUP checker certified K_{3,3,3} M1b D=7 UNSAT (1593 RUP steps -> []) => g_3^{R,M1b}(3) = 6
+[PASS] Theorem 3 verified (ZERO symmetry reduction, all 5,005 subsets, 4235092 bitmask nodes): g_3(4) = 6 EXACT
+[PASS] Theorem 4 verified: exact Q(i) tripartite M2 separator F(omega)=0, F(Delta)=1 across all 5^6=15,625 states on K_{2,2,2} (g_3^{C,M2}(2)=4)
+[PASS] Exact GF(p) Jacobian coranks verified across p={97,101,109,65537}: corank(K_{3,3,3})=6, corank(K_9^(3))=8 (surjective 512 at D=2)
+[PASS] Tamper 1 rejected: adding 19th triple (sum=1 mod 3) to g_3(3)=6 caught
+[PASS] Tamper 2 rejected: dropping 1 hyperedge from g_3(3)=6 caught
+[PASS] Tamper 3 rejected: +1/1000 weight perturbation on K_{3,3,3} caught
+[PASS] Tamper 4 rejected: unswapped 4-cycle tau=(0->1->2->3->0) on K_{4,4,4} creates parasitic PMs
+[PASS] Tamper 5 rejected: adding 40th triple to f_3(9)=13 caught
+[PASS] Tamper 6 rejected: swapping edge labels between matchings in f_3(9)=13 caught
+[PASS] Tamper 7 rejected: flipping 1 literal in K_{3,3,3} M1b D=7 RUP proof rejected
+[PASS] Tamper 8 rejected: truncated RUP proof without empty clause [] rejected
+[PASS] Tamper 9 rejected: RUP proof against weakened base axioms (missing C1) rejected
+[PASS] Tamper 10 rejected: destructive (+1,-1) self-cancellation on target branch caught
+=== ALL 22/22 CLEAN-ROOM V2 CHECKS PASSED FOR X-46b IN 183514 ms ===

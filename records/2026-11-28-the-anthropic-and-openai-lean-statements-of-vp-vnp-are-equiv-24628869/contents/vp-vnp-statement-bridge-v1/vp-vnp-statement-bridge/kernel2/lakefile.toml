@@ -1,0 +1,17 @@
+name = "vpvnp_bridge"
+defaultTargets = ["Upstream", "VPVNPBridge"]
+
+[leanOptions]
+autoImplicit = false
+
+# Second-kernel build only: the Mathlib commit already built locally for Lean v4.35.0-rc2.
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "065356127b1dc0016f66b7283ce0ce2c4055aa55"
+
+[[lean_lib]]
+name = "Upstream"
+
+[[lean_lib]]
+name = "VPVNPBridge"

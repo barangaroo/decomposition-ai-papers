@@ -1,0 +1,282 @@
+{
+  "witnesses": [
+    {
+      "k": 2,
+      "m": 3,
+      "poly_hex": "0xb",
+      "source": "g=0 P^1",
+      "u": [
+        1,
+        2
+      ],
+      "psi_basis": [
+        1,
+        0,
+        2
+      ],
+      "verified": true,
+      "exhaustive_pairs": 16
+    },
+    {
+      "k": 3,
+      "m": 5,
+      "poly_hex": "0x25",
+      "source": "g=0 P^1",
+      "u": [
+        1,
+        2,
+        29
+      ],
+      "psi_basis": [
+        1,
+        0,
+        2,
+        5,
+        6
+      ],
+      "verified": true,
+      "exhaustive_pairs": 64
+    },
+    {
+      "k": 4,
+      "m": 8,
+      "poly_hex": "0x11b",
+      "source": "g=1 elliptic",
+      "u": [
+        1,
+        2,
+        19,
+        228
+      ],
+      "psi_basis": [
+        1,
+        0,
+        2,
+        7,
+        1,
+        2,
+        12,
+        12
+      ],
+      "verified": true,
+      "exhaustive_pairs": 256
+    },
+    {
+      "k": 5,
+      "m": 10,
+      "poly_hex": "0x409",
+      "source": "g=1 elliptic",
+      "u": [
+        1,
+        2,
+        376,
+        453,
+        641
+      ],
+      "psi_basis": [
+        1,
+        0,
+        2,
+        15,
+        11,
+        24,
+        18,
+        31,
+        14,
+        30
+      ],
+      "verified": true,
+      "exhaustive_pairs": 1024
+    },
+    {
+      "k": 6,
+      "m": 13,
+      "poly_hex": "0x201b",
+      "source": "g=2 AG",
+      "u": [
+        1,
+        1654,
+        6528,
+        1357,
+        5440,
+        2714
+      ],
+      "psi_basis": [
+        1,
+        27,
+        57,
+        46,
+        50,
+        23,
+        29,
+        62,
+        18,
+        3,
+        25,
+        58,
+        22
+      ],
+      "verified": true,
+      "exhaustive_pairs": 4096
+    },
+    {
+      "k": 7,
+      "m": 16,
+      "poly_hex": "0x1002d",
+      "curve": "X^3*Y + X^3*Z + X^2*Y^2 + X*Z^3 + Y^3*Z + Y^2*Z^2 = 0 (genus 3, N_2(3)=7)",
+      "divisor": "D = 2H + P1 (deg 9, dim L(D)=7, dim L(2D)=16)",
+      "Q": [
+        7,
+        54569,
+        1
+      ],
+      "u": [
+        1,
+        12612,
+        15341,
+        45665,
+        44336,
+        36634,
+        50881
+      ],
+      "psi_basis": [
+        1,
+        44,
+        51,
+        100,
+        102,
+        32,
+        97,
+        69,
+        107,
+        18,
+        46,
+        18,
+        67,
+        122,
+        114,
+        107
+      ],
+      "verified": true,
+      "exhaustive_pairs": 16384
+    },
+    {
+      "k": 8,
+      "m": 19,
+      "poly_hex": "0x80027",
+      "curve": "x^2*y^3 + x^3*y^2 + x*y^3 + x^3*y + x^2*y^2 + x^2 + y^2 + 1 = 0 in P^1 x P^1 (genus 4, N_2(4)=8)",
+      "divisor": "D = 2*H1 + 2*H2 - (0,1) (deg 11, dim L(D)=8, dim L(2D)=19)",
+      "Q": [
+        3,
+        377988
+      ],
+      "u": [
+        1,
+        327787,
+        108058,
+        65657,
+        131313,
+        216116,
+        131314,
+        130991
+      ],
+      "psi_basis": [
+        1,
+        1,
+        81,
+        56,
+        20,
+        163,
+        22,
+        147,
+        34,
+        199,
+        107,
+        12,
+        112,
+        206,
+        42,
+        215,
+        152,
+        51,
+        21
+      ],
+      "verified": true,
+      "exhaustive_pairs": 65536
+    }
+  ],
+  "concatenation_table": [
+    {
+      "m": 8,
+      "direct_ag_k": 4,
+      "direct_ag_rate": 0.5,
+      "direct_ag_desc": "g=1 elliptic",
+      "best_2step_k": 2,
+      "best_2step_rate": 0.25,
+      "best_2step_desc": "(1,2)_2 [trivial] o (2,4)_{2^2} [g=0 over F_{2^2}]",
+      "best_3step_k": 1,
+      "best_3step_rate": 0.125,
+      "best_3step_desc": "(1,2)_2 o (1,2)_{2^2} o (1,2)_{2^4}"
+    },
+    {
+      "m": 16,
+      "direct_ag_k": 7,
+      "direct_ag_rate": 0.4375,
+      "direct_ag_desc": "g=3 AG",
+      "best_2step_k": 4,
+      "best_2step_rate": 0.25,
+      "best_2step_desc": "(1,2)_2 [trivial] o (4,8)_{2^2} [g=0 over F_{2^2}]",
+      "best_3step_k": 2,
+      "best_3step_rate": 0.125,
+      "best_3step_desc": "(1,2)_2 o (1,2)_{2^2} o (2,4)_{2^4}"
+    },
+    {
+      "m": 32,
+      "direct_ag_k": 12,
+      "direct_ag_rate": 0.375,
+      "direct_ag_desc": "g=9 AG (N_2(9)=12)",
+      "best_2step_k": 8,
+      "best_2step_rate": 0.25,
+      "best_2step_desc": "(1,2)_2 [trivial] o (8,16)_{2^2} [g=1 over F_{2^2}]",
+      "best_3step_k": 4,
+      "best_3step_rate": 0.125,
+      "best_3step_desc": "(1,2)_2 o (1,2)_{2^2} o (4,8)_{2^4}"
+    },
+    {
+      "m": 64,
+      "direct_ag_k": 21,
+      "direct_ag_rate": 0.32812,
+      "direct_ag_desc": "g=21 AG (N_2(21)=21)",
+      "best_2step_k": 16,
+      "best_2step_rate": 0.25,
+      "best_2step_desc": "(2,4)_2 [g=0 P^1] o (8,16)_{2^4} [g=0 over F_{2^4}]",
+      "best_3step_k": 8,
+      "best_3step_rate": 0.125,
+      "best_3step_desc": "(1,2)_2 o (1,2)_{2^2} o (8,16)_{2^4}"
+    },
+    {
+      "m": 125,
+      "direct_ag_k": 33,
+      "direct_ag_rate": 0.264,
+      "direct_ag_desc": "g=39 AG (N_2(39)>=33, manyPoints)",
+      "best_2step_k": 39,
+      "best_2step_rate": 0.312,
+      "best_2step_desc": "(3,5)_2 [g=0 P^1] o (13,25)_{2^5} [g=0 over F_{2^5}]",
+      "best_3step_k": 27,
+      "best_3step_rate": 0.216,
+      "best_3step_desc": "(3,5)_2 o (3,5)_{2^5} o (3,5)_{2^25}"
+    },
+    {
+      "m": 128,
+      "direct_ag_k": 39,
+      "direct_ag_rate": 0.30469,
+      "direct_ag_desc": "g=49 AG (N_2(49)>=39, manyPoints)",
+      "best_2step_k": 32,
+      "best_2step_rate": 0.25,
+      "best_2step_desc": "(2,4)_2 [g=0 P^1] o (16,32)_{2^4} [g=0 over F_{2^4}]",
+      "best_3step_k": 16,
+      "best_3step_rate": 0.125,
+      "best_3step_desc": "(1,2)_2 o (1,2)_{2^2} o (16,32)_{2^4}"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+# Mutation test: cube_cover radius 1 - δ/2 replaced by 1 - δ/2 - δ/8; expected: Lean errors, exit 1
+46c46
+<     ∃ k : Fin 6, dist x (center δ k) ≤ 1 - δ / 2 := by
+---
+>     ∃ k : Fin 6, dist x (center δ k) ≤ 1 - δ / 2 - δ / 8 := by
+$ lake env lean CubeCoverMut.lean
+./CubeCoverMut.lean:85:27: error: Application type mismatch: The argument
+  hr
+has type
+  0 ≤ 1 - δ / 2
+but is expected to have type
+  0 ≤ 1 - δ / 2 - δ / 8
+in the application
+  dist_vec3_le hr
+./CubeCoverMut.lean:86:27: error: Application type mismatch: The argument
+  hr
+has type
+  0 ≤ 1 - δ / 2
+but is expected to have type
+  0 ≤ 1 - δ / 2 - δ / 8
+in the application
+  dist_vec3_le hr
+./CubeCoverMut.lean:87:27: error: Application type mismatch: The argument
+  hr
+has type
+  0 ≤ 1 - δ / 2
+but is expected to have type
+  0 ≤ 1 - δ / 2 - δ / 8
+in the application
+  dist_vec3_le hr
+./CubeCoverMut.lean:88:27: error: Application type mismatch: The argument
+  hr
+has type
+  0 ≤ 1 - δ / 2
+but is expected to have type
+  0 ≤ 1 - δ / 2 - δ / 8
+in the application
+  dist_vec3_le hr
+./CubeCoverMut.lean:89:27: error: Application type mismatch: The argument
+  hr
+has type
+  0 ≤ 1 - δ / 2
+but is expected to have type
+  0 ≤ 1 - δ / 2 - δ / 8
+in the application
+  dist_vec3_le hr
+./CubeCoverMut.lean:90:27: error: Application type mismatch: The argument
+  hr
+has type
+  0 ≤ 1 - δ / 2
+but is expected to have type
+  0 ≤ 1 - δ / 2 - δ / 8
+in the application
+  dist_vec3_le hr
+./CubeCoverMut.lean:183:23: error: Application type mismatch: The argument
+  hr
+has type
+  1 - δ / 2 ≤ r
+but is expected to have type
+  1 - δ / 2 - δ / 8 ≤ r
+in the application
+  LE.le.trans hk hr
+'LassakSix.cube_cover' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'LassakSix.sharpSlab_corner_distances' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LassakSix.sharpPoint_zero_corner_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LassakSix.sharpPoint_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LassakSix.sharpPoint_separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LassakSix.sharpSlab_six_radius_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LassakSix.sharpSlab_cover_radius_iff' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+exit=1 seconds=22

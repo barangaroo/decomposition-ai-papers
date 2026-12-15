@@ -1,0 +1,45 @@
+# date: 2026-12-04T01:31:09Z
+# host: Apple M5 Max, 18 cores; Apple clang version 21.0.0 (clang-2100.4.1.1); Python 3.9.6
+# run in a fresh folder <fresh>/hkz-d5-exact-orthogonality-defect unzipped from the package
+# command: python3 verify_py/verify_hkz.py --beat 625/64 theory/witness_d5_exact.json
+==============================================================================
+WITNESS: D5_exact_champion_328125_32768  |  dim=5  |  VERDICT: PASS (EXACT HKZ VERIFIED)
+==============================================================================
+r  = [1, 4/5, 4/5, 3/5, 8/15]
+mu = {mu[2,1]=-1/2, mu[3,1]=-1/2, mu[3,2]=-1/2, mu[4,1]=-1/2, mu[4,2]=-1/2, mu[4,3]=-1/2, mu[5,1]=-1/2, mu[5,2]=-1/2, mu[5,3]=-1/2, mu[5,4]=-1/3}
+Delta(B) [exact]       = 328125/32768 (= 10.013580322265625)
+Claimed Delta          = 328125/32768 (= 10.013580322265625) [MATCH]
+det(G) == prod(r)      = 128/625 [EXACT CROSS-CHECK OK]
+G diag (||b_i||^2)     = [1, 21/20, 5/4, 5/4, 5/4]
+Delta factors (i>=2)   = [21/16, 25/16, 25/12, 75/32]
+Baseline comparisons:
+  Delta  > Li_Prop3.4_F5(4)     (105/16 (= 6.5625)) | diff = 113085/32768 (~3.4510803222)
+  Delta  > D5_root_gamma5^5     (8 (= 8)) | diff = 65981/32768 (~2.0135803222)
+  Delta  > D5_star_HKZ          (625/64 (= 9.765625)) | diff = 8125/32768 (~0.2479553222)
+  Delta  < Porter2024_upper     (78175/5184 (~15.0800540123)) | diff = -13447475/2654208 (~-5.0664736900)
+Search totals (primary Q_k <= r_k): nodes=87, leaves=39, violations=0, nontrivial_tight_pairs=12
+  Level k=1: r_1=1 | root|x_n|<=1 | max|x|=[2, 2, 1, 1, 1] | nodes=47 | leaves=11 | viol=0 | tight_nontriv_pairs=4 | min_all_ratio=1
+    tight nontrivial: +/-(1, 1, 0, 0, 1), +/-(1, 1, 0, 1, 0), +/-(1, 1, 1, 0, 0), +/-(2, 1, 1, 1, 1)
+    min nontrivial Q_1/r_1 = 1 (= 1) (slack = 0, vec = +/-(-2, -1, -1, -1, -1))
+  Level k=2: r_2=4/5 | root|x_n|<=1 | max|x|=[1, 1, 1, 1] | nodes=24 | leaves=7 | viol=0 | tight_nontriv_pairs=2 | min_all_ratio=1
+    tight nontrivial: +/-(1, 1, 0, 1), +/-(1, 1, 1, 0)
+    min nontrivial Q_2/r_2 = 1 (= 1) (slack = 0, vec = +/-(-1, -1, 0, -1))
+  Level k=3: r_3=4/5 | root|x_n|<=1 | max|x|=[1, 1, 1] | nodes=11 | leaves=13 | viol=0 | tight_nontriv_pairs=5 | min_all_ratio=1
+    tight nontrivial: +/-(0, 0, 1), +/-(0, 1, 0), +/-(1, 0, 1), +/-(1, 1, 0), +/-(1, 1, 1)
+    min nontrivial Q_3/r_3 = 1 (= 1) (slack = 0, vec = +/-(-1, -1, -1))
+  Level k=4: r_4=3/5 | root|x_n|<=1 | max|x|=[1, 1] | nodes=4 | leaves=5 | viol=0 | tight_nontriv_pairs=1 | min_all_ratio=1
+    tight nontrivial: +/-(0, 1)
+    min nontrivial Q_4/r_4 = 1 (= 1) (slack = 0, vec = +/-(0, -1))
+  Level k=5: r_5=8/15 | root|x_n|<=1 | max|x|=[1] | nodes=1 | leaves=3 | viol=0 | tight_nontriv_pairs=0 | min_all_ratio=1
+    min nontrivial Q_5/r_5 = 4 (= 4) (slack = 8/5, vec = +/-(2,))
+
+==============================================================================
+SUMMARY
+==============================================================================
+  D5_exact_champion_328125_32768             dim=5  hkz=True   delta=328125/32768          nodes=87      [PASS]
+==============================================================================
+OVERALL EXIT STATUS: 0 (ALL CHECKS MATCHED)
+real 0.05
+user 0.02
+sys 0.01
+exit code: 0

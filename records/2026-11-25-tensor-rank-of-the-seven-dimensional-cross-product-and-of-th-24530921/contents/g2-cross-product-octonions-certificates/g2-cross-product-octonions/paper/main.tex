@@ -1,0 +1,170 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,amsmath}
+\usepackage[margin=1.0in]{geometry}
+\usepackage{hyperref}
+\usepackage{url}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Oct}{\mathbb{O}}
+
+\title[Rank of the $G_2$ cross product and of split octonions]{Tensor rank of the seven-dimensional cross product and of the split octonions}
+\author{Aditya Reddy Pullagurla}
+\address{Independent Researcher}
+\email{aditya@outlook.com.au}
+\date{\today}
+
+\begin{document}
+
+\begin{abstract}
+Let $\varphi$ be the $G_2$-invariant cross product on $\R^7=\mathrm{Im}\,\Oct$. We show
+$15\le R_\R(\varphi)\le19$ and $13\le R_\C(\varphi)\le17$. The lower bounds come from an
+elementary substitution argument adapted from Jain's lower bound for the octonions; the
+real upper bound is a decomposition certified by a Krawczyk interval argument, and the complex
+one is exact over $\Z[\frac12,\sqrt{-2}]$. We also give a decomposition of the multiplication of
+the split octonions with $21$ terms over $\Z[\frac12]$ (previously $28$), so the complexified
+octonions have complex rank at most $21$; and integer decompositions of the octonions ($29$
+terms), the sedenions ($115$) and the Lie bracket of $\mathfrak{sl}_3$ ($20$).
+\end{abstract}
+
+\maketitle
+
+\section{Results}
+
+For a bilinear map $\beta$ over a field $K$, $R_K(\beta)$ is its tensor rank: the least number
+of products of linear forms needed to compute it. Write $\varphi(u,v)=\mathrm{Im}(uv)$ for the
+cross product on $\R^7$, the imaginary octonions.
+
+\begin{theorem}\label{thm:cross}
+$15\le R_\R(\varphi)\le19$ and $13\le R_\C(\varphi)\le17$.
+\end{theorem}
+
+We found no published bounds for $\varphi$ itself. Since $\varphi$ is a restriction of octonion
+multiplication, Jain's real decomposition of the octonions \cite{Jain} gives $R_\R(\varphi)\le25$;
+over $\C$, a bound of $24$ is implicit in Lemley's construction \cite{Lemley}. Jain's lower
+bound $R_\R(\Oct)\ge18$ does not transfer to $\varphi$, but his method does.
+
+\begin{theorem}\label{thm:split}
+The multiplication of the split octonions $\Oct_s$ has a decomposition with $21$ terms with
+coefficients in $\Z[\frac12]$. Hence $R_K(\Oct_s)\le21$ for every field $K$ of characteristic
+$\ne2$, and $R_\C(\Oct\otimes\C)\le21$.
+\end{theorem}
+
+The previous bound was $28$, with multiplications by powers of $2$ not counted
+\cite{Cariow}. The last statement holds because $\Oct\otimes\C\cong\Oct_s\otimes\C$. We use the
+Zorn vector-matrix model: $\Oct_s$ consists of pairs of scalars $a,b$ and vectors
+$u,v\in K^3$, written $\left(\begin{smallmatrix}a&u\\v&b\end{smallmatrix}\right)$, with
+\[
+\begin{pmatrix}a&u\\v&b\end{pmatrix}\begin{pmatrix}c&w\\z&d\end{pmatrix}
+=\begin{pmatrix}ac+u\cdot z & aw+du+v\times z\\ cv+bz-u\times w & v\cdot w+bd\end{pmatrix},
+\]
+in the basis $(a,b,u_1,u_2,u_3,v_1,v_2,v_3)$.
+
+\begin{proposition}\label{prop:int}
+Over $\Z$ (hence over every field): the octonions have rank at most $29$, the sedenions at most
+$115$, and the Lie algebra $\mathfrak{sl}_3$ (in the Chevalley basis) at most $20$.
+\end{proposition}
+
+These improve only the integer or rational setting. The previous integer bounds are $30$ for
+the octonions (Cariow and Cariowa, as quoted in \cite{Jain}) and $120$ for the sedenions \cite{Cariow2}; over $\R$, Jain's $25$ and the
+doubling bound $4\cdot25=100$ are smaller. For $\mathfrak{sl}_3$, Bari \cite{Bari} gives $20$ with
+coefficients in $\Q(\zeta_6)$; the point here is only that $20$ is reached over $\Z$.
+
+\section{The lower bounds}
+
+\begin{lemma}[substitution]\label{lem:sub}
+If a tensor has slices $S_1,\dots,S_{m+1}$ in one mode with $S_{m+1}\ne0$, then for suitable
+scalars $c_i$ the tensor with slices $S_i+c_iS_{m+1}$, $i\le m$, has rank at most one less.
+\end{lemma}
+
+\begin{lemma}[{\cite{JaJa,Jain}}]\label{lem:pencil}
+If $J\in\R^{2k\times2k}$ and $J^2=-I$, the pencil $(I_{2k},J)$ has real rank at least $3k$.
+\end{lemma}
+
+\begin{proof}
+Write $I=PA$, $J=PB$ with $P=[p_1\cdots p_r]$ and rows of $A,B$ equal to $\alpha_sq_s^T$,
+$\beta_sq_s^T$, and let $D=A+BJ$. Then $PD=I+J^2=0$ and $P$ has rank $2k$, so
+$\mathrm{rank}\,D\le r-2k$. If $w\in\ker D\cap J\ker D$, then for every $s$,
+$\alpha_s\langle q_s,w\rangle+\beta_s\langle q_s,Jw\rangle=0$ and
+$\alpha_s\langle q_s,Jw\rangle-\beta_s\langle q_s,w\rangle=0$, so
+$(\alpha_s^2+\beta_s^2)\langle q_s,w\rangle=0$, hence $\alpha_s\langle q_s,w\rangle=0$ and
+$w=\sum_s\alpha_s\langle q_s,w\rangle p_s=0$. So $\dim\ker D\le k$, $\mathrm{rank}\,D\ge k$, and
+$r\ge3k$.
+\end{proof}
+
+\begin{proof}[Proof of the lower bounds in Theorem~\ref{thm:cross}]
+The slices of $\varphi$ in the first mode are $L_x\colon y\mapsto x\times y$, and $L_x\ne0$ for
+$x\ne0$. Applying Lemma~\ref{lem:sub} five times leaves a pencil $(L_{u'},L_{v'})$ with
+$u',v'$ independent, at a cost of $5$; after a change of basis in this mode we may take $u,v$
+orthonormal. Let $w=u\times v$, $U=\mathrm{span}(u,v,w)$ (an imaginary quaternion subalgebra) and
+$W=U^\perp$, of dimension $4$. Both $L_u,L_v$ preserve $U$ and $W$; on $W$, by the alternative
+law and its polarization, $L_u^2=L_v^2=-I$ and $L_uL_v+L_vL_u=0$. Multiplying the $W$-rows by
+$-L_u|_W$, the pencil becomes block diagonal with blocks
+\[
+\left(\begin{smallmatrix}0&0&0\\0&0&-1\\0&1&0\end{smallmatrix},\
+\begin{smallmatrix}0&0&1\\0&0&0\\-1&0&0\end{smallmatrix}\right)\quad\text{on }U,\qquad
+(I_4,\,J)\quad\text{on }W,\qquad J=-L_uL_v|_W,\ J^2=-I_4 .
+\]
+In the $U$-block, the rows of $u$ and $v$ and the columns of $u$ and $v$ are nonzero and
+supported in the $w$-column (resp.\ $w$-row); removing them one at a time by
+Lemma~\ref{lem:sub} costs $4$ and does not change the $W$-block. Restricting to $W$ and applying
+Lemma~\ref{lem:pencil} with $k=2$ gives a further $6$. In total
+$R_\R(\varphi)\ge5+4+6=15$.
+
+Over $\C$ the same steps apply, with the trivial bound $R_\C(I_4,J)\ge4$ in place of
+Lemma~\ref{lem:pencil}, giving $R_\C(\varphi)\ge13$. The same argument for the cross product on
+$\R^3$ gives $5$, which is its rank.
+\end{proof}
+
+\section{The upper bounds}
+
+The decompositions for Theorems~\ref{thm:split} and Proposition~\ref{prop:int} and the complex
+decomposition of $\varphi$ are exact: the accompanying checker rebuilds each multiplication
+tensor from its definition (octonions from the Fano plane and, independently, by
+Cayley--Dickson doubling; sedenions by Cayley--Dickson doubling; split octonions in the Zorn
+model above; $\varphi$ as $\mathrm{Im}(uv)$; $\mathfrak{sl}_3$ in the Chevalley basis) and expands
+the sum of rank-one terms in exact rational arithmetic, or in $\Q(\sqrt{-2})$ for $\varphi$ over
+$\C$. The denominators are powers of $2$ ($1,2,4$ for $\Oct_s$; $1,2,4,8$ for $\varphi$ over
+$\C$) and the integer decompositions have entries of absolute value at most $2$.
+
+For the real bound $R_\R(\varphi)\le19$ we have a numerical decomposition $x_0$ (coordinates
+dyadic rationals with denominator $2^{44}$, residual $3.6\cdot10^{-13}$). Fixing $56$ of the
+$399$ coordinates at their values in $x_0$ leaves a square system of $343$ equations. With an
+approximate inverse $Y$ of its Jacobian (rounded to dyadic rationals), all quantities in the
+Krawczyk test are bounded in exact integer arithmetic: $\|YF(x_0)\|_\infty\le1.03\cdot10^{-13}$,
+$\|I-YJ(x_0)\|_\infty\le4.6\cdot10^{-10}$, and the Krawczyk condition holds for the box of
+radius $r=10^{-8}$ (and $10^{-9}$, $10^{-10}$). Hence an exact real decomposition with $19$ terms
+exists within $10^{-8}$ of $x_0$. We have not found one in closed form.
+
+\begin{remark}
+Cariow et al.\ also give a $26$-term algorithm for ``hyperbolic octonions'' \cite{Cariow3}; the
+multiplication table printed there is not alternative, so it is a different algebra from
+$\Oct_s$ and does not bear on Theorem~\ref{thm:split}.
+\end{remark}
+
+\subsection*{Use of AI}
+The decompositions were found by computer search, and the search and verification code were
+written, with substantial help from AI assistants. The author directed the work, checked the
+arguments, and takes full responsibility for the paper.
+
+\begin{thebibliography}{9}
+\bibitem{Bari} K.~Bari, \emph{On the structure tensor of $\mathfrak{sl}_n$}, arXiv:2105.08171.
+\bibitem{Cariow3} A.~Cariow, G.~Cariowa, J.~Knapi\'nski, \emph{Derivation of a low multiplicative complexity algorithm for multiplying hyperbolic octonions}, arXiv:1502.06250.
+\bibitem{Cariow} A.~Cariow, G.~Cariowa, J.~Kubsik, \emph{An algorithm for multiplication of split-octonions}, arXiv:1503.01058.
+\bibitem{Cariow2} A.~Cariow, G.~Cariowa, \emph{Rationalized algorithm for computing the product
+of two sedenions}, Central European J. Computer Science \textbf{2} (2012).
+\bibitem{Jain} H.~Jain, \emph{Bounds on the real tensor rank of octonion multiplication}, arXiv:2608.16649 (2026).
+\bibitem{JaJa} J.~Ja'Ja', \emph{Optimal evaluation of pairs of bilinear forms}, SIAM J. Comput.
+\textbf{8} (1979), 443--462.
+\bibitem{Lemley} H.~Lemley, \emph{Quasilinear multiplication in the Cayley--Dickson tower}, arXiv:2609.11588 (2026).
+\end{thebibliography}
+
+\end{document}

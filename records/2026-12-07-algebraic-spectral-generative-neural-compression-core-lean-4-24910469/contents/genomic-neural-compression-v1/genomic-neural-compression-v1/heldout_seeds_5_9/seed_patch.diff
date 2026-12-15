@@ -1,0 +1,65 @@
+--- a/harness/run_matched_controls.py
++++ b/harness/run_matched_controls.py
+@@ -76,7 +76,7 @@
+ 
+ HARNESS_DIR = Path(__file__).resolve().parent
+ T_CRIT_DF4 = 2.7764451051977987  # exact two-sided 95% Student-t critical value for df=4 (n=5)
+-SEEDS: tuple[int, ...] = (0, 1, 2, 3, 4)
++SEEDS: tuple[int, ...] = (5, 6, 7, 8, 9)
+ 
+ 
+ def _attach_meta(
+@@ -561,7 +561,7 @@
+     agg = aggregate_5seed(records)
+ 
+     for row in agg:
+-        assert row["seeds"] == [0, 1, 2, 3, 4], f"Seed mismatch: {row['task']} {row['method']} -> {row['seeds']}"
++        assert row["seeds"] == [5, 6, 7, 8, 9], f"Seed mismatch: {row['task']} {row['method']} -> {row['seeds']}"
+         assert row["all_passed"] and row["all_cross_process_deterministic"], f"Audit failed: {row}"
+         assert row["max_fwd_err"] <= 1e-6, f"Forward parity error too large: {row['max_fwd_err']}"
+ 
+@@ -569,7 +569,7 @@
+         "status": "PASS",
+         "suite": "gate_g4_matched_compute_and_arch_controls",
+         "device": str(device),
+-        "seeds": [0, 1, 2, 3, 4],
++        "seeds": [5, 6, 7, 8, 9],
+         "immutable_earlier_baselines": [
+             "harness/baseline_pareto_full.json",
+             "harness/baseline_5seed_and_fno.json",
+--- a/harness/run_5seed_and_fno.py
++++ b/harness/run_5seed_and_fno.py
+@@ -455,14 +455,11 @@
+     # 1. Load existing seeds [0,1,2] for targeted envelope models from IMMUTABLE baseline_pareto_full.json
+     base_path = HARNESS_DIR / "baseline_pareto_full.json"
+     base_data = json.loads(base_path.read_text(encoding="utf-8"))
+-    carried_records = [
+-        r for r in base_data["full_records"]
+-        if r["method"] in ENVELOPE_TARGETS.get(r["task"], set())
+-    ]
++    carried_records = []  # held-out run: seeds 5-9 only
+ 
+     # 2. Run new FNO-1D 5-seed sweep + extra seeds [3,4] for envelope models
+-    fno_records = run_fno1d_5seed(device, seeds=(0, 1, 2, 3, 4))
+-    extra_records = run_envelope_extra_seeds(device, extra_seeds=(3, 4))
++    fno_records = run_fno1d_5seed(device, seeds=(5, 6, 7, 8, 9))
++    extra_records = run_envelope_extra_seeds(device, extra_seeds=(5, 6, 7, 8, 9))
+ 
+     sync_device(device)
+     wall_sec = time.perf_counter() - t0
+@@ -475,13 +472,13 @@
+ 
+     # Assert every single promoted envelope point AND FNO config has exactly 5 seeds [0,1,2,3,4]!
+     for row in agg_fno + agg_env:
+-        assert row["seeds"] == [0, 1, 2, 3, 4], f"Seed mismatch for {row['task']} {row['method']}: {row['seeds']}"
++        assert row["seeds"] == [5, 6, 7, 8, 9], f"Seed mismatch for {row['task']} {row['method']}: {row['seeds']}"
+         assert row["all_passed"] and row["all_cross_process_deterministic"], f"Audit failed for {row}"
+ 
+     payload = {
+         "status": "PASS",
+         "device": str(device),
+-        "seeds": [0, 1, 2, 3, 4],
++        "seeds": [5, 6, 7, 8, 9],
+         "source_base_immutable": "harness/baseline_pareto_full.json",
+         "n_new_models_run": len(fno_records) + len(extra_records),
+         "n_carried_models": len(carried_records),

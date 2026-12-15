@@ -1,0 +1,31 @@
+<archive>/.venv/lib/python3.12/site-packages/scipy/stats/_axis_nan_policy.py:601: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  res = hypotest_fun_out(*samples, **kwds)
+Running Round 2 Hybrid 1 (H4 + Nyquist-pi 5-seed factorial) on device=mps
+  Dense_tf64_StdRoPE_s1100         | dense_75k           | L16=95.39±0.74% L32=69.18±10.36% L64=23.63±5.14% L128= 5.47±1.00% L256= 2.70±0.70% | QK_pi= 5.3%
+  Dense_tf64_NyquistPi_s1100       | dense_75k           | L16=100.00±0.00% L32=91.05±1.60% L64=29.22±4.17% L128= 8.67±1.48% L256= 3.44±0.92% | QK_pi=18.8%
+  H4_Q4_ord1_StdRoPE_s1100         | cod=4418b tot=24510b | L16=79.84±25.64% L32=65.08±28.79% L64=50.90±23.93% L128=30.55±17.02% L256=12.46±8.05% | QK_pi=22.5%
+  H4_Q4_ord1_NyquistPi_s1100       | cod=4395b tot=24445b | L16=48.63±45.22% L32=42.58±45.73% L64=37.03±42.87% L128=29.96±34.18% L256=21.41±24.35% | QK_pi=47.0%
+  H4_Q4_ord2_StdRoPE_s1100         | cod=5736b tot=25773b | L16=68.75±36.14% L32=53.95±34.37% L64=39.38±29.67% L128=24.88±19.33% L256=11.88±7.56% | QK_pi=33.2%
+  H4_Q4_ord2_NyquistPi_s1100       | cod=6362b tot=26701b | L16=31.84±37.57% L32=25.74±37.36% L64=20.55±32.95% L128=14.53±24.53% L256= 9.18±14.43% | QK_pi=71.8%
+  Dense_tf64_StdRoPE_s2500         | dense_75k           | L16=95.74±0.47% L32=70.27±6.50% L64=18.59±7.12% L128= 5.04±1.58% L256= 2.42±0.74% | QK_pi= 5.3%
+  Dense_tf64_NyquistPi_s2500       | dense_75k           | L16=100.00±0.00% L32=86.99±4.65% L64=30.47±8.45% L128= 7.66±1.84% L256= 4.10±1.06% | QK_pi=18.8%
+  H4_Q4_ord1_StdRoPE_s2500         | cod=4502b tot=24608b | L16=91.99±2.08% L32=79.57±2.44% L64=60.51±3.65% L128=37.30±7.78% L256=13.32±7.36% | QK_pi=18.0%
+  H4_Q4_ord1_NyquistPi_s2500       | cod=4414b tot=24397b | L16=64.96±45.49% L32=58.40±45.34% L64=49.69±39.48% L128=40.39±33.25% L256=26.99±21.78% | QK_pi=39.7%
+  H4_Q4_ord2_StdRoPE_s2500         | cod=6102b tot=26320b | L16=77.15±35.21% L32=63.63±31.97% L64=49.96±24.92% L128=33.67±18.36% L256=15.35±7.66% | QK_pi=14.3%
+  H4_Q4_ord2_NyquistPi_s2500       | cod=6216b tot=26381b | L16=32.38±37.48% L32=26.60±37.44% L64=20.39±33.04% L128=15.90±26.82% L256=11.29±16.96% | QK_pi=70.8%
+  H4_Q4_ord2_NoB6_StdRoPE_s2500    | cod=5531b tot=25670b | L16=87.66±3.25% L32=70.82±5.47% L64=50.23±5.35% L128=31.99±3.77% L256=13.52±2.40% | QK_pi=30.6%
+  H4_Q4_ord2_NoB6_NyquistPi_s2500  | cod=5621b tot=25818b | L16=64.65±44.05% L32=55.20±43.96% L64=44.10±34.91% L128=33.75±27.02% L256=18.59±16.15% | QK_pi=53.8%
+
+=== KEY STATISTICAL COMPARISONS (n=5, ddof=1) ===
+  Dense_Nyq_vs_Std_s1100          : dL16= +4.61pp dL64= +5.59pp (pW=9.76e-02) dL128= +3.20pp (pW=5.06e-03) dL256= +0.74pp (pW=1.92e-01)
+  H4_ord1_Nyq_vs_Std_s1100        : dL16=-31.21pp dL64=-13.87pp (pW=5.50e-01) dL128= -0.59pp (pW=9.74e-01) dL256= +8.95pp (pW=4.72e-01)
+  H4_ord2_Nyq_vs_Std_s1100        : dL16=-36.91pp dL64=-18.83pp (pW=3.70e-01) dL128=-10.35pp (pW=4.81e-01) dL256= -2.70pp (pW=7.24e-01)
+  Dense_Nyq_vs_Std_s2500          : dL16= +4.26pp dL64=+11.88pp (pW=4.38e-02) dL128= +2.62pp (pW=4.29e-02) dL256= +1.68pp (pW=2.23e-02)
+  H4_ord1_Nyq_vs_Std_s2500        : dL16=-27.03pp dL64=-10.82pp (pW=5.74e-01) dL128= +3.09pp (pW=8.49e-01) dL256=+13.67pp (pW=2.42e-01)
+  H4_ord2_Nyq_vs_Std_s2500        : dL16=-44.77pp dL64=-29.57pp (pW=1.52e-01) dL128=-17.77pp (pW=2.61e-01) dL256= -4.06pp (pW=6.44e-01)
+  H4_ord2_Nyq_vs_DenseStd_s2500   : dL16=-63.36pp dL64= +1.80pp (pW=9.11e-01) dL128=+10.86pp (pW=4.17e-01) dL256= +8.87pp (pW=3.07e-01)
+  H4_ord2_Nyq_vs_DenseNyq_s2500   : dL16=-67.62pp dL64=-10.08pp (pW=5.41e-01) dL128= +8.24pp (pW=5.30e-01) dL256= +7.19pp (pW=3.97e-01)
+  B6_kappa1_vs_NoB6_Std_s2500     : dL16=-10.51pp dL64= -0.27pp (pW=9.82e-01) dL128= +1.68pp (pW=8.50e-01) dL256= +1.84pp (pW=6.32e-01)
+  B6_kappa1_vs_NoB6_Nyq_s2500     : dL16=-32.27pp dL64=-23.71pp (pW=3.02e-01) dL128=-17.85pp (pW=3.25e-01) dL256= -7.30pp (pW=5.05e-01)
+
+Saved <archive-copy>/phase2/stream4_recursive_topo/round2_cross_pollination/hybrid1_h4_nyquist_results.json in 1291.2 s.

@@ -1,0 +1,30 @@
+OAI.Saxl.cyclic_saxl_conjecture : OAI.Saxl.CyclicSaxlConjecture
+OAI.Saxl.saxl_conjecture : OAI.Saxl.SaxlConjecture
+OAI.Saxl.saxl_contains_every_irreducible : ∀ (m : ℕ),
+  1 ≤ m →
+    ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℂ V] [Module.Finite ℂ V]
+      (ρ : Representation ℂ (Equiv.Perm (Fin (OAI.Saxl.staircase m).card)) V) [ρ.IsIrreducible],
+      ∃ F, Function.Injective ⇑F
+OAI.Saxl.saxl_kronecker_pos : ∀ (m : ℕ),
+  1 ≤ m →
+    ∀ (μ : YoungDiagram) (hμ : μ.card = m * (m + 1) / 2),
+      0 <
+        OAI.Saxl.kronecker (OAI.Saxl.canonicalTableau (OAI.Saxl.staircase m) ⋯)
+          (OAI.Saxl.canonicalTableau (OAI.Saxl.staircase m) ⋯) (OAI.Saxl.canonicalTableau μ hμ)
+OAI.Saxl.full_cyclic_support : ∀ (m : ℕ),
+  1 ≤ m → ∀ (μ : YoungDiagram) (t : OAI.Saxl.Tableau (OAI.Saxl.staircase m).card μ), ∃ F, F ≠ 0
+@OAI.Saxl.specht_irreducible : ∀ {n : ℕ} {μ : YoungDiagram} (t : OAI.Saxl.Tableau n μ),
+  (OAI.Saxl.spechtRep t).IsIrreducible
+@OAI.Saxl.irreducible_equiv_specht : ∀ {n : ℕ} {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℂ V]
+  [Module.Finite ℂ V] (ρ : Representation ℂ (Equiv.Perm (Fin n)) V) [ρ.IsIrreducible],
+  ∃ p, Nonempty (ρ.Equiv (OAI.Saxl.spechtRep (OAI.Saxl.partitionTableau p)))
+@OAI.Saxl.specht_sign_transpose : ∀ {n : ℕ} {μ : YoungDiagram} (t : OAI.Saxl.Tableau n μ),
+  Nonempty ((OAI.Saxl.spechtRep t).Equiv (OAI.Saxl.signTwist (OAI.Saxl.spechtRep (OAI.Saxl.transposeTableau t))))
+'OAI.Saxl.cyclic_saxl_conjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.Saxl.saxl_conjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.Saxl.saxl_contains_every_irreducible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.Saxl.saxl_kronecker_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.Saxl.full_cyclic_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.Saxl.specht_irreducible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.Saxl.irreducible_equiv_specht' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.Saxl.specht_sign_transpose' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,270 @@
+================================================================================
+CLEAN-ROOM INDEPENDENT VERIFICATION LOG FOR D_5 = 328125/32768
+Date: 2026-12-04 | Platform: arm64-apple-darwin27.2.0 | Python 3.9.6 | Apple clang 21.0.0
+Clean-Room Boundary: ZERO reads of prove_d5_exact.cpp or certify_wide_local_box.py
+================================================================================
+
+### 1. VERIFIER & INPUT SHA-256 DIGESTS
+bb54fa25452ab2fa0f74fe9ce00065d6146c0d58381feb1261e1ad512c0ba216  exact_d5_verify/verify_rules_and_local_py.py
+1a190e6043fbdfdbcbdde9740e52f09fcf59e4c14f0979f5d8b9f70bb242e0ab  exact_d5_verify/verify_cert_cleanroom.cpp
+e9d459d853fcc1f49be7f41936c56920edbcc35c43d4624c9235ea85e9c7d580  exact_d5_cpp/cert_d5_exact/manifest.txt
+d6ff1560818236ff3707d027725150f2dd631c55cca29d71baa5e2a726ea26ec  exact_d5_cpp/cert_d5_exact/root_tree.bin
+053207c4933fa8667e65a8581f407c2e7ac087ad0f11281e8b7c225932a4f412  exact_d5_cpp/cert_d5_exact/shard_00000..00151.bin (concatenated)
+9eea070d23cce67c5ad999074ca97956cca182a2fbed346a1a468f039bf332f8  exact_d5_theory/certified_boxes.json
+36c2ea68d8af4bfc05ca59c731b52c7a9689cee70dad3a174920fa38e56dcc23  theory/witness_d5_exact.json
+
+### 2. PURE-PYTHON EXACT FRACTION VERIFIER (verify_rules_and_local_py.py)
+Command: python3 exact_d5_verify/verify_rules_and_local_py.py
+Exit code: 0
+[PASS] AST zero-float self-audit on verify_rules_and_local_py.py
+[PASS] Witness & all 8 unimodular copies verified exact HKZ with Delta = 328125/32768
+[PASS] Stage 0 analytic tails: T1=9381/1024 (9.161132), T2=63547/6912 (9.193721), T3=4225/576 (7.335069) < 328125/32768 (10.013580)
+[PASS] Symbolic identities (4x 4D 12-var + 8x 5D 16-var, all multilinear) & 32 sign-corner uniqueness
+[PASS] B9_abs (Theorem 4): GateA>=0.241056, GateB>=0.031604, GateC_gap=0.016910, GateD_gap=0.054462, 2D_complement=51 boxes (depth 13)
+[PASS] B13_WideD (Theorem 3): GateA>=0.219697, GateB>=0.033586, GateC_gap=0.012112, GateD_gap=0.049139
+[PASS] B13_WideC (Theorem 3): GateA>=0.230445, GateB>=0.032840, GateC_gap=0.020770, GateD_gap=0.033124
+[PASS] B13_Isotropic_1_20 (Theorem 3): GateA>=0.209458, GateB>=0.057670, GateC_gap=0.040569, GateD_gap=0.173349
+[PASS] Algebraic identities verified for PR, M3_lb/h, Gate C cancellation, and opcode 0x14 unit test
+[PASS] Opcode 0x17 (lag): exact H_eta(p*)=0 and KKT stationarity verified on all 8 copies
+[PASS] Cert structural audit: 4,776,505 encoded nodes (4,776,353 merged tree nodes + 152 SHARD_REF, 2,383,620 leaves, 15,586,392 binary bytes)
+       manifest.txt  SHA256: e9d459d853fcc1f49be7f41936c56920edbcc35c43d4624c9235ea85e9c7d580
+       root_tree.bin SHA256: d6ff1560818236ff3707d027725150f2dd631c55cca29d71baa5e2a726ea26ec
+       152 shards    SHA256: 053207c4933fa8667e65a8581f407c2e7ac087ad0f11281e8b7c225932a4f412
+[PASS] Pure-Fraction stratified replay: 4,731 leaves verified (root=168, 100% of loc9=80, 100% of loc13=787)
+       loc9 by copy4: {0: 24, 1: 18, 2: 18, 3: 20}
+       loc13 by bi (0=WideD, 1=WideC, 2=Iso1/20): {0: 373, 1: 0, 2: 414}
+       sampled verified by opcode: 0x10:707/350393, 0x11:346/20219, 0x12:1128/1018012, 0x13:216/137285, 0x14:0/0, 0x15:524/412415, 0x16:510/393798, 0x17:265/50631, 0x18:80/80, 0x19:787/787
+
+--- Running 6 Negative Tamper Tests (all must FAIL) ---
+[TAMPER 1 REJECTED] Perturbed target 328125/32768 - 1/1000000 rejected by loc9 target gate
+[TAMPER 2 REJECTED] Expanded local box 1/16 rejected: [TAMPER_Iso_1_16] Gate B FAIL on (-1,-1,-1) g32 = -6153612907/657370183680
+[TAMPER 3 REJECTED] Perturbed lam0 (+1/1000) left 2 nonzero polynomial terms
+[TAMPER 4 REJECTED] Perturbed 0x17 Lagrangian weights rejected: Nonzero interior partial dH_0/dx_0 = 3125/393216
+[TAMPER 5 REJECTED] Flipped byte in shard_00001.bin rejected: Bad leaf
+[TAMPER 6 REJECTED] Invalid 0x13 leaves (z5=0 and bogus vector) both rejected
+
+=== ALL PURE-PYTHON EXACT FRACTION CHECKS PASSED (13360 ms) ===
+
+### 3. ZERO-FLOAT AUDIT ON C++20 VERIFIER (verify_cert_cleanroom.cpp)
+Command: grep -nE "\b(float|double|cmath|cfenv|cfloat|ctgmath|sqrtf|sqrtl|std::sqrt|log|exp|pow)\b" exact_d5_verify/verify_cert_cleanroom.cpp
+Output : ZERO_FLOAT_GREP_AUDIT: 0 HITS (PASS)
+Literal regex audit (code stripped of comments/strings): ZERO_FLOAT_LITERAL_AUDIT: 0 HITS (PASS)
+
+### 4. C++20 FULL CERTIFICATE REPLAY (-O3 -Wall -Wextra -Werror)
+Command: c++ -std=c++20 -O3 -Wall -Wextra -Werror -pthread exact_d5_verify/verify_cert_cleanroom.cpp -o /tmp/verify_cert_cleanroom_O3 && /tmp/verify_cert_cleanroom_O3 exact_d5_cpp/cert_d5_exact
+Exit code: 0
+=== CLEAN-ROOM ZERO-FLOAT C++20 FULL CERTIFICATE REPLAY: PASS ===
+Cert dir       : 02_DISCOVERIES/campaigns/hkz-d5-orthogonality-defect/exact_d5_cpp/cert_d5_exact
+Target         : 328125/32768  (LOCAL_AMP=1, Q=3932160, verifier dyadic scale=2^44 + exact I128/U256)
+manifest.txt   : SHA256=e9d459d853fcc1f49be7f41936c56920edbcc35c43d4624c9235ea85e9c7d580 (22222 B)
+root_tree.bin  : SHA256=d6ff1560818236ff3707d027725150f2dd631c55cca29d71baa5e2a726ea26ec (1560 B)
+152 shards     : SHA256=053207c4933fa8667e65a8581f407c2e7ac087ad0f11281e8b7c225932a4f412 (15584832 B)
+Encoded nodes  : 4776505 (merged tree nodes=4776353, SHARD_REF=152)
+Total leaves   : 2383620 (invariant 8+splits=2383620)
+Internal ops   : 0x01(SPLIT_9D)=42351  0x02(LIFT)=9121  0x03(SPLIT_13D)=2341261  0x04(SHARD_REF)=152
+Leaf opcodes   :
+  0x10 infeas4 : 350393
+  0x11 psi9+   : 20219
+  0x12 psi13   : 1018012
+  0x13 mono    : 137285
+  0x14 vecU    : 0
+  0x15 conv    : 412415
+  0x16 PR      : 393798
+  0x17 lag     : 50631
+  0x18 loc9    : 80  (copy4: 24,18,18,20)
+  0x19 loc13   : 787  (WideD=373, WideC=0, Iso1/20=414)
+KZ-infeas shortcuts in Psi: 0
+Threads / Time : 18 threads, 19439 ms
+
+### 5. C++20 FULL CERTIFICATE REPLAY (-O1 -g -fsanitize=address,undefined -Wall -Wextra -Werror)
+Command: c++ -std=c++20 -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer -Wall -Wextra -Werror -pthread exact_d5_verify/verify_cert_cleanroom.cpp -o /tmp/verify_cert_cleanroom_asan && /tmp/verify_cert_cleanroom_asan exact_d5_cpp/cert_d5_exact
+Exit code: 0 (ZERO ASan errors, ZERO UBSan errors)
+=== CLEAN-ROOM ZERO-FLOAT C++20 FULL CERTIFICATE REPLAY: PASS ===
+Cert dir       : 02_DISCOVERIES/campaigns/hkz-d5-orthogonality-defect/exact_d5_cpp/cert_d5_exact
+Target         : 328125/32768  (LOCAL_AMP=1, Q=3932160, verifier dyadic scale=2^44 + exact I128/U256)
+manifest.txt   : SHA256=e9d459d853fcc1f49be7f41936c56920edbcc35c43d4624c9235ea85e9c7d580 (22222 B)
+root_tree.bin  : SHA256=d6ff1560818236ff3707d027725150f2dd631c55cca29d71baa5e2a726ea26ec (1560 B)
+152 shards     : SHA256=053207c4933fa8667e65a8581f407c2e7ac087ad0f11281e8b7c225932a4f412 (15584832 B)
+Encoded nodes  : 4776505 (merged tree nodes=4776353, SHARD_REF=152)
+Total leaves   : 2383620 (invariant 8+splits=2383620)
+Internal ops   : 0x01(SPLIT_9D)=42351  0x02(LIFT)=9121  0x03(SPLIT_13D)=2341261  0x04(SHARD_REF)=152
+Leaf opcodes   :
+  0x10 infeas4 : 350393
+  0x11 psi9+   : 20219
+  0x12 psi13   : 1018012
+  0x13 mono    : 137285
+  0x14 vecU    : 0
+  0x15 conv    : 412415
+  0x16 PR      : 393798
+  0x17 lag     : 50631
+  0x18 loc9    : 80  (copy4: 24,18,18,20)
+  0x19 loc13   : 787  (WideD=373, WideC=0, Iso1/20=414)
+KZ-infeas shortcuts in Psi: 0
+Threads / Time : 18 threads, 39479 ms
+
+### 6. C++20 NEGATIVE TAMPER SUITE (8/8 REJECTED WITH NON-ZERO EXIT)
+[PASS-REJECTED] T1_single_bitflip_shard_00001 (exit=1): [FAIL] shard_1: LEAF_LAGRANGIAN_13D (0x17) failed for eta=2 (byte 2923)
+[PASS-REJECTED] T2_perturbed_target_manifest (exit=1): [FAIL] shard_0: LEAF_LOCAL_B9_ABS (0x18) failed for copy4=0 (byte 47224)
+[PASS-REJECTED] T3_replaced_leaf_w0_shard_00012 (exit=1): [FAIL] shard_12: LEAF_INFEAS_4D (0x10) failed for w=0 (byte 4)
+[PASS-REJECTED] T4_replaced_psi9_with_bogus_loc9 (exit=1): [FAIL] shard_12: LEAF_LOCAL_B9_ABS (0x18) failed for copy4=0 (byte 6)
+[PASS-REJECTED] T5_truncated_shard_00002 (exit=1): [FAIL] shard_2: Unexpected EOF reading u8 (byte 47309)
+[PASS-REJECTED] T6_trailing_byte_shard_00012 (exit=1): [FAIL] shard_12: Trailing unconsumed bytes: consumed 5 of 6 (byte 5)
+[PASS-REJECTED] T7_disabled_local_amp_manifest (exit=1): [FAIL] shard_0: LEAF_LOCAL_B9_ABS (0x18) failed for copy4=0 (byte 47224)
+=== ALL 7/7 C++ NEGATIVE TAMPER TESTS REJECTED WITH NON-ZERO EXIT ===
+[PASS-REJECTED] T8_forged_manifest_shard0_box (exit=1): [FAIL] Shard 0 derived box disagrees with manifest on coord 0
+
+### 7. COMPLETE PER-FILE SHA-256 DIGESTS FOR cert_d5_exact/ (154 FILES)
+e9d459d853fcc1f49be7f41936c56920edbcc35c43d4624c9235ea85e9c7d580  manifest.txt
+d6ff1560818236ff3707d027725150f2dd631c55cca29d71baa5e2a726ea26ec  root_tree.bin
+1281d00a3a65a65ac6f505dcb32c666dd2f74c384cdef6fcb947757c7b176726  shard_00000.bin
+5c1729deb1aaf76f63665d1a78639952b4d161bb917951a12ff97aac7fea86bf  shard_00001.bin
+46fc9457db4ec38d0694191c72aa60e0eb8f276a418415a6f3b75acad7665f74  shard_00002.bin
+fea2796ddd537d970fb2f0fe06420e4e4b1e0e5376645a911ae87a3d65ce6c97  shard_00003.bin
+7289b00de46c4a34c892558e637ae0668c683b6cb65811434e393506d8b0021d  shard_00004.bin
+548ab5b995af237d17fb0ccf4169f789f118b2f8d74442e630298d196f758959  shard_00005.bin
+344895d45850c817ffb5a7871e5fa5f95809166ffde4d3bd4e811f9bf90a1757  shard_00006.bin
+1ec46d9e85ff029d3114d71f16999edcd7e448772f6a8e295bf2941859f928d6  shard_00007.bin
+70cec65f281557abc2ab90b59b1f8e652d43bc1880fe8d35e9850771770096ec  shard_00008.bin
+afba8767371e778ce37fa6c503e72e152fd18e6738117d0eb0b80fb3f53daa2c  shard_00009.bin
+3a8aa983076b3a397725706b57471783eb2d82d50a2e29bf0f6fe9ea423ccd38  shard_00010.bin
+15e0d4e0b2f52d33e56f458c8d1fe01d94e00585cf009aba7e0c004671ca3f94  shard_00011.bin
+42981c367bd9663cefbdd74aafd5e80193b8d145b60c58b41092e3b3fe8600b6  shard_00012.bin
+15e0d4e0b2f52d33e56f458c8d1fe01d94e00585cf009aba7e0c004671ca3f94  shard_00013.bin
+15e0d4e0b2f52d33e56f458c8d1fe01d94e00585cf009aba7e0c004671ca3f94  shard_00014.bin
+15e0d4e0b2f52d33e56f458c8d1fe01d94e00585cf009aba7e0c004671ca3f94  shard_00015.bin
+42981c367bd9663cefbdd74aafd5e80193b8d145b60c58b41092e3b3fe8600b6  shard_00016.bin
+42981c367bd9663cefbdd74aafd5e80193b8d145b60c58b41092e3b3fe8600b6  shard_00017.bin
+42981c367bd9663cefbdd74aafd5e80193b8d145b60c58b41092e3b3fe8600b6  shard_00018.bin
+84ed7d6575e6af7a1f5be222361e21be6f5764c1b4c5385c9375e3de6b4dcb3a  shard_00019.bin
+1429a03ed446305fcaf75d14512210b0b91070a55029cd085c0bd8f572bad6b5  shard_00020.bin
+a30f13b2642d521ec6837337f74072b21cfb3c46462f5599f85d8b384a467023  shard_00021.bin
+d80b9cd067a9ad6f3d2a5f47a000da3a985bd2c55070be8e8d4e9c07e0059cba  shard_00022.bin
+c81a801fcb900ba9c5f63eb92182a2b4608ea45247c57c9c9562777de54a6196  shard_00023.bin
+8651f371b18ccd03cda42bbf0398cdcfb2a0e77d284070b0427fb3bd4de2cc10  shard_00024.bin
+a83f4c3eb04390a9f581e94d83b1482477474fbcb60afec55e45c86262406b95  shard_00025.bin
+678fedff89598c6371f6cd26e10a510ed7f669b61e35d8a87e29e34f620e6d25  shard_00026.bin
+b3cf42a51017d8c4f38d5f450140f017ff2249a9bcd469442d17b29d3aefe982  shard_00027.bin
+20d5aacb65e1e0af533caf9c90955d8732b962182643fcdc9cc734242f5d2de7  shard_00028.bin
+41e4b9e66698a284be32270d8b9ffbacb245d103b61f89b59ffa32b5d2113225  shard_00029.bin
+15e0d4e0b2f52d33e56f458c8d1fe01d94e00585cf009aba7e0c004671ca3f94  shard_00030.bin
+42981c367bd9663cefbdd74aafd5e80193b8d145b60c58b41092e3b3fe8600b6  shard_00031.bin
+15e0d4e0b2f52d33e56f458c8d1fe01d94e00585cf009aba7e0c004671ca3f94  shard_00032.bin
+15e0d4e0b2f52d33e56f458c8d1fe01d94e00585cf009aba7e0c004671ca3f94  shard_00033.bin
+15e0d4e0b2f52d33e56f458c8d1fe01d94e00585cf009aba7e0c004671ca3f94  shard_00034.bin
+42981c367bd9663cefbdd74aafd5e80193b8d145b60c58b41092e3b3fe8600b6  shard_00035.bin
+42981c367bd9663cefbdd74aafd5e80193b8d145b60c58b41092e3b3fe8600b6  shard_00036.bin
+42981c367bd9663cefbdd74aafd5e80193b8d145b60c58b41092e3b3fe8600b6  shard_00037.bin
+754da01628869a08b8be5f48535b4fd1fa0475c6cad434baa168cd9baf47e106  shard_00038.bin
+0f0b4f165a1539b6bec5d25eea692cefe54f90829d006276cc33e22827dfc096  shard_00039.bin
+4aa4570d11cfa92b5cae50097cb88a6e599fcf551a073884f59d56cc042df7fa  shard_00040.bin
+52268b38abb85f4974087499912aa9dec2dd7c7e3965b978a05f3d2898340e4c  shard_00041.bin
+c4ad70834a9ebe03bd845b9a13b37e7612314a240fe31397f1bf4e1146de7ef8  shard_00042.bin
+0c9218e7867676db0f15d77a68209af03bc9cbb3f3d8875d57db7b70e3b1a10c  shard_00043.bin
+83843b1d689ea71f5632a5eac93844a9ab2ee782f05ef9281484189d2b95eb67  shard_00044.bin
+e10fecb65cb4943e690ce710bc526283890913a29a009621cfbba2abef306372  shard_00045.bin
+2ca61303cf3f76b2ec71d7c8701ed1c246dae7fa7d598a691b12c88295fe0ac0  shard_00046.bin
+85ebd0a4bc0258969ae2f4b1d153ce5c7138eb8f52348dbf858abfa42ec65c87  shard_00047.bin
+571012ff49ab582606169984c2279f0df31f9f9e7e3d8e3211a43c6dce0ed109  shard_00048.bin
+15e0d4e0b2f52d33e56f458c8d1fe01d94e00585cf009aba7e0c004671ca3f94  shard_00049.bin
+42981c367bd9663cefbdd74aafd5e80193b8d145b60c58b41092e3b3fe8600b6  shard_00050.bin
+15e0d4e0b2f52d33e56f458c8d1fe01d94e00585cf009aba7e0c004671ca3f94  shard_00051.bin
+15e0d4e0b2f52d33e56f458c8d1fe01d94e00585cf009aba7e0c004671ca3f94  shard_00052.bin
+15e0d4e0b2f52d33e56f458c8d1fe01d94e00585cf009aba7e0c004671ca3f94  shard_00053.bin
+42981c367bd9663cefbdd74aafd5e80193b8d145b60c58b41092e3b3fe8600b6  shard_00054.bin
+42981c367bd9663cefbdd74aafd5e80193b8d145b60c58b41092e3b3fe8600b6  shard_00055.bin
+42981c367bd9663cefbdd74aafd5e80193b8d145b60c58b41092e3b3fe8600b6  shard_00056.bin
+9b1629db0dd28044f3361e35ba64336329aa1ff2dae56f3d3603f7f3afb4f358  shard_00057.bin
+1cf2064879e66eff5dad008ec0b13c34faeb38794b8a70e924cdef4f914e3a78  shard_00058.bin
+6b58cbe01bcbfbd569e5b03b7f0b22af5ab35089a68004d78d04512e3948508e  shard_00059.bin
+a9ba06935126c83aa95ba138bc2418aad498b8ea6c83e5f8b7f9c2fbea9047cb  shard_00060.bin
+3d1a9d0c78de8104264771bd783c861c10d2b7cfa1007624e4ca7f10cbf621fe  shard_00061.bin
+79e0a81e6f47fabc8718d86ba9a273879017b25745a0582a6f47586620987591  shard_00062.bin
+92a299eb7fea0231a6428950ed19fc13ae67c9e89337a3ba7fa7d3577a9c3b96  shard_00063.bin
+f25a3fd9ab8e0a01d1b5b6243aba4a0df26dd6719d57167ddd7e00f2384c8aeb  shard_00064.bin
+4ca427b3e8e4a36adae03b635772afb2c6eb4db122a087f297f5a00597629326  shard_00065.bin
+d0a0dcce7a1909da3322d30d6511c9dc16ded86e45b03a678eea0e8072304d33  shard_00066.bin
+b8486077173101092e976a9df71fc6296a462fbb8c26a97adaa6604ce7f66330  shard_00067.bin
+15e0d4e0b2f52d33e56f458c8d1fe01d94e00585cf009aba7e0c004671ca3f94  shard_00068.bin
+42981c367bd9663cefbdd74aafd5e80193b8d145b60c58b41092e3b3fe8600b6  shard_00069.bin
+15e0d4e0b2f52d33e56f458c8d1fe01d94e00585cf009aba7e0c004671ca3f94  shard_00070.bin
+15e0d4e0b2f52d33e56f458c8d1fe01d94e00585cf009aba7e0c004671ca3f94  shard_00071.bin
+15e0d4e0b2f52d33e56f458c8d1fe01d94e00585cf009aba7e0c004671ca3f94  shard_00072.bin
+42981c367bd9663cefbdd74aafd5e80193b8d145b60c58b41092e3b3fe8600b6  shard_00073.bin
+42981c367bd9663cefbdd74aafd5e80193b8d145b60c58b41092e3b3fe8600b6  shard_00074.bin
+42981c367bd9663cefbdd74aafd5e80193b8d145b60c58b41092e3b3fe8600b6  shard_00075.bin
+c639fbd1a3ea606314c96cb8bb0a1ff9a24674feb03e04a941e1af4c317a33c9  shard_00076.bin
+378b174b2ec64b33703a7070532e319a86e510b46724f4d0eae4537fcd387361  shard_00077.bin
+1393bcc2fe548b17d5ddce454c9bc9e46127fcc0657338396ffa1203b977305b  shard_00078.bin
+8473ff82701202f4dc4b770e713456ed3b40de1d372012586b89557628df4a00  shard_00079.bin
+91049cbffe00965b35666c6ae766a5ac7d9047d6366b2f6599ec6d9dff9150d2  shard_00080.bin
+714d8a6d55252df491955a2bdf5e2272e2c903cdb2cccb3e8965c2da5a392254  shard_00081.bin
+97b51d8c5979b4e0ba5975fa8c15e4dda89f41642cbf8aefa8ea3977ceef6ca0  shard_00082.bin
+8c31e5959eff408d5b504c1c7ea368d496db67c4c3387ae99e97093d067ca385  shard_00083.bin
+76cf3b2007f10f33905a8d0ee74a2c62d1a29b7c363ace626d1b1b1213b9195e  shard_00084.bin
+3c5a6ecb828ad2bf226d907b96255ccf872f34166cf6a1a7e52472a5cfde4ccc  shard_00085.bin
+cd2a935cf2647281dd6f25fe45375878d276d5250b86f9e711fe69ec0d7a12cb  shard_00086.bin
+15e0d4e0b2f52d33e56f458c8d1fe01d94e00585cf009aba7e0c004671ca3f94  shard_00087.bin
+42981c367bd9663cefbdd74aafd5e80193b8d145b60c58b41092e3b3fe8600b6  shard_00088.bin
+15e0d4e0b2f52d33e56f458c8d1fe01d94e00585cf009aba7e0c004671ca3f94  shard_00089.bin
+15e0d4e0b2f52d33e56f458c8d1fe01d94e00585cf009aba7e0c004671ca3f94  shard_00090.bin
+15e0d4e0b2f52d33e56f458c8d1fe01d94e00585cf009aba7e0c004671ca3f94  shard_00091.bin
+42981c367bd9663cefbdd74aafd5e80193b8d145b60c58b41092e3b3fe8600b6  shard_00092.bin
+42981c367bd9663cefbdd74aafd5e80193b8d145b60c58b41092e3b3fe8600b6  shard_00093.bin
+42981c367bd9663cefbdd74aafd5e80193b8d145b60c58b41092e3b3fe8600b6  shard_00094.bin
+e35c48d56512b4639731f946dcbfd3a34be7946dfabbc9d7d7a19b4c6273d7ed  shard_00095.bin
+21f688bfd49896d66c7a453c13d68839617e64ad16f83908b784e5981187d4e9  shard_00096.bin
+0cbed366d342da7a58b1cf2545b57c589a9e02f71f2e43a87f0124cf5382ca19  shard_00097.bin
+546279f9b32246eaad329cc6096438bc3fbdd18ac3270bd978c3231385aae5d5  shard_00098.bin
+14576a9cbfc916b21c72174aa5fc9efa90b78ba8aec91e7c0ffa7742ed319404  shard_00099.bin
+6b8d2ce3ce8e5a970a9d814a13a9e3f73ac15aafce7ce2f541722e4d67022119  shard_00100.bin
+2dc8aef345352e5e27e0091eb120b49bf06bfe545048f7476655b3a526cf57cd  shard_00101.bin
+76b928832fc258a8c1125c88f77bfd5300ababede3b00da7bb0caace8ab7f159  shard_00102.bin
+ec2274ac1ff386568793837f4fbee750030158a457cedad784eb5114957dc030  shard_00103.bin
+fb37768775dae1043b17f24d2d0be417bf5215c538624eca69c30238048668bb  shard_00104.bin
+140c29c66988e8c31451fa3be069d82ff836826f300f289360f7d8d2ac357bfe  shard_00105.bin
+15e0d4e0b2f52d33e56f458c8d1fe01d94e00585cf009aba7e0c004671ca3f94  shard_00106.bin
+42981c367bd9663cefbdd74aafd5e80193b8d145b60c58b41092e3b3fe8600b6  shard_00107.bin
+15e0d4e0b2f52d33e56f458c8d1fe01d94e00585cf009aba7e0c004671ca3f94  shard_00108.bin
+15e0d4e0b2f52d33e56f458c8d1fe01d94e00585cf009aba7e0c004671ca3f94  shard_00109.bin
+15e0d4e0b2f52d33e56f458c8d1fe01d94e00585cf009aba7e0c004671ca3f94  shard_00110.bin
+42981c367bd9663cefbdd74aafd5e80193b8d145b60c58b41092e3b3fe8600b6  shard_00111.bin
+42981c367bd9663cefbdd74aafd5e80193b8d145b60c58b41092e3b3fe8600b6  shard_00112.bin
+42981c367bd9663cefbdd74aafd5e80193b8d145b60c58b41092e3b3fe8600b6  shard_00113.bin
+c1976297868d399eb5dad463b4865c997b107f13fd788a8c71c84cb3e9ab935e  shard_00114.bin
+8a8a0136cb09cd53457b0f18bcad41028506eae6c5c86f01050317af0a3332b3  shard_00115.bin
+aa6a40be85debe83d5961cf85ac3f90f2eb557a78adb7eca570624c035b0d1de  shard_00116.bin
+f4be9baf93440546a4f837a8fbeb1d450400c733d13a7759f0e6fc8185139027  shard_00117.bin
+337be0cf1d754835521fc910605caebcc5f73f5d7048bd469dbecd7ec8e0b07f  shard_00118.bin
+f83d4dc4d6f3d8fb565369173189747a633ccdd248a848ffb612eebfd4cc4bf2  shard_00119.bin
+da969a71740ab087a7cbb9ff3e28ce7eb62aa6fca46d5b3a289b2e79b56f7f95  shard_00120.bin
+e8e2608e2a18b8889c1f06f86ba3ee8adabec662e35b45bfa53e6b85d551ff4d  shard_00121.bin
+40edec5e54ff570f9825dc94393562c5da4ad7e75da9193abbdc57f8dc6ae594  shard_00122.bin
+c4085fd73c70ca684a56c9b5817aeaabf3ecec9537462cd254dc4767eb655724  shard_00123.bin
+e4f7eefa6a760be5ccbf35ab806891259fb6377b1d6b9bcac59256d24dd21e24  shard_00124.bin
+15e0d4e0b2f52d33e56f458c8d1fe01d94e00585cf009aba7e0c004671ca3f94  shard_00125.bin
+42981c367bd9663cefbdd74aafd5e80193b8d145b60c58b41092e3b3fe8600b6  shard_00126.bin
+15e0d4e0b2f52d33e56f458c8d1fe01d94e00585cf009aba7e0c004671ca3f94  shard_00127.bin
+15e0d4e0b2f52d33e56f458c8d1fe01d94e00585cf009aba7e0c004671ca3f94  shard_00128.bin
+15e0d4e0b2f52d33e56f458c8d1fe01d94e00585cf009aba7e0c004671ca3f94  shard_00129.bin
+42981c367bd9663cefbdd74aafd5e80193b8d145b60c58b41092e3b3fe8600b6  shard_00130.bin
+42981c367bd9663cefbdd74aafd5e80193b8d145b60c58b41092e3b3fe8600b6  shard_00131.bin
+42981c367bd9663cefbdd74aafd5e80193b8d145b60c58b41092e3b3fe8600b6  shard_00132.bin
+6604cc517f576a0115d33bf9635ef7a0af2066abf961f3b8662d944430bcd622  shard_00133.bin
+52f58a6bc90c3f4e1aeeb3558a4cf04e9f02f77bd79da6ef20afa49477aa44b3  shard_00134.bin
+161a4c081da420500b82a5cdc28f2ac77c8be0f1f41f92d9306aea1597da2d0b  shard_00135.bin
+546d275b836941849bcbf5dbd8d611b4a729dbe98a85308f129d75c596d3551d  shard_00136.bin
+1e0f2525ca88c86d6f49fc8cd0b4221726bc8b4afcd7983f3852783dac0a6003  shard_00137.bin
+db5ad0990c8f2a73aaff2625856461acfb1dffc941b91cbb03fd5bb2a7424faa  shard_00138.bin
+cb3d0170db7d359d254ea19807acf5b9d6129eb2e6bfa18cca36a8c8aa9b6261  shard_00139.bin
+93529f8a53ab75b9459c0a83e60fef41332802336155840b34cccd76f26050ef  shard_00140.bin
+6850efe0ac9948d1506b560cd0dc82cde444e8c493dde0bd6c8fcf7a0c6730fa  shard_00141.bin
+0d623f7cb70d892b1b442a22c5054affd4e84fa414d6e3c36534a698461c0ce9  shard_00142.bin
+5b2e27a0f48074cb9de44bfc5fadef7c166162767dee1a28b7c31573a1622ee9  shard_00143.bin
+15e0d4e0b2f52d33e56f458c8d1fe01d94e00585cf009aba7e0c004671ca3f94  shard_00144.bin
+42981c367bd9663cefbdd74aafd5e80193b8d145b60c58b41092e3b3fe8600b6  shard_00145.bin
+15e0d4e0b2f52d33e56f458c8d1fe01d94e00585cf009aba7e0c004671ca3f94  shard_00146.bin
+15e0d4e0b2f52d33e56f458c8d1fe01d94e00585cf009aba7e0c004671ca3f94  shard_00147.bin
+15e0d4e0b2f52d33e56f458c8d1fe01d94e00585cf009aba7e0c004671ca3f94  shard_00148.bin
+42981c367bd9663cefbdd74aafd5e80193b8d145b60c58b41092e3b3fe8600b6  shard_00149.bin
+42981c367bd9663cefbdd74aafd5e80193b8d145b60c58b41092e3b3fe8600b6  shard_00150.bin
+42981c367bd9663cefbdd74aafd5e80193b8d145b60c58b41092e3b3fe8600b6  shard_00151.bin

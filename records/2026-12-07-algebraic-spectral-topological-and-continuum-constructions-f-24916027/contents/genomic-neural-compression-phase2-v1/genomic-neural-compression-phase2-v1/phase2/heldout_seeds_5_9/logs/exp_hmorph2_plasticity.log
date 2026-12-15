@@ -1,0 +1,51 @@
+Standalone decoder_plasticity.py audited: raw=3254 B (<=4096), canon=3121 B, ast_passed=True, sha256=39ba9c6364fa0152
+
+=== [H-Morph-2 / Test 2.0] Exact Spectral-Seed Relaxation & Conditioning Verification (float64) ===
+  Morpho_Orthogonal_DCT    | sv_range=[1.000, 1.000] kappa(W2)=    1.00 kappa(Hs)=  2.00 | relax_err@t=5:4.12e-03 @t=20:2.87e-10
+  Random_Gaussian          | sv_range=[0.673, 1.352] kappa(W2)=    2.01 kappa(Hs)=  2.83 | relax_err@t=5:8.36e-03 @t=20:1.10e-07
+  RegimeI_Smooth_Kernel    | sv_range=[0.000, 3.509] kappa(W2)=3509070335770.28 kappa(Hs)= 13.31 | relax_err@t=5:3.23e-01 @t=20:3.08e-02
+
+=== [H-Morph-2 / Test 2A] Held-Out Unseen Label-Permuted & Rotated Vision (ZERO Backprop Adaptation!) ===
+  [mnist        ] P_NoPlasticity_Control     | rule= 80b (K= 1) | acc= 8.27±0.71% | adapt_flops=7.81e+09
+  [mnist        ] P0_OjaHebbian              | rule=128b (K= 1) | acc=11.35±0.00% | adapt_flops=1.56e+10
+  [mnist        ] P1_ABCD_NajarroRisi        | rule=198b (K=48) | acc=11.27±0.03% | adapt_flops=1.56e+10
+  [mnist        ] P2_FastWeight_Delta_Morph  | rule=112b (K= 1) | acc=91.18±0.37% | adapt_flops=7.90e+09
+  [mnist        ] P3_PC_Morph_OrthGabor      | rule=160b (K= 1) | acc=94.33±0.10% | adapt_flops=1.69e+10
+  [mnist        ] P3_PC_Ablat_RandomSeed     | rule=160b (K= 1) | acc=94.02±0.07% | adapt_flops=1.69e+10
+  [mnist        ] P3_PC_Ablat_SmoothSeed     | rule=160b (K= 1) | acc=90.93±0.38% | adapt_flops=1.69e+10
+  [mnist        ] Ref_BP_Kaiming_SGD_lr025         | backprop ref | acc=92.89±0.12% | adapt_flops=1.57e+10
+  [mnist        ] Ref_BP_OrthGabor_SGD_lr060       | backprop ref | acc=94.64±0.11% | adapt_flops=1.57e+10
+  [mnist        ] Ref_BP_OrthGabor_SGD_mom09_lr015 | backprop ref | acc=95.18±0.19% | adapt_flops=1.57e+10
+  [mnist        ] Ref_BP_Kaiming_Adam_lr3e3        | backprop ref | acc=94.06±0.11% | adapt_flops=1.57e+10
+  [fashion_mnist] P_NoPlasticity_Control     | rule= 80b (K= 1) | acc= 7.49±2.41% | adapt_flops=7.81e+09
+  [fashion_mnist] P0_OjaHebbian              | rule=128b (K= 1) | acc=18.42±0.14% | adapt_flops=1.56e+10
+  [fashion_mnist] P1_ABCD_NajarroRisi        | rule=198b (K=48) | acc=27.49±3.66% | adapt_flops=1.56e+10
+  [fashion_mnist] P2_FastWeight_Delta_Morph  | rule=112b (K= 1) | acc=81.56±0.37% | adapt_flops=7.90e+09
+  [fashion_mnist] P3_PC_Morph_OrthGabor      | rule=160b (K= 1) | acc=84.03±0.15% | adapt_flops=1.69e+10
+  [fashion_mnist] P3_PC_Ablat_RandomSeed     | rule=160b (K= 1) | acc=83.68±0.25% | adapt_flops=1.69e+10
+  [fashion_mnist] P3_PC_Ablat_SmoothSeed     | rule=160b (K= 1) | acc=75.55±1.36% | adapt_flops=1.69e+10
+  [fashion_mnist] Ref_BP_Kaiming_SGD_lr025         | backprop ref | acc=82.75±0.14% | adapt_flops=1.57e+10
+  [fashion_mnist] Ref_BP_OrthGabor_SGD_lr060       | backprop ref | acc=84.61±0.02% | adapt_flops=1.57e+10
+  [fashion_mnist] Ref_BP_OrthGabor_SGD_mom09_lr015 | backprop ref | acc=84.44±0.20% | adapt_flops=1.57e+10
+  [fashion_mnist] Ref_BP_Kaiming_Adam_lr3e3        | backprop ref | acc=84.16±0.17% | adapt_flops=1.57e+10
+
+=== [H-Morph-2 / Test 2B] Held-Out Unseen 4D Nonlinear Regression (5 Unseen Functions, ZERO Backprop) ===
+  P_NoPlasticity_Control     ( 80b) | relL2=0.9967±0.0061 | R2=-0.4295±0.3853
+  P2_FastWeight_Delta_Morph  (112b) | relL2=0.4410±0.1498 | R2=+0.7183±0.1582
+  P3_PC_Morph_OrthSeed       (160b) | relL2=0.4297±0.1448 | R2=+0.7331±0.1479
+  P3_PC_Ablat_RandomSeed     (160b) | relL2=0.4508±0.1506 | R2=+0.6991±0.1748
+  P3_PC_Ablat_SmoothSeed     (160b) | relL2=0.6009±0.1480 | R2=+0.4775±0.2286
+  Ref_Online_SGD_Backprop    (ref ) | relL2=0.5498±0.1390 | R2=+0.5629±0.1938
+
+=== [H-Morph-2 / Test 2C] Unseen Symbol-Remapped Associative Recall (V=64, L=16->256, Fast-Weight Local Plasticity) ===
+  P_NoPlasticity               (32b) | L16:  1.56% L32:  2.15% L64:  1.76% L128:  1.37% L256:  1.56%
+  P0_Hebbian_KV_NoOverwrite    (48b) | L16: 95.31% L32: 89.84% L64: 80.47% L128: 69.53% L256: 46.88%
+  P2_FastWeight_Delta_KV       (64b) | L16:100.00% L32:100.00% L64:100.00% L128:100.00% L256:100.00%
+
+=== [H-Morph-2 / Test 2D] Unseen Actuator-Inverted (u -> -u) & Heavy-Gravity (1.5g) Pendulum Control ===
+  Frozen Nominal Policy: on nominal (g=10, +u) =  -239.3 | on UNSEEN inverted (g=15, -u) = -1797.4 (CRASH!)
+  P4_3Factor_Eligibility (144b, ZERO physics backprop, 120 adapt eps):
+    Recovery from Crashed Nominal Policy:  -860.3 ±  27.7
+    Tabula-Rasa Zero-Weight Adaptation  :  -352.1 ± 248.4
+
+Saved H-Morph-2 results (33.73s, peak 2056.72 MB) -> <archive-copy>/phase2/stream3_morpho_plasticity/results/hmorph2_plasticity.json

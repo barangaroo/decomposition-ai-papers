@@ -1,0 +1,39 @@
+[+   0.0s] RUN: nvidia-smi --query-gpu=name,memory.total,compute_cap --format=csv,noheader
+Tesla T4, 15360 MiB, 7.5
+[+   0.0s] RUN: nvcc -O3 -std=c++17 -arch=native /content/rmfe_exact_gpu.cu -o /content/rmfe_exact_gpu
+[+  57.9s] RUN: /content/rmfe_exact_gpu --k 7 --m 14 --rep-start 520 --rep-end 1180 --batch 20 --ckpt /content/exact_7_14_part2.ckpt
+=== Exact GPU RMFE Solver: (7, 14)_2 | poly=0x402b | max_dimV=7 | reps [520, 1180) / 1180 ===
+[batch] reps_done=540/1180 (last_u1=843) | elapsed=13.18s | triples=809702165 | rare=105
+[batch] reps_done=560/1180 (last_u1=887) | elapsed=25.88s | triples=1569687261 | rare=267
+[batch] reps_done=580/1180 (last_u1=961) | elapsed=38.08s | triples=2281855442 | rare=436
+[batch] reps_done=600/1180 (last_u1=998) | elapsed=49.81s | triples=2947639003 | rare=552
+[batch] reps_done=620/1180 (last_u1=1034) | elapsed=60.74s | triples=3568353926 | rare=644
+[batch] reps_done=640/1180 (last_u1=1064) | elapsed=70.83s | triples=4145469903 | rare=753
+[batch] reps_done=660/1180 (last_u1=1112) | elapsed=80.22s | triples=4681292509 | rare=835
+[batch] reps_done=680/1180 (last_u1=1168) | elapsed=88.90s | triples=5176927842 | rare=917
+[batch] reps_done=700/1180 (last_u1=1214) | elapsed=96.95s | triples=5633801587 | rare=994
+[batch] reps_done=720/1180 (last_u1=1328) | elapsed=104.40s | triples=6054667913 | rare=1072
+[batch] reps_done=740/1180 (last_u1=1398) | elapsed=111.36s | triples=6442595702 | rare=1158
+[batch] reps_done=760/1180 (last_u1=1454) | elapsed=117.75s | triples=6796387151 | rare=1227
+[batch] reps_done=780/1180 (last_u1=1530) | elapsed=123.59s | triples=7117722260 | rare=1275
+[batch] reps_done=800/1180 (last_u1=1576) | elapsed=128.96s | triples=7408203624 | rare=1333
+[batch] reps_done=820/1180 (last_u1=1618) | elapsed=133.87s | triples=7669405847 | rare=1387
+[batch] reps_done=840/1180 (last_u1=1672) | elapsed=138.32s | triples=7902825103 | rare=1418
+[batch] reps_done=860/1180 (last_u1=1735) | elapsed=142.33s | triples=8109834547 | rare=1454
+[batch] reps_done=880/1180 (last_u1=1789) | elapsed=145.92s | triples=8292335846 | rare=1476
+[batch] reps_done=900/1180 (last_u1=1848) | elapsed=149.13s | triples=8451582484 | rare=1493
+[batch] reps_done=920/1180 (last_u1=1905) | elapsed=151.97s | triples=8589357181 | rare=1517
+[batch] reps_done=940/1180 (last_u1=1965) | elapsed=154.44s | triples=8707053613 | rare=1532
+[batch] reps_done=960/1180 (last_u1=2147) | elapsed=156.59s | triples=8806480467 | rare=1564
+[batch] reps_done=980/1180 (last_u1=2207) | elapsed=158.43s | triples=8889074366 | rare=1574
+[batch] reps_done=1000/1180 (last_u1=2327) | elapsed=159.99s | triples=8956414269 | rare=1591
+[batch] reps_done=1020/1180 (last_u1=2548) | elapsed=161.27s | triples=9009943188 | rare=1603
+[batch] reps_done=1040/1180 (last_u1=2634) | elapsed=162.31s | triples=9051336622 | rare=1606
+[batch] reps_done=1060/1180 (last_u1=2722) | elapsed=163.16s | triples=9082139335 | rare=1611
+[batch] reps_done=1080/1180 (last_u1=2864) | elapsed=163.82s | triples=9104726422 | rare=1613
+[batch] reps_done=1100/1180 (last_u1=3056) | elapsed=164.29s | triples=9119705695 | rare=1614
+[batch] reps_done=1120/1180 (last_u1=3126) | elapsed=164.60s | triples=9128641966 | rare=1614
+[batch] reps_done=1140/1180 (last_u1=3500) | elapsed=164.78s | triples=9133089455 | rare=1618
+[batch] reps_done=1160/1180 (last_u1=3981) | elapsed=164.85s | triples=9134668566 | rare=1618
+[batch] reps_done=1180/1180 (last_u1=8648) | elapsed=164.86s | triples=9134904033 | rare=1618
+RESULT (7, 14)_2: NONE IN REPS [520, 1180) | poly=0x402b | elapsed=164.86s | triples=9134904033 | rare=1618

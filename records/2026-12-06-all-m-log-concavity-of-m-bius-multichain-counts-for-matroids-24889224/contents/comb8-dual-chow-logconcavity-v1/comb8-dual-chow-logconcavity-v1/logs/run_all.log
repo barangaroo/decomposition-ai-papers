@@ -1,0 +1,52 @@
+=== [1/4] Verifier 1: Python standard library, exact integer/Fraction arithmetic ===
+[1/5] Verifying Theorem 3A: Exact Taylor positivity for r = 1..8...
+  [PASS] Exact Taylor positivity verified for all r=2..8 (and minimality at m0(r)-1).
+[2/5] Verifying Theorem 3B: All 38 exact integer Weak-Bruhat flow certificates...
+  [PASS] All 38 exact flow certificates verified (0 violations, min certified c = 1031741968201/1000000000000 at r=8, m=13).
+[3/5] Verifying Theorem 4: Exact convex-hull phase transition at r = 9...
+  [PASS] Asymptotic transition r<=8 (no cross) vs r>=9 (cross) and finite witnesses (9,7), (10,4), (11,3), (12,2) verified in exact rational arithmetic.
+[4/5] Verifying Theorem 1: Vandermonde graded-beta_d identity & reciprocity...
+  [PASS] Vandermonde identity and Ehrhart reciprocity (-1)^r Z_M(-m) = M_M(m) verified.
+[5/5] Verifying Theorem 5: Non-paving coalescence, universal truncation, & rank-4 identity...
+  [PASS] Theorem 5 non-paving coalescence, truncation, and rank-4 incidence identity verified.
+
+ALL PYTHON EXACT CHECKS PASSED (ZERO FLOATS, ZERO DISCREPANCIES).
+
+=== [2/4] Verifier 2: independent C++17 (__int128_t and base-10^9 BigInt), no floating point ===
+[1/4] Verifying Theorem 3A: Exact __int128_t Taylor positivity for r = 2..8...
+  [PASS] Exact __int128_t Taylor positivity and minimality verified for r = 2..8.
+[2/4] Verifying Theorem 3B: All 38 exact __int128_t Weak-Bruhat flow certificates...
+  [PASS] All 38 exact flow certificates verified in clean-room C++17 __int128_t.
+[3/4] Verifying Theorem 4: Exact rank-9 convex-hull barrier (asymptotic + BigInt finite-q)...
+  [PASS] Asymptotic transition (r<=8 vs r>=9) and finite BigInt witnesses (9,7),(10,4),(11,3),(12,2) verified.
+[4/4] Verifying Theorems 1 & 5: Vandermonde, reciprocity, & non-paving coalescence...
+  [PASS] Theorems 1 & 5 verified on explicit non-paving coalescence.
+
+ALL C++17 CLEAN-ROOM EXACT CHECKS PASSED (ZERO FLOATS, ZERO DISCREPANCIES).
+
+=== [3/4] Mutation tests (12 corrupted certificates; both verifiers must reject each) ===
+[PASS] Baseline unmodified certificates (r=6, m=2 and r=8, m=2) accepted by both verifiers.
+[CAUGHT] Mutation 1 (decrement single edge flow by 1): py='AssertionError: Conservation violated at perm 23 in <tmp>/mut1_dec_flow.txt: residual = -1 < 0' | cpp='VERIFICATION_FAILED: Conservation violated at perm 23 in <tmp>/mut1_dec_flow.txt: residual=-1'
+[CAUGHT] Mutation 2 (flip single cover edge direction): py='AssertionError: Invalid Weak-Bruhat cover edge (143,23) at line 2 in <tmp>/mut2_flip_edge.txt' | cpp='VERIFICATION_FAILED: Invalid Weak-Bruhat cover edge (143,23) in: <tmp>/mut2_flip_edge.txt'
+[CAUGHT] Mutation 3 (negative flow weight): py='AssertionError: Negative flow -1 at line 2 in <tmp>/mut3_neg_flow.txt' | cpp='VERIFICATION_FAILED: Negative flow value in: <tmp>/mut3_neg_flow.txt'
+[CAUGHT] Mutation 4 (duplicate cover edge): py='AssertionError: Duplicate edge (23,143) at line 500 in <tmp>/mut4_dup_edge.txt' | cpp='VERIFICATION_FAILED: Duplicate edge in: <tmp>/mut4_dup_edge.txt'
+[CAUGHT] Mutation 5 (non-cover jump edge 0 -> 719): py='AssertionError: Invalid Weak-Bruhat cover edge (0,719) at line 2 in <tmp>/mut5_noncover_edge.txt' | cpp='VERIFICATION_FAILED: Invalid Weak-Bruhat cover edge (0,719) in: <tmp>/mut5_noncover_edge.txt'
+[CAUGHT] Mutation 6 (AM-GM 4*B*E <= A^2): py='AssertionError: AM-GM ratio not > 1 in <tmp>/mut6_bad_amgm.txt: 4*B*E=37785980 <= A^2=4000000000000' | cpp='VERIFICATION_FAILED: AM-GM ratio 4*B*E <= A^2 in: <tmp>/mut6_bad_amgm.txt'
+[CAUGHT] Mutation 7 (tighten E on r=8, m=2): py='AssertionError: Conservation violated at perm 719 in <tmp>/mut7_tighten_r8.txt: residual = -10000 < 0' | cpp='VERIFICATION_FAILED: Conservation violated at perm 719 in <tmp>/mut7_tighten_r8.txt: residual=-10000'
+[CAUGHT] Mutation 8 (drop single edge on r=8, m=2): py='AssertionError: Conservation violated at perm 40316 in <tmp>/mut8_drop_edge_r8.txt: residual = -303244 < 0' | cpp='VERIFICATION_FAILED: Conservation violated at perm 40316 in <tmp>/mut8_drop_edge_r8.txt: residual=-303244'
+[CAUGHT] Mutation 9 (trailing partial edge '999 888'): py='AssertionError: Edge count mismatch in <tmp>/mut9_trailing_partial.txt: header=498, actual=499' | cpp='VERIFICATION_FAILED: Malformed edge line (expected exactly 3 tokens, got 2) in: <tmp>/mut9_trailing_partial.txt'
+[CAUGHT] Mutation 10 (32-bit narrowing wraparound u+2^32): py='AssertionError: Invalid Weak-Bruhat cover edge (4294967319,143) at line 2 in <tmp>/mut10_u32_wrap.txt' | cpp='VERIFICATION_FAILED: Out-of-range vertex index in: <tmp>/mut10_u32_wrap.txt'
+[CAUGHT] Mutation 11 (128-bit overflow wraparound f+2^128): py='AssertionError: Conservation violated at perm 143 in <tmp>/mut11_i128_wrap.txt: residual = -340282366920938463463374607431768211456 < 0' | cpp='VERIFICATION_FAILED: integer overflow (> 2^120) in: 340282366920938463463374607431768374078'
+[CAUGHT] Mutation 12 (large-m wd[d] i128 overflow exploit): py='AssertionError: Conservation violated at perm 0 in <tmp>/mut12_wd_overflow.txt: residual = -255211775187430244616043295098572880722 < 0' | cpp='VERIFICATION_FAILED: Invalid or out-of-range header parameters in: <tmp>/mut12_wd_overflow.txt'
+
+ALL 12 ADVERSARIAL TAMPER MUTATIONS CAUGHT BY BOTH INDEPENDENT VERIFIERS (12/12).
+
+=== [4/4] Lean 4 file (no Mathlib, no sorry, no native_decide) ===
+'DualChowLogConcavity.amgm_lc_from_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualChowLogConcavity.telescoping_flow_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualChowLogConcavity.rank2_all_m_lc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualChowLogConcavity.rank3_m2_sharp_8_over_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualChowLogConcavity.rank8_chord_no_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualChowLogConcavity.rank9_chord_crosses' does not depend on any axioms
+
+ALL 4 VERIFICATION LAYERS COMPLETED.

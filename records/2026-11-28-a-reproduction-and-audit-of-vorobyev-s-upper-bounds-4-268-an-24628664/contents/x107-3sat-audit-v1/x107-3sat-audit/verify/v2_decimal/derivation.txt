@@ -1,0 +1,48 @@
+V4 clean-room verifier, v2 claim (alpha = 853357/200000, density rho) -- derivations
+
+1. Target functional (read from Lean: SatFinal/PolynomialCriterion.lean `upperBound`,
+   SatKUpper/ContinuousCriterion.lean `sideMoment/productMoment/rowMoment`, r = 2):
+     Psi(P) = -sum_h c_h s_h^2 + 2 alpha sum_{h>=1} m_h^3/h,
+     s_h = sum_j (-1)^j C(h,j) exp(a(rho_j - 1)),  a = 3 alpha/2,
+     rho_j = sum_l (-1)^l C(j,l) m_l^2,  m_h = int r^h rho(r) dr,
+   with hypotheses P(0)... P <= -log(1-x) on [0,1) (hminor) and Psi(P) < 0.
+   Lean's `square_minorant`: P(0)=0 and P' = 2R-(1-x)R^2 imply hminor, for ANY real R,
+   because 1/(1-x) - P'(x) = (1-(1-x)R(x))^2/(1-x) >= 0.  So V4 can use its own R.
+
+2. Moments (own route): int_0^1 r^h (1-r)^(1/3) dr = B_h := B(h+1,4/3), B_0 = 3/4,
+   B_{h+1} = B_h (3h+3)/(3h+7).  m_h = (140/1989)(24 B_h - 34 B_{h+1} + 37 B_{h+2})
+   = (140/1989) B_h Q_h with exact rational Q_h.  Check: m_0 = 1 exactly; for h <= 60 the
+   exact rational equals Lean's closed form u(1,10/3,h)(81h^2+299h+442)/442 (selftest.py).
+
+3. Interval arithmetic: decimal fixed point, integers at scale 10^P, floor for lower ends,
+   ceiling for upper ends; subtraction exact.  rho_j and s_h computed by forward-difference
+   tables with [x]-[y] = [x.lo-y.hi, x.hi-y.lo] (exact integer operations), then clamped to
+   the a-priori truth range [0,1] (rho_j = E(1-R1R2)^j, s_h = E(1-Z)^h).
+
+   Precision argument: an input width eps on the e_j and rho_j grows to at most
+   sum_j C(h,j)(1 + a 2^j) eps <= (1+a) 3^h eps on s_h.  For h <= 192 this is 10^92 eps; at
+   P = 600 the observed max width of s_h is 1.0e-509, and |c_h| <= 10^133 so the width
+   contribution to sum c_h s_h^2 is < 192*10^133*2*10^-509 < 10^-370.  The interval
+   computation itself is the proof; the estimate only explains why 600 digits suffice.
+   For Taylor T = 5120 we used P = 2560 (3^5120 ~ 10^2443); observed width of s_5120 is 1e-120.
+
+4. Exponential: exp(-y), y >= 0: Taylor series of exp(z), z = y/2^k, k ~ sqrt(bits), binary
+   fixed point 2^B, B = 3.32P + k + 80.  Lower: floor recursion t_n = floor(t_{n-1} Z/2^B)/n
+   (truncated positive series).  Upper: ceiling recursion until t_N <= 1, plus 1 ulp for
+   the remainder (sum_{m>N} z^m/m! <= z^N/N! since z <= 1/2).  Then k squarings with
+   floor/ceil, and exp(-y) in [2^B S / up, 2^B S / low] rounded outward.  Cross-checked
+   against Python decimal exp at 160 digits (width <= 4 ulp).
+
+5. Correction C = sum_{h>=1} m_h^3/h: explicit to H = 20000 at 60 digits, plus tail
+   tail <= K^3 B_H^3 (H+7/3)^4 / (4 H^4),  K = 27*140/1989,
+   since 0 <= 24-34r+37r^2 <= 27 on [0,1] (convex; values 24, 27 at ends; disc < 0),
+   B_{i+1}/B_i = 1-(4/3)/(i+7/3) <= exp(-(4/3)/(i+7/3)) and
+   sum_{i=H}^{h-1} 1/(i+7/3) >= log((h+7/3)/(H+7/3)), so B_h <= B_H ((H+7/3)/(h+7/3))^(4/3);
+   then sum_{h>H} h^-5 <= 1/(4H^4).  Tail bound = 7.6e-18.
+   C in [0.09250155065803121468, 0.09250155065803122538].
+
+6. Choice of R (non-rigorous, only affects quality): maximise l(2R-(1-x)R^2) where
+   l(x^n) = w_{n+1}/(n+1), w_h = s_h^2 (i.e. l(f) = E int_0^X f, X = (1-Z)(1-Z')):
+   R = G^{-1} b, b_i = l(x^i), G_ij = b_{i+j} - b_{i+j+1}, Cholesky in Decimal (520+ digits).
+   R rounded (100 significant digits for deg R = 95), converted to exact Fractions,
+   P computed exactly; the identity P' = 2R-(1-x)R^2 re-checked exactly at 3 rational points.

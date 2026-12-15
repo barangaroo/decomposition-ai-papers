@@ -1,0 +1,79 @@
+# test_tamper.py
+================================================================================
+RUNNING 17-TEST ADVERSARIAL TAMPER SUITE AGAINST BOTH ZERO-FLOAT VERIFIERS
+================================================================================
+
+[CAUGHT BY BOTH] T1_P48_const_plus1: Corrupt P_48(e1) constant term by +1
+  Python Verifier #1 rc=1: AssertionError: D^2 != disc in K!
+  C++17  Verifier #2 rc=1: [VERIFICATION FAILED] C++ CRT check FAILED: D^2 != disc in Q[e1]/(P_48)!
+
+[CAUGHT BY BOTH] T2_e2_in_K_corrupt: Corrupt e2(e1) in Q[e1]/(P_48) by +1
+  Python Verifier #1 rc=1: AssertionError: D^2 != disc in K!
+  C++17  Verifier #2 rc=1: [VERIFICATION FAILED] C++ CRT check FAILED: D^2 != disc in Q[e1]/(P_48)!
+
+[CAUGHT BY BOTH] T3_p17_I6_coeff_plus1: Corrupt I_{6,1} leading coeff by +1 on S^8
+  Python Verifier #1 rc=1: AssertionError: KRAWCZYK FAIL: delta + kappa*r >= r
+  C++17  Verifier #2 rc=1: [VERIFICATION FAILED] REPRODUCING KERNEL STEP (i) FAILED: certificate poly not in H_deg^G!
+
+[CAUGHT BY BOTH] T4_p17_center_shift_1e-30: Shift Krawczyk center x0[0] by 10^-30 on S^8
+  Python Verifier #1 rc=1: AssertionError: KRAWCZYK FAIL: delta + kappa*r >= r
+  C++17  Verifier #2 rc=1: [VERIFICATION FAILED] C++ KRAWCZYK FAIL: delta + kappa*r >= r!
+
+[CAUGHT BY BOTH] T5_s6_9des_radius_shrink: Shrink Krawczyk radius to 10^-80 < delta
+  Python Verifier #1 rc=1: AssertionError: KRAWCZYK FAIL: delta + kappa*r >= r
+  C++17  Verifier #2 rc=1: [VERIFICATION FAILED] C++ KRAWCZYK FAIL: delta + kappa*r >= r!
+
+[CAUGHT BY BOTH] T6_s6_9des_orbit_collision: Duplicate seed v := u (orbit collision + breaks 9-design)
+  Python Verifier #1 rc=1: AssertionError: KRAWCZYK FAIL: kappa = 15657762724010806561526453919761608132684887956037825450982584705869403
+  C++17  Verifier #2 rc=1: [VERIFICATION FAILED] C++ KRAWCZYK FAIL: kappa >= 1!
+
+[CAUGHT BY BOTH] T7_s6_1092_fake_strength9: Inflate strength 7 -> 9 on S^6 1,092-pt 7-design
+  Python Verifier #1 rc=1: AssertionError: MONOMIAL CHECK FAILED (Orbit #0) at alpha=(0, 0, 0, 0, 0, 0, 8): diff=[0.000154683466382720671
+  C++17  Verifier #2 rc=1: [VERIFICATION FAILED] Expected K_deg == 0 identically, got nonzero!
+
+[CAUGHT BY BOTH] T8_fake_poly_valid_krawczyk: Forged fake polys + VALID Krawczyk root (passes Krawczyk, MUST fail kernel & monomial checks!)
+  Python Verifier #1 rc=1: AssertionError: Orbit collision or near-collision (Orbit #0)! |<u, w>| = [1.0000000000000000000000000000000000
+  C++17  Verifier #2 rc=1: [VERIFICATION FAILED] REPRODUCING KERNEL STEP (i) FAILED: certificate poly not in H_deg^G!
+
+[CAUGHT BY BOTH] M1_duplicate_12_orbits_s8: Replace all 12 orbits on S^8 with 12 identical copies of Orbit #0
+  Python Verifier #1 rc=1: AssertionError: DUPLICATE DESIGN DETECTED: design #0 and design #1 generate the SAME G-orbit set!
+  C++17  Verifier #2 rc=1: [VERIFICATION FAILED] C++ DUPLICATE DESIGN DETECTED (M1): design #0 and design #1 generate the SAME G-orbit se
+
+[CAUGHT BY BOTH] M1b_duplicate_swapped_pair_s6_9des: Replace Pair #1 with (v, u)-swapped copy of Pair #0 (same 2-orbit 9-design)
+  Python Verifier #1 rc=1: AssertionError: DUPLICATE DESIGN DETECTED: design #0 and design #1 generate the SAME G-orbit set!
+  C++17  Verifier #2 rc=1: [VERIFICATION FAILED] C++ DUPLICATE DESIGN DETECTED (M1): design #0 and design #1 generate the SAME G-orbit se
+
+[CAUGHT BY BOTH] M2_forge_total_points: Forge total_points metadata 2448 -> 9999 on S^8
+  Python Verifier #1 rc=1: AssertionError: Invalid total_points=9999 != 2448!
+  C++17  Verifier #2 rc=1: [VERIFICATION FAILED] Invalid total_points != num_orbits * orbit_size (blocks M2)!
+
+[CAUGHT BY BOTH] M2b_forge_dimension_d: Forge dimension d metadata 9 -> 7 on S^8
+  Python Verifier #1 rc=1: AssertionError: Invalid dimension d=7 != (p+1)/2=9!
+  C++17  Verifier #2 rc=1: [VERIFICATION FAILED] Invalid dimension d != (p+1)/2 (blocks M2b)!
+
+[CAUGHT BY BOTH] M3_zero_Q24_poly: Replace Q_24(u_sym) with identically zero polynomial
+  Python Verifier #1 rc=1: AssertionError: Q_24 must have degree 24 with nonzero leading coeff!
+  C++17  Verifier #2 rc=1: [VERIFICATION FAILED] Q_24 must have degree 24 with nonzero leading coefficient (blocks M3)!
+
+[CAUGHT BY BOTH] M4_nonhomogeneous_I4_simplex_exploit: Add non-homogeneous 100*x0^3*(4 - sum x_i) to I_4 on S^8 (vanishes on Delta_{5,4})
+  Python Verifier #1 rc=1: AssertionError: Non-homogeneous term in deg-4 polynomial: exp=[3, 0, 0, 0, 0] (sum=3)!
+  C++17  Verifier #2 rc=1: [VERIFICATION FAILED] NON-HOMOGENEOUS POLYNOMIAL REJECTED: sum(exp) != deg!
+
+[CAUGHT BY BOTH] M5_pure_C_tplus1_zero_strength5_on_9des: Underclaim strength=5 on S^2 9-design (all layers pass except exact-strength C_6 > 0)
+  Python Verifier #1 rc=1: AssertionError: Expected strict positivity at deg 6 (Orbit #0), got [+/- 4.33e-44]!
+  C++17  Verifier #2 rc=1: [VERIFICATION FAILED] C++ EXACT STRENGTH CHECK FAILED (M5) on design #0: C_{t+1} not strictly > 0!
+
+[CAUGHT BY BOTH] M6_strip_P48_certificate: Delete mandatory P48_e1_coeffs_asc from p=13 S^6 7-design
+  Python Verifier #1 rc=1: KeyError: 'P48_e1_coeffs_asc'
+  C++17  Verifier #2 rc=1: [VERIFICATION FAILED] Missing JSON key: P48_e1_coeffs_asc
+
+[CAUGHT BY BOTH] M7_corrupt_nullstellensatz_x0: Corrupt Nullstellensatz x_0=0 emptiness integer M_int by +1
+  Python Verifier #1 rc=1: AssertionError: Nullstellensatz identity FAILED! Got 1 nonzero terms.
+  C++17  Verifier #2 rc=1: [VERIFICATION FAILED] Nullstellensatz identity FAILED: unexpected nonzero monomial!
+
+================================================================================
+TAMPER SUITE SUMMARY: 17/17 MUTATIONS REJECTED BY BOTH VERIFIERS!
+
+real	1m25.311s
+user	1m24.069s
+sys	0m0.982s

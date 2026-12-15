@@ -1,0 +1,16 @@
+# mutation 2: in a copy of the built lean/, ChiLean/Kernel5Data.lean, colouring row [27, 27, 1, 23, 20] changed to [27, 27, 1, 23, 21] (a different index-124 colouring)
+$ lake build ChiLean.Kernel5
+✔ [8929/8931] Built ChiLean.Kernel5Data (18s)
+✖ [8930/8931] Building ChiLean.Kernel5Check (104s)
+trace: (lean invocation line removed: it contained local paths)
+error: ChiLean/Kernel5Check.lean:17:2: Tactic `decide` proved that the proposition
+  checkSublattice kernel5Cert = true
+is false
+info: ChiLean/Kernel5Check.lean:19:0: 'ChiLean.kernel5_header_ok' does not depend on any axioms
+info: ChiLean/Kernel5Check.lean:20:0: 'ChiLean.kernel5_verts_ok' does not depend on any axioms
+info: ChiLean/Kernel5Check.lean:21:0: 'ChiLean.kernel5_halfspaces_ok' does not depend on any axioms
+info: ChiLean/Kernel5Check.lean:22:0: 'ChiLean.kernel5_sublattice_ok' depends on axioms: [propext, sorryAx]
+Some required targets logged failures:
+- ChiLean.Kernel5Check
+error: build failed
+# exit code 1 (nonzero expected); wall time 128 s

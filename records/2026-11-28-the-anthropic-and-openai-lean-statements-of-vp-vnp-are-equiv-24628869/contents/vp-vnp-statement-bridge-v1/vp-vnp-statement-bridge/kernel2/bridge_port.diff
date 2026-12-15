@@ -1,0 +1,7 @@
+diff -r ../package/VPVNPBridge/VNP.lean VPVNPBridge/VNP.lean
+50,51c50,51
+<   calc (algebraMap F (MvPolynomial β F) (coeff m q) * m.prod fun i k => h i ^ k).totalDegree
+<       ≤ (algebraMap F (MvPolynomial β F) (coeff m q)).totalDegree +
+---
+>   calc (algebraMap F (MvPolynomial β F) (q.coeff m) * m.prod fun i k => h i ^ k).totalDegree
+>       ≤ (algebraMap F (MvPolynomial β F) (q.coeff m)).totalDegree +

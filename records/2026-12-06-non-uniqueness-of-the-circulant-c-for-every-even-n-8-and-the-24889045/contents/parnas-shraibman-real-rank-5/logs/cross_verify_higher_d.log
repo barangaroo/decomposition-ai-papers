@@ -1,0 +1,43 @@
+=== 1. VERIFYING ALL 15 EXTREMAL WITNESSES IN higher_d_witnesses.json ===
+  [ 0] [PASS] d7_Mplus_3_4            : 13x13, ones=57, R_real=7, i=R_bool=R_bin=13 (EXACT), bin_UV=13
+  [ 1] [PASS] d8_block_circ_m3k5      : 15x15, ones=84, R_real=8, i=R_bool=R_bin=15 (EXACT), bin_UV=15
+  [ 2] [PASS] d9_Mplus_3_6            : 19x19, ones=121, R_real=9, i=R_bool=R_bin=19 (EXACT), bin_UV=19
+  [ 3] [PASS] d9_Z3xZ6_cayley         : 18x18, ones=108, R_real=9, i=R_bool=R_bin=18 (EXACT), bin_UV=18
+  [ 4] [PASS] d10_Mplusplus_3_6       : 21x21, ones=137, R_real=10, i=R_bool=R_bin=21 (EXACT), bin_UV=21
+  [ 5] [PASS] d11_Mplus_3_8           : 25x25, ones=209, R_real=11, i=R_bool=R_bin=25 (EXACT), bin_UV=25
+  [ 6] [PASS] d12_Mplusplus_3_8       : 27x27, ones=229, R_real=12, i=R_bool=R_bin=27 (EXACT), bin_UV=27
+  [ 7] [PASS] d6_Delta_6_2            : 15x12, ones=90, R_real=6, i>=9, bin_UV=12, LP_dual=120/12->10 (212 max_rects), dual_SAT_exact_R_bool=R_bin=12
+  [ 8] [PASS] d6_Delta_6_3            : 20x12, ones=120, R_real=6, i>=10, bin_UV=12, LP_dual=9999972/999999->10 (302 max_rects), dual_SAT_exact_R_bool=R_bin=12
+  [ 9] [PASS] d6_excised_6_3_t1       : 18x14, ones=126, R_real=6, i>=10, bin_UV=12, LP_dual=10499966/999998->11 (266 max_rects), dual_SAT_exact_R_bool=R_bin=12
+  [10] [PASS] d7_Delta_7_3            : 35x14, ones=245, R_real=7, i>=11, bin_UV=14, LP_dual=12249944/999998->13 (938 max_rects), dual_SAT_exact_R_bool=R_bin=14
+  [11] [PASS] d7_Fano3_Delta_7_3      : 20x20, ones=200, R_real=7, i>=12, bin_UV=15, LP_dual=13787804/999997->14 (749 max_rects), dual_SAT_exact_R_bool=R_bin=15
+  [12] [PASS] d8_STS8_4_Delta_8_4     : 38x24, ones=456, R_real=8, LP_dual=17999838/999995->18 (3122 max_rects)
+  [13] [PASS] d8_STS8_5_Delta_8_4     : 28x26, ones=364, R_real=8, LP_dual=17178511/999997->18 (2008 max_rects)
+  [14] [PASS] d9_AG23_5_Delta_9_4     : 41x28, ones=574, R_real=9, LP_dual=20289586/999995->21 (6243 max_rects)
+
+=== 2. VERIFYING d=6 SIZE WITNESSES ===
+  [PASS] d6_basic_17x18            : basic 17x18, R_real=6, (s+1)(t+1)=342
+  [PASS] d6_basic_32x11_KT_tight   : basic 32x11, R_real=6, (s+1)(t+1)=396
+
+=== 3. VERIFYING ALL 3 INFINITE ISOLATION FAMILIES (THEOREMS A, B, C) ===
+  [PASS] Theorem A M^+_{3, 4}: 13x13, R_real= 7, i=R_bool=R_bin=13 (= 3d-8)
+  [PASS] Theorem A M^+_{3, 6}: 19x19, R_real= 9, i=R_bool=R_bin=19 (= 3d-8)
+  [PASS] Theorem A M^+_{3, 8}: 25x25, R_real=11, i=R_bool=R_bin=25 (= 3d-8)
+  [PASS] Theorem A M^+_{3,10}: 31x31, R_real=13, i=R_bool=R_bin=31 (= 3d-8)
+  [PASS] Theorem A M^+_{3,12}: 37x37, R_real=15, i=R_bool=R_bin=37 (= 3d-8)
+  [PASS] Theorem B M^{++}_{3, 6}: 21x21, R_real=10, i=R_bool=R_bin=21 (= 3d-9)
+  [PASS] Theorem B M^{++}_{3, 8}: 27x27, R_real=12, i=R_bool=R_bin=27 (= 3d-9)
+  [PASS] Theorem B M^{++}_{3,10}: 33x33, R_real=14, i=R_bool=R_bin=33 (= 3d-9)
+  [PASS] Theorem B M^{++}_{3,12}: 39x39, R_real=16, i=R_bool=R_bin=39 (= 3d-9)
+  [PASS] Theorem C T^1(C_4): 12x12, R_real= 7, i=R_bool=R_bin=12
+  [PASS] Theorem C T^1(C_6): 18x18, R_real= 9, i=R_bool=R_bin=18
+  [PASS] Theorem C T^1(C_8): 24x24, R_real=11, i=R_bool=R_bin=24
+  [PASS] Theorem C T^2(C_4): 36x36, R_real=17, i=R_bool=R_bin=36
+  [PASS] Theorem C T^2(C_6): 54x54, R_real=21, i=R_bool=R_bin=54
+  [PASS] Theorem C T^2(C_8): 72x72, R_real=25, i=R_bool=R_bin=72
+
+=== 4. NEGATIVE TAMPER TESTS ON LP DUAL PACKING CERTIFICATES ===
+  [PASS] All 3 LP dual packing negative tamper tests raised VerificationError!
+
+ALL higher_d WITNESSES, LP DUALS, SAT OPTIMA & FAMILIES VERIFIED in 2.21s!
+python3 $s  2.20s user 0.02s system 97% cpu 2.274 total

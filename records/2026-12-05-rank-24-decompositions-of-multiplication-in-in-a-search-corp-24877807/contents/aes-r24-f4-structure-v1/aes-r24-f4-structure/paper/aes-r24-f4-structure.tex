@@ -1,0 +1,120 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\usepackage{xcolor}\definecolor{darkblue}{rgb}{0.1,0.2,0.5}
+\hypersetup{colorlinks=true,linkcolor=darkblue,citecolor=darkblue,urlcolor=darkblue}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{definition}
+\newtheorem{compresult}{Computational result}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\F}{\mathbb{F}}
+\title{Rank-$24$ decompositions of multiplication in $\F_{2^8}$ in a search corpus:\\ all $322$ factor through $\F_4$ and reduce to $17$ block structures}
+\author{Aditya Reddy Pullagurla\\ \small Independent researcher, Sydney, Australia\\ \small ORCID \href{https://orcid.org/0009-0005-2870-4637}{0009-0005-2870-4637}}
+\date{5 December 2026\\ \small Preprint, not peer reviewed}
+\sloppy\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Multiplication in the AES field $\F_{256}=\F_2[x]/(x^8+x^4+x^3+x+1)$ has bilinear rank $\mu_2(8)$ between $20$ and $24$ over $\F_2$ in the published literature; the upper bound $24$ comes from a classical construction through the subfield $\F_4$. Our lab corpus holds $333$ files that are $322$ distinct rank-$24$ decompositions: $317$ from flip-graph search, $2$ literature constructions and $3$ witnesses from a Frobenius-invariant SAT search. All are exact. We show by an exact computation that in every one of them the $24$ terms split into blocks that are $\F_4$-bilinear: in $61$ schemes into eight $3$-term blocks, each an $\F_4$-rank-$1$ product, and in $261$ schemes into five such blocks and one $9$-term block whose multiplication is isotopic to that of $\F_{16}$ (explicit certificate). The maximum packing of $\F_4$-bilinear triples is unique in every file. The $322$ schemes are not independent evidence: they have only $17$ distinct sets of block tensors ($15$ of the first shape, $2$ of the second). In every rank-$24$ file the spans of the factors of different blocks meet only in $0$, and no two terms share a factor at all, so no flip move applies to these schemes; a flip-graph search can move between them only through longer decompositions. This describes a search basin seeded from $\F_4$-tower constructions; it says nothing about rank-$24$ decompositions in general. The checks run in standard-library Python in about $7$ minutes.
+\end{abstract}
+
+\section{Setting}
+Let $\F_{256}=\F_2[x]/(m)$ with $m=x^8+x^4+x^3+x+1$ (the AES polynomial, \texttt{0x11b}), with basis $e_i=x^i$. A \emph{decomposition of length $R$} of its multiplication is a list of triples $(u_r,v_r,w_r)$, $r=1,\dots,R$, with $u_r,v_r$ $\F_2$-linear functionals on $\F_{256}$ and $w_r\in\F_{256}$, such that
+\[
+  xy=\sum_{r=1}^{R}u_r(x)\,v_r(y)\,w_r\qquad\text{for all }x,y\in\F_{256}.
+\]
+The least such $R$ is the bilinear rank $\mu_2(8)$; in general $\mu_q(n)$ denotes the bilinear rank of multiplication in $\F_{q^n}$ over $\F_q$. For a set $S$ of terms put $T_S(x,y)=\sum_{r\in S}u_r(x)v_r(y)w_r$ (the \emph{block tensor} of $S$), and call $(\dim\langle u_r\rangle,\dim\langle v_r\rangle,\dim\langle w_r\rangle)_{r\in S}$ the \emph{$\F_2$-dims} of $S$.
+
+$\F_{256}$ has a unique subfield $\F_4=\{0,1,\omega,\omega^2\}$. A block $S$ is \emph{$\F_4$-bilinear} if $T_S(\omega x,y)=T_S(x,\omega y)=\omega\,T_S(x,y)$ for all $x,y$. The full product is $\F_4$-bilinear, so a partition of the terms into blocks whose sum is the product says something only through the shapes of the blocks.
+
+\begin{lemma}\label{lem:rank1}
+If $S$ is $\F_4$-bilinear, $T_S\neq0$, and $S$ has $\F_2$-dims $(2,2,\cdot)$, then $T_S(x,y)=a(x)\,b(y)\,c$ for $\F_4$-linear maps $a,b:\F_{256}\to\F_4$ and some $c\in\F_{256}$. So $T_S$ is a product of $\F_4$-rank $1$.
+\end{lemma}
+\begin{proof}
+The left kernel $K_L=\{x:T_S(x,\cdot)=0\}$ contains $\bigcap_{r\in S}\ker u_r$, so $\dim_{\F_2}\F_{256}/K_L\le 2$; it is $\omega$-invariant because $T_S(\omega x,y)=\omega T_S(x,y)$. So $\F_{256}/K_L$ is a nonzero $\F_4$-space of $\F_2$-dimension at most $2$, i.e.\ a line $\F_4\bar x_0$. The same holds on the right with $\bar y_0$. Writing $\bar x=a(x)\bar x_0$, $\bar y=b(y)\bar y_0$ and using $\F_4$-bilinearity gives $T_S(x,y)=a(x)b(y)T_S(x_0,y_0)$.
+\end{proof}
+
+The hypothesis $T_S\neq0$ is checked directly for every block of every rank-$24$ file (Section~\ref{sec:verif}). A $3$-term block as in Lemma~\ref{lem:rank1} computes one $\F_4$-product $a(x)b(y)$ with $3$ multiplications over $\F_2$ ($\mu_2(2)=3$).
+
+\section{Results}
+
+\begin{compresult}\label{res:main}
+The lab corpus (Section~\ref{sec:data}) holds $333$ raw files that are $322$ distinct (by term multiset) rank-$24$ decompositions over $\F_2$ of multiplication in $\F_{256}=\F_2[x]/(x^8+x^4+x^3+x+1)$: $317$ flip-graph schemes, $2$ literature-construction seeds and $3$ Frobenius-$C_8$ SAT witnesses. Every one is exact: all $8\times8$ basis products and all $256\times256=65{,}536$ products agree with the field. In every one, the $24$ terms split into blocks that are $\F_4$-bilinear for the subfield $\F_4$ of $\F_{256}$:
+\begin{enumerate}
+\item[(a)] $61$ schemes ($56$ flip, $2$ literature, $3$ $C_8$) split into $8$ three-term blocks, each with $\F_2$-dims $(2,2,2)$, i.e.\ an $\F_4$-rank-$1$ product done with $3$ $\F_2$-multiplications (Lemma~\ref{lem:rank1});
+\item[(b)] $261$ schemes (all flip) split into $5$ such blocks and one $9$-term block. That block has $\F_2$-dims $(4,4,4)$, is $\F_4$-bilinear with $\F_4$-invariant spans, and has no zero divisors outside its kernels: $T_S(x,y)=0$ only if $x\in K_L$ or $y\in K_R$ (checked on all $65{,}536$ pairs). An explicit Albert isotope of it on its $16$-element image is commutative, associative and unital with no zero divisors, so it is the field $\F_{16}$; certified for $276$ of $276$ files with this shape ($261$ distinct schemes and their copies), $0$ failures.
+\end{enumerate}
+In every file the maximum packing of $\F_4$-bilinear $(2,2,2)$ triples is unique. In case (b) each file has exactly $5$ such triples, so the $9$-term block contains none.
+\end{compresult}
+
+\begin{compresult}\label{res:blocks}
+In each of the $347$ rank-$24$ files of the archive ($333$ corpus files and $14$ others, Section~\ref{sec:data}), take the blocks of Computational result~\ref{res:main}. Every block tensor $T_S$ is nonzero; the blocks partition the terms, and in each of the $341$ files in the AES polynomial basis (all corpus files among them) the block tensors sum to the product of $\F_2[x]/(\texttt{0x11b})$ on the basis. For any two distinct blocks $A,B$ the $\F_2$-span of the $u_r$ of $A$ meets the $\F_2$-span of the $u_r$ of $B$ only in $0$; the same holds for the $v_r$ and for the $w_r$. No two of the $24$ terms (in the same block or not) have equal $u$, equal $v$ or equal $w$. Among the $322$ distinct corpus schemes there are exactly $17$ distinct sets of block tensors $\{T_S\}$: $15$ of shape (a) ($10$ from the flip-graph files, $2$ literature seeds, $3$ $C_8$ witnesses) and $2$ of shape (b) (all flip). No set occurs in two of these three sources.
+\end{compresult}
+
+\paragraph{Flips and the block structure.} A flip combines two terms with a common factor, e.g.\ $u\otimes v\otimes w+u\otimes v'\otimes w'=u\otimes(v+v')\otimes w+u\otimes v'\otimes(w'-w)$ (and the analogous moves for a common $v$ or $w$). If two terms of different blocks share no nonzero factor, a flip acts inside one block, keeps that block's tensor, and keeps the new factors in the old spans of that block; so the set of block tensors is invariant under flips, and in particular a scheme of shape (a) cannot reach shape (b) by flips. For the schemes here the point is stronger: by Computational result~\ref{res:blocks} no two terms share any factor, so no flip applies to them at all. A walk can leave such a scheme only through a move that changes the length. The search logs of the corpus record that the walks at length $24$ moved by ``plus'' transitions to greater length followed by reductions, and that schemes of shape (b) appeared after plus moves that combined terms of different blocks; we did not re-run or check the walks. So the concentration of the $317$ flip schemes on $12$ sets of block tensors is an observed property of this corpus, not a consequence of the invariance argument.
+
+\paragraph{Reading.} Replace each block by its block tensor. In case (a) the $8$ block tensors are products of $\F_4$-rank $1$, so the scheme is the $\F_2$-expansion of an $\F_4$-bilinear algorithm of length $8$ for multiplication in $\F_{256}=\F_{4^4}$ over $\F_4$. In case (b) the block tensors are $5$ products of $\F_4$-rank $1$ and one $\F_4$-bilinear map isotopic to multiplication in $\F_{16}$ over $\F_4$ (the isotope is $\F_4$-bilinear because the maps $x\mapsto T_S(x,b_0)$ and $y\mapsto T_S(a_0,y)$ used to build it are $\F_4$-linear), which has $\F_4$-rank $\mu_4(2)=3$. So in case (b) the block tensors form an $\F_4$-bilinear algorithm of length $5+3=8$ once the $\F_{16}$ block is written with $3$ products over $\F_4$; but the scheme itself is \emph{not} the $\F_2$-expansion of such an algorithm, because its $9$-term block contains no $\F_4$-bilinear triple. In both cases the scheme factors through componentwise multiplication in $\F_4^8$, or in $\F_4^5\times\F_{16}$, \emph{as a bilinear algorithm}. It is not an algebra homomorphism: a field of order $256$ has no nonzero algebra homomorphism into $\F_4^8$.
+
+The length $8$ is the least possible: by the theorem of Winograd and de Groote as stated in \cite[Theorem~2.2]{BCPRRR21}, $\mu_q(n)\ge 2n-1$ with equality if and only if $n\le q/2+1$; for $q=n=4$ this gives $\mu_4(4)\ge8$, and the schemes of shape (a) give $\mu_4(4)\le8$. Hence $\mu_4(4)=8$, and an $\F_4$-algorithm of length $8$ cannot drop a block; this is a second reason why no block tensor can vanish.
+
+The literature seed built from $\mathbb{P}^1(\F_4)$ (five rational places and one place of degree $2$ with residue field $\F_{16}$~\cite{CO10,BBP20,BCPRRR21}) has shape (a): its $\F_{16}$ place is computed with $3$ products over $\F_4$. Shape (b) arises when such an $\F_{16}$ part is written instead with $9$ multiplications over $\F_2$ that do not split into $\F_4$-products ($\mu_2(4)=9$, see the remark below). Both shapes therefore come from the same route $\mu_2(8)\le\mu_2(2)\,\mu_4(4)=3\cdot8$.
+
+\begin{remark}[from the literature, not checked here]
+$R_{\F_2}(\F_4^8)=8\cdot3=24$ and $R_{\F_2}(\F_4^5\times\F_{16})=15+9=24$, by the theorem of Ja'Ja' and Takche~\cite{JT86} (the direct sum conjecture holds when one summand is a $2\times2\times2$ tensor, as $\F_4$ over $\F_2$ is) together with $\mu_2(4)=9$; Lavrauw and Sheekey~\cite[Theorem~3]{LS21} prove that every semifield of order $2^4$, $\F_{16}$ included, has tensor rank $9$ over $\F_2$.
+\end{remark}
+
+\section{Data}\label{sec:data}
+The archive holds $438$ scheme files (JSON, fields \texttt{U}, \texttt{V}, \texttt{W}: $R$ rows of $8$ bits, with $\sum_r U_{ri}V_{rj}W_{rk}=T_{ijk}$ where $e_ie_j=\sum_kT_{ijk}e_k$), with sha256 sums.
+\begin{itemize}
+\item \textbf{Corpus} ($333$ files). \texttt{lit/}: $2$ seeds built from the $\F_4$-tower construction ($\mathbb{P}^1(\F_4)$ and an elliptic curve over $\F_4$). \texttt{track\_a\_frob\_sat/}: $3$ rank-$24$ witnesses from a SAT search for decompositions invariant under the Frobenius group $C_8$. \texttt{track\_a\_flip/seeds\_r24\{,\_shattered,\_deep,\_hyper\}/}: $80+80+128+40=328$ files from flip-graph random walks started from $\F_4$-tower seeds; they are $317$ distinct schemes.
+\item \textbf{Other rank-$24$ files} ($14$): \texttt{track\_a\_flip/results/} and \texttt{tensors/}: $8$ in the AES polynomial basis and $6$ for the polynomial \texttt{0x11d} or for normal and self-dual bases. For the latter the verifier finds $\omega$ from the scheme's own product table, so it does not need the AES basis.
+\item \textbf{Controls} ($91$): $86$ files of rank $26$ ($40$ CRT seeds, $40$ non-$\F_4$ seeds, $6$ others), one each of rank $27$, $33$, $34$, $64$, and the rank-$27$ tower seed.
+\end{itemize}
+
+\section{Verification}\label{sec:verif}
+\textbf{Verifier} (\texttt{verify/gate\_f4\_partition\_verifier.py}, standard library, exact bit arithmetic). It was written for this check without reading the lab's earlier verifier code. For each file it (1) rebuilds the product from the terms and compares it with $\F_2[x]/(\texttt{0x11b})$ on the $8\times8$ basis and on all $256\times256$ pairs; (2) checks, without using the basis, that the product is a field of order $256$ (commutativity on the basis, associativity on all $512$ basis triples, which is complete because associativity is trilinear, a unique identity, and an inverse for each of the $255$ nonzero elements) and finds $\omega$ with $\omega^2+\omega+1=0$ in it; (3) tests all $\binom{R}{3}$ triples for $\F_2$-dims $(2,2,2)$ and $\F_4$-bilinearity; (4) finds all maximum packings of these triples by exact search; (5) for an empty residual checks $\F_4$-invariance of every block's spans, and for a $9$-term residual checks dims $(4,4,4)$, $\F_4$-bilinearity, invariant spans and nonsingularity on all $65{,}536$ pairs. \texttt{verify/gate\_summarize.py} groups files by term multiset.
+
+\textbf{Isotopy certificate} (\texttt{verify/gate\_isotopy\_f16\_check.py}). For each $9$-term block it picks $a_0\notin K_L$, $b_0\notin K_R$, builds $L(x)=T_S(x,b_0)$, $R(y)=T_S(a_0,y)$ (bijections onto the $16$-element image $W_S$) and checks the full table of $c_1\circ c_2=T_S(L^{-1}c_1,R^{-1}c_2)$: commutative, associative, identity $T_S(a_0,b_0)$, no zero divisors. A finite commutative associative ring with identity and no zero divisors is a field, here of order $16$.
+
+\textbf{Block structure} (\texttt{verify/block\_structure.py}, added after review, with its own arithmetic code). It takes the block partition from the verifier's output of the same run and, from the scheme files, asserts for each of the $347$ rank-$24$ files that every block tensor is nonzero, that the blocks partition the terms, that for the files in the AES basis (decided by comparing with its own $\F_2[x]/(\texttt{0x11b})$ table; $341$ files, every corpus file among them) the block tensors sum to that product, that for every pair of blocks the ranks of the $u$-, $v$- and $w$-factors are additive (the spans meet only in $0$), and that no two terms have an equal factor. It then counts the distinct sets of block tensors (each as its $8\times8$ basis table) among the $322$ distinct corpus schemes, per source (literature, $C_8$, flip-graph files) and shape, and asserts that no set occurs in two sources.
+
+\textbf{Controls} (\texttt{verify/gate\_controls.py}). C1: of $245$ random nonsingular $\F_2$-bilinear maps $\F_2^4\times\F_2^4\to\F_2^4$, $240$ have an isotope that is not a field, so the isotopy check is not vacuous; nonsingularity alone would not give $\F_{16}$, since there are $3$ isotopism classes of semifields of order $16$, only one of them the field~\cite[Section~4]{LS21}. C2: an $\F_4^8$ scheme moved to another basis by a transvection that is not $\F_4$-semilinear is still detected as $\F_4^8$. C3: a scheme with one flipped bit is rejected. Every control file of rank $26$, $27$ (flipped), $33$, $34$, $64$ has $0$ $\F_4$-bilinear $(2,2,2)$ triples; the rank-$27$ tower seed splits into $9$ triples.
+
+\textbf{Runs.} \texttt{run\_verify.sh} repeats everything, and \texttt{verify/check\_expected.py} compares the fresh output with the archived results in \texttt{results/} file by file and asserts the headline numbers above; a mismatch prints \texttt{FAIL} and gives a nonzero exit code. The log of a run from a fresh unpacking of the archive is in \texttt{logs/rerun\_unzipped/}; it ends with \texttt{ALL CHECKS PASSED}. On an Apple M5 Max (one process, Python 3.9) the whole script takes about $7$ minutes on an idle machine.
+
+\textbf{Earlier lab verifiers.} Two C++ programs and a Python census written earlier in the lab (not in the archive; their logs are in \texttt{logs/gate\_review/}) were recompiled with \texttt{-Werror} and re-run. They give $317$ unique flip schemes, $261+56$, $188/188$ tamper and control checks, output byte-identical to the archived one (sha256 \texttt{2dc5f07b\ldots}); a cross-check reports $327/327$ matched; the census gives $56+261$ with $0$ escapes and equals the archived census apart from its elapsed-time field. Lines of those logs about $\F_3$ schemes and $4\times4\times4$ matrix multiplication are outside this record.
+
+\section{Prior work}
+The route to $24$ through $\F_4$ is classical: $\mu_2(8)\le\mu_2(2)\,\mu_4(4)=3\cdot8=24$ (Cenk and \"Ozbudak~\cite{CO10}; see also~\cite{BCPRRR21,BBP20}), and a quantum circuit for $\F_{2^8}$ multiplication with an algebraic-curve construction of this type is in~\cite{LLZLD25}. The $\F_4^8$ and $\mathbb{P}^1(\F_4)$ structure of our seeds is known by construction. The rank itself is open: the table of Dumas, Lia and Sheekey~\cite{DLS26} gives $20\le\mu_2(8)\le24$, which we take as the published range. An earlier record of ours claims the lower bound $\mu_2(8)\ge22$ by a computer-assisted proof~\cite{P16}; it has not been refereed, and nothing here depends on it. Exhaustive searches for optimal formulas~\cite{BDEZ12,Cov19} stop at degree $6$ or $7$. Khoruzhii, Gel\ss\ and Pokutta~\cite{KGP26} ran automatic flip-graph search on multiplication in $\mathrm{GF}(2^8)$; their table gives bilinear rank $26$ for their search and credits $24$ to the Cenk--\"Ozbudak construction. This agrees with our non-$\F_4$ rank-$26$ controls.
+
+We searched arXiv (2020--2026), Zenodo, GitHub, and flip-graph and AI-lab search results on 2 and 5 December 2026 and found no paper, table or repository that classifies the subfield structure of rank-$24$ decompositions of $\F_{256}$. A search of works citing~\cite{CO10,BDEZ12,Cov19} on OpenAlex could not be completed (rate limit). We know of no theorem that forces every rank-$24$ decomposition to factor through $\F_4$. This is not a claim of priority; the statement here is a modest empirical fact about a seeded search corpus, and Computational result~\ref{res:blocks} shows that much of it is inherited from the seeds.
+
+\section{Limits}
+\begin{itemize}
+\item The result is about the studied corpus. The flip-graph schemes descend from $\F_4$-tower seeds, and the $317$ flip schemes carry the information of only $12$ sets of block tensors (Computational result~\ref{res:blocks}). Only the $3$ $C_8$ SAT witnesses come from a separate search, and they have shape (a) too.
+\item No flip applies to the saved schemes; the walks moved through longer decompositions. We did not examine the walk histories, the plus moves or the reductions of the search; what we say about them comes from its logs.
+\item It does not explain why no decomposition of length below $24$ was found, and it gives no lower bound for $\mu_2(8)$.
+\item We did not test external rank-$24$ decompositions, for example the one in the repository of~\cite{KGP26}.
+\end{itemize}
+
+\section{How to verify}
+From the archive root: \texttt{bash run\_verify.sh} (Python~3 standard library; about $7$ minutes on one core of an Apple M5 Max). It checks the sha256 sums of the data, runs the verifier, the summary, the isotopy check, the controls and the block-structure check, and ends with \texttt{ALL CHECKS PASSED}. Expected summary: $333$ raw files, $322$ distinct, verdicts $61$ $\F_4^8$ and $261$ $\F_4^5\times\F_{16}$; isotopy $276/276$; controls C1--C3 pass; $347$ rank-$24$ files with trivial cross-block spans and no shared factors, block sums equal to the field product in the $341$ AES-basis files, and $17$ distinct sets of block tensors ($15+2$; literature $2$, $C_8$ $3$, flip $12$).
+
+\paragraph{AI disclosure.} Text and code were produced with substantial help from AI systems (Google Gemini, Anthropic Claude, OpenAI ChatGPT); the author directed the work.
+
+\begin{thebibliography}{99}
+\bibitem{BCPRRR21} S.~Ballet, J.~Chaumine, J.~Pieltant, M.~Rambaud, H.~Randriambololona, R.~Rolland, On the tensor rank of multiplication in finite extensions of finite fields and related issues in algebraic geometry, \emph{Russian Math. Surveys} 76(1) (2021), 29--89. doi:10.1070/RM9928, arXiv:1906.07456v2 (Theorem~2.2 read in v2).
+\bibitem{BBP20} S.~Ballet, A.~Bonnecaze, B.~Pacifico, Multiplication in finite fields with Chudnovsky-type algorithms on the projective line, arXiv:2007.16082 (2020).
+\bibitem{BDEZ12} R.~Barbulescu, J.~Detrey, N.~Estibals, P.~Zimmermann, Finding optimal formulae for bilinear maps, WAIFI 2012, LNCS 7369, Springer (2012), 168--186. doi:10.1007/978-3-642-31662-3\_12.
+\bibitem{CO10} M.~Cenk, F.~\"Ozbudak, On multiplication in finite fields, \emph{J. Complexity} 26(2) (2010), 172--186. doi:10.1016/j.jco.2009.11.002.
+\bibitem{Cov19} S.~Covanov, Improved method for finding optimal formulas for bilinear maps in a finite field, \emph{Theoret. Comput. Sci.} 790 (2019), 41--65. doi:10.1016/j.tcs.2019.04.029, arXiv:1705.07728.
+\bibitem{DLS26} J.-G.~Dumas, S.~Lia, J.~Sheekey, Computational explorations on the tensor rank and the additive complexity of semifields, ISSAC 2026. doi:10.1145/3815436.3815471. The arXiv version, arXiv:2602.09577, is titled ``Computational Explorations on Semifields''.
+\bibitem{JT86} J.~Ja'Ja', J.~Takche, On the validity of the direct sum conjecture, \emph{SIAM J. Comput.} 15(4) (1986), 1004--1020. doi:10.1137/0215071.
+\bibitem{KGP26} K.~Khoruzhii, P.~Gel\ss, S.~Pokutta, Tensor decomposition for non-Clifford gate minimization, arXiv:2602.15285v2 (2026); repository ZIB-IOL/polytof.
+\bibitem{LS21} M.~Lavrauw, J.~Sheekey, The tensor rank of semifields of order 16 and 81, arXiv:2102.01997v1 (2021).
+\bibitem{LLZLD25} H.~Liao, Q.~Luo, Y.~Zheng, Y.~Lv, L.~Ding, Quantum circuit implementation for $\F_{2^8}$ multiplication based on algebraic curve method, \emph{Quantum Inf. Process.} (2025). doi:10.1007/s11128-025-04749-y.
+\bibitem{P16} A.~R.~Pullagurla, Exact and improved bilinear ranks of small finite-field extensions, Zenodo (2026). doi:10.5281/zenodo.24553239.
+\end{thebibliography}
+\end{document}

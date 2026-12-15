@@ -1,0 +1,26 @@
+theorem FlatDurer.Final.final_fixedAxisClosed :
+  Exists
+    (fun (S : Finset FlatDurer.E3) =>
+    And (Eq (Finset.card S) (OfNat.ofNat 276))
+      (And
+        (forall (p : FlatDurer.E3),
+        Membership.mem S p → (forall (i : Fin (OfNat.ofNat 3)),
+        Exists (fun (q : Rat) => Eq (WithLp.ofLp p i) (Rat.cast q))))
+        (And (FlatDurer.IsTriangulatedPolytope S)
+          (forall (s : Real),
+          LT.lt (OfNat.ofNat 0) s → LE.le s
+              (HPow.hPow (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) (OfNat.ofNat 538)) →
+          And (FlatDurer.IsTriangulatedPolytope (FlatDurer.squeezed S FlatDurer.e₃ s))
+            (And (Eq (Finset.card (FlatDurer.faces (FlatDurer.squeezed S FlatDurer.e₃ s))) (OfNat.ofNat 548))
+              (FlatDurer.HasNoNet (FlatDurer.faces (FlatDurer.squeezed S FlatDurer.e₃ s)))))))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 32485 declarations with no errors
+$B/nanoda_bin nanoda.json  364.12s user 7.04s system 99% cpu 6:12.62 total
+EXIT 0

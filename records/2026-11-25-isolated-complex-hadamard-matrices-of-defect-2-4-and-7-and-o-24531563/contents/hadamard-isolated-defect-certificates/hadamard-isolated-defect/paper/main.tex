@@ -1,0 +1,209 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,amsmath}
+\usepackage[margin=1.0in]{geometry}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Q}{\mathbb{Q}}
+\DeclareMathOperator{\Tr}{Tr}
+
+\title[Isolated complex Hadamard matrices with positive defect]{Isolated complex Hadamard matrices of defect $2$, $4$ and $7$, and of order $12$}
+\author{Aditya Reddy Pullagurla}
+\address{Independent Researcher}
+\email{aditya@outlook.com.au}
+\date{\today}
+
+\begin{document}
+
+\begin{abstract}
+Hall and Nicoara recently gave the first isolated complex Hadamard matrix with positive defect:
+a Butson matrix of order $13$ and defect $1$. We give two further sufficient conditions for
+isolation: one in terms of the gradient of their cubic obstruction, for any defect, and a
+third-order condition for defect $1$ when the cubic obstruction vanishes. With these, and with
+the Hall--Nicoara criterion itself, we find isolated Butson Hadamard matrices of order $12$ and
+defect $1$, and isolated matrices of order $14$ and $16$ with defects $2$, $4$ and $7$. All
+certificates are exact.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+A complex Hadamard matrix $H\in M_n(\C)$ has $|H_{ij}|=1$ and $HH^*=nI$; it is \emph{dephased}
+if its first row and column are all $1$. It is \emph{isolated} if every complex Hadamard matrix
+close enough to it is equivalent to it (up to permutations and multiplication of rows and
+columns by phases). The \emph{defect} $d(H)$ \cite{TZ} is the dimension of the space $T_H$ of
+real matrices $R$, with zero first row and column, satisfying the linearized Hadamard
+equations; equivalently, with
+\[
+h_R=\tfrac1n(R\circ H)H^*,
+\]
+$T_H=\{R:\ h_R=h_R^*\}$. Defect $0$ implies isolation. Banica, \"Ozteke and Pittau
+conjectured the converse \cite{BOP}; Hall and Nicoara \cite{HN} disproved it with a Butson
+matrix in $BH(13,6)$ of defect $1$, using the cubic
+\[
+\mathcal O_H(R)=\tau(h_R^3)-\frac1{n^2}\sum_{i,j}R_{ij}^3\qquad(R\in T_H),\qquad \tau=\tfrac1n\Tr :
+\]
+if $d(H)=1$ and $\mathcal O_H\ne0$, then $H$ is isolated.
+
+\begin{theorem}\label{thm:main}
+The following dephased Butson Hadamard matrices from the classification of Lampio,
+\"Osterg\aa rd and Sz\"oll\H{o}si \cite{LOS} are isolated:
+\begin{enumerate}
+\item six matrices in $BH(12,6)$ of defect $1$;
+\item matrices in $BH(14,4)$ of defect $1$, $2$ and $4$;
+\item a matrix in $BH(16,4)$ of defect $7$.
+\end{enumerate}
+\end{theorem}
+
+Table~\ref{tab:list} identifies them. In particular there are isolated complex Hadamard
+matrices of positive defect of order $12$, and of defect up to $7$. A scan of the classified
+Butson matrices of order $\le11$ in \cite{LOS} found none of positive defect that these criteria
+certify as isolated; this says nothing about other matrices of order $\le11$.
+
+\section{Two criteria}
+
+\begin{theorem}[gradient criterion]\label{thm:grad}
+If the system $\nabla\mathcal O_H(R)=0$ (that is, $d(H)$ real quadratic equations on $T_H$) has
+no real solution $R\ne0$, then $H$ is isolated.
+\end{theorem}
+
+\begin{proof}
+Suppose $H$ is not isolated. As in the proof of \cite[Prop.~3.2]{HN}, there are inequivalent
+dephased Hadamard matrices $H_m\to H$ such that, with $U_m=\frac1nH_mH^*$ and
+$t_m=\|U_m-I\|$, a subsequence of $(U_m-I)/(it_m)$ converges to $h_R$ for some
+$0\ne R\in T_H$. Let $u=H/\sqrt n$, $p_i=e_{ii}$ and, for $S\in T_H$,
+$q_i(S)=u\,\mathrm{diag}(S_{i1},\dots,S_{in})\,u^*$. Then $\sum_ip_iq_i(S)=h_S$ and
+$\sum_i[p_i,q_i(S)]=h_S-h_S^*=0$. The lemma of \cite[Lemma~3.1]{HN} (due to Nicoara) applied
+to this relation gives
+\[
+\tau(h_Sh_R^2)=\sum_i\tau(p_iq_i(S)h_R^2)=\sum_i\tau(p_ih_Rq_i(S)h_R),
+\]
+and since $(h_Ru)_{ij}=R_{ij}u_{ij}$ and $|u_{ij}|^2=1/n$, the right side equals
+$\frac1{n^2}\sum_{i,j}S_{ij}R_{ij}^2$. As
+$\frac{d}{d\varepsilon}\mathcal O_H(R+\varepsilon S)|_{0}=3\bigl(\tau(h_Sh_R^2)-\frac1{n^2}\sum S_{ij}R_{ij}^2\bigr)$,
+this says $\nabla\mathcal O_H(R)=0$, a contradiction. \cite{HN} use only $S=R$, which gives
+$\mathcal O_H(R)=0$.
+\end{proof}
+
+For $d(H)=1$ this is the Hall--Nicoara criterion. For larger $d$ it is a much weaker
+requirement than $\mathcal O_H\ne0$ on $T_H\setminus0$, which can never hold for $d\ge2$, since a
+real cubic form in two or more variables has a nontrivial zero. A convenient certificate is
+that the $d$ quadrics $\partial\mathcal O_H$ generate an ideal containing all monomials of some
+degree; then they have no common nonzero complex zero.
+
+\begin{theorem}[third-order criterion]\label{thm:third}
+Let $d(H)=1$, $T_H=\R R_1$, and $\mathcal O_H(R_1)=0$. Let $F(R)=\frac1n(H\circ e^{iR})(H\circ e^{iR})^*-I$,
+so $DF(0)[V]=i(h_V-h_V^*)$, and let $W_2$ be a real matrix with zero first row and column such
+that $F$ vanishes to second order along $tR_1+t^2W_2$. If
+\[
+g_3=\tau\bigl(h_{R_1}\,F_3\bigr)\ne0,
+\]
+where $F_3$ is the $t^3$-coefficient of $F(tR_1+t^2W_2)$, then $H$ is isolated.
+\end{theorem}
+
+\begin{proof}
+Let $\mathcal I$ be the image of $DF(0)$ and $\Pi$ the orthogonal projection onto $\mathcal I$ for
+$\langle X,Y\rangle=\tau(XY)$. Writing $R=tR_1+w$ with $w\perp T_H$, the equation
+$\Pi F(tR_1+w)=0$ has, by the implicit function theorem, a unique real-analytic solution
+$w=\psi(t)$ near $0$, and every dephased Hadamard matrix $H\circ e^{iR}$ near $H$ is of this
+form. Such a matrix must also satisfy $g(t):=\tau\bigl(h_{R_1}F(tR_1+\psi(t))\bigr)=0$. For every
+real $W$, $\tau(h_{R_1}DF(0)[W])=-2\,\mathrm{Im}\,\tau(h_{R_1}h_W)=0$, because
+$\Tr(h_{R_1}h_W)=\frac1n\sum R_{1,ij}W_{ij}$ is real. Hence the expansion of $g$ involves only the
+nonlinear terms of $F$; the $t^2$-coefficient is a multiple of $\mathcal O_H(R_1)=0$, and the
+$t^3$-coefficient is $g_3$. So $g(t)=g_3t^3+O(t^4)$ has an isolated zero at $t=0$, and no
+other dephased Hadamard matrix is near $H$.
+\end{proof}
+
+\section{The examples}
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{llccl}
+\toprule
+class & line in \cite{LOS} & $d(H)$ & criterion & certificate\\
+\midrule
+$BH(12,6)$ & 8583, 8626 & 1 & \cite{HN} & $\mathcal O_H(R_1)=-8156393/6$\\
+$BH(12,6)$ & 8160, 8255, 8569, 8590 & 1 & Thm.~\ref{thm:third} & $\mathcal O_H=0$, $g_3=\pm\frac34\sqrt3$\\
+$BH(14,4)$ & 644 & 1 & Thm.~\ref{thm:third} & $\mathcal O_H=0$, $g_3=129/98$\\
+$BH(14,4)$ & 647 & 2 & Thm.~\ref{thm:grad} & see below\\
+$BH(14,4)$ & 656 & 4 & Thm.~\ref{thm:grad} & degree-$5$ Macaulay matrix, rank $56/56$\\
+$BH(16,4)$ & 1771119 & 7 & Thm.~\ref{thm:grad} & degree-$8$ Macaulay matrix, rank $3003/3003$\\
+\bottomrule
+\end{tabular}
+\caption{Isolated Butson Hadamard matrices of positive defect. ``Line'' refers to the line of
+the file \texttt{BH-$n$-$q$.txt} in \cite{LOS}. For $g_3$, $R_1$ is a primitive integer generator of
+$T_H$, so its sign and scale depend on that choice.}
+\label{tab:list}
+\end{table}
+
+For each matrix we check exactly (over $\Q(i)$ or $\Q(\omega)$, $\omega=e^{2\pi i/3}$) that it is
+Hadamard and dephased, compute $T_H$ and $d(H)$ as an exact rational nullspace, and evaluate
+$\mathcal O_H$ exactly on an integer basis of $T_H$. For the Hall--Nicoara order-$13$ example
+(line $394$ of \texttt{BH-13-6.txt}) this reproduces $|\mathcal O_H(R_1)|=168/169$.
+
+\emph{Order 12.} Lines $8583$ and $8626$ have $\mathcal O_H(R_1)=-8156393/6\ne0$, so they are isolated
+by the criterion of \cite{HN} alone. Lines $8160$, $8255$, $8569$, $8590$ have $\mathcal O_H=0$; in
+each case $W_2$ is unique (it is $\sqrt3$ times a rational matrix), the second-order equation is
+checked exactly, and $g_3=\pm\frac34\sqrt3$, computed in $\Q(i,\sqrt3)$.
+
+\emph{Defect 2.} For line $647$ of $BH(14,4)$, in an integer basis of $T_H$,
+\[
+\mathcal O_H(xR_1+yR_2)=\tfrac3{196}\,y\,(x^2+3xy+y^2).
+\]
+With $f=y(x^2+3xy+y^2)$, $f_x=y(2x+3y)$ and $f_y=x^2+6xy+3y^2$, and
+$(2x+9y)f_x-4yf_y=15y^3$. So a common zero of $f_x,f_y$ has $y=0$ and then $x^2=0$; by
+Theorem~\ref{thm:grad} the matrix is isolated.
+
+\emph{Defects 4 and 7.} For line $656$ of $BH(14,4)$ ($d=4$) and line $1771119$ of $BH(16,4)$
+($d=7$), the gradient quadrics of $\mathcal O_H$ span, together with their multiples, every
+monomial of degree $5$ (resp.\ $8$): the corresponding Macaulay matrices have full rank modulo
+a prime ($10^6+3$, resp.\ $32003$), hence over $\Q$. So the gradient has no common nonzero
+complex zero, and Theorem~\ref{thm:grad} applies. (For $d=7$ the ranks in degrees $2,\dots,7$
+are those of a regular sequence of seven quadrics.)
+
+\begin{remark}
+The matrix $A_{15}$ of order $15$ built from the line graph of the Petersen graph (constructed by
+Chan \cite{Chan}) has defect $16$, and its isolation is recorded as undecided in the online
+catalogue of complex Hadamard matrices accompanying \cite{TZ2}. The
+search behind this paper also produced a degree-$8$ certificate for the gradient criterion for
+this matrix, but we have not been able to check it independently, so we make no claim about it.
+\end{remark}
+
+\section*{Verification}
+
+The accompanying files contain the eleven matrices used (copied verbatim, with attribution,
+from the dataset of \cite{LOS}) and the programs that check every statement in
+Section~3 in exact arithmetic, written independently of the search code. The checks run in
+seconds, except the defect-$7$ Macaulay computation (about seven minutes).
+
+\subsection*{Use of AI}
+The search and the checking programs were written with substantial help from AI assistants.
+The author directed the work, checked the arguments, and takes full responsibility for the
+paper.
+
+\begin{thebibliography}{9}
+\bibitem{BOP} T.~Banica, D.~\"Ozteke, L.~Pittau, \emph{Isolated partial Hadamard matrices and
+related topics}, Open Syst. Inf. Dyn. \textbf{25} (2018).
+\bibitem{Chan} A.~Chan, \emph{Complex Hadamard matrices and strongly regular graphs}, arXiv:1102.5601.
+\bibitem{HN} S.~Hall, R.~Nicoar\u{a}, \emph{An isolated complex Hadamard matrix with nonzero
+defect}, arXiv:2611.20136 (2026).
+\bibitem{LOS} P.~H.~J.~Lampio, P.~R.~J.~\"Osterg\aa rd, F.~Sz\"oll\H{o}si, \emph{Orderly generation of
+Butson Hadamard matrices}, Math. Comp. (2020), doi:10.1090/mcom/3453; dataset
+doi:10.5281/zenodo.2585765.
+\bibitem{TZ2} W.~Tadej, K.~\.Zyczkowski, \emph{A concise guide to complex Hadamard matrices}, Open
+Syst. Inf. Dyn. \textbf{13} (2006), 133--177.
+\bibitem{TZ} W.~Tadej, K.~\.Zyczkowski, \emph{Defect of a unitary matrix}, Linear Algebra Appl.
+\textbf{429} (2008).
+\end{thebibliography}
+
+\end{document}

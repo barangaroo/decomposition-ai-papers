@@ -1,0 +1,41 @@
+Thu Dec  3 05:49:37 +07 2026
+=== 1. Exact Rational Budget Audit (fractions.Fraction, ZERO floats) ===
+  n=    2: eps=1/16   , r=3/20   , theta=0.00000, tau=0.034965, step3=-0.014686 [PASS]
+  n=    3: eps=1/24   , r=3/30   , theta=0.44444, tau=0.022422, step3=-0.080415 [PASS]
+  n=    4: eps=1/32   , r=3/40   , theta=0.57365, tau=0.016502, step3=-0.111712 [PASS]
+  n=    5: eps=1/40   , r=3/50   , theta=0.64596, tau=0.013055, step3=-0.130023 [PASS]
+  n=   10: eps=1/80   , r=3/100  , theta=0.77969, tau=0.006386, step3=-0.165644 [PASS]
+  n=  100: eps=1/800  , r=3/1000 , theta=0.88854, tau=0.000626, step3=-0.196619 [PASS]
+  n=10000: eps=1/80000, r=3/100000, theta=0.89989, tau=0.000006, step3=-0.199966 [PASS]
+  Symbolic monotonicity for all n >= 2: eps_n = 1/(8n) <= 1/16, tau_n <= 5/143,
+  (1 - r_n)(1 - theta_n) = (10n^2 + 111n + 27)/(100n^2) > 1/10 [ALL PASS]
+
+=== 2. Step 2 (2-Face L^1-Edge-Gradient & Summation-by-Parts) Stress Test ===
+  n=2 (r=0.1500, 300 trials): min S=0.00000, min global slack=0.000e+00 [PASS]
+  n=3 (r=0.1000, 300 trials): min S=0.00000, min global slack=0.000e+00 [PASS]
+  n=4 (r=0.0750, 250 trials): min S=0.64582, min global slack=4.810e+00 [PASS]
+  n=5 (r=0.0600, 150 trials): min S=4.17110, min global slack=4.821e+01 [PASS]
+  n=6 (r=0.0500,  40 trials): min S=32.98942, min global slack=5.135e+02 [PASS]
+
+=== 3. Exact Polytope Illumination Audit (n = 2, 3, 4; eps_n = 1/(8n)) ===
+  n=2: exact Q_2 rejected (verts=4); 1-vtx, 1-facet, all-vtx, 30/30 random asymmetric -> ALL ILLUMINATED [PASS]
+  n=3: exact Q_3 rejected (verts=8); 1-vtx, 1-edge, 1-facet, all-vtx, 30/30 random asymmetric -> ALL ILLUMINATED [PASS]
+  n=4: exact Q_4 rejected (verts=16); 1-vtx, 1-edge, 1-facet, all-vtx, 30/30 random asymmetric -> ALL ILLUMINATED [PASS]
+
+=== 4. Smooth l_p-Ball Illumination Audit (n = 2, 3, 4, 5) ===
+  n=2, p= 13 (n^(-1/p)=0.94808 >= 1-eps=0.93750): 50,000 pts illuminated by 3 dirs (max min-dot=-0.25000) [PASS]
+  n=3, p= 28 (n^(-1/p)=0.96152 >= 1-eps=0.95833): 50,000 pts illuminated by 7 dirs (max min-dot=-0.25000) [PASS]
+  n=4, p= 46 (n^(-1/p)=0.97031 >= 1-eps=0.96875): 50,000 pts illuminated by 15 dirs (max min-dot=-0.25000) [PASS]
+  n=5, p= 66 (n^(-1/p)=0.97591 >= 1-eps=0.97500): 50,000 pts illuminated by 31 dirs (max min-dot=-0.25000) [PASS]
+
+=== 5. Difference-Body Cube Stability Audit (n = 2, 3, 4, 5) ===
+  n=2: alpha_S=0.02003, 1-2*alpha_S=0.95994 <= inscribed box=0.95994 <= 1.0 [PASS]
+  n=3: alpha_S=0.02336, 1-2*alpha_S=0.95327 <= inscribed box=0.97400 <= 1.0 [PASS]
+  n=4: alpha_S=0.01968, 1-2*alpha_S=0.96064 <= inscribed box=0.97784 <= 1.0 [PASS]
+  n=5: alpha_S=0.01674, 1-2*alpha_S=0.96651 <= inscribed box=0.98169 <= 1.0 [PASS]
+
+ALL AUDITS PASSED!
+real 0.82
+user 0.82
+sys 2.36
+EXIT 0

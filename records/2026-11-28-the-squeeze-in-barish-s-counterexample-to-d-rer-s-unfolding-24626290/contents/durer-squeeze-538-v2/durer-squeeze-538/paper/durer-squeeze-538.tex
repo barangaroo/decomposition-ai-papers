@@ -1,0 +1,112 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{definition}
+\newtheorem*{compres}{Computational result}
+\title{The squeeze in Barish's counterexample to D\"urer's unfolding conjecture:\\ independent checks, and a kernel-checked bound $2^{-538}$ in place of $2^{-32768}$}
+\author{Aditya Reddy Pullagurla\\ \small Independent Researcher}
+\date{28 November 2026 (version 2)}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+On 27 November 2026 R.~D.~Barish registered a Lean~4 proof that a convex polyhedron with $276$ vertices has no edge unfolding after every vertical squeeze by a factor $0<s\le 2^{-32768}$, refuting D\"urer's conjecture. The counterexample and the proof are his. We report three checks. (1) His central finite lemma, re-derived from the coordinates by two programs of ours that do not read his certificate. (2) A $9$-file modification of his Lean proof in which the same statement holds for all $0<s\le 2^{-538}$; it is accepted by the Lean kernel and by the independent checkers con-ron and NanoDa. (3) A direct search: the unsqueezed solid, and its squeezes by $2^{-8}$ and $2^{-16}$, have nets, which we give; from $2^{-24}$ on the search found none. Item (3) is numerical and is not a proof. Version 2 adds, as a supplement, an unreviewed draft of a hand proof for $0<s\le 2^{-64}$.
+\end{abstract}
+
+\section{What is being checked}
+D\"urer's problem, posed by Shephard~\cite{shephard}, asks whether every convex polyhedron can be cut along edges and unfolded into the plane in one piece without overlap. Barish's Lean development~\cite{barish} (registry entry \texttt{PALOMAR-2026-11-27-000021}, repository commit \texttt{5f383e1}) states and proves that the answer is no. Its fixed-axis theorem concerns one explicit solid $S$: a tetrahedron carrying on each face a copy of a $71$-vertex concave roof, the \emph{template}, with relief $2^{-16}$; $S$ has $276$ vertices with dyadic rational coordinates and $548$ triangular faces. The theorem says that for every $0<s\le 2^{-32768}$ the vertical squeeze $(x,y,z)\mapsto(x,y,sz)$ of $S$ is a convex polyhedron with $548$ triangular faces and no net. Related earlier work: Ghomi~\cite{ghomi} (stretching makes every convex polyhedron unfoldable), O'Rourke~\cite{orourke} (nearly flat caps with acute triangles unfold), Barvinok and Ghomi~\cite{bg} (a first-order obstruction for pseudo-edge unfoldings).
+
+His proof has a finite part and an analytic part. For a cut forest \texttt{par} of the template (each interior vertex $x$ has a parent along an edge, towards the rim) and curvature coefficients $\kappa_z>0$, define the edge score
+\[
+E(x)=\sum_{z\in S_x}\kappa_z\,(P_{\mathrm{par}(x)}-P_x)\cdot(P_x-P_z),
+\]
+where $S_x$ is the subtree of $x$ and $P_z$ the planar position of vertex $z$, and a similar pair of sums $\Phi_0,\Phi_1$ at one vertex, the hub. The \emph{template lemma} says every cut forest has $E(x)<0$ for some $x$, or $\Phi_0>0$ and $\Phi_1>0$. The analytic part shows that such a witness forces two faces to overlap once $s$ is small enough.
+
+\section{Check 1: the template lemma, re-derived}
+\begin{compres}
+Every rim forest of the template has an edge witness or the hub witness.
+\end{compres}
+Method. Program \texttt{verify/cegar\_template.py} reads only the $71$ coordinate rows and $137$ faces. It encodes rim forests in SAT ($5936$ variables, $52440$ structural clauses), asks CaDiCaL for a forest, evaluates $E$ and $\Phi_0,\Phi_1$ in exact rational arithmetic, and adds a clause that excludes every forest sharing the facts the found witness used. It reports unsatisfiable after $258$ forests and $1141$ learned clauses ($1132$ edge, $9$ hub), in $23$ to $27$ seconds on a laptop. A second program, \texttt{verify/verify\_sat.py}, written separately (integer arithmetic, curvature by a shoelace formula), re-derives the validity of all $1141$ clauses, confirms unsatisfiability with Glucose~4 and MiniSat~2.2, confirms that the structural clauses alone are satisfiable and that the edge clauses alone are satisfiable (so the hub test is needed), and tests the encoding on $3000$ random forests. Neither program reads the upstream clause tables or LRAT data. This agrees with the upstream lemma \texttt{cert\_template\_witness}.
+
+We also rebuilt the upstream repository (Lean \texttt{v4.35.0-rc2}, $2766$ jobs, $4$~min $33$~s) with no errors; its thirteen theorems depend only on \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}.
+
+\section{Check 2: the squeeze bound}
+\begin{theorem}[kernel-checked]\label{thm}
+For the same solid $S$ and every $0<s\le 2^{-538}$, the vertical squeeze of $S$ by $s$ is a convex polyhedron with $548$ triangular faces and has no net. (Upstream: $0<s\le 2^{-32768}$.)
+\end{theorem}
+Where the upstream bound comes from. The analytic lemmas need a margin $m$ with $E(x)\le -m$, respectively $\Phi_i\ge m$, and conditions of the form $2^{161}\,t\le 2^{-319}\,m$ for $t=s^2$. Upstream obtains $m$ from integrality: the scores are rationals with a common denominator at most $2^{34236}$, so a nonzero score has absolute value at least $2^{-34236}$. The exponent $32768$ is a consequence of that denominator, not of the geometry.
+
+The repository also contains a kernel-checked version of the template lemma with tolerance $\delta=2^{-74}$ (\texttt{cert\_template\_witness\_robust}, used upstream only for a larger polyhedron): every forest has an $x$ with
+$\sum_{z\in S_x}\kappa_z\bigl((P_{\mathrm{par}(x)}-P_x)\cdot(P_x-P_z)+\delta\,\|P_{\mathrm{par}(x)}-P_x\|_1\|P_x-P_z\|_1\bigr)<0$, or the analogous strengthened hub inequalities.
+
+\begin{lemma}\label{margin}
+A witness with tolerance $\delta$ has margin $m=\delta\cdot\kappa_{\min}\cdot d_{\min}^2$, where $\kappa_{\min}=\min_z\kappa_z$ and $d_{\min}$ is the least $\ell^1$ distance between two template vertices.
+\end{lemma}
+\begin{proof}
+Write the strengthened sum as $\sum_z g_z$ and put $h_z=\kappa_z\|P_{\mathrm{par}(x)}-P_x\|_1\|P_x-P_z\|_1\ge 0$, so $E(x)=\sum_z g_z-\delta\sum_z h_z$. If $\sum_z g_z<0$ then some $g_z<0$; for that $z$ neither vector is zero (otherwise $g_z=0$), so $h_z\ge\kappa_{\min}d_{\min}^2$ and $E(x)<-\delta\,\kappa_{\min}d_{\min}^2$. The hub sums are treated the same way.
+\end{proof}
+Two table facts are checked in the kernel: $\kappa_z\ge 2^{-292}$ for all $68$ interior vertices and $\|P_i-P_j\|_1\ge 2^{-115}$ for all pairs $i\ne j$ (our rational computation gives $\kappa_{\min}=2^{-291.30}$ and $d_{\min}=2^{-114.72}$). Hence $m=2^{-74}\cdot2^{-292}\cdot2^{-230}=2^{-596}$. With this margin the upstream conditions hold for $t\le 2^{-1076}$ ($1076=596+480$), that is $s\le 2^{-538}$.
+
+The modification (\texttt{lean/mild-squeeze.patch}) adds one file, \texttt{MildMargin.lean}, with Lemma~\ref{margin}, lets the two overlap lemmas take the margin as a hypothesis, and rescales their numerical constants. The files with the definitions (\texttt{Defs.lean}), the coordinates and the certificate are unchanged, so the statement of Theorem~\ref{thm} differs from the upstream statement only in the exponent. Checks: Lean kernel (build of \texttt{FlatDurer.Final}, $2663$ jobs); con-ron in \texttt{--verified} mode accepted $30874$ declarations; NanoDa~0.4.17 checked $32485$ declarations with no errors, with only the three axioms above permitted. The two external checkers read an export of the theorem with all its dependencies.
+
+\section{Check 3: how much squeeze is needed}
+\begin{compres}
+The solid $S$ itself ($s=1$) has a net, and so do its squeezes by $2^{-8}$ and $2^{-16}$. The $71$-vertex cap has nets at $s=1$, $2^{-16}$ and $2^{-20}$. The six cut sets are in \texttt{nets/}.
+\end{compres}
+Method. A SAT solver proposes a spanning tree of cuts; the faces are laid out in decimal arithmetic with $2e+3000$ bits at squeeze $2^{-e}$; each overlapping pair of faces gives the clause ``some edge on the hinge path between them is cut''. A layout is accepted as a net when no pair penetrates by more than $2^{-(2e+1500)}$; a second routine (polygon clipping) finds zero intersection area for the six nets. On a control cut set that is not a net, the layout test reports $55$ overlapping pairs and the clipping routine a positive intersection area. This is numerical evidence, not interval arithmetic.
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+squeeze $s$ & cap ($137$ faces) & solid ($548$ faces)\\
+\midrule
+$1$ & net, $429$ tries & net, $10$ tries\\
+$2^{-8}$ & --- & net, $407$ tries\\
+$2^{-16}$ & net, $210$ tries & net, $421$ tries\\
+$2^{-20}$ & net, $142$ tries & ---\\
+$2^{-24}$ & none in $2283$ tries & none in $565$ tries\\
+$2^{-32}$ & none in $2236$ tries & none in $553$ tries\\
+$2^{-64}$ & none in $2145$ tries & none in $523$ tries\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each ``none'' entry is a search stopped after $40$ minutes. The full list is in \texttt{logs/squeeze\_sweep.txt}.
+
+\section{Addendum (version 2): a draft proof for $s\le 2^{-64}$, not verified}
+The supplement \texttt{draft\_squeeze\_64/DRAFT\_PROOF\_squeeze\_64.md} contains a draft argument that the squeezed solid has no net for every $0<s\le 2^{-64}$. It is a hand proof written on 28 November 2026. Nobody has reviewed it and it is not formalised; Theorem~\ref{thm} ($2^{-538}$) remains the only bound in this record that is checked by a proof kernel.
+
+The draft replaces one upstream lemma (\texttt{ana\_cell\_overlap\_of\_forest}) and uses the upstream reduction lemmas, whose hypotheses are only $s>0$. Its parts: an exact formula for the displacement between the two copies of a cut vertex, $\delta_x=\sum_{w}(I-\rho(-\Omega_w))v_w$ over the cut subtree; an error bound for the first-order edge score with explicit constants, at most $1671\,\varepsilon^2$ on the flat cell and $416\,s^2$ on the three tilted cells ($\varepsilon=s\,2^{-16}$), times $\varepsilon^2|d|\sum_u\kappa_u\,\mathrm{len}(x,u)$; a lemma turning the sign of the displacement into an overlap of two faces; the analogue at the hub; and a certificate that every cut forest has a witness that survives an error allowance of $2^{-100}$ per unit of curvature times tree path length.
+
+What is checked by machine: the certificate ($3140$ edge and $8$ hub clauses, re-derived by a separately written program, unsatisfiable under three SAT solvers) and every numerical constant (exact rational arithmetic). What is only tested numerically: the error bound ($870$ cut edges on the flat cell, largest error $27\,\varepsilon^2$ in the units above; $283$ cut edges on a tilted cell at each of $s=2^{-32},2^{-64},2^{-96}$, largest error $2.98\,s^2$), and the two overlap lemmas ($495$ of $495$ edge witnesses and $9$ of $9$ hub witnesses overlap in direct layouts). The draft lists in its Section~9 the six places where an error is most likely.
+
+\section{What this note does not show}
+\begin{itemize}
+\item It adds nothing to the mathematics of the counterexample, which is Barish's. It has not been seen by him or by any specialist. As of 28 November 2026 the upstream entry is registered and not reviewed.
+\item Theorem~\ref{thm} covers the fixed-axis solid and the cap. The upstream theorem for every axis is not rebuilt in the modified proof.
+\item The analytic step is not re-derived by us; for it we rely on the Lean proof and the three checkers. Comparator was not run on the modified proof.
+\item Between $2^{-538}$ (proved) and about $2^{-20}$ to $2^{-24}$ (where the search stops finding nets) nothing is established. The addendum's argument for $s\le 2^{-64}$ is a draft, not a result. We conjecture that nets do not exist for $s\le 2^{-24}$.
+\item The six nets are not certified by interval arithmetic.
+\item We found no other independent check of the upstream entry on 28 November 2026 (searched: the repository's issues, MathOverflow, web search for the author and title); the entry was one day old.
+\end{itemize}
+
+\section{How to verify}
+\begin{itemize}
+\item \texttt{python3 verify/verify.py} (standard library only; $32$~s on an Apple laptop): prints \texttt{ALL CHECKS PASSED} after checking the data, the validity of the $1141$ clauses, the control and the six nets.
+\item \texttt{python3 verify/cegar\_template.py} then \texttt{python3 verify/verify\_sat.py} (need the package \texttt{python-sat}): expected \texttt{UNSAT after 258 iterations, 1141 learned clauses}.
+\item Lean: clone the upstream repository at commit \texttt{5f383e1}, apply \texttt{lean/mild-squeeze.patch} with \texttt{patch -p1}, run \texttt{lake exe cache get} and \texttt{lake build FlatDurer.Final} (under one minute after the upstream build). The theorem is \texttt{FlatDurer.Final.final\_fixedAxisClosed}.
+\item Draft for $2^{-64}$ (from \texttt{draft\_squeeze\_64/}): \texttt{python3 check\_constants.py} (prints \texttt{ALL CONSTANT CHECKS PASSED}), \texttt{python3 cegar\_pen2.py 100} ($3$~min, needs \texttt{python-sat}; expected \texttt{UNSAT after 604 iterations, 3148 learned clauses}), \texttt{python3 verify\_pen2.py 100}, \texttt{python3 remainder\_test.py 64 12}, \texttt{python3 lemma\_tests.py 64 25}. These check the certificate, the constants and the numerical tests, not the hand proof.
+\item External checkers: unzip the export file of this record and run \texttt{con-ron --verified export.ndjson} ($2$~min) and \texttt{nanoda\_bin lean/nanoda.json} ($6$~min); both ship with the Lean toolchain \texttt{v4.35.0-rc2}.
+\end{itemize}
+
+\paragraph{Acknowledgement.} Programs, the Lean modification and this text were produced with substantial help from AI assistants, including Claude (Anthropic); the author directed the work.
+
+\begin{thebibliography}{9}
+\bibitem{barish} R.~D.~Barish, \emph{Durer-Counterexample-Lean4: convex polyhedra with no edge unfolding}, Lean~4 development, commit \texttt{5f383e1} (27 November 2026), \url{https://github.com/RBarish-UTokyo/Durer-Counterexample-Lean4}; Palomar registry entry \texttt{PALOMAR-2026-11-27-000021}.
+\bibitem{shephard} G.~C.~Shephard, Convex polytopes with convex nets, \emph{Math. Proc. Cambridge Philos. Soc.} 78 (1975), 389--403. \href{https://doi.org/10.1017/S0305004100051860}{doi:10.1017/S0305004100051860}.
+\bibitem{ghomi} M.~Ghomi, Affine unfoldings of convex polyhedra, \emph{Geom. Topol.} 18 (2014), 3055--3090. \href{https://doi.org/10.2140/gt.2014.18.3055}{doi:10.2140/gt.2014.18.3055}.
+\bibitem{orourke} J.~O'Rourke, Edge-unfolding nearly flat convex caps, arXiv:1707.01006.
+\bibitem{bg} N.~Barvinok and M.~Ghomi, Pseudo-edge unfoldings of convex polyhedra, arXiv:1709.04944.
+\end{thebibliography}
+\end{document}

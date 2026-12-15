@@ -1,0 +1,52 @@
+# cd ../verify && python3 verify_sporadics.py  (fresh unzip, 2026-12-13T11:23Z, arm64)
+Exact Cyclotomic Verification: All 26 Sporadic Simple Groups + Tits Group 2F4(2)'
+Source: GAP CTblLib Version 1.3.11 (2025-05-25, GPL-3.0-or-later), verbatim .tbl SHA-256 verified
+----------------------------------------------------------------------------------------------------------------------------
+Group       k #Univ #RatU RatIdx  FS         WitnessDegree MinM  MinNT                    MaxMult       MinAny
+----------------------------------------------------------------------------------------------------------------------------
+M11        10     3     3      8  +1                    44    1      2                         13         same
+M12        15     7     7      7  +1                    54    1      1                          5         same
+M22        12     5     5      6  +1                    99    1      1                          9         same
+M23        17     2     2     16  +1                  1035    1      4                        215         same
+M24        26     8     8     18  +1                  1771    1      1                        132         same
+J1         15    14     5      4  +1                    76    1      2                          7    chi_2(56)
+J2         21    12     8     10  +1                    90    1      1                          5         same
+J3         21    15     6      9  +1                   816    1      2                         39   chi_7(646)
+J4         62    42    25     21  +1              95288172    1      3                     319704         same
+Co1       101    66    66     29  +1               2816856    1      1                       1009         same
+Co2        60    15    15     25  +1                129536    1      1                        817         same
+Co3        42    13    13     23  +1                 31625    1      1                        513         same
+Fi22       65    17    17     17  +1                 75075    1      1                        224         same
+Fi23       98    55    49     20  +1               1951872    1      1                        479         same
+Fi24'     108    86    70     20  +1             415098112    1      1                      45770         same
+HS         24     9     9     10  +1                   770    1      1                         42         same
+McL        24     7     7      9  +1                  1750    1      2                         45         same
+He         33    16    14     12  +1                  1920    1      1                         24         same
+Ru         36    27    15     10  +1                 23751    1      1                        463         same
+Suz        43    28    24      9  +1                  5940    1      1                         24         same
+ON         30    25    14      2  +1                 10944    1      5                         58         same
+HN         54    31    25     18  +1                267520    1      1                       1482         same
+Ly         53    42    24     12  +1               3028266    1      1                      12512         same
+Th         48    21    21     20  +1               2572752    1      1                      13845         same
+B         184    95    89     27  +1          309720864375    1      1                     382866         same
+M         194   121   121     31  +1  28585990950721640625    1      2               261756279368         same
+2F4(2)'    22     7     3     18  +1                  1300    1      2                        192  chi_12(624)
+----------------------------------------------------------------------------------------------------------------------------
+Table self-checks: 27/27 exact orders, simplicity kernels, row & column orthogonality (67576 pairs each)
+Route A <-> Route B cross-check: 34 cyclotomic polynomials Phi_n(zeta_n)=0, 1418 exact row norms, 1476 exact witness multiplicities matched 100%
+Negative tests: 27/27 trivial chars rejected; 26/26 groups with non-universal nontrivial irrep rejected (J1 has 14/14 nontrivial irreps universal)
+Adversarial mutations rejected: 9/9
+  [mut 1] rejected as expected: M11 integer entry +1 -> row orthogonality rejects
+  [mut 2] rejected as expected: M11 irrational entry +E(11) -> non-rational residual rejects
+  [mut 3] rejected as expected: Monster M irrational col-193 +E(119) -> non-rational residual rejects
+  [mut 4] rejected as expected: M24 centralizer //2 -> class-size sum rejects
+  [mut 5] rejected as expected: J3 corrupted GALOIS index -> row orthogonality rejects
+  [mut 6] rejected as expected: Monster M non-universal chi_2 (deg 196883) -> witness check rejects
+  [mut 7] rejected as expected: Non-simple M11 x M11 (passes table axioms) -> simplicity kernel check rejects
+  [mut 8] rejected as expected: Corrupted ctomonst.tbl SHA-256 -> integrity check rejects
+  [mut 9] rejected as expected: M11 negated witness (nu_2 = -1) -> orthogonal indicator check rejects
+VERIFIED_ALL_26_SPORADICS_AND_TITS_EXACT_CYCLOTOMIC (27 groups, 67576 orth pairs, 1476 Route-B mults, 9 mutations rejected)
+Elapsed: 2.90 s
+real 2.93
+user 2.90
+sys 0.02

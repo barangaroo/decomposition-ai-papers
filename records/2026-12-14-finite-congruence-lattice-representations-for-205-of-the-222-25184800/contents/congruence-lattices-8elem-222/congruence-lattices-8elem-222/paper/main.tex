@@ -1,0 +1,624 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{claim}{Computational Result}
+
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\DeclareMathOperator{\Con}{Con}
+\DeclareMathOperator{\Pol}{Pol}
+\DeclareMathOperator{\Eq}{Eq}
+\DeclareMathOperator{\Cg}{Cg}
+\DeclareMathOperator{\res}{res}
+\DeclareMathOperator{\PGL}{PGL}
+\DeclareMathOperator{\PSL}{PSL}
+\DeclareMathOperator{\PSp}{PSp}
+\DeclareMathOperator{\Sp}{Sp}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\Aut}{Aut}
+
+\hyphenation{OpenAI}
+
+\title{Finite Congruence Lattice Representations for 205 of the 222 Eight-Element Lattices and All 46 Connected Non-Classical Cases (computer-assisted)}
+\author{Aditya Reddy Pullagurla\\[2pt]
+\small decomposition.ai \quad (ORCID: \href{https://orcid.org/0009-0005-2870-4637}{0009-0005-2870-4637})}
+\date{2026-12-14\\[4pt]
+\small Reserved DOI: \texttt{10.5281/zenodo.25184800}\\[2pt]
+\small \emph{Preprint, not peer reviewed.}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We investigate which of the 222 non-isomorphic eight-element finite lattices (OEIS A006966: $1, 1, 1, 2, 5, 15, 53, 222$) are isomorphic to the congruence lattice $\Con(\mathcal{A})$ of a finite algebra $\mathcal{A}$. Combining explicit finite unary algebras (sizes $5$ to $13$), finite permutation-group subgroup intervals $[K_u, K_v]$ and Snow-separable sublattices across 23 distinct ambient group families (30 distinct $(G, |K_v|)$ pairs across the 47 group-based eight-element witnesses), Snow subdirect-product embeddings, Lampe--DeMeo overalgebras with filter-ideal coatom doubling, Kurzweil--Netter subdirect-power duality, and Dickson subgroup classifications, we prove unconditionally that at least \textbf{205 of the 222 eight-element finite lattices} are representable as congruence lattices of finite algebras. This closes \textbf{all 46 of the 46 connected non-classical eight-element lattices} and \textbf{43 of the 60 non-classical disconnected horizontal sums} outside Snow's two-component bounded parallel-sum class (48 of 65 disconnected non-classical lattices in total).
+
+To avoid relying on unrefereed preprints for seven-element lifting, we also independently re-verify from scratch the known order-$\le 7$ classification (DeMeo 2012, Theorem~6.1.1; OpenAI 2026a, Proposition~3.2 and Theorem~3.4; Tian 2026) that \textbf{all 53 seven-element finite lattices} and all 25 lattices of order at most $6$ (all 78 finite lattices of order at most $7$) are representable, including an exhaustive computation of $[\PGL_2(\mathbb{F}_2), \PGL_2(\mathbb{F}_{64})] \cong L_7$ over all 43,680 unordered triples of $\mathbb{P}^1(\mathbb{F}_{64})$ and Freese's $16$-element unary algebra for $L_9$.
+
+The remaining \textbf{17 eight-element lattices} partition into \textbf{11 dual-equivalence classes}. Every one of these 17 lattices is a disconnected horizontal sum lying outside Snow's two-component bounded parallel-sum class: $15$ have at least one non-bounded interior component ($14$ with a singleton complement plus the self-dual lattice $C_2 \mp N_4$, including all five single-interior-element doublings of $L_7$), and $2$ are self-dual horizontal sums of three or four chains ($C_2 \mp C_2 \mp 1 \mp 1$ and $C_3 \mp C_2 \mp 1$).
+
+By our own tally of prior public results known to us as of 2026-12-14 (not a count published elsewhere)---116 eight-element lattices from classical reductions and $|L| \le 7$ lifting plus the 2 eight-element lattices in Lupini (\texttt{doi:10.5281/zenodo.23105032}), totalling 118 of 222---this census adds 87 independently certified eight-element lattices. All computational certificates live in \texttt{verify/witnesses.json} (31,393 bytes) and are verified in exact integer and finite-field arithmetic by \texttt{verify/verify.py} and stress-tested by \texttt{verify/stress.py} (17 of 17 live mutations rejected).
+\end{abstract}
+
+\section{Introduction and Prior Work}
+\label{sec:intro}
+
+The \emph{Finite Lattice Representation Problem} (FLRP) asks which finite lattices $L$ are isomorphic to the congruence lattice $\Con(\mathcal{A})$ of a finite algebra $\mathcal{A}$. Because $\Con(A, F) = \Con(A, \Pol_1(\mathcal{A}))$, a finite lattice is representable as the congruence lattice of a finite algebra if and only if it is isomorphic to the congruence lattice of a finite unary algebra. The number of non-isomorphic finite lattices of cardinality $n = 1, \dots, 8$ is given by OEIS A006966: $1, 1, 1, 2, 5, 15, 53, 222$.
+
+\paragraph{Dated prior-work search.}
+On 2026-12-14 we searched arXiv, OpenAlex (including forward citations of \texttt{arXiv:1204.4305v3} and subsequent works of William DeMeo), Zenodo (DataCite), GitHub, and the web (\texttt{universalalgebra.org/flrp/status/}, \texttt{proofatlas.ai}, web search) for prior classifications of the 222 eight-element finite congruence lattices; the full query log is archived in \texttt{PRIOR\_WORK\_SWEEP\_2026-12-14.md}. We found no earlier census closing 205 of the 222 eight-element lattices or all 46 connected non-classical eight-element lattices across arXiv, OpenAlex, Zenodo, GitHub, or the web as of 2026-12-14; this is not a claim of priority.
+
+\paragraph{Baseline literature.}
+The prior results relevant to our census are summarized below (unread primary texts are flagged explicitly in Section~\ref{sec:scope} and the archived prior-work log):
+\begin{itemize}[leftmargin=1.6em,itemsep=3pt]
+\item \textbf{P\'alfy and Pudl\'ak (1980)}~\cite{PalfyPudlak1980} established that every finite lattice is isomorphic to the congruence lattice of a finite algebra if and only if every finite lattice is isomorphic to an interval in the subgroup lattice of a finite group.
+\item \textbf{Pudl\'ak and T\r{u}ma}~(1980)~\cite{PudlakTuma1980}, \textbf{McKenzie}~(1984)~\cite{McKenzie1984}, \textbf{Kurzweil}~(1985)~\cite{Kurzweil1985}, \textbf{Netter}~(1986)~\cite{Netter1986}, \textbf{T\r{u}ma}~(1986)~\cite{Tuma1986}, and \textbf{Snow}~(2000)~\cite{Snow2000} developed closure operations for finite representable lattices (ordinal sums, order duals, finite direct products, Snow separation, width at most $2$, and two-component bounded parallel sums).
+\item \textbf{DeMeo (2012, 2013)}~\cite{DeMeo2012,DeMeo2013} reduced the order-$7$ census ($53$ lattices) to the single lattice $L_7$ (thesis \nolinkurl{arXiv:1204.4305v3}, Theorem~6.1.1, printed p.~54), recorded the subdirect-power duality theorem (Section~2.2, Theorem~2.2.2, printed p.~13) and filter-ideal separation lemma (Section~2.3, Lemma~2.3.1, printed p.~14), gave Freese's $16$-element overalgebra for $L_9$ (Example~7.3.1, printed p.~72), and proved the Lampe--DeMeo overalgebra theorems (Theorems~7.3.6 and~7.3.8, printed pp.~85 and~90; printed thesis pages are $10$ lower than the PDF page numbers of \nolinkurl{arXiv:1204.4305v3}).
+\item \textbf{Seven-element closure and negative-solution preprints (2026).} \textbf{OpenAI (2026a)}~\cite{OpenAI2026a} (Section~3, Proposition~3.2 and Theorem~3.4; preprint, not peer reviewed) and companion preprint \textbf{OpenAI (2026b)}~\cite{OpenAI2026b} (\texttt{doi:10.83295/dgpk-emax}, not peer reviewed) represent $L_7$ as $[\PGL_2(\mathbb{F}_2), \PGL_2(\mathbb{F}_{64})]$ and claim a negative solution to FLRP and undecidability via large affine-geometry test lattices, while leaving the eight-element census open. \textbf{Chenxiao Tian (2026)}~\cite{Tian2026} (as reported on \texttt{universalalgebra.org/flrp/status/}, checked 2026-12-14) independently proved the same subgroup interval ($\PSL_2(\mathbb{F}_{64}) = \PGL_2(\mathbb{F}_{64})$ in characteristic~$2$, with the same 43,680-element coset action), with an additional representation in $\Sp_6(2)$ noted on the status page. Our verifier independently re-verifies all 53 seven-element lattices from scratch.
+\item \textbf{Lupini (2026)}~\cite{Lupini2026} (\texttt{doi:10.5281/zenodo.23105032}, preprint, not peer reviewed) represented $2$ of the $222$ eight-element lattices: in Lupini's orientation, the dual parachute lattice $\Lambda^{\mathrm{op}}$ (our canonical \texttt{id = 8}, with $4$ atoms and $2$ coatoms) is realized directly as $[D_6, \PSL_2(\mathbb{F}_{343})]$, and the parachute lattice $\Lambda$ (our canonical \texttt{id = 83}, with $2$ atoms and $4$ coatoms) follows by Kurzweil's diagonal duality construction. By our own tally of prior public coverage (not a published count), classical reductions plus $|L| \le 7$ lifting ($116$ lattices) together with Lupini's $2$ lattices total $116 + 2 = 118$ of $222$ eight-element lattices as of 2026-12-14.
+\item \textbf{Related narrower 2026 preprints.} \textbf{Dorm\'an, K\'atai-Urb\'an, Horv\'ath, and Waldhauser (2026)}~\cite{Dorman2026} (\texttt{arXiv:2610.33305v1}) classify $2$-valued-unary representability for finite lattices of order at most~$7$, and \textbf{He (2026)}~\cite{He2026} (\texttt{doi:10.5281/zenodo.25144491}) studies normal-subgroup lattices; neither classifies general finite-algebra representability for the 222 eight-element lattices.
+\end{itemize}
+
+\section{Notation and Main Results}
+\label{sec:results}
+
+Throughout, a finite lattice $L$ is called \emph{representable} if there exists a finite algebra $\mathcal{A} = (A, F)$ (with nonempty universe $A$) such that $\Con(\mathcal{A}) \cong L$. We write:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+\item $\mathbf{2} = \{0 < 1\}$ for the $2$-element chain and $C_r$ for the $r$-element chain ($1 = C_1$);
+\item $1 \oplus L$ and $L \oplus 1$ for ordinal sums adjoining a fresh bottom or fresh top, respectively (so $1 \oplus L$ has a unique atom and $L \oplus 1$ has a unique coatom);
+\item $P_1 \mp \dots \mp P_k$ for the \emph{horizontal sum} (parallel sum of interiors) obtained by adjoining a common bottom $0$ and common top $1$ to the disjoint union $P_1 \sqcup \dots \sqcup P_k$ of nonempty interior posets $P_1, \dots, P_k$ (a component $P_i$ is \emph{bounded} if it has both a minimum and a maximum element; $P_1 \mp P_2$ is a \emph{two-component bounded parallel sum} when both $P_1$ and $P_2$ are bounded);
+\item $V_3$ for the $3$-element V-poset (one minimum below two incomparable elements), $N_4$ for the $4$-element N-poset (covers $a < c$, $b < c$, $b < d$), $L_7 = 1 \mp N_4$ (canonical \texttt{7\_8}), $L_9 = C_2 \mp 1 \mp 1 \mp 1$ (canonical \texttt{7\_1}), $M_k = 1 \mp \dots \mp 1$ ($k$ atoms) for the height-$2$ lattice of cardinality $k+2$, $\Lambda$ for Lupini's~\cite{Lupini2026} $8$-element parachute lattice ($2$ atoms, $4$ coatoms; canonical \texttt{id = 83}), and $\Lambda^{\mathrm{op}}$ for its order dual ($4$ atoms $\{1, 2, 3, 4\}$, $2$ coatoms $\{5, 6\}$, interior covers $1, 2 < 5$ and $3, 4 < 6$; canonical \texttt{id = 8});
+\item $L[\beta \mapsto \mathbf{2}]$ for Day's single-element doubling of $\beta \in L$, replacing $\beta$ by a $2$-element chain $(\beta, 0) < (\beta, 1)$ while inheriting all comparabilities with $L \setminus \{\beta\}$;
+\item $a^\downarrow = \{u \in L : u \le a\}$ and $b^\uparrow = \{u \in L : u \ge b\}$ for principal ideals and principal filters.
+\end{itemize}
+An eight-element lattice $L$ is called \emph{non-classical} if it is non-distributive, has at least two atoms and at least two coatoms, has width at least $3$, and has height at least $3$ (excluding the height-$2$ affine-plane lattice $M_6$). It is \emph{connected} (respectively, \emph{disconnected}) if the comparability graph on $L \setminus \{0, 1\}$ has one connected component (respectively, at least two connected components).
+
+\begin{theorem}[Independent Re-Verification Through Order~7; DeMeo~\cite{DeMeo2012} Theorem~6.1.1, OpenAI~\cite{OpenAI2026a} Proposition~3.2 and Theorem~3.4, Tian~\cite{Tian2026}]\label{thm:order7}
+Every finite lattice of cardinality at most $7$ ($1 + 1 + 1 + 2 + 5 + 15 + 53 = 78$ non-isomorphic lattices, OEIS A006966) is isomorphic to the congruence lattice of a finite algebra. This independently re-verifies from scratch the known order-$\le 7$ classification (reduced to $L_7$ by DeMeo~\cite{DeMeo2012} and closed via $L_7 \cong [\PGL_2(\mathbb{F}_2), \PGL_2(\mathbb{F}_{64})]$ by OpenAI~\cite{OpenAI2026a} and Tian~\cite{Tian2026}) without external preprint dependencies for the order-$8$ lifting steps below.
+\end{theorem}
+
+\begin{theorem}[Eight-Element Census and Connected Closure]\label{thm:census}
+Among the 222 non-isomorphic eight-element finite lattices:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+\item At least \textbf{205} lattices are isomorphic to the congruence lattice of a finite algebra.
+\item Every one of the \textbf{46} connected non-classical eight-element lattices is representable.
+\item Of the 65 disconnected non-classical eight-element lattices, \textbf{48} are representable (all $5$ two-component bounded parallel sums plus 43 of the 60 remaining disconnected horizontal sums).
+\item The \textbf{17} lattices whose representability remains open partition into \textbf{11} dual-equivalence classes. All 17 have disconnected interiors outside Snow's two-component bounded parallel-sum class: $15$ have at least one non-bounded interior component, and $2$ are self-dual horizontal sums of three or four chains (\texttt{id = 9} and \texttt{id = 35}).
+\end{enumerate}
+\end{theorem}
+
+\begin{claim}[Exact Witness Verification]\label{comp:verify}
+The standalone exact integer and finite-field verifier \texttt{verify/verify.py} enumerates all lattices of orders $n = 1, \dots, 8$ from scratch, enforces strict well-foundedness on every factor, base, and dual reference, checks concrete end-to-end algebra executions of all transfer theorems, verifies all 25 lattices of order at most~$6$, independently re-verifies all 53 seven-element lattices (including all 1,261 $\langle H, \sigma \rangle$-orbits of $[\PGL_2(\mathbb{F}_2), \PGL_2(\mathbb{F}_{64})]$ over all 43,680 unordered triples of $\mathbb{P}^1(\mathbb{F}_{64})$), certifies all 205 proved eight-element lattices (including explicit $\PSL_2(\mathbb{F}_{343})$ matrix verification for $\Lambda^{\mathrm{op}}$, canonical \texttt{id = 8}), and audits the 46 connected non-classical lattices and 17 open-frontier lattices. From a fresh unzip on Apple M5 Max (18-core, 128 GB RAM, macOS 27.2.1) it completes in 73.1 s under Python~3.12.13 and 118.3 s under Python~3.9.6 with zero assertions disabled and zero floating-point operations.
+\end{claim}
+
+\begin{claim}[Independent Stress and Mutation Testing]\label{comp:stress}
+The independent stress suite \texttt{verify/stress.py} verifies AST absence of floating-point literals, \texttt{float} references, true-division \texttt{/}, and local paths across both scripts; verifies subprocess \texttt{-O} refusal on both scripts; runs independent-algorithm recomputations ($12$ brute-force Bell-partition algebras with $m \le 7$, $6$ direct subgroup-generation intervals with $|K_v| \le 120$ without coset actions or Union--Find, and a standalone zero-\texttt{verify}-import OEIS A006966 enumeration for $n = 3, \dots, 6$); checks boundary failures of Snow's bounded parallel-sum condition, Snow separation ($M_3 \hookrightarrow M_4$), and filter-ideal coatom doubling ($L_7$); and rejects all 17 of 17 live mutation tests (including circular and self-referential witness attacks) passed directly into \texttt{verify.py}. From a fresh unzip on Apple M5 Max (18-core, 128 GB RAM, macOS 27.2.1) it completes in 10.8 s under Python~3.12.13 and 22.7 s under Python~3.9.6.
+\end{claim}
+
+\section{Self-Contained Proofs of All Constructive Methods}
+\label{sec:proofs}
+
+Every representation certified in \texttt{verify/witnesses.json} relies only on the theorems proved completely in Subsections~\ref{subsec:birkhoff}--\ref{subsec:dickson} below.
+
+\subsection{Birkhoff Unary Algebra for Finite Distributive Lattices}
+\label{subsec:birkhoff}
+
+\begin{proposition}[Birkhoff Unary Algebra for Finite Distributive Lattices]\label{prop:birkhoff}
+Every finite distributive lattice $L$ is isomorphic to $\Con(A, F)$ for a finite unary algebra of size $|A| = |J(L)| + 1$, where $J(L)$ is the poset of non-zero join-irreducible elements of $L$.
+\end{proposition}
+
+\begin{proof}
+Set $A = J(L) \sqcup \{\star\}$. Define unary operations on $A$ as follows:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+\item For each $p \in J(L)$, define $f_p(p) = p$ and $f_p(x) = \star$ for $x \neq p$.
+\item For each pair $q <_L p$ in $J(L)$, define $g_{p,q}(p) = q$ and $g_{p,q}(x) = \star$ for $x \neq p$.
+\end{itemize}
+Let $\theta \in \Con(A, F)$, and let $I = \{p \in J(L) : (p, \star) \in \theta\}$. If $(x, y) \in \theta$ with $x \neq y$ and $x \in J(L)$, applying $f_x$ yields $(f_x(x), f_x(y)) = (x, \star) \in \theta$, so $x \in I$; similarly if $y \in J(L)$ then $y \in I$. Hence every non-reflexive pair in $\theta$ lies in $(I \cup \{\star\})^2$, while conversely $(p, \star) \in \theta$ for every $p \in I$ gives $(I \cup \{\star\})^2 \subseteq \theta$ by symmetry and transitivity. Thus $\theta = (I \cup \{\star\})^2 \cup \Delta_A$. If $p \in I$ and $q <_L p$ in $J(L)$, applying $g_{p,q}$ to $(p, \star) \in \theta$ yields $(q, \star) \in \theta$, so $I$ is an order ideal of $J(L)$.
+
+Conversely, for any order ideal $I \subseteq J(L)$, the equivalence relation $\theta_I = (I \cup \{\star\})^2 \cup \Delta_A$ preserves every $f_p$ and $g_{p,q}$: for $(x, y) \in (I \cup \{\star\})^2$, if $p \notin I$ then $p \notin I \cup \{\star\}$ so $f_p(x) = \star = f_p(y)$ and $g_{p,q}(x) = \star = g_{p,q}(y)$, whereas if $p \in I$ then $q \in I$ and both outputs lie in $I \cup \{\star\}$. Since $(p, \star) \in \theta_I \iff p \in I$, the map $I \mapsto \theta_I$ is an order isomorphism between the order-ideal lattice $\mathcal{O}(J(L))$ and $\Con(A, F)$. By Birkhoff's representation theorem for finite distributive lattices, $L \cong \mathcal{O}(J(L)) \cong \Con(A, F)$.
+\end{proof}
+
+\subsection{Finite Direct Products via Unary Projections}
+\label{subsec:product}
+
+\begin{proposition}[Finite Direct Products via Unary Projections; cf.\ T\r{u}ma 1986]\label{prop:product}
+If $L_1 \cong \Con(A, F_A)$ and $L_2 \cong \Con(B, F_B)$ for nonempty finite unary algebras, then $L_1 \times L_2 \cong \Con(A \times B, F_\times)$ for a finite unary algebra on $A \times B$.
+\end{proposition}
+
+\begin{proof}
+Define $F_\times$ on $A \times B$ to consist of:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+\item coordinatewise operations $(a, b) \mapsto (f(a), b)$ for $f \in F_A$, and $(a, b) \mapsto (a, g(b))$ for $g \in F_B$;
+\item unary projection-reset maps $L_v(a, b) = (a, v)$ for every $v \in B$, and $R_u(a, b) = (u, b)$ for every $u \in A$.
+\end{enumerate}
+For any $\theta_A \in \Con(A, F_A)$ and $\theta_B \in \Con(B, F_B)$, the product equivalence $\theta_A \times \theta_B$ preserves every operation in $F_\times$. Conversely, let $\theta \in \Con(A \times B, F_\times)$ and define
+\begin{align*}
+\theta_A &= \{(a_1, a_2) \in A^2 : \exists b \in B,\, ((a_1, b), (a_2, b)) \in \theta\},\\
+\theta_B &= \{(b_1, b_2) \in B^2 : \exists a \in A,\, ((a, b_1), (a, b_2)) \in \theta\}.
+\end{align*}
+Because $A, B \neq \emptyset$, both $\theta_A$ and $\theta_B$ are reflexive and symmetric. Applying $L_v$ shows that if $((a_1, b), (a_2, b)) \in \theta$ for some $b \in B$, then $((a_1, v), (a_2, v)) \in \theta$ for every $v \in B$; similarly applying $R_u$ shows that if $((a, b_1), (a, b_2)) \in \theta$ for some $a \in A$, then $((u, b_1), (u, b_2)) \in \theta$ for every $u \in A$. Transitivity of $\theta_A$ and $\theta_B$ follows directly from transitivity of $\theta$ at a common second or first coordinate.
+
+If $((a_1, b_1), (a_2, b_2)) \in \theta$, then applying $L_{b_1}$ gives $((a_1, b_1), (a_2, b_1)) \in \theta$, so $(a_1, a_2) \in \theta_A$, and applying $R_{a_1}$ gives $((a_1, b_1), (a_1, b_2)) \in \theta$, so $(b_1, b_2) \in \theta_B$. Conversely, if $(a_1, a_2) \in \theta_A$ and $(b_1, b_2) \in \theta_B$, then applying $L_{b_1}$ and $R_{a_2}$ gives $((a_1, b_1), (a_2, b_1)) \in \theta$ and $((a_2, b_1), (a_2, b_2)) \in \theta$, hence $((a_1, b_1), (a_2, b_2)) \in \theta$ by transitivity. Thus $\theta = \theta_A \times \theta_B$. Applying the coordinatewise operations shows $\theta_A \in \Con(A, F_A)$ and $\theta_B \in \Con(B, F_B)$. Because $A, B \neq \emptyset$, $\theta_A \times \theta_B \subseteq \theta'_A \times \theta'_B$ holds if and only if $\theta_A \subseteq \theta'_A$ and $\theta_B \subseteq \theta'_B$, so $(\theta_A, \theta_B) \mapsto \theta_A \times \theta_B$ is a lattice isomorphism $L_1 \times L_2 \cong \Con(A \times B, F_\times)$.
+\end{proof}
+
+\subsection{Snow Separation and Ordinal Sums}
+\label{subsec:snow}
+
+\begin{proposition}[Snow Separation; Snow~\cite{Snow2000}; cf.\ DeMeo~\cite{DeMeo2012}, Section~2.3, Lemma~2.3.1, printed p.~14]\label{prop:snow}
+Let $\mathcal{A} = (A, F)$ be a finite algebra with $M = \Con(\mathcal{A})$, and let $S \subseteq M$ be a $(0, 1)$-sublattice of $M$. Suppose that for every $y \in M \setminus S$, there exist $a, b \in M$ such that $y \not\le a$, $b \not\le y$, and $S \subseteq a^\downarrow \cup b^\uparrow$. Then there exists a finite set $F_S$ of $2$-valued unary operations on $A$ such that $\Con(A, F \cup F_S) = S$.
+\end{proposition}
+
+\begin{proof}
+For each separating pair $(a, b)$ witnessing some $y \in M \setminus S$, let $F_{a,b}$ be the set of all $2$-valued maps $f_{c,d;B} : A \to A$ defined by $f_{c,d;B}(x) = c$ if $x \in B$ and $f_{c,d;B}(x) = d$ if $x \notin B$, as $B$ ranges over the equivalence classes of $a$ and $(c, d)$ ranges over $b$. Set $F_S = \bigcup F_{a,b}$ (taking $F_S = \emptyset$ if $S = M$).
+
+Let $\theta \in S$. For any $f_{c,d;B} \in F_{a,b}$ and any $(x, x') \in \theta$: if $\theta \le a$, then $(x, x') \in a$, so $x \in B \iff x' \in B$, giving $f_{c,d;B}(x) = f_{c,d;B}(x')$; if $b \le \theta$, then $\{f_{c,d;B}(x), f_{c,d;B}(x')\} \subseteq \{c, d\}$ and $(c, d) \in b \subseteq \theta$, so $(f_{c,d;B}(x), f_{c,d;B}(x')) \in \theta$. Since $S \subseteq a^\downarrow \cup b^\uparrow$, every $\theta \in S$ belongs to $\Con(A, F \cup F_S)$.
+
+Now let $y \in M \setminus S$ with separating pair $(a, b)$. Because $y \not\le a$, there exists $(x, x') \in y \setminus a$; setting $B = [x]_a$ gives $x \in B$ and $x' \notin B$. Because $b \not\le y$, there exists $(c, d) \in b \setminus y$. Then $(x, x') \in y$ whereas $(f_{c,d;B}(x), f_{c,d;B}(x')) = (c, d) \notin y$, so $y \notin \Con(A, F \cup F_S)$. Because $\Con(A, F \cup F_S) \subseteq \Con(A, F) = M$, we conclude $\Con(A, F \cup F_S) = S$.
+\end{proof}
+
+\begin{corollary}[Unique-Atom and Unique-Coatom Lifting]\label{cor:ordinal}
+If $L$ is a representable finite lattice, then both $1 \oplus L$ (unique atom) and $L \oplus 1$ (unique coatom) are representable.
+\end{corollary}
+
+\begin{proof}
+By Proposition~\ref{prop:birkhoff} and Proposition~\ref{prop:product}, $M = L \times \mathbf{2}$ is representable. Inside $M$, the subset
+\[
+S_1 = \{(0_L, 0)\} \cup \{(x, 1) : x \in L\} = (0_L, 0)^\downarrow \cup (0_L, 1)^\uparrow \cong 1 \oplus L
+\]
+is a $(0, 1)$-sublattice separated from every $y = (x, 0) \in M \setminus S_1$ ($x > 0_L$) by the single pair $(a, b) = ((0_L, 0), (0_L, 1))$. Symmetrically,
+\[
+S_2 = \{(x, 0) : x \in L\} \cup \{(1_L, 1)\} = (1_L, 0)^\downarrow \cup (1_L, 1)^\uparrow \cong L \oplus 1
+\]
+is a $(0, 1)$-sublattice separated from every $y = (x, 1) \in M \setminus S_2$ ($x < 1_L$) by $((1_L, 0), (1_L, 1))$. Proposition~\ref{prop:snow} applies to both.
+\end{proof}
+
+\subsection{Subgroup Intervals via Transitive Coset Actions}
+\label{subsec:coset}
+
+\begin{proposition}[P\'alfy--Pudl\'ak Coset Representation]\label{prop:coset}
+For any finite group $K_v$ and subgroup $K_u \le K_v$, the left-coset $K_v$-set $\mathcal{A} = (K_v / K_u;\; \{L_g : g \in K_v\})$, where $L_g(x K_u) = gx K_u$, satisfies $\Con(\mathcal{A}) \cong [K_u, K_v]$.
+\end{proposition}
+
+\begin{proof}
+For each subgroup $K$ with $K_u \le K \le K_v$, the relation $\theta_K = \{(x K_u, y K_u) : x^{-1} y \in K\}$ is well defined (since $K_u \le K$), is an equivalence relation, and is $K_v$-invariant (since $(gx)^{-1}(gy) = x^{-1} y$), with block containing $K_u$ equal to $B_K = \{x K_u : x \in K\}$. Conversely, for any congruence $\theta \in \Con(\mathcal{A})$, set $K_\theta = \{g \in K_v : (K_u, g K_u) \in \theta\}$. Reflexivity gives $K_u \subseteq K_\theta$. By $K_v$-invariance, $(K_u, g K_u), (K_u, h K_u) \in \theta$ implies $(g K_u, gh K_u) \in \theta$ and hence $(K_u, gh K_u) \in \theta$, while applying $L_{g^{-1}}$ to $(K_u, g K_u) \in \theta$ gives $(g^{-1} K_u, K_u) \in \theta$; thus $K_\theta$ is a subgroup in $[K_u, K_v]$. Moreover, $(x K_u, y K_u) \in \theta \iff (K_u, x^{-1} y K_u) \in \theta \iff x^{-1} y \in K_\theta$, so $\theta_{K_\theta} = \theta$, and $K_{\theta_K} = K$. Because $K_1 \le K_2 \iff \theta_{K_1} \subseteq \theta_{K_2} \iff B_{K_1} \subseteq B_{K_2}$, the correspondence $K \mapsto B_K$ is a lattice isomorphism from $[K_u, K_v]$ onto the lattice of $K_v$-blocks containing the basepoint $K_u$.
+\end{proof}
+
+\noindent\emph{Remark on opposite group multiplication.} In \texttt{verify/verify.py}, permutation products are computed in $G^{\mathrm{op}}$ via \texttt{bytes.translate} (\texttt{(a * b)[i] = b[a[i]]}). Because a subset of $G$ is a subgroup of $G$ if and only if it is a subgroup of $G^{\mathrm{op}}$, the subgroup interval $[K_u, K_v]$ is identical in $G$ and $G^{\mathrm{op}}$.
+
+\subsection{Kurzweil--Netter Subdirect-Power Duality}
+\label{subsec:duality}
+
+\begin{proposition}[Order-Dual Closure; Kurzweil~\cite{Kurzweil1985}, Netter~\cite{Netter1986}; cf.\ DeMeo~\cite{DeMeo2012}, Theorem~2.2.2, printed p.~13]\label{prop:duality}
+If a finite lattice $L$ is representable, then its order dual $L^{\mathrm{op}}$ is representable.
+\end{proposition}
+
+\begin{proof}
+Let $L \cong \Con(\mathbf{n}, F)$ for a finite unary algebra on $\mathbf{n} = \{1, \dots, n\}$ ($n \ge 1$), and fix a finite nonabelian simple group $S$ (for example, $S = A_5$). Let $G = S^n$ and let $D = \{(s, \dots, s) : s \in S\} \le S^n$ be the diagonal subgroup.
+
+\emph{Step~1: $[D, S^n] \cong \Eq(\mathbf{n})^{\mathrm{op}}$.}
+For each $\theta \in \Eq(\mathbf{n})$, set
+\[
+H_\theta = \{(s_1, \dots, s_n) \in S^n : (i, j) \in \theta \implies s_i = s_j\}.
+\]
+Then $D \le H_\theta \le S^n$ and $\theta \le \phi \iff H_\phi \le H_\theta$ (since $|S| \ge 2$). Conversely, let $D \le K \le S^n$ and put $\theta_K = \{(i, j) \in \mathbf{n}^2 : s_i = s_j\ \forall s \in K\}$, so $\theta_K \in \Eq(\mathbf{n})$ and $K \le H_{\theta_K}$. Projecting onto one representative coordinate from each of the $k$ blocks of $\theta_K$ gives an isomorphism $H_{\theta_K} \xrightarrow{\sim} S^k$ carrying $D$ to the diagonal $D_k \le S^k$ and $K$ to a subgroup $K' \le S^k$ with $D_k \le K'$ and $\theta_{K'} = 0_k$. We prove by induction on $k \ge 1$ that $K' = S^k$.
+
+The base case $k = 1$ holds since $D_1 = S$. For $k \ge 2$, let $\pi : S^k \to S^{k-1}$ drop the last coordinate. Then $D_{k-1} \le \pi(K') \le S^{k-1}$ and $\theta_{\pi(K')} = 0_{k-1}$, so $\pi(K') = S^{k-1}$ by the induction hypothesis. Set $N = \{x \in S : (1, \dots, 1, x) \in K'\}$. Conjugating by elements $(s, \dots, s) \in D_k \le K'$ shows $N \trianglelefteq S$. Since $S$ is simple, either $N = S$ (whence $|K'| = |\pi(K')| \cdot |N| = |S|^k$ and $K' = S^k$) or $N = \{1\}$. In the latter case, $\pi|_{K'}$ is an isomorphism, so $K'$ is the graph of a homomorphism $\varphi : S^{k-1} \to S$ satisfying $\varphi(s, \dots, s) = s$ for all $s \in S$ (in particular $\varphi$ is surjective). For each coordinate factor $S_r \trianglelefteq S^{k-1}$, $\varphi(S_r) \trianglelefteq S$, so $\varphi(S_r) \in \{\{1\}, S\}$. Distinct coordinate factors commute elementwise; if two distinct factors $S_r, S_{r'}$ mapped onto $S$, then $[S, S] = [\varphi(S_r), \varphi(S_{r'})] = \varphi([S_r, S_{r'}]) = \{1\}$, contradicting that $S$ is nonabelian simple. Because $\varphi$ is surjective and $|S| > 1$, a unique index $r \in \{1, \dots, k-1\}$ satisfies $\varphi(S_r) = S$ and $\varphi(S_j) = \{1\}$ for all $j \neq r$. Then $\varphi(x_1, \dots, x_{k-1}) = \varphi|_{S_r}(x_r)$, and evaluating on $(s, \dots, s)$ gives $\varphi|_{S_r}(s) = s$ for all $s \in S$. Hence $s_k = s_r$ for every $s \in K'$, contradicting $(r, k) \notin \theta_{K'}$. Thus $K' = S^k$ and $K = H_{\theta_K}$.
+
+\emph{Step~2: Lifting unary operations.}
+By Proposition~\ref{prop:coset}, the $S^n$-set $\Omega = S^n / D$ has congruence lattice $\{\bar{\theta} : \theta \in \Eq(\mathbf{n})\} \cong \Eq(\mathbf{n})^{\mathrm{op}}$, where $(xD, yD) \in \bar{\theta} \iff x^{-1} y \in H_\theta$. For each $f \in F$, define the group endomorphism $\hat{f} : S^n \to S^n$ by $\hat{f}(s_1, \dots, s_n) = (s_{f(1)}, \dots, s_{f(n)})$. Because $\hat{f}(D) = D$, the induced unary operation $\hat{f}(xD) = \hat{f}(x)D$ on $\Omega$ is well defined. Since $\hat{f}$ is a group homomorphism, $(\hat{f}(x)D, \hat{f}(y)D) \in \bar{\theta} \iff \hat{f}(x^{-1} y) \in H_\theta$, so $\bar{\theta}$ is preserved by $\hat{f}$ if and only if $\hat{f}(H_\theta) \subseteq H_\theta$. Because $|S| \ge 2$, $\hat{f}(H_\theta) \subseteq H_\theta$ holds if and only if $(i, j) \in \theta \implies (f(i), f(j)) \in \theta$: indeed, if $(i, j) \in \theta$ with $(f(i), f(j)) \notin \theta$, choosing two distinct elements $s_1 \neq s_2 \in S$ and defining $z \in H_\theta$ to take value $s_1$ on the $\theta$-block of $f(i)$ and $s_2$ on all other $\theta$-blocks yields $\hat{f}(z)_i = s_1 \neq s_2 = \hat{f}(z)_j$, so $\hat{f}(z) \notin H_\theta$. Therefore
+\[
+\Con\bigl(\Omega;\; \{L_g : g \in S^n\} \cup \{\hat{f} : f \in F\}\bigr) = \{\bar{\theta} : \theta \in \Con(\mathbf{n}, F)\} \cong L^{\mathrm{op}}. \qedhere
+\]
+\end{proof}
+
+\subsection{Lampe--DeMeo Overalgebra II and Filter-Ideal Coatom Doubling}
+\label{subsec:overalgebra}
+
+\begin{proposition}[Lampe--DeMeo Overalgebra~II; DeMeo~\cite{DeMeo2012}, Theorems~7.3.6 and~7.3.8, printed pp.~85 and~90]\label{prop:overalgebra}
+Let $\mathcal{B} = (B, F_B)$ be a finite unary algebra and let $\beta = \Cg^{\mathcal{B}}((a_1, b_1), \dots, (a_K, b_K)) \in \Con(\mathcal{B})$ be a non-zero congruence ($K \ge 1$, $a_k \neq b_k$ for each $k$). Form $K + 2$ copies $B_0, B_1, \dots, B_{K+1}$ of $B$ with bijections $S_{i,j} : B_i \to B_j$ ($x^i \mapsto x^j$), glued solely at the $K + 1$ points $a_1^0 = a_1^1$, $b_i^i = a_{i+1}^{i+1}$ ($1 \le i < K$), and $b_K^K = a_1^{K+1}$, on universe $A = \bigcup_{j=0}^{K+1} B_j$ of cardinality $(K + 2)|B| - (K + 1)$. Define:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+\item $e_0(x^j) = x^0$ for $j \in \{0, K+1\}$ and $e_0(x^j) = a_1^0$ for $1 \le j \le K$;
+\item $e_i(x^j) = a_i^i$ ($j < i$), $x^i$ ($j = i$), $b_i^i$ ($j > i$) for $1 \le i \le K$;
+\item $e_{K+1}(x^j) = x^{K+1}$ for $j \in \{0, K+1\}$ and $e_{K+1}(x^j) = a_1^{K+1}$ for $1 \le j \le K$;
+\item $q_{i,j} = S_{i,j} \circ e_i$, and $F_A = \{f \circ e_0 : f \in F_B\} \cup \{q_{i,0} : 0 \le i \le K+1\} \cup \{q_{0,j} : 1 \le j \le K+1\}$.
+\end{itemize}
+Then restriction $\res_B : \Con(A, F_A) \to \Con(\mathcal{B})$ ($\eta \mapsto \eta|_{B_0}$) is a surjective lattice homomorphism. For every $\theta \in \Con(\mathcal{B})$:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+\item if $\theta \not\ge \beta$ or $\theta = 1_B$, then $|\res_B^{-1}(\theta)| = 1$;
+\item if $\beta \le \theta < 1_B$ and $\theta$ has $r = |B/\theta| \ge 2$ blocks, then $\res_B^{-1}(\theta) = [\theta^*, \widehat{\theta}] \cong \mathbf{2}^{r-1}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Because $a_i \neq b_i$ for every $1 \le i \le K$, the two overlap points inside each middle copy $B_i$ are distinct, so $B_0, \dots, B_{K+1}$ form a path of copies glued at $K+1$ single points and $|A| = (K+2)|B| - (K+1)$. On every overlap $B_{m-1} \cap B_m$, the piecewise formulas for $e_0, \dots, e_{K+1}$ agree, so every map in $F_A$ is well defined. Observe that $e_0 = q_{0,0} \in F_A$, and for every $1 \le i \le K+1$ and $0 \le j \le K+1$ we have $e_i = q_{0,i} \circ q_{i,0}$ and $q_{i,j} = q_{0,j} \circ q_{i,0}$ (since $e_0|_{B_0} = \mathrm{id}_{B_0}$ and $S_{0,i} \circ S_{i,0} = \mathrm{id}_{B_i}$); hence every congruence $\eta \in \Con(A, F_A)$ preserves every $e_i$ and every $q_{i,j}$.
+
+For any $\eta \in \Con(A, F_A)$, setting $\theta = \eta|_{B_0}$ gives $\theta \in \Con(\mathcal{B})$ via $f \circ e_0$. Since $q_{0,j}|_{B_0} = S_{0,j}$ and $q_{j,0}|_{B_j} = S_{j,0}$, we have $\eta|_{B_j} = \theta^{B_j}$ for every $0 \le j \le K + 1$. Directly from the definition, $(\eta_1 \cap \eta_2)|_{B_0} = \eta_1|_{B_0} \cap \eta_2|_{B_0}$, so $\res_B$ preserves meets. To verify that $\res_B$ preserves joins, note first that $\eta_1|_{B_0} \cup \eta_2|_{B_0} \subseteq (\eta_1 \vee \eta_2)|_{B_0}$ implies $\eta_1|_{B_0} \vee \eta_2|_{B_0} \subseteq (\eta_1 \vee \eta_2)|_{B_0}$. Conversely, for any $(x, y) \in (\eta_1 \vee \eta_2)|_{B_0}$ with $x, y \in B_0$, there is a finite chain $x = z_0, z_1, \dots, z_m = y$ in $A$ with $(z_{s-1}, z_s) \in \eta_1 \cup \eta_2$ for each $1 \le s \le m$; applying the retraction $e_0 = q_{0,0} \in F_A$ (which fixes $B_0$ pointwise and is preserved by both $\eta_1$ and $\eta_2$) produces a chain $x = e_0(z_0), e_0(z_1), \dots, e_0(z_m) = y$ in $B_0$ with $(e_0(z_{s-1}), e_0(z_s)) \in \eta_1|_{B_0} \cup \eta_2|_{B_0}$, whence $(x, y) \in \eta_1|_{B_0} \vee \eta_2|_{B_0}$. Thus $\res_B$ is a lattice homomorphism. Moreover, $\res_B$ is surjective: for every $\theta \in \Con(\mathcal{B})$, the equivalence closure $\theta^*$ of $\bigcup_{j=0}^{K+1} \theta^{B_j}$ is preserved by every map in $F_A$ (every $e_i$ and $q_{i,j}$ maps each $\theta^{B_m}$-block into a single $\theta^{B_{m'}}$-block, and $f \circ e_0$ maps $\theta^{B_0}$-blocks into $\theta^{B_0}$-blocks), and $\theta^*|_{B_0} = \theta$ because any chain in $\bigcup_{j=0}^{K+1} \theta^{B_j}$ starting and ending in $B_0$ must exit and re-enter $B_0$ through the single overlap point $a_1^0$. In particular, every $\eta \in \res_B^{-1}(\theta)$ satisfies $\theta^* \subseteq \eta$.
+
+Now let $(x, y) \in \eta$ with $x \in B_i$, $y \in B_j$ ($0 \le i < j \le K+1$) and $\theta = \eta|_{B_0} < 1_B$:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+\item If $i = 0$ and $1 \le j \le K$, applying $e_0$, $e_j$, and $q_{k,0}$ ($1 \le k < j$) forces $(x, a_1^0) \in \theta^{B_0}$, $(a_j^j, y) \in \theta^{B_j}$, and $(a_k^0, b_k^0) \in \theta^{B_0}$ (hence $(a_k^k, b_k^k) \in \theta^{B_k}$) for $1 \le k < j$, placing $(x, y)$ in the transitive closure $\theta^*$ across the overlap chain $a_1^0 = a_1^1, \dots, b_{j-1}^{j-1} = a_j^j$.
+\item Analogously, if $1 \le i < j \le K$ or ($1 \le i \le K$ and $j = K+1$), applying $e_i$, $e_j$, and $q_{k,0}$ ($i < k < j$, or $i < k \le K$) forces $(x, y) \in \theta^*$ across the overlap chain from $B_i$ to $B_j$.
+\item If $i = 0$ and $j = K+1$, applying $q_{k,0}$ for all $1 \le k \le K$ yields $(a_k^0, b_k^0) \in \theta^{B_0}$ for every $k$, hence $\beta \le \theta$. Furthermore, applying $e_0$ gives $(x, S_{K+1,0}(y)) \in \theta^{B_0}$, so $x$ and $y$ lie in corresponding $\theta$-blocks $c^0/\theta^{B_0}$ and $c^{K+1}/\theta^{B_{K+1}}$.
+\end{itemize}
+
+Therefore, if $\theta \not\ge \beta$, then $\eta = \theta^*$ is unique (and if $\theta = 1_B$, all $B_j$ collapse via the overlaps to $1_A$, giving $|\res_B^{-1}(1_B)| = 1$). Suppose $\beta \le \theta < 1_B$ with distinct $\theta$-blocks $\{a_1/\theta, c_1/\theta, \dots, c_{r-1}/\theta\}$. Because $(a_k, b_k) \in \beta \le \theta$ for all $1 \le k \le K$, the overlap chain $a_1^0 = a_1^1 \equiv b_1^1 = a_2^2 \equiv \dots \equiv b_K^K = a_1^{K+1}$ already fuses $a_1^0/\theta^{B_0}$ and $a_1^{K+1}/\theta^{B_{K+1}}$ inside $\theta^*$. For each $t \in \{1, \dots, r-1\}$, neither $c_t^0/\theta^{B_0}$ nor $c_t^{K+1}/\theta^{B_{K+1}}$ contains any overlap point, so they are disjoint equivalence classes of $\theta^*$. For every subset $I \subseteq \{1, \dots, r-1\}$, merging those pairs of blocks defines the equivalence relation
+\[
+\eta_I = \theta^* \cup \bigcup_{t \in I} \bigl(c_t^0/\theta^{B_0} \cup c_t^{K+1}/\theta^{B_{K+1}}\bigr)^2.
+\]
+Each $\eta_I$ is preserved by every operation in $F_A$: on pairs $(x, y) \in (c_t^0/\theta^{B_0}) \times (c_t^{K+1}/\theta^{B_{K+1}})$, the maps $e_0$, $f \circ e_0$, $q_{0,j}$, and $q_{K+1,0}$ send $x$ and $y$ into the same $\theta$-block, while $q_{k,0}$ ($1 \le k \le K$) sends $(x, y)$ to $(a_k^0, b_k^0) \in \beta^{B_0} \subseteq \theta^{B_0} \subseteq \eta_I$. Conversely, the case analysis above forces every $\eta \in \res_B^{-1}(\theta)$ to equal $\eta_I$ for the unique subset $I = \{t \in \{1, \dots, r-1\} : (c_t^0, c_t^{K+1}) \in \eta\}$. Hence $\res_B^{-1}(\theta) = [\theta^*, \widehat{\theta}] \cong \mathbf{2}^{r-1}$, where $\widehat{\theta} = \eta_{\{1,\dots,r-1\}}$.
+\end{proof}
+
+\begin{theorem}[Filter-Ideal Coatom Doubling]\label{thm:coatom-doubling}
+Let $L$ be a representable finite lattice with a non-zero coatom $\beta \in L$ and an element $x \in L$ with $x \not\le \beta$ such that $L = \beta^\downarrow \cup x^\uparrow$. Then the lattice $L[\beta \mapsto \mathbf{2}]$ obtained by doubling coatom $\beta$ is representable.
+\end{theorem}
+
+\begin{proof}
+Realize $L = \Con(\mathcal{B})$ on a finite unary algebra $\mathcal{B}$ and apply Proposition~\ref{prop:overalgebra} at the non-zero coatom $\beta$ (which has $r = |B/\beta| \ge 2$ blocks since $\beta < 1_B$). Let $M = \Con(\mathcal{A})$. Because $\beta$ is a coatom, $\res_B^{-1}(\beta) = [\beta^*, \widehat{\beta}] \cong \mathbf{2}^{r-1}$ is the only non-singleton fiber of $\res_B : M \to L$; every other $\gamma \in L \setminus \{\beta\}$ has a unique preimage $\gamma^*$, where $\gamma^*$ is the equivalence closure of $\bigcup_{j=0}^{K+1} \gamma^{B_j}$ (hence $\gamma \le \delta \implies \gamma^* \le \delta^*$ in $M$).
+
+Let $a \in [\beta^*, \widehat{\beta}]$ be any atom covering $\beta^*$ in $[\beta^*, \widehat{\beta}] \cong \mathbf{2}^{r-1}$ (if $r = 2$, $a = \widehat{\beta}$), and consider $S = a^\downarrow \cup (x^*)^\uparrow \subseteq M$. In any bounded lattice, the union of a principal ideal $a^\downarrow$ and a principal filter $b^\uparrow$ is a $(0, 1)$-sublattice: for $u \in a^\downarrow$ and $v \in b^\uparrow$, $u \wedge v \le u \le a$ lies in $a^\downarrow$ and $u \vee v \ge v \ge b$ lies in $b^\uparrow$. For $\gamma \in L \setminus \{\beta\}$, either $\gamma < \beta$ (giving $\gamma^* < \beta^* < a$, so $\gamma^* \in a^\downarrow$) or $\gamma \not\le \beta$, in which case $\gamma \ge x$ by hypothesis (giving $\gamma^* \ge x^*$, so $\gamma^* \in (x^*)^\uparrow$). For $y \in [\beta^*, \widehat{\beta}]$, $y \in a^\downarrow \iff y \in \{\beta^*, a\}$ because $a$ covers $\beta^*$, and $y \notin (x^*)^\uparrow$ because $\res_B(y) = \beta \not\ge x = \res_B(x^*)$. Hence
+\[
+S = M \setminus \bigl([\beta^*, \widehat{\beta}] \setminus \{\beta^*, a\}\bigr).
+\]
+Moreover, $\res_B|_S : S \to L$ sends $\beta^* < a$ to $\beta$ and maps $S \setminus \{\beta^*, a\}$ order-isomorphically onto $L \setminus \{\beta\}$, with $\gamma^* \le a \iff \gamma^* \le \beta^* \iff \gamma < \beta$ and $\beta^* \le \gamma^* \iff a \le \gamma^* \iff \gamma = 1_L$ (since $\beta$ is a coatom). Thus $S \cong L[\beta \mapsto \mathbf{2}]$. Every $y \in M \setminus S$ satisfies $y \not\le a$ and $x^* \not\le y$, so the single pair $(a, x^*)$ satisfies Proposition~\ref{prop:snow}. Therefore $L[\beta \mapsto \mathbf{2}]$ is representable.
+\end{proof}
+
+\subsection{Affine Planes $M_{q+1}$ ($q \in \{3, 4, 5\}$)}
+\label{subsec:affine}
+
+\begin{proposition}[Affine-Plane Congruence Lattices]\label{prop:affine}
+For every prime power $q$, the $3$-operation unary algebra $(\mathbb{F}_q^2;\; T_{e_1}, T_{e_2}, S_\omega)$ generated by the $\mathbb{F}_q$-basis translations $T_{e_1}(x) = x + e_1$, $T_{e_2}(x) = x + e_2$ and scalar multiplication $S_\omega(x) = \omega x$ by a primitive root $\omega \in \mathbb{F}_q^\times$ has congruence lattice isomorphic to $M_{q+1}$. In particular, $M_4$, $M_5$, and $M_6$ are representable on $9$, $16$, and $25$ elements, respectively.
+\end{proposition}
+
+\begin{proof}
+Let $F = \{T_{e_1}, T_{e_2}, S_\omega\}$ on $\mathbb{F}_q^2$, where $\{e_1, e_2\}$ is an $\mathbb{F}_q$-basis and $\omega$ generates $\mathbb{F}_q^\times$ (of order $q - 1$). Because $S_\omega^{q-1} = \mathrm{id}$, for every $k \in \{0, 1, \dots, q - 2\}$ and $j \in \{1, 2\}$ the composition
+\[
+S_\omega^k \circ T_{e_j} \circ S_\omega^{q-1-k}(x) = \omega^k\bigl(\omega^{q-1-k} x + e_j\bigr) = x + \omega^k e_j = T_{\omega^k e_j}(x)
+\]
+is a unary term operation in $\Pol_1(\mathbb{F}_q^2, F)$. Since $\mathbb{F}_q = \{0\} \cup \{\omega^k : 0 \le k \le q - 2\}$, every vector $v = c_1 e_1 + c_2 e_2 \in \mathbb{F}_q^2$ has translation $T_v = T_{c_1 e_1} \circ T_{c_2 e_2} \in \Pol_1(\mathbb{F}_q^2, F)$ (with $T_0 = \mathrm{id}$).
+
+Therefore every congruence $\theta \in \Con(\mathbb{F}_q^2, F)$ is preserved by all additive translations $T_v$ ($v \in \mathbb{F}_q^2$). Applying $T_{-y}$ and $T_y$ gives $(x, y) \in \theta \iff (x - y, 0) \in \theta$, so $W = [0]_\theta$ is an additive subgroup of $\mathbb{F}_q^2$ (for $u, w \in W$, $(u, 0) \in \theta$ yields $(u + w, w) \in \theta$, and transitivity with $(w, 0) \in \theta$ yields $u + w \in W$; inverses follow from finite order). Invariance under $S_\omega$ gives $\omega W \subseteq W$, hence $\mathbb{F}_q^\times W \subseteq W$, so $W$ is an $\mathbb{F}_q$-linear subspace of $\mathbb{F}_q^2$. Conversely, every $\mathbb{F}_q$-subspace $W \le \mathbb{F}_q^2$ defines a congruence $(x, y) \in \theta_W \iff x - y \in W$ preserved by $T_{e_1}, T_{e_2}, S_\omega$. The subspace lattice of $\mathbb{F}_q^2$ consists of $\{0\}$, the $q+1$ one-dimensional subspaces, and $\mathbb{F}_q^2$, which is isomorphic to $M_{q+1}$. For $q \in \{3, 4, 5\}$, \texttt{verify/verify.py} constructs this exact $3$-operation algebra $(\mathbb{F}_q^2;\; T_{e_1}, T_{e_2}, S_\omega)$ on $q^2 \in \{9, 16, 25\}$ points and confirms $\Con(\mathbb{F}_q^2, F) \cong M_{q+1}$.
+\end{proof}
+
+\subsection{Exhaustive Verification of $L_7$ and Dickson Classification of $\Lambda^{\mathrm{op}}$}
+\label{subsec:dickson}
+
+\begin{proposition}[Exhaustive $L_7$ Interval and Dickson Classification of $\Lambda^{\mathrm{op}}$]\label{prop:dickson}
+The following subgroup-interval isomorphisms hold:
+\[
+[\PGL_2(\mathbb{F}_2), \PGL_2(\mathbb{F}_{64})] \cong L_7 \quad (\text{canonical \texttt{7\_8}}),
+\qquad
+[D_6, \PSL_2(\mathbb{F}_{343})] \cong \Lambda^{\mathrm{op}} \quad (\text{canonical \texttt{id = 8}}),
+\]
+where $\Lambda^{\mathrm{op}}$ is the order dual of Lupini's~\cite{Lupini2026} eight-element parachute lattice $\Lambda$.
+\end{proposition}
+
+\begin{proof}
+\emph{Part~1: $L_7 \cong [\PGL_2(\mathbb{F}_2), \PGL_2(\mathbb{F}_{64})]$.}
+(This subgroup interval was proved independently by OpenAI~\cite{OpenAI2026a}, Section~3, Proposition~3.2 and Theorem~3.4, and by Tian~\cite{Tian2026} in $\PSL_2(\mathbb{F}_{64}) = \PGL_2(\mathbb{F}_{64})$; we verify it independently from scratch here.) Work over $\mathbb{F}_{64} = \mathbb{F}_2[x]/(x^6 + x + 1)$. The group $G = \PGL_2(\mathbb{F}_{64})$ has order $64(64^2 - 1) = 262{,}080$ and acts sharply $3$-transitively on $\mathbb{P}^1(\mathbb{F}_{64})$ ($65$ points), hence transitively on the set $\Omega$ of $N = \binom{65}{3} = 43{,}680$ unordered triples of $\mathbb{P}^1(\mathbb{F}_{64})$. Because every permutation of the basepoint $t_0 = \{0, 1, \infty\}$ extends uniquely to an element of $G$ and all $6$ permutations are realized inside $\PGL_2(\mathbb{F}_2)$, the stabilizer of $t_0$ is $H = \PGL_2(\mathbb{F}_2) \cong S_3$ (order~$6$, index $262{,}080 / 6 = 43{,}680$).
+
+The Frobenius map $\sigma(z) = z^2$ ($\sigma(\infty) = \infty$) fixes $0, 1, \infty$ pointwise (so fixes $t_0$ and centralizes $H$) and normalizes $G$ via entrywise action on matrices. Hence for every $h \in \langle H, \sigma \rangle$ and every $c \in \Omega \setminus \{t_0\}$, the minimal $G$-block containing $\{t_0, h(c)\}$ satisfies $B(t_0, h(c)) = h(B(t_0, c))$. Moreover, because $H \le G$ fixes $t_0$, every $G$-block $B$ containing $t_0$ is automatically $H$-invariant ($h(t_0) = t_0 \in B \cap h(B) \implies h(B) = B$), so the $\langle H, \sigma \rangle$-images of $B(t_0, c)$ are precisely its $\sigma$-images $\sigma^k(B(t_0, c))$ ($0 \le k \le 5$). By Proposition~\ref{prop:coset}, testing one representative from each of the 1,261 $\langle H, \sigma \rangle$-orbits on $\Omega \setminus \{t_0\}$, collecting all $\sigma$-images of proper minimal blocks, and closing under pairwise joins exhaustively determines $[H, G]$. The verifier \texttt{verify/verify.py} runs this complete computation in exact integer arithmetic, obtaining exact proper block sizes $[3, 7, 10, 21, 84]$ (corresponding to $D_{18}, D_{42}, \PGL_2(\mathbb{F}_4), D_{126}, \PGL_2(\mathbb{F}_8)$) and isomorphism to \texttt{7\_8} ($L_7$).
+
+\emph{Part~2: $\Lambda^{\mathrm{op}} \cong [D_6, \PSL_2(\mathbb{F}_{343})]$.}
+(Represented in this exact dual orientation by Lupini~\cite{Lupini2026}, \nolinkurl{doi:10.5281/zenodo.23105032}, whose parachute lattice $\Lambda$ is our \texttt{id = 83}.) Let $q = 7^3 = 343$. Then $|G| = |\PSL_2(\mathbb{F}_{343})| = q(q^2 - 1)/2 = 20{,}176{,}632$, $(q - 1)/2 = 171 = 3^2 \cdot 19$ (odd), $(q + 1)/2 = 172 = 4 \cdot 43$ ($3 \nmid 172$), $q \equiv 7 \pmod{8}$, and $5 \nmid q(q^2 - 1)$. By Dickson's classification of subgroups of $\PSL_2(\mathbb{F}_q)$ (see e.g.\ Suzuki~\cite{Suzuki1982}, as cited in DeMeo~\cite{DeMeo2012}), any proper subgroup $K < G$ containing a fixed subgroup $D_6 \le G$ falls into one of the following families:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+\item \emph{$p$-subgroups and Borel subgroups:} Every Borel subgroup has order $q(q-1)/2 = 343 \cdot 171$ (odd), so it contains no involution and cannot contain $D_6$.
+\item \emph{Cyclic subgroups:} Abelian, so cannot contain $D_6$.
+\item \emph{Dihedral subgroups $D_{2d}$:} Since $3 \nmid 172 = (q+1)/2$, no non-split dihedral subgroup has order divisible by~$6$. Every split $D_{2d}$ with $3 \mid d$ contains a unique subgroup of order~$3$, so any split $D_{2d} \ge D_6$ normalizes the unique subgroup $C_3 \trianglelefteq D_6$ and therefore lies in the unique maximal split dihedral subgroup $D_{342} = N_G(C_3) = C_{171} \rtimes \langle \tau \rangle$ (where $\tau \in D_6$ is an involution). Inside $D_{342}$, each $D_{2d} \ge D_6$ is uniquely determined by $D_{2d} \cap C_{171} = C_d$ for a divisor $d \mid 171$ with $3 \mid d$. The divisors $\{3, 9, 57, 171\}$ yield exactly the four subgroups $D_6 < \{D_{18}, D_{114}\} < D_{342}$.
+\item \emph{Conjugacy of $D_6$ and exceptional subgroups $A_4, S_4, A_5$:} Because $3 \mid (q-1)/2$, every subgroup of order~$3$ in $G$ is conjugate to $C_3$, so every $D_6 \le G$ is conjugate to a $D_6$ inside $D_{342} = C_{171} \rtimes C_2$. Since $171$ is odd, all involutions in $D_{342}$ are conjugate under $C_{171}$, and $N_G(D_6) \le N_G(C_3) = D_{342}$ satisfies $N_{D_{342}}(D_6) = D_6$ (as $c\tau c^{-1} = c^2 \tau \in C_3 \tau \iff c \in C_3$ for odd $|C_{171}|$). Hence all copies of $D_6$ in $G$ form a single $G$-conjugacy class of size $|G|/6$. Now $A_4$ has no subgroup of order~$6$, and $5 \nmid |G|$ rules out $A_5$. Since $q \equiv 7 \pmod 8$, Dickson's theorem gives two $G$-conjugacy classes of $S_4$ subgroups. Any proper subgroup of $G$ strictly containing $S_4$ in Dickson's list must be a subfield copy $\PSL_2(\mathbb{F}_7)$ (simple of order~$168$), which cannot normalize $S_4$; hence $N_G(S_4) = S_4$, and each class has size $|G|/24$. Each $S_4$ contains $4$ copies of $D_6$, so double counting pairs $(D_6, S_4)$ yields $(|G|/24) \cdot 4 / (|G|/6) = 1$ copy of $S_4$ per class containing $D_6$, i.e., exactly $2$ copies of $S_4$ in all of $G$ containing $D_6$.
+\item \emph{Subfield subgroups:} Because $f = 3$ is prime and odd, the only proper subfield of $\mathbb{F}_{343}$ is $\mathbb{F}_7$. Moreover, $|\PGL_2(\mathbb{F}_7)| = 336$ is divisible by $16$ whereas $|G| = 20{,}176{,}632 \equiv 8 \pmod{16}$, so $\PGL_2(\mathbb{F}_7) \not\le G$. Thus the only subfield subgroups are isomorphic to $\PSL_2(\mathbb{F}_7)$ (order~$168$). Inside $\PGL_2(\mathbb{F}_{343})$, all subfield copies of $\PSL_2(\mathbb{F}_7)$ are conjugate with normalizer $\PGL_2(\mathbb{F}_7)$; since $\PGL_2(\mathbb{F}_7) \not\le G$ and $[\PGL_2(\mathbb{F}_{343}) : G] = 2$, we have $N_{\PGL_2(\mathbb{F}_{343})}(\PSL_2(\mathbb{F}_7)) \cdot G = \PGL_2(\mathbb{F}_{343})$, so all copies of $\PSL_2(\mathbb{F}_7)$ in $G$ form a single $G$-conjugacy class of size $|G|/168$ with $N_G(\PSL_2(\mathbb{F}_7)) = \PSL_2(\mathbb{F}_7)$. Inside $\PSL_2(\mathbb{F}_7)$, $(7-1)/2 = 3$ is odd, so the same $D_6$ argument gives $168/6 = 28$ copies of $D_6$. Double counting yields $(|G|/168) \cdot 28 / (|G|/6) = 1$ subfield copy $\PSL_2(\mathbb{F}_7)$ containing $D_6$.
+\end{itemize}
+Because $7 \equiv 7 \pmod 8$, this unique subfield copy $\PSL_2(\mathbb{F}_7)$ containing $D_6$ already contains two distinct $S_4$ subgroups $S_4^{(1)}, S_4^{(2)}$ containing $D_6$, which therefore account for both copies of $S_4$ in $G$ above $D_6$. Comparing orders rules out any cross-inclusions between $\{D_{18}, D_{114}, D_{342}\}$ and $\{S_4^{(1)}, S_4^{(2)}, \PSL_2(\mathbb{F}_7)\}$ ($18, 114, 342 \nmid 168$ and $24, 168 \nmid 342$). The verifier \texttt{verify/verify.py} constructs $\mathbb{F}_{343} = \mathbb{F}_7[x]/(x^3 + 2)$ explicitly, generates all $7$ proper subgroups as explicit $2 \times 2$ projective matrices of determinant~$1$ (orders $6, 18, 114, 342, 24, 24, 168$), checks all inclusions, intersections, element orders $7$ and $19$, exact $S_4$ order profiles $\{1:1, 2:9, 3:8, 4:6\}$ and non-conjugacy of $S_4^{(1)}, S_4^{(2)}$ in $\PSL_2(\mathbb{F}_7)$, $16 \nmid |G|$, and all Dickson arithmetic identities, and confirms $[D_6, \PSL_2(\mathbb{F}_{343})] \cong \texttt{id = 8} \cong \Lambda^{\mathrm{op}}$. Its order dual $\Lambda$ (\texttt{id = 83}) then follows by Proposition~\ref{prop:duality}.
+\end{proof}
+
+\begin{proof}[Proof of Theorems~\ref{thm:order7} and~\ref{thm:census}]
+\texttt{verify/verify.py} enumerates all non-isomorphic finite lattices of cardinality $n = 1, \dots, 8$ from scratch, confirming OEIS A006966 counts $[1, 1, 1, 2, 5, 15, 53, 222]$, lattice axioms, and the duality involution on $n = 6, 7, 8$. For every lattice of order $n \le 6$ (25 lattices), every lattice of order $7$ (53 lattices), and 205 of the 222 lattices of order $8$, \texttt{verify/witnesses.json} provides a certificate verified by \texttt{verify/verify.py} under one of the constructive methods proved in Propositions~\ref{prop:birkhoff}--\ref{prop:dickson}, Corollary~\ref{cor:ordinal}, and Theorem~\ref{thm:coatom-doubling}:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+\item \texttt{distributive}: explicit Birkhoff unary algebra (Proposition~\ref{prop:birkhoff});
+\item \texttt{unique\_atom}, \texttt{unique\_coatom}: ordinal sums $1 \oplus L'$ and $L' \oplus 1$ from an independently verified smaller lattice $L'$ (Corollary~\ref{cor:ordinal} and induction on $|L|$);
+\item \texttt{affine\_plane\_M4}, \texttt{M5}, \texttt{M6}: explicit $\mathbb{F}_q^2$ unary algebras for $q = 3, 4, 5$ (Proposition~\ref{prop:affine});
+\item \texttt{width\_le\_2\_unary}, \texttt{snow\_parallel\_sum\_2\_unary}, and \texttt{direct\_unary\_algebra}: explicit finite unary algebras whose congruence lattices are computed directly from scratch;
+\item \texttt{snow\_product}, \texttt{snow\_subdirect}: Snow-separable $(0, 1)$-sublattices of products $L_1 \times L_2$ whose factors have strictly smaller, previously verified orders (Propositions~\ref{prop:product} and~\ref{prop:snow}; \texttt{verify.py} checks $|L_1|, |L_2| < |L|$ and prior verification of both factor orders);
+\item \texttt{group\_interval}, \texttt{snow\_in\_group\_interval}: exact subgroup intervals $[K_u, K_v]$ and Snow-separable $(0, 1)$-sublattices thereof (Propositions~\ref{prop:snow} and~\ref{prop:coset});
+\item \texttt{overalgebra\_filter\_ideal}: filter-ideal coatom doubling of a strictly smaller, already-verified lattice (Theorem~\ref{thm:coatom-doubling}; \texttt{verify.py} enforces $|L_{\mathrm{base}}| = |L| - 1$ and prior verification of the base order);
+\item \texttt{dickson\_pgl2\_64}, \texttt{dickson\_psl2\_343}: Proposition~\ref{prop:dickson};
+\item \texttt{kurzweil\_netter\_dual}: order duals of independently proved non-dual eight-element lattices (Proposition~\ref{prop:duality}; \texttt{verify.py} explicitly enforces that every dual source lies in the non-dual proved set).
+\end{itemize}
+Finally, Step~6 of \texttt{verify/verify.py} audits the structural partition of all 222 eight-element lattices, confirming all 46 of 46 connected non-classical lattices are in the proved set, 48 of 65 disconnected non-classical lattices are proved, and the 17 remaining lattices form 11 dual-equivalence classes matching Theorem~\ref{thm:census}(4).
+\end{proof}
+
+\clearpage
+\section{Exact Classification Tables}
+\label{sec:tables}
+
+\subsection{Zero-Overlap Partition of All 222 Eight-Element Lattices}
+
+All counts in Table~\ref{tab:partition} are reproduced directly by \texttt{verify/verify.py}.
+
+\begin{table}[!h]
+\centering
+\caption{Zero-overlap partition of all 222 eight-element finite lattices in \texttt{verify/witnesses.json}.}
+\label{tab:partition}
+\small
+\begin{tabular}{@{}l r P{0.58\textwidth}@{}}
+\toprule
+Category (\texttt{verify.py} method) & Count & Structural / Certificate Summary \\
+\midrule
+\texttt{distributive} & 15 & Explicit Birkhoff unary algebras (Prop.~\ref{prop:birkhoff}; $|A| \le 8$) \\
+\texttt{unique\_atom} & 45 & Ordinal sum $1 \oplus L'$ from order~$7$ (Cor.~\ref{cor:ordinal} + Thm.~\ref{thm:order7}) \\
+\texttt{unique\_coatom} & 35 & Ordinal sum $L' \oplus 1$ from order~$7$ (Cor.~\ref{cor:ordinal} + Thm.~\ref{thm:order7}) \\
+\texttt{affine\_plane\_M6} & 1 & Explicit $25$-element $\mathbb{F}_5^2$ unary algebra (\texttt{id = 0}; Prop.~\ref{prop:affine}) \\
+\texttt{width\_le\_2\_unary} & 15 & Explicit direct unary algebras ($6 \le |A| \le 10$) \\
+\texttt{snow\_parallel\_sum\_2\_unary} & 5 & Explicit direct unary algebras ($6 \le |A| \le 8$) for all $5$ two-component bounded parallel sums (\texttt{89, 115, 130, 135, 152}) \\
+\texttt{snow\_subdirect} & 4 & Snow-separable sublattices of $\mathbf{2} \times \texttt{6\_5}$ (\texttt{90, 127, 138, 141}, where $\texttt{6\_5} = 1 \mp V_3$; Props.~\ref{prop:product}--\ref{prop:snow}) \\
+\texttt{direct\_unary\_algebra} & 27 & $25$ direct unary algebras ($5 \le |A| \le 10$) plus $2$ explicit Lampe--DeMeo unary overalgebras (\mbox{\texttt{id = 7}}, $|A| = 10$; \mbox{\texttt{id = 51}}, $|A| = 13$) \\
+\texttt{group\_interval} & 8 & Exact subgroup intervals $[K_u, K_v] \cong L$ across $8$ distinct ambient group families (Prop.~\ref{prop:coset}) \\
+\texttt{snow\_in\_group\_interval} & 39 & Snow-separable $(0, 1)$-sublattices of exact subgroup intervals $[K_u, K_v]$ across 19 distinct ambient group families (23 distinct $(G, |K_v|)$ pairs, 25 distinct $K_v$ subgroups; 23 distinct ambient group families and 30 $(G, |K_v|)$ pairs across all 47 group-based eight-element witnesses combined; largest $|K_v| = 25,920$ in $\PSp_4(3)$ and $|K_v| = 20,160$ in $A_8$; Props.~\ref{prop:snow}--\ref{prop:coset}) \\
+\texttt{dickson\_psl2\_343} & 1 & $\Lambda^{\mathrm{op}} \cong [D_6, \PSL_2(\mathbb{F}_{343})]$ (\texttt{id = 8}, dual of Lupini's $\Lambda$; Prop.~\ref{prop:dickson}) \\
+\texttt{overalgebra\_filter\_ideal} & 1 & Filter-ideal coatom doubling of \texttt{7\_11} (\texttt{id = 71}; Thm.~\ref{thm:coatom-doubling}) \\
+\texttt{kurzweil\_netter\_dual} & 9 & Order duals of independently proved non-dual sources (\texttt{2, 20, 28, 32, 38, 52, 68, 83, 150} from \texttt{10, 64, 87, 7, 122, 113, 128, 8, 71}; Prop.~\ref{prop:duality}) \\
+\midrule
+\textbf{Total Proved} & \textbf{205} & \textbf{All 46 / 46 connected non-classical; 48 / 65 disconnected non-classical} \\
+\texttt{open\_frontier} & 17 & 11 dual-equivalence classes (all disconnected horizontal sums outside $2$-component bounded class) \\
+\midrule
+\textbf{Total} & \textbf{222} & \textbf{Matches OEIS A006966 (\texttt{1, 1, 1, 2, 5, 15, 53, 222})} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Connected non-classical breakdown (46 / 46 proved).}
+$22$ \texttt{direct\_unary\_algebra}, $19$ \texttt{snow\_in\_group\_interval}, $1$ \texttt{group\_interval}, $4$ \texttt{snow\_subdirect}.
+
+\paragraph{Disconnected non-classical breakdown (48 / 65 proved, 17 open).}
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt]
+\item Proved (48): $5$ \texttt{snow\_parallel\_sum\_2\_unary}, $5$ \texttt{direct\_unary\_algebra}, $7$ \texttt{group\_interval}, $20$ \texttt{snow\_in\_group\_interval}, $1$ \texttt{dickson\_psl2\_343}, $1$ \texttt{overalgebra\_filter\_ideal}, and $9$ \texttt{kurzweil\_netter\_dual}.
+\item Open (17): $17$ \texttt{open\_frontier}.
+\end{itemize}
+
+\paragraph{Seven-element breakdown (53 / 53 proved independently).}
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt]
+\item Classical and unary: $8$ \texttt{distributive}, $10$ \texttt{unique\_atom}, $8$ \texttt{unique\_coatom}, $1$ \texttt{affine\_plane\_M5}, and $12$ \texttt{direct\_unary\_algebra} (including Freese's $16$-element algebra for \texttt{7\_1} $= L_9$).
+\item Group, product, overalgebra, and Dickson: $3$ \texttt{group\_interval}, $7$ \texttt{snow\_in\_group\_interval}, $2$ \texttt{snow\_product} (\texttt{7\_19} in $\texttt{6\_7} \times \texttt{5\_1}$ and \texttt{7\_26} in $\texttt{6\_7} \times \texttt{6\_7}$), $1$ \texttt{overalgebra\_filter\_ideal} (\texttt{7\_33} from \texttt{6\_7}), and $1$ \texttt{dickson\_pgl2\_64} (\texttt{7\_8} $= L_7$).
+\end{itemize}
+
+\subsection{Exact 17-Lattice Open Frontier (11 Dual-Equivalence Classes)}
+
+Canonical IDs in Table~\ref{tab:frontier} refer to the deterministic order produced in \texttt{verify/verify.py} by \texttt{enumerate\_lattices(8)} (elements \texttt{0} = bottom, \texttt{1..6} = interior, and \texttt{7} = top).
+
+\begin{table}[htbp]
+\centering
+\caption{Exact 17-lattice open frontier partitioned into 11 dual-equivalence classes.}
+\label{tab:frontier}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l c c c l P{0.25\textwidth}@{}}
+\toprule
+Dual Class (\texttt{id}/\texttt{dual}) & Comp.\ Sizes & $h, w$ & At., Co. & Interior Covers (of \texttt{id}) & Structural Type \\
+\midrule
+\texttt{3} / \texttt{45} & \texttt{[4,1,1]} & 3, 5 & 5, 3 & \texttt{[3,6],[4,6],[5,6]} & Non-bounded horizontal sum \\
+\texttt{9} (self-dual) & \texttt{[2,2,1,1]} & 3, 4 & 4, 4 & \texttt{[3,5],[4,6]} & $C_2 \mp C_2 \mp 1 \mp 1$ ($4$ bounded comps.) \\
+\texttt{12} / \texttt{46} & \texttt{[5,1]} & 3, 4 & 4, 3 & \texttt{[2,6],[3,6],[4,5],[4,6]} & Non-bounded horizontal sum \\
+\texttt{15} / \texttt{48} & \texttt{[4,1,1]} & 4, 4 & 4, 3 & \texttt{[3,6],[4,5],[5,6]} & Non-bounded horizontal sum \\
+\texttt{19} / \texttt{33} & \texttt{[5,1]} & 3, 4 & 4, 3 & \texttt{[2,5],[3,6],[4,5],[4,6]} & Non-bounded horizontal sum \\
+\texttt{27} (self-dual) & \texttt{[4,2]} & 3, 3 & 3, 3 & \texttt{[1,4],[2,6],[3,5],[3,6]} & $C_2 \mp N_4$ ($1$-step doubling of $L_7$) \\
+\texttt{35} (self-dual) & \texttt{[3,2,1]} & 4, 3 & 3, 3 & \texttt{[2,4],[3,5],[5,6]} & $C_3 \mp C_2 \mp 1$ ($3$ bounded comps.) \\
+\texttt{36} / \texttt{56} & \texttt{[5,1]} & 4, 3 & 3, 3 & \texttt{[2,4],[2,6],[3,5],[5,6]} & $1$-step doubling of $L_7$ \\
+\texttt{49} (self-dual) & \texttt{[5,1]} & 4, 4 & 3, 3 & \texttt{[2,6],[3,4],[3,5],[5,6]} & Non-bounded horizontal sum \\
+\texttt{57} / \texttt{65} & \texttt{[5,1]} & 4, 3 & 3, 3 & \texttt{[2,5],[3,4],[3,5],[5,6]} & $1$-step doubling of $L_7$ \\
+\texttt{76} (self-dual) & \texttt{[5,1]} & 4, 3 & 3, 3 & \texttt{[2,4],[3,4],[4,5],[4,6]} & Non-bounded horizontal sum \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Verification}
+\label{sec:verification}
+
+\subsection{How to Verify}
+
+Unzip the release archive into an empty directory and run from its top-level folder (Python~3.9+ standard library only; no third-party packages required):
+\begin{verbatim}
+shasum -a 256 -c SHA256SUMS
+cd verify
+python3 -B -I verify.py
+python3 -B -I stress.py
+python3 -B -I -O verify.py   # must exit non-zero and refuse -O
+python3 -B -I -O stress.py   # must exit non-zero and refuse -O
+\end{verbatim}
+
+\subsection{Observed Output, Runtime, and Hardware}
+
+Tested from a fresh unzip on Apple M5 Max (18-core, 128 GB RAM, macOS 27.2.1) under both Python~3.12.13 (\texttt{-B -I}) and macOS system Python~3.9.6 (\texttt{/usr/bin/python3 -B -I}); fresh-unzip logs are archived in \texttt{logs/}:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+\item \texttt{verify/verify.py}: 73.1 s (Python~3.12.13), 118.3 s (Python~3.9.6).
+\item \texttt{verify/stress.py}: 10.8 s (Python~3.12.13), 22.7 s (Python~3.9.6).
+\item \texttt{python3 -B -I -O verify.py} and \texttt{stress.py}: both exit with code~$1$ and print \texttt{RuntimeError: Verification requires assertions. Disable Python optimization.}
+\end{itemize}
+
+Verbatim output of \texttt{python3 -B -I verify.py} (Python~3.12.13, fresh unzip):
+{\footnotesize
+\begin{verbatim}
+[1/6] Enumerated OEIS A006966 n=1..8: [1, 1, 1, 2, 5, 15, 53, 222]
+[2/6] Verified concrete transfer constructions (product, Snow ordinal sums,
+      Lampe-DeMeo K=1/K=2, Kurzweil-Netter A_5)
+[3/6] Verified all lattices of size <= 6 (1+1+1+2+5+15 = 25/25)
+[4/6] Verified all 53 / 53 seven-element lattices (including L_7 on 43,680 triples)
+      in 12192 ms
+[5/6] Verified 205 / 222 eight-element lattices in 55785 ms
+[6/6] Audited structural counts: 46 / 46 connected non-classical closed;
+      17 open frontier (11 dual classes: 15 non-bounded + 2 with >=3 bounded chain components)
+Breakdown of all 222 eight-element lattices:
+  affine_plane_M6             :   1
+  dickson_psl2_343            :   1
+  direct_unary_algebra        :  27
+  distributive                :  15
+  group_interval              :   8
+  kurzweil_netter_dual        :   9
+  open_frontier               :  17
+  overalgebra_filter_ideal    :   1
+  snow_in_group_interval      :  39
+  snow_parallel_sum_2_unary   :   5
+  snow_subdirect              :   4
+  unique_atom                 :  45
+  unique_coatom               :  35
+  width_le_2_unary            :  15
+VERIFIED: n<=6 (25/25), n=7 (53/53), n=8 (205/222 proved; 46/46 connected;
+          17 open = 11 dual classes) in 73080 ms
+\end{verbatim}
+}
+\noindent(Wrapped lines above appear as single lines in the actual log \texttt{logs/verify.log}.)
+
+\medskip
+\noindent Verbatim output of \texttt{python3 -B -I stress.py} (Python~3.12.13, fresh unzip; see \texttt{logs/stress.log} for unbroken lines):
+{\footnotesize
+\begin{verbatim}
+[1/5] AST zero-float and code-hygiene checks passed (verify.py, stress.py)
+[2/5] Subprocess -O refusal checks passed (verify.py, stress.py)
+[3/5] Independent recomputations passed (12 Bell-partition algebras,
+      6 direct subgroup intervals, standalone A006966 n=3..6)
+[4/5] Boundary and excluded-hypothesis checks passed (non-bounded parallel sums,
+      M_3->M_4 Snow failure, L_7 coatom doubling)
+[5/5] All 17 / 17 live mutation tests rejected: M01_flip_unary_entry_id7,
+      M02_drop_op_freese_L9, M03_wrong_target_unary, M04_non_bijection_perm,
+      M05_drop_Kv_generator, M06_Ku_not_subset_Kv, M07_swap_snow_emb,
+      M08_snow_as_direct_interval, M09_non_snow_sublattice_M3_in_M4,
+      M10_nondist_to_birkhoff, M11_wrong_snow_product_factor,
+      M12_bad_overalgebra_filter_ideal, M13_wrong_orientation_psl2_343,
+      M14_corrupt_witnesses_json_pipeline, M15_circular_snow_product_L7,
+      M16_circular_snow_subdirect_n8, M17_circular_overalgebra_base
+STRESS VERIFIED: 17/17 mutations rejected, independent recomputations and
+                 -O/AST checks passed in 10720 ms
+\end{verbatim}
+}
+
+\subsection{What the Verifiers Check and Do Not Check}
+
+\begin{itemize}[leftmargin=1.6em,itemsep=3pt]
+\item \textbf{What \texttt{verify/verify.py} checks:} Re-enumerates all lattices of order at most~$8$ from scratch (asserting OEIS A006966, lattice axioms, and duality); enforces strict well-foundedness on every recursive reduction (\texttt{unique\_atom}, \texttt{unique\_coatom}, \texttt{snow\_product}, \texttt{snow\_subdirect}, and \texttt{overalgebra\_filter\_ideal}) so only strictly smaller, previously verified orders may be referenced, and requires each \texttt{kurzweil\_netter\_dual} witness to point to an independently proved non-dual lattice; recomputes $\Con(A, F)$ from scratch for every direct unary algebra, Birkhoff algebra, and $3$-operation affine-plane algebra ($q \in \{3, 4, 5\}$); recomputes every finite permutation group $K_u \le K_v$, left-coset action, complete block lattice $[K_u, K_v]$ with exhaustive pairwise join closure, injective $(0, 1)$-homomorphism, and Snow separation; verifies all 1,261 $\langle H, \sigma \rangle$-orbits over all 43,680 triples of $\mathbb{P}^1(\mathbb{F}_{64})$ for $L_7$; verifies explicit $\PSL_2(\mathbb{F}_{343})$ matrix subgroups and Dickson arithmetic for \texttt{id = 8}; checks the lattice-theoretic hypotheses of Theorem~\ref{thm:coatom-doubling} and abstract inflated lattice models $L[\beta \mapsto \mathbf{2}^d]$ ($1 \le d \le 4$, i.e.\ $2 \le r \le 5$ blocks) for \texttt{7\_33} and \texttt{id = 71}; and checks concrete finite-algebra realizations of every transfer construction.
+\item \textbf{What \texttt{verify/stress.py} checks:} AST absence of floating-point literals, \texttt{float} references, true-division \texttt{/}, and local paths; \texttt{-O} refusal on both scripts; independent recomputations using distinct algorithms (brute-force Bell-partition enumeration on $12$ small algebras with $m \le 7$, direct subgroup-generation intervals without cosets or Union--Find on $6$ group witnesses with $|K_v| \le 120$, and a standalone zero-\texttt{verify}-import adjacency-matrix and brute-force $S_k$ enumeration of OEIS A006966 for $n = 3, \dots, 6$); boundary checks where Snow's parallel-sum criterion, Snow separation ($M_3 \hookrightarrow M_4$), and filter-ideal coatom doubling ($L_7$) fail; and 17 live mutation tests against \texttt{verify.py} (including circular \texttt{snow\_product}, \texttt{snow\_subdirect}, and \texttt{overalgebra\_\allowbreak filter\_ideal} attacks).
+\item \textbf{What the scripts do not check:} The scripts do not formally verify the general prose proofs in Section~\ref{sec:proofs} (Propositions~\ref{prop:birkhoff}--\ref{prop:dickson}, Corollary~\ref{cor:ordinal}, Theorem~\ref{thm:coatom-doubling}, and Dickson's subgroup classification for $\PSL_2(\mathbb{F}_q)$); those are proved on paper and supported on concrete finite instances by \texttt{verify\_concrete\_constructions}. For \texttt{7\_33} and \texttt{id = 71}, the verifier \texttt{verify.py} checks the lattice-theoretic hypotheses and abstract inflated lattice models ($r \le 5$ blocks) rather than constructing the full finite overalgebra; and neither the $43{,}680$-triple $L_7$ orbit calculation nor the $\PSL_2(\mathbb{F}_{343})$ matrix verification is recomputed by a second independent script.
+\end{itemize}
+
+\section{Scope and Limits}
+\label{sec:scope}
+
+\begin{itemize}[leftmargin=1.6em,itemsep=3pt]
+\item \textbf{Open 17-lattice frontier:} The representability of the 17 lattices in Table~\ref{tab:frontier} remains open. Negative search attempts during exploration (direct SAT search for unary algebras on $m \le 12$ elements, exact group-interval sweeps over finite groups up to order $130{,}000$, symbolic Dickson searches in $\PGL_2(2^n)$ for $n \le 60$ and $\PSL_2(p^n)$ for $p \le 97, n \le 9$, Snow embeddings in products of complemented $\le 7$-element lattices, and Snow separation inside single-coatom Lampe--DeMeo overalgebras) found no witnesses for these 17 lattices; this is an empirical search boundary, not a non-representability proof.
+\item \textbf{Unread primary texts:} P\'alfy and Pudl\'ak (1980)~\cite{PalfyPudlak1980}, Pudl\'ak and T\r{u}ma (1980)~\cite{PudlakTuma1980}, Suzuki (1982)~\cite{Suzuki1982}, McKenzie (1984)~\cite{McKenzie1984}, Kurzweil (1985)~\cite{Kurzweil1985}, Netter (1986)~\cite{Netter1986}, T\r{u}ma (1986)~\cite{Tuma1986}, Snow (2000)~\cite{Snow2000}, the journal version DeMeo (2013)~\cite{DeMeo2013}, Tian (2026)~\cite{Tian2026}, and Dorm\'an et al.\ (2026)~\cite{Dorman2026} were not read in full. By contrast, DeMeo's 2012 thesis~\cite{DeMeo2012} (\texttt{arXiv:1204.4305v3}) and OpenAI (2026a)~\cite{OpenAI2026a} Section~3 were read directly. All constructive theorems invoked in our proofs are proved self-contained in Section~\ref{sec:proofs}.
+\item \textbf{Paper proofs and peer review:} The general structural proofs in Section~\ref{sec:proofs} (Propositions~\ref{prop:birkhoff}--\ref{prop:dickson}, Corollary~\ref{cor:ordinal}, Theorem~\ref{thm:coatom-doubling}, and the appeal to Dickson's classification of subgroups of $\PSL_2(\mathbb{F}_q)$) are proved on paper only, not formalized in a proof assistant. They were checked by independent AI referees during pre-release review and have not undergone peer review by human specialists.
+\end{itemize}
+
+\section{AI Disclosure}
+\label{sec:ai}
+
+Text and code were produced with substantial help from AI systems; the author directed the work.
+
+\begin{thebibliography}{99}
+
+\bibitem{PalfyPudlak1980}
+P.~P. P\'alfy and P.~Pudl\'ak,
+\emph{Congruence lattices of finite algebras and intervals in subgroup lattices of finite groups},
+Algebra Universalis \textbf{11} (1980), 22--27,
+\texttt{doi:10.1007/BF02483080}.
+
+\bibitem{PudlakTuma1980}
+P.~Pudl\'ak and J.~T\r{u}ma,
+\emph{Every finite lattice can be embedded in a finite partition lattice},
+Algebra Universalis \textbf{10} (1980), 74--95,
+\texttt{doi:10.1007/BF02482893}.
+
+\bibitem{Suzuki1982}
+M.~Suzuki,
+\emph{Group Theory~I},
+Grundlehren der Mathematischen Wissenschaften \textbf{247},
+Springer-Verlag, Berlin, 1982
+(as cited in DeMeo~\cite{DeMeo2012}, \texttt{arXiv:1204.4305v3}).
+
+\bibitem{McKenzie1984}
+R.~McKenzie,
+\emph{A new product of algebras and a type reduction theorem},
+Algebra Universalis \textbf{18} (1984), 29--69,
+\texttt{doi:10.1007/BF01182247}.
+
+\bibitem{Kurzweil1985}
+H.~Kurzweil,
+\emph{Endliche Gruppen mit vielen Untergruppen},
+J.~Reine Angew.\ Math.\ \textbf{356} (1985), 140--160,
+\texttt{doi:10.1515/crll.1985.356.140}.
+
+\bibitem{Netter1986}
+R.~Netter,
+\emph{Eine Bemerkung zu Kongruenzverb\"anden},
+preprint (1986), as cited in DeMeo~\cite{DeMeo2012} (\texttt{arXiv:1204.4305v3}, Section~2.2).
+
+\bibitem{Tuma1986}
+J.~T\r{u}ma,
+\emph{Some finite congruence lattices.~I},
+Czechoslovak Math.~J.\ \textbf{36(111)} (1986), 298--330
+(as cited in DeMeo~\cite{DeMeo2012}, \texttt{arXiv:1204.4305v3}).
+
+\bibitem{Snow2000}
+J.~W. Snow,
+\emph{A constructive approach to the finite congruence lattice representation problem},
+Algebra Universalis \textbf{43} (2000), 279--293,
+\texttt{doi:10.1007/s000120050159}.
+
+\bibitem{DeMeo2012}
+W.~J. DeMeo,
+\emph{Congruence lattices of finite algebras},
+Ph.D.\ thesis, University of Hawaii (2012),
+\texttt{arXiv:1204.4305v3}.
+
+\bibitem{DeMeo2013}
+W.~J. DeMeo,
+\emph{Expansions of finite algebras and their congruence lattices},
+Algebra Universalis \textbf{69} (2013), 257--278,
+\texttt{doi:10.1007/s00012-013-0226-3}.
+
+\bibitem{OpenAI2026a}
+OpenAI,
+\emph{Finite congruence lattices: characterization and undecidability},
+OpenAI Math Release preprint (September~24, 2026; not peer reviewed),
+\texttt{https://github.com/openai/math}.
+
+\bibitem{OpenAI2026b}
+OpenAI,
+\emph{A negative solution to the finite lattice representation problem},
+OpenAI Math Release preprint (September~24, 2026; not peer reviewed),
+\texttt{doi:10.83295/dgpk-emax}.
+
+\bibitem{Tian2026}
+C.~Tian,
+\emph{The Exceptional Seven-Element Lattice as a Subgroup Interval in $\PSL_2(64)$},
+preprint (September 2026; as reported on \texttt{https://universalalgebra.org/flrp/status/}, checked 2026-12-14).
+
+\bibitem{Lupini2026}
+M.~Lupini,
+\emph{An eight-element parachute lattice and its dual: finite representations with two unary operations},
+Zenodo preprint (2026-10-02; not peer reviewed),
+\texttt{doi:10.5281/zenodo.23105032}.
+
+\bibitem{Dorman2026}
+M.~Dorm\'an, K.~K\'atai-Urb\'an, E.~K. Horv\'ath, and T.~Waldhauser,
+\emph{Congruence lattices of $2$-valued unary algebras},
+preprint (2026), \texttt{arXiv:2610.33305v1}.
+
+\bibitem{He2026}
+Z.~He,
+\emph{Normal-subgroup representable lattices are not closed under quotients},
+Zenodo preprint (2026),
+\texttt{doi:10.5281/zenodo.25144491}.
+
+\end{thebibliography}
+
+\end{document}

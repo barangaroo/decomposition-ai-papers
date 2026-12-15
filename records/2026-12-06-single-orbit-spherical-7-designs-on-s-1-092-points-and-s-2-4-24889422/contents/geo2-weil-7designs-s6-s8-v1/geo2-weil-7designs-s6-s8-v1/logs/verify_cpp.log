@@ -1,0 +1,69 @@
+# float-token audit
+420:        else { v.type = JsonVal::J_STR; v.sval = tok; } // never converted to float!
+# compile
+compiled, 0 warnings
+# run
+
+======================================================================
+C++17 VERIFYING p5_s2_60pt_single_orbit_9design (p=5, S^2, 60 pts, 1-orbit, strength 9)
+======================================================================
+  [C++ Layer 1 PASS] p=5: Exact Weil rep in Q(zeta_5)[i] verified (orthogonality + all 4 Steinberg relations + d(iota)=-1*J => |G|=60)
+  [C++ Layer 2] Proving exact reproducing-kernel identities K_{2k}^G == sum A_ij I_i I_j in Q[x,y]...
+    [Kernel deg=2] EXACTLY ZERO identically across all 3 unisolvent grid pts!
+    [Kernel deg=4] EXACTLY ZERO identically across all 5 unisolvent grid pts!
+    [Kernel deg=6] EXACT IDENTITY K_6^G(x,y) == sum A_ij I_i(x) I_j(y) PROVED in Q[x,y] (r=1, 7 unisolvent grid pts, 14 exact full-group sums)!
+    [Kernel deg=8] EXACTLY ZERO identically across all 9 unisolvent grid pts!
+  [C++ Layer 3 PASS] p=5: I_6(1, t) == Q_3(u_sym) == 0 IDENTICALLY in Q[t]/(P_6) (4 disjoint real roots matched to 2 W-pairs)!
+  [C++ Layer 4 PASS] Pure-BigRat Krawczyk contraction verified on ALL 2 real orbit(s) (ZERO floats!)
+  [C++ Layer 5 PASS] Exact fixed-point outward-rounded separation (minimal stabilizer <d(iota)>), C_10 > 0 (exact strength 9), & pairwise distinctness verified on ALL 2 design(s) across ALL 30 cosets => EXACT cardinality 60 (ZERO collisions, ZERO duplicates, ZERO floats!)
+
+======================================================================
+C++17 VERIFYING p13_s6_1092pt_single_orbit_7design (p=13, S^6, 1092 pts, 1-orbit, strength 7)
+======================================================================
+  [C++ Layer 1 PASS] p=13: Exact Weil rep in Q(zeta_13)[i] verified (orthogonality + all 12 Steinberg relations + d(iota)=-1*J => |G|=1092)
+  [C++ Layer 2] Proving exact reproducing-kernel identities K_{2k}^G == sum A_ij I_i I_j in Q[x,y]...
+    [Kernel deg=2] EXACTLY ZERO identically across all 10 unisolvent grid pts!
+    [Kernel deg=4] EXACT IDENTITY K_4^G(x,y) == sum A_ij I_i(x) I_j(y) PROVED in Q[x,y] (r=1, 35 unisolvent grid pts, 70 exact full-group sums)!
+    [Kernel deg=6] EXACT IDENTITY K_6^G(x,y) == sum A_ij I_i(x) I_j(y) PROVED in Q[x,y] (r=2, 84 unisolvent grid pts, 252 exact full-group sums)!
+  [C++ Layer 3 PASS] p=13: Nullstellensatz x_0=0 emptiness (V(I,x_0)=empty => Bezout 144), P_48 & Q_24 separable (16 disjoint real P_48 roots matched to all 8 Krawczyk W-pairs), deterministic CRT (7868 27-bit primes, product > 2^212352) PROVED I_4 == I_6_1 == I_6_2 == D^2 - disc == Q_24(u_sym) == 0 IDENTICALLY in deg-144 field L!
+  [C++ Layer 4 PASS] Pure-BigRat Krawczyk contraction verified on ALL 8 real orbit(s) (ZERO floats!)
+  [C++ Layer 5 PASS] Exact fixed-point outward-rounded separation (minimal stabilizer <d(iota)>), C_8 > 0 (exact strength 7), & pairwise distinctness verified on ALL 8 design(s) across ALL 546 cosets => EXACT cardinality 1092 (ZERO collisions, ZERO duplicates, ZERO floats!)
+
+======================================================================
+C++17 VERIFYING p17_s8_2448pt_single_orbit_7design (p=17, S^8, 2448 pts, 1-orbit, strength 7)
+======================================================================
+  [C++ Layer 1 PASS] p=17: Exact Weil rep in Q(zeta_17)[i] verified (orthogonality + all 16 Steinberg relations + d(iota)=1*J => |G|=2448)
+  [C++ Layer 2] Proving exact reproducing-kernel identities K_{2k}^G == sum A_ij I_i I_j in Q[x,y]...
+    [Kernel deg=2] EXACTLY ZERO identically across all 15 unisolvent grid pts!
+    [Kernel deg=4] EXACT IDENTITY K_4^G(x,y) == sum A_ij I_i(x) I_j(y) PROVED in Q[x,y] (r=1, 70 unisolvent grid pts, 140 exact full-group sums)!
+    [Kernel deg=6] EXACT IDENTITY K_6^G(x,y) == sum A_ij I_i(x) I_j(y) PROVED in Q[x,y] (r=3, 210 unisolvent grid pts, 840 exact full-group sums)!
+  [C++ Layer 4 PASS] Pure-BigRat Krawczyk contraction verified on ALL 12 real orbit(s) (ZERO floats!)
+  [C++ Layer 5 PASS] Exact fixed-point outward-rounded separation (minimal stabilizer <d(iota)>), C_8 > 0 (exact strength 7), & pairwise distinctness verified on ALL 12 design(s) across ALL 1224 cosets => EXACT cardinality 2448 (ZERO collisions, ZERO duplicates, ZERO floats!)
+
+======================================================================
+C++17 VERIFYING p13_s6_2184pt_2orbit_equal_weight_9design (p=13, S^6, 2184 pts, 2-orbit, strength 9)
+======================================================================
+  [C++ Layer 2] Proving exact reproducing-kernel identities K_{2k}^G == sum A_ij I_i I_j in Q[x,y]...
+    [Kernel deg=2] EXACTLY ZERO identically across all 10 unisolvent grid pts!
+    [Kernel deg=4] EXACT IDENTITY K_4^G(x,y) == sum A_ij I_i(x) I_j(y) PROVED in Q[x,y] (r=1, 35 unisolvent grid pts, 70 exact full-group sums)!
+    [Kernel deg=6] EXACT IDENTITY K_6^G(x,y) == sum A_ij I_i(x) I_j(y) PROVED in Q[x,y] (r=2, 84 unisolvent grid pts, 252 exact full-group sums)!
+    [Kernel deg=8] EXACT IDENTITY K_8^G(x,y) == sum A_ij I_i(x) I_j(y) PROVED in Q[x,y] (r=3, 165 unisolvent grid pts, 660 exact full-group sums)!
+  [C++ Layer 4 PASS] Pure-BigRat Krawczyk contraction verified on ALL 2 real orbit pair(s) (ZERO floats!)
+  [C++ Layer 5 PASS] Exact fixed-point outward-rounded separation (minimal stabilizer <d(iota)>), C_10 > 0 (exact strength 9), & pairwise distinctness verified on ALL 2 design(s) across ALL 546 cosets => EXACT cardinality 2184 (ZERO collisions, ZERO duplicates, ZERO floats!)
+
+======================================================================
+C++17 VERIFYING p17_s8_7344pt_3orbit_equal_weight_9design (p=17, S^8, 7344 pts, 3-orbit, strength 9)
+======================================================================
+  [C++ Layer 2] Proving exact reproducing-kernel identities K_{2k}^G == sum A_ij I_i I_j in Q[x,y]...
+    [Kernel deg=2] EXACTLY ZERO identically across all 15 unisolvent grid pts!
+    [Kernel deg=4] EXACT IDENTITY K_4^G(x,y) == sum A_ij I_i(x) I_j(y) PROVED in Q[x,y] (r=1, 70 unisolvent grid pts, 140 exact full-group sums)!
+    [Kernel deg=6] EXACT IDENTITY K_6^G(x,y) == sum A_ij I_i(x) I_j(y) PROVED in Q[x,y] (r=3, 210 unisolvent grid pts, 840 exact full-group sums)!
+    [Kernel deg=8] EXACT IDENTITY K_8^G(x,y) == sum A_ij I_i(x) I_j(y) PROVED in Q[x,y] (r=6, 495 unisolvent grid pts, 3465 exact full-group sums)!
+  [C++ Layer 4 PASS] Pure-BigRat Krawczyk contraction verified on ALL 1 pinned triple(s) (ZERO floats!)
+  [C++ Layer 5 PASS] Exact fixed-point outward-rounded separation (minimal stabilizer <d(iota)>), C_10 > 0 (exact strength 9), & pairwise distinctness verified on ALL 1 design(s) across ALL 1224 cosets => EXACT cardinality 7344 (ZERO collisions, ZERO duplicates, ZERO floats!)
+
+*** VERIFIER #2 (CLEAN-ROOM ZERO-FLOAT C++17) PASSED ALL CHECKS! ***
+
+real	0m42.233s
+user	0m41.871s
+sys	0m0.194s

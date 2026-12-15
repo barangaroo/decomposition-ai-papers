@@ -1,0 +1,113 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+
+\title{Three-arc covers of shadow boundaries of constant-width bodies in three dimensions}
+\author{Aditya Reddy Pullagurla}
+\address{decomposition.ai}
+\date{4 December 2026}
+\keywords{Borsuk number, shadow boundary, constant width}
+
+\begin{document}
+\begin{abstract}
+We determine how many subsets of smaller diameter cover the shadow boundary of a three-dimensional body of constant width. Three closed arcs suffice except when the body contains a regular tetrahedron of full diameter viewed along the line joining the midpoints of opposite edges. In the exceptional case four subsets are necessary and sufficient. The argument represents diameters by noncrossing chords and reduces any failure of a three-arc cover in the nonexceptional case to one of three finite circular configurations, each excluded by hand.
+\end{abstract}
+\maketitle
+
+\section{Introduction and prior work}
+
+For a convex body \(K\) and a direction \(u\), the shadow boundary consists of the points of \(K\) on its supporting lines parallel to \(u\). Distances on the shadow are ordinary Euclidean distances in space. Its Borsuk number is the minimum number of subsets of strictly smaller diameter that cover it. A body has constant width one if the two supporting planes perpendicular to each direction are one unit apart.
+
+Gyivan L\'opez-Campos and D\'eborah Oliveros give the tetrahedral criterion for smooth bodies, bodies of revolution and bodies contained in a Reuleaux polyhedron \cite[Theorem~1]{LO}. They ask for the criterion for arbitrary bodies of constant width in \cite[\S6, Conjecture~1]{LO}. Our proof treats arbitrary projections, including corners and infinite families of diameters.
+
+\section{The shadow-boundary theorem}
+
+\begin{theorem}\label{thm:main}
+Let \(K\) be a convex body of constant width one in three-dimensional Euclidean space, viewed along a unit vector \(u\). Its shadow boundary has Borsuk number three, except if \(K\) contains the vertices of a unit regular tetrahedron and \(u\) is parallel to the segment joining the midpoints of two opposite edges. In that case the number is four. In the nonexceptional case three closed arcs cover the shadow and each has diameter strictly less than one.
+\end{theorem}
+
+\section{Proof}\label{sec:proof}
+
+\subsection{Support points and unit segments}
+
+Use \(u\) as the vertical direction. At every unit normal \(v\) the support point is unique and the opposite support point is its translate by \(-v\). Indeed two opposite supporting planes are a unit apart and the body has diameter one. Let \(X(t)\) be the support point at the horizontal normal \(n(t)=(\cos t,\sin t,0)\) and \(P(t)\) its planar projection. Then \(X(t+\pi)=X(t)-n(t)\). The projection maps the shadow homeomorphically to the boundary of the projected width-one body. Each projected boundary point has a horizontal supporting normal and a unique point above it. Conversely a line over an interior projected point meets the interior of \(K\). The support map travels once around the shadow in cyclic order with a constant interval at each corner of the projection. Each normal fibre is a closed interval, possibly a singleton. These facts also follow by the cyclic order of the outward normals of a strictly convex planar body.
+
+Every unit segment \(xy\) has outward unit normal \(s=x-y\) at \(x\) and \(-s\) at \(y\), by containment of \(K\) in each endpoint's unit ball. If \(n,m\) are horizontal outward normals at \(x,y\), respectively, then \(s\cdot n\ge 1/2\) and \(s\cdot(-m)\ge 1/2\), by comparing \(y\) to \(x-n\) and \(x\) to \(y-m\). The smaller angular distance between \(n\) and \(-m\) is at most \(2\pi/3\). Both angular arcs between \(n\) and \(m\) thus have length at least \(\pi/3\).
+
+Write \(M(t)=X(t)-n(t)/2\). The two horizontal pairs associated with \(t,t'\) are \(M(t)\pm n(t)/2\) and \(M(t')\pm n(t')/2\). Averaging the two opposite corners for each of the two cross-distance signs gives \[|M(t)-M(t')|^2\le(1-|n(t)\cdot n(t')|)/2.\] In particular the difference of the heights of any two shadow points is at most \(1/\sqrt2\). Equality forces the two horizontal directions to be orthogonal and the midpoint displacement vertical. All six distances of the four points are then one, giving the exceptional tetrahedron and viewing direction. Hence in the nonexceptional case \textbf{every unit pair projects to a chord of length strictly greater than \(1/\sqrt2\)}.
+
+\subsection{The noncrossing rule, including horizontal segments}
+
+Orient a shadow diameter from the lower point \(y\) to the upper point \(x\). For equal heights fix either orientation for that unordered pair. For horizontal normals \(n\) at \(x\) and \(m\) at \(y\) draw the signed chord from \(n\) to \(-m\) in the equatorial disk. For two different diameters with distinct upper points and distinct lower points there is no proper crossing, for any choices of their normals. If a single representative normal is fixed at each physical point, no two signed chords cross properly, even if the physical pairs have a common upper or a common lower point.
+
+To prove the rule join \(n\) to \(s=x-y\) along the short great-circle arc of the normal cone of \(x\), and \(s\) to \(-m\) in the reflected normal cone of \(y\). Convexity of the cones gives a path in the closed upper hemisphere. The two branches have only \(s\) in common by uniqueness of the opposite supports. Two paths with distinct upper points cannot share a point on their respective first branches. The analogous fact holds for the second branches when the lower points are distinct. At a point \(v\) common to a first branch at \(p\) and a second branch at \(q\) we have \(p-q=v\). For any unit normals \(v'\) on the first branch and \(w\) on the second, \(p-v'\) and \(q+w\) belong to \(K\). Squaring their distance gives \[(v'-v)\cdot(w-v)\le0.\] If \(v\) is interior to the first branch, insert the two normals at equal small great-circle distances \(t\) on either side and average. This gives \((1-\cos t)(1-v\cdot w)\le0\). The second branch would be a singleton at \(v\), which is then its own path's turning point and lies on that path's first branch as well. This contradicts uniqueness at distinct upper points. Interchanging branches gives the other interior case. A turning point belonging to the other path is likewise ruled out by uniqueness on the like branches. Any remaining intersection would be a common equatorial endpoint. Thus for four distinct equatorial endpoints the paths are disjoint. Two disjoint paths in a closed disk cannot have alternating boundary endpoints. This also handles horizontal paths running along the boundary and zero-length branches. Shared signed endpoints give no proper crossing.
+
+\subsection{Three cuts and finite families of open arcs}
+
+For a physical unit pair \(x,y\), take both oriented open arcs between \(x\) and \(y\) on the shadow circle. If three marks meet every such open arc, the closed portions between consecutive marks contain no unit pair. Each portion is compact. Extra distinct marks may be inserted when necessary. The proof will show these three marks exist.
+
+First record a fact about finite families of proper open arcs on an abstract circle of circumference \(2\pi\). If such a family cannot be met by three points, take a subfamily minimal under deletion with this property. No member contains another. Its starts \(a_i\) and ends \(b_i\) each occur in the same strict cyclic order. Lift them periodically to the real line, with \(a_i<b_i<a_i+2\pi\) and \(q\) indices per turn. Put \(F(i)=\min\{j:a_j\ge b_i\}\). A point just before \(b_i\) covers arcs \(i\) through \(F(i)-1\). On the unwrapped line a mark in the \(i\)th interval lies strictly before \(b_i\), so it can hit no interval starting at or after \(b_i\). In an ordinary ordered line family this greedy choice therefore maximizes how far each successive mark reaches.
+
+For the unwrapped infinite periodic list we have \(F^3(i)< i+q\), since otherwise the three greedy marks hit a full period. After deleting arc \(i-1\), three marks meet every other arc. All of them avoid the deleted open arc. They can be unwrapped in \([b_{i-1},a_{i-1}+2\pi]\). The remaining \(q-1\) lifted intervals from index \(i\) through \(i+q-2\) are met by these representatives: their starts are greater than \(a_{i-1}\) and their ends less than \(b_{i-1}+2\pi\), so no other translate of a mark in this closed interval can help. The line greedy rule now yields \(F^3(i)\ge i+q-1\). Hence \(F^3(i)=i+q-1\). The nondecreasing integer map \(F\) is a bijection since its cube is, so \(F(i)=i+p\) for an integer \(p\ge1\). In particular \[q=3p+1,\qquad a_{i+p-1}<b_i\le a_{i+p}. \tag{1}\]
+
+For an arc with physical start \(x_i\) and end \(y_i\) represented by horizontal angles \(a_i,b_i\), its base interval is \((b_i-\pi,a_i)\) whenever \(b_i-a_i<\pi\). The signed chord for this interval is either the chord with those endpoints or its antipodal translate, according to which physical endpoint is upper. In a family with distinct starts and distinct ends ordered as above, base intervals have their starts and ends in the same order and none properly contains another. This holds also after retaining only the intervals of positive length, by the strict periodic order of both endpoint lists. For each of the two choices of signed lift, their interiors are disjoint by the noncrossing rule: two overlapping intervals of length below \(\pi\) with strictly ordered, distinct starts and ends cross. Distinct starts and ends mean distinct physical starts and ends when using one consistent normal for each role. Within either choice of upper endpoint this ensures distinct upper points and distinct lower points. Consequently the base intervals have covering multiplicity at most two in their interiors. In particular \[\sum_i\max(0,\pi-(b_i-a_i))\le4\pi. \tag{2}\]
+
+\subsection{Why an obstruction would already be finite, including at corners}
+
+For a physical point \(x\) denote the first and last normal angles in its fibre by \(L_x,R_x\) in cyclic order. A mark strictly between \(R_x\) and \(L_y\) projects to a physical mark strictly between \(x\) and \(y\) in that order. Each such open normal arc for a unit pair has length at least \(\pi/3\). Assume no three physical marks work. The normal arcs \((R_x,L_y)\), taking both orders of each physical unit pair, cannot all be met by three normal marks.
+
+Trim both ends of every normal arc by a fixed \(\delta>0\), with \(\delta<\pi/26\). The conditions for a triple of marks to meet each \textbf{closed} trimmed arc are closed in the compact space of triples. They have empty common intersection. Already a finite subfamily of trimmed arcs has empty intersection of its triple conditions. Open the trimmed arcs and take a deletion-minimal obstruction. It satisfies (1) in the trimmed coordinates. In the original coordinates, starts remain strictly ordered and ends remain strictly ordered, since the trimming was the same on each interval. The normal choices \(R_x\) for starts and \(L_y\) for ends are consistent within each role. Thus (2) applies to the untrimmed intervals even at corners. Summing (1) gives a total trimmed length at most \(2\pi p\). Consequently \((q-4)\pi\le2\pi p+2q\delta\). With \(q=3p+1\) and \(\delta<\pi/26\) this rules out \(q\ge13\). There are at most ten members.
+
+Take \(\delta\downarrow0\) and a subsequence on which the size is constant and all endpoints and their chosen normals converge. The physical limiting pairs have unit distance. If three physical marks met every one of these finitely many limiting open arcs, we could perturb the marks to avoid all their endpoints while keeping all hits. Choose any support normal of each mark. A mark strictly between two physical endpoints has its normal strictly between \emph{every} choice of normals at the endpoints. The limits of the selected endpoint normals are in their respective limiting fibres by continuity of \(X\). The same normal marks would therefore lie strictly inside the appropriate trimmed intervals all along the subsequence sufficiently far out, a contradiction. The limiting oriented arcs are unambiguous because their endpoints are physically distinct. We have reduced failure to a finite family of genuine oriented unit-pair arcs on the physical shadow that cannot be pierced by three marks.
+
+\subsection{Eliminating the three finite possibilities}
+
+For this finite family select one horizontal normal per physical endpoint, using the same representative at every occurrence. This embeds the finite set in the normal circle in the same cyclic order. Three-pierceability of a finite family of open arcs depends only on the cyclic order and coincident endpoints, since an order-preserving bijection of the marked endpoints extends to a circle homeomorphism. Take a deletion-minimal unpierceable subfamily in this representation. Equations (1) and (2) give \(q=4,7\) or \(10\). All the angular spans \(b_i-a_i\) are at most \(\pi\). Indeed if one were longer, \(a_{i+p}-a_i>\pi\) by (1). The complementary interval from \(a_{i+p}\) to \(a_{i+q}\) has length less than \(\pi\) and contains the \(p+2\) complete arcs of indices \(i+p\) through \(i+q-p\). Slightly enlarge it to an open semicircle still containing their closed arcs. Its left end lies in the interior of at least three positive base intervals, contrary to the multiplicity bound.
+
+\textbf{Four arcs.} Here (1) makes their interiors disjoint. Place one normal cut in each gap between successive arcs, using the common endpoint when a gap degenerates. The four intervening spans extend the four arcs and each has length at most \(\pi\), since the other three each contain a normal span of at least \(\pi/3\).
+
+On an arc of normal span at most \(\pi\), extending either endpoint outward cannot decrease planar chord length. For details the midpoint estimate above gives \(|M(t)-M(t')|\le|n(t)-n(t')|/2\), so \(P\) is Lipschitz. Almost everywhere \(P'(t)=\rho(t)n'(t)\) with \(\rho\ge0\): the two supporting inequalities give tangency and monotonicity in the tangent direction. For fixed \(a\) and \(a\le t\le a+\pi/2\), integration gives \((P(t)-P(a))\cdot n'(t)=\int_a^t\rho(w)\cos(t-w)\,dw\ge0\). For \(a+\pi/2\le t\le a+\pi\), use \(P(t)=P(t-\pi)+n(t)\) instead. The same product is \(-\int_{t-\pi}^{a}\rho(w)\cos(t-w)\,dw\ge0\). Differentiating squared distance proves the monotonicity, and reversing orientation proves it at the other end.
+
+The four cut support points therefore make a planar convex quadrilateral with all sides longer than \(1/\sqrt2\). They occur in boundary order and are distinct, since equality of two of them would identify an entire boundary-order interval in the normal parametrization and give a zero side. Both diagonals are at most one. By the cosine rule the interior angle between each two adjacent sides is strictly below a right angle, contradicting the angle sum.
+
+\textbf{Seven arcs.} Equation (1) gives \(a_{i+1}<b_i\le a_{i+2}\). Each arc's signed chord has one of the two lifts of the endpoint pair of \([b_i,a_i+\pi]\), obtained by adding zero or \(\pi\) to both coordinates modulo \(2\pi\). Write \(\sigma_i\) for this binary choice. The hypotheses from the geometric reduction are that these chords do not properly cross and that no three of the seven closed physical arcs fit in an arc of length strictly below \(\pi\). The latter follows directly from the former for three proper arcs in an open semicircle, since their base signed intervals have a common interior and two must have the same binary choice.
+
+The span \([a_i,a_{i+4}]\) contains physical arcs \(i,i+1,i+2\). The span \([b_i,b_{i+4}]\) contains arcs \(i+2,i+3,i+4\). Hence both spans have length at least \(\pi\). Applying this also to their complementary three-index spans gives
+
+\[a_{i+3}\le a_i+\pi\le a_{i+4},\qquad b_{i+3}\le b_i+\pi\le b_{i+4}.\]
+
+Let \(A\) be the set of indices for which \(a_{i+3}=a_i+\pi\), and \(B\) those for which \(b_{i+3}=b_i+\pi\). In either set, \(i\) and \(i+3\) cannot both occur, because the same three-index equality applied twice would imply \(a_{i+6}=a_{i+7}\) or \(b_{i+6}=b_{i+7}\).
+
+If \(\sigma_i=\sigma_{i+1}\), then \(b_{i+1}\ge a_i+\pi\). Otherwise the two base intervals have strictly interlacing endpoints. The inequalities \[b_{i+1}\le a_{i+3}\le a_i+\pi,\qquad
+ b_{i+1}\le b_{i-2}+\pi\le a_i+\pi\] force \(i\in A\) and \(i-2\in B\).
+
+If \(\sigma_i\ne\sigma_{i+3}\), then \(i\in A\cup B\). Otherwise the strict order \[b_{i+3}<b_i+\pi<a_{i+3}+\pi<a_i+2\pi\] makes the shifted \(i\)th chord cross the unshifted \((i+3)\)rd chord. The middle inequality uses \(b_i\le a_{i+2}<a_{i+3}\).
+
+Let \(E\) consist of indices with \(\sigma_i=\sigma_{i+1}\). The signs change an even number of times in a full turn, so \(|E|\) is odd. Since \(E\subset A\), its size is at most three by the preceding step-three exclusion. If \(|E|=3\), it is a maximum independent set on the seven-cycle of step three. All seven such sets are rotations of \(\{0,1,2\}\) because their cyclic gaps on that cycle are two, two and three. Rotate to this case. Then \(A=\{0,1,2\}\) and \(B=E-2=\{5,6,0\}\). Up to flipping all bits, the sign sequence is \((0,0,0,0,1,0,1)\). The bits at indices 3 and 6 differ, yet \(3\notin A\cup B\).
+
+If \(|E|=1\), rotate to \(E=\{0\}\). Now the signs are \((0,0,1,0,1,0,1)\) up to reversal of every bit, so \(\{1,2,3,4\}\subset A\cup B\). Since \(0\in A\), indices 3 and 4 must belong to \(B\). Since \(5\in B\), indices 1 and 2 must belong to \(A\). In particular \(b_6=b_3+\pi>a_4+\pi=a_1+2\pi=a_8\), contradicting \(b_6\le a_8\). This excludes seven arcs, including endpoint and antipodal equalities.
+
+\textbf{Ten arcs.} Equality holds throughout the two length sums, since (1) bounds total length by \(6\pi\) and (2) bounds it below by \(6\pi\). Thus \(b_i=a_{i+3}\) for every \(i\) and the positive base intervals cover with multiplicity exactly two away from their endpoints. One can also see directly that \(a_{i+5}=a_i+\pi\): the arc \([a_i,a_{i+5}]\) contains three complete arcs of indices \(i,i+1,i+2\), so the semicircle argument forces its length to be at least \(\pi\). The opposite five-index arc has the same lower bound. In particular all base intervals are nondegenerate and consecutive base intervals overlap properly: their endpoint sets are \([a_{i-2},a_i]\) and \([a_{i-1},a_{i+1}]\). Successive signed choices must therefore alternate.
+
+The edge from \(a_i\) to \(a_{i+3}\) and its translate by \(\pi\) have the same height difference, by \(X(t+\pi)=X(t)-n(t)\). This difference is nonzero even when the projection has corners. If zero, the four distinct projections in order \(i,i+3,i+5,i+8\) would have unit opposite sides (the two physical edges would be horizontal). In any strictly convex quadrilateral the sum of its two diagonals strictly exceeds the sum of two opposite sides, by the triangle inequalities at their intersection. Here both diagonals are at most one. This contradiction rules out equality of heights. The signed choice for \(i+5\) must now agree with that for \(i\). Alternation for five steps makes them opposite, excluding ten arcs.
+
+\subsection{Completing the cover}
+
+This exhausts finite failure and hence also continuum failure. The three closed arcs between the resulting marks on the physical shadow cannot contain any unit pair. Compactness makes their diameters strictly below one. Two closed smaller-diameter sets cannot cover the shadow: their inverse images in the normal circle are antipodal-pair-free, so two such closed sets covering the circle would have to be disjoint, contradicting connectedness. Taking closures handles arbitrary pieces. In the exceptional tetrahedron case the endpoints of the two opposite horizontal edges all lie on the shadow by their horizontal supporting normals. They force four pieces, and the classical three-dimensional Borsuk theorem supplies four. This proves the classification.
+
+\section{Verification and scope}
+
+The proof uses the three-dimensional Borsuk theorem for the upper bound of four in the exceptional case \cite[\S1]{LO}. The nonexceptional upper bound and the exclusions of four, seven and ten arcs are proved in Section~\ref{sec:proof}. The four-arc case uses projected chord lengths, the seven-arc case uses circular order, and the ten-arc case also uses equality of the heights at antipodal support normals. This theorem concerns the shadow boundary in dimension three. The argument is a mathematical proof on paper.
+
+\section*{AI disclosure}
+
+AI systems were used to develop the proof, test finite configurations, draft the text and check the argument. The research direction was set by the author.
+
+\begin{thebibliography}{1}
+\bibitem{LO} Gyivan L\'opez-Campos and D\'eborah Oliveros, \emph{On the Borsuk number of shadow boundaries}, preprint, 2026, \href{https://arxiv.org/abs/2612.00866v1}{arXiv:2612.00866v1}.
+\end{thebibliography}
+\end{document}

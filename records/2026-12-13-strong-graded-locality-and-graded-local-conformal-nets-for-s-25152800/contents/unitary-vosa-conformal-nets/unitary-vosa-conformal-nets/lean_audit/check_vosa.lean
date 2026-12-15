@@ -1,0 +1,14 @@
+import OAI.RepresentationTheory.VertexAlgebra.MainClauseOne
+import OAI.RepresentationTheory.VertexAlgebra.ConformalNetContinuation
+import OAI.RepresentationTheory.VertexAlgebra.ModuleOptimalEnergy
+import OAI.RepresentationTheory.VertexAlgebra.ModuleCurrentEnergy
+
+#check @OAI.StronglyRationalVOA.CFTTypeVOA.UnitaryStructure.source_main_clause_one
+#check @OAI.StronglyRationalVOA.CFTTypeVOA.UnitaryStructure.cklwStrongLocal_and_conformalNet
+#check @OAI.StronglyRationalVOA.CFTTypeVOA.GradingRestrictedModule.UnitaryStructure.optimal_quasiPrimary_energyBound
+#check @OAI.StronglyRationalVOA.CFTTypeVOA.GradingRestrictedModule.UnitaryStructure.current_linear_energyBound
+
+#print axioms OAI.StronglyRationalVOA.CFTTypeVOA.UnitaryStructure.source_main_clause_one
+#print axioms OAI.StronglyRationalVOA.CFTTypeVOA.UnitaryStructure.cklwStrongLocal_and_conformalNet
+#print axioms OAI.StronglyRationalVOA.CFTTypeVOA.GradingRestrictedModule.UnitaryStructure.optimal_quasiPrimary_energyBound
+#print axioms OAI.StronglyRationalVOA.CFTTypeVOA.GradingRestrictedModule.UnitaryStructure.current_linear_energyBound

@@ -1,0 +1,96 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{remark}{Remark}
+
+\title{AlphaEvolve's Rank-32 $\langle 2,4,5\rangle$ Scheme Has No $2$-Adically Integral Equivalent:\\ an Independent Exact Verification}
+\author{Aditya Reddy Pullagurla\\ \small Independent Researcher}
+\date{November 2026}
+
+\begin{document}
+\sloppy\emergencystretch=3em
+\maketitle
+
+\begin{abstract}
+AlphaEvolve found a rank-$32$ bilinear algorithm for multiplying a $2\times 4$ by a $4\times 5$ matrix with coefficients in $\tfrac{1}{2}\mathbb{Z}$; the best known rank with integer coefficients is $33$. Moran, Schwartz and Yuan showed that non-integral traces of products of the matrices of a scheme rule out an integer scheme in its de Groote orbit, and state this conclusion for a rank-$32$ $\langle 2,4,5\rangle$ scheme over $\mathbb{Z}[1/2]$. This note is an independent, machine-checked verification of that phenomenon for the scheme published by AlphaEvolve, in a slightly more general form. Using three trace invariants that mix two terms of the scheme, we show that no scheme in its de Groote orbit over any algebraic extension $K$ of $\mathbb{Q}_2$ has all entries in the valuation ring $\mathcal{O}_K$: one invariant takes the value $1/4$, and $80$ pairs of terms have an invariant of negative $2$-adic valuation. Two programs that share no code confirm every number. We also report an exploratory flip-graph search around the scheme; it is not part of the certified result.
+\end{abstract}
+
+\section{Context and prior work}
+A scheme for the matrix multiplication tensor $\langle n,m,p\rangle$ can be transformed by the de Groote action \cite{dG} without changing its rank. Whether a scheme with fractional coefficients has an equivalent with integer coefficients matters in practice, since integer schemes can be used over every ring. AlphaEvolve \cite{AE} published a rank-$32$ scheme for $\langle 2,4,5\rangle$ with coefficients in $\tfrac{1}{2}\mathbb{Z}$; the tables of \cite{Pe1,Pe2} (checked on 26 November 2026) list rank $33$ as the best known over $\mathbb{Z}$ and $32$ over $\mathbb{Q}$.
+
+Moran, Schwartz and Yuan \cite{MSY} give a sufficient condition for the non-existence of an integer equivalent: if the trace of some product of the matrices $O_jP_jQ_j$ of a scheme is not an integer, no equivalent integer scheme exists \cite[Proposition~3]{MSY}. They apply it to several schemes, including a rank-$32$ $\langle 2,4,5\rangle$ scheme over $\mathbb{Z}[1/2]$, for which a trace of a product of two such matrices is not an integer. We learned of \cite{MSY} after the computation reported here was done, and the main conclusion below should be credited to them. What this note adds is: (i) the statement for the valuation ring of every algebraic extension of $\mathbb{Q}_2$, which follows from the same argument; (ii) three ``crossed'' invariants $T_1,T_2,T_3$, different from the traces used in \cite{MSY}, with the complete list of the $496$ values of $T_1$ for AlphaEvolve's scheme; (iii) two independent programs, with controls and tamper tests, that reproduce every number from the published scheme; and (iv) an exploratory search of nearby schemes (Remark~1). The method of \cite{MSY} is a sufficient condition only; a necessary and sufficient criterion is stated there as an open problem, and we do not address it.
+
+\section{Balanced Trace Obstruction to $\mathcal{O}_K$-Integrality}
+
+Let $\langle n,m,p\rangle$ denote the matrix multiplication tensor $\sum_{i,j,k} e_{ij}\otimes e_{jk}\otimes e_{ki}$. A rank-$R$ decomposition over a field $K$ consists of matrix triples $(U_r,V_r,W_r)\in K^{n\times m}\times K^{m\times p}\times K^{p\times n}$ ($r=0,\dots,R-1$) satisfying
+\[
+\sum_{r=0}^{R-1} \operatorname{tr}(U_r X)\operatorname{tr}(V_r Y)\operatorname{tr}(W_r Z) = \operatorname{tr}(XYZ)
+\quad\forall X\in K^{m\times n},\,Y\in K^{p\times m},\,Z\in K^{n\times p}.
+\]
+The de Groote symmetry group acts by $(A,B,C)\in \mathrm{GL}_n(K)\times \mathrm{GL}_m(K)\times \mathrm{GL}_p(K)$ and per-term scalings $(\alpha_r,\beta_r,\gamma_r)\in (K^\times)^3$ with $\alpha_r\beta_r\gamma_r=1$:
+\[
+(U_r,V_r,W_r) \longmapsto (\alpha_r A U_r B^{-1},\; \beta_r B V_r C^{-1},\; \gamma_r C W_r A^{-1}),
+\]
+together with term permutations and transpose $(U_r,V_r,W_r)\mapsto (U_r^\top, W_r^\top, V_r^\top)$ (when dimensions match) or cyclic permutation.
+
+\begin{proposition}
+For any pair $r,s\in\{0,\dots,R-1\}$, the three balanced $2$-term trace functionals
+\[
+T_1(r,s)=\operatorname{tr}(U_r V_r W_s U_s V_s W_r),\quad
+T_2(r,s)=\operatorname{tr}(U_r V_s W_r U_s V_r W_s),\quad
+T_3(r,s)=\operatorname{tr}(U_r V_s W_s U_s V_r W_r)
+\]
+are invariant under $\mathrm{GL}_n(K)\times \mathrm{GL}_m(K)\times \mathrm{GL}_p(K)$ and per-term scalings $\alpha_r\beta_r\gamma_r=1$, and their multisets over $\{r,s\}$ are invariant under term permutations and transpose. Consequently, if a scheme is orbit-equivalent over an extension $K/\mathbb{Q}_p$ to a scheme with all entries in $\mathcal{O}_K$, then $v_p(T_i(r,s))\ge 0$ for all $i\in\{1,2,3\}$ and all $r,s$.
+\end{proposition}
+
+\begin{proof}
+Every $A,A^{-1},B,B^{-1},C,C^{-1}$ cancels cyclically inside each trace, while the per-term scalars multiply to $(\alpha_r\beta_r\gamma_r)(\alpha_s\beta_s\gamma_s)=1\cdot 1=1$. Since $\mathcal{O}_K$ is a subring of $K$, any integral representative forces $T_i(r,s)\in\mathcal{O}_K$ and hence $v_p(T_i(r,s))\ge 0$ (where $v_p$ extends the normalized $p$-adic valuation on $\mathbb{Q}_p$ uniquely to $\overline{\mathbb{Q}}_p$).
+\end{proof}
+
+\begin{theorem}
+Let $(U,V,W)$ be AlphaEvolve's rank-$32$ scheme for $\langle 2,4,5\rangle$ over $\tfrac{1}{2}\mathbb{Z}$ (\texttt{data/alphaevolve\_245\_exact.json}). Then $(U,V,W)$ satisfies all $1600$ Brent equations identically over $\mathbb{Q}$, and $T_1(r,s)$ takes negative $2$-adic valuation on exactly $80$ unordered pairs $\{r,s\}$ ($16$ pairs with $v_2=-2$ and $64$ pairs with $v_2=-1$), with first witness $T_1(0,11)=1/4$. In particular, no scheme in AlphaEvolve's de Groote orbit over any algebraic extension $K/\mathbb{Q}_2$ has entries in $\mathcal{O}_K$, and no rescaled or basis-changed equivalent lies over $\mathbb{Z}$ or $\mathbb{Z}_{(2)}$.
+\end{theorem}
+
+\section{Dual Independent Verification and Local Orbit Exploration}
+
+Table~\ref{tab:verifiers} summarizes the two zero-shared-code exact verifiers packaged in \texttt{verify/}.
+
+\begin{table}[h]
+\centering
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Verifier & Arithmetic & Brent check & $T_1$ bad pairs ($v_2$) & Controls \& Tamper \\
+\midrule
+\texttt{verify\_2adic\_py.py} & Python 3 \texttt{Fraction} & $0/1600$ & $80$ ($-2$: $16$, $-1$: $64$) & Strassen $\langle 2,2,2\rangle:7$ ($0$ bad); random $\mathrm{GL}$; tamper $24$ \\
+\texttt{verify\_2adic\_cpp.cpp} & C++20 \texttt{int64\_t} & $0/1600$ & $80$ ($-2$: $16$, $-1$: $64$) & $64\,T_1(0,11)=16$; tamper $24$ \\
+\bottomrule
+\end{tabular}}
+\caption{Dual-verification summary (\texttt{sh verify/run\_all.sh}).}
+\label{tab:verifiers}
+\end{table}
+
+\begin{remark}[Exploratory neighbourhood search; not certified by the package]
+Warm-starting a bit-packed $\mathbb{F}_3$ flip-graph walk from AlphaEvolve modulo~$3$ ($64$ walkers, $1.28\times 10^8$ flips with rank-$32\to 33\to 32$ plus-transitions) produced $40$ distinct rank-$32$ $\mathbb{F}_3$-schemes, of which $34$ lifted via $3$-adic Hensel lifting to exact $\mathbb{Q}$-schemes. All $34/34$ lifted schemes exhibit negative $2$-adic valuations under $(T_1,T_2,T_3)$ ($27$ caught by $T_1$, the remaining $7$ caught by $T_3$ with $8$--$18$ negative-$v_2$ pairs). Independent $\mathbb{F}_2$ flip-graph search ($2.56\times 10^8$ flips, $128$ walkers) reached rank~$33$ ($8$ distinct schemes) without reaching rank~$32$. These runs are reported from logs; the lifted schemes are not included in the package and this remark is not covered by its verifiers. Whether some other orbit contains a rank-$32$ $\langle 2,4,5\rangle$ scheme over $\mathbb{F}_2$ or $\mathbb{Z}$ remains open.
+\end{remark}
+
+
+\section*{Acknowledgements}
+The search and verification code were written with substantial help from AI assistants. The author directed the work, checked the arguments, and takes full responsibility for the paper.
+
+\begin{thebibliography}{9}
+\bibitem{dG} H.~F.~de~Groote, \emph{On varieties of optimal algorithms for the computation of bilinear mappings I. The isotropy group of a bilinear mapping}, Theoret. Comput. Sci. \textbf{7} (1978), 1--24.
+\bibitem{MSY} Y.~Moran, O.~Schwartz, S.~Yuan, \emph{Complex to rational fast matrix multiplication}, arXiv:2602.13171 (2026).
+\bibitem{AE} A.~Novikov et al., \emph{AlphaEvolve: a coding agent for scientific and algorithmic discovery}, arXiv:2506.13131 (2025).
+\bibitem{Pe1} A.~I.~Perminov, \emph{Fast matrix multiplication in small formats: discovering new schemes with an open-source flip graph framework}, arXiv:2603.02398 (2026).
+\bibitem{Pe2} A.~I.~Perminov, \emph{Meta flip graph meets serendipitous product: new fast matrix multiplication results}, arXiv:2606.02480 (2026).
+\end{thebibliography}
+
+\end{document}

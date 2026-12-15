@@ -1,0 +1,46 @@
+# Gate re-run of original verifiers, 2026-12-01T23:42:13Z, Python 3.9.6
+c7161481fddfb7d9f543d011bbc8903d638b69d7aba6865e8742eada8650d0e0  README.md
+2d14e2b994068a19c134b82f7346bf606b98e39f1a333ad923799c7c96ef0bcd  certificate.py
+1c938427ea64084cc2192ef3ff5f09cb24f45c93cf86f673622b0d42f6c8a389  gold7.json
+7615cae9ce21fa0a9bb7cc937ce332a17a5c451a8811f555d9be8f7d2e0539d9  orbits.py
+ab64e7085fc1cfce22ee67e8e64e20833146d76f7c70e9040af473b22f7e69bc  truth_orbits.py
+$ (cd tensor) python3 certificate.py
+All 128 outputs match x^5 on both circuits, lengths 11 and 14.
+All 16,256 outside targets have 21 triples; pair-cut histogram {62: 8001, 63: 8255}
+exit=0
+$ (cd tensor) python3 truth_orbits.py
+All 72,390 bank pairs: counts for x^3, x^5, x^9 = [215, 268, 239]
+Verified both base binomial inequalities and induction factor for n>=79.
+exit=0
+$ (cd tensor) python3 orbits.py
+witness without orbit constraint 13 [1, 64, 2048, 32768, 262144, 1048576, 32, 198839, 562633, 342610, 1821824, 823358, 1378193]
+witness without orbit constraint 12 [12, 768, 131076, 264, 8704, 167279, 1562668, 1934125, 1860465, 1207413, 258297, 1690458]
+descent 7 3 12 tested spans 4569
+exit=0
+2ea1bda4b025b34a70f47c82869befd5d684e06b469400ba8a35b23c5d6d7c16  README.md
+e804fa4927993690b50b06b29d95aa90a78b9699db2d22d5833d96f3274d788d  build_f5.py
+d7a5e5c0d299282dbfe923d0ebce4cf264828f75f686c437928365118deff3e3  f5_twisted_rank14.json
+8b69e0f9a0c534f8ea53609011f1de41470851432b1cba748dfccca8cfe75ea1  replay_f5.py
+74a2c0cdebd36a66b6d02553b103c34704d21f887372fbdaa1a3da9e34f8faf1  replay_packed.py
+2b72406b0bf39f549646744bdec17e0b9c7bdd2101af10eec42c86f43450606e  replay_precision.py
+e236ba635a419bfd020f0caa5ad48c1724fa7e42594daec794a3ced361f6f7da  replay_ternary.py
+$ (cd algebra) python3 replay_f5.py
+F5 twist 1: 14 terms, all 49 basis pairs pass
+F5 twist 2: 14 terms, all 49 basis pairs pass
+F5 twist 3: 14 terms, all 49 basis pairs pass
+F5 twist 4: 14 terms, all 49 basis pairs pass
+$ (cd algebra) python3 replay_packed.py
+F5 twist 1: all 343 packed tensor coefficients pass
+F5 twist 2: all 343 packed tensor coefficients pass
+F5 twist 3: all 343 packed tensor coefficients pass
+F5 twist 4: all 343 packed tensor coefficients pass
+$ (cd algebra) python3 replay_precision.py
+h=1: both tensor checks passed for 4 unit twists
+h=2: both tensor checks passed for 20 unit twists
+h=3: both tensor checks passed for 100 unit twists
+h=6: both tensor checks passed for 6 unit twists
+h=12: both tensor checks passed for 6 unit twists
+$ (cd algebra) python3 replay_ternary.py
+F3[C3^2]: rank <= 21, all 81 basis pairs checked
+F3[C3^3]: rank <= 102, all 729 basis pairs checked
+$ build_f5.py run in a scratch copy: regenerated f5_twisted_rank14.json byte-identical (sha256 d7a5e5c0...f6f7da)

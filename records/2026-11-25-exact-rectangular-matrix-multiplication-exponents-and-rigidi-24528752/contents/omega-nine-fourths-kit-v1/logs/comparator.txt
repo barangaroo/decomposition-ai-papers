@@ -1,0 +1,49 @@
+# Comparator runs on Linux arm64 (Ubuntu 24.04 VM), openai/math 3344da5, Lean v4.34.1
+# comparator v4.34.0 + lean4export v4.34.0 (both rebuilt for Lean 4.34.1), landrun 573aa72, nanoda_lib 0da9f98
+# each run: sudo systemd-run --uid=<user> --property=RestrictAddressFamilies=~AF_UNIX --pipe --wait -- lake env comparator <config>
+
+================ MatrixExponent
+Build completed successfully (8924 jobs).
+Building OAI.LinearAlgebra.SpectralBooks.ExactExponent
+warning: OAI/LinearAlgebra/MatrixMultiplication/Model.lean:37:7: `eval.match_1` refers to an auto-generated auxiliary declaration. These are not stable across refactors; consider using a different approach.
+
+Note: This linter can be disabled with `set_option linter.auxLemma false`
+Build completed successfully (9515 jobs).
+Running Lean default kernel on solution.
+Lean default kernel accepts the solution
+Your solution is okay!
+exit=0
+================ MatrixExponent_nanoda
+Build completed successfully (8924 jobs).
+Building OAI.LinearAlgebra.SpectralBooks.ExactExponent
+warning: OAI/LinearAlgebra/MatrixMultiplication/Model.lean:37:7: `eval.match_1` refers to an auto-generated auxiliary declaration. These are not stable across refactors; consider using a different approach.
+
+Note: This linter can be disabled with `set_option linter.auxLemma false`
+Build completed successfully (9515 jobs).
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running Lean default kernel on solution.
+Lean default kernel accepts the solution
+Your solution is okay!
+exit=0
+================ NonscalarGateBound
+⚠ [8924/8924] Built ComparatorChallenges.NonscalarGateBound (4.6s)
+Build completed successfully (8924 jobs).
+Building OAI.LinearAlgebra.SpectralBooks.RectangularGateBound
+Build completed successfully (9523 jobs).
+Running Lean default kernel on solution.
+Lean default kernel accepts the solution
+Your solution is okay!
+exit=0
+================ NonscalarGateBound_nanoda
+Build completed successfully (8924 jobs).
+Building OAI.LinearAlgebra.SpectralBooks.RectangularGateBound
+Build completed successfully (9523 jobs).
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running Lean default kernel on solution.
+Lean default kernel accepts the solution
+Your solution is okay!
+exit=0
+
+[exited with code 0]

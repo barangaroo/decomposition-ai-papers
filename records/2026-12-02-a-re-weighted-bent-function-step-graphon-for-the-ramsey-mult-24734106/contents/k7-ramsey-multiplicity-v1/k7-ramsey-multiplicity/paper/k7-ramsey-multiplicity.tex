@@ -1,0 +1,111 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{seqsplit}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newtheorem*{result}{Computational result}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\num}[1]{{\small\texttt{\seqsplit{#1}}}}
+
+\title{A re-weighted bent-function step graphon for the Ramsey multiplicity of $K_7$:\\ $C_{89d} \le 0.6614789615\cdot 2^{-20}$}
+\author{Aditya Reddy Pullagurla\\ \small Independent Researcher}
+\date{2 December 2026, v1}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give an explicit step graphon on $1024$ blocks indexed by $\F_2^{10}$ whose monochromatic $K_7$ homomorphism density is, exactly, a rational number equal to $0.6614789614\ldots\cdot 2^{-20}$. This gives $C_{89d} \le 0.6614789615 \cdot 2^{-20}$ for the Ramsey multiplicity constant of $K_7$. The graphon is a re-weighting of the construction in the open pull request \#495 of M.~Van Horn on the same $0/1$ support, which has value $0.6614986139\cdot 2^{-20}$ (upper rounding); the merged best value on the table is $0.6825446529\cdot 2^{-20}$ (Demirbas). Our value is below that of pull request \#495 by $1.9652\cdot 10^{-5}\cdot 2^{-20}$. The density was computed exactly by four evaluators, one written without reading the others, which agree on the fraction.
+\end{abstract}
+
+\section{Statement}
+
+For a measurable symmetric $W\colon[0,1]^2\to[0,1]$ let $t(K_7,W)$ be the homomorphism density of $K_7$. The Ramsey multiplicity constant of $K_7$, row 89d of the table of optimization constants maintained at \url{github.com/teorth/optimizationproblems}, is $C_{89d} = \inf_W \bigl(t(K_7,W)+t(K_7,1-W)\bigr)$, and each $W$ gives an upper bound.
+
+Let $V=\F_2^{10}$, identified with $\{0,\dots,1023\}$ by $z=\sum_i z_i 2^i$. The certificate \url{data/certificate.json} gives $D=10^6$ and integers $A(z)\in[0,D]$ with $A(0)=D$. The step graphon $W$ has $1024$ blocks of equal measure indexed by $V$, red density $A(x\oplus y)/D$ between blocks $x$ and $y$ (including $x=y$, so the blocks are red inside), and blue density $1-A(x\oplus y)/D$. The certificate has SHA-256 \num{d80c144ba8d9e9c96c4f79f932db3c7c9b5a2ebe2d900865fc275890fbf05951}.
+
+\begin{result}
+With $W$ as above,
+\[
+t(K_7,W)+t(K_7,1-W) = \frac{N}{2^{163}\, 5^{107}},
+\]
+where $N=$ \num{4545648809953912583815503993005848708142035591887082968909811566318638901415446055918273739245005623789029050287333623}. So the ratio to $2^{-20}$ is $N/(2^{143}5^{107}) = 0.6614789614\ldots$ and
+\[
+C_{89d} \le 0.6614789615\cdot 2^{-20} \qquad(\text{indeed } < 0.66147896141 \cdot 2^{-20}).
+\]
+By colour, $t(K_7,W) = N_r/(2^{163}5^{107})$ and $t(K_7,1-W)=N_b/(2^{142}5^{95})$ with
+$N_r = $ \num{2469159423750201650597198297868582596159887421902681816960182408504212528021153227636388363801725765672933050287333623} and
+$N_b = $ \num{4055643332429122916442003310814972874965133144500783499901619448856301510535728180238057373912655972883}.
+\end{result}
+
+This is a computational result, verified by the attached programs (Section~\ref{sec:ver}); it is not a lower bound and makes no claim of optimality.
+
+\section{The construction and whose it is}
+
+The construction is not new in structure. It is a re-weighting of the step graphon of pull request \#495 on \url{teorth/optimizationproblems} by Matt Van Horn [VH2026b] (opened 1 December 2026, unmerged at the time of writing; source \url{github.com/mvanhorn/beat-alphaevolve}, commit \texttt{e7052491}, directory \texttt{c89d\_k7\_bent}). That construction uses the elliptic quadratic form $Q$, the set $F$ and the set $W_3$ (called $W$ in the sources) of Demirbas [Dem2026], merged as pull request \#462, which in turn take the colouring by $Q$ with $F$ fractional from the $K_6$ construction of pull request \#412 (Jacob, @Jac0xb).
+
+Let $n_1(z)$ and $n_2(z)$ be the numbers of $i\in\{0,1,2,3\}$ with $z_{2i}+z_{2i+1}=1$, respectively $z_{2i}=z_{2i+1}=1$, and $Q(z) = (n_2(z) + (z_8\lor z_9)) \bmod 2$. Let
+\begin{align*}
+F &= \{z_8=1,\ n_1=0,\ n_2 \text{ even}\}\cup\{z_8=0,\ z_9=1,\ n_1=4\},\\
+G &= \{z_8=1,\ n_1=0,\ n_2 \text{ odd}\}\cup\{z_8=z_9=0,\ n_1=4\},\\
+W_3 &= \{z\neq 0:\ z_8=z_9=0,\ n_1=0,\ n_2\text{ even}\},
+\end{align*}
+of sizes $32$, $32$ and $7$, and $Q' = Q \oplus 1_{F\cup G}$, the degree-$4$ bent function of [VH2026b]. Pull request \#495 sets the red density to $1$ on $\{Q'=0\}$ and $0$ on $\{Q'=1\}$, except $496309/500000$ on $W_3$ and $18003/125000=0.144024$ on $G$.
+
+In our certificate, $\operatorname{round}(A(z)/D) = [Q'(z)=0]$ for all $1024$ points, in the same coordinates. Three things change:
+\begin{enumerate}
+\item[(a)] the $7$ elements of $W_3$ get density $1$;
+\item[(b)] the $32$ elements of $G$ get $0.123482$ ($8$ elements), $0.124524$ ($16$) and $0.125587$ ($8$);
+\item[(c)] $56$ further elements with $Q'=1$ get small red densities $0.004519$ ($24$), $0.013719$ ($16$), $0.014225$ ($8$) and $0.014434$ ($8$).
+\end{enumerate}
+All other values are as in pull request \#495. The certificate lists three linear maps of $V$ (a swap of two bits, a swap of two bit pairs and a cycle of the four bit pairs $(z_0z_1),\dots,(z_6z_7)$) that preserve $A$; this is checked exactly. The values were found by a floating-point local search (L-BFGS-B over the values on the $60$ orbits on $V$ of the group of order $384$ that these maps generate, seeded at pull request \#495), rounded to multiples of $10^{-6}$, and then evaluated in exact arithmetic. Floating point was used only in the search.
+
+\section{Comparison}
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+$t\cdot 2^{20}$ & source & status\\
+\midrule
+$0.6614789615$ & this note & self-archived\\
+$0.6614986139$ & [VH2026b], pull request \#495 & open, not independently replayed\\
+$0.6825446529$ & [Dem2026], pull request \#462 & merged best on the 89d page (asterisked)\\
+$0.6869$ & [DFL2012] & published\\
+$0.835$ & [JST1996] & published\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first three decimals are upper roundings of exact values; all comparisons below are exact comparisons of fractions. Our value is below [VH2026b] by $1.9652\cdot10^{-5}$ (relative $2.97\cdot 10^{-5}$) and below the merged [Dem2026] value by $0.0210657$. Of the latter gap, $0.0210460$ is the improvement of [VH2026b] over [Dem2026]; the re-weighting here adds $0.0000197$. The baseline we improve on is itself unmerged and has not been independently replayed.
+
+\section{Verification}\label{sec:ver}
+
+The density is a sum over $V^7$ of products of $21$ pair weights. Four programs compute it exactly from $A$; none reads a stored value.
+\begin{enumerate}
+\item A counter written for the release check without reading the other three (\texttt{verify/gate/}). By translation invariance the sum is split by the support $T\ni 0$ of the $7$-tuple, a clique in the support graph, and by the multiplicity vector; cliques are enumerated with bitsets and no symmetry reduction. It outputs integer counts per exponent vector over the fractional weight values, which Python \texttt{Fraction}s assemble. A first self-test found a missing factor $7!$, which was fixed; after that, $31$ random instances with $|V|\in\{4,8,16\}$, including fractional and zero loop weights, agree with a direct brute-force sum. Rebuilt from their text descriptions alone, [Dem2026] and [VH2026b] come out with exactly their published $122$-digit numerators. Run time on the candidate: $431$\,s (red) and $28$\,s (blue) on two threads of an Apple M-series laptop.
+\item Two verifiers written during the search (pair decomposition using the declared symmetries after checking them, and vertex decomposition; C++ with Python assembly), $550$\,s and $504$\,s.
+\item A referee clique counter written after the search, $264$\,s.
+\end{enumerate}
+All four give the same fraction $N/(2^{163}5^{107})$. The stdlib script \texttt{verify/verify.py} checks the certificate, the structural statements of Section~2 and the symmetries, assembles the exact value from the shipped counts, and makes the exact comparisons, in under one second; \texttt{verify/verify.py --recount} also recompiles the clean-room counter and recounts the candidate from the certificate (5 to 8 minutes). Both were rerun on a fresh unzip of the archive; logs are in \texttt{logs/}.
+
+\section{Prior work searched}
+
+On 1--2 December 2026 we checked the live 89d page; all pull requests and issues on \url{teorth/optimizationproblems} touching 89d (only \#462, merged, and \#495, open); GitHub repository search for $K_7$ Ramsey multiplicity (only the [Dem2026] repository); Zenodo search (no $K_7$ record); arXiv (no 2019--2026 paper with a $K_7$ multiplicity upper bound; [PPSS2024] states that [DFL2012] is best for $t\in\{6,7,8\}$); and web search for machine-learning searches on Ramsey multiplicity (none for multiplicity). We found no value below ours.
+
+\section{Limits}
+No lower bound or optimality claim is made. The construction is a numerical re-weighting of [VH2026b] on the same $0/1$ support, with a relative change of $3\cdot10^{-5}$ in the value. We quote ten digits of the decimal together with the exact fraction.
+
+\section*{AI assistance}
+The search, the verifiers and this text were produced with substantial help from AI assistants, including Claude (Anthropic); the author directed the work.
+
+\begin{thebibliography}{PPSS2024}\small
+\bibitem[VH2026b]{VH} M.~Van Horn, pull request \#495 to \url{teorth/optimizationproblems}, ``89d: upper bound $C_{89d}\le 0.6614986139\cdot 2^{-20}$'', opened 1 Dec 2026; source \url{github.com/mvanhorn/beat-alphaevolve} at commit \texttt{e7052491}.
+\bibitem[Dem2026]{Dem} A.~Demirbas, Step graphon for the Ramsey multiplicity of $K_7$, \url{github.com/factory-ahmet-demirbas/ramsey-multiplicity-k7-certificate}, commit \texttt{96c3554} (29 Nov 2026); merged as pull request \#462.
+\bibitem[PR412]{412} Jacob (@Jac0xb), pull request \#412 to \url{teorth/optimizationproblems} (row 89c, $K_6$).
+\bibitem[DFL2012]{DFL} A.~Deza, F.~Franek, M.~J.~Liu, On a conjecture of Erd\H{o}s for multiplicities of cliques, \emph{J. Discrete Algorithms} 17 (2012) 9--14, doi:10.1016/j.jda.2012.10.005.
+\bibitem[JST1996]{JST} C.~Jagger, P.~\v{S}\v{t}ov\'{\i}\v{c}ek, A.~Thomason, Multiplicities of subgraphs, \emph{Combinatorica} 16 (1996) 123--141.
+\bibitem[PPSS2024]{PPSS} O.~Parczyk, S.~Pokutta, C.~Spiegel, T.~Szab\'o, New Ramsey multiplicity bounds and search heuristics, \emph{Found. Comput. Math.} (2024), doi:10.1007/s10208-024-09675-6.
+\bibitem[89d]{tab} Optimization constants table, row 89d, \url{github.com/teorth/optimizationproblems/blob/main/constants/89d.md}, checked 1 Dec 2026.
+\end{thebibliography}
+\end{document}

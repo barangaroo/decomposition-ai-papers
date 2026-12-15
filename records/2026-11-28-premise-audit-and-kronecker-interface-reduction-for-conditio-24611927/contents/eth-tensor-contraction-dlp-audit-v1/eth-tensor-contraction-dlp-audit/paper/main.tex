@@ -1,0 +1,240 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,amsmath}
+\usepackage[margin=1.0in]{geometry}
+\usepackage{hyperref}
+\usepackage{url}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{compresult}[theorem]{Computational Result}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Fp}{\mathbb{F}_p}
+\newcommand{\Bring}{\mathcal{B}_{P_0,\ell}}
+
+\title[Premise Audit and Kronecker Reduction for Conditional DLP Preprints]{Premise Audit and Kronecker Interface Reduction for Conditional Subexponential Discrete-Logarithm Preprints}
+\author{Aditya Reddy Pullagurla}
+\address{Independent Researcher}
+\email{aditya@outlook.com.au}
+\date{Version 1 --- November 28, 2026}
+
+\begin{document}
+\sloppy\emergencystretch=3em
+
+\begin{abstract}
+Two late-2026 discrete-logarithm preprints over $b$-bit prime fields $\Fp$ (Liu--Zhang--Ren, IACR ePrint 2026/3020; Akshima et al., \texttt{bochum-crypto/subexponential-ecdl}) assume OpenAI's Appendix~D Boolean tensor-contraction theorem (\texttt{thm:tensor-contraction}). Rebuilding OpenAI's \texttt{SubexponentialSAT.Main} (\texttt{12,014} Lake jobs) shows it formalizes width-$k$ CNF counting ($k\ge 2$, $n$ variables) in time $2^{O(n(\log\log n)^2/\sqrt{\log n})}$ and omits \texttt{thm:tensor-contraction} ($0$ tensor-network declarations). For networks on $\le Cs$ edges ($s\ge 2^{1440}$, degree $\le\lceil s^{9/10}\rceil$) over $(\Z/2^{P_0}\Z)[V]/(V^\ell)$, we prove a Kronecker-shift ($2^M$) and supernode ($g=3K_\ell^8$) reduction to Anthropic's Lean~4 clique recursion (\texttt{CountedRecursion/Main.lean}, line~96), keeping time $2^{O(s/\sqrt{\log s})}$, raising the Lean-proved state bound from $(s+\mathcal{L})^{O(1)}$ to $2^{\Theta(s/\sqrt{\log K_\ell})}$ (\texttt{RoomWithin.lean}, line~106), and leaving unbounded-arity partial contraction unformalized. Testing $\lfloor 2^{-17}\rho\rfloor \ge \rho^{4/5}$ confirms failure for integers $1\le\rho\le 2^{85}-1$, matching Szeider (\texttt{10.5281/zenodo.23688832}) and Dias--Lima (\texttt{arXiv:2611.00517}) and requiring $b > 2^{(2^{2^{85}-2}-1)^4}-2 > 2^{2^{2^{87}-9}}-2$ under $\rho\le 2+\lfloor\log_2 m\rfloor$, $m=\max\{2,\lceil(\lceil\log_2(b+2)\rceil)^{1/4}\rceil\}$. Two integer/rational verifiers check $36$ schedule triples and $6$ networks ($6$--$9$ vertices) in \texttt{0.42 s}.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+In October 2026, preprints by OpenAI~\cite{OpenAI26} and Anthropic~\cite{Anthropic26} announced deterministic $2^{o(n)}$-time algorithms for counting satisfying assignments of $k$-CNF formulas, contradicting the Exponential Time Hypothesis (ETH) of Impagliazzo and Paturi~\cite{IP01}. Two subsequent preprints on the discrete logarithm problem over $b$-bit prime fields ($b=\lceil\log_2 p\rceil$) build conditionally on OpenAI's Appendix~D Boolean tensor-network contraction theorem (\cite[Theorem~D.1, \texttt{thm:tensor-contraction}]{OpenAI26}): Akshima, Bacho, Huang, Kiltz, Nishaburi, Nooripoor, Tittelbach, and Wiedijk~\cite{ABH26} state a Las Vegas elliptic-curve discrete-logarithm bound of $2^{O(b/(\log b)^{1/4})}$, and Liu, Zhang, and Ren~\cite{LZR26} state a deterministic bound of $2^{O(b/\sqrt{\log\log b})}$ in time and $2^{O(b/(\log b)^{1/4})}$ in space for prime-order $E(\Fp)$ and $\Fp^*$, using affine-interval factor bases, partial tensor-network contraction, and~\cite[Theorem~D.1]{OpenAI26} as an external premise.
+
+This note audits the machine-checked Lean~4 coverage and the finite-size activation threshold behind that external premise. Its contributions are grouped under three labels:
+\begin{itemize}
+\item \textbf{Computational Result~\ref{comp:lean} (Lean~4 build and scope check).} Rebuilding OpenAI's \texttt{OAI.Algorithms.SubexponentialSAT.Main} (\texttt{12,014} Lake jobs) verifies standard axioms on $k$-CNF counting at time scale $n(\log\log(n+16))^2/\sqrt{\log(n+16)}$, confirms \texttt{"enable\_nanoda": false} in \texttt{SubexponentialSAT.json}, and confirms that Appendix~D's \texttt{thm:tensor-contraction} is absent from the Lean repository ($0$ tensor-contraction declarations).
+\item \textbf{Theorem~\ref{thm:bridge} (Kronecker-shift and supernode interface reduction, proved here).} Any bipartite Boolean tensor network satisfying the hypotheses of~\cite[Theorem~D.1]{OpenAI26} reduces via integer Kronecker substitution $V\mapsto 2^M$ and greedy degree-ordered supernode clustering ($g=3K_\ell^8$) to an integer $g$-cluster network handled by Anthropic's formalized Lemma~8 and Theorem~A(b)~\cite{Anthropic26}. This preserves the asymptotic time bound $2^{O(s/\sqrt{\log s})}$ for black-box bounded-degree calls (for $s\ge 2^{1440}$), while Anthropic's plugged Lean theorem certifies state size $2^{\Theta(s/\sqrt{\log K_\ell})}$ rather than $(s+\mathcal{L})^{O(1)}$ because \texttt{FromPadded} writes a unary list of $2^{c\Lambda_0}$ units onto the machine state. It applies to closed bounded-degree networks ($\Delta \le \lceil s^{9/10}\rceil$) and does not formalize partial contraction of networks containing high-arity factor-base tables.
+\item \textbf{Proposition~\ref{prop:threshold} and Computational Result~\ref{comp:verifiers} (exact finite checks).} For OpenAI's constant $\varepsilon = 2^{-17}$~\cite[Section~D.2.2, line~82]{OpenAI26}, the leaf condition $\lfloor\varepsilon\rho\rfloor \ge \rho^{4/5}$ fails for all integers $1\le\rho\le 2^{85}-1$ and holds with equality at $\rho = 2^{85} = 38{,}685{,}626{,}227{,}668{,}133{,}590{,}597{,}632$, matching the $\varepsilon = 2^{-17}$ crossover analyses of Szeider~\cite{Szeider26} ($s\le 2^{131071}$) and Dias and Lima~\cite{DL26}. Under the four-way log-fourth-root block schedule $\rho \le 2 + \lfloor\log_2 m\rfloor$ with $m = \max\{2,\lceil(\lceil\log_2(b+2)\rceil)^{1/4}\rceil\}$, this requires $b > 2^{(2^{2^{85}-2}-1)^4} - 2 > 2^{2^{2^{87}-9}} - 2$. Two zero-float verifiers check Anthropic's level recurrence for $\ell\in\{0,\dots,5\}$, the $2^{85}$ threshold boundary, and exact Kronecker contraction on six small test networks ($6$ to $9$ vertices).
+\end{itemize}
+
+We found no prior specification-level reduction from OpenAI's ring $\Bring = (\Z/2^{P_0}\Z)[V]/(V^\ell)$ to Anthropic's integer clique-network formalism in~\cite{OpenAI26,Anthropic26,ABH26,LZR26,Szeider26,DL26}; we searched arXiv, IACR ePrint, GitHub, and Zenodo on November 27--28, 2026 for combinations of \texttt{"thm:tensor-contraction"}, \texttt{"CliqueLevels"}, \texttt{"2026/3020"}, and \texttt{"subexponential-ecdl"}. We make no priority claim on the $\varepsilon = 2^{-17}$ or $2^{85}$ crossover constants, which follow from~\cite{Szeider26,DL26}.
+
+\section{Lean~4 Scope Check of OpenAI's \texttt{SubexponentialSAT}}
+
+OpenAI's preprint~\cite{OpenAI26} gives two proofs of subexponential $k$-CNF counting: a rational-interpolation reduction in Section~3 achieving exponent $O_k(n(\log\log n)^2/\sqrt{\log n})$ (\cite[lines~87--92]{OpenAI26}), and a Boolean tensor-contraction proof in Appendix~D (\cite[Theorem~D.1, \texttt{thm:tensor-contraction}, \texttt{quantitative-reduction.tex}, lines~26--49]{OpenAI26}) achieving $(s+\mathcal{L})^{O(1)}2^{O(s/\sqrt{\log s})}$ bit operations and $(s+\mathcal{L})^{O(1)}$ bits of space on bipartite networks of at most $Cs$ edges and maximum degree at most $\lceil s^{9/10}\rceil$ over $\Bring = (\Z/2^{P_0}\Z)[V]/(V^\ell)$.
+
+\begin{compresult}\label{comp:lean}
+In OpenAI's Lean~4 repository (\texttt{openai/math/lean}), running \texttt{lake build OAI.Algorithms.SubexponentialSAT.Main} compiles \texttt{12,014} build targets with $0$ \texttt{sorryAx}, $0$ \texttt{ofReduceBool}, and $0$ \texttt{native\_decide} axioms (\texttt{logs/oai\_subexp\_axioms.txt}, lines~1 and 59--65). Both exported theorems,
+\[
+  \texttt{OAI.Algorithms.SubexponentialSAT.SqrtLogSpace.exact\_count\_and\_sat}
+\]
+and \texttt{OAI.Algorithms.SubexponentialSAT.SqrtLog.Execution.Final.mainTheorem}, depend only on the $3$ standard Lean axioms \texttt{[propext, Classical.choice, Quot.sound]}. Inspection of \texttt{ComparatorChallenges/SubexponentialSAT.lean} (lines~132--140 and 194--218) and \texttt{SubexponentialSAT.json} (line~13) establishes three scope facts:
+\begin{enumerate}
+\item[(a)] The formalized time scale is \texttt{runtimeScale(n) = n * (log(log(n + 16)))\^{}2 / sqrt(log(n + 16))} for $k$-CNF inputs ($k\ge 2$), with count output length at most $n+1$ bits and visited tape cells at most $S(|F|+1)^e$.
+\item[(b)] \texttt{ComparatorChallenges/SubexponentialSAT.json} sets \texttt{"enable\_nanoda": false}, whereas Anthropic's \texttt{eth/comparator.json} (line~14) sets \texttt{"enable\_nanoda": true}.
+\item[(c)] \texttt{OAI/Algorithms/SubexponentialSAT/} contains $0$ definitions or theorems for Boolean tensor networks, \texttt{thm:tensor-contraction}, \texttt{lem:tensor-integrality}, or \texttt{lem:tapered-hermite}.
+\end{enumerate}
+\end{compresult}
+
+Consequently, citing OpenAI's public Lean repository does not machine-check \texttt{thm:tensor-contraction}; in~\cite{LZR26}, OpenAI's tensor-contraction theorem is likewise treated as an external premise.
+
+\section{Kronecker-Shift and Supernode Reduction to Anthropic's \texttt{eth/}}
+
+Anthropic's Lean~4 development (\texttt{anthropics/formal-math/eth/}) formalizes integer-valued networks \texttt{Net g} on $g$ nodes (\texttt{GivenStatement.lean}, lines~55--77) and recursive contraction on $(K_\ell,\lambda)$-cliques with entries bounded in magnitude by $2^B$. In \texttt{CliqueLevelsStatement.lean} (lines~47--70), two predicates share the operation bound
+\[
+  \operatorname{bound}(e_\ell,K_\ell,C_0,\lambda,B)
+  = 2^{e_\ell K_\ell^2\lambda}\,\bigl(K_\ell(\lambda+B)\bigr)^{C_0 K_\ell^2}
+\]
+and differ only in state-size bound: the weak-memory form (line~51) bounds state size $S$ by $\operatorname{bound}(e_\ell,K_\ell,C_0,\lambda,B)$, whereas the polynomial-factor form (line~66) bounds $S$ by $\operatorname{factor}(K_\ell,C_0,\lambda,B) = (K_\ell(\lambda+B))^{C_0 K_\ell^2}$.
+
+\begin{theorem}[Kronecker-shift and supernode interface reduction]\label{thm:bridge}
+Let $G=(V(G),E(G))$ be a bipartite Boolean tensor network with $m_E = |E(G)| \le Cs$ edges, $|V(G)| \le s^d$ vertices, maximum degree $\Delta \le \lceil s^{9/10}\rceil$, and ring parameters $1\le P_0,\ell \le Cs$ in $\Bring = (\Z/2^{P_0}\Z)[V]/(V^\ell)$, whose vertex entries are computable in $(s+\mathcal{L})^b 2^{A s^{9/10}}$ bit operations.
+\begin{enumerate}
+\item[(i)] \emph{Exact Kronecker reduction (for all $g\ge 2$ and all $s\ge 2$).} Partition $V(G)$ into $g$ clusters $V_1,\dots,V_g$, let $E_{\mathrm{ext}}$ be the set of inter-cluster edges with $U = 2|E_{\mathrm{ext}}|$, and set
+\begin{equation}\label{eq:shift}
+  M = \frac{U}{2} + g P_0 + (g-1)\bigl(\lfloor\log_2\ell\rfloor + 1\bigr) + 2,
+  \qquad B = \ell M + 1 .
+\end{equation}
+For each cluster $a\in\{1,\dots,g\}$ and boundary assignment $z_a\in\{0,1\}^{|\delta(V_a)\cap E_{\mathrm{ext}}|}$, let $\sum_{j=0}^{\ell-1} c_{a,j}(z_a)V^j \in \Bring$ with $c_{a,j}(z_a)\in\{0,\dots,2^{P_0}-1\}$ be the contraction of $V_a$ over its internal edges, and define the integer table entry $W_a(z_a) = \sum_{j=0}^{\ell-1} c_{a,j}(z_a)2^{jM}$. Then $0\le W_a(z_a) < 2^B$, and the integer network contraction $Z_{\Z} = \sum_{z\in\{0,1\}^{U/2}}\prod_{a=1}^g W_a(z|_{\delta(V_a)\cap E_{\mathrm{ext}}})$ satisfies
+\begin{equation}\label{eq:unpack}
+  \left(\left\lfloor \frac{Z_{\Z}}{2^{jM}} \right\rfloor \bmod 2^M\right) \bmod 2^{P_0}
+  = [V^j]Z_G \qquad \text{for every } 0\le j < \ell .
+\end{equation}
+\item[(ii)] \emph{Asymptotic time bridge (for $s\ge 2^{1440}$).} Take $x_0 = 18$ in Anthropic's level schedule (\texttt{LevelsStatement.lean}, lines~23--48), let $\ell_{\mathrm{lev}}\ge 0$ be the largest index with $K_{\ell_{\mathrm{lev}}} \le s^{1/80}$, and set $g = 3K_{\ell_{\mathrm{lev}}}^8$ (Case~(i) of Lemma~8, \texttt{AppRunningTimeStatement.lean}, line~103). Assigning vertices of $G$ in nonincreasing degree order to a cluster of minimum current port load gives maximum cluster port load $P \le \lfloor 2Cs/g\rfloor + \lceil s^{9/10}\rceil = O(s^{99/100})$, pre-tabulation time $(s+\mathcal{L})^{O(1)}2^{O(s^{99/100})}$, and group-clique entry exponent $2gP/K_{\ell_{\mathrm{lev}}} = O(s^{799/800})$. Composing Lemma~8 (\texttt{ExplicitCost.groupingExplicit}, \texttt{GroupingLemma.lean}, line~212) with Theorem~A(b) at $\rho = 1/\sqrt{2}$ (\texttt{CountedRecursion/Main.lean}, line~96; \texttt{PiecesCountedStatement.lean}, line~265) evaluates $Z_G$ in $(s+\mathcal{L})^{O(1)}2^{O(s/\sqrt{\log s})}$ operations.
+\item[(iii)] \emph{State-size gap in the plugged Lean theorem.} Relative to the pieces oracle, the recursive clique tower uses state size at most $(K_{\ell_{\mathrm{lev}}}(\lambda+B))^{C_0 K_{\ell_{\mathrm{lev}}}}$ (\texttt{TotalRoom.lean}, line~97). When the Bosonic pieces algorithm is plugged in via \texttt{FromPadded} (\texttt{PiecesCountedStatement.lean}, lines~72--79 and 229; \texttt{RoomWithin.lean}, line~106), the machine writes a unary padding list of $2^{c\Lambda_0}$ units at base label length $\Lambda_0 = \Theta(s/\sqrt{\log K_{\ell_{\mathrm{lev}}}})$, so \texttt{CountedRecursion/Main.lean} (line~96) certifies only the weak-memory state bound $2^{\Theta(s/\sqrt{\log s})}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Since $c_{a,j}(z_a)\le 2^{P_0}-1$ and $M\ge P_0 + 2$, we have
+\[
+  0 \le W_a(z_a) \le (2^{P_0}-1)\sum_{j=0}^{\ell-1}2^{jM}
+  < 2^{P_0 + (\ell-1)M} < 2^{\ell M} < 2^B .
+\]
+Define $P_{\Z}(V) = \sum_{z\in\{0,1\}^{U/2}}\prod_{a=1}^g \bigl(\sum_{j=0}^{\ell-1} c_{a,j}(z_a)V^j\bigr) = \sum_{r=0}^{g(\ell-1)} D_r V^r \in \Z[V]$ prior to truncation modulo $(2^{P_0},V^\ell)$. For each $r$, at most $\ell^{g-1}$ tuples $(j_1,\dots,j_g)\in\{0,\dots,\ell-1\}^g$ sum to $r$ (choosing $j_1,\dots,j_{g-1}$ fixes $j_g$), and each product $\prod_{a=1}^g c_{a,j_a}(z_a)$ lies in $[0, 2^{gP_0})$. Summing over the $2^{U/2}$ assignments $z$ yields
+\[
+  0 \le D_r < 2^{U/2}\cdot \ell^{g-1}\cdot 2^{gP_0}
+  \le 2^{U/2 + (g-1)(\lfloor\log_2\ell\rfloor + 1) + gP_0}
+  = 2^{M-2} < 2^M .
+\]
+Because $0\le D_r < 2^M$ for every $r$, evaluating $P_{\Z}(V)$ at $V = 2^M$ gives $Z_{\Z} = \sum_{r=0}^{g(\ell-1)} D_r 2^{rM}$ with no carry between base-$2^M$ digits, so $\lfloor Z_{\Z}/2^{jM}\rfloor \bmod 2^M = D_j$. Reducing modulo $2^{P_0}$ for $0\le j < \ell$ gives $D_j \bmod 2^{P_0} = [V^j]Z_G$, since internal edges were contracted in $\Bring$ and ring homomorphisms commute with sums and products.
+
+(ii) For $x_0 = 18$ and $s\ge 2^{1440}$, we have $K_0 = 2^{18} \le s^{1/80}$, and $K_{\ell+1}\le K_\ell^{10}$ (\texttt{LevelsStatement.lean}, line~42) implies $s^{1/800} < K_{\ell_{\mathrm{lev}}} \le s^{1/80}$, hence $\log_2 K_{\ell_{\mathrm{lev}}} = \Theta(\log s)$ and $g = 3K_{\ell_{\mathrm{lev}}}^8 \in (3s^{1/100}, 3s^{1/10}]$. When vertex $v$ is placed into a cluster $a^*$ of minimum current port load $L_{a^*}$, the total load before placing $v$ is at most $2Cs$, so $L_{a^*} \le \lfloor 2Cs/g\rfloor$ and $L_{a^*} + \deg(v) \le \lfloor 2Cs/g\rfloor + \Delta = O(s^{99/100})$. In cluster $a$, let $e_{\mathrm{ext}}(a)$ and $e_{\mathrm{int}}(a)$ be the counts of incident external and internal edges; then $e_{\mathrm{ext}}(a) + 2e_{\mathrm{int}}(a) = \sum_{v\in V_a}\deg(v) \le P$, so $e_{\mathrm{ext}}(a) + e_{\mathrm{int}}(a) \le P$. Tabulating $W_a$ sums $2^{e_{\mathrm{ext}}(a)+e_{\mathrm{int}}(a)} \le 2^P$ assignments, each multiplying at most $|V_a|\le s^d$ polynomials in $\Bring$, costing $(s+\mathcal{L})^{O(1)}2^{P + As^{9/10}} = (s+\mathcal{L})^{O(1)}2^{O(s^{99/100})}$. Moreover, $gP \le 2Cs + g\Delta \le (2C + 3)s$, so $2gP/K_{\ell_{\mathrm{lev}}} \le 2(2C+3)s^{799/800}$ and $B = \ell M + 1 = O(s^2\log s)$. Lemma~8 with $\zeta = 1/(2K_{\ell_{\mathrm{lev}}})$ sets $L = \lceil(U + gP/K_{\ell_{\mathrm{lev}}})/K_{\ell_{\mathrm{lev}}}^2\rceil$, giving $K_{\ell_{\mathrm{lev}}}^2 L = O(s)$, and Theorem~A(b) at $\rho = 1/\sqrt{2}$ has $e_{\ell_{\mathrm{lev}}} = O(1/\sqrt{\log K_{\ell_{\mathrm{lev}}}}) = O(1/\sqrt{\log s})$, yielding $(K_{\ell_{\mathrm{lev}}}^g + 2^{e_{\ell_{\mathrm{lev}}}K_{\ell_{\mathrm{lev}}}^2 L}\cdot 2^{2gP/K_{\ell_{\mathrm{lev}}}})(g(P+B))^{O(K_{\ell_{\mathrm{lev}}}^2)} = 2^{O(s/\sqrt{\log s})}$.
+
+(iii) Follows directly from \texttt{TotalRoom.lean} (line~97), \texttt{PiecesCountedStatement.lean} (lines~72--79 and 161), and \texttt{RoomWithin.lean} (lines~13--18 and 106), since at depth $0$ ($K_0 = 2^{18}$), $K_0^2\Lambda_0 = \Theta(e_{\ell_{\mathrm{lev}}}K_{\ell_{\mathrm{lev}}}^2 L) = \Theta(s/\sqrt{\log s})$.
+\end{proof}
+
+\subsection*{Consequences for \texttt{bochum-crypto/subexponential-ecdl} and \texttt{ePrint 2026/3020}}
+For a black-box network of size $S = \Theta(b(\log b)^{1/4})$ satisfying $\Delta \le \lceil S^{9/10}\rceil$ (the regime of~\cite{ABH26}), Theorem~\ref{thm:bridge}(ii) yields time $2^{O(S/\sqrt{\log S})} = 2^{O(b/(\log b)^{1/4})}$. By contrast, tabulating factor bases of size $2^{\Theta(b/(\log b)^{1/4})}$ introduces lookup-table vertices of arity $k = \Theta(b/(\log b)^{1/4}) \gg S^{9/10}$; compressing such a network onto $\beta = \Theta(b)$ boundary wires relies on partial contraction via the internal Cauchy--Hermite $2$-adic deformation of~\cite[Appendix~D]{OpenAI26} and is not covered by Theorem~\ref{thm:bridge}. Even if bounded-degree residual networks on $\Theta(b)$ boundary wires are assumed as input, applying Theorem~\ref{thm:bridge} with $K_{\ell_{\mathrm{lev}}} \in [(\log b)^{1/300},(\log b)^{1/30}]$ gives time $2^{O(b/\sqrt{\log\log b})}$ and plugged state bound $2^{\Theta(b/\sqrt{\log\log b})}$, exceeding the $2^{O(b/(\log b)^{1/4})}$ space bound stated in~\cite{LZR26}. Note also that $(\log b)^{1/4}$ grows faster than $\sqrt{\log\log b}$, so the Las Vegas exponent $2^{O(b/(\log b)^{1/4})}$ of~\cite{ABH26} is asymptotically smaller in time than the deterministic exponent $2^{O(b/\sqrt{\log\log b})}$ of~\cite{LZR26}.
+
+\section{Exact Finite-Size Threshold and Computational Verification}
+
+\begin{proposition}[Exact leaf-activation threshold, cf.~\cite{Szeider26,DL26}]\label{prop:threshold}
+Let $\varepsilon = \frac{1}{128\cdot 1024} = 2^{-17}$ (\cite[Section~D.2.2, line~82]{OpenAI26}).
+\begin{enumerate}
+\item[(a)] For every integer $1\le \rho \le 2^{17}-1 = 131{,}071$, $\lfloor\varepsilon\rho\rfloor = 0$.
+\item[(b)] For every integer $1\le \rho \le 2^{85}-1$, $\lfloor\varepsilon\rho\rfloor^5 < \rho^4$, whereas at $\rho = 2^{85} = 38{,}685{,}626{,}227{,}668{,}133{,}590{,}597{,}632$, $\lfloor\varepsilon\rho\rfloor^5 = \rho^4 = 2^{340}$.
+\item[(c)] If $\rho \le 2 + \lfloor\log_2 m\rfloor$ with $m = \max\{2,\lceil(\lceil\log_2(b+2)\rceil)^{1/4}\rceil\}$ and $b\ge 1$, then $\lfloor\varepsilon\rho\rfloor \ge \rho^{4/5}$ implies $m \ge 2^{2^{85}-2}$ and $b > 2^{(2^{2^{85}-2}-1)^4} - 2 > 2^{2^{2^{87}-9}} - 2$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) Since $0 < \rho/2^{17} < 1$, $\lfloor\varepsilon\rho\rfloor = 0$. (b) Write $\rho \le 2^{85}-1$; if $\lfloor\rho/2^{17}\rfloor^5 \ge \rho^4$, then $(\rho/2^{17})^5 \ge \lfloor\rho/2^{17}\rfloor^5 \ge \rho^4$, so $\rho \ge (2^{17})^5 = 2^{85}$, a contradiction. At $\rho = 2^{85}$, $\lfloor\rho/2^{17}\rfloor = 2^{68}$ and $(2^{68})^5 = 2^{340} = (2^{85})^4$. (c) From $\rho \ge 2^{85}$ we get $\lfloor\log_2 m\rfloor \ge 2^{85}-2$, so $m \ge X := 2^{2^{85}-2} > 8$. Hence $\lceil(\lceil\log_2(b+2)\rceil)^{1/4}\rceil = m \ge X$, which requires $(\lceil\log_2(b+2)\rceil)^{1/4} > X - 1$, that is, $\lceil\log_2(b+2)\rceil \ge (X-1)^4 + 1$ and $\log_2(b+2) > (X-1)^4$. Since $X \ge 8$, Bernoulli's inequality gives $(1 - 1/X)^4 \ge 1 - 4/X \ge 1/2$, and $(1 - 1/8)^4 = 2401/4096 > 1/2$, so $(X-1)^4 > \frac12 X^4 = \frac12\cdot 2^{4(2^{85}-2)} = 2^{2^{87}-9}$. Exponentiating yields $b > 2^{(2^{2^{85}-2}-1)^4} - 2 > 2^{2^{2^{87}-9}} - 2$.
+\end{proof}
+
+\begin{compresult}\label{comp:verifiers}
+Two standalone programs with zero shared code and zero floating-point types verify the finite statements above on an Apple M5 Max:
+\begin{enumerate}
+\item \texttt{verify/verifier\_v1\_py.py} (Python \texttt{int} and \texttt{fractions.Fraction}, runtime \texttt{0.10 s}): checks \texttt{Levels.Gen} identities, $K_\ell < K_{\ell+1}\le K_\ell^{10}$, $\frac12\rho^\ell \le e_\ell \le \frac{85}{100}\rho^\ell$, $2^{x_0}-5 \le e_\ell K_\ell^2$, and Case~(ii) across all $36$ triples $(\rho,x_0,\ell)\in\{\frac{11}{12},\frac{181}{256},\frac{91}{128}\}\times\{18,20\}\times\{0,\dots,5\}$, plus $K_0 = 262{,}144$ and $g_0 = 3\cdot 2^{144}$ (Gate~1); checks $\varepsilon = 2^{-17}$, $u_0 = 0$ up to $131{,}071$, strict failure at $2^{85}-1$ vs equality at $2^{85}$, $\log_2(10^9) < 2^{17}$, and the endpoint exponents $(\frac{1}{10},\frac{9}{10},\frac{79}{80},\frac{1}{40})$ at $K_\ell = s^{1/80}$ (Gate~2); and checks Theorem~\ref{thm:bridge}(i) on $3$ networks of $(|V|,|E|,P_0,\ell,g) = (6,7,3,3,2)$, $(8,10,4,4,3)$, $(9,12,5,3,3)$ (search space $2^7 + 2^{10} + 2^{12} = 5{,}248$ edge assignments) plus $2$ tamper rejections ($M=P_0$ carry bleed and $\rho=\frac{1}{10}$).
+\item \texttt{verify/verifier\_v2\_cpp.cpp} (C++20 with custom $2^{30}$-limb \texttt{BigUInt}, compile-and-run \texttt{0.32 s}): independently checks Theorem~\ref{thm:bridge}(i) under round-robin clustering on $3$ networks of $(|V|,|E|,P_0,\ell,g) = (6,8,3,3,3)$, $(8,10,4,3,4)$, $(7,9,3,4,3)$ ($2^8 + 2^{10} + 2^9 = 1{,}792$ edge assignments), rejects $M=P_0$ carry bleed, and checks $\log_2 K_1 = 72 \le 180$ and $e_1 \le \frac{187}{240}$ at $\rho=\frac{11}{12}, x_0=18$.
+\end{enumerate}
+\end{compresult}
+
+\begin{table}[ht]
+\caption{\label{tab:specs}Specification comparison across OpenAI and Anthropic artifacts.}
+{\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llll}
+\hline
+Artifact & Checked in Lean? & Proved / stated runtime & Proved / stated space \\
+\hline
+OpenAI \texttt{thm:tensor-contraction}~\cite{OpenAI26} & No (Appendix~D prose) & $(s+\mathcal{L})^{O(1)}2^{O(s/\sqrt{\log s})}$ & $(s+\mathcal{L})^{O(1)}$ bits \\
+OpenAI \texttt{SubexponentialSAT.lean}~\cite{OpenAI26} & Yes (\texttt{12,014} jobs) & $2^{O(n(\log\log n)^2/\sqrt{\log n})}$ & $S(|F|+1)^e$ cells \\
+Anthropic \texttt{TotalRoom.lean} (oracle)~\cite{Anthropic26} & Yes (source read) & $2^{e_\ell K_\ell^2\lambda}(K_\ell(\lambda+B))^{C_0 K_\ell^2}$ & $(K_\ell(\lambda+B))^{C_0 K_\ell}$ \\
+Anthropic \texttt{Main.lean:96} (plugged)~\cite{Anthropic26} & Yes (source read) & $2^{O(s/\sqrt{\log s})}$ (via Thm.~\ref{thm:bridge}) & $2^{\Theta(s/\sqrt{\log K_\ell})}$ \\
+\hline
+\end{tabular}}
+\end{table}
+
+\section*{What this paper does not show}
+
+\begin{itemize}
+\item \textbf{Anthropic's \texttt{eth/} repository was not rebuilt locally.} Only OpenAI's \texttt{SubexponentialSAT.Main} (\texttt{12,014} jobs) was compiled by \texttt{lake build} here; Anthropic's Lean~4 statements and proofs were inspected from source files and \texttt{comparator.json}, not re-executed through \texttt{lake build} or \texttt{nanoda}.
+\item \textbf{Theorem~\ref{thm:bridge} is a written proof, not a Lean~4 formalization, and does not formalize partial contraction.} The verifiers test Theorem~\ref{thm:bridge}(i) only on $6$ small graphs ($6$ to $9$ vertices, $\le 12$ edges). Theorem~\ref{thm:bridge} applies to closed bounded-degree networks ($\Delta \le \lceil s^{9/10}\rceil$); it does not formalize the internal Cauchy--Hermite partial contraction needed when factor-base lookup tables have arity $\Theta(b/(\log b)^{1/4}) \gg S^{9/10}$ as in~\cite{LZR26}.
+\item \textbf{No correctness audit of OpenAI's or Anthropic's ETH refutations, and no priority on $\varepsilon = 2^{-17}$ or $2^{85}$.} We do not independently verify the prose proofs of~\cite{OpenAI26} or~\cite{ABH26}, and the $\varepsilon = 2^{-17}$ / $2^{85}$ crossover constants were already reported in~\cite{Szeider26,DL26,ABH26}.
+\item \textbf{Indexed abstract vs.\ full text of~\cite{LZR26}.} Because \texttt{eprint.iacr.org} sits behind an interactive browser challenge,~\cite{LZR26} was checked against its indexed public abstract and metadata rather than a direct download of \texttt{2026/3020.pdf}; accordingly, Proposition~\ref{prop:threshold}(c) states the schedule $\rho \le 2 + \lfloor\log_2 m\rfloor$, $m = \max\{2,\lceil(\lceil\log_2(b+2)\rceil)^{1/4}\rceil\}$ as an explicit hypothesis.
+\end{itemize}
+
+\section*{How to verify}
+
+From the root of the archive, run:
+\begin{verbatim}
+bash verify/run_verify.sh
+\end{verbatim}
+Requirements: \texttt{python3} (standard library only) and \texttt{clang++} (or \texttt{g++}) with C++20 support. Total runtime on an Apple M5 Max is \texttt{0.42 s} (\texttt{0.10 s} for Python V1 and \texttt{0.32 s} to compile and run C++20 V2). Expected output:
+{\scriptsize
+\begin{verbatim}
+=== Running Verifier V1 (Python stdlib int/Fraction) ===
+[Gate 1 PASS] Anthropic Levels.Gen schedule, Case (ii), & RoomWithin c <= e_j K_j^2 exact.
+[Gate 2 PASS] OpenAI 2^17 / 2^85 thresholds & bridge exponent bounds (79/80 < 1, 1/40 < 1) exact.
+[Gate 3 PASS] Direct B_{P0,ell} == supernode Net == Kronecker-packed Z across 3 test networks; 2 tampers rejected.
+ALL V1 GATES PASSED (zero floats).
+=== Compiling & Running Verifier V2 (C++20 BigUInt) ===
+[V2 PASS] C++20 BigUInt direct vs Kronecker Net contraction + tampers passed (zero floats).
+=== ALL VERIFIERS PASSED ===
+\end{verbatim}}
+To reproduce the \texttt{12,014}-job Lean~4 axiom check on a clone of \texttt{github.com/openai/math} (\texttt{lean/} directory), run \texttt{lake build OAI.Algorithms.SubexponentialSAT.Main} and check \texttt{\#print axioms} on \texttt{exact\_count\_and\_sat} and \texttt{mainTheorem} (compare against \texttt{logs/oai\_subexp\_axioms.txt}).
+
+\section{Conclusion}
+
+Rebuilding OpenAI's \texttt{OAI.Algorithms.SubexponentialSAT.Main} (\texttt{12,014} Lake jobs, $3$ standard axioms, \texttt{"enable\_nanoda": false}) shows that for width $k\ge 2$ and $n$ Boolean variables it formalizes $k$-CNF counting at scale $n(\log\log(n+16))^2/\sqrt{\log(n+16)}$ and contains $0$ declarations for Appendix~D's \texttt{thm:tensor-contraction}~\cite{OpenAI26}. For bipartite networks on $\le Cs$ edges ($s\ge 2^{1440}$, degree $\le\lceil s^{9/10}\rceil$) over $\Bring = (\Z/2^{P_0}\Z)[V]/(V^\ell)$, Theorem~\ref{thm:bridge} reduces contraction to Anthropic's clique recursion (\texttt{CountedRecursion/Main.lean}, line~96)~\cite{Anthropic26} in time $2^{O(s/\sqrt{\log s})}$, matching~\cite{ABH26} at $2^{O(b/(\log b)^{1/4})}$ over $b$-bit prime fields, while Anthropic's unary padding (\texttt{RoomWithin.lean}, line~106) raises the Lean-certified state bound from $(s+\mathcal{L})^{O(1)}$ to $2^{\Theta(s/\sqrt{\log K_\ell})}$ and leaves unbounded-arity partial contraction unformalized. Finally, Proposition~\ref{prop:threshold} and both zero-float verifiers (\texttt{0.42 s} total across $36$ schedule triples and $6$ graphs on $6$--$9$ vertices) confirm that $\lfloor 2^{-17}\rho\rfloor < \rho^{4/5}$ for all integers $1\le\rho\le 2^{85}-1$, matching~\cite{Szeider26,DL26} and requiring $b > 2^{(2^{2^{85}-2}-1)^4}-2 > 2^{2^{2^{87}-9}}-2$ under $\rho\le 2+\lfloor\log_2 m\rfloor$, $m=\max\{2,\lceil(\lceil\log_2(b+2)\rceil)^{1/4}\rceil\}$.
+
+\subsection*{Use of AI tools}
+The audit scripts, verifiers, and manuscript text were prepared with help from AI assistants, including Claude (Anthropic) and Gemini (Google). Every claim rests on the attached verifiers, the Lean~4 build log, and the cited source lines. This note has not been refereed.
+
+\begin{thebibliography}{9}
+
+\bibitem{IP01}
+R.~Impagliazzo and R.~Paturi,
+\emph{On the complexity of $k$-SAT},
+J.\ Comput.\ System Sci.\ \textbf{62}(2) (2001), 367--375.
+
+\bibitem{OpenAI26}
+OpenAI,
+\emph{The Exponential Time Hypothesis is False},
+preprint (17 October 2026, revised 25 October 2026) and Lean~4 repository \texttt{OAI.Algorithms.SubexponentialSAT},
+\url{https://github.com/openai/math}.
+
+\bibitem{Anthropic26}
+Claude (Anthropic),
+\emph{A $2^{o(n)}$ Time Algorithm for 3-SAT},
+preprint and Lean~4 repository \texttt{eth/} (October 2026),
+\url{https://github.com/anthropics/formal-math/tree/main/eth}.
+
+\bibitem{ABH26}
+Akshima, R.~Bacho, Y.-H.~Huang, E.~Kiltz, A.~Nishaburi, S.~Nooripoor, N.~Tittelbach, and E.~Wiedijk,
+\emph{A Subexponential Time Algorithm for Elliptic Curve Discrete Logarithm},
+preprint and repository (October 2026),
+\url{https://github.com/bochum-crypto/subexponential-ecdl}.
+
+\bibitem{LZR26}
+S.~Liu, B.~Zhang, and K.~Ren,
+\emph{A Deterministic Subexponential-time Algorithm for the Discrete Logarithm Problem},
+IACR Cryptology ePrint Archive, Paper 2026/3020 (November 2026),
+\url{https://eprint.iacr.org/2026/3020}.
+
+\bibitem{Szeider26}
+S.~Szeider,
+\emph{OpenAI's claimed refutation of ETH: exhaustive search below $2^{131071}$},
+Zenodo (27 October 2026),
+\url{https://doi.org/10.5281/zenodo.23688832}.
+
+\bibitem{DL26}
+F.~Dias and Y.~Lima,
+\emph{Limits and Constants of OpenAI's Claimed ETH Refutation},
+arXiv:2611.00517 (31 October 2026),
+\url{https://arxiv.org/abs/2611.00517}.
+
+\end{thebibliography}
+
+\end{document}

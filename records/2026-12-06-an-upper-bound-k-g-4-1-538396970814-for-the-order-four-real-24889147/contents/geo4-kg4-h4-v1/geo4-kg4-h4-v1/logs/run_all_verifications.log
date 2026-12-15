@@ -1,0 +1,92 @@
+========================================================================
+1. LEAN 4.36 KERNEL CHECK (10 STRUCTURAL THEOREMS, 0 SORRY, 0 NATIVE_DECIDE)
+========================================================================
+'GrothendieckKG4.zphi_mul_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrothendieckKG4.zphi_mul_assoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrothendieckKG4.sq_eq_five_sq_imp_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrothendieckKG4.zphi_sign_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrothendieckKG4.cone_split_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrothendieckKG4.cone_split_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrothendieckKG4.simplex_cone_inradius_decomp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrothendieckKG4.linear_cube_le_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrothendieckKG4.grothendieck_polytope_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrothendieckKG4.l2_ball_visibility_shrinkage' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+========================================================================
+2. STANDALONE CLEAN-ROOM C99 128-BIT EXACT Z[phi] VERIFIER
+========================================================================
+=== CLEAN-ROOM C99 128-BIT EXACT Z[phi] VERIFIER FOR K_G(4) ===
+  Cert: certs/cert_H4_m3240_v0.6590_LP_cert.txt | mutate=None
+  [BSP Inradius OK] m=3240 pairs (2m=6480), 6 exact __int128 Z[phi] leaves verified!
+    eta >= 0.993162778209, eta^2 >= 0.986372304019
+  [Orbits OK] D=1048 consistent orbits, 147720 inconsistent entries verified == 0 in exact Z[phi]
+  [Residual OK] K=1048 strategies, ||X - v0*P||_2 <= 3.4316e-09, nu2 >= 0.999999996568
+  ========================================================================
+  RIGOROUSLY CERTIFIED (Standalone C99 __int128 Z[phi]):
+    eta(P)   >= 0.993162778209   (eta^2 >= 0.986372304019)
+    v_cert   >= 0.650027280793
+    K_G(4)   <= 1.538396971248   (Krivine 1979 pi/2 = 1.570796326795)
+    Margin   >= +0.032399355547
+  ========================================================================
+
+========================================================================
+3. CLEAN-ROOM 200-BIT FLINT.ARB + EXACT Z[phi] BSP VERIFIER
+========================================================================
+=== CLEAN-ROOM 200-BIT ARB + EXACT Z[phi] VERIFIER FOR K_G(4) ===
+  Witness: certs/cert_H4_m3240_v0.6590_LP.npz | BSP: certs/cert_H4_m3240_v0.6590_LP_bsp.json | mutate=None
+  [BSP Inradius OK] m=3240 pairs (2m=6480), 6 exact Z[phi] leaves verified!
+    eta >= 0.993162778209, eta^2 >= 0.986372304021 (0.00s)
+  [Orbits OK] D=1048 consistent orbits, 147720 inconsistent entries verified == 0 in exact Z[phi] (14.63s)
+  [Residual OK] K=1048 strategies, ||X - v0*P||_2 <= 3.1515e-09, nu2 >= 0.999999996848 (83.58s)
+  ========================================================================
+  RIGOROUSLY CERTIFIED (200-bit Arb + Exact Z[phi] BSP, Prop. 1 & Lemma 1):
+    eta(P)   >= 0.993162778209   (eta^2 >= 0.986372304021)
+    v_cert   >= 0.650027280976
+    K_G(4)   <= 1.538396970814   (Krivine 1979 pi/2 = 1.570796326795)
+    Margin   >= +0.032399355981
+  Total clean-room Arb verification time: 98.32s
+  ========================================================================
+
+========================================================================
+4. INDEPENDENT 55-DIGIT MPMATH + EXACT FRACTION VERIFIER
+========================================================================
+=== CLEAN-ROOM 55-DIGIT MPMATH + EXACT FRACTION VERIFIER FOR K_G(4) ===
+  Cert: certs/cert_H4_m3240_v0.6590_LP_cert.txt | mutate=None
+  [BSP Inradius OK] m=3240, 6 exact Z[phi] leaves, eta >= 0.99316277820976, eta^2 >= 0.98637230402132
+  [Orbits & Residual OK] D=1048, K=1048, ||X - v0*P||_2 <= 3.15152e-9, nu2 >= 0.99999999684848
+  ========================================================================
+  RIGOROUSLY CERTIFIED (55-digit mpmath + Exact Fraction):
+    eta(P)   >= 0.99316277820976   (eta^2 >= 0.98637230402132)
+    v_cert   >= 0.6500272809762
+    K_G(4)   <= 1.5383969708136   (Krivine 1979 pi/2 = 1.5707963267949)
+    Margin   >= 0.0323993559813
+  Total mpmath verification time: 87.06s
+  ========================================================================
+
+========================================================================
+5. ADVERSARIAL TAMPER / MUTATION TEST SUITE (17 MUTATIONS — ALL MUST FAIL)
+========================================================================
+  [OK - REJECTED] Mutation 'c99:drop_bsp_leaf' exited nonzero as required.
+  [OK - REJECTED] Mutation 'c99:corrupt_bsp_vert' exited nonzero as required.
+  [OK - REJECTED] Mutation 'c99:corrupt_strat_sign' exited nonzero as required.
+  [OK - REJECTED] Mutation 'c99:corrupt_weight' exited nonzero as required.
+  [OK - REJECTED] Mutation 'c99:corrupt_v0' exited nonzero as required.
+  [OK - REJECTED] Mutation 'c99:negate_v0' exited nonzero as required.
+  [OK - REJECTED] Mutation 'arb:drop_bsp_leaf' exited nonzero as required.
+  [OK - REJECTED] Mutation 'arb:corrupt_bsp_vert' exited nonzero as required.
+  [OK - REJECTED] Mutation 'arb:corrupt_strat_sign' exited nonzero as required.
+  [OK - REJECTED] Mutation 'arb:corrupt_strat_val' exited nonzero as required.
+  [OK - REJECTED] Mutation 'arb:corrupt_weight' exited nonzero as required.
+  [OK - REJECTED] Mutation 'arb:corrupt_v0' exited nonzero as required.
+  [OK - REJECTED] Mutation 'arb:negate_v0' exited nonzero as required.
+  [OK - REJECTED] Mutation 'mpmath:drop_bsp_leaf' exited nonzero as required.
+  [OK - REJECTED] Mutation 'mpmath:corrupt_bsp_vert' exited nonzero as required.
+  [OK - REJECTED] Mutation 'mpmath:corrupt_strat_char' exited nonzero as required.
+  [OK - REJECTED] Mutation 'mpmath:negate_v0' exited nonzero as required.
+
+ALL 4 INDEPENDENT VERIFICATION LAYERS + ALL 17 TAMPER MUTATIONS PASSED!
+
+real	3m12.515s
+user	3m12.346s
+sys	0m0.918s
+EXIT 0

@@ -1,0 +1,273 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}{Lemma}[section]
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\inte}{\operatorname{int}}
+\newcommand{\dist}{\operatorname{dist}}
+
+\title{Sublattice colourings of the Leech and $E_8$ Voronoi cells avoiding one distance need $7^{12}$ and $7^4$ colours, and $\chi(\R^{29})\le 3125\cdot 7^{12}$}
+\author{Aditya Reddy Pullagurla\\ Independent researcher, Sydney, Australia (decomposition.ai)\\ ORCID 0009-0005-2870-4637}
+\date{5 December 2026 \quad$\cdot$\quad Preprint, not peer reviewed}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Colour the open Voronoi cells of a lattice $\Lambda$ by the cosets of a full-rank sublattice $\Gamma$.
+We prove that if such a colouring of the Leech lattice avoids some positive distance, chosen freely, then $[\Lambda:\Gamma]\ge 7^{12}=13{,}841{,}287{,}201$; for $E_8$ the bound is $7^4=2401$.
+Both bounds are attained by the Eisenstein sublattices of Arman, Bondarenko, Prymak and Radchenko.
+When the excluded distance is the cell diameter $2R$, the same bounds hold for arbitrary assignments of finitely many colours to cells, periodic or not (for $E_8$ this was shown in an earlier record of the author).
+With exactly $7^{n/2}$ colours, no colouring of the open cells avoids an interval $[2R,d]$ with $d>2R\sqrt{7/6}$, and the Eisenstein colouring attains $d=2R\sqrt{7/6}$; for every coset colouring of index $7^{n/2}$ that avoids a distance, the set of avoided distances is a closed interval $[2R,g]$ with $g\le 2R\sqrt{7/6}$.
+The proofs combine an overlap argument for the distances between a cell and its multiples, explicit points of the Voronoi cell for every lattice vector of squared length at most $26$ (Leech) or $12$ ($E_8$), and the sphere-packing theorems in dimensions $8$ and $24$, applied to colour classes as in the packing lower bound of Dutour Sikiri\'c, Madore, Moustrou and Vallentin.
+Previously, Ivanov and Glushkova proved the $E_8$ case for sublattices at the cell diameter and gave the Leech lower bound $5{,}688{,}009{,}064$.
+As an application of their product rule we record $\chi(\R^{29})\le 3125\cdot 7^{12}=43{,}254{,}022{,}503{,}125$, below $3^{29}$ and below the factor $4220$ reported in an unreviewed preprint.
+The finite inequalities are checked by two independently written exact scripts, and the $E_8$ statements also by explicit enumeration of all $199{,}920$ nonzero $E_8$ vectors of squared length at most $14$.
+\end{abstract}
+
+\section{Introduction and prior work}
+
+For a lattice $\Lambda\subset\R^n$ let $V$ be the closed Voronoi cell at the origin, $R$ its circumradius (the covering radius), so that $\operatorname{diam}V=2R$, and $\lambda$ the length of a shortest nonzero vector.
+An \emph{open-cell colouring} assigns a colour $\kappa(x)$ to each $x\in\Lambda$ and gives the points of $x+\inte V$ the colour $\kappa(x)$; points on cell boundaries are left uncoloured.
+It is a \emph{coset colouring} with sublattice $\Gamma$ if $\kappa(x)=x+\Gamma$, and then it uses $[\Lambda:\Gamma]$ colours.
+It \emph{avoids} the distance $\ell>0$ if no two coloured points of the same colour are at distance $\ell$.
+
+Arman, Bondarenko, Prymak and Radchenko~\cite{ABPR} introduced the sublattice colouring number $\chi_s(E^n,\Lambda,\Lambda',\ell)$, which equals $[\Lambda:\Lambda']$ if the coset colouring avoids $\ell$ and $\infty$ otherwise, and used it to prove $\chi(\R^n)\le 7^{n/2}$ for $n\in\{6,8,24\}$ (and $n=4$ earlier) with Eisenstein sublattices of index $7^{n/2}$~\cite[abstract, Table~1]{ABPR}.
+In arXiv:2112.13438v2 they ask (Open question~8) whether Coulson's lower bound $\chi_s\ge 2^{n+1}-1$ can be improved for some $n$, for $\ell=2R$, or in terms of further lattice data, and (Open question~9) whether $\min\chi_s(E^n,\Lambda,\Lambda',2R)\le\min\{\chi_s(E^n,\Lambda,\Lambda',\ell):\ell>2R\}$, the minima taken over all full-rank $\Lambda$ and $\Lambda'$.
+We read both questions in v2 of~\cite{ABPR}.
+
+Ivanov and Glushkova~\cite{IG} define the width
+\[
+d(\Lambda,\Gamma)=\frac{D(\Gamma)}{\operatorname{diam}V},\qquad D(\Gamma)=\min_{v\in\Gamma\setminus\{0\}}\dist(V,v+V),
+\]
+show that the Eisenstein colourings of $D_4$, $E_6^*$, $E_8$ and the Leech lattice $\Lambda_{24}$ have width exactly $\sqrt{7/6}$ \cite[Cor.~4.5]{IG}, prove a product rule for widths \cite[Prop.~4.6]{IG}, and prove that a sublattice $\Gamma\subset E_8$ of width greater than $1$ has index at least $2401$ \cite[Thm.~5.4]{IG}.
+After that theorem they note that the same argument gives the lower bound $5{,}688{,}009{,}064$ on the Leech lattice, against the construction with $7^{12}$ colours.
+In an earlier record~\cite{P020} the author proved that every open-cell colouring of $E_8$ (not necessarily by cosets) that avoids the distance $2R$ uses at least $2401$ colours.
+Dutour Sikiri\'c, Madore, Moustrou and Vallentin~\cite{DMMV} colour Voronoi cells so that cells sharing a facet differ, and compute the least number of colours for the root lattices, their duals and the Leech lattice. Two open cells sharing a facet realise every distance from $0$ up to more than $2\lambda>2R$, so our colourings also separate facet neighbours and their numbers are lower bounds in our setting too. Their packing lower bound~\cite[\S4, Theorem~4.1]{DMMV} (colour classes that avoid all short difference vectors form sphere packings, so the sphere-packing theorem bounds the number of colours), which they apply to $E_8$ and the Leech lattice, is the density step we use in the proofs of Theorems~\ref{thm:coset}--\ref{thm:interval}; what we add is the set of forbidden differences (all vectors of norm at most $26$, resp.\ $12$) forced by an arbitrary excluded distance.
+
+\paragraph{What is new here.}
+Theorem~\ref{thm:coset} gives the exact minimum index $7^{12}$ on the Leech lattice, closing the gap between $5{,}688{,}009{,}064$ and $7^{12}$, and on both lattices it allows every excluded distance $\ell>0$, not only the scale at which the width exceeds $1$.
+For these two fixed lattices it shows that the minimum of $\chi_s$ over sublattices and over all $\ell>0$ is attained at $\ell=2R$; Open question~9 of~\cite{ABPR}, which minimises over all lattices, remains open.
+Theorems~\ref{thm:arbitrary}--\ref{thm:spectrum} add the arbitrary-assignment bound for the Leech lattice and the exact extent of the excluded intervals at the minimum colour count.
+Proposition~\ref{prop:r29} is a direct application of the product rule of~\cite{IG}.
+
+\paragraph{Search statement.}
+On 4--5 December 2026 we searched arXiv (listing search for ``Leech chromatic'' and ``chromatic number Euclidean space upper bound''), the web, Zenodo (API queries for ``Leech lattice'' with ``chromatic'', for ``chromatic number'' with ``Euclidean space'', and for Voronoi with colouring or coloring), Semantic Scholar citations of~\cite{ABPR,IG}, and OpenAlex works citing~\cite{ABPR} and~\cite{IG} (4 December).
+We found no earlier statement of Theorems~\ref{thm:coset}--\ref{thm:spectrum} for the Leech lattice, of the all-distance version for $E_8$, or of the bound in Proposition~\ref{prop:r29}.
+The strongest bounds for $\chi(\R^{29})$ we found are $3^{29}$~\cite[Theorem~2]{ABPR} and $4220\cdot 7^{12}$ in an unreviewed Zenodo preprint of Cibanal~\cite{Cib}.
+This is not a claim of priority.
+The same preprint reports $88\cdot 7^{12}$ and $560\cdot 7^{12}$ in dimensions $27$ and $28$; our product blocks there give only $96\cdot7^{12}$ and $567\cdot7^{12}$, so we do not include those dimensions.
+
+\section{Results}
+
+Throughout, $\Lambda$ is either the Leech lattice $\Lambda_{24}$, normalised to be even unimodular with minimum squared length $\lambda^2=4$, or $E_8$, even unimodular with $\lambda^2=2$.
+In these normalisations $R=\sqrt2$ and $R=1$ respectively, so $\lambda=\sqrt2\,R$ in both cases; the covering radius of the Leech lattice is due to Conway, Parker and Sloane~\cite{CPS}, and both values are used in~\cite[Cor.~4.5 and proof of Thm.~5.4]{IG}, citing Conway and Sloane~\cite{SPLAG}.
+We write $n=24$ or $8$, $|x|^2$ for squared length (the \emph{norm}) and $d_0=2R\sqrt{7/6}$.
+
+\begin{theorem}\label{thm:coset}
+If a coset colouring of the open Voronoi cells of $\Lambda$ by a full-rank sublattice $\Gamma$ avoids some distance $\ell>0$, then $[\Lambda:\Gamma]\ge 7^{n/2}$, that is, $\ge 7^{12}$ for the Leech lattice and $\ge 7^4$ for $E_8$.
+Equality holds for the Eisenstein sublattice of~\cite{ABPR}, which avoids every distance in $[2R,d_0]$.
+\end{theorem}
+
+\begin{theorem}\label{thm:arbitrary}
+Every open-cell colouring of $\Lambda$ with finitely many colours that avoids the distance $2R$ uses at least $7^{n/2}$ colours.
+For $E_8$ this is~\cite[Theorem~2]{P020}.
+\end{theorem}
+
+\begin{theorem}\label{thm:interval}
+Let $\kappa$ be an open-cell colouring of $\Lambda$ with exactly $7^{n/2}$ colours that avoids every distance in $[2R,d]$.
+Then $d\le d_0=2R\sqrt{7/6}$.
+\end{theorem}
+
+\begin{theorem}\label{thm:spectrum}
+Let $\Gamma\subset\Lambda$ have index $7^{n/2}$ and suppose its coset colouring avoids some positive distance.
+Put $g=\min_{v\in\Gamma\setminus\{0\}}\dist(V,v+V)$.
+Then the set of positive distances avoided by the colouring is exactly the closed interval $[2R,g]$, and $2R\le g\le d_0$.
+\end{theorem}
+
+\begin{proposition}\label{prop:r29}
+$\chi(\R^{29})\le 3125\cdot 7^{12}=43{,}254{,}022{,}503{,}125$.
+More precisely, $\R^{29}$ has a colouring with $3125\cdot7^{12}$ colours in which no two points of the same colour have distance in $[1,\ell]$, for every $\ell<\sqrt{448/447}$.
+\end{proposition}
+
+\begin{remark}\label{rem:boundary}
+Any open-cell colouring extends to a colouring of all of $\R^n$ that avoids the same distances.
+Choose a vector $e$ parallel to no facet hyperplane of the tessellation, and give a point $p$ the colour of the cell whose interior contains $p+te$ for all small $t>0$.
+By local finiteness only finitely many facet hyperplanes meet a neighbourhood of $p$; the ray leaves those through $p$ at once (as $e$ is parallel to none) and avoids the others for small $t$, so the cell exists and is unique.
+For two points $p,q$ one common small $t$ moves both into the interiors of their assigned cells and keeps $|p-q|$.
+Compare~\cite[\S2.2]{ABPR}, where boundaries are handled by a measure-zero argument.
+\end{remark}
+
+For $E_8$ at the scale where the width exceeds $1$, the bound of Theorem~\ref{thm:coset} for sublattices is~\cite[Thm.~5.4]{IG}; the new content for $E_8$ is that every excluded distance is allowed, and Theorems~\ref{thm:interval} and~\ref{thm:spectrum}.
+
+\section{The overlap argument and the Leech short shells}
+
+The key fact is that a sublattice containing a short vector $v$ realises every distance, through the cells at $0,v,2v,\dots$.
+For $v\in\Lambda$ and $p\in\inte V$, $q\in v+\inte V$ the differences $q-p$ fill the open connected set $v+2\inte V$, because $V$ is convex and centrally symmetric.
+For $k\ge1$ let $a_k$ and $b_k$ be the infimum and supremum of $|z|$ over $z\in kv+2\inte V$; the lengths fill the open interval $(a_k,b_k)$, and $a_k,b_k$ are also the minimum and maximum over the closure $kv+2V$.
+Distances inside one open cell fill $(0,2R)$.
+
+\begin{lemma}\label{lem:overlap}
+Let $v\in\Lambda\setminus\{0\}$ and $y\in V$ with $|v-2y|<2R$.
+\begin{enumerate}
+\item[(a)] If $v\cdot y>|v|^2/4$, or if $v\cdot y=|v|^2/4$ and some $h\ne0$ orthogonal to $v$ and $y$ has $y+h\in V$, then the coset colouring of every sublattice $\Gamma\ni v$ realises every positive distance.
+\item[(b)] Let $A(y)=\{x\in\Lambda\setminus\{0\}: x\cdot y=|x|^2/2\}$ (the active sites) and $r$ the rank of $A(y)$. Then $r\lambda^2\le 2(r+1)|y|^2$. If $r+2<n$ there is $h\ne0$ orthogonal to $v$, $y$ and $A(y)$ with $y+h\in V$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Since $V=-V$, $a_{k+1}\le|(k+1)v-2y|$ and $b_k\ge|kv+2y'|$ for all $y'\in V$. Now
+\[
+|(k+1)v-2y|^2-|kv+2y|^2=(2k+1)\bigl(|v|^2-4\,v\cdot y\bigr).
+\]
+If $v\cdot y>|v|^2/4$ this is negative, so $b_k>a_{k+1}$. In the equality case take $y'=y+h$: $|kv+2y+2h|^2=|kv+2y|^2+4|h|^2>|(k+1)v-2y|^2$, so again $b_k>a_{k+1}$.
+Also $a_1\le|v-2y|<2R$ and $b_k\ge k|v|\to\infty$.
+By induction the union of $(0,2R)$ and $(a_1,b_1),\dots,(a_k,b_k)$ is $(0,\max_{j\le k}b_j)$, so all positive distances occur. The cells at $0$ and $kv$ have the same colour when $v\in\Gamma$.
+
+(b) Choose independent $x_1,\dots,x_r\in A(y)$ and set $x_0=0$. Each satisfies $|x_i-y|^2=|x_i|^2-2x_i\cdot y+|y|^2=|y|^2$, and distinct $x_i$ differ by nonzero lattice vectors. Hence
+\[
+\binom{r+1}{2}\lambda^2\le\sum_{i<j}|x_i-x_j|^2=(r+1)\sum_i|x_i-y|^2-\Bigl|\sum_i(x_i-y)\Bigr|^2\le(r+1)^2|y|^2 .
+\]
+If $r+2<n$, the space $H$ orthogonal to $v$, $y$ and $A(y)$ is nonzero. Equality in the active inequalities is preserved by $h\in H$. A site $x$ with $|x|\ge 2(|y|+1)$ satisfies $x\cdot(y+h)\le|x|(|y|+1)\le|x|^2/2$ when $|h|\le1$; the finitely many other inactive sites have positive slack $|x|^2/2-x\cdot y$, so a short enough $h\in H$ keeps $y+h\in V$.
+\end{proof}
+
+Since $r/(r+1)$ increases with $r$, the bound in (b) excludes every $r\ge n-2$ as soon as it fails for $r=n-2$, which is the form checked by the scripts.
+
+\begin{lemma}[Leech short shells]\label{lem:leech}
+For every $v\in\Lambda_{24}$ with $0<|v|^2=N\le 26$ there is $y\in V$ satisfying the hypotheses of Lemma~\ref{lem:overlap}(a), with $|v-2y|^2<8=(2R)^2$.
+\end{lemma}
+
+\begin{proof}
+The Voronoi inequalities are $x\cdot y\le|x|^2/2$ for $x\in\Lambda$. Try $p=v/4$, so $v\cdot p=N/4$ and $|v-2p|^2=N/4<8$.
+For $|x|^2=M\ge8$, Cauchy--Schwarz gives $p\cdot x\le\sqrt{NM}/4\le M/2$ since $N<4M$.
+For $M=6$, integrality gives $v\cdot x\le\lfloor\sqrt{156}\rfloor=12=2M$.
+For $M=4$, a violation needs $v\cdot x\in\{9,10\}$.
+If $v\cdot x=10$ then $N\ge25$, so $N=26$ and $|v-2x|^2=2$, impossible in a lattice of minimum $4$.
+If $v\cdot x=9$ then $|v-2x|^2=N-20$ must be $0$ or at least $4$; $N=20$ would force $v=2x$ and $v\cdot x=8$, so $N\in\{24,26\}$.
+Hence, outside the two exceptional cases treated in Lemma~\ref{lem:exceptional}, $p\in V$ with $v\cdot p=|v|^2/4$, and $|p|^2\le 26/16$ gives $4r\le 2(r+1)\cdot 26/16$, so $r\le4$ and Lemma~\ref{lem:overlap}(b) supplies $h$.
+\end{proof}
+
+\begin{lemma}[exceptional Leech vectors]\label{lem:exceptional}
+Let $N\in\{24,26\}$ and $u\in\Lambda_{24}$ with $|u|^2=4$, $v\cdot u=9$. Put $w=v-2u$ and $y=\tfrac25(u+w)$. Then $y\in V$, $|v-2y|^2\in\{32/5,\,162/25\}$ (both $<8$), $v\cdot y=6=N/4$ for $N=24$ and $v\cdot y=34/5>N/4$ for $N=26$.
+\end{lemma}
+
+\begin{proof}
+Here $|w|^2=N-20\in\{4,6\}$ and $u\cdot w=9-8=1$; $|y|^2=\tfrac4{25}(6+|w|^2)\in\{8/5,48/25\}$ and the stated values follow from $v=2u+w$.
+Sites with $|x|^2\ge8$ satisfy the Voronoi inequality by Cauchy--Schwarz, since $4|y|^2<8$.
+For $|x|^2=4$, $x\ne u,w$: $|x-u|^2\ge4$ and $|x-w|^2\ge4$ give $x\cdot u\le2$ and $x\cdot w\le|w|^2/2\le3$, so $x\cdot y\le\tfrac25\cdot5=2$. For $x=u$: $y\cdot u=\tfrac25(4+1)=2$; for $x=w$ of norm $4$: $\tfrac25(1+4)=2$.
+For $|x|^2=6$, $x\ne w$: $x\cdot u\le3$ and $x\cdot w\le(|w|^2+2)/2\le4$, so $x\cdot y\le\tfrac{14}5<3$; for $x=w$ of norm $6$: $\tfrac25\cdot7<3$.
+For $N=24$ there is equality $v\cdot y=N/4$, and $|y|^2=8/5$ gives $r\le4$ in Lemma~\ref{lem:overlap}(b).
+\end{proof}
+
+\section{The $E_8$ short shells and Theorems~\ref{thm:coset} and~\ref{thm:arbitrary}}
+
+\begin{lemma}[$E_8$ short shells]\label{lem:e8}
+For every $v\in E_8$ with $0<|v|^2=N\le12$, $p=v/4$ lies in $V$, $|v-2p|^2=N/4<4=(2R)^2$, and Lemma~\ref{lem:overlap}(a) applies.
+\end{lemma}
+
+\begin{proof}
+Roots $x$ satisfy $v\cdot x\le\lfloor\sqrt{24}\rfloor=4=2|x|^2$; vectors of norm at least $4$ satisfy the Voronoi inequality by Cauchy--Schwarz. $|p|^2\le3/4$ gives $2r\le2(r+1)\cdot\tfrac34$, so $r\le3$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:coset}]
+By Lemmas~\ref{lem:overlap}--\ref{lem:e8}, a sublattice whose coset colouring avoids a distance contains no vector of norm at most $26$ (Leech) or $12$ ($E_8$). Since the lattices are even, every nonzero $v\in\Gamma$ has $|v|^2\ge 7\lambda^2$. Balls of radius $\sqrt7\lambda/2$ about $\Gamma$ form a packing, so by the optimality of $\Lambda$ among all sphere packings~\cite{Via,CKMRV} (the density step of~\cite[Theorem~4.1]{DMMV}),
+$\operatorname{covol}(\Gamma)\ge 7^{n/2}\operatorname{covol}(\Lambda)$.
+For equality, the Eisenstein sublattice of index $7^{n/2}$~\cite{ABPR} has width $\sqrt{7/6}$, that is, $D(\Gamma)=d_0$~\cite[Cor.~4.5]{IG}. Distances within one open cell are less than $2R$; points of distinct open cells $x+\inte V$, $x'+\inte V$ with $x-x'\in\Gamma$ are at distance strictly greater than $\dist(V,(x'-x)+V)\ge d_0$ (moving an interior point slightly towards the other point would otherwise go below the distance of the closed cells). So $[2R,d_0]$ is avoided.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:arbitrary}]
+Let $x,x'\in\Lambda$ have the same colour and $v=x'-x$ with $0<|v|^2\le26$ (Leech) or $\le12$ ($E_8$). By Lemmas~\ref{lem:leech}--\ref{lem:e8} the distances between the two open cells fill an open interval with infimum less than $2R$. Each open cell contains the open ball of radius $\lambda/2$ about its centre, so the supremum is at least $|v|+\lambda\ge2\lambda>2R$. Thus the distance $2R$ occurs, which is excluded. So each colour class $C\subset\Lambda$ has minimum squared distance at least $7\lambda^2$, and by~\cite{Via,CKMRV}, as in~\cite[Theorem~4.1]{DMMV}, its upper density (points per unit volume) is at most $7^{-n/2}/\operatorname{covol}(\Lambda)$. Since the $k$ classes cover $\Lambda$, $1/\operatorname{covol}(\Lambda)\le k\,7^{-n/2}/\operatorname{covol}(\Lambda)$.
+\end{proof}
+
+\section{The terminal shell and Theorems~\ref{thm:interval} and~\ref{thm:spectrum}}
+
+\begin{lemma}\label{lem:terminal}
+For every $v\in\Lambda$ with $|v|^2=7\lambda^2$ there is $y\in V$ with $|v-2y|\le d_0$; hence $\dist(V,v+V)\le d_0$.
+\end{lemma}
+
+\begin{proof}
+Leech, $|v|^2=28$, $d_0^2=28/3$. Integrality and Cauchy--Schwarz give $v\cdot x\le\lfloor\sqrt{112}\rfloor=10$ for minimal $x$.
+If every minimal $x$ has $v\cdot x\le9$, take $y=2v/9$: minimal sites give $x\cdot y\le2$, and $4|y|^2=448/81<6$ covers all other sites by Cauchy--Schwarz; $|v-2y|^2=700/81<28/3$.
+Otherwise some minimal $u$ has $v\cdot u=10$; then $w=v-2u$ has norm $4$ and $u\cdot w=2$. Take $y=(u+w)/3$, with $|y|^2=4/3$ and $|v-2y|^2=\tfrac19|4u+w|^2=28/3$. Minimal $x\ne u,w$ have $x\cdot u,x\cdot w\le2$, so $x\cdot y\le4/3$; $y\cdot u=y\cdot w=2$; and $4|y|^2=16/3<6$.
+
+$E_8$, $|v|^2=14$, $d_0^2=14/3$, and $v\cdot x\le\lfloor\sqrt{28}\rfloor=5$ for roots. If every root pairs with $v$ to at most $4$, take $y=v/4$ ($4|y|^2=7/2<4$, $|v-2y|^2=7/2$). Otherwise $v\cdot u=5$ for a root $u$, $w=v-2u$ is a root with $u\cdot w=1$, and $y=(u+w)/3$ has $|y|^2=2/3$, $|v-2y|^2=14/3$; other roots pair with $u$ and $w$ to at most $1$.
+Finally $\dist(V,v+V)=\min_{y\in V}|v-2y|$ because $V-V=2V$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:interval}]
+The interval contains $2R$, so by the proof of Theorem~\ref{thm:arbitrary} every colour class has minimum squared distance at least $7\lambda^2$. If no class contained two centres at squared distance exactly $7\lambda^2$, evenness would raise every minimum to $7\lambda^2+2$ and the density bound would give fewer than $7^{n/2}$ classes' worth of density in total, a contradiction. So two cells of one colour have centre difference $v$ with $|v|^2=7\lambda^2$. By Lemma~\ref{lem:terminal} their distances fill an open interval with infimum at most $d_0$ and supremum at least $|v|>d_0$ (as $7\lambda^2=14R^2>d_0^2$). If $d>d_0$, a distance in $(d_0,\min(d,|v|))\subset[2R,d]$ would occur.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:spectrum}]
+By the proof of Theorem~\ref{thm:coset}, $\Gamma$ gives a lattice packing of the optimal density, so by the uniqueness of the optimal periodic packings~\cite[Thm.~1.1]{CKMRV}, \cite[\S1, after Thm.~1]{Via}, $\Gamma$ is an isometric copy of $\sqrt7\Lambda$.
+Shortest vectors of $\Lambda$ meeting at $60^\circ$ exist: in $E_8$ the roots $(1,1,0^6)$ and $(1,0,1,0^5)$; in the standard coordinates of $\Lambda_{24}$ the vectors $8^{-1/2}(4,4,0^{22})$ and $8^{-1/2}(4,0,4,0^{21})$. So $\Gamma$ contains $a,b$ of length $L=\sqrt7\lambda$ at $60^\circ$.
+For each centre $c\in\Gamma\setminus\{0\}$ the set $c+2\inte V$ contains the open ball of radius $\lambda$ about $c$, so all distances in $(|c|-\lambda,|c|+\lambda)$ occur.
+For $j\ge1$ the centres $ja$, $ja+b$, $(j+1)a$ have lengths $jL$, $\sqrt{j^2+j+1}\,L$, $(j+1)L$. The first step is at most $(\sqrt3-1)L$, because $\sqrt{t^2+t+1}-t$ decreases for $t\ge1$, and the second is less than $L/2$. Both are less than $2\lambda$, as $7(\sqrt3-1)^2<4$ (equivalently $576<588$) and $\sqrt7/2<2$. Hence all distances in $(L-\lambda,\infty)$ occur.
+The minimum $g$ is attained at some $v_0$ since the cells are bounded and $\Gamma$ is discrete; the distances for the pair $0,v_0$ fill an interval with infimum $g$ and supremum at least $|v_0|+\lambda\ge L+\lambda$. With $(0,2R)$ from single cells, every distance in $(0,2R)\cup(g,\infty)$ occurs.
+Conversely, $2R$ is not attained within an open cell, and points of distinct same-coloured open cells are at distance strictly greater than $g$. As a distance is avoided, $g\ge2R$, and the avoided set is $[2R,g]$. Lemma~\ref{lem:terminal}, applied to a shortest vector of $\Gamma$, gives $g\le d_0$.
+\end{proof}
+
+\section{Proposition~\ref{prop:r29}: a product with the Leech block}
+
+\begin{lemma}[product rule, cf.~{\cite[Prop.~4.6]{IG}}]\label{lem:product}
+Let $\Gamma_i\subset\Lambda_i\subset\R^{n_i}$ ($i=1,2$) have widths $w_i=D(\Gamma_i)/\operatorname{diam}V_i$. If $w_1^{-2}+w_2^{-2}<1$, then for every $\ell<(w_1^{-2}+w_2^{-2})^{-1/2}$ there is a colouring of $\R^{n_1+n_2}$ with $[\Lambda_1:\Gamma_1][\Lambda_2:\Gamma_2]$ colours and no monochromatic pair at distance in $[1,\ell]$.
+\end{lemma}
+
+\begin{proof}
+Rescale $\Lambda_i$ so that $D(\Gamma_i)=1$; then $\operatorname{diam}V_i=1/w_i$. For the orthogonal sum the Voronoi cell is $V_1\times V_2$, so $\operatorname{diam}^2V=w_1^{-2}+w_2^{-2}<1$, and $\dist(V,v+V)^2=\dist(V_1,v_1+V_1)^2+\dist(V_2,v_2+V_2)^2\ge1$ for $0\ne(v_1,v_2)\in\Gamma_1\oplus\Gamma_2$. Scale everything by $t$ with $t\operatorname{diam}V<1$ and $t>\ell$; the coset colouring of the open cells avoids $[1,\ell]$ (same argument as in the proof of Theorem~\ref{thm:coset}), and Remark~\ref{rem:boundary} extends it to all points.
+\end{proof}
+
+\begin{lemma}\label{lem:b5}
+Let $B_5=\Z^5\cup(\Z^5+(\tfrac12,\dots,\tfrac12))$ with Voronoi cell $V$. The sublattice $5B_5$ has index $5^5=3125$ and width at least $8/3$.
+\end{lemma}
+
+\begin{proof}
+The Voronoi inequalities for $e_i$ and for the $32$ vectors $(\pm\tfrac12,\dots,\pm\tfrac12)$ show $2V\subset P=\{y:|y_i|\le1,\ \sum|y_i|\le5/2\}$. The maximum of $|y|^2$ on $P$ is $1+1+\tfrac14=\tfrac94$ (fill coordinates up to $1$ in turn), so $\operatorname{diam}V\le3/2$. For $0\ne v\in B_5$ and $y\in2V$, $y\cdot v\le|v|^2$, so $|5v-y|\ge(5v-y)\cdot v/|v|\ge4|v|\ge4$, as the shortest nonzero vectors of $B_5$ have length $1$. Hence $D(5B_5)\ge4$ and the width is at least $4/(3/2)=8/3$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:r29}]
+The Leech Eisenstein block has index $7^{12}$ and width $\sqrt{7/6}$~\cite[Cor.~4.5]{IG}; the block of Lemma~\ref{lem:b5} has width at least $8/3$. Then $w_1^{-2}+w_2^{-2}\le\tfrac67+\tfrac9{64}=\tfrac{447}{448}<1$, and Lemma~\ref{lem:product} applies.
+For comparison, $3^{29}=68{,}630{,}377{,}364{,}883$~\cite{ABPR} and $4220\cdot7^{12}=58{,}410{,}231{,}988{,}220$~\cite{Cib}.
+\end{proof}
+
+\section{Verification}
+
+The proofs above are complete on paper. The attached scripts (Python~3 standard library, integer and \texttt{Fraction} arithmetic only; every verdict follows assertions, and a failed assertion exits with code~$1$) recheck the finite inequalities.
+\begin{itemize}
+\item \texttt{verify/check\_shells.py} (written with the proof): the short-shell scalar-product lists, the exceptional witnesses and the terminal shells, from integer Gram data; it rejects a perturbed witness. Runtime $<1$\,s.
+\item \texttt{verify/verify\_gram.py} (written separately for this record): enumerates all integer Gram matrices of two or three vectors that are positive semidefinite and have no nonzero combination (coefficients in $[-3,3]$) of norm below the lattice minimum, which contains every configuration that occurs in the lattice, and checks Lemmas~\ref{lem:overlap}(b), \ref{lem:leech}, \ref{lem:exceptional}, \ref{lem:e8} and~\ref{lem:terminal} and the numerical inequalities in the proof of Theorem~\ref{thm:spectrum} on all of them. It finds exactly the two exceptional Leech cases $(N,M,v\cdot x)=(24,4,9),(26,4,9)$ and none for $E_8$. Mutation test: the witness $\tfrac{41}{100}(u+w)$ is rejected. Runtime $<1$\,s.
+\item \texttt{verify/verify\_e8\_explicit.py}: enumerates the $199{,}920$ nonzero vectors of $E_8$ of norm at most $14$ (shell sizes $240\sigma_3(k)$ are asserted), checks Lemma~\ref{lem:e8} for each of the $117{,}360$ vectors of norm at most $12$ against all $240$ roots, computes the exact rank of the active roots together with $v$, and checks Lemma~\ref{lem:terminal} for each of the $82{,}560$ vectors of norm $14$. Mutation test: $p=v/3$ for a norm-$12$ vector leaves $V$.
+\item \texttt{verify/verify\_r29.py}: exact vertex enumeration of $P\cap\{y\ge0\}$ (maximum $|y|^2=9/4$), the shortest vector of $B_5$, a sample of the separation bound, and the arithmetic $\tfrac67+\tfrac9{64}=\tfrac{447}{448}$ and $3125\cdot7^{12}=43{,}254{,}022{,}503{,}125$.
+\end{itemize}
+Command: \texttt{python3 verify/run\_all.py} from the unpacked archive; logs of a run from a fresh unzip are in \texttt{logs/}. The scripts do not check the continuum arguments, the sphere-packing theorems, the Leech lattice itself, or the width of the Eisenstein colourings, which are cited.
+
+\section{Scope and limits}
+\begin{itemize}
+\item Theorems~\ref{thm:coset} and~\ref{thm:spectrum} concern coset colourings of the Voronoi cells of these two fixed lattices; Theorems~\ref{thm:arbitrary} and~\ref{thm:interval} allow arbitrary assignments but only excluded distances containing $2R$. Nothing is claimed about colourings that split cells, about other lattices, or about $\chi(\R^8)$ or $\chi(\R^{24})$ themselves.
+\item The attainment statements and Proposition~\ref{prop:r29} use the exact width $\sqrt{7/6}$ of the Eisenstein colourings from~\cite[Cor.~4.5]{IG}, which we did not re-derive, and the covering radii from the same source.
+\item The packing bounds and periodic uniqueness are used as stated in~\cite{Via,CKMRV}. The covering radii are taken from~\cite{CPS} and~\cite{IG}; we did not read the corresponding sections of~\cite{SPLAG}.
+\item The proofs were checked by the author and by an independent reading inside the lab; they have not had external peer review. Proposition~\ref{prop:r29} improves bounds that we found in~\cite{ABPR} and in the unreviewed~\cite{Cib}; other unpublished bounds may exist.
+\end{itemize}
+
+\section*{AI disclosure}
+Text and code were produced with substantial help from AI systems (Anthropic Claude, OpenAI ChatGPT, Google Gemini); the author directed the work.
+
+\begin{thebibliography}{9}
+\bibitem{ABPR} A.~Arman, A.~Bondarenko, A.~Prymak, D.~Radchenko, Upper bounds on chromatic number of $\mathbb{E}^n$ in low dimensions, Electron.\ J.\ Combin.\ 31(2) (2024), P2.35, doi:10.37236/11794; arXiv:2112.13438v2.
+\bibitem{Cib} J.~E.~Cibanal, New upper bounds for the chromatic numbers of $\mathbb{R}^{26}$, $\mathbb{R}^{27}$, $\mathbb{R}^{28}$, $\mathbb{R}^{29}$, and $\mathbb{R}^{30}$ via deep-hole staggered Leech lattice fibrations, Zenodo preprint (29 November 2026), doi:10.5281/zenodo.24661958 (not peer reviewed).
+\bibitem{CPS} J.~H.~Conway, R.~A.~Parker, N.~J.~A.~Sloane, The covering radius of the Leech lattice, Proc.\ R.\ Soc.\ Lond.\ A 380 (1982), 261--290, doi:10.1098/rspa.1982.0042.
+\bibitem{SPLAG} J.~H.~Conway, N.~J.~A.~Sloane, Sphere Packings, Lattices and Groups, 3rd ed., Grundlehren der mathematischen Wissenschaften 290, Springer, 1999, doi:10.1007/978-1-4757-6568-7.
+\bibitem{CKMRV} H.~Cohn, A.~Kumar, S.~D.~Miller, D.~Radchenko, M.~Viazovska, The sphere packing problem in dimension 24, Ann.\ of Math.\ 185 (2017), 1017--1033, doi:10.4007/annals.2017.185.3.8; arXiv:1603.06518v4.
+\bibitem{DMMV} M.~Dutour Sikiri\'c, D.~A.~Madore, P.~Moustrou, F.~Vallentin, Coloring the Voronoi tessellation of lattices, J.\ London Math.\ Soc.\ 104 (2021), 1135--1171, doi:10.1112/jlms.12456; arXiv:1907.09751v2.
+\bibitem{IG} L.~Ivanov, N.~Glushkova, New upper bounds for the chromatic numbers of Euclidean spaces, arXiv:2609.20436v1 (2026).
+\bibitem{P020} A.~R.~Pullagurla, Two obstructions in discrete geometry: $D_n^+$ does not improve the packing--covering constant for $n=10,11,12$, and whole-cell colourings of $E_8$ need at least $2401$ colours, Zenodo preprint (26 November 2026), doi:10.5281/zenodo.24561586.
+\bibitem{Via} M.~Viazovska, The sphere packing problem in dimension 8, Ann.\ of Math.\ 185 (2017), 991--1015, doi:10.4007/annals.2017.185.3.7; arXiv:1603.04246v2.
+\end{thebibliography}
+\end{document}

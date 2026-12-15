@@ -1,0 +1,56 @@
+=== 1. Verifier 1 (Python 3 stdlib, ZERO floats) ===
+[verify_py] ALL EXACT ZERO-FLOAT ASSERTIONS VERIFIED:
+  Thm 1 (BCC): det(K14) = -4194304/439453125, cutoff N0 = 293, checked all even 2l = 4..296, min at 2l=18
+  Thm 2-3 (E8): N_E8(2,4,6,10)=0, N_E8(8,12..24)>0, cutoff 2l>=22, ranks(V2160,V240,F135)=(294,84,84), gamma(K_inf, E8)^8 = 152/13
+  Thm 4 (Leech): S12(v0)=71331840, g(2)=979110, gamma(K_inf, Lambda_24)^12 in [6968/129, 506/9] < 64
+=== 2. Verifier 2 (Clean-room C++17 BigInt/BigRat, ZERO floats) ===
+[verify_cpp] Thm 1 (BCC) OK: Bareiss det=-4194304/439453125, derived cutoff N0=293, all 147 even degs 4..296 > 0 (min at 2l=18)
+[verify_cpp] Thm 2-3 (E8) OK: N_E8(2,4,6,10)=0, tail(22)<1/108, ranks(294,84,84) & kernel equality exact, gamma(K_inf, E8)^8=152/13
+[verify_cpp] Thm 4 (Leech) OK: 196560 minimal vectors & all 24 coord holes exact, g(2)=979110, gamma^12 in [6968/129, 506/9] < 64
+[verify_cpp] ALL INDEPENDENT C++17 ZERO-FLOAT ASSERTIONS VERIFIED!
+=== 3. Adversarial Tamper & Mutation Tests (14/14 MUST FAIL BOTH VERIFIERS) ===
+[tamper] Honest control: exited 0 on BOTH Python and C++ verifiers.
+[tamper] T01_bcc_kkt_det_zero              : REJECTED by Python (rc=1) AND C++ (rc=1)
+[tamper] T02_bcc_deg18_zeroed              : REJECTED by Python (rc=1) AND C++ (rc=1)
+[tamper] T03_bcc_cutoff_lowered            : REJECTED by Python (rc=1) AND C++ (rc=1)
+[tamper] T04_e8_deg10_claimed_nonzero      : REJECTED by Python (rc=1) AND C++ (rc=1)
+[tamper] T05_e8_tail_bound_corrupted       : REJECTED by Python (rc=1) AND C++ (rc=1)
+[tamper] T06_e8_h4_rank_v2160_faked        : REJECTED by Python (rc=1) AND C++ (rc=1)
+[tamper] T07_e8_h4_rank_v240_faked         : REJECTED by Python (rc=1) AND C++ (rc=1)
+[tamper] T08_e8_psi4_witness_flipped_pos   : REJECTED by Python (rc=1) AND C++ (rc=1)
+[tamper] T09_e8_alcove_K8_idx1_corrupted   : REJECTED by Python (rc=1) AND C++ (rc=1)
+[tamper] T10_e8_gamma_tightened_false      : REJECTED by Python (rc=1) AND C++ (rc=1)
+[tamper] T11_leech_golay_weight8_mutated   : REJECTED by Python (rc=1) AND C++ (rc=1)
+[tamper] T12_leech_S_unit_idx0_mutated     : REJECTED by Python (rc=1) AND C++ (rc=1)
+[tamper] T13_leech_sos_g2_tightened_by_1   : REJECTED by Python (rc=1) AND C++ (rc=1)
+[tamper] T14_leech_bernstein_idx0_mutated  : REJECTED by Python (rc=1) AND C++ (rc=1)
+[tamper] ALL 14/14 ADVERSARIAL TAMPER TESTS REJECTED BY BOTH VERIFIERS!
+=== 4. Core Lean 4 (4.36.0, 0 sorry, 0 native_decide, all 26 axioms printed) ===
+'WeylCusps.bcc_holeX_equicentric' does not depend on any axioms
+'WeylCusps.bcc_holeX_norm_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeylCusps.bcc_T2g_decouples_from_holes' does not depend on any axioms
+'WeylCusps.bcc_holeX_second_moment' does not depend on any axioms
+'WeylCusps.bcc_Eg_decouples_from_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeylCusps.e8_L8_root_value' does not depend on any axioms
+'WeylCusps.e8_L8_deep_hole_value' does not depend on any axioms
+'WeylCusps.e8_L8_shell4_strictly_larger' does not depend on any axioms
+'WeylCusps.e8_L8_nonadj_dist2_bound' does not depend on any axioms
+'WeylCusps.e8_L8_gamma_pow8_reduction' does not depend on any axioms
+'WeylCusps.e8_L8_beats_gamma8_and_sqrt2' does not depend on any axioms
+'WeylCusps.e8_Kc_at_one_fiftieth_beats_gamma8' does not depend on any axioms
+'WeylCusps.e8_Kc_strictly_below_sqrt2' depends on axioms: [propext, Quot.sound]
+'WeylCusps.e8_Kc_strict_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeylCusps.leech_L12_minimal_value' does not depend on any axioms
+'WeylCusps.leech_L12_A1_24_hole_value' does not depend on any axioms
+'WeylCusps.leech_L12_shell6_strictly_larger' does not depend on any axioms
+'WeylCusps.leech_L12_dist3_bound' does not depend on any axioms
+'WeylCusps.leech_sos_homogeneous_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeylCusps.int_sq_nonneg' depends on axioms: [propext, Quot.sound]
+'WeylCusps.leech_sos_nonneg_on_interval' depends on axioms: [propext, Quot.sound]
+'WeylCusps.leech_sos_upper_bound_on_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeylCusps.leech_bernstein_homogeneous_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeylCusps.leech_bernstein_nonneg' depends on axioms: [propext, Quot.sound]
+'WeylCusps.leech_g_bounded_by_979110' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeylCusps.leech_L12_gamma_pow12_bounds' does not depend on any axioms
+=== ALL FOUR INDEPENDENT VERIFICATION LAYERS COMPLETED WITH EXIT 0 ===
+bash run_all.sh  316.59s user 1.76s system 99% cpu 5:19.44 total

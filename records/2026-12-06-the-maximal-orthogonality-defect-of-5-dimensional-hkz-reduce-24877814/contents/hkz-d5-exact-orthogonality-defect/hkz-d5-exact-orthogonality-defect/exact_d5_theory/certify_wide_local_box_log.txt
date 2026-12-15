@@ -1,0 +1,40 @@
+==============================================================================
+EXACT PURE-FRACTION WIDE LOCAL-OPTIMALITY & 9D/13D ABSORPTION CERTIFIER
+==============================================================================
+  Script:    certify_wide_local_box.py (sha256: fb6ae1ac9099204bb8a96655310603797f39b5d4ec69c14933b756ff1f0ad15b)
+  Python:    3.9.6 (arm64, Darwin)
+  AST Audit: PASS (stdlib fractions.Fraction ONLY; 0 floats, 0 CAS)
+
+=== STEP 1: SYMBOLIC POLYNOMIAL IDENTITY & MULTILINEARITY PROOF ===
+  4D 12-var Secant-Jacobian KKT identity + multilinearity (4/4 copies): PASS
+  5D 16-var Secant-Jacobian KKT identity + multilinearity (8/8 patches): PASS
+
+=== STEP 2: EXACT STRICT-EQUALITY UNIQUENESS (32 SIGN CORNERS) ===
+  Canonical unimodular copies attaining Delta=328125/32768: 8/8 PASS
+  Non-canonical sign corners explicitly refuted (Q_1=4/5<1): 24/24 PASS
+
+=== STEP 3: CERTIFIED 9D FULL-mu_5 ABSORPTION BOX B_9^abs (4 COPIES) ===
+  Radii (9D): d2,d3,d4 = +-1/48 | m21,m31,m41 = 1/4 | m32,m42,m43 = 1/16
+  Covers:     ALL mu_5 in [-1/2,1/2]^3 x [-1/2,0] AND ALL d_5 > 0!
+  Patch gate: min4D = +0.241056, min14D = +0.031604 (m32), gap_d5_lo = +0.016910, gap_d5_hi = +0.054462
+  2D Complement: CERTIFIED in 97 exact Fraction 2D boxes (max_depth=13) -> PASS
+
+=== STEP 4: CERTIFIED WIDE 13D LANDING BOXES (ALL 8 COPIES + MIRRORED m53) ===
+  B13_WideD         : min4D=+0.219697 | min14D=+0.033586 (m32) | gap_lo=+0.012112 | gap_hi=+0.049139 -> PASS
+  B13_WideC         : min4D=+0.230445 | min14D=+0.032840 (m32) | gap_lo=+0.020770 | gap_hi=+0.033124 -> PASS
+  B13_Isotropic_1_20: min4D=+0.209458 | min14D=+0.057670 (m32) | gap_lo=+0.040569 | gap_hi=+0.173349 -> PASS
+
+  Wrote exact rational JSON certificate: certified_boxes.json
+
+=== NEGATIVE TAMPER SELF-TEST SUITE (6/6 MUST REJECT) ===
+  [PASS] Tamper 1 (isotropic 1/16 too wide) REJECTED: [tamper_iso_16] Gate B (14D local optimality) FAILED: min=m42=-4248232837/279870474240
+  [PASS] Tamper 2 (corrupted lam0 formula) REJECTED: 5D symbolic KKT identity FAILED for (e3=-1, e4=-1, s53=-1): 2 nonzero residual terms
+  [PASS] Tamper 3 (d_5 lower cutoff 1/64 too tight) REJECTED: [tamper_d5_lo] Gate C (d_5 lower cutoff) FAILED: d5_lb=36185/73728 < 497/960
+  [PASS] Tamper 4 (d_5 upper cutoff 1/64 too tight) REJECTED: [tamper_d5_hi] Gate D (d_5 upper cutoff) FAILED: ratio=281837/202368 >= 43/32
+  [PASS] Tamper 5 (tightened ratio 43/32 - 1/100) REJECTED: 2D complement NOT certified on [255/512,1/2] x [-161/384,-5/12] at depth 12
+  [PASS] Tamper 6 (perturbed mu_54* = -1/3 + 1/100) REJECTED: 5D symbolic KKT identity FAILED for (e3=-1, e4=-1, s53=-1): 4 nonzero residual terms
+=== ALL NEGATIVE TAMPER CHECKS PASSED (6/6) ===
+
+==============================================================================
+VERDICT: ALL SYMBOLIC IDENTITIES (12/12), ALL 32 SIGN CORNERS, 9D FULL-mu_5 ABSORPTION BOX, 3 WIDE 13D LANDING BOXES & 6/6 TAMPERS PASSED (elapsed: 0.407s)
+==============================================================================

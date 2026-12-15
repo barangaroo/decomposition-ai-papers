@@ -1,0 +1,24 @@
+# prove_molien_family_law.py
+Exact closed-form formulas for all primes p == 1 (mod 4), p >= 13:
+  dim H_2^G = 0
+  dim H_4^G = (6*e2 + 8*e3 + p + 9)/24
+  dim H_4^G (expanded) = e2/4 + e3/3 + p/24 + 3/8
+  dim H_6^G (expanded) = 2*d5m/5 + e2*e3/24 + e2*p/192 + e2/64 + e3*p/144 - 7*e3/144 + e5/10 + p**3/23040 + 97*p**2/23040 + 577*p/7680 + 9211/23040
+
+--- Testing against exact Molien series for ALL primes p == 1 mod 4 up to 200 ---
+  EXACT MATCH across ALL 20 primes 13 <= p < 200 (p == 1 mod 4)!
+
+  codim(p) = dim H_4^G + dim H_6^G - (p-1)/4 =
+    2*d5m/5 + e2*e3/24 + 17*e2/64 + 41*e3/144 + e5/10 + p**3/23040 + 97*p**2/23040 + p*(e2/192 + e3/144 - 341/2560) + 23611/23040
+
+--- Exact cubic polynomials for codim(p) across all 18 valid residue classes ---
+  Checked all 18 residue classes:
+  Min value of codim(29) over ALL 18 classes = 4/5 (at p=29, actual class gives 1)
+  ALL 18 classes have strictly positive coefficients in (p - 29)? True
+  Exact formula at p=13: H4=1, H6=2, codim=0
+  Exact formula at p=17: H4=1, H6=3, codim=0
+  Exact formula at p=29: H4=1, H6=7, codim=1
+
+real	0m13.061s
+user	0m2.488s
+sys	0m0.092s

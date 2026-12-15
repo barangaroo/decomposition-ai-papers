@@ -1,0 +1,55 @@
+# cd ../verify && python3 stress.py  (fresh unzip, 2026-12-13T12:36Z, arm64)
+================================================================================
+STRESS 1: Exact Rational-Arithmetic Green's Theorem & Slit Cancellation
+================================================================================
+  [Exact Q] Rational_Convex_Trapezoid                | 2*Area =    25/3 | Green sum =    25/3 | diff = 0
+  [Exact Q] Rational_NonConvex_L6gon                 | 2*Area =       6 | Green sum =       6 | diff = 0
+  [Exact Q] Rational_SharpReflex_7gon                | 2*Area =  307/50 | Green sum =  307/50 | diff = 0
+  [Exact Q] Rational_Square_Minus_Rotated_Hole       | 2*Area =      48 | Green sum =      48 | diff = 0
+  [Exact Q] Rational_Slit_Square_Exact_Cancellation  | 2*Area =       8 | Green sum =       8 | diff = 0
+
+================================================================================
+STRESS 2: Independent Route-B Recomputation, Obtuse K_conv(Q), & Hole (P1)/(P2)
+================================================================================
+  [Route-B] Winding-number vs ray-casting containment: 0 mismatches across P3b, P4, Adv2, Adv5
+  [Route-B] Explicit scalar-loop T^sym symmetry on P3b edge e_3 patch: nz=177, err < 1e-13 (OK)
+  [K_conv]  P1_Convex_Trapezoid_ParallelSides        | gamma_min=40.51 deg | K_conv=   5.47 | max_near_walls=1 <= 1 (OK)
+  [K_conv]  P2_Convex_5gon_Generic                   | gamma_min=48.71 deg | K_conv=   5.83 | max_near_walls=1 <= 1 (OK)
+  [K_conv]  Adv4_Near180_And_SharpAcute              | gamma_min= 0.50 deg | K_conv= 240.06 | max_near_walls=1 <= 1 (OK)
+  [HoleP1P2] (0,3)^2 \ sqrt(2)-sq (s=0.8, gap=0.800) | eps=0.499*eta_min | P1=(0,0,0,0) | min_d/eps=2.004 > 2.0 (OK)
+  [HoleP1P2] (0,3)^2 \ sqrt(2)-sq (s=1.6, gap=0.585) | eps=0.499*eta_min | P1=(0,0,0,0) | min_d/eps=2.004 > 2.0 (OK)
+  [HoleP1P2] (0,3)^2 \ sqrt(2)-sq (s=2.4, gap=0.128) | eps=0.499*eta_min | P1=(0,0,0,0) | min_d/eps=2.005 > 2.0 (OK)
+
+================================================================================
+STRESS 3: Boundary & Hypothesis-Edge Cases (Theorem 1, Corollary 2, Theorem 12)
+================================================================================
+  [BDRY] Rational unit square (|G cap SO(2)|=2): nonconstant invariant cos(2*theta), reflection err < 1e-13 (OK)
+  [BDRY] Irrational reflex angle on P3b: 10000-step holonomy orbit hits all 64/64 bins (min=153)
+  [BDRY] Disconnected-interior bowtie: 2 disjoint open invariant components (open connectedness required)
+  [BDRY] Adv3 at eps = 0.45*eta_min (< 0.5*eta_min): min_d/eps = 2.223 > 2.0 ((P2) holds)
+
+================================================================================
+STRESS 4: Adversarial Mutations & Hypothesis Exclusions (8/8 Must Fail)
+================================================================================
+  [M1 REJECTED] Naive global reflectedSmoothing: valid on P1,P2; fails on P3a,P3b,P4 (overlaps>18000, f=1 err>2.0)
+  [M2 REJECTED] Fixed-width collar on P3a: ||x_adv - R_h(y_leak)|| = 0.50*eps < eps
+  [M3a REJECTED] Adv3 at eps = 0.6*eta_min (> 0.5*eta_min): min_d/eps = 1.668 < 2.0 ((P2) fails)
+  [M3b REJECTED] Adv3 at eps = 1.2*eta_min: min_d/eps = 0.835 < 1.0 (direct kernel leakage)
+  [M4 REJECTED] Slit domain (alpha=2*pi): R_slit(D_slit cap Q) hits Q on 1000/1000 points ((P1) fails)
+  [M5 REJECTED] Naive convex constant K_naive=2.99 fails at 170-deg vertex (h0=0.61*eps, h1=0.0001*eps <= eps); K_conv=14.68 excludes it
+  [M6 REJECTED] Corrupted Green boundary sum (edge 0 dropped on P3b): err=2.0000 > 0.5
+  [M7 REJECTED] Widened lozenge theta_i=0.60*wedge on P3b: D_i cap D_j violation (1955 overlaps)
+  Total adversarial mutations rejected: 8/8
+
+================================================================================
+STRESS 5: Subprocess python3 -O Refusal Check
+================================================================================
+  [OPT REFUSED] python3 -O verify.py: exit=1 (RuntimeError asserted)
+  [OPT REFUSED] python3 -O stress.py: exit=1 (RuntimeError asserted)
+
+================================================================================
+STRESS_SUITE_COMPLETE: exact rational Green/slit + Route-B + hole P1/P2 + obtuse K_conv + boundary + 8 mutations rejected + -O refusal (0 failures)
+================================================================================
+real 0.86
+user 0.81
+sys 0.03

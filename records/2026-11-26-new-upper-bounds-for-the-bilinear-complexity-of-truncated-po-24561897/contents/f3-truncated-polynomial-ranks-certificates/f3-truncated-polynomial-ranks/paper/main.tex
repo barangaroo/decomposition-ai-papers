@@ -1,0 +1,95 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{url}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{remark}{Remark}
+
+\title{New Upper Bounds for the Bilinear Complexity of Truncated Polynomial Multiplication over $\mathbb{F}_3$}
+\author{Aditya Reddy Pullagurla\\ \small Independent Researcher}
+\date{November 2026}
+
+\begin{document}
+\sloppy\emergencystretch=3em
+\maketitle
+
+\begin{abstract}
+Let $T_n$ denote multiplication in $\mathbb{F}_3[x]/(x^n)$, that is, the product of two polynomials with $n$ coefficients truncated to its lowest $n$ coefficients. We give explicit bilinear algorithms over $\mathbb{F}_3$ with $13$, $16$, $19$, $23$, $28$ and $31$ multiplications for $n=6,\dots,11$. Each improves by one or two the best upper bound we could derive from the literature, namely $14$, $17$, $21$, $25$, $29$ and $33$. For $n=6$ this leaves the bilinear rank in $\{12,13\}$. Since $x^9\mp1=(x\mp1)^9$ over $\mathbb{F}_3$, cyclic and negacyclic convolution of length $9$ also need at most $23$ multiplications (the previously listed bound is $27$). The algorithms were found by flip-graph search and are checked by two independent programs.
+\end{abstract}
+
+\section{Result}
+For a commutative ring $R$ and a monic polynomial $f$ of degree $n$, the bilinear rank $R_R(R[x]/(f))$ is the least number of products of the form (linear form in the coefficients of $a$) $\times$ (linear form in the coefficients of $b$) from which every coefficient of $ab \bmod f$ can be obtained by linear combination. Write $T_n=\mathbb{F}_3[x]/(x^n)$ and let $P_m$ be the rank of the full product of two polynomials with $m$ coefficients over $\mathbb{F}_3$.
+
+\begin{theorem}
+$R_{\mathbb{F}_3}(T_n)\le 13,\ 16,\ 19,\ 23,\ 28,\ 31$ for $n=6,7,8,9,10,11$ respectively.
+\end{theorem}
+
+\begin{proof}
+The files \texttt{data/T}$n$\texttt{\_F3\_rank}$r$\texttt{.json} contain, for each $n$, vectors $a_k,b_k,c_k\in\mathbb{F}_3^n$ ($k=1,\dots,r$) with $\sum_k a_k[i]\,b_k[j]\,c_k[l]$ equal to the coefficient of $x^l$ in $x^ix^j \bmod x^n$ for all $i,j,l$. This identity is checked exactly by the two programs described in Section~\ref{sec:verify}.
+\end{proof}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}rccccc@{}}
+\toprule
+$n$ & listed in \cite{Wang} & best split bound & this note & gain & lower bound \cite{Wang} \\
+\midrule
+$6$ & $14$ & $14$ & $\mathbf{13}$ & $1$ & $12$ \\
+$7$ & $18$ & $17$ & $\mathbf{16}$ & $1$ & $14$ \\
+$8$ & $22$ & $21$ & $\mathbf{19}$ & $2$ & $17$ \\
+$9$ & $27^{*}$ & $25$ & $\mathbf{23}$ & $2$ & $19$ \\
+$10$ & $31$ & $29$ & $\mathbf{28}$ & $1$ & $21$ \\
+$11$ & ---$^{\dagger}$ & $33$ & $\mathbf{31}$ & $2$ & --- \\
+\bottomrule
+\end{tabular}
+\caption{Upper bounds for $R_{\mathbb{F}_3}(T_n)$. ``Gain'' is measured against the smaller of the two earlier bounds. $^{*}$Wang also gives a scheme with $26$ multiplications over $\mathbb{Z}$, which reduces modulo $3$. $^{\dagger}$Wang's table has no entry over $\mathbb{F}_3$ for $n=11$; the bound of \cite{CO11}, listed there over $\mathbb{F}_2$, is $36$.}
+\label{tab:main}
+\end{table}
+
+\begin{corollary}
+$R_{\mathbb{F}_3}(T_6)\in\{12,13\}$.
+\end{corollary}
+
+\begin{corollary}
+$R_{\mathbb{F}_3}(\mathbb{F}_3[x]/(x^9-1))\le 23$ and $R_{\mathbb{F}_3}(\mathbb{F}_3[x]/(x^9+1))\le 23$.
+\end{corollary}
+
+\begin{proof}
+Over $\mathbb{F}_3$, $x^9\mp1=(x\mp1)^9$, so the substitution $x=y\pm1$ is an isomorphism of algebras onto $\mathbb{F}_3[y]/(y^9)$, and an isomorphism of algebras preserves the bilinear rank. Explicit algorithms obtained in this way are in \texttt{data/C9\_x9minus1\_F3\_rank23.json} and \texttt{data/C9\_x9plus1\_F3\_rank23.json} and are checked in the same way.
+\end{proof}
+
+\section{Earlier bounds}
+The column ``listed in \cite{Wang}'' gives the upper bounds over $\mathbb{F}_3$ in Table~6 of Wang's paper (version~11), which are attributed there to Cenk and \"Ozbudak \cite{CO11}. For $n=9$ Wang also obtains $26$ multiplications over $\mathbb{Z}$ by flip-graph search over $\mathbb{F}_2$ and lifting. The lower bounds in the last column are from the same table.
+
+Those listed values are not always the best that follows from the literature over $\mathbb{F}_3$. Writing $a=a_0+x^ma_1$ and $b=b_0+x^mb_1$ gives
+\[
+R(T_n)\ \le\ P_m+2R(T_{n-m})+R(T_{n-2m})\qquad(R(T_k)=0\text{ for }k\le0),
+\]
+and inserting the published values $P_1,\dots,P_5=1,3,6,9,12$ and $P_6\le15$ \cite[Table~2]{BDEZ}, $P_7,\dots,P_{11}\le19,23,27,31,35$ \cite[Table~2]{CO08} and $R(T_1),\dots,R(T_5)=1,3,5,8,10$ \cite[Table~4]{BDEZ} gives the column ``best split bound''. The program \texttt{verify/split\_bounds.py} reproduces it. We compare with these stronger values. We did not find these split bounds stated anywhere, and we cannot exclude that a better construction over $\mathbb{F}_3$ exists in a source we did not find.
+
+\section{Method and verification}\label{sec:verify}
+The algorithms were found by a flip-graph random walk \cite{KM} on bilinear algorithms for the multiplication tensor of $T_n$ over $\mathbb{F}_3$. Flip graphs have been used for polynomial products before: Chen and Kauers \cite{CK} treat the full product over $\mathbb{Z}_2$, and Wang \cite{Wang} obtains the scheme for $\mathbb{Z}[x]/(x^9)$ mentioned above from a search over $\mathbb{F}_2$. Here the search runs over $\mathbb{F}_3$. It gives no lower bounds.
+
+Two programs, written separately and using only the Python standard library, check every algorithm. \texttt{verify/verify\_a.py} rebuilds the multiplication tensor of $\mathbb{F}_3[x]/(f)$ and compares all $n^3$ entries. \texttt{verify/verify\_b.py} runs each algorithm on all pairs of monomials and on $200$ random pairs of inputs and compares the output with schoolbook multiplication followed by reduction. Both include controls that must fail. Run \texttt{sh verify/run\_all.sh}.
+
+\begin{remark}
+An algorithm with $14$ multiplications for $\mathbb{F}_3[x]/(x^6+1)$, found by the same method, is in \cite{P18}.
+\end{remark}
+
+\section*{Acknowledgements}
+The search and verification code were written with substantial help from AI assistants. The author directed the work, checked the arguments, and takes full responsibility for the paper.
+
+\begin{thebibliography}{9}
+\bibitem{BDEZ} R.~Barbulescu, J.~Detrey, N.~Estibals, P.~Zimmermann, \emph{Finding optimal formulae for bilinear maps}, in: Arithmetic of Finite Fields (WAIFI 2012), LNCS 7369, Springer, 2012, 168--186.
+\bibitem{CO08} M.~Cenk, F.~\"Ozbudak, \emph{Efficient multiplication in $\mathbb{F}_{3^{\ell m}}$, $m\ge1$ and $5\le\ell\le18$}, in: AFRICACRYPT 2008, LNCS 5023, Springer, 2008, 406--414.
+\bibitem{CO11} M.~Cenk, F.~\"Ozbudak, \emph{Multiplication of polynomials modulo $x^n$}, Theoret. Comput. Sci. \textbf{412} (2011), no.~29, 3451--3462.
+\bibitem{CK} S.~Chen, M.~Kauers, \emph{Flip graphs for polynomial multiplication}, arXiv:2502.06264 (2025).
+\bibitem{KM} M.~Kauers, J.~Moosbauer, \emph{Flip graphs for matrix multiplication}, in: ISSAC 2023, ACM, 2023, 381--388; arXiv:2212.01175.
+\bibitem{P18} A.~R.~Pullagurla, \emph{Exact bilinear complexity of $\mathbb{Z}[\zeta_{12}]$, $\mathbb{F}_2[x]/(x^6-1)$ and $(\mathbb{Z}/4\mathbb{Z})[x]/(x^6\pm1)$}, Zenodo (2026), \url{https://doi.org/10.5281/zenodo.24561113}.
+\bibitem{Wang} C.~Wang, \emph{Automated lower bounds for bilinear complexity over finite fields}, arXiv:2603.07280 (2026).
+\end{thebibliography}
+
+\end{document}

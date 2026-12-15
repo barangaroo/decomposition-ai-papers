@@ -1,0 +1,184 @@
+# reproduce.sh run from a fresh unpacking of the archive, 2026-12-04T01:08Z
+# Apple M5 Max, Apple clang version 21.0.0 (clang-2100.4.1.1)
+=== [1/4] Building & running pure-integer C99 certifiers (NO -lm) ===
+=== ZERO-FLOAT C99 CERTIFIER: certify_thin (P8_cross thin-slab kill) ===
+h0 = 4/1000 | s_min(h0) >= 331550/1e6 | leaves = 21624 (case2 = 220)
+Exact u128 volume conservation: PASS (sum == Q^3)
+C_thin(h0) <= 15312 / 1e4  (real <= 1.5312)
+C_thin(h0) * h0 <= 6125 / 1e6
+c_slab(s_min)   >= 10504 / 1e6
+VERDICT: PASS (ALL h in (0, 4/1000] strictly certified: C_thin(h0)*h0 < c_slab(s_min)!)
+[certify_sep2] progress: 1008 / 5774 leaves
+[certify_sep2] progress: 2000 / 5774 leaves
+[certify_sep2] progress: 3008 / 5774 leaves
+[certify_sep2] progress: 4000 / 5774 leaves
+[certify_sep2] progress: 5008 / 5774 leaves
+=== ZERO-FLOAT C99 CERTIFIER: certify_sep2 (2-pass: Level-6 + Level-7 bridge) ===
+Scale Q = 2^30 | 4-lambda + barycentric antipode | Exact u128 volume conservation
+
+--- Pass 1 [265/1000,335/1000] U [344/1000,375/1000] (level-6 S^3: 5774 leaves | 3-level S^2 8->32->64 | Exact 8-arc S^1) ---
+Band [s0, s1]           | Cap(1e-6) | U_2ct(1e-6) | Vlb4(1e-6) | c_slab(1e-6) | W_*(1e-4) | leaves | status
+-------------------------------------------------------------------------------------------------------------
+[265/1000,275/1000]     |       302 |         302 |          0 |         4906 |       615 |    102 | REGIME_B_CERT
+[275/1000,285/1000]     |       813 |         803 |          0 |         6399 |      1254 |    215 | REGIME_B_CERT
+[285/1000,295/1000]     |      1721 |        1665 |          0 |         7561 |      2201 |    404 | REGIME_B_CERT
+[295/1000,305/1000]     |      3154 |        2973 |          0 |         8493 |      3501 |    667 | REGIME_B_CERT
+[305/1000,315/1000]     |      5263 |        4796 |          0 |         9241 |      5190 |   1017 | REGIME_B_CERT
+[315/1000,322/1000]     |      7235 |        6218 |          0 |         9831 |      6325 |   1331 | REGIME_B_CERT
+[322/1000,328/1000]     |      9321 |        7633 |          0 |        10160 |      7513 |   1642 | REGIME_B_CERT
+[328/1000,332/1000]     |     10954 |        8508 |          0 |        10390 |      8189 |   1879 | REGIME_B_CERT
+[332/1000,1/3]          |     11553 |        8559 |          0 |        10518 |      8138 |   1970 | REGIME_B_CERT
+[1/3,3334/10000]        |     11583 |        8415 |          0 |        10556 |      7972 |   1974 | REGIME_B_CERT
+[3334/10000,335/1000]   |     12337 |        9050 |        914 |        10566 |      8564 |   2079 | REGIME_B_CERT
+[344/1000,345/1000]     |     17985 |       11010 |      11202 |        12052 |      9135 |   2828 | REGIME_C_PASS
+[345/1000,346/1000]     |     18634 |       11293 |      11673 |        12173 |      9277 |   2909 | REGIME_C_PASS
+[346/1000,347/1000]     |     19300 |       11576 |      12118 |        12291 |      9418 |   2998 | REGIME_C_PASS
+[347/1000,348/1000]     |     19985 |       11861 |      12541 |        12406 |      9560 |   3085 | REGIME_C_PASS
+[348/1000,350/1000]     |     21392 |       12672 |      12846 |        12518 |     10123 |   3252 | REGIME_C_PASS
+[350/1000,352/1000]     |     22873 |       13245 |      13587 |        12732 |     10402 |   3437 | REGIME_C_PASS
+[352/1000,354/1000]     |     24411 |       13808 |      14264 |        12935 |     10675 |   3613 | REGIME_C_PASS
+[354/1000,356/1000]     |     26004 |       14360 |      14885 |        13126 |     10940 |   3806 | REGIME_C_PASS
+[356/1000,358/1000]     |     27658 |       14904 |      15455 |        13305 |     11202 |   4001 | REGIME_C_PASS
+[358/1000,360/1000]     |     29376 |       15443 |      15980 |        13473 |     11462 |   4191 | REGIME_C_PASS
+[360/1000,362/1000]     |     31147 |       15972 |      16462 |        13630 |     11718 |   4395 | REGIME_C_PASS
+[362/1000,364/1000]     |     32986 |       16498 |      16905 |        13776 |     11975 |   4592 | REGIME_C_PASS
+[364/1000,366/1000]     |     34877 |       17015 |      17310 |        13911 |     12231 |   4801 | REGIME_C_PASS
+[366/1000,367/1000]     |     35841 |       17117 |      17828 |        14035 |     12196 |   4902 | REGIME_C_PASS
+[367/1000,368/1000]     |     36828 |       17351 |      18003 |        14093 |     12311 |   5000 | REGIME_C_PASS
+[368/1000,369/1000]     |     37828 |       17570 |      18169 |        14149 |     12418 |   5120 | REGIME_C_PASS
+[369/1000,370/1000]     |     38839 |       17710 |      18326 |        14201 |     12471 |   5220 | REGIME_C_PASS
+[370/1000,371/1000]     |     39865 |       17765 |      18475 |        14251 |     12465 |   5336 | REGIME_C_PASS
+[371/1000,372/1000]     |     40903 |       17744 |      18616 |        14299 |     12409 |   5441 | REGIME_C_PASS
+[372/1000,373/1000]     |     41961 |       17659 |      18748 |        14344 |     12311 |   5549 | REGIME_C_PASS
+[373/1000,375/1000]   [certify_sep2] progress: 2000 / 19658 leaves
+[certify_sep2] progress: 4000 / 19658 leaves
+[certify_sep2] progress: 6000 / 19658 leaves
+[certify_sep2] progress: 8000 / 19658 leaves
+[certify_sep2] progress: 10000 / 19658 leaves
+[certify_sep2] progress: 12000 / 19658 leaves
+[certify_sep2] progress: 14000 / 19658 leaves
+[certify_sep2] progress: 16000 / 19658 leaves
+[certify_sep2] progress: 18000 / 19658 leaves
+  |     44108 |       18125 |      18707 |        14386 |     12599 |   5774 | REGIME_C_PASS
+Exact u128 volume conservation (Pass 1 [265/1000,335/1000] U [344/1000,375/1000]): PASS on ALL 32 bands (sum == Q^3)
+
+--- Pass 2 [335/1000,344/1000] Level-7 bridge (level-7 S^3: 19658 leaves | 3-level S^2 8->32->64 | Exact 8-arc S^1) ---
+Band [s0, s1]           | Cap(1e-6) | U_2ct(1e-6) | Vlb4(1e-6) | c_slab(1e-6) | W_*(1e-4) | leaves | status
+-------------------------------------------------------------------------------------------------------------
+[335/1000,337/1000]     |     13033 |        8590 |       4533 |        10816 |      7941 |  15740 | REGIME_B_CERT
+[337/1000,338/1000]     |     13548 |        8689 |       6727 |        11114 |      7818 |  16248 | REGIME_B_CERT
+[338/1000,339/1000]     |     14078 |        8940 |       7565 |        11258 |      7941 |  16784 | REGIME_B_CERT
+[3390/10000,3395/10000] |     14350 |        8751 |       8337 |        11399 |      7677 |  17051 | REGIME_B_CERT
+[3395/10000,3400/10000] |     14625 |        8876 |       8683 |        11468 |      7739 |  17346 | REGIME_B_CERT
+[3400/10000,3405/10000] |     14904 |        9000 |       9013 |        11536 |      7802 |  17618 | REGIME_C_PASS
+[3405/10000,3410/10000] |     15187 |        9125 |       9329 |        11603 |      7864 |  17895 | REGIME_C_PASS
+[3410/10000,3415/10000] |     15474 |        9251 |       9632 |        11670 |      7927 |  18183 | REGIME_C_PASS
+[3415/10000,3420/10000] |     15765 |        9377 |       9924 |        11736 |      7990 |  18467 | REGIME_C_PASS
+[3420/10000,3430/10000] |     16359 |        9723 |      10169 |        11800 |      8239 |  19041 | REGIME_C_PASS
+[3430/10000,3440/10000] |     16968 |        9980 |      10702 |        11928 |      8367 |  19658 | REGIME_C_PASS
+Exact u128 volume conservation (Pass 2 [335/1000,344/1000] Level-7 bridge): PASS on ALL 11 bands (sum == Q^3)
+
+Exact contiguous coverage [265/1000, 375/1000] (43 bands): Regime B [265/1000, 340/1000] + Regime C [340/1000, 375/1000]
+Exact Regime C verdict ([340/1000, 375/1000]): ALL 27 BANDS CERTIFIED (U_2ct < V_lb^(4))
+[certify_slab] done [285/1000,295/1000]: PASS (checked=1, max_ratio=3744/1e4)
+[certify_slab] done [295/1000,305/1000]: PASS (checked=6, max_ratio=8724/1e4)
+[certify_slab] done [305/1000,315/1000]: PASS (checked=21, max_ratio=9494/1e4)
+[certify_slab] done [315/1000,322/1000]: PASS (checked=31, max_ratio=9750/1e4)
+[certify_slab] done [322/1000,328/1000]: PASS (checked=48, max_ratio=9939/1e4)
+[certify_slab] done [328/1000,332/1000]: PASS (checked=99, max_ratio=10000/1e4)
+[certify_slab] done [332/1000,1/3]: PASS (checked=107, max_ratio=9993/1e4)
+[certify_slab] done [1/3,3334/10000]: PASS (checked=107, max_ratio=9919/1e4)
+[certify_slab] done [3334/10000,335/1000]: PASS (checked=134, max_ratio=9985/1e4)
+[certify_slab] done [335/1000,337/1000]: PASS (checked=133, max_ratio=9993/1e4)
+[certify_slab] done [337/1000,338/1000]: PASS (checked=119, max_ratio=9992/1e4)
+[certify_slab] done [3390/10000,3395/10000]: PASS (checked=98, max_ratio=9999/1e4)
+[certify_slab] done [338/1000,339/1000]: PASS (checked=150, max_ratio=10000/1e4)
+[certify_slab] done [3395/10000,3400/10000]: PASS (checked=98, max_ratio=10000/1e4)
+=== ZERO-FLOAT C99 CERTIFIER: certify_slab (Cylindrical S^2 + Exact 8-arc S^1) ===
+Band [s0, s1]       | W_*(1e-4) | checked | pruned | max_ratio(1e-4) | status
+--------------------------------------------------------------------------------
+[265/1000,275/1000] |       616 |       0 |      0 |               0 | PASS
+[275/1000,285/1000] |      1255 |       0 |      0 |               0 | PASS
+[285/1000,295/1000] |      2202 |       1 |      0 |            3744 | PASS
+[295/1000,305/1000] |      3502 |       6 |      1 |            8724 | PASS
+[305/1000,315/1000] |      5191 |      21 |      4 |            9494 | PASS
+[315/1000,322/1000] |      6326 |      31 |      6 |            9750 | PASS
+[322/1000,328/1000] |      7514 |      48 |      9 |            9939 | PASS
+[328/1000,332/1000] |      8190 |      99 |     16 |           10000 | PASS
+[332/1000,1/3]      |      8139 |     107 |     16 |            9993 | PASS
+[1/3,3334/10000]    |      7973 |     107 |     16 |            9919 | PASS
+[3334/10000,335/1000] |      8565 |     134 |     23 |            9985 | PASS
+[335/1000,337/1000] |      7942 |     133 |     20 |            9993 | PASS
+[337/1000,338/1000] |      7819 |     119 |     20 |            9992 | PASS
+[338/1000,339/1000] |      7942 |     150 |     25 |           10000 | PASS
+[3390/10000,3395/10000] |      7678 |      98 |     19 |            9999 | PASS
+[3395/10000,3400/10000] |      7740 |      98 |     23 |           10000 | PASS
+
+Exact u128 2D-area & S^3-volume conservation: PASS on ALL 16 bands
+Exact Regime B slab verdict ([265/1000, 340/1000]): ALL BANDS CERTIFIED
+
+=== [2/4] Running zero-float/zero-libm symbol audit & 4 mutation tests ===
+=== 1. Zero-float / Zero-libm Source & Binary Symbol Audit ===
+  AUDIT OK: certify_thin.c + certify_thin (0 float/double/math.h tokens, 0 FP/libm symbols)
+  AUDIT OK: certify_slab.c + certify_slab (0 float/double/math.h tokens, 0 FP/libm symbols)
+  AUDIT OK: certify_sep2.c + certify_sep2 (0 float/double/math.h tokens, 0 FP/libm symbols)
+
+=== 2. Mutation Test A: certify_thin.c (corrupted h0 = 20/1000 must FAIL) ===
+  MUTATION A OK: corrupted h0=20/1000 correctly rejected (non-zero exit)
+
+=== 3. Mutation Test B: certify_thin.c (corrupted PI_LO must abort startup check) ===
+  MUTATION B OK: corrupted PI_LO correctly aborted in verify_constants()
+
+=== 4. Mutation Test C: certify_slab.c (corrupted c_slab budget / 100 must FAIL) ===
+  MUTATION C OK: corrupted c_slab budget (/100) correctly rejected (non-zero exit)
+
+=== 5. Mutation Test D: certify_sep2.c (corrupted Vlb4 budget on [373/1000, 375/1000] must FAIL) ===
+  MUTATION D OK: halved Vlb4 budget correctly rejected (non-zero exit)
+
+ALL ZERO-FLOAT AUDITS AND 4/4 MUTATION TESTS PASSED!
+
+=== [3/4] Building & checking Lean 4 (v4.33.1) formalization ===
+Current branch: HEAD
+Using cache from origin: (some leanprover-community/mathlib4)
+No files to download
+Already decompressed 8690 file(s)
+⚠ [2782/2790] Built ConstantWidth4dX4Challenge (11s)
+warning: ConstantWidth4dX4Challenge.lean:39:8: declaration uses `sorry`
+warning: ConstantWidth4dX4Challenge.lean:53:8: declaration uses `sorry`
+warning: ConstantWidth4dX4Challenge.lean:78:8: declaration uses `sorry`
+warning: ConstantWidth4dX4Challenge.lean:89:8: declaration uses `sorry`
+warning: ConstantWidth4dX4Challenge.lean:112:8: declaration uses `sorry`
+warning: ConstantWidth4dX4Challenge.lean:131:8: declaration uses `sorry`
+warning: ConstantWidth4dX4Challenge.lean:144:8: declaration uses `sorry`
+warning: ConstantWidth4dX4Challenge.lean:164:8: declaration uses `sorry`
+warning: ConstantWidth4dX4Challenge.lean:188:8: declaration uses `sorry`
+warning: ConstantWidth4dX4Challenge.lean:206:8: declaration uses `sorry`
+warning: ConstantWidth4dX4Challenge.lean:225:8: declaration uses `sorry`
+✔ [2784/2790] Built Solution.Stage1 (13s)
+✔ [2785/2790] Built Solution.Analytic (11s)
+✔ [2786/2790] Built Solution.TwoContactVec (7.1s)
+✔ [2787/2790] Built Solution.SO4Haar (11s)
+✔ [2788/2790] Built Solution (1.9s)
+✔ [2789/2790] Built ConstantWidth4dX4Solution (2.5s)
+Build completed successfully (2790 jobs).
+CLEAN: 7 files, 3310 total lines, 3000 non-comment lines.
+
+=== [4/4] Verifying exact kernel Expr equality & #print axioms ===
+'constant_width_4d_lower_bound_xray' depends on axioms: [propext, Classical.choice, Quot.sound]
+'constant_width_4d_stage1_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'constant_width_4d_so4_haar_exists_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'constant_width_4d_zero_volume_trace_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'constant_width_4d_jung_spectral_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'constant_width_4d_small_cap_kill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'constant_width_4d_conic_slab_kill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'constant_width_4d_two_contact_predicate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'constant_width_4d_contact_predicate_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'constant_width_4d_contact_convex_combination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'constant_width_4d_flyspeck_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXACT KERNEL EXPR MATCH: all 11 Challenge == Solution declarations verified.
+
+ALL CHECKS COMPLETED WITH EXIT CODE 0.
+real 1758.85
+user 6116.04
+sys 49.84
+EXIT=0

@@ -1,0 +1,164 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\usepackage{xcolor}\definecolor{darkblue}{rgb}{0.1,0.2,0.5}
+\hypersetup{colorlinks=true,linkcolor=darkblue,citecolor=darkblue,urlcolor=darkblue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}{Question}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\pos}{pos}
+\DeclareMathOperator{\fcone}{fcone}
+\DeclareMathOperator{\intr}{int}
+\DeclareMathOperator{\vol}{vol}
+\title{Minimal covering polytopes in $\mathbb{R}^3$ with six facets are parallelepipeds,\\ and other special cases of a conjecture of Lian and Xue}
+\author{Aditya Reddy Pullagurla\\ \small Independent Researcher}
+\date{2 December 2026}
+\sloppy\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A convex body $K\subset\mathbb{R}^d$ is a minimal covering body for a full-rank lattice $\Lambda$ if $K+\Lambda=\mathbb{R}^d$ and no proper compact convex subset of $K$ has this property. Codenotti, Freyer and Krivoku\'ca showed that such a body is a polytope with at least $2d$ facets and noted that the cube attains the bound. We show that for $d=3$ equality holds exactly for the parallelepipeds that tile $\mathbb{R}^3$ by $\Lambda$. The proof is a short corollary of their proof of the bound; we write it out in full and check its finite steps by an exact computation. We also show that every minimal covering parallelotope in $\mathbb{R}^n$ tiles. In both cases the boundary-vertex conjecture of Lian and Xue holds. We record nine Lean~4 statements (no \texttt{sorry}) giving elementary special cases of that conjecture's conclusion; none of them uses minimality. The hard case of the conjecture is untouched.
+\end{abstract}
+
+\section{Setting and statements}
+Let $\Lambda\subset\mathbb{R}^d$ be a full-rank lattice. A \emph{convex body} is a compact convex set with nonempty interior. $K$ is \emph{covering} if $K+\Lambda=\mathbb{R}^d$, and a \emph{minimal covering body} if moreover no compact convex $K'\subsetneq K$ is covering. Codenotti, Freyer and Krivoku\'ca (CFK)~\cite{cfk} prove that a minimal covering body is a polytope (Cor.~2.5) with at least $2d$ facets (Thm.~2.7); for sharpness they note that the cube attains $2d$.
+
+Lian and Xue~\cite{lx} (Conjecture~3.3 in v1, Conjecture~3.4 in v3) conjecture the following \emph{boundary-vertex property}: if $K$ is a minimal covering body for $\Lambda$, $Q$ is a $d$-dimensional polytope with vertices in $\Lambda$, and $t+Q\subseteq K$, then every vertex of $t+Q$ lies on $\partial K$. They prove a case of it themselves (the common-vertex case) and show that the Reeve-type bodies of their Theorems~1.2 and~1.3 are minimal covering bodies.
+
+All statements below are invariant under an affine change of coordinates applied to $K$ and $\Lambda$ together, and we use this freely.
+
+\begin{theorem}\label{thm:six}
+Let $P\subset\mathbb{R}^3$ be a minimal covering polytope for a full-rank lattice $\Lambda$. If $P$ has exactly $6$ facets, then $P$ is a parallelepiped that tiles $\mathbb{R}^3$ by $\Lambda$ (so $\vol P=\det\Lambda$), and $P$ has the boundary-vertex property. Conversely every parallelepiped that tiles $\mathbb{R}^3$ by $\Lambda$ is a minimal covering body. Hence, for $d=3$, equality in the bound $|F(P)|\ge 2d$ of~\cite[Thm.~2.7]{cfk} holds exactly for the parallelepipeds that tile by $\Lambda$.
+\end{theorem}
+
+\begin{theorem}\label{thm:para}
+Let $n\ge1$. Every parallelotope that is a minimal covering body for a full-rank lattice $\Lambda\subset\mathbb{R}^n$ tiles $\mathbb{R}^n$ by $\Lambda$, and has the boundary-vertex property.
+\end{theorem}
+
+Theorem~\ref{thm:para} is a short argument and may well be folklore; Theorem~\ref{thm:six} is a short corollary of the argument CFK give for Thm.~2.7. We state both as what they are: an equality case that, as far as our search found (Section~\ref{sec:prior}), had not been written down.
+
+\section{Tools from CFK}
+For a polytope $P=\{x:\langle a_i,x\rangle\le b_i,\ i=1,\dots,m\}$ with $m$ facets and distinct unit outer normals $a_i$, and $y\in P$, let $I(y)=\{i:\langle a_i,y\rangle=b_i\}$ and
+\[
+\fcone(P,y)=\{x:\langle a_i,x\rangle\le0\ \text{for } i\in I(y)\},
+\]
+the cone of feasible directions at $y$; set $\fcone(P,y)=\{0\}$ for $y\notin P$. After a linear change of coordinates, $\Lambda=\mathbb{Z}^d$, and CFK Cor.~2.5 gives, for a minimal covering polytope $P$:
+\begin{align}
+&\textstyle\bigcup_{z\in\Lambda}\fcone(P,v-z)=\mathbb{R}^d\quad\text{for every } v\in\mathbb{R}^d, \tag{2.7}\\
+&\textstyle\fcone(P,v)\not\subseteq\bigcup_{z\in\Lambda\setminus\{0\}}\fcone(P,v-z)\quad\text{for every vertex } v \text{ of } P. \tag{2.8}
+\end{align}
+
+\begin{lemma}[from the proof of CFK Thm.~2.7]\label{lem:J}
+Let $P$ be a minimal covering polytope and $v$ a vertex. There is a set $J(v)$ of facet indices, none of whose facets contains $v$, such that
+\[
+\{x:\langle a_j,x\rangle\ge0\ \text{for } j\in J(v)\}\subseteq\fcone(P,v),
+\]
+and $\{a_j:j\in J(v)\}$ spans $\mathbb{R}^d$; in particular $|J(v)|\ge d$.
+\end{lemma}
+\begin{proof}
+We repeat CFK's argument. Let $z_1,\dots,z_k$ be the nonzero $z\in\Lambda$ with $v-z\in P$ (finitely many). By (2.8) there is $w\in\fcone(P,v)$ with $w\notin\fcone(P,v-z_i)$ for all $i$; so for each $i$ some $j_i\in I(v-z_i)$ has $\langle a_{j_i},w\rangle>0$. Let $J(v)=\{j_1,\dots,j_k\}$ and $C=\{x:\langle a_j,x\rangle>0,\ j\in J(v)\}\ni w$. A nonzero point $x\in C$ lies in no $\fcone(P,v-z_i)$, nor in $\fcone(P,v-z)=\{0\}$ for the other $z\neq0$; by (2.7), $x\in\fcone(P,v)$. As $0\in\fcone(P,v)$ too, $C\subseteq\fcone(P,v)$, and since $C$ is a nonempty open polyhedral cone and $\fcone(P,v)$ is closed, $\overline C=\{x:\langle a_j,x\rangle\ge0,\ j\in J(v)\}\subseteq\fcone(P,v)$. If some $j\in J(v)$ had $j\in I(v)$, then $\langle a_j,w\rangle\le0$, a contradiction. Finally $\fcone(P,v)$ is pointed because $v$ is a vertex, so $\overline C$ contains no line, so the $a_j$ ($j\in J(v)$) span $\mathbb{R}^d$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:para}}
+Translate and apply a linear map so that $P=[0,1]^n$ (and $\Lambda$ is again a full-rank lattice). Suppose $z\in\Lambda\setminus\{0\}$ has $|z_i|<1$ for all $i$. Let $v\in\{0,1\}^n$ have $v_i=1$ if $z_i\ge0$ and $v_i=0$ if $z_i<0$. Then $v_i-z_i\in(0,1)$ when $z_i\neq0$ and $v_i-z_i=1$ when $z_i=0$, so $v-z\in P$ and every constraint active at $v-z$ (namely $x_i\le1$ for $z_i=0$) is active at $v$. Hence $I(v-z)\subseteq I(v)$ and $\fcone(P,v)\subseteq\fcone(P,v-z)$, contradicting (2.8). So $\Lambda\cap(-1,1)^n=\{0\}$.
+
+By the Lean lemma \texttt{unitCube\_disjoint\_interior\_of\_no\_short\_lattice}, the open cubes $(0,1)^n+z$, $z\in\Lambda$, are pairwise disjoint. With $P+\Lambda=\mathbb{R}^n$, $P$ tiles and $\vol P=\det\Lambda$. The Lean theorem \texttt{lianXue\_of\_disjoint\_interior\_translates} (Section~\ref{sec:lean}) gives the boundary-vertex property. \qed
+
+\section{Proof of Theorem~\ref{thm:six}}
+Let $P\subset\mathbb{R}^3$ be a minimal covering polytope with facets $1,\dots,6$ and unit outer normals $a_1,\dots,a_6$.
+
+\paragraph{Step 1 (simplicity).} At a vertex $v$, $|I(v)|\ge3$, and by Lemma~\ref{lem:J} the set $J(v)$ is disjoint from $I(v)$ with $|J(v)|\ge3$. Since $|I(v)|+|J(v)|\le6$, we get $|I(v)|=3$ and $J(v)=I(v)^c$. So $P$ is simple, and at each vertex the three active normals are linearly independent.
+
+\paragraph{Step 2 (the cone condition).} Lemma~\ref{lem:J} says $\{x:\langle -a_j,x\rangle\le0,\ j\in I(v)^c\}\subseteq\{x:\langle a_i,x\rangle\le0,\ i\in I(v)\}$. Taking polar cones (Farkas' lemma) reverses the inclusion:
+\[
+\pos\{a_i:i\in I(v)\}\subseteq\pos\{-a_j:j\in I(v)^c\}\qquad\text{for every vertex } v. \tag{$\star$}
+\]
+
+\begin{lemma}\label{lem:comp}
+If $v,w$ are vertices with $I(w)=I(v)^c$, there is a bijection $\sigma:I(v)\to I(w)$ with $a_i=-a_{\sigma(i)}$.
+\end{lemma}
+\begin{proof}
+$(\star)$ at $v$ gives $\pos(a_{I(v)})\subseteq\pos(-a_{I(w)})$; $(\star)$ at $w$, negated, gives the reverse inclusion. Both sides are simplicial cones spanned by three independent vectors (Step 1), so their extreme rays agree; the normals have unit length.
+\end{proof}
+
+\begin{lemma}\label{lem:share}
+Two facets $i,j$ of a convex body $P$ with nonempty interior that share a point $u$ cannot have $a_i=-a_j$.
+\end{lemma}
+\begin{proof}
+Otherwise for $x\in P$: $-b_j\le-\langle a_j,x\rangle=\langle a_i,x\rangle\le b_i=\langle a_i,u\rangle=-\langle a_j,u\rangle=-b_j$, so $P$ lies in a hyperplane.
+\end{proof}
+
+\paragraph{Step 3 (combinatorial types).} By Step 1 the polar of $P$ is a simplicial $3$-polytope with $6$ vertices, so the vertex--facet incidences of $P$ form a simplicial $2$-sphere on the $6$ facet labels. Euler's formula with $2E=3V$ and $F=6$ gives $V=8$, $E=12$. An exhaustive enumeration (part~A of \texttt{verify/gate\_6facet\_check.py}) finds $195$ labelled simplicial $2$-spheres on $6$ vertices, in $2$ isomorphism classes: the \emph{wedge}, with facet sizes $(3,3,4,4,5,5)$ ($180$ labellings), and the \emph{cube}, with facet sizes $(4,4,4,4,4,4)$ ($15$ labellings).
+
+\paragraph{Step 4 (the wedge is impossible).} Label the wedge so that its vertices are the triples
+\[
+\{1,3,5\},\{1,3,6\},\{1,5,6\},\{2,4,5\},\{2,4,6\},\{2,5,6\},\{3,4,5\},\{3,4,6\}.
+\]
+The vertices $\{1,3,6\}$ and $\{2,4,5\}$ are complementary, so by Lemma~\ref{lem:comp} $a_6=-a_j$ for some $j\in\{2,4,5\}$. But facet $6$ shares the vertex $\{2,4,6\}$ with facets $2$ and $4$, and $\{2,5,6\}$ with facet $5$, contradicting Lemma~\ref{lem:share}. Part~B of the check script applies this elimination (a complementary pair forces an antiparallel facet matching; no matched pair may share a vertex) to every one of the $180$ wedge labellings and eliminates all of them.
+
+\paragraph{Step 5 (the cube is a parallelepiped).} Label the cube so that the opposite (disjoint) facet pairs are $\{1,4\},\{2,5\},\{3,6\}$; its vertices are $\{i,j,k\}$ with $i\in\{1,4\}$, $j\in\{2,5\}$, $k\in\{3,6\}$. The vertices $\{1,2,3\}$ and $\{4,5,6\}$ are complementary, so Lemma~\ref{lem:comp} gives $\sigma:\{1,2,3\}\to\{4,5,6\}$ with $a_i=-a_{\sigma(i)}$. Facet $1$ shares the vertex $\{1,5,3\}$ with $5$ and $\{1,2,6\}$ with $6$, so $\sigma(1)=4$ by Lemma~\ref{lem:share}; likewise $\sigma(2)=5$, $\sigma(3)=6$. So $P$ is the intersection of three slabs whose normals $a_1,a_2,a_3$ are linearly independent: a parallelepiped. Part~B confirms that all $15$ cube labellings are forced to three antiparallel pairs.
+
+\paragraph{Step 6.} Theorem~\ref{thm:para} with $n=3$ shows that $P$ tiles by $\Lambda$, $\vol P=\det\Lambda$, and $P$ has the boundary-vertex property.
+
+\paragraph{Converse.} Let $T$ be a convex body whose $\Lambda$-translates cover $\mathbb{R}^d$ with pairwise disjoint interiors, and $T'\subsetneq T$ compact convex. Since $T=\overline{\intr T}$, some $x\in\intr T$ is not in $T'$. If $x\in T'+z\subseteq T+z$ with $z\neq0$, then $x\in\intr T\cap(T+z)$, and the interiors of $T$ and $T+z$ meet (this is the Lean lemma \texttt{nonempty\_inter\_interior\_translate}); so $x\notin T'+\Lambda$ and $T'$ is not covering. Hence lattice tiles, in particular tiling parallelepipeds, are minimal covering bodies. \qed
+
+\begin{remark}[exact cross-check of $(\star)$]
+Part~C of the check script builds $4000$ random rational polytopes given by $6$ inequalities (parallelepipeds, perturbed cubes and truncated triangular prisms) and keeps the $3228$ that are bounded with $6$ facets. In exact arithmetic it tests $(\star)$ at every vertex: all $954$ parallelepipeds satisfy it and all $2274$ others ($1733$ of them wedges) violate it. Part~D checks the cone inclusion of Theorem~\ref{thm:para} on $2960$ random instances with $1\le n\le5$. Parts~C and~D are sanity checks of the algebra, not part of the proof.
+\end{remark}
+
+\section{Lean~4 statements}\label{sec:lean}
+File \texttt{lean/X58MinimalCovering/LianXue.lean} (Lean \texttt{v4.34.1}, Mathlib \texttt{d13f23b7}) states the conclusion of the conjecture for a fixed pair $(K,\Lambda)$ as \texttt{LianXueBoundaryProperty}; this is equivalent to the conjecture's conclusion. All nine declarations below depend only on \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}; the file has no \texttt{sorry} and no \texttt{native\_decide}. \textbf{None of them uses minimality}: they are elementary special cases about convex bodies with a tiling or width property.
+\begin{enumerate}
+\item \texttt{lianXueForBody\_iff\_rootContact\_span\_ne\_top}: for convex $K$ and an additive subgroup $\Lambda$, the boundary-vertex property holds iff for every $c\in\intr K$ the set $(K-c)\cap\Lambda$ does not span $\mathbb{R}^n$.
+\item \texttt{lianXue\_of\_disjoint\_interior\_translates}: the property holds for every convex body whose nonzero $\Lambda$-translates have interiors disjoint from $\intr K$ (any subtraction-closed $\Lambda$, $n\ge1$).
+\item \texttt{lianXue\_of\_surjective\_tile\_projection}: the same when a surjective open linear map sends $K$ onto a body with disjoint-interior translates of the image of $\Lambda$.
+\item \texttt{lianXue\_of\_lattice\_width\_le\_one}: the same for $\Lambda=\mathbb{Z}^n$ when $K$ has width at most $1$ along a nonzero integer vector.
+\item \texttt{reeve3D\_satisfies\_lianXue}, \texttt{reeve4DSym\_satisfies\_lianXue}: the bodies $\widetilde T_m$ and $\widetilde T_m^\bullet$ of~\cite[v3, Thms.~1.2,~1.3]{lx}, defined in the file to match the paper, have width $1$ along a coordinate and so have the property. Their minimality is Lian and Xue's theorem and is not used.
+\item \texttt{unitCube\_disjoint\_interior\_of\_no\_short\_lattice}: if $\Lambda\cap(-1,1)^n\subseteq\{0\}$ then the open cubes $(0,1)^n+z$ are pairwise disjoint (the core of Theorem~\ref{thm:para}).
+\item \texttt{openRay\_minimality\_certificate}: if $K=\operatorname{conv}W$ is covering and each $w\in W$ has a short open segment $w+(0,t]u$ of points of $K$ lying in no other translate $K+z$, then no proper compact convex subset of $K$ is covering.
+\item \texttt{faryTriangle\_not\_minimal}: the triangle $\operatorname{conv}\{(1,0),(0,1),(-1,-1)\}$, which contains a unimodular triangle with a vertex in its interior, is not a minimal covering body for $\mathbb{Z}^2$ (negative control).
+\end{enumerate}
+The prose steps that connect these to minimal covering bodies (the vertex condition (2.8) in Theorem~\ref{thm:para}; prisms over tiles and Cayley sums as in~\cite[Props.~2.8--2.9, Lemma~2.13, Cor.~2.14]{cfk}) are not formalized. For $d\le2$ the property follows from the fact, cited in the introduction of~\cite{cfk}, that planar minimal covering bodies are tiles; we do not prove that here.
+
+\section{Data supplement: 27 certificates}
+The archive contains $27$ exact rational certificates (\texttt{data/x58\_certificates.json}: $19$ bodies in $\mathbb{R}^3$ and $8$ in $\mathbb{R}^4$, including the Reeve-type bodies for $m=1,2,3$, parallelohedra, and non-tiling bodies obtained by our own shrinking procedure). Each gives facets, vertices and open vertex-ray data. Two verifiers with separate code check them in exact arithmetic: \texttt{verify\_x58\_py.py} (Python \texttt{Fraction}) passes $5/5$ controls, accepts $27/27$ certificates and rejects $10/10$ tampered inputs; \texttt{verify\_x58\_cpp.cpp} (C++20, own big-rational type) passes $6/6$ controls, accepts $27/27$ and rejects $10/10$. These are data accompanying the paper, not a theorem. The larger search from which they were taken was not re-run, and we make no claim about it.
+
+\section{Prior work and search}\label{sec:prior}
+We read the full \LaTeX{} sources of CFK, arXiv:2606.14442v1 (the only version, 12 June 2026), and of Lian--Xue, arXiv:2606.14584 v1 and v3. CFK prove polytopality and $|F|\ge2d$; for sharpness they note only that the cube attains the bound, with no characterization of equality and no mention of parallelepipeds. A September 2026 talk abstract by the same group (combinatorial-synergies.de) also states no equality case. Lian and Xue prove the common-vertex case of their conjecture and the minimality of the Reeve-type bodies; they do not state the tile, width-one or projection special cases, which follow at once.
+
+On 2 December 2026 we searched arXiv 2026 by web search (the arXiv API returned HTTP 403), looking at arXiv:2611.36671, 2610.39034, 2610.21572 (Grozev--Nikolov, on parallelotope coverings, not about minimality), 2607.28429 and 2609.23210, and on GitHub \texttt{google-deepmind/formal-conjectures} (no entry for this conjecture), \texttt{openai/math}, \texttt{aliromman/math}, and \texttt{MathieuDutSik/polyhedral\_common} (\texttt{src\_polynorm}, which implements the CFK Cor.~2.5 test and states no equality result). We found no statement of Theorem~\ref{thm:six} or~\ref{thm:para}.
+
+\section{Limits and open questions}
+\begin{itemize}
+\item Theorem~\ref{thm:six} is a prose proof. Each step was re-derived in a separate review, and its finite and algebraic steps are checked by the exact computation above; it is not formalized in Lean.
+\item The Lean statements do not use minimality and do not address minimal covering bodies that neither tile nor project onto a tile. The conjecture remains open there.
+\end{itemize}
+\begin{question}
+Can a minimal covering polytope in $\mathbb{R}^3$ have exactly $7$ facets?
+\end{question}
+\begin{question}
+For $d\ge4$, is every minimal covering polytope with exactly $2d$ facets a parallelotope? The counting in Step~1 still shows that such a polytope is simple, with $J(v)=I(v)^c$ at every vertex; we do not know how to continue.
+\end{question}
+
+\section{How to verify}
+From the unpacked archive (times on an Apple M5 Max, Python 3.9):
+\begin{itemize}
+\item \texttt{python3 -I verify/gate\_6facet\_check.py} \quad (parts A--D; standard library; about $25$\,s; ends with \texttt{GATE 6-FACET CHECK: PASS}).
+\item \texttt{python3 -I verify/verify\_x58\_py.py data/x58\_certificates.json} \quad (about $55$\,s; ends with \texttt{VERIFIER V1 RESULT: PASS}).
+\item \texttt{clang++ -O3 -std=c++20 verify/verify\_x58\_cpp.cpp -o v2 \&\& ./v2 data/x58\_certificates.json} \quad (about $16$\,min).
+\item Lean: with Lean \texttt{v4.34.1} and the pinned Mathlib, \texttt{lake build} in \texttt{lean/}, or \texttt{lake env lean X58MinimalCovering/LianXue.lean}, prints the nine axiom lists ($17$\,s with a built Mathlib).
+\end{itemize}
+\texttt{run\_verify.sh} runs the first two; logs of all runs are in \texttt{logs/}.
+
+\paragraph{Acknowledgement.} Programs, the Lean file and the text were produced with substantial help from AI assistants, including Claude (Anthropic); the author directed the work. The checking script \texttt{gate\_6facet\_check.py} was written without reading the other verifiers.
+
+\begin{thebibliography}{9}
+\bibitem{cfk} G.~Codenotti, A.~Freyer, K.~Krivoku\'ca, \emph{Minimal covering bodies and Brunn--Minkowski type inequalities for the covering radius}, arXiv:2606.14442v1 (2026).
+\bibitem{lx} Y.~Lian, F.~Xue, \emph{Minimal covering bodies and a Minkowski-type criterion for lattice coverings}, arXiv:2606.14584 (v1 12 June 2026; v3 13 September 2026).
+\end{thebibliography}
+\end{document}

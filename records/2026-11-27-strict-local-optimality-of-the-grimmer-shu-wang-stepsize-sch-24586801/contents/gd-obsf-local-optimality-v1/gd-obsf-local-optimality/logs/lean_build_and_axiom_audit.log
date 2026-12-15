@@ -1,0 +1,43 @@
+$ lake build   (lean4 v4.34.1, Mathlib d13f23b7, existing build cache)
+ℹ [3096/3097] Replayed ObsfN4
+info: ObsfN4.lean:13:0: 'ObsfN4.pep_rank1_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ObsfN4.lean:14:0: 'ObsfN4.quad_isOneSmoothConvex' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ObsfN4.lean:15:0: 'ObsfN4.asymHuber_isOneSmoothConvex' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ObsfN4.lean:16:0: 'ObsfN4.symHuber_rate_n4' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ObsfN4.lean:17:0: 'ObsfN4.exterior_4096_excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ObsfN4.lean:18:0: 'ObsfN4.exists_theta4_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ObsfN4.lean:19:0: 'ObsfN4.obsf_n1_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ObsfN4.lean:20:0: 'ObsfN4.obsf_n2_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ObsfN4.lean:21:0: 'ObsfN4.obsf_n3_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ObsfN4.lean:22:0: 'ObsfN4.obsf_n4_twin_upper_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ObsfN4.lean:23:0: 'ObsfN4.obsf_n4_midpoint_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ObsfN4.lean:24:0: 'ObsfN4.exists_theta5_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ObsfN4.lean:25:0: 'ObsfN4.obsf_n5_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (3097 jobs).
+[exit 0]
+
+$ lake env lean --run audit_axioms.lean
+=== X-55 (ObsfN4) Palomar Gate-1 Axiom Audit (Lean 4.34.1) ===
+  [OK] ObsfN4.pep_rank1_upper_bound -> axioms: [Classical.choice, Quot.sound, propext]
+  [OK] ObsfN4.quad_isOneSmoothConvex -> axioms: [Classical.choice, Quot.sound, propext]
+  [OK] ObsfN4.asymHuber_isOneSmoothConvex -> axioms: [Classical.choice, Quot.sound, propext]
+  [OK] ObsfN4.quad_rate_n4 -> axioms: [Classical.choice, Quot.sound, propext]
+  [OK] ObsfN4.symHuber_rate_n4 -> axioms: [Classical.choice, Quot.sound, propext]
+  [OK] ObsfN4.exterior_4096_excluded -> axioms: [Classical.choice, Quot.sound, propext]
+  [OK] ObsfN4.obsf_upper_bound_of_certBool -> axioms: [Classical.choice, Quot.sound, propext]
+  [OK] ObsfN4.cert_N1_valid -> axioms: [propext]
+  [OK] ObsfN4.cert_N2_valid -> axioms: [propext]
+  [OK] ObsfN4.cert_N3_valid -> axioms: [propext]
+  [OK] ObsfN4.cert_N4A_valid -> axioms: [propext]
+  [OK] ObsfN4.cert_N4B_valid -> axioms: [propext]
+  [OK] ObsfN4.cert_N5_valid -> axioms: [propext]
+  [OK] ObsfN4.exists_theta4_real -> axioms: [Classical.choice, Quot.sound, propext]
+  [OK] ObsfN4.exists_theta5_real -> axioms: [Classical.choice, Quot.sound, propext]
+  [OK] ObsfN4.obsf_n1_upper_bound -> axioms: [Classical.choice, Quot.sound, propext]
+  [OK] ObsfN4.obsf_n2_upper_bound -> axioms: [Classical.choice, Quot.sound, propext]
+  [OK] ObsfN4.obsf_n3_upper_bound -> axioms: [Classical.choice, Quot.sound, propext]
+  [OK] ObsfN4.obsf_n4_twin_upper_bounds -> axioms: [Classical.choice, Quot.sound, propext]
+  [OK] ObsfN4.obsf_n4_midpoint_barrier -> axioms: [Classical.choice, Quot.sound, propext]
+  [OK] ObsfN4.obsf_n5_upper_bound -> axioms: [Classical.choice, Quot.sound, propext]
+=== ALL 21 TARGET THEOREMS VERIFIED: 0 sorry, 0 native_decide, STANDARD AXIOMS ONLY ===
+[exit 0]

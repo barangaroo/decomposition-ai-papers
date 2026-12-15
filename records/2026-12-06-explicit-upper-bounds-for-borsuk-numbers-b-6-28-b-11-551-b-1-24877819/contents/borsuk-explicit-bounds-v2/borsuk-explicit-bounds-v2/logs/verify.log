@@ -1,0 +1,158 @@
+
+== b(6) <= 28: initial checker  (3.0 s)
+27 sites, 1350 original ray incidences, 1268 cone pairs, 1224234 integer ray-pair tests, strict threshold margin 268555; b(6) <= 28.
+
+== b(6) <= 28: independent facet / rank-three replay  (5.3 s)
+Facet and rank-three replay: 1350 initial ray incidences, 1268 leaves, 1224234 integer inequalities, margin 268555.
+
+== b(11), b(12), b(13): spherical coverings  (2.4 s)
+pole vertices, max squared tail: 30 22093/35280
+m, star vertices, exact minimum, half-cube bound, certified mu: 10 44 319829/320000000000 3520/90729 401/10000
+clipped star generators (includes redundant points): 10 562 PASS
+m=11, sites=1104, tolerance=3/100, ray counts=[68, 51, 48]
+m=11, k=2, sites=1104, half-cube tolerance 1/35, ordered rays [68, 51, 48], tolerance 3/100 PASS
+m=12, sites=2136, tolerance=3/100, ray counts=[76, 57, 54]
+m=12, k=2, sites=2136, half-cube tolerance 17958/639763, ordered rays [76, 57, 54], tolerance 3/100 PASS
+m=10  sites=550  rays=[44, 30]  minima=[299005, 10401]
+m=11  sites=1104  rays=[68, 51, 48]  minima=[1525076, 103, 206]
+m=12  sites=2136  rays=[76, 57, 54]  minima=[4983218, 103, 206]
+All three certificates and four strict reduction inequalities pass.
+
+== 4D quarter-turn inequalities  (0.0 s)
+Quarter-turn squared diameter <= 124877/125000 at h=251/250; second pair bounds < 249921/250000 and 499893/500000 at h=503/500.
+The Hausdorff and two-circle thresholds pass.
+
+== 14-24: illumination budgets, first computation  (1.1 s)
+density ceilings: Theta_22^2 <= 1970.883260 < 44.395^2, Theta_23^2 <= 487.248243 < 22.074^2
+mode=first
+n frame Theta budget stated
+14 s 8.8253 4065 4067
+15 s 11.005 5668 5671
+16 s 12.780025 7821 7825
+17 o 12.36 10631 10650
+18 o 21.841 14502 14513
+19 o 21.23 19509 19528
+20 o 20.37 26127 26146
+21 o 27.78 35001 35020
+22 o 44.395 46771 46789
+23 o 22.074 61457 61475
+24 o 7.91 80268 80285
+remark: n=16 with the published A_16^* density 15.311: budget 7846
+
+== 14-24: illumination budgets, independent computation  (14.5 s)
+density ceilings: Theta_22^2 <= 1970.879578 < 44.395^2, Theta_23^2 <= 487.247333 < 22.074^2
+mode=independent
+n frame Theta budget stated
+14 s 8.8253 4064 4067
+15 s 11.005 5667 5671
+16 s 12.780025 7820 7825
+17 o 12.36 10625 10650
+18 o 21.841 14496 14513
+19 o 21.23 19502 19528
+20 o 20.37 26120 26146
+21 o 27.78 34994 35020
+22 o 44.395 46764 46789
+23 o 22.074 61450 61475
+24 o 7.91 80261 80285
+remark: n=16 with the published A_16^* density 15.311: budget 7845
+
+== multifold covers, binomial sum  (0.3 s)
+n,s=2,s=3,s=10,s=100,1/p0<=
+14,4449,4756,6430,20152,70.165
+15,6161,6554,8708,26202,88.508
+16,8449,8952,11741,34139,111.457
+17,11449,12102,15708,44891,140.144
+18,15530,16362,20943,57849,175.976
+19,20815,21854,27664,74162,220.701
+20,27779,29107,36469,95324,276.487
+21,37096,38759,48089,122560,346.027
+22,49291,51409,63194,157255,432.660
+23,64644,67321,82218,200964,540.529
+24,84479,87859,106693,256449,674.768
+
+== multifold covers, finite-state chain  (12.8 s)
+n,s=2,s=3,s=10,s=100,1/p0<=
+14,4449,4756,6429,20149,70.165
+15,6161,6553,8707,26198,88.508
+16,8448,8951,11739,34136,111.457
+17,11446,12099,15700,44872,140.144
+18,15526,16359,20939,57829,175.976
+19,20811,21851,27660,74141,220.701
+20,27776,29104,36465,95303,276.487
+21,37092,38755,48084,122538,346.027
+22,49283,51400,63184,157231,432.660
+23,64637,67313,82208,200940,540.529
+24,84475,87855,106688,256427,674.768
+
+== L16,7(1/2): Gram matrix construction  (0.2 s)
+construct_check OK: Gram(cert) == L_{16,7}(1/2);  det G = (1+nc)/m^2 = 9/49
+
+== L16,7(1/2): Delaunay certificate, checker 1  (43.8 s)
+cert d16_theta_L16_7_c1_2_S16_orbit_cert.json dim 16 orbits 154
+det G = 9/49
+G positive definite (exact LDL pivots > 0)
+orbits 154 simplices 1899 derived polytope facets 4715 witnesses verified 4715 errors 0
+R_cov^2 = 28467/19208 (deepest orbits [54] )
+lambda_1^2 = 3/2 kissing = 32
+V_n = 0.23533063035889320454187935277546542154506893530855
+Theta = 12.780024248973907662776547400912910527326326399341
+gamma = 2R/lambda1 = 1.9879897611144052672437075281319996544296142406163  gamma^2 = 9489/2401
+claimed: {'theta': 12.78002424897404, 'gamma': 1.9879897611144062, 'R_cov2_float': 1.4820387338608918, 'lambda1_2_float': 1.4999999999999993, 'kissing': 32, 'num_orbits': 154, 'total_certified_facets': 4715}
+VERDICT: PASS time 43.8s
+
+== L16,7(1/2): Delaunay certificate, checker 2  (75.9 s)
+[INDEP-VERIFY] Checking d16_theta_L16_7_c1_2_S16_orbit_cert.json ...
+  => PASS | dim=16 | type=symmetry_orbit_facet_closed | Theta=12.78002424897390766 | gamma=1.987989761114405267 | R2=28467/19208 | l1_2=3/2 | kiss=32 | t=75.752s
+[
+  {
+    "cert_type": "symmetry_orbit_facet_closed",
+    "dim": 16,
+    "status": "PASS",
+    "det_G_exact": "9/49",
+    "num_orbits": 154,
+    "reachable_orbits": 154,
+    "total_triangulation_simplices": 1899,
+    "total_facets_verified": 4715,
+    "distinct_automorphisms_verified": 1583,
+    "R_cov2_exact": "28467/19208",
+    "R_cov2_float": 1.4820387338608914,
+    "lambda1_2_exact": "3/2",
+    "lambda1_2_float": 1.5,
+    "kissing": 32,
+    "theta_float": 12.780024248973907,
+    "theta_str": "12.78002424897390766",
+    "gamma2_exact": "9489/2401",
+    "gamma_float": 1.9879897611144053,
+    "gamma_str": "1.987989761114405267",
+    "elapsed_sec": 75.752,
+    "cert_file": "d16_theta_L16_7_c1_2_S16_orbit_cert.json",
+    "cert_path": "<unzip-dir>/borsuk-explicit-bounds-v2/certificates/lattice16/d16_theta_L16_7_c1_2_S16_orbit_cert.json",
+    "claimed_mismatches": []
+  }
+]
+
+== L16,7(1/2): referee checker  (116.2 s)
+Gram matrix matches |x|^2 + (1/2)(sum x)^2 on basis e1..e15,(1/7)1: OK
+det G = 9/49
+circumspheres OK; max r^2 = 28467/19208 1.4820387338608914  orbits with max: [54] t=5.4s
+(B) simplex closure OK: 1899 simplices, 11564 internal facet-sides, 20719 boundary simplex facets, t=35.7s
+(C) every boundary simplex facet has a partner polytope on the far side: 20719 checked, t=115.4s
+UPPER BOUND: R_cov^2 <= 28467/19208
+  emptiness orbit 0 ok t=115.4s
+  emptiness orbit 30 ok t=115.5s
+  emptiness orbit 60 ok t=115.6s
+  emptiness orbit 90 ok t=115.7s
+  emptiness orbit 120 ok t=115.8s
+  emptiness orbit 150 ok t=115.8s
+Delaunay emptiness: 0 orbits failed
+LOWER BOUND (deep hole sphere empty): True
+lambda1^2 = 3/2  kissing = 32
+R_cov^2 = 28467/19208  Theta_16 = 12.7800242489739076627765474009129105273263263993401792654000
+
+== Theta(L16,7(1/2)) <= 12.780025 (exact, pi < 3.14159265358979324): OK
+
+ALL CHECKS PASSED  (275 s)
+real 275.53
+user 195.79
+sys 0.53
+EXIT 0

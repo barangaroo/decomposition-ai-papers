@@ -1,0 +1,59 @@
+# date: 2026-12-04T01:31:35Z
+# host: Apple M5 Max, 18 cores; Apple clang version 21.0.0 (clang-2100.4.1.1); Python 3.9.6
+# run in a fresh folder <fresh>/hkz-d5-exact-orthogonality-defect unzipped from the package
+# command: lake env lean --run scripts/AuditAxioms.lean HKZ5
+=== HKZ5 Axiom & Trust-Base Audit (Lean 4.34.1) ===
+Loaded modules: [HKZ5]
+
+--- 1. Zero-Axiom Kernel Decide Certificates & Tamper Rejections ---
+  HKZ5.champion_checkHKZ_kernel -> axioms: []
+  HKZ5.tamper_r5_minus_1e12_rejected -> axioms: []
+  HKZ5.tamper_mu54_minus_1e12_rejected -> axioms: []
+  HKZ5.tamper_mu43_half_rejected -> axioms: []
+  HKZ5.tamper_size_reduced_rejected -> axioms: []
+
+--- 2. Headline Theorems (Standard Axioms Only) ---
+  HKZ5.checkHKZ_sound -> axioms: [Quot.sound, propext]
+  HKZ5.champion_static_box_bound -> axioms: [Classical.choice, Quot.sound, propext]
+  HKZ5.champion_projected_svp_int -> axioms: [Quot.sound, propext]
+  HKZ5.witnessBasis_linearIndependent -> axioms: [Classical.choice, Quot.sound, propext]
+  HKZ5.witnessBasis_gramSchmidt -> axioms: [Classical.choice, Quot.sound, propext]
+  HKZ5.witnessBasis_projOrtho_ofLp -> axioms: [Classical.choice, Quot.sound, propext]
+  HKZ5.witnessBasis_isHKZReduced -> axioms: [Classical.choice, Quot.sound, propext]
+  HKZ5.witnessBasis_projectedSVP_tail -> axioms: [Classical.choice, Quot.sound, propext]
+  HKZ5.det_gramMatrix_eq_prod_gramSchmidt -> axioms: [Classical.choice, Quot.sound, propext]
+  HKZ5.covolume_sq_eq_prod_gramSchmidt -> axioms: [Classical.choice, Quot.sound, propext]
+  HKZ5.champion_norm_sq_0 -> axioms: [Classical.choice, Quot.sound, propext]
+  HKZ5.champion_norm_sq_1 -> axioms: [Classical.choice, Quot.sound, propext]
+  HKZ5.champion_norm_sq_2 -> axioms: [Classical.choice, Quot.sound, propext]
+  HKZ5.champion_norm_sq_3 -> axioms: [Classical.choice, Quot.sound, propext]
+  HKZ5.champion_norm_sq_4 -> axioms: [Classical.choice, Quot.sound, propext]
+  HKZ5.champion_prod_norm_sq -> axioms: [Classical.choice, Quot.sound, propext]
+  HKZ5.champion_prod_gso_norm_sq -> axioms: [Classical.choice, Quot.sound, propext]
+  HKZ5.champion_det_gram -> axioms: [Classical.choice, Quot.sound, propext]
+  HKZ5.champion_det_basis_sq -> axioms: [Classical.choice, Quot.sound, propext]
+  HKZ5.champion_covolume_sq -> axioms: [Classical.choice, Quot.sound, propext]
+  HKZ5.champion_isHKZReduced -> axioms: [Classical.choice, Quot.sound, propext]
+  HKZ5.champion_linearIndependent -> axioms: [Classical.choice, Quot.sound, propext]
+  HKZ5.champion_sizeReduced -> axioms: [Classical.choice, Quot.sound, propext]
+  HKZ5.champion_projectedSVP -> axioms: [Classical.choice, Quot.sound, propext]
+  HKZ5.champion_projectedSVP_tail -> axioms: [Classical.choice, Quot.sound, propext]
+  HKZ5.champion_sqOrthogonalityDefect -> axioms: [Classical.choice, Quot.sound, propext]
+  HKZ5.champion_sqOrthogonalityDefect_via_gram -> axioms: [Classical.choice, Quot.sound, propext]
+  HKZ5.champion_sqOrthogonalityDefect_via_covolume -> axioms: [Classical.choice, Quot.sound, propext]
+  HKZ5.champion_beats_D5_star -> axioms: [Classical.choice, Quot.sound, propext]
+  HKZ5.champion_beats_gamma5_pow5 -> axioms: [Classical.choice, Quot.sound, propext]
+  HKZ5.exists_hkz_reduced_fin5_defect_eq -> axioms: [Classical.choice, Quot.sound, propext]
+  HKZ5.exists_hkz_basis_5d_literal -> axioms: [Classical.choice, Quot.sound, propext]
+
+--- 3. Exhaustive Namespace Scan (`HKZ5.*`) ---
+  Scanned 369 constants in namespace `HKZ5.*` (38032 transitive constants).
+  Union of all axioms across `HKZ5.*`: [Classical.choice, Quot.sound, propext]
+  Non-standard axioms: []
+  Forbidden transitive constants (sorryAx/ofReduceBool/trustCompiler/native_decide): []
+
+AUDIT RESULT: PASS (0 sorryAx, 0 native_decide, 0 ofReduceBool, 0 trustCompiler, standard axioms only)
+real 31.55
+user 24.34
+sys 2.50
+exit code: 0

@@ -1,0 +1,772 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype,xurl}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newcommand{\code}[1]{\nolinkurl{#1}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\supp}{supp}
+
+\title{Exact Rectangular Matrix Multiplication Exponents and Rigidity\\
+Over Every Commutative Ring:\\[4pt]
+\large An Exposition of the Strong Minimum Principle on Spectral Tripods,\\
+Nonscalar Gate Formalization, and Algorithmic Consequences}
+
+\author{Aditya Reddy Pullagurla\\ Independent Researcher\\ \texttt{aditya@outlook.com.au}}
+\date{November 25, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In its November 24, 2026 preprint \emph{The matrix multiplication exponent is nine fourths}
+(\code{openai/math}, Family~379), OpenAI proves $\omega_F = 9/4$ over every field $F$,
+deriving as Corollary~1.3 the rectangular rank lower bound $\max\{ab, bc, ca, (abc)^{3/4}\}$
+and the interval $1/2 \le \alpha_F \le 2/3$ for the dual exponent.
+An audit, with kernel re-checking, of the accompanying Lean~4 library (\code{OAI.LinearAlgebra.MatrixExponent}
+and \code{OAI.LinearAlgebra.SpectralBooks.ExactExponent}, inspected directly from
+\code{github.com/openai/math}) reveals a substantially stronger theorem that is not proved
+in the prose preprint: for every nonzero commutative ring $A$ and all nonnegative weights
+$a,b,c$ sorted as $x \ge y \ge z \ge 0$, the exact rectangular matrix multiplication exponent is
+\[
+  \omega(A; a,b,c)
+  = U(a,b,c)
+  := x + y + \frac{\bigl[\max\!\bigl(0,\,(x+y)z - xy\bigr)\bigr]^2}{4xyz},
+\]
+which settles the exact dual exponent $\alpha(A; x, y) = \frac{xy}{x+y}$ (in particular
+$\alpha(F) = 1/2$), identifies the exact minimum asymptotic rank over all full-support
+weighted matrix multiplication tensors, and establishes a sharp rigidity dichotomy.
+
+This working note has three goals: (1) to provide a self-contained, human-readable mathematical
+exposition of the rectangular law formalized in OpenAI's Lean~4 library, centered on an
+elementary Cauchy--Schwarz derivation of the harmonic polar surface $d^*(x_1,x_2,x_3) \le 1$
+and the strong minimum principle for semiconvex homogeneous tripod defects; (2) to formalize
+the finite-size nonscalar gate lower bound $\lceil n^{9/4}/2\rceil$ (Corollary~1.2), left
+unformalized in the release, together with its sharp rectangular strengthening
+$\lceil \exp(U(\ln i, \ln j, \ln k))/2\rceil$: our Lean~4 modules compile against
+\code{openai/math} with only the axioms \code{propext}, \code{Classical.choice}
+and \code{Quot.sound};
+and (3) to compute the exact closed-form consequences of $\omega(1,k,1) = 1+k+\frac{1}{4k}$ ($k \ge 1/2$) and
+$\alpha = 1/2$ for canonical downstream algorithms (APSP, linear programming, and dynamic matrix
+inverse), alongside exact finite-$n$ crossover calculations for Pass's constructive $9/4$
+scheme (\code{arXiv:2610.28627}).
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction and Summary of Results}
+
+Following the October~2026 upper bound $\omega \le 9/4$ via polynomial-multiplication
+degenerations (OpenAI~\cite{oai26upper}; arbitrary characteristic via L\"u~\cite{lu26} and
+every field via Amanov--van den Berg--Zuiddam~\cite{avz26}; constructive rational algorithms via
+Pass~\cite{pass26}; rectangular upper bounds via Uzna\'nski~\cite{uznanski26}, with an
+independent Lean~4 formalization of the rectangular upper bounds over arbitrary associative
+rings~\cite{hugin26}), OpenAI's
+November~24, 2026 release (\code{openai/math}, Family~379) established the matching lower
+bound $\omega_F = 9/4$ over every field $F$~\cite{oai26ninefourths}.
+
+Auditing the November~24 repository exposes two notable asymmetries between the human-readable
+preprint~\cite{oai26ninefourths} and its Lean~4 formalization~\cite{oai26lean}:
+\begin{enumerate}
+  \item \textbf{Lean proves a far stronger rectangular theorem than the paper.}
+  Corollary~1.3 of~\cite{oai26ninefourths} uses cyclic symmetrization
+  $T_{a,b,c}\otimes T_{b,c,a}\otimes T_{c,a,b}\simeq T_{abc}$ to bound the dual exponent only
+  within $1/2 \le \alpha_F \le 2/3$. By contrast, the Lean library
+  (\code{MatrixExponent/Rectangle/Face/Contact.lean}, \code{Rectangle/Dual.lean},
+  \code{FieldFormula.lean}, \code{Integral/RingFormula.lean}, and
+  \code{SpectralBooks/ExactExponent.lean}) proves the exact three-parameter rectangular
+  exponent formula over every nonzero commutative ring, closing $\alpha(F) = 1/2$ exactly.
+  \item \textbf{Conversely, the paper's finite-size nonscalar gate bound was left unformalized.}
+  As documented in \code{lean/docs/379.md}, the bound of $\lceil n^{9/4}/2\rceil$ nonscalar
+  multiplication or division gates (Corollary~1.2 of~\cite{oai26ninefourths}) remained
+  unformalized. The library already bounds rank by multiplications and divisions alone
+  (\code{algebraicClosure_rank_le_twice_productQuotientCount} in
+  \code{SpectralBooks/CircuitRankSpecialization.lean}), and the finite-size rank bound
+  $\rank(T_n) \ge n^{9/4}$ follows from results already in the library. What was missing is
+  the combination of the two and a count in which multiplication by a field constant is free.
+  We supply both: three short Lean~4 modules that formalize Corollary~1.2 and its sharp
+  rectangular strengthening and compile against the release (Section~\ref{sec:nonscalar}).
+\end{enumerate}
+
+\paragraph{Audit scope and transparency.}
+All references to OpenAI's Lean~4 library in this Version~1 working note refer to
+\code{github.com/openai/math} at commit \code{3344da5} (November~24, 2026). We compiled the
+part of the library our modules depend on (531 \code{OAI} modules, including the proof of
+$\omega_F = 9/4$) together with our three modules, using \code{leanprover/lean4:v4.34.1}
+and \texttt{lake build}, on macOS (arm64) and again on Linux (Ubuntu, arm64).
+\texttt{\#print axioms} reports only \code{propext}, \code{Classical.choice} and
+\code{Quot.sound}. On Linux we ran Comparator (\code{v4.34.0}, rebuilt for Lean 4.34.1, with
+\code{landrun} and \code{lean4export}, under \code{systemd-run} with
+\code{RestrictAddressFamilies=\textasciitilde AF\_UNIX}) on OpenAI's \code{MatrixExponent.json}
+and on our \code{NonscalarGateBound.json}, each with the Lean kernel alone and with the
+independent \code{nanoda} kernel added. All four runs reported ``Your solution is okay!''.
+Comparator's guarantee assumes the challenge files are trusted; ours restates OpenAI's circuit
+definitions verbatim. We built the solution modules before running Comparator, which its
+threat model discourages for untrusted solutions; here the solutions are OpenAI's and ours.
+
+\subsection{Main Theorems}
+
+For nonnegative real weights $a,b,c \ge 0$, write $\omega(A; a,b,c)$ for the infimum of all
+$s \in \R$ such that for every $\varepsilon > 0$ there is $C > 0$ for which every $N \ge 1$
+admits a formal division-free straight-line arithmetic circuit over a nonzero commutative
+ring $A$ multiplying an $\lceil N^a\rceil \times \lceil N^c\rceil$ matrix by an
+$\lceil N^c\rceil \times \lceil N^b\rceil$ matrix in at most $C N^{s+\varepsilon}$ scalar
+operations. Over a field $F$, formal division by nonzero rational functions yields the same
+exponent~\cite{oai26lean}.
+
+\begin{definition}[Harmonic rectangular benchmark]\label{def:U}
+For $a,b,c \ge 0$, let $x \ge y \ge z \ge 0$ be their values sorted in nonincreasing order.
+Define the symmetric benchmark
+\begin{equation}\label{eq:U}
+  U(a,b,c) :=
+  \begin{cases}
+    x + y, & \text{if } (x+y)z \le xy \text{ (including } z = 0\text{)},\\[6pt]
+    x + y + \dfrac{\bigl((x+y)z - xy\bigr)^2}{4xyz}
+      = \dfrac{(xy + yz + zx)^2}{4xyz}, & \text{if } (x+y)z > xy.
+  \end{cases}
+\end{equation}
+We call a positive triple $(a,b,c)$ \emph{active} when $(x+y)z > xy$ (equivalently,
+$x^{-1} + y^{-1} > z^{-1}$, i.e., the reciprocals $a^{-1},b^{-1},c^{-1}$ satisfy the strict
+triangle inequality) and \emph{inactive} otherwise.
+\end{definition}
+
+\begin{theorem}[Exact rectangular matrix multiplication law~\cite{oai26lean}]\label{thm:main-rect}
+For every nonzero commutative ring $A$ and all $a,b,c \ge 0$,
+\[
+  \omega(A; a,b,c) = U(a,b,c).
+\]
+In particular:
+\begin{enumerate}
+  \item \emph{Square exponent:} $\omega(A; 1,1,1) = 9/4$.
+  \item \emph{Exact dual exponent:} For all $x,y > 0$,
+  \[
+    \alpha(A; x,y) := \sup\bigl\{z \in [0,\min(x,y)] : \omega(A; x,y,z) = x+y\bigr\}
+    = \frac{xy}{x+y}.
+  \]
+  In particular, $\alpha(A) := \alpha(A; 1,1) = 1/2$.
+  \item \emph{One-parameter rectangular curve:} For all $k \ge 0$,
+  \[
+    \omega(A; 1,1,k) =
+    \begin{cases}
+      2, & 0 \le k \le 1/2,\\
+      1 + k + \dfrac{1}{4k}, & k \ge 1/2.
+    \end{cases}
+  \]
+  \item \emph{Weighted-rank minimality:} Over every field $F$ and for all positive integers
+  $i,j,k$, the ordinary matrix multiplication tensor $T_{i,j,k}$ has asymptotic rank
+  $\exp(U(\ln i, \ln j, \ln k))$, which is the minimum asymptotic rank over all full-support
+  weightings $w : [i]\times [j]\times [k] \to F^\times$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Finite-size nonscalar gate lower bounds]\label{thm:nonscalar}
+Let $F$ be any field. Consider formal straight-line arithmetic circuits over $F$ with
+arbitrary additions, subtractions, scalar multiplications, scalar divisions (all at cost~$0$),
+and nonscalar multiplications or divisions by nonzero rational functions (at cost~$1$).
+\begin{enumerate}
+  \item For every integer $n \ge 2$, multiplying two $n\times n$ matrices requires at least
+  $\lceil n^{9/4}/2\rceil$ nonscalar gates, and exact bilinear rank satisfies
+  $\rank_F(T_n) \ge \lceil n^{9/4}\rceil$.
+  \item For all positive integers $i,j,k$, every such circuit multiplying an $i\times k$ matrix
+  by a $k\times j$ matrix has a number $q$ of nonscalar gates satisfying
+  \[
+    q \ge \left\lceil \frac{\exp\bigl(U(\ln i,\ln j,\ln k)\bigr)}{2}\right\rceil
+    \ge \left\lceil \frac{(ijk)^{3/4}}{2}\right\rceil .
+  \]
+\end{enumerate}
+\end{theorem}
+
+\section{The Harmonic Polar Surface and Its Support Function}\label{sec:polar}
+
+Fix a field $F$ and three sites $\{0,1,2\}$. A scale-one Strassen spectral point
+$\varphi$~\cite{strassen88} assigns wire exponents $d_{01}, d_{02}, d_{12} \in [0,1]$ satisfying
+the triangle inequality. Setting the \emph{arm lengths}
+\[
+  x_0 = \tfrac{1}{2}(d_{01}+d_{02}-d_{12}), \qquad
+  x_1 = \tfrac{1}{2}(d_{01}+d_{12}-d_{02}), \qquad
+  x_2 = \tfrac{1}{2}(d_{02}+d_{12}-d_{01}),
+\]
+we have $x_0, x_1, x_2 \ge 0$ and $d_{ij} = x_i + x_j$. Write $\mathcal{P}_F \subset \R_{\ge 0}^3$
+for the set of arm-length triples $(x_0,x_1,x_2)$ realized by scale-one spectral points over~$F$
+(Lean's \texttt{Prices F}; the maximum below is attained by \code{Support.attains}).
+Because $T_{\lceil N^a\rceil, \lceil N^b\rceil, \lceil N^c\rceil}$ is the tensor product of
+three wires of dimensions $\lceil N^a\rceil, \lceil N^b\rceil, \lceil N^c\rceil$, Strassen's
+spectral duality (formalized in \code{Rectangle/Support.lean}) gives
+\begin{equation}\label{eq:spectral-support}
+  \omega(F; a,b,c)
+  = \max_{(x_0,x_1,x_2) \in \mathcal{P}_F} L_{a,b,c}(x_0,x_1,x_2),
+\end{equation}
+where the linear load functional is
+\[
+  L_{a,b,c}(x_0,x_1,x_2) := (b+c)x_0 + (a+c)x_1 + (a+b)x_2.
+\]
+
+\begin{definition}[Harmonic benchmark functional $d^*$]
+For $x = (x_0,x_1,x_2) \in \R_{\ge 0}^3$, define
+\[
+  d^*(x_0,x_1,x_2) :=
+  \begin{cases}
+    x_0 + x_1 + x_2 - \bigl(x_0^{-1} + x_1^{-1} + x_2^{-1}\bigr)^{-1}, & x_0,x_1,x_2 > 0,\\[4pt]
+    x_0 + x_1 + x_2, & \text{if some } x_i = 0.
+  \end{cases}
+\]
+Equivalently, on $\R_{>0}^3$,
+$d^*(x_0,x_1,x_2) = x_0 + x_1 + x_2 - \frac{x_0 x_1 x_2}{x_0 x_1 + x_1 x_2 + x_2 x_0}$.
+\end{definition}
+
+Polynomial-multiplication degenerations (extended to all characteristics~\cite{lu26,avz26,uznanski26}
+and formalized in \code{Rectangle/Face/Contact.lean}) enforce the universal discrete bound
+\[
+  \forall A,B,C \in \N_{>0},\quad
+  4\bigl((x_0+x_1)AB + (x_0+x_2)AC + (x_1+x_2)BC\bigr) \le (A+B+C)^2
+\]
+for every $(x_0,x_1,x_2) \in \mathcal{P}_F$. Rescaling and passing to real weights
+$A = x_0(x_1+x_2)$, $B = x_1(x_0+x_2)$, $C = x_2(x_0+x_1)$ yields the universal polar
+constraint (\code{diagonal_of_discrete}):
+\begin{equation}\label{eq:polar-bound}
+  \mathcal{P}_F \subseteq \mathcal{B} := \bigl\{x \in \R_{\ge 0}^3 : d^*(x) \le 1\bigr\}.
+\end{equation}
+
+\begin{proposition}[Support function of the harmonic polar body $\mathcal{B}$]\label{prop:support}
+For all $a,b,c \ge 0$,
+\[
+  \max_{x \in \mathcal{B}} L_{a,b,c}(x) = U(a,b,c).
+\]
+Moreover, assuming $a \ge b \ge c > 0$:
+\begin{enumerate}
+  \item In the \emph{active} regime $(a+b)c > ab$, the maximum is attained uniquely on
+  $\partial \mathcal{B} \cap \R_{>0}^3$ at $x_i = H/u_i$ with
+  \[
+    u_0 = \frac{ab+ac-bc}{ab+bc+ca}, \qquad
+    u_1 = \frac{ab+bc-ac}{ab+bc+ca}, \qquad
+    u_2 = \frac{ac+bc-ab}{ab+bc+ca},
+  \]
+  and $H = \bigl(u_0^{-1} + u_1^{-1} + u_2^{-1} - 1\bigr)^{-1}$.
+  \item In the \emph{inactive} regime $(a+b)c \le ab$, the maximum $a+b$ is attained at the
+  boundary point $(0,0,1) \in \partial\mathcal{B}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+By symmetry, assume $a \ge b \ge c \ge 0$. If $c = 0$ we are in the inactive regime
+($(a+b)\cdot 0 \le ab$), and the argument of Case~2 below applies verbatim (its discriminant
+is $-4ab \le 0$). So assume $c > 0$ in Case~1.
+
+\emph{Case 1: Active regime $(a+b)c > ab$.}
+Set $S := ab + bc + ca$, $S_0 := ab + ac - bc$, $S_1 := ab + bc - ac$, and
+$S_2 := ac + bc - ab$. Since $a \ge b \ge c > 0$ and $(a+b)c > ab$, all three quantities
+$S_0, S_1, S_2$ are strictly positive and satisfy $S_0 + S_1 + S_2 = S$. Observe the
+identities
+\[
+  S^2 - 4abc(b+c) = S_0^2, \qquad
+  S^2 - 4abc(a+c) = S_1^2, \qquad
+  S^2 - 4abc(a+b) = S_2^2.
+\]
+For any $x \in \R_{>0}^3$, put $H := (x_0^{-1} + x_1^{-1} + x_2^{-1})^{-1}$ and
+$u_i := H/x_i > 0$, so $u_0 + u_1 + u_2 = 1$ and $d^*(x) = H(u_0^{-1}+u_1^{-1}+u_2^{-1}-1)$.
+A direct expansion gives the exact identity
+\begin{align*}
+  \frac{S^2}{4abc}\,d^*(x) - L_{a,b,c}(x)
+  &= \frac{H}{4abc}\left[
+       \frac{S^2 - 4abc(b+c)}{u_0} + \frac{S^2 - 4abc(a+c)}{u_1} + \frac{S^2 - 4abc(a+b)}{u_2} - S^2
+     \right]\\
+  &= \frac{H}{4abc}\left[
+       \left(\frac{S_0^2}{u_0} + \frac{S_1^2}{u_1} + \frac{S_2^2}{u_2}\right)(u_0+u_1+u_2)
+       - (S_0 + S_1 + S_2)^2
+     \right] \ge 0,
+\end{align*}
+by Cauchy--Schwarz. Since $S^2/(4abc) = a + b + ((a+b)c - ab)^2/(4abc) = U(a,b,c)$, this
+proves $L_{a,b,c}(x) \le U(a,b,c)$ on $\mathcal{B} \cap \R_{>0}^3$ (and on $\partial\R_{\ge 0}^3$
+by continuity), with equality on $\R_{>0}^3$ iff $u_i = S_i/S > 0$ and $d^*(x) = 1$. The maximum
+is not attained on the boundary faces: there $L_{a,b,c} \le \max(a+b, a+c, b+c) = a+b < U(a,b,c)$
+in the active regime.
+
+\emph{Case 2: Inactive regime $(a+b)c \le ab$.}
+For $x \in \R_{>0}^3$, $H \le (x_0^{-1} + x_1^{-1})^{-1} = \frac{x_0 x_1}{x_0 + x_1}$, hence
+\begin{align*}
+  (a+b)\,d^*(x) - L_{a,b,c}(x)
+  &= (a-c)x_0 + (b-c)x_1 - (a+b)H \\
+  &\ge \frac{(a-c)x_0^2 - 2c\,x_0 x_1 + (b-c)x_1^2}{x_0 + x_1}.
+\end{align*}
+The numerator is a quadratic form with $a - c \ge 0$, $b - c \ge 0$, and discriminant
+\[
+  4\bigl(c^2 - (a-c)(b-c)\bigr) = 4\bigl((a+b)c - ab\bigr) \le 0,
+\]
+so it is everywhere nonnegative. Hence $L_{a,b,c}(x) \le (a+b)d^*(x) \le a+b$, attained at
+$(0,0,1) \in \mathcal{B}$ (where the flattening cut gives $d_{02} = d_{12} = 1$, $d_{01} = 0$).
+\end{proof}
+
+\begin{corollary}[Unconditional upper bound and square contact]\label{cor:contact}
+For every field $F$ and all $a,b,c \ge 0$, $\omega(F; a,b,c) \le U(a,b,c)$.
+Moreover, $\omega(F; 1,1,1) = 9/4$ holds if and only if $(3/8, 3/8, 3/8) \in \mathcal{P}_F$.
+\end{corollary}
+
+\begin{proof}
+Immediate from \eqref{eq:spectral-support}, \eqref{eq:polar-bound}, and
+Proposition~\ref{prop:support} (at $a=b=c=1$, $u_0=u_1=u_2=1/3$, $H = 1/8$, so the unique
+maximizer is $x_0 = x_1 = x_2 = 3/8$).
+\end{proof}
+
+\section{The Strong Minimum Principle on Spectral Tripods and Rigidity}\label{sec:smp}
+
+By Proposition~\ref{prop:support}, proving $\omega(F; a,b,c) = U(a,b,c)$ for \emph{all}
+$a,b,c \ge 0$ reduces to showing that the entire positive polar boundary
+\[
+  \partial^+\mathcal{B}
+  := \left\{\frac{a}{d^*(a)} : a \in \R_{>0}^3\right\}
+\]
+is contained in $\mathcal{P}_F$. This section explains the propagation mechanism in the Lean
+library: $\mathcal{P}_F$ contains $\partial^+\mathcal{B}$ as soon as it touches
+$\partial^+\mathcal{B}$ at a single point and a homogeneous tripod through that point
+satisfies a directional comparison. In Lean this is conditional:
+\code{Rectangle.propagation_of_tripod} (\code{Rectangle/Face/Contact.lean}) assumes a
+\code{Tripod} satisfying \code{Comparison}, and \code{Rectangle.rigidity} takes
+\code{Propagation} as a hypothesis. We present the mechanism under the same hypotheses and do
+not prove the existence of the tripod or the comparison here. Lean's unconditional proof of
+Theorem~\ref{thm:main-rect} goes through \code{omega_eq_and_rigidity}
+(see the proof of Theorem~\ref{thm:main-rect} below).
+
+\subsection{Homogeneous Tripods and the Reciprocal Defect}
+
+Given a spectral contact point $a \in \R_{>0}^3$ with $a/d^*(a) \in \mathcal{P}_F$, suppose
+(as Lean's \code{Tripod} hypothesis provides) a homogeneous spectral tripod on three rays of arm
+lengths $a = (a_0, a_1, a_2) \in \R_{>0}^3$, whose common-label rate $\Delta : \R_{>0}^3 \to \R_{>0}$
+satisfies:
+\begin{enumerate}
+  \item \emph{Spectral realizability:} $a/\Delta(a) \in \mathcal{P}_F$ for all $a \in \R_{>0}^3$;
+  in particular $\Delta(a) \ge d^*(a)$ by~\eqref{eq:polar-bound}.
+  \item \emph{Homogeneity:} $\Delta(sa) = s\Delta(a)$ for all $s > 0$.
+  \item \emph{Coordinate convexity and transport:} Along each arm $i \in \{0,1,2\}$,
+  $t \mapsto \Delta(a|_{i\leftarrow t})$ is convex on $(0,\infty)$, and
+  $t \mapsto \Delta(a|_{i\leftarrow t}) + t$ is nondecreasing (lengthening an arm by
+  $\delta$ decreases the shared-label price by at most $\delta$; \code{Tripod.transport}).
+\end{enumerate}
+
+Pass to \emph{reciprocal coordinates} $v_i := a_i^{-1} \in \R_{>0}$ and define the
+\emph{reciprocal defect} $D : \R_{>0}^3 \to \R_{\ge 0}$ by
+\begin{equation}\label{eq:defect}
+  D(v) := \Delta(v^{-1}) - d^*(v^{-1})
+        = \Delta(v^{-1}) - \sum_{i=0}^2 \frac{1}{v_i} + \frac{1}{\sum_{i=0}^2 v_i} \ge 0.
+\end{equation}
+Notice that $D$ is homogeneous of degree $-1$: $D(sv) = D(v)/s$ for $s > 0$.
+
+\begin{lemma}[Semiconvexity along positive coordinate rays]\label{lem:semiconvex}
+For every $v \in \R_{>0}^3$ and every $w \in [v, 2v]$ (coordinatewise), the ray function
+$g(t) := D(w + t e_i)$ is $C$-semiconvex on $[0,\infty)$—that is,
+$t \mapsto g(t) + C t^2$ is convex on $[0,\infty)$—with $C = \sum_{j=0}^2 2/v_j^3$.
+\end{lemma}
+
+\begin{proof}
+Write $g(t) = \bigl[\Delta(w^{-1}|_{i\leftarrow (w_i+t)^{-1}}) + (w_i+t)^{-1}\bigr]
+  - 2(w_i+t)^{-1} + (\sum_j w_j + t)^{-1} - \sum_{j\neq i} w_j^{-1}$.
+The first bracket composes the convex nondecreasing function $r \mapsto \Delta(\dots,r,\dots) + r$
+with the convex function $t \mapsto (w_i+t)^{-1}$, so it is convex. The third term
+$(\sum_j w_j + t)^{-1}$ is convex. Finally,
+$\frac{d^2}{dt^2}\bigl[C t^2 - 2(w_i+t)^{-1}\bigr] = 2C - 4(w_i+t)^{-3} \ge 2C - 4/v_i^3 \ge 0$.
+\end{proof}
+
+Define the truncated logarithmic ray integral
+\[
+  J_i(w, T) := \int_{1/T}^{T} \frac{D(w + t e_i)}{t}\,dt \qquad (T > 1,\; i \in \{0,1,2\}).
+\]
+We assume, as Lean's \code{Comparison} hypothesis does, the \emph{local directional
+comparison}: for every $v \in \R_{>0}^3$ there
+exists $E \ge 0$ such that for all $w \in [v, 2v]$, all $i,j \in \{0,1,2\}$, and every $\zeta > 0$,
+\begin{equation}\label{eq:comparison}
+  J_i(w, T) - J_j(w, T) \le E\,D(w) + \zeta \qquad \text{for all sufficiently large } T.
+\end{equation}
+
+\subsection{Proof of the Strong Minimum Principle}
+
+\begin{theorem}[Strong minimum principle for reciprocal defects~\cite{oai26lean}]\label{thm:smp}
+Let $D : \R_{>0}^3 \to \R_{\ge 0}$ be homogeneous of degree $-1$, continuous and locally
+$C$-semiconvex along positive coordinate rays (Lemma~\ref{lem:semiconvex}), and satisfy the
+directional comparison~\eqref{eq:comparison} (Lean: \code{Rectangle.Minimum.vanishes}). If $D(v) = 0$ at some $v \in \R_{>0}^3$, then
+$D \equiv 0$ on all of $\R_{>0}^3$.
+\end{theorem}
+
+\begin{proof}
+We first show that $D(v + t e_k) = 0$ for all $t \ge 0$ and every $k \in \{0,1,2\}$.
+Suppose for contradiction that $D(v + t_0 e_k) > 0$ for some $t_0 > 0$. Set
+$g(t) := D(v + t e_k)$ and $M := \int_{t_0}^{2t_0} \frac{g(t)}{t}\,dt > 0$.
+
+\emph{Step 1 (Dilation upper bound).}
+By degree-$(-1)$ homogeneity, $D((1+\varepsilon)v + t e_k) = \frac{1}{1+\varepsilon}
+g\bigl(\frac{t}{1+\varepsilon}\bigr)$. Changing variables $s = t/(1+\varepsilon)$ gives
+\[
+  J_k((1+\varepsilon)v, T)
+  = \frac{1}{1+\varepsilon}\int_{1/((1+\varepsilon)T)}^{T/(1+\varepsilon)} \frac{g(s)}{s}\,ds
+  \le \frac{1}{1+\varepsilon}\left(\int_{1/((1+\varepsilon)T)}^{1/T} \frac{g(s)}{s}\,ds + J_k(v,T)\right).
+\]
+Because $g(0) = D(v) = 0$ and $g$ is continuous at $0$, for $T$ sufficiently large we have
+$g(s) \le M/2$ on $[0, 1/T]$, so the prefix integral is at most
+$\frac{M}{2}\ln(1+\varepsilon) \le \frac{M}{2}\varepsilon$, while $J_k(v,T) \ge M$.
+For all $\varepsilon \in (0,1]$ and all sufficiently large $T$,
+\begin{equation}\label{eq:dilation}
+  J_k((1+\varepsilon)v, T) - J_k(v, T)
+  \le \frac{\frac{M}{2}\varepsilon - \varepsilon J_k(v,T)}{1+\varepsilon}
+  \le -\frac{M}{4}\,\varepsilon.
+\end{equation}
+
+\emph{Step 2 (Coordinate-shift lower bound).}
+Let $f : [0,\infty) \to \R_{\ge 0}$ be continuous and $C$-semiconvex, and let $a > 0$,
+$L \ge 2$, $r \ge a(L+2)$, $R = 2r e^L$, and $1/T \le r < R \le T$.
+For $t \in [1/T, r]$, secant monotonicity of $s \mapsto f(s)+Cs^2$ gives
+$f(t+a) - f(t) \ge f(a) - f(0) - 2Cat$, so integrating against $dt/t$ on $[1/T, r]$ yields
+\[
+  \int_{1/T}^r \frac{f(t+a) - f(t)}{t}\,dt
+  \ge \bigl(f(a) - f(0)\bigr)\ln(rT) - 2Car.
+\]
+On $[r, T]$, shifting variables gives
+$\int_r^T \frac{f(t+a)-f(t)}{t}\,dt \ge \int_{2r}^R f(t)\bigl(\frac{1}{t-a} - \frac{1}{t}\bigr)\,dt
+- \int_r^{r+a}\frac{f(t)}{t}\,dt$.
+Setting $S := (f(2r) + 4Cr^2)/(2r)$, semiconvexity gives both $f(t) - f(0) \le tS$ on
+$(0, 2r]$ and $f(t) \ge t(S - f(0)/(2r)) - Ct^2$ on $[2r,\infty)$. Using
+$\frac{1}{t-a} - \frac{1}{t} \ge \frac{a}{t^2}$ on $[2r, R]$ produces a logarithmic gain
+$a(S - f(0)/(2r))\ln\frac{R}{2r} = aSL - \frac{aL}{2r}f(0)$, while the prefix loses at most
+$a(f(0)/r + 2S)$. Combining the two ranges and using $a(L+2) \le r$ yields
+\begin{equation}\label{eq:increment}
+  \int_{1/T}^T \frac{f(t+a) - f(t)}{t}\,dt
+  \ge \bigl(f(a) - f(0)\bigr)\ln(rT) + (L - 2)\max\bigl(f(a)-f(0),\,0\bigr) - f(0) - 2CaR.
+\end{equation}
+
+\emph{Step 3 (Telescoping the three-step path from $v$ to $(1+\varepsilon)v$).}
+Fix $C, E \ge 0$ valid on $[v, 2v]$ and set $L := 2E + 4$. For any $\varepsilon \in (0,1]$,
+choose $r := \varepsilon (2E + 6)\max_i v_i = O(\varepsilon)$ and
+$R := 2r e^{2E+4} = O(\varepsilon)$. Define the axis-aligned path
+$w_0 = v$, $w_1 = w_0 + \varepsilon v_0 e_0$, $w_2 = w_1 + \varepsilon v_1 e_1$,
+$w_3 = w_2 + \varepsilon v_2 e_2 = (1+\varepsilon)v$. Notice $D(w_0) = D(w_3) = 0$ (by
+homogeneity). Applying~\eqref{eq:increment} to each step $w_i \to w_{i+1}$ with
+$a_i = \varepsilon v_i$ and switching ray directions at $w_0, w_1, w_2, w_3$
+via~\eqref{eq:comparison}, the $\ln(rT)$ terms telescope identically to
+$(D(w_3) - D(w_0))\ln(rT) = 0$. The remaining intermediate-value penalties
+$(E+1)(D(w_1) + D(w_2))$ are absorbed by the $(2E+2)\sum_{i=0}^2 \max(D(w_{i+1})-D(w_i),0)$
+terms because $D(w_1) + D(w_2) \le 2\bigl(\max(D(w_1),0) + \max(D(w_2)-D(w_1),0)
++ \max(-D(w_2),0)\bigr)$. Thus, for every $\zeta > 0$ and all sufficiently large $T$,
+\begin{equation}\label{eq:telescope}
+  J_k((1+\varepsilon)v, T) - J_k(v, T)
+  \ge -2C\varepsilon(v_0 + v_1 + v_2)R - 4\zeta.
+\end{equation}
+Since $R = O(\varepsilon)$, combining~\eqref{eq:dilation} and~\eqref{eq:telescope} and letting
+$\zeta \downarrow 0$ yields $-O(\varepsilon^2) \le -\frac{M}{4}\varepsilon$, a contradiction
+for sufficiently small $\varepsilon > 0$.
+
+Hence $D$ vanishes along every positive coordinate ray from $v$. Given any $u \in \R_{>0}^3$,
+choose $s > 0$ small enough that $sv \le u$ coordinatewise; then $D(sv) = D(v)/s = 0$, and
+moving along the three positive coordinate increments $sv \to u$ preserves $D = 0$ at each
+step, giving $D(u) = 0$.
+\end{proof}
+
+\subsection{Consequences: Exact Rectangular Law and Commutative Rings}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main-rect}]
+We follow the Lean proof. Over any field $F$, \code{omega_eq_and_rigidity}
+(\code{MatrixExponent/FieldFormula.lean}) gives both $\omega_F = 9/4$ and the rigidity
+dichotomy \texttt{Rectangle.Rigidity F}: either $\omega(F; a,b,c) = U(a,b,c)$ for all positive
+$a,b,c$, or $\omega(F;a,b,c) < U(a,b,c)$ at every active positive triple. The triple $(1,1,1)$
+is active and $\omega(F;1,1,1) = 9/4 = U(1,1,1)$, so the second branch fails and the first
+holds. \code{Rectangle.exponent_eq} extends the identity to all $a,b,c \ge 0$. (The tripod
+mechanism of this section, applied at the contact point $(3/8,3/8,3/8)$ given by
+Corollary~\ref{cor:contact}, explains the outcome; in Lean the unconditional input is the
+contact argument \code{contact_of_not_shared} in \code{Valued/Shared.lean}.)
+
+For an arbitrary nonzero commutative ring $A$, the upper bound $\omega(A; a,b,c) \le U(a,b,c)$
+holds by universal integer-coefficient constructions (\code{Integral/UpperBound.lean}),
+while choosing any maximal ideal $\mathfrak{m} \subset A$ produces a ring homomorphism
+$A \to F := A/\mathfrak{m}$ onto a field, which specializes any formal division-free circuit
+over $A$ to one over $F$ and gives $\omega(A; a,b,c) \ge \omega(F; a,b,c) = U(a,b,c)$
+(\code{Integral/RingFormula.lean}). Items~(1)--(3) follow immediately by evaluating~$U$.
+\end{proof}
+
+\begin{remark}[Rigidity dichotomy]
+Given the propagation hypothesis (\texttt{Propagation (Prices K)} for every field $K$),
+\code{Rectangle.rigidity} derives the dichotomy without first fixing $\omega_F$: \emph{either}
+$\omega(F; a,b,c) = U(a,b,c)$ for all positive $a,b,c$, \emph{or} $\omega(F; a,b,c) < U(a,b,c)$
+strictly at every active triple, in particular $\omega_F < 9/4$. Concluding also
+$\alpha_F > 1/2$ in the second branch needs the face-at-infinity argument of
+\code{Rectangle/Face/Contact.lean} together with \code{escapes_of_dual}.
+\end{remark}
+
+\section{Finite-Size Nonscalar Gate Lower Bounds and Their Lean~4 Formalization}\label{sec:nonscalar}
+
+As noted in \code{lean/docs/379.md}, OpenAI's Lean~4 release formalized the asymptotic
+exponents $\omega(F; a,b,c) = U(a,b,c)$ (both division-free and with formal division) but left
+Corollary~1.2 of~\cite{oai26ninefourths}---the finite-size lower bound of
+$\lceil n^{9/4}/2\rceil$ nonscalar multiplication or division gates at each $n \ge 2$---unformalized.
+
+\begin{proof}[Proof of Theorem~\ref{thm:nonscalar}]
+Work at the generic point: let $K := \mathrm{Frac}\bigl(F[X_{pq}, Y_{qr}]\bigr)$ be the
+rational function field in the input entries over $F$. For each wire value $z \in K$, define
+its matrix of mixed formal partial derivatives
+\[
+  M(z)_{(p,q),(q',r)} := \partial_{X_{pq}}\partial_{Y_{q'r}} z \in K^{(ik)\times(kj)};
+\]
+the partial derivatives are $F$-derivations of $K$ in every characteristic.
+Inputs and field constants satisfy $M(z) = 0$.
+Because $\partial_{X_{pq}}$ and $\partial_{Y_{q'r}}$ are $F$-derivations, additions,
+subtractions, and scalar multiplications or divisions by $c \in F^\times$ preserve any
+$K$-subspace containing the mixed derivative matrices without introducing new generators.
+By the Leibniz rule, a nonscalar product $z = xy$ satisfies
+\[
+  M(xy) = y M(x) + x M(y) + (\nabla_X x)(\nabla_Y y)^\top + (\nabla_X y)(\nabla_Y x)^\top,
+\]
+enlarging a common spanning family of outer products by at most $2$ rank-one matrices;
+similarly, for a nonscalar division $z = x/y$ ($y \neq 0$), writing $zy = x$ yields
+\[
+  M(z) = y^{-1}\bigl(M(x) - z M(y) - (\nabla_X z)(\nabla_Y y)^\top - (\nabla_X y)(\nabla_Y z)^\top\bigr),
+\]
+again adding at most $2$ outer products. Thus a circuit with $q$ nonscalar gates induces an
+exact bilinear rank decomposition over $K$ of size $\rank_K(T_{i,j,k}) \le 2q$.
+
+For square matrices ($i=j=k=n \ge 2$), $\rank_K(T_n) \le 2q$ implies
+$\omega_K \le \log_n(2q)$, whereas $\omega_K = \omega_F = 9/4$ gives $2q \ge n^{9/4}$ and
+hence $q \ge \lceil n^{9/4}/2\rceil$, since $q$ is an integer; the same argument yields
+$\rank_F(T_n) \ge \lceil n^{9/4}\rceil$.
+For general positive integers $(i,j,k)$, applying the density/full-support rank lower bound
+$\rank_K(T_{i,j,k}) \ge \exp\bigl(\omega(K; \ln i, \ln j, \ln k)\bigr)$
+(\code{WeightedRankLE.full} in \code{Rectangle/Dual.lean}) together with
+Theorem~\ref{thm:main-rect} gives
+\[
+  2q \ge \rank_K(T_{i,j,k}) \ge \exp\bigl(U(\ln i, \ln j, \ln k)\bigr) \ge (ijk)^{3/4},
+\]
+and the ceilings follow because $q$ is an integer. For the last inequality, sort the weights
+$x \ge y \ge z \ge 0$. In the inactive case $z \le xy/(x+y) \le (x+y)/4$, so
+$U = x+y \ge \frac34(x+y+z)$. In the active case
+$U = (xy+yz+zx)^2/(4xyz) \ge \frac34(x+y+z)$ because
+$(xy+yz+zx)^2 - 3xyz(x+y+z) = \frac12\sum_{\mathrm{cyc}} (xy-yz)^2 \ge 0$. (In Lean, see
+\code{Rectangle.volume_lower}.)
+\end{proof}
+
+\paragraph{What the Lean library already proves.}
+The two ingredients of the proof above are each present in \code{openai/math}, in separate
+developments.
+\begin{itemize}
+  \item \emph{Gate count.} \code{MatrixExponent/Bilinearize.lean} proves rank $\le 2m$ where
+  \code{Computes} charges~$1$ for every gate, additions and subtractions included. The
+  \code{SpectralBooks} development is sharper:
+  \code{algebraicClosure_rank_le_twice_productQuotientCount}
+  (\code{SpectralBooks/CircuitRankSpecialization.lean}) bounds the tensor rank over the
+  algebraic closure $\overline{F}$ by twice the number of multiplication and division gates,
+  with additions and subtractions free. Its \code{Gate} type has no separate scalar
+  multiplication, however, so a product $c\cdot x$ with $c \in F$ is still charged as a
+  multiplication.
+  \item \emph{Finite-size rank.} \code{Rectangle.Consequences.square_rank} gives
+  $\tilde{R}(T_n) = n^{9/4}$ for the asymptotic rank over every field, and asymptotic rank is
+  at most ordinary rank, so $\rank(T_n) \ge n^{9/4}$ for every $n \ge 1$.
+  (\code{Rectangle.Consequences.grouped} gives sharper finite-size bounds for full-support
+  tensors.)
+\end{itemize}
+Applied over $\overline{F}$, these two results already give the bound when every
+multiplication, scalar or not, is counted. Corollary~1.2 needs one further step: making
+multiplication by a constant free.
+
+\paragraph{Lean formalization.}
+Our companion archive contains three Lean~4 modules for
+\code{OAI/LinearAlgebra/SpectralBooks/}. All three compile against \code{openai/math} (commit
+\code{3344da5}) with no \code{sorry} and with only the axioms \code{propext},
+\code{Classical.choice} and \code{Quot.sound}.
+\begin{itemize}
+  \item \code{MultiplicationGateBound.lean} (about 25 lines) proves
+  $\rank_F(T_n) \ge n^{9/4}$ for every field $F$ and $n \ge 2$
+  (\code{rpow_nine_fourths_le_tensorRank}), by combining
+  \code{rpow_formalOmega_le_asymptoticRank}, \code{square_exponent} and
+  \code{asymptoticRank_le_tensorRank}. With
+  \code{algebraicClosure_rank_le_twice_productQuotientCount} it gives at least
+  $\lceil n^{9/4}/2\rceil$ multiplication and division gates, constants included
+  (\code{productQuotientCount_ceil_lower}).
+  \item \code{NonscalarGateBound.lean} defines \code{nonscalarCount}, which does not charge
+  a product one of whose inputs is a field constant or a quotient by a nonzero field
+  constant, and proves \code{nonscalarCount} $\le$ \code{productQuotientCount}. Following
+  the proof above, it shows that a scalar operation multiplies the mixed derivative by a
+  constant and so adds no outer products. This gives
+  \code{algebraicClosure_rank_le_twice_nonscalarCount} and Corollary~1.2:
+  \[
+    \texttt{nonscalarCount\_ceil\_lower} :\quad
+    2 \le n \;\wedge\; Q\ \text{correct} \;\Longrightarrow\;
+    \bigl\lceil n^{9/4}/2 \bigr\rceil \le \texttt{nonscalarCount}(Q).
+  \]
+  \item \code{RectangularGateBound.lean} formalizes Theorem~\ref{thm:nonscalar}(2). It turns a
+  rank decomposition of the cyclic tensor into a weighted decomposition of the all-ones weight
+  (\code{weightedRankLE_of_rankAtMost}), bounds asymptotic rank by rank
+  (\code{WeightedRankLE.border}, \code{BorderRankLE.asymptotic}), and uses
+  \code{Rectangle.Consequences.minimum} to get
+  $\rank(T_{a,b,c}) \ge \exp(U(\ln a, \ln c, \ln b))$ for an $a\times b$ by $b\times c$
+  product (\code{exp_U_le_tensorRank}). It proves
+  \code{nonscalarCount_benchmark_ceil_lower} and, through \code{Consequences.support_lower},
+  the volume form \code{nonscalarCount_volume_ceil_lower}.
+\end{itemize}
+The script \code{scripts/verify_openai_math.sh} rebuilds the modules from a fresh clone,
+prints their axioms, and runs Comparator on \code{MatrixExponent.json} and on our challenge
+\code{NonscalarGateBound.json} if Comparator is installed. Our challenge
+(\code{lean/ComparatorChallenges/NonscalarGateBound.lean}) imports only Mathlib and states
+\code{nonscalarCount_ceil_lower}, \code{nonscalarCount_benchmark_ceil_lower} and
+\code{nonscalarCount_volume_ceil_lower}; Comparator accepts all three under both kernels.
+
+\section{Algorithmic Consequences and Practical Crossover Reality}\label{sec:consequences}
+
+\subsection{Exact Closed-Form Exponents for Downstream Algorithms}
+
+Knowing that $\omega(1,k,1) = 1 + k + \frac{1}{4k}$ ($k \ge 1/2$) and $\alpha = 1/2$ are
+\emph{exact} yields clean closed-form limits for algorithms parameterized by rectangular
+matrix multiplication (Table~\ref{tab:algorithms}).
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Problem / Algorithm & Parameterized Bound & Previous & Exact Value under $U(a,b,c)$ \\
+\midrule
+Square MM & $O(n^{\omega+\varepsilon})$ & $n^{2.371339}$~\cite{advxxz25} & $n^{9/4 + \varepsilon} = n^{2.25+\varepsilon}$ \\
+Dual exponent $\alpha$ & $\omega(1,1,\alpha) = 2$ & $\ge 0.3213$ & $\alpha = \mathbf{1/2}$ (exact) \\
+Unweighted dir.\ APSP~\cite{zwick02} & $\tilde O(n^{2+\mu}),\; \omega(1,\mu,1)=1+2\mu$ & $n^{2.5286}$ & $\mu = 1/2 \implies \tilde O(n^{\mathbf{5/2}})$ \\
+Linear Programming~\cite{cls21} & $\tilde O(n^\omega + n^{2.5-\alpha/2} + n^{2+1/6})$ & $n^{2.371339}$ & $\tilde O(n^{\mathbf{9/4}})$ (exact tie) \\
+Dyn.\ Mat.\ Inv.\ (row/col)~\cite{sankowski04} & $O(n^{\omega(1,1,\tau)-\tau} + n^{1+\tau})$ & $n^{1.5286}$ & $\tau = 1/2 \implies O(n^{\mathbf{3/2}})$ \\
+Dyn.\ Mat.\ Inv.\ (elem.)~\cite{sankowski04} & $O(n^{\omega(1,1,\tau)-\tau} + n^{2\tau})$ & $n^{1.447}$ & $\tau \approx 0.683 \implies \approx n^{1.3660}$ (see text) \\
+Dyn.\ Mat.\ Inv.\ (elem.)~\cite{bns19} & three-term bound (see text) & $n^{1.407}$ & $\approx n^{\mathbf{1.3099}}$ ($\varepsilon_1 \approx 0.503$, $\varepsilon_2 \approx 0.807$) \\
+\bottomrule
+\end{tabular}
+\caption{Exponents implied by $\omega(1,1,k) = \max(2, 1+k+\frac{1}{4k})$. ``Previous'' values use
+the best bounds published before October~2026; the APSP and row/column values use
+$\mu < 0.5286$ from Le~Gall--Urrutia (2018) and may be slightly stale.}
+\label{tab:algorithms}
+\end{table}
+
+Three structural takeaways stand out:
+\begin{enumerate}
+  \item \textbf{Zwick's APSP matches the $\omega = 2$ limit:} Solving
+  $\omega(1,\mu,1) = 1 + 2\mu$ yields $\mu = 1/2$ and $\tilde O(n^{5/2})$—the exact same
+  exponent that would have resulted had $\omega = 2$ been true, because $\alpha = 1/2$
+  already flattens the curve at $\mu = 1/2$.
+  \item \textbf{Cohen--Lee--Song LP hits a knife-edge coincidence:} In
+  $\tilde O(n^\omega + n^{2.5-\alpha/2} + n^{2+1/6})$, both $n^\omega$ and $n^{2.5-\alpha/2}$
+  land simultaneously on $n^{9/4}$ ($2.5 - 0.5/2 = 2.25$).
+  \item \textbf{Element-wise dynamic matrix inverse lands between the two $\omega=2$ limits:}
+  For Sankowski's bound, balancing $\omega(1,1,\tau) - \tau = 2\tau$ gives
+  $1 + \tau + \frac{1}{4\tau} = 3\tau$, whose root $\tau \ge 1/2$ is
+  $\tau = \frac{1+\sqrt{3}}{4} \approx 0.6830$, so $n^{(1+\sqrt{3})/2} \approx n^{1.3660}$
+  (versus $n^{4/3}$ if $\omega = 2$, since $\omega(1,1,2/3) = 49/24 > 2$). The sharper
+  two-parameter bound
+  $n^{\varepsilon_1+\varepsilon_2} + n^{\omega(1,\varepsilon_1,\varepsilon_2)-\varepsilon_1} + n^{\omega(1,1,\varepsilon_2)-\varepsilon_2}$
+  of van den Brand--Nanongkai--Saranurak~\cite{bns19} balances to
+  $\approx n^{1.3099}$, below $n^{4/3}$ but above its $\omega = 2$ value $n^{1.25}$.
+\end{enumerate}
+
+\subsection{Why Constructive $9/4$ Schemes Remain Strictly Theoretical}
+
+To guard against overclaiming practical speedups, we evaluated the exact finite-$n$ crossover
+dimensions of Pass's constructive polynomial-packing algorithm~\cite{pass26} (Theorem~4.3,
+followed by Bini's approximate-to-exact conversion, Lemma~2.4). Pass bounds the error-degree
+growth only as $E_k \le C(64\rho^{6d})^k$; the explicit count $v_k = w^2 \Lambda^k$,
+$r_k = 64^k w^9 (2L_k-1)^{6d}$ modulo $\varepsilon$ is our own model of that bound, and the
+figures below are rough estimates under that model, not numbers stated in~\cite{pass26}.
+Minimizing $v_k$ over $(c,d,k)$ yields:
+\begin{itemize}
+  \item \emph{To beat schoolbook $O(n^3)$:} $v \approx 10^{2,608}$ modulo $\varepsilon$
+  ($c=4, d=73, k=50$; or $v \approx 10^{511}$ amortized over a batch of $w^3$ products),
+  growing to exact integer side length $V \gtrsim 10^{1.1\times 10^6}$ after Bini's
+  approximate-to-exact conversion.
+  \item \emph{To beat Strassen ($n^{2.807}$):} $v \approx 10^{7,562}$ modulo $\varepsilon$
+  ($V \gtrsim 10^{5.6\times 10^6}$ exact).
+  \item \emph{Standalone 1D polynomial-packing gadget (Theorem~3.1 of~\cite{pass26}):}
+  Even without matrix-multiplication recursion, the 1D border-rank gain is at most $1.20\times$
+  for equal-length polynomials ($1.50\times$ for $b=1$). Removing $\varepsilon$ via Bini
+  interpolation requires $k \ge 17$ variables ($>10^8$ batched polynomials of $16^{17}$
+  coefficients) for $a=b=16$; removing $\varepsilon$ via radix bit-packing ($\varepsilon = B$)
+  at least doubles coefficient bit-width or FHE noise budget, causing a net loss even in MPC
+  and FHE.
+\end{itemize}
+Consequently, practical sub-cubic advances remain the domain of exact ($\varepsilon$-free)
+small-$n$ bilinear search and structured (sparse, low-rank, or quantized) linear algebra, while
+Theorem~\ref{thm:main-rect} establishes the exact algebraic speed limit for generic dense
+matrix multiplication.
+
+\begin{thebibliography}{10}
+\bibitem{advxxz25}
+J.~Alman, R.~Duan, V.~Vassilevska Williams, Y.~Xu, Z.~Xu, and R.~Zhou.
+\newblock More asymmetry yields faster matrix multiplication.
+\newblock In \emph{SODA}, 2025.
+
+\bibitem{avz26}
+A.~Amanov, M.~van den Berg, and J.~Zuiddam.
+\newblock Multiplying matrices via polynomials: exposition and barriers.
+\newblock \emph{arXiv:2610.30054}, October 2026.
+
+\bibitem{bns19}
+J.~van den Brand, D.~Nanongkai, and T.~Saranurak.
+\newblock Dynamic matrix inverse: Improved algorithms and matching conditional lower bounds.
+\newblock In \emph{FOCS}, pages 456--480, 2019.
+
+\bibitem{cls21}
+M.~B.~Cohen, Y.~T.~Lee, and Z.~Song.
+\newblock Solving linear programs in the current matrix multiplication time.
+\newblock \emph{J. ACM}, 68(1):1--39, 2021.
+
+\bibitem{hugin26}
+Hugin-Hilbert.
+\newblock Rectangular matrix multiplication over arbitrary rings: exponent $9/4$.
+\newblock Lean~4 formalization, \code{github.com/Hugin-Hilbert/rectangular-matmul-rings}, October 2026.
+
+\bibitem{lu26}
+H.~L\"u.
+\newblock Polynomial separation of a shared tensor leg and matrix multiplication in arbitrary characteristic.
+\newblock \emph{arXiv:2610.18914}, October 2026.
+
+\bibitem{oai26upper}
+OpenAI.
+\newblock An upper bound of $9/4$ for the matrix multiplication exponent.
+\newblock Preprint, October 2, 2026.
+
+\bibitem{oai26ninefourths}
+OpenAI.
+\newblock The matrix multiplication exponent is nine fourths.
+\newblock Preprint, \code{github.com/openai/math} (Family 379), November 24, 2026.
+
+\bibitem{oai26lean}
+OpenAI.
+\newblock Lean~4 formalizations for Family~379 (\code{MatrixExponent}, \code{SpectralBooks}).
+\newblock \code{github.com/openai/math/tree/main/lean}, November 24, 2026.
+
+\bibitem{pass26}
+R.~Pass.
+\newblock Matrix multiplication from polynomial packings: A constructive and elementary proof of $\omega \le 9/4$.
+\newblock \emph{arXiv:2610.28627}, October 2026 (v2, October 30).
+
+\bibitem{sankowski04}
+P.~Sankowski.
+\newblock Dynamic transitive closure via dynamic matrix inverse (extended abstract).
+\newblock In \emph{FOCS}, pages 509--517, 2004.
+
+\bibitem{strassen88}
+V.~Strassen.
+\newblock The asymptotic spectrum of tensors.
+\newblock \emph{J. reine angew. Math.}, 384:102--152, 1988.
+
+\bibitem{uznanski26}
+P.~Uzna\'nski.
+\newblock Rectangular matrix multiplication from polynomial products.
+\newblock \emph{arXiv:2610.10494}, October 2026.
+
+\bibitem{zwick02}
+U.~Zwick.
+\newblock All pairs shortest paths using bridging sets and rectangular matrix multiplication.
+\newblock \emph{J. ACM}, 49(3):289--317, 2002.
+\end{thebibliography}
+
+\end{document}

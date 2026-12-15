@@ -1,0 +1,127 @@
+=================================================================
+  F_13^3 FUGLEDE & APOLARITY MASTER 4-LAYER VERIFICATION SUITE
+=================================================================
+
+[LAYER 0] Zero-float AST audit on Python generator and V1 verifier + C++ source check...
+  [OK] generate_certs.py: 0 float literals, 0 '/' divisions, 0 float/math imports
+  [OK] verifier_v1_py.py: 0 float literals, 0 '/' divisions, 0 float/math imports
+  [OK] verifier_v2_cpp.cpp: 0 float/double/cmath/sqrt tokens
+
+[LAYER 1] Regenerating exact certificates and running V1 Python verifier (+ 14 tampers)...
+Generating exact zero-float certificates...
+  Proving planar LB m91_s6_d4_c5: s=6, |D|<=4, max_col<=5...
+  Proving planar LB m91_s8_d5_c6: s=8, |D|<=5, max_col<=6...
+  Proving planar LB m91_s11_d9_c4: s=11, |D|<=9, max_col<=4...
+  Proving planar LB m91_s13_d10_c4: s=13, |D|<=10, max_col<=4...
+  Proving planar LB m39_s7_d5_c3: s=7, |D|<=5, max_col<=3...
+  Proving planar LB m39_s10_d8_c3: s=10, |D|<=8, max_col<=3...
+  Proving planar LB m39_s13_d10_c3: s=13, |D|<=10, max_col<=3...
+  Proving planar LB m78_s10_d7_c6: s=10, |D|<=7, max_col<=6...
+  Classifying mu_3-crosses & R-free D=7 center elimination...
+  Verifying 7x7 barycentric grid uniqueness under D=10...
+  Verifying |E|=91 Step 1.5 quadratic profiles, 4th moment & Expander Mixing...
+  Building all-prime Macaulay-Apolarity Catalecticant Compression table & witnesses...
+  Verifying |E|=39 K=8 unique base B_39...
+Wrote <package>/certs/alg2_certificates.json cleanly!
+=== V1 CLEAN-ROOM PYTHON VERIFIER (ZERO FLOATS) ===
+
+[CHECK 1] Independently verifying all 8 planar direction non-existence proofs...
+  [OK] m91_s6_d4_c5: s=6, |D|<=4, max_col<=5 -> 0 solutions (11 masks, 47 nodes)
+  [OK] m91_s8_d5_c6: s=8, |D|<=5, max_col<=6 -> 0 solutions (55 masks, 461 nodes)
+  [OK] m91_s11_d9_c4: s=11, |D|<=9, max_col<=4 -> 0 solutions (462 masks, 944088 nodes)
+  [OK] m91_s13_d10_c4: s=13, |D|<=10, max_col<=4 -> 0 solutions (330 masks, 5092859 nodes)
+  [OK] m39_s7_d5_c3: s=7, |D|<=5, max_col<=3 -> 0 solutions (55 masks, 516 nodes)
+  [OK] m39_s10_d8_c3: s=10, |D|<=8, max_col<=3 -> 0 solutions (462 masks, 119215 nodes)
+  [OK] m39_s13_d10_c3: s=13, |D|<=10, max_col<=3 -> 0 solutions (330 masks, 3335959 nodes)
+  [OK] m78_s10_d7_c6: s=10, |D|<=7, max_col<=6 -> 0 solutions (330 masks, 22367 nodes)
+
+[CHECK 2] Independently verifying Theorem 1 (Unconditional |E| = 91 exclusion)...
+  [OK] Theorem 1 (|E| = 91 unconditionally non-spectral, incl. 9 normalized 7-pt mu_3-crosses): ALL 5 STEPS VERIFIED!
+
+[CHECK 3] Independently verifying Theorem 2 (Macaulay-Apolarity Compression)...
+  [OK] Theorem 2 (All-prime Macaulay-Apolarity Compression + F_13 witnesses): VERIFIED!
+
+[CHECK 4] Independently verifying Theorem 3 (|E| = 39 lockdown, full PGL(2,13) orbits & K=8 uniqueness)...
+  [OK] Theorem 3 (PGL(2,13) 5 orbits sum=3003, K=10/K=9=0, full K=8 unique B_39, D=5): VERIFIED!
+
+[CHECK 5] Independently verifying Theorem 4 (|E| = 78 degree-7 moments)...
+  [OK] Theorem 4 (|E| = 78 unconditional D=7 moment vanishing): VERIFIED!
+
+[CHECK 5b] Strict field-by-field certificate audit (100% of JSON fields locked): VERIFIED!
+
+[CHECK 6] Running 14 adversarial tamper/mutation tests (8 math + 6 JSON; ALL MUST FAIL)...
+  [TAMPER 1 CAUGHT] Relaxing m91 s=11 |D|<=9 to |D|<=10 produces an explicit counterexample
+  [TAMPER 2 CAUGHT] Relaxing m39 s=13 |D|<=10 to |D|<=11 produces an explicit counterexample
+  [TAMPER 3 CAUGHT] Dropping c_min from 8 to 7 leaves 1 Expander Mixing survivors
+  [TAMPER 4 CAUGHT] At cA=8, fourth-moment M_other_max = 79 > 77
+  [TAMPER 5 CAUGHT] Relaxing 7x7 grid line bound from <=4 to <=12 yields valid barycentric grids
+  [TAMPER 6 CAUGHT] Perturbing one point of B_39 breaks central symmetry and deg-6 moments
+  [TAMPER 7 CAUGHT] Non-ideal operator Z^2 does NOT annihilate F_4(E_rnc)
+  [TAMPER 8 CAUGHT] Bumping Macaulay cap 45 -> 46 jumps max H(5) from 14 to 15
+  [TAMPER 9 (JSON dfs_nodes) CAUGHT] Mutated certificate field strictly rejected
+  [TAMPER 10 (JSON normalized_7pt_d5_count) CAUGHT] Mutated certificate field strictly rejected
+  [TAMPER 11 (JSON grid_7x7_D10.hits) CAUGHT] Mutated certificate field strictly rejected
+  [TAMPER 12 (JSON expander_mixing_min_gap) CAUGHT] Mutated certificate field strictly rejected
+  [TAMPER 13 (JSON K8 deg_le_3_K8_hits) CAUGHT] Mutated certificate field strictly rejected
+  [TAMPER 14 (JSON theorem4_m78.pencil_6line_nonfactor_ub) CAUGHT] Mutated certificate field strictly rejected
+
+ALL V1 CHECKS AND ALL 14/14 TAMPER TESTS PASSED (ZERO FLOATS)!
+
+[LAYER 2] Compiling and running V2 standalone C++17 (-O3 -Wall -Wextra -Werror) verifier (+ 10 tampers)...
+=== V2 CLEAN-ROOM C++17 VERIFIER (ZERO FLOATS) ===
+
+[CHECK 1] Verifying all 8 planar direction non-existence proofs over F_13^2...
+  [OK] m91_s6_d4_c5: s=6, |D|<=4, max_col<=5 -> 0 solutions (11 masks, 47 nodes)
+  [OK] m91_s8_d5_c6: s=8, |D|<=5, max_col<=6 -> 0 solutions (55 masks, 461 nodes)
+  [OK] m91_s11_d9_c4: s=11, |D|<=9, max_col<=4 -> 0 solutions (462 masks, 944088 nodes)
+  [OK] m91_s13_d10_c4: s=13, |D|<=10, max_col<=4 -> 0 solutions (330 masks, 5092859 nodes)
+  [OK] m39_s7_d5_c3: s=7, |D|<=5, max_col<=3 -> 0 solutions (55 masks, 516 nodes)
+  [OK] m39_s10_d8_c3: s=10, |D|<=8, max_col<=3 -> 0 solutions (462 masks, 119215 nodes)
+  [OK] m39_s13_d10_c3: s=13, |D|<=10, max_col<=3 -> 0 solutions (330 masks, 3335959 nodes)
+  [OK] m78_s10_d7_c6: s=10, |D|<=7, max_col<=6 -> 0 solutions (330 masks, 22367 nodes)
+
+[CHECK 2] Verifying Theorem 1 (Unconditional |E| = 91 exclusion)...
+  [OK] Theorem 1 (|E| = 91 unconditionally non-spectral): ALL 5 STEPS VERIFIED!
+
+[CHECK 3] Verifying Theorem 2 (All-prime Macaulay-Apolarity Compression)...
+  [OK] Theorem 2 (All-prime Macaulay-Apolarity Compression + F_13 witnesses): VERIFIED!
+
+[CHECK 4] Verifying Theorem 3 (|E| = 39 no 3 layers, K<=8, max plane <= 9, unique B_39, D=5)...
+  [OK] Theorem 3 (full K=8 deg<=3 & deg4 max<=9 across all 5 orbits -> unique B_39): VERIFIED!
+
+[CHECK 5] Verifying Theorem 4 (|E| = 78 unconditional D=7 moments)...
+  [OK] Theorem 4 (|E| = 78 degree-7 moments): VERIFIED!
+
+[CHECK 6] Running 10 adversarial tamper/mutation tests (ALL MUST FAIL)...
+  [TAMPER 1 CAUGHT] m91 s=11 |D|<=10 max_col<=4 produces an explicit counterexample
+  [TAMPER 2 CAUGHT] m39 s=13 |D|<=11 max_col<=3 produces an explicit counterexample
+  [TAMPER 3 CAUGHT] Dropping c_min 8 -> 7 leaves 1 Expander Mixing survivors
+  [TAMPER 4 CAUGHT] At cA=8, fourth-moment M_other_max = 79 > 77
+  [TAMPER 5 CAUGHT] Relaxing 7x7 grid line bound <=4 to <=12 yields valid grids
+  [TAMPER 6 CAUGHT] Perturbing one point of B_39 breaks central symmetry & deg-6 moments
+  [TAMPER 7 CAUGHT] Non-ideal operator Z^2 does NOT annihilate F_4(E_rnc)
+  [TAMPER 8 CAUGHT] Bumping Macaulay cap 45 -> 46 jumps max H(5) from 14 to 15
+  [TAMPER 9 CAUGHT] Relaxing normalized 7-pt |D|<=5 to |D|<=6 yields non-mu_3-cross sets
+  [TAMPER 10 CAUGHT] Relaxing m91 s=13 |D|<=10 line bound max_col<=4 to <=5 yields a counterexample
+
+ALL V2 C++17 CHECKS AND ALL 10/10 TAMPER TESTS PASSED (ZERO FLOATS)!
+
+[LAYER 3] Building Core-Lean 4 formalization and auditing transitive axioms...
+✔ [2/4] Built Alg2Lean (729ms)
+Build completed successfully (4 jobs).
+[LEAN-AUDIT] Alg2Lean.veronese_deg7_m91: PASS (axioms=[Classical.choice, Quot.sound, propext], 0 sorryAx, 0 native_decide, 0 ofReduceBool)
+[LEAN-AUDIT] Alg2Lean.pm1_sum_mod13_constant: PASS (axioms=[Quot.sound, propext], 0 sorryAx, 0 native_decide, 0 ofReduceBool)
+[LEAN-AUDIT] Alg2Lean.veronese_deg8_m91: PASS (axioms=[Classical.choice, Quot.sound, propext], 0 sorryAx, 0 native_decide, 0 ofReduceBool)
+[LEAN-AUDIT] Alg2Lean.veronese_deg9_m91: PASS (axioms=[Classical.choice, Quot.sound, propext], 0 sorryAx, 0 native_decide, 0 ofReduceBool)
+[LEAN-AUDIT] Alg2Lean.veronese_deg10_m91: PASS (axioms=[Classical.choice, Quot.sound, propext], 0 sorryAx, 0 native_decide, 0 ofReduceBool)
+[LEAN-AUDIT] Alg2Lean.m91_fourth_moment_forces_c_ge_8: PASS (axioms=[Quot.sound, propext], 0 sorryAx, 0 native_decide, 0 ofReduceBool)
+[LEAN-AUDIT] Alg2Lean.m91_expander_mixing_kill: PASS (axioms=[Classical.choice, Quot.sound, propext], 0 sorryAx, 0 native_decide, 0 ofReduceBool)
+[LEAN-AUDIT] Alg2Lean.macaulay_slope3_all_primes: PASS (axioms=[Classical.choice, Quot.sound, propext], 0 sorryAx, 0 native_decide, 0 ofReduceBool)
+[LEAN-AUDIT] Alg2Lean.central_lower_size_divisibility: PASS (axioms=[Classical.choice, Quot.sound, propext], 0 sorryAx, 0 native_decide, 0 ofReduceBool)
+[LEAN-AUDIT] Alg2Lean.veronese_deg5_m39: PASS (axioms=[Classical.choice, Quot.sound, propext], 0 sorryAx, 0 native_decide, 0 ofReduceBool)
+[LEAN-AUDIT] ALL 10/10 THEOREMS CLEAN!
+
+=================================================================
+  ALL 4 VERIFICATION LAYERS PASSED CLEANLY!
+=================================================================
+bash run_all.sh  65.37s user 2.67s system 87% cpu 1:17.67 total

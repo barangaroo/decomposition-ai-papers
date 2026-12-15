@@ -1,0 +1,31 @@
+=== [1] First-Principles Verification of the 4 Single-Qutrit Magic-State Orbits ===
+  Exact discrete Wigner check: Strange=[Fraction(-1, 3), Fraction(1, 6), Fraction(1, 6), Fraction(1, 6), Fraction(1, 6), Fraction(1, 6), Fraction(1, 6), Fraction(1, 6), Fraction(1, 6)], Norrell=[Fraction(-1, 6), Fraction(-1, 6), Fraction(1, 6), Fraction(1, 6), Fraction(1, 6), Fraction(1, 6), Fraction(1, 6), Fraction(1, 6), Fraction(1, 3)] -> BOTH have sum-neg=-1/3 (mana=log3(5/3)), DISTINCT orbits!
+  Exact Hadamard eigenstate check: H_3 (1+sqrt(3), 1, 1)^T == (1+sqrt(3), 1, 1)^T in Q(z9, sqrt(3))!
+  Exact Howard-Vala T_3 check: T_3 X T_3^dagger = z9 * X * diag(1, w^2, 1) in single-qutrit Clifford group!
+  Full single-qutrit projective Clifford group (order 216): orbit sizes |O(Stab)|=12, |O(S)|=9, |O(N)|=36, |O(H3)|=54, |O(T3)|=72 — all 5 pairwise disjoint!
+
+=== [2] Clean-Room Exact Replay of norrell_witnesses_exact.json (m = 4, 5, 8, 10) ===
+  All 4 JSON 1-qutrit atoms independently confirmed in S_1 (|S_1|=12) and stabilized by their Pauli generators.
+  [CLEAN-ROOM PASS] m4_rank7: m=4, rank=7, all 3^4=81 amplitudes EXACT in Q(w) (0.00s), gamma <= 0.44281094
+  [CLEAN-ROOM PASS] m5_rank10: m=5, rank=10, all 3^5=243 amplitudes EXACT in Q(w) (0.02s), gamma <= 0.41918065
+  [CLEAN-ROOM PASS] m8_rank36: m=8, rank=36, all 3^8=6561 amplitudes EXACT in Q(w) (1.50s), gamma <= 0.40773244
+  [CLEAN-ROOM PASS] m10_rank92: m=10, rank=92, all 3^10=59049 amplitudes EXACT in Q(w) (22.41s), gamma <= 0.41159093
+  Headline decimals verified exact: (1+log_3 2)/4 = 0.40773244, diff vs LR26 = -0.01288740, diff vs m=5 = -0.01144822
+
+=== [3] Clean-Room Exact Verification of Small-Copy Upper Bounds (All 4 Orbits in K = Q(z9, sqrt(3))) ===
+  [CLEAN-ROOM PASS] Strange |S>^1..4 upper bounds (2, 2, 4, 4) with full stabilizer group certification.
+  [CLEAN-ROOM PASS] Hadamard |H_3>^1..3 upper bounds (2, 3, 4) via independent closed-form Q(w,sqrt(3)) algebra!
+  [CLEAN-ROOM PASS] Qutrit |T_3>^1..2 upper bounds (3, 3) with full stabilizer group certification.
+
+=== [4] Clean-Room Adversarial Tamper/Mutation Suite (6 Mutations, ALL Must Fail) ===
+  [REJECTED as expected] M1: Drop 1 term from m=8 (35 terms)
+  [REJECTED as expected] M2: Bump numerator of 1 coeff in m=8 by +1
+  [REJECTED as expected] M3: Swap single-qutrit stabilizer label in 1 word of m=8
+  [REJECTED as expected] M4: Drop 1 term from m=10 (91 terms)
+  [REJECTED as expected] M5: Perturb 1 coeff in m=10 by 1/10^6
+  [REJECTED as expected] M6: Duplicate product word in m=8
+
+ALL CLEAN-ROOM UPPER-BOUND & MUTATION CHECKS PASSED in 72.34s.
+real 72.38
+user 40.20
+sys 0.23

@@ -1,0 +1,871 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\documentclass[
+  11pt,
+  a4paper,
+]{article}
+\usepackage{xcolor}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{longtable,booktabs,array}
+\usepackage{caption}
+\captionsetup[table]{skip=6pt}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{amsmath,amssymb}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  pdftitle={The four-step binomial determinant products (10.5)-(10.7) of Koutschan, Krattenthaler and Schlosser, by octahedral harmonics (computer-assisted)},
+  pdfauthor={Aditya Reddy Pullagurla},
+  colorlinks=true,
+  linkcolor={blue},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{The four-step binomial determinant products (10.5)--(10.7) of Koutschan, Krattenthaler and Schlosser, by octahedral harmonics (computer-assisted)}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\author{Aditya Reddy Pullagurla (decomposition.ai)}
+\date{11 December 2026 \quad\textperiodcentered\quad doi:\href{https://doi.org/10.5281/zenodo.25077353}{10.5281/zenodo.25077353} \quad\textperiodcentered\quad Preprint, not peer reviewed}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Koutschan, Krattenthaler and Schlosser conjectured gamma-product evaluations for five
+determinants of the form
+\(G_{\alpha,\beta,\gamma,\delta}(n)=\det_{0\le i,j<n}\bigl(2^{i+\beta}\binom{i+4j+\gamma}{4j+\alpha}+\binom{-i+4j+\delta}{4j+\alpha}\bigr)\)
+(their Conjecture 23, equations (10.5)--(10.9)). Chen, Chern and Yoshida proved (10.8) and (10.9). We
+prove all five evaluations for every \(n\ge1\) by one argument; the evaluations (10.5), (10.6) and
+(10.7) are the cases for which we found no earlier proof. A binomial Vandermonde factor is removed
+from each determinant. The small determinant that remains is a block of Krawtchouk coefficients, and
+it is a block of the projection onto a character space of the octahedral group acting on binary forms.
+Its determinant is the reciprocal of a Gram determinant, which is computed by restricting ternary
+harmonic polynomials to the null cone; for one of the two characters the determinant of the
+underlying Fischer inner product is, up to a power of two, the reciprocal of a determinant computed by
+Dunkl. The resulting factorial product is compared with the conjectured gamma
+products by induction on \(n\) in steps of four. The proof is computer-assisted in that last step:
+the twenty step identities (five determinants, four residue classes) are verified symbolically by an
+attached program and are not written out, and the base cases \(n\le16\) are verified by exact
+computation. With the shift identities (10.10)--(10.12) of the same conjecture, for which Lean proofs
+by others are public and were not checked by us, the products (10.7)--(10.9) give closed forms for
+thirteen further determinants; nine of these already followed from earlier work. This preprint is not peer
+reviewed.
+\end{abstract}
+
+\section{Introduction and prior work}\label{introduction-and-prior-work}
+
+Koutschan, Krattenthaler and Schlosser \href{https://arxiv.org/abs/2401.08481v1}{[KKS, \S10]}
+study the determinants \(G_{\alpha,\beta,\gamma,\delta}(n)\) defined in Section~\ref{determinant-evaluations}, with the binomial
+convention (1.2) of [KKS]. They report eighteen parameter choices for which the determinant appears to
+factor completely. Their Proposition 22 proves three relations among these determinants, equations
+(10.2)--(10.4). Their Conjecture 23 consists of five product evaluations, equations (10.5)--(10.9),
+stated for all \(n\ge1\), and three chains of identities between determinants with different
+parameters, equations (10.10)--(10.12), stated for \(n\ge3\). Their Conjecture 21, equation (10.1),
+concerns the determinant of (10.8). In [KKS, \S11] these are listed among the determinants the authors
+were not able to prove.
+
+\textbf{What was known.} Chen, Chern and Yoshida
+\href{https://arxiv.org/abs/2507.15665v2}{[CCY, Theorem 5.1]} proved (10.9) and (10.8), by the
+holonomic Ansatz with modular reduction. Lean 4 proofs of the identities (10.10)--(10.12) were
+published in October 2026 in the trureturing repository [TR]; adaptations of them appear in two other
+public repositories [OMA, L4H]. We have not compiled or checked these Lean developments, and they are
+not peer reviewed. The record of the trureturing proof of (10.10) already notes that, with (10.8)
+from [CCY], it gives product formulas for seven further determinants [TR, issue 19236].
+
+\textbf{What is added here.} A proof of (10.5), (10.6) and (10.7), and a second proof of (10.8) and
+(10.9) by the same argument (Theorem 1). The comparison of the two product forms in the last step is
+done by computer (Section~\ref{comparison-with-the-gamma-products}).
+
+\textbf{Methods and credit.} The Gram determinant in Section~\ref{the-harmonic-gram-product} is computed by a radial
+decomposition of harmonic polynomials. Dunkl \href{https://arxiv.org/abs/math/0207122v1}{[D, Section 3,
+Theorem 3]} computed in this way the Gram determinant of the harmonic polynomials invariant under the
+hyperoctahedral group \(B_N\), for a family of inner products with a parameter \(\kappa\). For the character with \(\eta=0\), the
+determinant of the Fischer inner product that underlies (H1), before the normalisation by
+\(2^LL!\) and the scalars of the restriction to binary forms, is the reciprocal of Dunkl's determinant
+for three variables and \(\kappa=p\), up to a power of two: with \(n\) the degree in the squared
+variables and \(L=2n+3p\), the product of the two determinants is \(4^{n\,d(n,3)}\) in the notation of
+[D], and four times the radial factor \(i\,(2n-i-1+\tfrac32+3\kappa)\) of [D] is the factor
+\(2i(2L-2i+1)\) here. We compared the two closed formulas for \(2\le n\le40\) with the attached program
+\texttt{dunkl\_comparison.py} and did not derive the relation in general. We claim nothing new for
+that case. The alternating case \(\eta=1\), the transfer to binary forms, and the link with the binomial
+determinants are, as far as we found, not in [D]. A 1981 paper of Dunkl [D81] treats spherical
+harmonics invariant under the cube group and Krawtchouk polynomials; we could not obtain it and have
+not read it, so we cannot say how much of Sections~\ref{the-harmonic-gram-product} and~\ref{octahedral-projection-and-its-gram-determinant} overlaps with it.
+
+\textbf{Search statement.} We found no earlier proof of (10.5), (10.6) or (10.7). We searched arXiv,
+OpenAlex (including the seven works it lists as citing [KKS], and later works of the first authors of [KKS]
+and [CCY]), Zenodo, GitHub (repositories, code, issues and pull requests) and the web, on 11 December
+2026. On that day the Lean4Human project listed (10.5), (10.6) and (10.7) as open problems, posted on
+8 December 2026, with no proof submitted [L4H]. The MathDB problem list has entries for other statements of
+[KKS], none with a posted solution, and no separate entry for (10.5)--(10.9). This is not a claim of priority.
+
+\section{Determinant evaluations}\label{determinant-evaluations}
+
+For integral parameters and \(n\ge1\) put
+\[G_{\alpha,\beta,\gamma,\delta}(n)=
+\det_{0\le i,j<n}
+\left(2^{i+\beta}\binom{i+4j+\gamma}{4j+\alpha}
++\binom{-i+4j+\delta}{4j+\alpha}\right).\] For a nonnegative lower index
+\(k\) use the falling-factorial definition
+\(\binom{x}{k}=x^{\underline k}/k!\), and use zero for \(k<0\).
+
+\textbf{Theorem 1.} For every integer \(n\ge1\), the five determinant
+evaluations below hold. The labels refer to equations in
+\href{https://arxiv.org/html/2401.08481v1\#S10}{Koutschan,
+Krattenthaler, and Schlosser, Conjecture 23}.
+
+\[\begin{aligned}
+G_{0,2,3,-1}(n)&=\prod_{i=1}^n
+ \frac{(2i-1)(4i-3)(4i-1)\,\Gamma(6i)\,\Gamma((i+3)/4)}
+ {i(i+1)(i+2)(3i-1)\,\Gamma(5i-1)\,\Gamma((5i+3)/4)}, & (10.5)\\
+G_{1,3,6,0}(n)&=\prod_{i=1}^n
+ \frac{8(2i-1)(2i+1)^2(4i-1)(4i+1)\,\Gamma(6i+2)\,\Gamma((i+2)/4)}
+ {(i+1)(i+2)(i+3)(i+4)\,\Gamma(5i+2)\,\Gamma((5i+6)/4)}, & (10.6)\\
+G_{1,1,0,-2}(n)&=-4\prod_{i=1}^n
+ \frac{(3i-2)\,\Gamma(6i-5)\,\Gamma(i/4)}
+ {8\,\Gamma(5i-4)\,\Gamma(5i/4)}, & (10.7)\\
+G_{3,0,3,3}(n)&=2\prod_{i=1}^n
+ \frac{\Gamma(6i-1)\,\Gamma((i+3)/4)}
+ {\Gamma(5i)\,\Gamma((5i-1)/4)}, & (10.8)\\
+G_{2,1,2,0}(n)&=\prod_{i=1}^n
+ \frac{\Gamma(6i-1)\,\Gamma((i+2)/4)}
+ {2(2i-1)\,\Gamma(5i-1)\,\Gamma((5i-2)/4)}. & (10.9)
+\end{aligned}\]
+
+Equations (10.8) and (10.9) were proved by Chen, Chern and Yoshida [CCY, Theorem 5.1]; the argument
+below gives a second proof of them. Equations (10.5), (10.6) and (10.7) are the cases for which we
+found no earlier proof. The proof
+is computer-assisted in one step, the comparison of two product forms in
+Section~\ref{comparison-with-the-gamma-products}; everything before that step is proved on paper.
+
+We remove a binomial Vandermonde factor from each determinant. The
+resulting small matrix is a coefficient block of an octahedral
+projection on binary forms. Its determinant is the reciprocal of a Gram
+determinant, up to explicit factors. Restricting ternary harmonics to
+the null cone gives the Gram determinant through orthogonal monomial
+orbit sums and radial eigenvalues. The radial decomposition follows Dunkl [D, Section 3], who used it for the
+Gram determinant of hyperoctahedral invariant harmonic polynomials; see
+Section~\ref{introduction-and-prior-work} for what is taken from there.
+
+\section{A Krawtchouk coefficient
+block}\label{a-krawtchouk-coefficient-block}
+
+Write \(a=\alpha\), \(q=\gamma-\alpha\), and \(\ell=\alpha-\delta-1\).
+Assume \(n\ge1\), \(0\le\ell\le a\), \(q\ge0\), and \(q\ell=0\), with
+integral parameters. Put \[N=n-1-a+\ell,\qquad D=6n+q+\ell-1,\qquad
+E=\{N,N-4,N-8,\ldots\}\cap\mathbb Z_{\ge0},\] and
+\[A(n;a,\beta,q)=2^{\beta n+3\binom n2}
+\prod_{j=0}^{n-1}\frac{j!(4j+a+q)!}{(j+q)!(4j+a)!}.\] Define the
+Krawtchouk coefficient matrix on \(E\) by
+\[\mathcal K_D(e,f)=[z^f](1-z)^e(1+z)^{D-e},\qquad e,f\in E.\] Then the
+following exact reduction holds: \[\boxed{\displaystyle
+G_{a,\beta,a+q,a-\ell-1}(n)
+=A(n;a,\beta,q)
+\det\!\left(I+(-1)^\ell 2^{3-3n-\beta}\mathcal K_D(E,E)\right).}
+\tag{K1}\] The empty correction determinant is one. We write \(m=|E|\) for the
+order of this matrix.
+
+\subsection{Interpolation of the binomial
+part}\label{interpolation-of-the-binomial-part}
+
+Write \(k_j=4j+a\) and \(\theta_j=k_j+q+1\) for \(0\le j<n\). Split the
+matrix into \(A_0+B\) with entries \[(A_0)_{ij}=
+2^{i+\beta}\binom{k_j+q}{q}\frac{(\theta_j)_i}{(q+1)_i},
+\qquad
+B_{ij}=(-1)^a\binom{i+\ell}{k_j}.\] The second identity is binomial
+reflection. Factoring rows and columns in \(A_0\) leaves monic
+polynomials of degrees \(0,\ldots,n-1\) at the nodes \(\theta_j\). The
+resulting Vandermonde determinant gives \(A(n;a,\beta,q)\). Since
+\(B_{ij}=0\) for \(k_j>n-1+\ell\), only its first \(m=|E|\) columns can
+be nonzero. The determinant ratio is \(\det(I+M)\) for
+\(M=(A_0^{-1}B)_{0\le u,j<m}\).
+
+Let \(L_u(T)\) be the polynomial of degree less than \(n\) with
+\(L_u(\theta_j)=\delta_{uj}\). Set \(w_u=\binom{k_u+q}{q}\). Taking the
+finite difference \(\Delta\) on \(h\mapsto L_u(-h)\) and writing that
+polynomial in the basis \(\binom{h}{i}=(-1)^i(-h)_i/i!\) gives
+\[M_{uj}=\frac{(-1)^a2^{-\beta}}{w_u}
+\sum_{i=0}^{n-1}\binom{q+i}{i}(-1/2)^i
+\binom{i+\ell}{k_j}\,\Delta^i L_u(-h)\big|_{h=0}.
+\tag{K2}\] Indeed, the coefficient of \((T)_i\) in \(L_u(T)\) is
+\((-1)^i\Delta^i L_u(-h)|_{h=0}/i!\). Applying this interpolation
+polynomial to the moment equations \(A_0 X=B\) gives (K2).
+
+\subsection{Reduction of the coefficient
+matrix}\label{reduction-of-the-coefficient-matrix}
+
+Use \(x=(\theta_{n-1}-T)/4\) and \(v=(1+w)^{1/4}\). The nodes in \(x\)
+are \(n-1-j\). Dividing \(x^{\underline n}\) by \(x-(n-1-u)\) gives the
+expansion \[L_u(-h)=\frac{(-1)^u}{u!(n-1-u)!}
+\sum_{d=0}^u(-1)^d u^{\underline d}(n-1-d)!
+[w^{n-1-d}]v^{\theta_{n-1}+h}.\] The division identity follows by
+multiplying the sum in falling factorials by \(x-(n-1-u)\) and
+cancelling adjacent terms. Acting on \(v^h\) with \(\Delta^i\)
+contributes \((v-1)^i\). Extract \(\binom{i+\ell}{k_j}\) as the
+coefficient of \(t^{k_j}\) in \((1+t)^{i+\ell}\). The sum in (K2) can
+then be extended to all \(i\ge0\) since \((v-1)^i\) has order \(i\) in
+\(w\). Put \(z=(v-1)/(v+1)\). The sum gives \[(1+t)^\ell
+\left(1+\frac{(v-1)(1+t)}2\right)^{-q-1}
+=\left(\frac{2}{v+1}\right)^{q+1}(1+t)^\ell(1+zt)^{-q-1}.\] For
+\(\ell=0\) the coefficient of \(t^{k_j}\) in the last two factors is
+\(w_j(-z)^{k_j}\). For \(q=0\), use \(k_j\ge\ell\) to obtain the
+coefficient \((-1)^{k_j}z^{k_j-\ell}(z-1)^\ell\), with \(w_j=1\). The
+two expressions agree at \(q=\ell=0\). The sign \((-1)^{k_j}=(-1)^a\)
+cancels the one in (K2).
+
+In the resulting residue make the substitution
+\(w=v^4-1=8z(1+z^2)/(1-z)^4\). Its derivative is \(8(1+z)^3/(1-z)^5\).
+For \(F(z)=(1+z)^{5n+a+q}(1-z)^N\), the transformed coefficient
+satisfies \[\begin{aligned}
+&[w^{n-1-d}]v^{\theta_{n-1}}
+ \left(\frac{2}{v+1}\right)^{q+1}z^{k_j-\ell}(1-z)^\ell\\
+&\hspace{1cm}=8^{1-n+d}[z^N]F(z)
+\left(\frac{z(1+z^2)}{(1-z)^4}\right)^d
+\frac{z^{4j}}{(1-z^4)^n}.
+\end{aligned}
+\tag{K3}\] For the denominator, use
+\((1+z^2)^{-n}=(1-z^2)^n(1-z^4)^{-n}\).
+
+For clarity, introduce the \(m\times m\) matrices \[\begin{gathered}
+P_{ud}=\binom ud,\qquad V_{uu}=(-1)^u\binom{n-1}{u},
+\qquad D_{8,uu}=8^u,\qquad W_{uu}=w_u,\\
+U_{hj}=\binom{n+h-j-1}{h-j}\quad(h\ge j),\qquad U_{hj}=0\quad(h<j),\\
+K_{dh}=[z^N]F(z)
+\left(\frac{z(1+z^2)}{(1-z)^4}\right)^d z^{4h}.
+\end{gathered}\] Equations (K2) and (K3) give
+\(M=\kappa W^{-1}VP D_8V^{-1}KUW\), with
+\(\kappa=(-1)^\ell2^{3-3n-\beta}\). The binomial convolution \(UVP=PV\)
+follows from \[\sum_{h=j}^i \binom{n+i-h-1}{i-h}(-1)^h
+\binom{n-1}{h}\binom hj
+=(-1)^j\binom{n-1}{j}\binom ij.\] To get the right-hand side, extract
+degree \(i-j\) in \((1-z)^{-n}(1-z)^{n-1-j}\). Conjugation therefore
+gives \(M\sim\kappa KP D_8\). Summing the columns using
+\(\sum_{h\ge j}\binom hj z^{4h}=z^{4j}/(1-z^4)^{j+1}\), and conjugating
+by \(D_8\), gives the entries
+\[\kappa[z^N]F(z)(v^4-1)^d\frac{(z^4/(1-z^4))^j}{1-z^4}.\] The sums can
+be extended beyond \(h=m-1\) since \(4m>N\). Conjugating by \(P\)
+changes \((v^4-1)^d\) into \(v^{4d}\). On the right the inverse Pascal
+matrix changes \((z^4/(1-z^4))^j/(1-z^4)\) into \(z^{4j}\). This is the
+power-series identity
+\(\sum_{h\ge j}(-1)^{h-j}\binom hj b^h=b^j/(1+b)^{j+1}\) for
+\(b=z^4/(1-z^4)\). Finally \[F(z)v^{4d}=(1-z)^{N-4d}(1+z)^{D-N+4d},\]
+which gives the claimed matrix after setting \(e=N-4d\), \(f=N-4j\).
+
+\subsection{The determinant in (10.8)}\label{the-determinant-in-10.8}
+
+For \(a=3,\beta=0,q=0,\ell=-1\), the first row of the original matrix is
+constant two. Dividing it by two leaves the binomial part \(A_0\) as
+above and makes the first row of \(B\) vanish. For \(i\ge1\), the
+correction is \(B_{ij}=(-1)^3\binom{i-1}{k_j}\); its column support is
+\(k_j\le n-2\). Thus the correction uses
+\(E=\{n-5,n-9,\ldots\}\cap\mathbb Z_{\ge0}\).
+
+Equation (K2) now uses \(i\ge1\). The necessary coefficient extraction
+uses \[\frac{1}{1+t}\left(\frac{1-z}{1+zt}-1\right)
+=-\frac{z}{1+zt}.\] Its coefficient at \(t^{k_j}\) is
+\((-1)^{k_j+1}z^{k_j+1}\). In the generic calculation with \(q=0\) the
+corresponding quantity is the product of the prefactor
+\(2/(v+1)=1-z\) and the coefficient
+\((-1)^{k_j}z^{k_j-\ell}(z-1)^{\ell}\); at \(\ell=-1\) this product is
+\((1-z)(-1)^{k_j}z^{k_j+1}(z-1)^{-1}=(-1)^{k_j+1}z^{k_j+1}\), the same
+expression. Here the prefactor is already contained in the displayed
+extraction. So the remainder of (K3) and the triangular conjugations
+apply with \(\ell=-1\). Restoring the first-row factor of two proves \[G_{3,0,3,3}(n)
+=2A(n;3,0,0)\det\!\left(I-2^{3-3n}\mathcal K_{6n-2}(E,E)\right).\]
+
+\section{The harmonic Gram product}\label{the-harmonic-gram-product}
+
+Use the affine polynomials
+\[Z=z(z^4-1),\qquad P=1+14z^4+z^8,\qquad Q=1-33z^4-33z^8+z^{12},\] and
+homogenize them to degrees \(6,8,12\), respectively. The following
+formula holds in every degree.
+
+Let \(L\ge0\) be an integer, let \(p\in\{0,1\}\) be its parity, and
+choose \(\eta\in\{0,1\}\). Set \[N=(L-3p-6\eta)/2,\qquad
+\mathcal B_N=\{(b,c)\in\mathbb Z_{\ge0}^2:2b+3c=N\},\qquad
+h_N=|\mathcal B_N|.\] In degree \(2L\), use the basis indexed by
+\((b,c)\in\mathcal B_N\) consisting of the binary forms
+\(Z^{p+2c}P^bQ^\eta\), with the homogeneous forms defined above. Denote
+its Gram matrix for the monomial weights \(1/\binom{2L}{k}\) by
+\(\mathcal H_{L,\eta}\). Define \[F_N(p,\eta)=
+\prod_{\substack{\lambda_1\ge\lambda_2+\eta,\;\lambda_2\ge\lambda_3+\eta,\;\lambda_3\ge0\\
+\lambda_1+\lambda_2+\lambda_3=N+3\eta}}
+\frac{6}{\prod_{v\ge0}m_v(\lambda)!}
+\prod_{i=1}^{3}(2\lambda_i+p)! ,
+\qquad m_v(\lambda)=|\{i:\lambda_i=v\}|.\] For \(N<0\) set \(F_N=1\).
+Then \[\boxed{\displaystyle
+\det\mathcal H_{L,\eta}
+=\frac{F_N(p,\eta)}{F_{N-1}(p,\eta)}
+ \frac{2^{\sum_{(b,c)\in\mathcal B_N}(4p+8b+8c+10\eta)}}
+ {(2^LL!)^{h_N}
+ \displaystyle\prod_{j=1}^N[\,2j(2L-2j+1)\,]^{h_{N-j}}}.}
+\tag{H1}\] All products over an empty index set are one.
+
+\subsection{Harmonic restriction to binary
+forms}\label{harmonic-restriction-to-binary-forms}
+
+Use ternary coordinates \(u,v,w\), the quadratic polynomial
+\(R=u^2+v^2+w^2\), and the Fischer inner product in which monomials of
+exponent \((i,j,k)\) are orthogonal with squared norms \(i!j!k!\).
+Multiplication by \(R\) is adjoint to the Laplacian. On forms of degree
+\(L\), the orthogonal complement of \(R\) times the degree-\((L-2)\)
+forms therefore consists of the homogeneous harmonics.
+
+Under the substitution
+\[(u,v,w)=\bigl((X^2-Y^2)/2,\ (X^2+Y^2)/(2\mathrm i),\ XY\bigr)
+\tag{H2}\] the polynomial \(R\) vanishes. The substitution maps onto the
+binary forms of degree \(2L\), since \(u+\mathrm i v,-u+\mathrm i v,w\)
+map to \(X^2,Y^2,XY\). The kernel has dimension \(\binom L2\), equal to
+the dimension of \(R\) times the degree-\((L-2)\) forms, so restriction
+identifies the harmonic complement with the binary space. The same
+argument covers \(L=0,1\) with zero kernel.
+
+On harmonics, restriction divides the inner product by \(2^L L!\). To
+see this, for any \(a,b\in\mathbb C\) put
+\(A=(a^2-b^2,\mathrm i(a^2+b^2),2ab)\). The harmonic form
+\((A\cdot(u,v,w))^L\) restricts to \((aX+bY)^{2L}\). These binary powers
+span, so their preimages span the harmonics. For two such vectors
+\(A,A'\) from \((a,b),(a',b')\), one has
+\[A\cdot\overline{A'}=2(a\overline{a'}+b\overline{b'})^2.\] The Fischer
+inner product of the ternary powers is \(L!(A\cdot\overline{A'})^L\) by
+multinomial expansion. The corresponding binary inner product is
+\((a\overline{a'}+b\overline{b'})^{2L}\). This proves the normalization.
+
+The two lifts of the rotations used in the next section send \((u,v,w)\)
+in (H2) to \((-v,u,w)\) and \((w,-v,u)\), respectively. They generate
+the determinant-one signed permutations of \(u,v,w\), the rotations of
+the coordinate octahedron. The character \(\sigma\) equals the sign of
+the coordinate permutation since both generators are odd in both
+descriptions. The harmonic restriction is equivariant for these actions.
+
+\subsection{Fischer volume and the radial
+factors}\label{fischer-volume-and-the-radial-factors}
+
+In a fixed character \(\sigma^{p+\eta}\), the pairwise sign changes
+force all three monomial exponents to have parity \(p\). Factoring out
+\((uvw)^p\) leaves a polynomial in the squares
+\(x=u^2,\ y=v^2,\ z=w^2\). Under a signed permutation of determinant
+one, \(uvw\) acquires the sign of the permutation. Hence the remaining
+polynomial is symmetric if \(\eta=0\) and alternating if \(\eta=1\).
+
+Write \(\Delta=(x-y)(x-z)(y-z)\), and let \(e_1,e_2,e_3\) be the
+elementary symmetric polynomials of \(x,y,z\). An integral basis of the
+full character space at degree \(L\) is
+\[(uvw)^p\Delta^\eta e_1^a e_2^b e_3^c,\qquad a+2b+3c=N .\] The
+symmetric-polynomial theorem holds over the integers. In the alternating
+case, each integer polynomial is divisible over the integers by
+\(\Delta\) and the quotient is symmetric. Therefore this basis and the
+signed monomial orbit sums indexed by the triples in \(F_N\) are both
+bases over the integers of the same lattice. Their transition
+determinant is \(\pm1\). The orbit sums are orthogonal since they have
+disjoint monomial supports, and their norms are precisely the factors
+defining \(F_N\).
+
+Here \(e_1=R\). Replace each basis vector with \(a=0\) by its orthogonal
+harmonic projection. Its difference from the original vector belongs to
+the span of the \(a\ge1\) block, so this replacement preserves the Gram
+determinant and makes the blocks orthogonal. For the \(a\ge1\) block the
+Gram determinant is \(F_{N-1}\) times the determinant of the operator
+\(\nabla^2 R\) on the degree-\((L-2)\) character space. For a harmonic
+\(f\) of degree \(l\) the differentiation rule is
+\[\nabla^2(R^j f)=2j(2l+2j+1)R^{j-1} f .\] It follows by differentiating
+and using the homogeneity of \(f\). Iterating the orthogonal
+decomposition by \(R\), the eigenvalues of \(\nabla^2 R\) on degree
+\(L-2\) are \(2j(2L-2j+1)\) with multiplicities \(h_{N-j}\), for
+\(j\ge1\). This gives the radial denominator of (H1).
+
+Finally, (H2) sends \(uvw,e_2,e_3,\Delta\) to
+\(Z/(4\mathrm i),-P/16,-Z^2/16,-Q/32\), respectively, by direct
+expansion. The harmonic projection has the same restriction as the
+original form. For the \(a=0\) basis this restriction has squared scalar
+\(2^{-4p-8b-8c-10\eta}\) relative to \(Z^{p+2c}P^bQ^\eta\). Removing the
+scalars and applying the normalization \(1/(2^LL!)\) gives (H1).
+
+\section{Octahedral projection and its Gram
+determinant}\label{octahedral-projection-and-its-gram-determinant}
+
+Let \(\mathcal O\) be the group of rotations of the sphere preserving
+the six points \(0,\infty,\pm1,\pm\mathrm i\) in stereographic
+coordinates. These are the vertices of a regular octahedron. Permuting
+the four unoriented body diagonals of the dual cube identifies
+\(\mathcal O\) with \(S_4\). Let \(\sigma\) be the sign of that
+permutation.
+
+Use \(\rho(z)=\mathrm i z\), \(h(z)=(1-z)/(1+z)\), and \(j(z)=-1/z\) in
+this group. The stabilizer of \(0\) is \(\langle \rho\rangle\) of order
+four, and the left cosets \(g\langle \rho\rangle\) can be represented by
+\[1,\ \rho^k h\ (0\le k\le3),\ j,\] as is seen from their six different
+images of \(0\). Also \(\rho\) and \(h\) generate the group since the
+subgroup they generate has an orbit of six points and contains the
+order-four stabilizer. In cube coordinates, \(\rho\) induces a
+four-cycle on the body diagonals. The rotation \(h\) interchanges two
+coordinate axes and reverses the third axis, giving a transposition of
+body diagonals. Thus \(\sigma(\rho)=\sigma(h)=-1\).
+
+For a rotation \(g\) use a special unitary lift with matrix entries
+\(a,b,c,d\), and act on a polynomial of homogeneous degree \(D\) by
+\[T_g f(z)=(cz+d)^Df\!\left(\frac{az+b}{cz+d}\right).\] Here \(D\) is
+even, so the two lifts give the same operator. In particular, with
+\(\zeta_8=\exp(\pi\mathrm i/4)\),
+\[T_\rho z^e=\mathrm i^{e-D/2}z^e,\qquad
+T_h f(z)=\mathrm i^D2^{-D/2}(1+z)^D f(h(z)).\] These expressions use the
+lifts \(\operatorname{diag}(\zeta_8,\zeta_8^{-1})\) and
+\(\tfrac{\mathrm i}{\sqrt2}\left(\begin{smallmatrix}-1&1\\1&1\end{smallmatrix}\right)\).
+The lift of \(j\) sends \(z^e\) to \((-1)^e z^{D-e}\).
+
+The two generators correspond under (H2) to coordinate rotations. The
+harmonic basis of the character \(\chi=\sigma^{p+\eta}\) in degree
+\(D=2L\) consists of \(Z^{e}P^{s+3j}Q^\eta\), where \(e=r-4j\),
+\(r=n-\text{offset}\), \(L=3r+4s+6\eta\), and \(j\ge0\) with \(e\ge0\).
+For the five applications, use the following table. The parameter
+\(\nu\) records the extracted first-row factor for (10.8).
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1304}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1739}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1739}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1739}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1739}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1739}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Equation
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+\((\alpha,\beta,\gamma,\delta)\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Offset
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+\(s\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+\(\eta\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+\(\nu\)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+(10.5) & \((0,2,3,-1)\) & 1 & 1 & 0 & 1 \\
+(10.6) & \((1,3,6,0)\) & 2 & 2 & 0 & 1 \\
+(10.7) core & \((5,2,5,1)\) & 3 & 1 & 1 & 1 \\
+(10.8) & \((3,0,3,3)\) & 5 & 2 & 1 & 2 \\
+(10.9) & \((2,1,2,0)\) & 2 & 0 & 1 & 1 \\
+\end{longtable}
+}
+
+These are exactly the basis forms in (H1), since \(p\) is the parity of
+\(r\) and the allowable exponents \(e=p+2c\) run over
+\(E=\{r,r-4,\ldots\}\cap\mathbb Z_{\ge0}\). In detail, with
+\(N=(L-3p-6\eta)/2=(3r+4s-3p)/2\), the form with index \(j\) has
+\(c=(r-p)/2-2j\) and \(b=s+3j\), and \(2b+3c=N\). Conversely every pair
+\((b,c)\in\mathcal B_N\) has this shape for an integer \(j\), and
+\(j\ge0\) because \(0\le s\le2\) in all five rows: a pair with
+\(j=-1\) would have \(b=s-3<0\). The parity of \(c\) is forced, since
+\(2b+3c=N\) gives \(c\equiv N\equiv(r-p)/2\) modulo \(2\). Each form has lowest affine
+exponent \(e\) and coefficient \((-1)^e\) there. In these parameters the
+monomials \(z^e\) and coefficient rows indexed by \(E\) carry the
+\(T_\rho\) eigenvalue \(\chi(\rho)\), since
+\(e-L\equiv-2r-6\eta\bmod 4\).
+
+Let \(\Pi_\chi=24^{-1}\sum_g\chi(g)T_g\). This is the orthogonal
+projection onto the character space since the special unitary action
+preserves the binary inner product. On the \(E\)-by-\(E\) coefficient
+block, the six left coset representatives give
+\(6\Pi_\chi=I+4\chi(h)T_h\). The \(j(z)=-1/z\) term vanishes because
+\(D-e\notin E\). Each of \(\rho^k h\) contributes the same as \(h\),
+since \(T_{\rho^k h}=T_hT_\rho^k\) and the two factors \(\chi(\rho)^k\)
+cancel. Here \(\chi(h)\mathrm i^D=(-1)^\eta\). Moreover \(L=3n+\beta-1\)
+in all five rows, so
+\(4\chi(h)\mathrm i^D2^{-L}=(-1)^\eta2^{3-3n-\beta}\). The sign
+\((-1)^\eta\) agrees with \((-1)^\ell\) in (K1) and with the first-row
+reduction for (10.8). Therefore this projection block is exactly the
+transpose of the correction matrix in those reductions.
+
+If \(B\) is the matrix of basis coefficients, its Gram matrix is
+\(\mathcal H_{L,\eta}\). Write \(B_E\) for the rows in \(E\), and
+\(W_E\) for the diagonal matrix with entries \(1/\binom{2L}{e}\). The
+\(E\)-by-\(E\) block of \(\Pi_\chi\) is
+\(B_E\mathcal H_{L,\eta}^{-1}B_E^* W_E\). The matrix \(B_E\) is
+triangular up to order, with diagonal entries of absolute value one.
+Taking determinants now gives \[G_{\alpha,\beta,\gamma,\delta}(n)
+=T(n)
+=\frac{\nu\,6^{|E|}A(n;\alpha,\beta,\gamma-\alpha)}
+{\det\mathcal H_{L,\eta}\displaystyle\prod_{e\in E}\binom{2L}{e}}.\] For
+(10.7) we used \(G_{1,1,0,-2}(n+1)=-2G_{5,2,5,1}(n)\), the block
+identity (10.3) of
+\href{https://arxiv.org/html/2401.08481v1\#S10}{Koutschan,
+Krattenthaler, and Schlosser}. The original size-one determinant is
+\(-2\), equal to its stated product.
+
+\section{Comparison with the gamma
+products}\label{comparison-with-the-gamma-products}
+
+Write \(N=(L-3p-6\eta)/2\), \(M=N+3\eta\), and
+\(U_N=F_N(p,\eta)/F_{N-1}(p,\eta)\), in the notation of the harmonic
+Gram formula. Let \([C]\) be one if assertion \(C\) holds and zero
+otherwise. For \(N\ge6\), \[\begin{aligned}
+U_N={}&6^{h_N}2^{-(1-\eta)[2\mid M]}
+3^{-(1-\eta)([3\mid M]-[3\mid M-1])}\\
+&{}\times\prod_{k=M-\eta,M-\eta-2,\ldots\ge0}(2k+p)!
+\;\bigl((M+p)!\bigr)^{(1-2\eta)[2\mid M]}
+\frac{\bigl((2M/3+p)!\bigr)^{[3\mid M]}}
+{\bigl((2(M-1)/3+p)!\bigr)^{[3\mid M-1]}}.
+\end{aligned}
+\tag{C1}\] Factors with zero exponent are omitted. For \(\eta=0\), the
+multiplicity of a part \(k\le M\) across the triples of sum \(M\) is
+\(\lfloor(M-k)/2\rfloor+1+[M\ge2k]+[M=3k]\). The first term with \(+1\)
+counts unordered pairs of remaining parts. The last two indicators
+restore a second and third copy of \(k\) when present. The difference
+between the multiplicities at \(M\) and \(M-1\) gives the factorial
+exponents in (C1). The orbit sizes are six, three, and one,
+respectively, for triples with three, two, and one distinct parts. The
+number of triples with a repeated part is \(\lfloor M/2\rfloor+1\), and
+the number with three equal parts is \([3\mid M]\). The change in the
+total number of triples is \(h_N\), since it counts the elementary
+symmetric basis elements with \(a=0\). This gives the stated orbit
+factor. For \(\eta=1\), the multiplicity becomes
+\(\lfloor(M-k+1)/2\rfloor-[M\ge2k]+[M=3k]\), counting distinct pairs and
+excluding those containing \(k\). The count of strict triples agrees
+with the count of weak triples of sum \(N\) by subtracting \((2,1,0)\).
+Every strict triple has orbit size six. These observations give (C1) for
+\(\eta=1\).
+
+Write the radial product as \(R_1(N)R_2(N)\), where
+\[R_1(N)=\prod_{j=1}^N(2j)^{h_{N-j}},\qquad
+R_2(N)=\prod_{j=0}^{N-1}(B+2j+1)^{h_j},\qquad B=2N+6p+12\eta .\] When
+\(n\) increases by four, \(L\) increases by twelve, \(N\) increases by
+six, and \(h_N=m\) increases by one. The value of \(h_j\) for \(j\ge0\)
+is \(\lfloor j/6\rfloor+1-[j\equiv1\pmod 6]\). Therefore for \(N\ge6\),
+\[\begin{aligned}
+\frac{R_1(N+6)}{R_1(N)}
+  &=\frac{2^{N+5}(N+6)!}{N+5},\\
+\frac{R_2(N+6)}{R_2(N)}
+  &=\frac{(B+3)\displaystyle\prod_{j=0}^{11}(2L+2j+1)^{h_{N+j-6}}}
+          {\displaystyle\prod_{j=0}^{N-1}(B+2j+1)},\\
+\prod_{j=0}^{N-1}(B+2j+1)
+  &=\frac{(2L)!\,(B/2)!}{2^N B!\,L!}.
+\end{aligned}
+\tag{C2}\] For the first equality, the exponents on the original \(N\)
+factors increase by one, and the six new exponents are
+\(h_0,\ldots,h_5\) in reverse order. For the second, reindex the
+numerator by replacing \(j\) by \(j+6\) so that its bases agree with
+those in the denominator. The exponent difference on \(0\le j<N\) is
+\(-1\), except at \(j=1\) where it is zero. The last equality separates
+the odd and even factors in the indicated factorials.
+
+For the binomial normalization \(C=\prod_{e\in E}\binom{D}{e}\),
+\(D=2L\), its step ratio is \[\frac{C_{\mathrm{next}}}{C}
+=\binom{D+24}{r+4}
+ \left(\prod_{j=1}^{24}(D+j)\right)^{m}
+ \prod_{i=0}^{5}\frac{(D-r+4i)!}{(D-r+4i+4m)!}.
+\tag{C3}\] In fact, the numerator adds the factor at \(e=r+4\). For each
+of the original \(e=r-4j\), split the factor \((D-e+24)!/(D-e)!\) into
+blocks of four. For each of the six blocks, multiplication across \(j\)
+gives consecutive factors. This gives (C3).
+
+The ratio of the power of two in the numerator of the harmonic formula
+is \(2^{24m+4p+8s+8c_*+10\eta}\), where \(c_*=(r+4-p)/2\). Each old
+basis element retains its \(Z\) exponent and gains three powers of
+\(P\), and the new basis element has \(P\) exponent \(s\). The step
+ratio of \((2^L L!)^m\) is
+\(2^{L+12(m+1)}(L+12)!\prod_{j=1}^{12}(L+j)^m\). The ratio of the two
+\(A\) factors uses only four terms of the indicated product. In (C1) the
+three new progression factors are at \(k=M-\eta+2,M-\eta+4,M-\eta+6\).
+Together these identities express \(T(n+4)/T(n)\) as a fixed number of
+affine factors and factorials per residue class.
+
+\subsection{Matching the source
+expressions}\label{matching-the-source-expressions}
+
+For each row and \(r=4t+\rho\), \(\rho\in\{0,1,2,3\}\), form the
+quotient of \(T(n+4)/T(n)\) by the ratio of the corresponding source
+product at \(n+4,n\). The four additional source factors are the factors
+at those indices. For the shifted core they start at \(n+2\). All
+identities below apply for \(t\ge2\), which ensures \(N\ge6\).
+
+In the quotient replace each factorial with a gamma function. For every
+affine gamma argument \(kt+a\), \(k\) is a positive integer. Use
+\[\Gamma(kt+a)=(2\pi)^{(1-k)/2}k^{kt+a-1/2}
+ \prod_{j=0}^{k-1}\Gamma\!\left(t+\frac{a+j}{k}\right).\] Use
+\(\Gamma(z+1)=z\Gamma(z)\) to shift the rational offsets into \([1,2)\).
+[DLMF, (5.5.1) and (5.5.6)] Normalize the remaining affine factors to primitive
+integral coefficients, placing constants in prime powers. In each of the
+twenty comparisons all exponents vanish, including those on \(2\pi\),
+the normalized gamma factors, primitive affine factors, and primes. The
+attached program \texttt{harmonic\_product\_check.py} implements
+these cancellations with rational arithmetic and symbolic exponents. Its
+assertions check identities in \(t\), with no sampled values of \(t\)
+used for the cancellations. We do not write out these twenty
+cancellations. This is the one step of the proof that is carried out by
+computer, and it is the reason the theorem is labelled
+computer-assisted. The same program evaluates the encoded ratio
+\(T(n+4)/T(n)\) exactly for \(2\le t\le12\) and asserts that it equals
+the ratio computed directly from (K1), the projection link and (H1), so
+that the symbolic identities are tied to the formulas proved above.
+
+For \(t<2\) and the first value \(t=2\) in each residue class, direct
+determinants and the source products agree. It suffices to check
+\(1\le n\le16\), covering every first value \(8+\rho+\text{offset}\) up
+to the largest offset five. The same checker verifies those bases using
+factorials and integer-length rising factorials, including the case of
+an empty basis. Induction in steps of four proves all five products.
+
+A second, separately written calculation (\texttt{second\_step\_check.py})
+uses two successive step ratios and only the gamma recurrence to cancel
+the affine factors, and \texttt{base\_values\_check.py} compares the
+source products with determinants computed by rational Gaussian
+elimination.
+
+\section{Thirteen companion evaluations, conditional on
+(10.10)--(10.12)}\label{thirteen-companion-evaluations}
+
+Let \(P_k(n)\) denote the product in (10.\(k\)), including its sign and
+prefactor. Set \(P_8(0)=2\) for the size-one formula below.
+
+\textbf{Corollary 2 (conditional).} Assume the identities (10.10)--(10.12)
+of [KKS, Conjecture 23] for \(n\ge3\). Then the thirteen determinants in
+the table have the stated values for every \(n\ge1\), except at the listed
+sizes, where the value is the one listed.
+
+The corollary follows by substituting the evaluations (10.7), (10.8)
+and (10.9) of Theorem 1 into Proposition 22 of [KKS], which is proved there for \(n\ge2\), and
+into (10.10)--(10.12). The sizes \(n\le3\) that these relations do not
+reach were computed directly, including \(G_{0,1,-2,-4}(1)=3\). The row
+\((5,2,5,1)\) uses only Proposition 22 and (10.7), so it does not depend
+on the assumption. Every other row uses one of (10.10)--(10.12). The only
+proofs of those identities that we know are the Lean 4 developments [TR]
+and their adaptations [OMA, L4H]; we did not compile or check them, and
+they are not peer reviewed. The corollary is therefore stated with the
+identities as a hypothesis.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2727}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3636}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3636}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Parameters \((\alpha,\beta,\gamma,\delta)\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+\(G_{\alpha,\beta,\gamma,\delta}(n)\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Exceptions \(n:\text{value}\)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\((0,1,-2,-4)\) & \(\tfrac32 P_8(n-1)\) & \\
+\((1,3,-2,-8)\) & \(-672 P_8(n-1)\) & \(1:-24,\ 2:1624\) \\
+\((5,4,3,-5)\) & \(63 P_8(n)\) & \(1:-126\) \\
+\((6,6,3,-9)\) & \(\tfrac{1002001}{4} P_8(n)\) & \(1:3003\) \\
+\((9,5,8,-2)\) & \(-\tfrac58 P_8(n+1)\) & \\
+\((4,2,3,-1)\) & \(\tfrac12 P_8(n)\) & \\
+\((8,3,8,2)\) & \(\tfrac12 P_8(n+1)\) & \\
+\((2,3,0,-6)\) & \(-49 P_7(n)\) & \(1:21\) \\
+\((6,4,5,-3)\) & \(-\tfrac72 P_7(n+1)\) & \\
+\((7,6,5,-7)\) & \(-\tfrac{5577}{4} P_7(n+1)\) & \(1:-1716\) \\
+\((5,2,5,1)\) & \(-\tfrac12 P_7(n+1)\) & \\
+\((7,4,7,-1)\) & \(\tfrac12 P_9(n+1)\) & \\
+\((3,3,2,-4)\) & \(-10 P_9(n)\) & \\
+\end{longtable}
+}
+
+\textbf{Which rows are new.} The seven rows with \(P_8\) and the two rows
+with \(P_9\) follow from the evaluations (10.8) and (10.9) of [CCY]
+together with Proposition 22 and (10.10), (10.12); they do not depend on
+the new cases of Theorem 1, and the seven rows with \(P_8\) are already
+listed as consequences in [TR, issue 19236]. The four rows with \(P_7\)
+depend on (10.7). Independently of any proof, the attached program
+\texttt{harmonic\_product\_check.py} compares all thirteen rows with
+directly computed determinants for \(1\le n\le16\).
+
+\section{Verification}\label{verification}
+
+Sections~\ref{a-krawtchouk-coefficient-block}--\ref{octahedral-projection-and-its-gram-determinant} are proved on paper. The comparison in
+Section~\ref{comparison-with-the-gamma-products} is computer-assisted: the twenty step identities are
+verified by a program and the base cases by exact computation. The
+archive published with this preprint contains the programs. They use
+exact integer and rational arithmetic and symbolic algebra, with no
+floating point. Every line that reports agreement is printed after the
+corresponding check has passed; a failed check stops the program with a
+nonzero exit status. The checks are assert statements, so the programs
+must not be run with Python's optimisation flag. Each program is run with \texttt{python3} and no arguments from the
+directory \texttt{verify/}; the script \texttt{reproduce.sh} runs all of
+them. Apart from the step identities and base cases they do not check the
+proof, and finite ranges prove nothing about larger \(n\).
+
+\begin{itemize}
+\item \texttt{check\_fourstep\_statement.py} (Python standard library
+  only). It builds the five matrices from the definition and compares the exact
+  determinants with the products (10.5)--(10.9) as printed in [KKS] for
+  \(1\le n\le24\): 0 mismatches. Formula (10.7) with its sign removed is
+  rejected in 8 of 8 comparisons. Runtime: under one second.
+\item \texttt{harmonic\_product\_check.py} (needs SymPy). (i) The twenty symbolic
+  step identities of Section~\ref{comparison-with-the-gamma-products}; with one factor deleted, all twenty are
+  rejected. (ii) 220 exact comparisons of the encoded step ratio with
+  \(T(n+4)/T(n)\) computed from (K1), the projection link and (H1), for
+  \(2\le t\le12\). (iii) The base cases: \(T(n)\), the direct determinant
+  and the printed product agree for \(1\le n\le16\) in all five cases (80
+  comparisons). (iv) Formula (H1) against directly computed Gram
+  determinants for \(L<48\) and both values of \(\eta\) (96 comparisons).
+  (v) The thirteen rows of Corollary 2 against direct determinants for
+  \(1\le n\le16\) (208 comparisons). Runtime: about 9 seconds.
+\item \texttt{second\_step\_check.py} and
+  \texttt{base\_values\_check.py} (need SymPy): a second, separately
+  written check of the step identities using two successive steps and
+  only the gamma recurrence, and of the base values by rational Gaussian
+  elimination. Runtime: about one second together.
+\item \texttt{four\_step\_compression\_check.py} (needs SymPy):
+  exact comparisons of the reduction (K1) with direct determinants (176
+  cases) and of the Gram determinant link (72 cases), together with
+  checks of intermediate reductions that this paper does not use. It also
+  provides helper functions for the other programs. Runtime: about 5
+  seconds.
+\item \texttt{dunkl\_comparison.py} (needs SymPy): the comparison of the
+  \(\eta=0\) Fischer-level determinant behind (H1) with the formula of
+  Dunkl's Theorem 3
+  described in Section~\ref{introduction-and-prior-work}, for \(2\le n\le40\) and \(p=0,1\) (78
+  cases). It compares two closed formulas and is not a derivation.
+  Runtime: under one second.
+\end{itemize}
+
+Runtimes were measured on an Apple M5 Max (one thread) with Python 3.9.6
+and SymPy 1.14.0. The logs of these runs are in the archive under
+\texttt{logs/}.
+
+\section{Scope and limits}\label{scope-and-limits}
+
+\begin{itemize}
+\item The proof is computer-assisted. The twenty step identities of
+  Section~\ref{comparison-with-the-gamma-products} exist only as a program and its output; they were not
+  derived by hand. Their correctness rests on that program and on SymPy's
+  exact arithmetic.
+\item Equations (10.8) and (10.9) are not new; they are due to Chen, Chern
+  and Yoshida [CCY].
+\item Corollary 2 is conditional on (10.10)--(10.12). We did not compile or
+  check the Lean proofs of those identities, and nine of its thirteen rows
+  already followed from [CCY] and those identities.
+\item For \(\eta=0\) the determinant of the Fischer inner product that
+  underlies (H1) is, up to a power of two, the reciprocal of the
+  determinant in Dunkl's theorem [D, Section 3, Theorem 3]. We compared the two formulas for \(2\le n\le40\) and did not
+  derive the relation in general. We have not read [D81] and cannot say
+  whether it contains more of the argument.
+\item Section, proposition, conjecture and equation numbers of [KKS], [CCY]
+  and [D] were read in the arXiv versions named in the references. The
+  journal versions were not compared.
+\item The proof has not been formalised in a proof assistant and has not
+  been checked by a specialist. It was reviewed step by step by a separate
+  AI system that was given the files and not the author's conclusions.
+\end{itemize}
+
+\section{AI disclosure}\label{ai-disclosure}
+
+Text and code were produced with substantial help from AI systems; the
+author directed the work. The proof was found and written with OpenAI
+Codex, and it was reviewed and prepared for release with Anthropic Claude.
+
+\section*{References}
+
+\begin{description}
+\item[{[KKS]}] C. Koutschan, C. Krattenthaler and M. J. Schlosser,
+  Determinant evaluations inspired by Di Francesco's determinant for
+  twenty-vertex configurations, \emph{J. Symbolic Comput.} 127 (2025),
+  102352, \href{https://doi.org/10.1016/j.jsc.2024.102352}{doi:10.1016/j.jsc.2024.102352};
+  \href{https://arxiv.org/abs/2401.08481v1}{arXiv:2401.08481v1}. Numbers
+  refer to the arXiv version v1.
+\item[{[CCY]}] Q. Chen, S. Chern and A. Yoshida, Domino tilings,
+  nonintersecting lattice paths and subclasses of
+  Koutschan--Krattenthaler--Schlosser determinants, \emph{J. Combin.
+  Theory Ser. A} 221 (2026), 106159,
+  \href{https://doi.org/10.1016/j.jcta.2026.106159}{doi:10.1016/j.jcta.2026.106159};
+  \href{https://arxiv.org/abs/2507.15665v2}{arXiv:2507.15665v2}. The
+  theorem number refers to the arXiv version v2.
+\item[{[D]}] C. F. Dunkl, Symmetric functions and \(B_N\)-invariant
+  spherical harmonics, \emph{J. Phys. A: Math. Gen.} 35 (2002),
+  10391--10408,
+  \href{https://doi.org/10.1088/0305-4470/35/48/312}{doi:10.1088/0305-4470/35/48/312};
+  \href{https://arxiv.org/abs/math/0207122v1}{arXiv:math/0207122v1}. The
+  section and theorem numbers refer to the arXiv version v1.
+\item[{[D81]}] C. F. Dunkl, Cube group invariant spherical harmonics and
+  Krawtchouk polynomials, \emph{Math. Z.} 177 (1981), 561--577,
+  \href{https://doi.org/10.1007/BF01219088}{doi:10.1007/BF01219088}. Not
+  read.
+\item[{[DLMF]}] NIST Digital Library of Mathematical Functions, \S5.5,
+  Functional Relations (Chapter 5, Gamma Function), equations (5.5.1) and
+  (5.5.6), \url{https://dlmf.nist.gov/5.5}, read on 11 December 2026.
+\item[{[TR]}] The Omega Institute contributors, \emph{trureturing}, GitHub
+  repository, \url{https://github.com/the-omega-institute/trureturing},
+  commit \texttt{06bcb07e1cc0} of 20 October 2026: files
+  \texttt{KoutschanKrattenthalerSchlosserTenTen.lean},
+  \texttt{\ldots TenEleven.lean} and \texttt{\ldots ShiftedG.lean} in
+  \texttt{D5/S1/Recurrence/Algebraic/}; pull request 19671; issue 19236.
+  Read on 11 December 2026. Not compiled by us.
+\item[{[OMA]}] \emph{open-math-agents}, GitHub repository,
+  \url{https://github.com/lefttosolve2/open-math-agents}, file
+  \texttt{proofs/arxiv-2401.08481.lean}, commit \texttt{b9f97da34139} of
+  29 November 2026. Read
+  on 11 December 2026. Not compiled by us.
+\item[{[L4H]}] \emph{Lean4Human}, GitHub organisation,
+  \url{https://github.com/lean4human}: nine problem repositories on
+  statements of [KKS], created on 8 December 2026. Read on 11 December
+  2026.
+\end{description}
+
+\end{document}

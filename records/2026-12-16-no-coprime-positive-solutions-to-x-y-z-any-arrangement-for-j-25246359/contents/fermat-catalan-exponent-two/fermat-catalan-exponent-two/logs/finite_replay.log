@@ -1,0 +1,56 @@
+# cd ../finite && bash replay.sh all  (fresh unzip, 2026-12-15T16:47Z, arm64)
+=== Building clean-room C++17 binaries in a temporary directory ===
+=== Running UBSan+ASan self-tests ===
+[selftest] is_square_u128 boundary tests PASSED
+[selftest] p4_p5 H=20 calibration PASSED (found 32+49=81 and 243+14641=14884)
+[selftest] p5_p5 H=40 PASSED (0 primitive hits)
+[selftest] mordell_p3_pk H=50 k>=7:
+primitive_unique=8
+  HIT: 1 + 8 = 9   [1 + 2^3 = 3^2]
+  HIT: 169 + 343 = 512   [13^2 + 7^3 = 2^9]
+  HIT: 128 + 4913 = 5041   [2^7 + 17^3 = 71^2]
+  HIT: 1406408618241 + 2399506333156 = 3805914951397   [33^8 + 1549034^2 = 15613^3]
+  HIT: 2827145944 + 4899400744681 = 4902227890625   [1414^3 + 2213459^2 = 65^7]
+  HIT: 794537372728 + 234466010672089 = 235260548044817   [9262^3 + 15312283^2 = 113^7]
+  HIT: 410338673 + 443688652450511 = 443689062789184   [17^7 + 76271^3 = 21063928^2]
+  HIT: 11688200277601 + 890888060733048 = 902576261010649   [43^8 + 96222^3 = 30042907^2]
+[selftest] mordell_p3_pk H=50 k>=7 calibration PASSED (all 8 exact known tuples verified!)
+[selftest] mordell_p3_pk_deep (Q5 + forced Q9) calibration PASSED!
+mode=d24k H=80 gauss_pts=12884 odd_pairs=12440 even_pairs=25010 sols=2
+  SOL [x^2 + z^k = y^4]: x=7 y=3 z=2 k=5
+  SOL [y^4 + z^k = x^2]: x=122 y=11 z=3 k=5
+[selftest] d24k H=80 PASSED (exact 2 known tuples verified)
+mode=d23_2r H=60 pairs_2a=280 pairs_2b=167 pairs_2c=367321 sols=3
+  SOL [z^(2r) + y^3 = x^2]: x=3 y=2 z=1 2r=8
+  SOL [x^2 + z^(2r) = y^3]: x=1549034 y=15613 z=33 2r=8
+  SOL [z^(2r) + y^3 = x^2]: x=30042907 y=96222 z=43 2r=8
+[selftest] d23_2r H=60 PASSED (exact 3 known tuples verified)
+mode=two_yr H=60 |P5_odd|=2573 pairs=2251343 sols=0
+mode=two_yr_full H=45 |X|=5123 |T|=32975 pairs=13120003 raw_sum=3149 raw_diff=7656 prim_sum=0 prim_diff=0
+mode=gauss_2iyr H_alpha=22 (z^k<2^44) kmin=3 |P5_all|=53 gauss_pts=4596 sols=1
+  SOL: 1549034^2 + (1185921)^2 = 15613^3
+mode=gauss_2iyr H_alpha=50 (z^k<2^100) kmin=5 |P5_all|=1648 gauss_pts=188322 sols=0
+[selftest] fc_p2_except_search PASSED (incl. 1549034^2 + 33^8 = 15613^3 calibration!)
+=== Running brute-force Python cross-checks and python -O refusal ===
+[crosscheck] p5_p5 exact raw & primitive counts MATCH brute-force Python (H=20,25,31,36)
+[crosscheck] p4_p5 & d24k exact counts & odd-H boundary (H=13 vs H=14) MATCH brute-force Python
+[crosscheck] p6_p6 exact raw & primitive counts MATCH brute-force Python (H=20,30,40)
+[crosscheck] p3_pk & p3_pk_deep exact counts MATCH brute-force Python (H=10,13,19,25,29)
+[crosscheck] d23_2r exact tight boundary checks (H=41,42,49,50) PASSED
+[crosscheck] Independent inclusion-exclusion cardinalities |P>=5(70,80,90)| VERIFIED EXACT
+ALL CROSS-CHECKS PASSED
+[replay] python -O refusal OK
+=== Replaying locked certification logs (Theorems A, B, C) ===
+[MATCH] thmA1_two_yr_H90.log (time=15.406s)
+[MATCH] thmA2_gauss_H50.log (time=0.014s)
+[MATCH] thmA2_gauss_H80.log (time=5.980s)
+[MATCH] thmB_p6_p6_H100.log (time=0.635s)
+[MATCH] thmC_d23_2r_H108.log (time=5.864s)
+[MATCH] thmC_kge19_H92.log (time=3.536s)
+[MATCH] thmC_k17_H96.log (time=0.890s)
+[MATCH] thmC_k15_H103.log (time=7.436s)
+[MATCH] thmC_k13_H115.log (time=114.721s)
+=== ALL REPLAY CHECKS PASSED ===
+real 185.67
+user 1381.29
+sys 4.82

@@ -1,0 +1,13 @@
+Mutation tests on a fresh copy of verify/ (2026-12-06). Each mutant must exit nonzero.
+M1: covering_radius_vrep.py, R_n for odd n lowered by 1/1000
+  exit=1  AssertionError: (9, Fraction(17, 16), Fraction(2123, 2000))
+M2: covering_radius_vrep.py without any edge-crossing vertices
+  exit=1  AssertionError: (8, 5, 5)
+M5: covering_radius_vrep.py without the edge crossings incident to v_0 or v_n
+  exit=1  AssertionError: (8, 14, 14)
+M3: covering_radius_hrep.cpp, 16 R_n^2 for odd n lowered by 16/1000
+  exit=1  ASSERTION FAILED: witness distance differs from R_n^2
+M4: covering_radius_hrep.cpp, constraint on H made vacuous (+-H >= -100)
+  exit=1  ASSERTION FAILED: vertex value exceeds 16 R_n^2
+M6: verify_8d_floor_py.py, colour-count assertion with norm 12 in place of 14
+  exit=1  AssertionError

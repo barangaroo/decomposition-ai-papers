@@ -1,0 +1,289 @@
+========================================================================
+PART A: Version 1 Checks (x^4+1, y^3-2, <2,2,2>_ss, matrix multiplication)
+========================================================================
+== Exhaustive F2 enumeration (Cover_K): print every K-term rank-one decomposition
+n=4 K=7 dimW=4 rank1=225
+COUNT 0
+x^4+1 rank 7:        0 decompositions
+n=4 K=8 dimW=4 rank1=225
+COUNT 9248
+x^4+1 rank 8:     9248 decompositions
+n=3 K=4 dimW=3 rank1=49
+COUNT 0
+y^3 rank 4:        0 decompositions
+n=3 K=5 dimW=3 rank1=49
+COUNT 40
+y^3 rank 5:       40 decompositions
+n=3 K=5 dimW=4 rank1=49
+COUNT 0
+<2,2,2>_ss rank 5:        0 decompositions
+== Exact Z/4 lifting test of every F2 decomposition
+poly y^4 = [-1, 0, 0, 0]: decomps=9248 distinct_subspaces=1440 liftable_to_Z4=0
+poly y^4 = [1, 0, 0, 0]: decomps=9248 distinct_subspaces=1440 liftable_to_Z4=9248
+poly y^3 = [2, 0, 0]: decomps=40 distinct_subspaces=12 liftable_to_Z4=0
+poly y^3 = [0, 0, 0]: decomps=40 distinct_subspaces=12 liftable_to_Z4=40
+== Upper bounds (exact over Z, incl. v2 y^4-2 rank 9 & y^5-2 rank 13) and rank 5 of F3[y]/(y^3-2)
+x4p1_r9_zt_scheme.json rank 9 max|coef| 1 exact over Z: True
+cbrt2_r6_z_scheme.json rank 6 max|coef| 2 exact over Z: True
+y4m2_r9_z_scheme.json rank 9 max|coef| 2 exact over Z: True
+y5m2_r13_z_scheme.json rank 13 max|coef| 6 exact over Z: True
+222ss_r6_zt_scheme.json rank 6 max|coef| 1 exact over Z: True
+found (0, 28, 84, 98, 140)
+a (0, 0, 1) b (0, 0, 1) c [1, 2, 1]
+a (0, 1, 1) b (0, 1, 1) c [2, 0, 0]
+a (1, 0, 2) b (1, 0, 2) c [0, 0, 2]
+a (1, 1, 0) b (1, 1, 0) c [2, 2, 2]
+a (1, 2, 0) b (1, 2, 0) c [2, 1, 2]
+verified rank-5 decomposition of F3[y]/(y^3-2): True
+== Rigidity and dual witnesses for the nine matrix-multiplication schemes
+{"file": "ref_4x4x5_R60_GF2_moosbauer_flips.json", "format": [4, 4, 5], "R": 60, "Nvar": 3360, "Neq": 6400, "rank_J": 3163, "dim_ker_J": 197, "rank_gauge": 174, "gauge_in_kerJ": true, "excess": 23, "s_in_colspace_J": false, "Z4_lift_of_this_scheme_exists": false, "witness_weight": 785, "wT_J_zero": true, "wT_s": 1, "qw_diag_all_zero": true, "qw_polar_all_zero": true, "seconds": 0.2}
+{"file": "ref_4x5x5_R73_GF2_arai_adap.json", "format": [4, 5, 5], "R": 73, "Nvar": 4745, "Neq": 10000, "rank_J": 4527, "dim_ker_J": 218, "rank_gauge": 209, "gauge_in_kerJ": true, "excess": 9, "s_in_colspace_J": false, "Z4_lift_of_this_scheme_exists": false, "witness_weight": 1400, "wT_J_zero": true, "wT_s": 1, "qw_diag_all_zero": true, "qw_polar_all_zero": true, "seconds": 0.4}
+{"file": "ref_4x5x6_R89_GF2_kauers_wood_k08dc.json", "format": [4, 5, 6], "R": 89, "Nvar": 6586, "Neq": 14400, "rank_J": 6301, "dim_ker_J": 285, "rank_gauge": 252, "gauge_in_kerJ": true, "excess": 33, "s_in_colspace_J": false, "Z4_lift_of_this_scheme_exists": false, "witness_weight": 1752, "wT_J_zero": true, "wT_s": 1, "qw_diag_all_zero": true, "qw_polar_all_zero": true, "seconds": 0.6}
+{"file": "ref_4x5x6_R89_GF2_kauers_wood_k0e35.json", "format": [4, 5, 6], "R": 89, "Nvar": 6586, "Neq": 14400, "rank_J": 6302, "dim_ker_J": 284, "rank_gauge": 252, "gauge_in_kerJ": true, "excess": 32, "s_in_colspace_J": false, "Z4_lift_of_this_scheme_exists": false, "witness_weight": 1347, "wT_J_zero": true, "wT_s": 1, "qw_diag_all_zero": true, "qw_polar_all_zero": true, "seconds": 0.6}
+{"file": "ref_4x4x4_R47_GF2_class1_AT47.json", "format": [4, 4, 4], "R": 47, "Nvar": 2256, "Neq": 4096, "rank_J": 2117, "dim_ker_J": 139, "rank_gauge": 139, "gauge_in_kerJ": true, "excess": 0, "s_in_colspace_J": false, "Z4_lift_of_this_scheme_exists": false, "witness_weight": 487, "wT_J_zero": true, "wT_s": 1, "qw_diag_all_zero": true, "qw_polar_all_zero": true, "seconds": 0.1}
+{"file": "ref_4x4x4_R47_GF2_class2_KM47.json", "format": [4, 4, 4], "R": 47, "Nvar": 2256, "Neq": 4096, "rank_J": 2117, "dim_ker_J": 139, "rank_gauge": 139, "gauge_in_kerJ": true, "excess": 0, "s_in_colspace_J": false, "Z4_lift_of_this_scheme_exists": false, "witness_weight": 463, "wT_J_zero": true, "wT_s": 1, "qw_diag_all_zero": true, "qw_polar_all_zero": true, "seconds": 0.1}
+{"file": "ref_4x4x4_R47_GF2_class3_C3.json", "format": [4, 4, 4], "R": 47, "Nvar": 2256, "Neq": 4096, "rank_J": 2117, "dim_ker_J": 139, "rank_gauge": 139, "gauge_in_kerJ": true, "excess": 0, "s_in_colspace_J": false, "Z4_lift_of_this_scheme_exists": false, "witness_weight": 636, "wT_J_zero": true, "wT_s": 1, "qw_diag_all_zero": true, "qw_polar_all_zero": true, "seconds": 0.1}
+{"file": "ref_4x4x4_R47_GF2_class4_C4.json", "format": [4, 4, 4], "R": 47, "Nvar": 2256, "Neq": 4096, "rank_J": 2117, "dim_ker_J": 139, "rank_gauge": 139, "gauge_in_kerJ": true, "excess": 0, "s_in_colspace_J": false, "Z4_lift_of_this_scheme_exists": false, "witness_weight": 608, "wT_J_zero": true, "wT_s": 1, "qw_diag_all_zero": true, "qw_polar_all_zero": true, "seconds": 0.1}
+{"file": "ref_4x4x4_R47_GF2_class5_C5.json", "format": [4, 4, 4], "R": 47, "Nvar": 2256, "Neq": 4096, "rank_J": 2117, "dim_ker_J": 139, "rank_gauge": 139, "gauge_in_kerJ": true, "excess": 0, "s_in_colspace_J": false, "Z4_lift_of_this_scheme_exists": false, "witness_weight": 381, "wT_J_zero": true, "wT_s": 1, "qw_diag_all_zero": true, "qw_polar_all_zero": true, "seconds": 0.1}
+{"bundle": "data/nonlift/proof_universal_ref_4x4x4_R47_GF2_class1_AT47.json", "scheme": "ref_4x4x4_R47_GF2_class1_AT47", "status": "PASS_UNIVERSAL_NON_LIFTABILITY", "d_orb": 139, "rank_J": 2117, "M_gauge_invertible_F2": true, "A_trans_invertible_F2": true, "J_DPhi_zero_F2": true, "dual_witness_weight": 487, "dual_witness_valid_F2": true, "elapsed_s": 0.174}
+{"bundle": "data/nonlift/proof_universal_ref_4x4x4_R47_GF2_class2_KM47.json", "scheme": "ref_4x4x4_R47_GF2_class2_KM47", "status": "PASS_UNIVERSAL_NON_LIFTABILITY", "d_orb": 139, "rank_J": 2117, "M_gauge_invertible_F2": true, "A_trans_invertible_F2": true, "J_DPhi_zero_F2": true, "dual_witness_weight": 463, "dual_witness_valid_F2": true, "elapsed_s": 0.23}
+{"bundle": "data/nonlift/proof_universal_ref_4x4x4_R47_GF2_class3_C3.json", "scheme": "ref_4x4x4_R47_GF2_class3_C3", "status": "PASS_UNIVERSAL_NON_LIFTABILITY", "d_orb": 139, "rank_J": 2117, "M_gauge_invertible_F2": true, "A_trans_invertible_F2": true, "J_DPhi_zero_F2": true, "dual_witness_weight": 636, "dual_witness_valid_F2": true, "elapsed_s": 0.285}
+{"bundle": "data/nonlift/proof_universal_ref_4x4x4_R47_GF2_class4_C4.json", "scheme": "ref_4x4x4_R47_GF2_class4_C4", "status": "PASS_UNIVERSAL_NON_LIFTABILITY", "d_orb": 139, "rank_J": 2117, "M_gauge_invertible_F2": true, "A_trans_invertible_F2": true, "J_DPhi_zero_F2": true, "dual_witness_weight": 608, "dual_witness_valid_F2": true, "elapsed_s": 0.324}
+{"bundle": "data/nonlift/proof_universal_ref_4x4x4_R47_GF2_class5_C5.json", "scheme": "ref_4x4x4_R47_GF2_class5_C5", "status": "PASS_UNIVERSAL_NON_LIFTABILITY", "d_orb": 139, "rank_J": 2117, "M_gauge_invertible_F2": true, "A_trans_invertible_F2": true, "J_DPhi_zero_F2": true, "dual_witness_weight": 381, "dual_witness_valid_F2": true, "elapsed_s": 0.188}
+{"bundle": "data/nonlift/proof_ref_4x4x5_R60_GF2_moosbauer_flips.json", "scheme": "moosbauer_4x4x5_R60_GF2", "status": "PASS_E2_RAMIFIED_NON_LIFTABILITY", "format": [4, 4, 5], "rank": 60, "rank_J": 3163, "dim_ker_J": 197, "dual_witness_weight": 785, "hessian_diag_nz": 0, "hessian_bilin_nz": 0, "elapsed_s": 0.656}
+{"bundle": "data/nonlift/proof_ref_4x5x5_R73_GF2_arai_adap.json", "scheme": "arai_4x5x5_R73_GF2", "status": "PASS_E2_RAMIFIED_NON_LIFTABILITY", "format": [4, 5, 5], "rank": 73, "rank_J": 4527, "dim_ker_J": 218, "dual_witness_weight": 1400, "hessian_diag_nz": 0, "hessian_bilin_nz": 0, "elapsed_s": 3.479}
+{"bundle": "data/nonlift/proof_ref_4x5x6_R89_GF2_kauers_wood_k08dc.json", "scheme": "kauers_wood_4x5x6_R89_GF2_k08dc", "status": "PASS_E2_RAMIFIED_NON_LIFTABILITY", "format": [4, 5, 6], "rank": 89, "rank_J": 6301, "dim_ker_J": 285, "dual_witness_weight": 1752, "hessian_diag_nz": 0, "hessian_bilin_nz": 0, "elapsed_s": 4.313}
+{"bundle": "data/nonlift/proof_ref_4x5x6_R89_GF2_kauers_wood_k0e35.json", "scheme": "kauers_wood_4x5x6_R89_GF2_k0e35", "status": "PASS_E2_RAMIFIED_NON_LIFTABILITY", "format": [4, 5, 6], "rank": 89, "rank_J": 6302, "dim_ker_J": 284, "dual_witness_weight": 1347, "hessian_diag_nz": 0, "hessian_bilin_nz": 0, "elapsed_s": 4.319}
+
+========================================================================
+PART B: Version 2 Checks (Quintic 2-Eisenstein & 32-ring mod-4 dichotomy)
+========================================================================
+== [B1] C++20 self-certifying exhaustive verifier (<= 4 threads, zero-symmetry 1,707,520 exhaustion)
+=== Quintic Eisenstein Self-Certifying Exhaustive Verifier ===
+[1] S_{5,5,7}/G = 4825 (320 ms)
+[1b] S_10(T_5/F_2) = 0 (nilp_pairs=772, time=6 ms) => R_{F_2}(T_5) >= 11
+[1c] Verified mod-4 lifting of Aut_alg(F_2[y]/(y^5)): 1/8 => |H_lift|=512 (index 8 in |Stab|=4096)
+[2] S_{5,5,8}^{rk5}/G = 35107 (3797 ms)
+[3] Subgroup orbit audit (comparing Covanov Table 6 = 11424):
+    |Stab(Span(I,N))|=32 -> orbits=6960
+    |P=I subgroup|   =16 -> orbits=11424
+    |Q=I subgroup|   =16 -> orbits=11424
+
+[4] ALL 32 MOD-4 RINGS (Z/4Z)[y]/(y^5 - 2*f(y)) across ALL 658 H_lift orbits (15434 bases, 284596 dual Farkas vectors independently verified in 51 ms):
+    f=0x00 (f=0+0+0+0+0): lifted=15434 / 15434  (Farkas-certified UNSAT=0)
+    f=0x01 (f=1+0+0+0+0): lifted=0 / 15434  (Farkas-certified UNSAT=15434)
+    f=0x02 (f=0+y+0+0+0): lifted=5427 / 15434  (Farkas-certified UNSAT=10007)
+    f=0x03 (f=1+y+0+0+0): lifted=0 / 15434  (Farkas-certified UNSAT=15434)
+    f=0x04 (f=0+0+y^2+0+0): lifted=15434 / 15434  (Farkas-certified UNSAT=0)
+    f=0x05 (f=1+0+y^2+0+0): lifted=0 / 15434  (Farkas-certified UNSAT=15434)
+    f=0x06 (f=0+y+y^2+0+0): lifted=5427 / 15434  (Farkas-certified UNSAT=10007)
+    f=0x07 (f=1+y+y^2+0+0): lifted=0 / 15434  (Farkas-certified UNSAT=15434)
+    f=0x08 (f=0+0+0+y^3+0): lifted=15434 / 15434  (Farkas-certified UNSAT=0)
+    f=0x09 (f=1+0+0+y^3+0): lifted=0 / 15434  (Farkas-certified UNSAT=15434)
+    f=0x0a (f=0+y+0+y^3+0): lifted=5427 / 15434  (Farkas-certified UNSAT=10007)
+    f=0x0b (f=1+y+0+y^3+0): lifted=0 / 15434  (Farkas-certified UNSAT=15434)
+    f=0x0c (f=0+0+y^2+y^3+0): lifted=15434 / 15434  (Farkas-certified UNSAT=0)
+    f=0x0d (f=1+0+y^2+y^3+0): lifted=0 / 15434  (Farkas-certified UNSAT=15434)
+    f=0x0e (f=0+y+y^2+y^3+0): lifted=5427 / 15434  (Farkas-certified UNSAT=10007)
+    f=0x0f (f=1+y+y^2+y^3+0): lifted=0 / 15434  (Farkas-certified UNSAT=15434)
+    f=0x10 (f=0+0+0+0+y^4): lifted=15434 / 15434  (Farkas-certified UNSAT=0)
+    f=0x11 (f=1+0+0+0+y^4): lifted=0 / 15434  (Farkas-certified UNSAT=15434)
+    f=0x12 (f=0+y+0+0+y^4): lifted=5427 / 15434  (Farkas-certified UNSAT=10007)
+    f=0x13 (f=1+y+0+0+y^4): lifted=0 / 15434  (Farkas-certified UNSAT=15434)
+    f=0x14 (f=0+0+y^2+0+y^4): lifted=15434 / 15434  (Farkas-certified UNSAT=0)
+    f=0x15 (f=1+0+y^2+0+y^4): lifted=0 / 15434  (Farkas-certified UNSAT=15434)
+    f=0x16 (f=0+y+y^2+0+y^4): lifted=5427 / 15434  (Farkas-certified UNSAT=10007)
+    f=0x17 (f=1+y+y^2+0+y^4): lifted=0 / 15434  (Farkas-certified UNSAT=15434)
+    f=0x18 (f=0+0+0+y^3+y^4): lifted=15434 / 15434  (Farkas-certified UNSAT=0)
+    f=0x19 (f=1+0+0+y^3+y^4): lifted=0 / 15434  (Farkas-certified UNSAT=15434)
+    f=0x1a (f=0+y+0+y^3+y^4): lifted=5427 / 15434  (Farkas-certified UNSAT=10007)
+    f=0x1b (f=1+y+0+y^3+y^4): lifted=0 / 15434  (Farkas-certified UNSAT=15434)
+    f=0x1c (f=0+0+y^2+y^3+y^4): lifted=15434 / 15434  (Farkas-certified UNSAT=0)
+    f=0x1d (f=1+0+y^2+y^3+y^4): lifted=0 / 15434  (Farkas-certified UNSAT=15434)
+    f=0x1e (f=0+y+y^2+y^3+y^4): lifted=5427 / 15434  (Farkas-certified UNSAT=10007)
+    f=0x1f (f=1+y+y^2+y^3+y^4): lifted=0 / 15434  (Farkas-certified UNSAT=15434)
+    Smallest Farkas dual witness weight found for y^5-2: 1
+    Witness support (i,j,m): (2,3,0)
+
+[5] ZERO-SYMMETRY-REDUCTION EXHAUSTION OVER ALL 146,944 SUBSPACES (4222 ms):
+    Total rank-11 F_2 decompositions of T_5/F_2 = 1707520
+    Lifted to (Z/4Z)[y]/(y^5 - 2)               = 0
+    Independently Farkas-certified UNSAT (y^5-2)= 1707520
+    Lifted to (Z/4Z)[y]/(y^5) [no carry]        = 1707520
+    TOTAL WALL TIME                             = 9063 ms
+[EXACT BYTE MATCH] regenerated orbits_658_hlift.txt == data/quintic/orbits_658_hlift.txt
+== [B2] Clean-room independent verifier & adversarial tamper tests (pure Python 3 stdlib, <= 4 workers)
+=== Clean-Room Quintic Eisenstein Verifier & Tamper Tests ===
+[1a] Montgomery (2005) full 5-term product over Z: 225/225 EXACT
+[1b] Z[y]/(y^5 - 2) rank-13 scheme (y5m2_r13_z_scheme.json): 125/125 EXACT over Z (rank=13, max|coef|=6)
+[2] Clean-room Farkas dual verification across ALL 658 H_lift orbits (2.82s):
+    Orbits verified: 658 (sum of orbit sizes = 146,944)
+    Rank-1 bases verified: 15434 (orbit-weighted total = 1707520)
+    Direct zero-GE Farkas checks: 25441 sparse + 1723 dense cross-checks (1723 stratified-sample bases)
+    32-ring dichotomy: 16/16 Eisenstein (f0=1) -> 0/15434 lifts (15434 Farkas UNSAT);
+                       8/8 rings (f0=0,f1=1) -> 5427/15434 lifts;
+                       8/8 rings (f0=0,f1=0) -> 15434/15434 lifts.
+[3] Adversarial Tamper Tests & Positive Controls:
+    [TAMPER PASS] UB13 corrupted (a[0][0]+1): rejected (15 mismatches / 125)
+    [TAMPER PASS] UB13 corrupted (b[5][2]+1): rejected (9 mismatches / 125)
+    [TAMPER PASS] UB13 corrupted (c[12][4]-1): rejected (1 mismatches / 125)
+    [TAMPER PASS] Farkas dual 125 single-bit flips (wt=19): 115 rejected by A*L!=0, 3 rejected by <A,rhs>!=1, 7 trivial zero-row zero-rhs shifts.
+    [TAMPER PASS] Weight-1 Farkas witness [(3, 2, 0)] corrupted to 0: rejected (<A, rhs> = 0 != 1).
+    [POS-CTRL PASS] Same F_2 base with y^5 - 2 -> y^5: explicit mod-4 lift verified 125/125 (and fails y^5 - 2 on exactly 10/125 carry entries).
+    [POS-CTRL PASS] Non-isotopic deformation y^5 - 2y (f=2): explicit rank-11 mod-4 lift verified 125/125.
+
+ALL CLEAN-ROOM QUINTIC & TAMPER CHECKS PASSED IN 2.83s!
+== [B3] Pure Python 3 stdlib quintic suite (Part 1: symmetries, isotopy tangent, small-n exact ranks)
+=== 1. Exact Symmetry Group & Mod-4 Lifting Audit (N = 2, 3, 4, 5) ===
+  N=2: |Stab(T_2)| no-tr=4, with-tr=8; Aut_alg lifts=1/1 (masks=[0]) => |H_lift| no-tr=4, with-tr=8 [EXHAUSTIVELY verified over ALL 6^2 pairs in GL_2(F_2)^2!]
+  N=3: |Stab(T_3)| no-tr=32, with-tr=64; Aut_alg lifts=1/2 (masks=[0]) => |H_lift| no-tr=16, with-tr=32 [EXHAUSTIVELY verified over ALL 168^2 pairs in GL_3(F_2)^2!]
+  N=4: |Stab(T_4)| no-tr=256, with-tr=512; Aut_alg lifts=4/4 (masks=[0, 1, 2, 3]) => |H_lift| no-tr=256, with-tr=512
+  N=5: |Stab(T_5)| no-tr=2048, with-tr=4096; Aut_alg lifts=1/8 (masks=[0]) => |H_lift| no-tr=256, with-tr=512
+=== 2. GL_5(Z/4Z)^3 Isotopy Tangent Space at T_5/F_2 ===
+  Delta_0 (y^5 = 2 y^0): dim(iso tangent) = 61/125, Z/4Z-isotopic to y^5? NO
+  Delta_1 (y^5 = 2 y^1): dim(iso tangent) = 61/125, Z/4Z-isotopic to y^5? NO
+  Delta_2 (y^5 = 2 y^2): dim(iso tangent) = 61/125, Z/4Z-isotopic to y^5? NO
+  Delta_3 (y^5 = 2 y^3): dim(iso tangent) = 61/125, Z/4Z-isotopic to y^5? NO
+  Delta_4 (y^5 = 2 y^4): dim(iso tangent) = 61/125, Z/4Z-isotopic to y^5? YES
+    EXPLICITLY VERIFIED (P, Q, R) in GL_5(Z/4Z)^3 on all 125/125 entries mod 4!
+
+=== 3. Complete From-Scratch Small-n Verifications (N = 2, 3, 4) ===
+=== Small-n Verification: N = 2 (0.00s) ===
+  |Stab(T_2)| no-tr=4, with-tr=8; lifted Aut_alg=1/1 => |H_lift|=8
+  |S_2(T_2)| = 0, |S_3(T_2)| = 3
+  Orbits: Stab(no-tr)=2, Stab(with-tr)=2, H_lift=2, 1-sided=2
+  [H_lift orbits] bases=9, lifted(y^2-2)=5/9 (Farkas UNSAT=4), lifted(y^2)=9/9
+  [ALL subspaces cross-check] bases=10, lifted(y^2-2)=6/10 (Farkas UNSAT=4), lifted(y^2)=10/10
+=== Small-n Verification: N = 3 (0.02s) ===
+  |Stab(T_3)| no-tr=32, with-tr=64; lifted Aut_alg=1/2 => |H_lift|=32
+  |S_4(T_3)| = 0, |S_5(T_3)| = 12
+  Orbits: Stab(no-tr)=2, Stab(with-tr)=2, H_lift=2, 1-sided=4
+  [H_lift orbits] bases=9, lifted(y^3-2)=0/9 (Farkas UNSAT=9), lifted(y^3)=9/9
+  [ALL subspaces cross-check] bases=40, lifted(y^3-2)=0/40 (Farkas UNSAT=40), lifted(y^3)=40/40
+=== Small-n Verification: N = 4 (28.13s) ===
+  |Stab(T_4)| no-tr=256, with-tr=512; lifted Aut_alg=4/4 => |H_lift|=512
+  |S_7(T_4)| = 0, |S_8(T_4)| = 1440
+  Orbits: Stab(no-tr)=16, Stab(with-tr)=11, H_lift=11, 1-sided=220
+  [H_lift orbits] bases=200, lifted(y^4-2)=0/200 (Farkas UNSAT=200), lifted(y^4)=200/200
+
+=== 4. Explicit Higher-Rank Positive Controls for (Z/4Z)[y]/(y^n - 2) ===
+  [PASS] (Z/4Z)[y]/(y^3 - 2) rank 6: dim(Im L)=26/27, ALL 27/27 entries exact mod 4!
+  [PASS] (Z/4Z)[y]/(y^4 - 2) rank 9: dim(Im L)=59/64, ALL 64/64 entries exact mod 4!
+  [PASS] (Z/4Z)[y]/(y^5 - 2) rank 14: dim(Im L)=112/125, ALL 125/125 entries exact mod 4!
+
+ALL PART 1 CHECKS PASSED in 33.52s!
+== [B4] Pure Python 3 stdlib quintic suite (Part 2: from-scratch S_10=0 & S_11=146,944 + C++ cross-check)
+=== Target B Independent Pure Python 3 Stdlib S_10 & S_11 Re-Proof ===
+[1] d=1: 1 class
+[1] d=2: 2 classes (raw=480, time=0.16s)
+[1] d=3: 6 classes (raw=738, time=0.14s)
+[1] d=4: 19 classes (raw=1537, time=0.22s)
+[1] d=5: 80 classes (raw=4070, time=0.60s)
+[1] d=6: 481 classes (raw=17885, time=3.21s)
+[1] d=7: 4825 classes (raw=131931, time=29.38s)
+[2] PROVED |S_10(T_5/F_2)| = 0 (nilp_pairs=772, time=0.44s) => R_{F_2}(T_5) >= 11!
+[3] |S_{5,5,8}^{rk5} / G_{5,5}| = 35107 (parents=4120, raw=1635457, skipped=725866, built=909591, time=309.66s)
+[4a] Covanov Alg 6 complete: nilp_pairs=353141, unique_raw_11=1801 (64.47s)
+[4] Expanded S_11(T_5/F_2): |S_11| = 146944, Stab(with-tr, 4096) orbits = 128 (sum=146944, 16.15s)
+[5] Exact Orbit-Stabilizer Audit across all subgroups:
+    Stab(T_5) [no-tr]                (|G|=2048) ->   212 orbits (Orbit-Stab sum=146944, 8.36s)
+    H_lift [with-tr]                 (|G|= 512) ->   658 orbits (Orbit-Stab sum=146944, 6.82s)
+    H_lift [no-tr]                   (|G|= 256) ->  1144 orbits (Orbit-Stab sum=146944, 5.80s)
+    Stab(Span(I, N))                 (|G|=  32) ->  6960 orbits (Orbit-Stab sum=146944, 4.30s)
+    One-sided units (P=I)            (|G|=  16) -> 11424 orbits (Orbit-Stab sum=146944, 3.56s)
+    One-sided units (Q=I)            (|G|=  16) -> 11424 orbits (Orbit-Stab sum=146944, 3.22s)
+    [EXACT MATCH] 100% set equality (all 146,944 subspaces) verified against orbits_128_stab.txt!
+    [EXACT MATCH] 100% set equality (all 146,944 subspaces) verified against orbits_658_hlift.txt!
+    Saved independent 658 H_lift orbit reps to out/py_orbits_658_hlift.txt
+
+ALL PART 2 CHECKS PASSED IN 473.73s!
+== [B5] Pure Python 3 stdlib quintic suite (Part 3: all 15,434 bases, 284,596 duals, 32-ring dichotomy)
+=== Target B Independent Pure Python 3 Stdlib Mod-4 & Farkas Verifier ===
+[1] Loading 658 H_lift orbits from: out/py_orbits_658_hlift.txt
+    Loaded 658 H_lift orbits; sum of orbit sizes = 146944 (EXACT 146,944!)
+
+[2] Exact Rank-1 Basis & Dual Verification Summary (8.77s):
+    H_lift orbits verified                      = 658
+    max |G cap V| across all orbits             = 17
+    max rank-1 bases per subspace               = 512
+    TOTAL rank-1 bases across 658 H_lift orbits = 15434
+    Orbit-weighted sum (ALL 146,944 subspaces)  = 1707520
+    dim(Im L) range (out of 125)                = [102, 112]
+    Dual Farkas vectors independently verified  = 284596
+
+[3] ALL 32 MOD-4 RINGS (Z/4Z)[y]/(y^5 - 2*f(y)):
+    f=0x00 (f=0+0+0+0+0): lifted=15434 / 15434  (Farkas-certified UNSAT=    0)
+    f=0x01 (f=1+0+0+0+0): lifted=    0 / 15434  (Farkas-certified UNSAT=15434)
+    f=0x02 (f=0+y+0+0+0): lifted= 5427 / 15434  (Farkas-certified UNSAT=10007)
+    f=0x03 (f=1+y+0+0+0): lifted=    0 / 15434  (Farkas-certified UNSAT=15434)
+    f=0x04 (f=0+0+y^2+0+0): lifted=15434 / 15434  (Farkas-certified UNSAT=    0)
+    f=0x05 (f=1+0+y^2+0+0): lifted=    0 / 15434  (Farkas-certified UNSAT=15434)
+    f=0x06 (f=0+y+y^2+0+0): lifted= 5427 / 15434  (Farkas-certified UNSAT=10007)
+    f=0x07 (f=1+y+y^2+0+0): lifted=    0 / 15434  (Farkas-certified UNSAT=15434)
+    f=0x08 (f=0+0+0+y^3+0): lifted=15434 / 15434  (Farkas-certified UNSAT=    0)
+    f=0x09 (f=1+0+0+y^3+0): lifted=    0 / 15434  (Farkas-certified UNSAT=15434)
+    f=0x0a (f=0+y+0+y^3+0): lifted= 5427 / 15434  (Farkas-certified UNSAT=10007)
+    f=0x0b (f=1+y+0+y^3+0): lifted=    0 / 15434  (Farkas-certified UNSAT=15434)
+    f=0x0c (f=0+0+y^2+y^3+0): lifted=15434 / 15434  (Farkas-certified UNSAT=    0)
+    f=0x0d (f=1+0+y^2+y^3+0): lifted=    0 / 15434  (Farkas-certified UNSAT=15434)
+    f=0x0e (f=0+y+y^2+y^3+0): lifted= 5427 / 15434  (Farkas-certified UNSAT=10007)
+    f=0x0f (f=1+y+y^2+y^3+0): lifted=    0 / 15434  (Farkas-certified UNSAT=15434)
+    f=0x10 (f=0+0+0+0+y^4): lifted=15434 / 15434  (Farkas-certified UNSAT=    0)
+    f=0x11 (f=1+0+0+0+y^4): lifted=    0 / 15434  (Farkas-certified UNSAT=15434)
+    f=0x12 (f=0+y+0+0+y^4): lifted= 5427 / 15434  (Farkas-certified UNSAT=10007)
+    f=0x13 (f=1+y+0+0+y^4): lifted=    0 / 15434  (Farkas-certified UNSAT=15434)
+    f=0x14 (f=0+0+y^2+0+y^4): lifted=15434 / 15434  (Farkas-certified UNSAT=    0)
+    f=0x15 (f=1+0+y^2+0+y^4): lifted=    0 / 15434  (Farkas-certified UNSAT=15434)
+    f=0x16 (f=0+y+y^2+0+y^4): lifted= 5427 / 15434  (Farkas-certified UNSAT=10007)
+    f=0x17 (f=1+y+y^2+0+y^4): lifted=    0 / 15434  (Farkas-certified UNSAT=15434)
+    f=0x18 (f=0+0+0+y^3+y^4): lifted=15434 / 15434  (Farkas-certified UNSAT=    0)
+    f=0x19 (f=1+0+0+y^3+y^4): lifted=    0 / 15434  (Farkas-certified UNSAT=15434)
+    f=0x1a (f=0+y+0+y^3+y^4): lifted= 5427 / 15434  (Farkas-certified UNSAT=10007)
+    f=0x1b (f=1+y+0+y^3+y^4): lifted=    0 / 15434  (Farkas-certified UNSAT=15434)
+    f=0x1c (f=0+0+y^2+y^3+y^4): lifted=15434 / 15434  (Farkas-certified UNSAT=    0)
+    f=0x1d (f=1+0+y^2+y^3+y^4): lifted=    0 / 15434  (Farkas-certified UNSAT=15434)
+    f=0x1e (f=0+y+y^2+y^3+y^4): lifted= 5427 / 15434  (Farkas-certified UNSAT=10007)
+    f=0x1f (f=1+y+y^2+y^3+y^4): lifted=    0 / 15434  (Farkas-certified UNSAT=15434)
+
+[4] Farkas Witness & Slice-Restriction Audit for (Z/4Z)[y]/(y^5 - 2):
+    Smallest Farkas dual witness weight         = 1, support (i,j,m) = [(3, 2, 0)]
+    Killed by slice m=0 alone (25 eqs)          = 15290 / 15434
+    Killed by slices m=0,1 alone (50 eqs)       = 15434 / 15434
+
+[5] Explicit Verified Rank-11 Mod-4 Lifts (125/125 entries exact mod 4):
+    [VERIFIED 125/125 mod 4] (Z/4Z)[y]/(y^5) at rank 11!
+      k= 0 u=(1,0,0,0,0) v=(1,0,0,0,0) w=(1,1,0,1,1)
+      k= 1 u=(2,3,0,0,0) v=(0,3,2,2,1) w=(0,0,0,1,0)
+      k= 2 u=(3,1,0,0,0) v=(1,0,3,2,1) w=(0,0,0,1,1)
+      k= 3 u=(0,2,3,0,0) v=(2,0,2,1,1) w=(0,0,1,0,0)
+      k= 4 u=(1,2,1,0,0) v=(1,3,2,1,1) w=(0,0,1,0,1)
+      k= 5 u=(2,3,1,0,0) v=(3,2,1,1,1) w=(0,0,1,1,0)
+      k= 6 u=(1,1,3,0,0) v=(1,1,1,1,1) w=(0,0,1,1,1)
+      k= 7 u=(2,0,2,3,0) v=(1,0,0,0,0) w=(0,1,0,0,0)
+      k= 8 u=(0,1,2,1,0) v=(2,1,0,0,0) w=(0,1,0,1,1)
+      k= 9 u=(1,3,2,3,0) v=(1,1,0,0,0) w=(0,1,0,1,0)
+      k=10 u=(2,2,0,2,1) v=(1,0,0,0,0) w=(0,0,0,0,1)
+    [VERIFIED 125/125 mod 4] (Z/4Z)[y]/(y^5 - 2y) at rank 11!
+      k= 0 u=(1,0,0,0,0) v=(1,0,0,0,0) w=(1,1,0,0,0)
+      k= 1 u=(3,0,0,2,2) v=(0,2,0,0,1) w=(0,0,0,0,1)
+      k= 2 u=(3,3,2,0,2) v=(3,1,0,1,0) w=(0,2,1,3,1)
+      k= 3 u=(0,2,3,2,0) v=(0,2,1,1,2) w=(0,2,0,1,1)
+      k= 4 u=(3,2,3,2,2) v=(2,2,2,1,2) w=(0,0,1,0,1)
+      k= 5 u=(2,3,3,0,0) v=(0,1,3,1,2) w=(0,0,1,1,0)
+      k= 6 u=(1,3,1,0,2) v=(1,1,1,0,2) w=(0,2,1,0,0)
+      k= 7 u=(2,0,0,3,2) v=(1,0,0,2,2) w=(0,1,0,0,1)
+      k= 8 u=(0,3,0,3,0) v=(0,1,0,0,2) w=(0,1,0,1,0)
+      k= 9 u=(1,1,2,1,2) v=(1,1,2,2,0) w=(0,1,0,1,1)
+      k=10 u=(2,2,2,0,3) v=(1,0,0,0,0) w=(0,0,0,0,1)
+    [VERIFIED 125/125 mod 4] (Z/4Z)[y]/(y^5 - 2y^2) at rank 11!
+    [VERIFIED 125/125 mod 4] (Z/4Z)[y]/(y^5 - 2y^3) at rank 11!
+    [VERIFIED 125/125 mod 4] (Z/4Z)[y]/(y^5 - 2y^4) at rank 11!
+
+ALL PART 3 CHECKS PASSED IN 8.78s (100% DIGIT-FOR-DIGIT MATCH WITH C++)!
+
+========================================================================
+ALL VERSION 1 AND VERSION 2 CHECKS PASSED!
+========================================================================
+real 698.82
+user 1902.35
+sys 11.28

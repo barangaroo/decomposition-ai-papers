@@ -1,0 +1,15 @@
+[Check 1/4] Theorem 1 ((4/5) Q_3 near-cube) & Theorem 2 ((9/10) Q_3 diff-body) exact algebra
+  OK: Step 1 lam=5/4, Step 2 coeffs=(659/13924, 12/59, 77/118), tau=20/139, kappa=1431/850, gamma=97759/101150 (~0.966475) < 1.
+  OK: Theorem 2 (alpha=1/10 -> 1-2*alpha=4/5) and shaved-(4/5)-cube 7-direction check verified.
+[Check 2/4] Theorem 3 (High Mean-Width John Rigidity: I_S > 3/2 - 3/(2*10^8))
+  OK: 100-tier antipodal cap LB = 0.000000016197 > delta = 0.000000015000.
+  OK: Pythagorean clustering total corner loss = 187/1875 (0.099733) < 1/10.
+[Check 3/4] Computational result 4 (exact integer 10-vertex K_7* with k_c = 4 and L_S < 8)
+Traceback (most recent call last):
+  File "hadwiger-illumination-notes/verify/verify_hadwiger_3d_c7_exact.py", line 495, in <module>
+    main()
+  File "hadwiger-illumination-notes/verify/verify_hadwiger_3d_c7_exact.py", line 488, in main
+    verify_theorem4_k7star(mutate=args.mutate)
+  File "hadwiger-illumination-notes/verify/verify_hadwiger_3d_c7_exact.py", line 445, in verify_theorem4_k7star
+    assert (sx, sy, sz) == (0, 0, 0), f"3-arc {i} Farkas sum nonzero: {(sx, sy, sz)}"
+AssertionError: 3-arc 0 Farkas sum nonzero: (-1829, 2438, 2241)

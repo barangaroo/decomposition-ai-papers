@@ -1,0 +1,18 @@
+# python3 -B -O flow/check_witness.py (must refuse)
+RuntimeError: Verification requires assertions. Disable Python optimization.
+# python3 -B -O flow/order.py (must refuse)
+RuntimeError: Verification requires assertions. Disable Python optimization.
+# python3 -B -O flow/stability.py (must refuse)
+RuntimeError: Verification requires assertions. Disable Python optimization.
+# python3 -B -O flow/minors.py (must refuse)
+RuntimeError: Verification requires assertions. Disable Python optimization.
+# python3 -B -O flow/stress.py (must refuse)
+RuntimeError: Verification requires assertions. Disable Python optimization.
+# python3 -B -O flow/path_control.py (must refuse)
+RuntimeError: Assertions required
+# python3 -B -O flow/path/rational.py (must refuse)
+RuntimeError: Do not disable the verifier assertions
+# python3 -B -O flow/path/stress.py (must refuse)
+RuntimeError: Do not run the stress test with assertions disabled
+# python3 -B -O ../paper/figures/make_figs.py (must refuse)
+RuntimeError: Verification requires assertions. Disable Python optimization.

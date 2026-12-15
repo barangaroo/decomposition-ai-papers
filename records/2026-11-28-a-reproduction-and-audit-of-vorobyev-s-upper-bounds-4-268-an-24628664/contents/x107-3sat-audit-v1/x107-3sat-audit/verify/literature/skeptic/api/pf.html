@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PaperFormalizer — formalized papers</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Source Serif 4 ships with the viewer (viewer/fonts, SIL OFL 1.1): one copy for the index and the paper pages */
+@font-face{font-family:'Source Serif 4';src:url(viewer/fonts/source-serif-4-latin-standard-normal.woff2) format('woff2');font-weight:200 900;font-style:normal;font-display:swap;unicode-range:}
+@font-face{font-family:'Source Serif 4';src:url(viewer/fonts/source-serif-4-latin-standard-italic.woff2) format('woff2');font-weight:200 900;font-style:italic;font-display:swap;unicode-range:}
+@font-face{font-family:'Source Serif 4';src:url(viewer/fonts/source-serif-4-latin-ext-standard-normal.woff2) format('woff2');font-weight:200 900;font-style:normal;font-display:swap;unicode-range:}
+@font-face{font-family:'Source Serif 4';src:url(viewer/fonts/source-serif-4-latin-ext-standard-italic.woff2) format('woff2');font-weight:200 900;font-style:italic;font-display:swap;unicode-range:}
+[hidden]{display:none!important}
+body{margin:0;background:#fdfcfa;font-family:'Source Serif 4',Georgia,serif;color:#1a1a1a;padding:0 16px 64px}
+a{color:#820000}a:hover{color:#b1040e}
+.wrap{max-width:880px;margin:0 auto}
+header{padding:56px 0 28px;border-bottom:1px solid #e0dad0}
+.kicker{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:#8c1515;font-weight:600}
+header nav{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:14px;font-size:.95rem}
+header nav a{text-decoration:none;border-bottom:1px dotted #c58a8a;color:#8c1515}
+header nav .here{font-weight:600}
+h1{margin:26px 0 14px;font-size:2.4rem;line-height:1.15;font-weight:600;letter-spacing:-.01em}
+.lede{margin:0 0 12px;font-size:1.08rem;line-height:1.6;color:#5c5853;max-width:720px}
+.lede:last-child{margin-bottom:0}
+.share{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;margin:28px 0 8px;padding:18px 22px;background:#f7f5f0;border:1px solid #e0dad0;border-radius:8px}
+.share>div{flex:999 1 420px;min-width:0}
+.share .t{font-weight:600;font-size:1.05rem}
+.share .d{margin-top:4px;font-size:.95rem;line-height:1.5;color:#5c5853}
+.share .btn{flex:0 0 auto;display:inline-block;padding:11px 18px;background:#8c1515;color:#fdfcfa;text-decoration:none;border-radius:6px;font-size:.95rem;font-weight:600}
+.cite{margin:44px 0 0;padding:18px 22px 20px;background:#fdfcfa;border:1px solid #e0dad0;border-top:3px solid #b1040e;border-radius:8px}
+.cite .top{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+.cite h2{margin:0;font-size:1.25rem;font-weight:600}
+.cite p{margin:6px 0 0;font-size:.95rem;line-height:1.5;color:#5c5853}
+.cite pre{margin:12px 0 0;padding:14px 16px;background:#f3f0e9;border-radius:6px;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:.78rem;line-height:1.6;color:#3d3a36;white-space:pre-wrap;overflow-wrap:anywhere}
+.copy{display:none;font:inherit;font-size:.85rem;padding:7px 13px;border:1px solid #cfc7b9;border-radius:999px;background:#fdfcfa;color:#1a1a1a;cursor:pointer}
+.js .copy{display:inline-block}
+.copy:hover{border-color:#8c1515;color:#8c1515}
+.controls{display:none}
+.js .controls{display:block}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.85rem}
+.row.top{gap:12px 20px;margin:30px 0 6px}
+.row.filter{margin-bottom:8px}
+.row .lab{color:#6b655d;margin-right:4px}
+.sr{position:absolute;left:-9999px}
+#q{flex:999 1 260px;min-width:0;box-sizing:border-box;padding:11px 14px;font:inherit;font-size:.95rem;color:#1a1a1a;background:#fdfcfa;border:1px solid #cfc7b9;border-radius:6px}
+.pill{font:inherit;padding:9px 13px;border:1px solid #cfc7b9;border-radius:999px;background:#fdfcfa;color:#1a1a1a;cursor:pointer}
+.sort .pill[aria-pressed=true]{border-color:#8c1515;background:#8c1515;color:#fdfcfa}
+.filter .pill[aria-pressed=true]{border-color:#1a1a1a;background:#1a1a1a;color:#fdfcfa}
+.legend{margin:10px 0 0;font-size:.85rem;line-height:1.55;color:#6b655d}
+.legend strong{color:#1a1a1a}
+.paper{padding:26px 0 22px;border-bottom:1px solid #e8e2d8}
+.paper h2{margin:0 0 6px;font-size:1.35rem;line-height:1.3;font-weight:600}
+.paper h2 a{color:inherit;text-decoration:none}
+.paper .recent{display:none}
+.paper.featured{margin-top:26px;padding:22px 24px 20px;background:#f7f5f0;border:1px solid #e0dad0;border-top:3px solid #b1040e;border-radius:8px}
+.paper.featured .recent{display:block;font-size:.72rem}
+.paper.featured h2{margin:8px 0;font-size:1.55rem;line-height:1.25;font-weight:600}
+.authors{font-size:.95rem;color:#5c5853}
+.meta{margin-top:8px;font-family:'IBM Plex Mono',monospace;font-size:.78rem;color:#6b655d;overflow-wrap:anywhere}
+.meta a{color:inherit}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;font-size:.78rem}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:3px;font-weight:600}
+.badge.green{background:#e4efe6;color:#24553a}
+.badge.amber{background:#fbe3c4;color:#7a3a06}
+.badge.blue{background:#edf1f6;color:#2b4266}
+.badge.grey{background:#f1eee7;color:#5c5853}
+.badge.red{background:#f6d6d6;color:#7a1f1f}
+.found{margin:12px 0 0;font-size:1rem;line-height:1.6}
+.actions{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;margin-top:12px;font-size:.95rem}
+.actions .main{font-weight:600}
+.actions a,.meta a{text-decoration:none;border-bottom:1px dotted #c58a8a}.actions a:hover,.meta a:hover{border-bottom-style:solid}
+.grow{flex:1 1 auto}
+.seal{font-family:'IBM Plex Mono',monospace;font-size:.78rem;color:#6b655d}
+details{margin-top:12px;font-size:.95rem;color:#5c5853}
+details>summary{cursor:pointer;color:#8c1515;padding:6px 0}
+details ul{margin:8px 0 0;padding-left:20px;line-height:1.6}
+.none{margin:28px 0 0;color:#6b655d}
+.pager{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;margin:28px 0 0;font-size:.95rem}
+.pager button{font:inherit;background:none;border:0;padding:4px 2px;color:#820000;cursor:pointer;text-decoration:underline}
+.pager button[disabled]{color:#9a938c;cursor:default;text-decoration:none}
+.pager button[aria-current]{color:#1a1a1a;font-weight:700;text-decoration:none}
+.how{margin-top:44px}
+.how h2{font-size:1.2rem;margin:0 0 8px;font-weight:600}
+.how p{margin:0 0 10px;font-size:.98rem;line-height:1.6;color:#5c5853;max-width:720px}
+footer{margin-top:44px;padding-top:18px;border-top:1px solid #e0dad0;font-size:.85rem;line-height:1.6;color:#6b655d}
+code,.mono{font-family:'IBM Plex Mono',monospace}
+.links{margin:18px 0 0;padding-left:20px;line-height:1.9}
+.files{margin:18px 0 0;padding:0;list-style:none;font-family:'IBM Plex Mono',monospace;font-size:.85rem;line-height:1.8;overflow-wrap:anywhere}
+@media (max-width:560px){header{padding-top:36px}h1{font-size:1.9rem}.paper.featured{padding:18px 16px 16px}.share,.cite{padding:16px}.cite pre{padding:12px}}
+</style>
+<meta name="description" content="PaperFormalizer helps authors turn a mathematical paper into a Lean-verified version: it checks each theorem, lemma and assumption against the paper&#39;s own proof, proposes revisions the author decides on, and proves the statements in Lean 4. Browse papers formalized with it.">
+<link rel="canonical" href="https://paperformalizer.org/">
+<meta property="og:site_name" content="PaperFormalizer">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PaperFormalizer — formalized papers">
+<meta property="og:description" content="PaperFormalizer helps authors turn a mathematical paper into a Lean-verified version: it checks each theorem, lemma and assumption against the paper&#39;s own proof, proposes revisions the author decides on, and proves the statements in Lean 4. Browse papers formalized with it.">
+<meta property="og:url" content="https://paperformalizer.org/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"PaperFormalizer","url":"https://paperformalizer.org/","description":"PaperFormalizer helps authors turn a mathematical paper into a Lean-verified version: it checks each theorem, lemma and assumption against the paper's own proof, proposes revisions the author decides on, and proves the statements in Lean 4. Browse papers formalized with it."},{"@type":"SoftwareSourceCode","name":"PaperFormalizer","codeRepository":"https://github.com/Jiyuan-Tan/PaperFormalizer","programmingLanguage":["TypeScript","Lean"],"description":"PaperFormalizer helps authors turn a mathematical paper into a Lean-verified version: it checks each theorem, lemma and assumption against the paper's own proof, proposes revisions the author decides on, and proves the statements in Lean 4. Browse papers formalized with it.","url":"https://paperformalizer.org/"}]}</script>
+<script src="site.js"></script>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="kicker">PaperFormalizer · Formalized papers</div>
+    <nav>
+      <span class="here">Formalized papers</span>
+      <a href="#share">Share a paper</a>
+      <a href="#cite">Cite this work</a>
+      <a href="https://arxiv.org/abs/2610.31810">Paper ↗</a>
+      <a href="https://github.com/Jiyuan-Tan/PaperFormalizer">GitHub ↗</a>
+    </nav>
+    <h1>Formalized papers</h1>
+    <p class="lede">PaperFormalizer helps authors turn a paper into a Lean-verified version. It reads each theorem, lemma and assumption alongside the paper's own proof, proposes a revision wherever a statement needs one, with the author deciding each, and proves the statements in Lean 4.</p>
+    <p class="lede">The papers below were formalized with PaperFormalizer and shared by the people who ran it. On a paper's page, the notes sit next to the text they refer to, and each result links to its Lean statement.</p>
+  </header>
+
+  <section id="share" class="share">
+    <div>
+      <div class="t">Share a paper you formalized</div>
+      <div class="d">Share your formalized paper so that others can read it and build on its Lean proofs. On a finished run, press <em>Share</em> on the paper's page and sign in with GitHub; the paper is checked automatically and appears here under your GitHub name. A share carries the whole bundle, including the revised paper's TeX source and PDF.</div>
+    </div>
+    <a class="btn" href="#how">How sharing works</a>
+  </section>
+
+  <div class="controls">
+    <div class="row top">
+      <label for="q" class="sr">Search papers</label>
+      <input id="q" type="search" placeholder="Search title, author, arXiv id">
+      <div role="group" aria-label="Sort papers" class="row sort">
+        <span class="lab">Sort:</span>
+        <button type="button" class="pill" data-set="sort" data-value="date" aria-pressed="true">Newest</button>
+        <button type="button" class="pill" data-set="sort" data-value="corrections" aria-pressed="false">Most revisions</button>
+        
+      </div>
+    </div>
+    <div role="group" aria-label="Filter by outcome" class="row filter">
+      <span class="lab">Show:</span>
+      <button type="button" class="pill" data-set="filter" data-value="" aria-pressed="true">All</button>
+      <button type="button" class="pill" data-set="filter" data-value="repaired" aria-pressed="false">Revised</button>
+      <button type="button" class="pill" data-set="filter" data-value="clean" aria-pressed="false">No revisions required</button>
+      <button type="button" class="pill" data-set="filter" data-value="cited" aria-pressed="false">Depends on cited results</button>
+    </div>
+  </div>
+  <p class="legend"><strong>Reading the badges.</strong> <em>Proved in Lean</em> counts the paper's results whose statement, as revised, Lean certifies; <em>unresolved</em> results are those for which no revision that holds was found. Results the paper cites from other work are taken as stated, not proved here. <em>Revisions</em> are statements revised where the original did not hold as written; <em>clarifications</em> are readings of ambiguous wording. Formalization covers the paper's results, not the prose around them.</p>
+
+  <div id="papers">
+  <article class="paper featured" data-date="2026-10-28T22:43:33.769Z" data-corrections="0" data-subject="" data-flags="clean" data-search="a smooth nonquadratic entire affine maximal graph in dimension ten openai  oai_smooth_nonquadratic_affine jiyuan-tan ">
+    <div class="kicker recent">Most recent</div>
+    <h2><a href="papers/oai_smooth_nonquadratic_affine/">A Smooth Nonquadratic Entire Affine Maximal Graph in Dimension Ten</a></h2>
+    <div class="authors">OpenAI</div>
+    <div class="meta">shared 2026-10-28 by @Jiyuan-Tan</div>
+    <div class="badges"><span class="badge green"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 6.5l2.6 2.6L10 3.4"/></svg>6/6 proved in Lean</span><span class="badge grey">No revisions required</span><span class="badge blue">30 clarifications</span><span class="badge grey" title="60,342,738 tokens in 91 model calls, as the run's own ledger counted them">60.3M tokens</span></div>
+    <p class="found"><strong>Summary.</strong> 6 result(s) of the paper were examined. None was found wrong as printed. In Lean: 6 proved, 0 taken from the literature as cited, 0 not certified, 0 not formalized.</p>
+    <div class="actions">
+      <a class="main" href="papers/oai_smooth_nonquadratic_affine/">Read the paper</a>
+      <a href="papers/oai_smooth_nonquadratic_affine/corrected_paper/main.pdf">Revised PDF</a>
+      <a href="papers/oai_smooth_nonquadratic_affine/lean/">Lean code</a>
+      <a href="papers/oai_smooth_nonquadratic_affine/#report">Full report</a>
+      <span class="grow"></span>
+      <span class="seal" title="Checksum of the reviewers' verdicts and every file of the bundle: 792e96b14bb3faecf34c9c36b1b51807e5174559e6cbd192282de478e2cf89e1">seal 792e96b14bb3</span>
+    </div>
+    
+  </article>
+
+  <article class="paper" data-date="2026-10-28T22:43:07.447Z" data-corrections="0" data-subject="" data-flags="clean" data-search="reconstruction from milnor k-theory modulo the characteristic openai  oai_reconstruction_milnor_theory jiyuan-tan ">
+    <div class="kicker recent">Most recent</div>
+    <h2><a href="papers/oai_reconstruction_milnor_theory/">Reconstruction from Milnor K-theory modulo the characteristic</a></h2>
+    <div class="authors">OpenAI</div>
+    <div class="meta">shared 2026-10-28 by @Jiyuan-Tan</div>
+    <div class="badges"><span class="badge green"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 6.5l2.6 2.6L10 3.4"/></svg>10/10 proved in Lean</span><span class="badge grey">No revisions required</span><span class="badge blue">35 clarifications</span><span class="badge grey" title="69,190,625 tokens in 140 model calls, as the run's own ledger counted them">69.2M tokens</span></div>
+    <p class="found"><strong>Summary.</strong> 10 result(s) of the paper were examined. None was found wrong as printed. In Lean: 10 proved, 0 taken from the literature as cited, 0 not certified, 0 not formalized.</p>
+    <div class="actions">
+      <a class="main" href="papers/oai_reconstruction_milnor_theory/">Read the paper</a>
+      <a href="papers/oai_reconstruction_milnor_theory/corrected_paper/main.pdf">Revised PDF</a>
+      <a href="papers/oai_reconstruction_milnor_theory/lean/">Lean code</a>
+      <a href="papers/oai_reconstruction_milnor_theory/#report">Full report</a>
+      <span class="grow"></span>
+      <span class="seal" title="Checksum of the reviewers' verdicts and every file of the bundle: bfab8f64615e0781bcea16b9abf12766968212c2291361bc809fe16180fa2696">seal bfab8f64615e</span>
+    </div>
+    
+  </article>
+
+  <article class="paper" data-date="2026-10-28T18:49:00.792Z" data-corrections="0" data-subject="" data-flags="clean cited" data-search="a capacity criterion for four-state potts reconstruction on trees openai  oai_capacity_criterion_state jiyuan-tan ">
+    <div class="kicker recent">Most recent</div>
+    <h2><a href="papers/oai_capacity_criterion_state/">A Capacity Criterion for Four-State Potts Reconstruction on Trees</a></h2>
+    <div class="authors">OpenAI</div>
+    <div class="meta">shared 2026-10-28 by @Jiyuan-Tan</div>
+    <div class="badges"><span class="badge green"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 6.5l2.6 2.6L10 3.4"/></svg>3/3 proved in Lean</span><span class="badge grey">No revisions required</span><span class="badge blue">11 clarifications</span><span class="badge grey">Depends on 1 cited result</span><span class="badge grey" title="76,875,522 tokens in 142 model calls, as the run's own ledger counted them">76.9M tokens</span></div>
+    <p class="found"><strong>Summary.</strong> 4 result(s) of the paper were examined. None was found wrong as printed. In Lean: 3 proved, 1 taken from the literature as cited, 0 not certified, 0 not formalized.</p>
+    <div class="actions">
+      <a class="main" href="papers/oai_capacity_criterion_state/">Read the paper</a>
+      <a href="papers/oai_capacity_criterion_state/corrected_paper/main.pdf">Revised PDF</a>
+      <a href="papers/oai_capacity_criterion_state/lean/">Lean code</a>
+      <a href="papers/oai_capacity_criterion_state/#report">Full report</a>
+      <span class="grow"></span>
+      <span class="seal" title="Checksum of the reviewers' verdicts and every file of the bundle: 2ae909fb5dc2e9fe45ac5a4668fe2ceee6498b74b5e7e9f283cc6d3b44c1b7d1">seal 2ae909fb5dc2</span>
+    </div>
+    
+  </article>
+
+  <article class="paper" data-date="2026-10-28T18:43:59.236Z" data-corrections="0" data-subject="" data-flags="clean" data-search="close separable c^*-algebras without spatial conjugacy openai  oai_close_separable_cstar jiyuan-tan ">
+    <div class="kicker recent">Most recent</div>
+    <h2><a href="papers/oai_close_separable_cstar/">Close Separable C^*-Algebras Without Spatial Conjugacy</a></h2>
+    <div class="authors">OpenAI</div>
+    <div class="meta">shared 2026-10-28 by @Jiyuan-Tan</div>
+    <div class="badges"><span class="badge green"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 6.5l2.6 2.6L10 3.4"/></svg>10/10 proved in Lean</span><span class="badge grey">No revisions required</span><span class="badge blue">10 clarifications</span><span class="badge grey" title="67,988,598 tokens in 114 model calls, as the run's own ledger counted them">68.0M tokens</span></div>
+    <p class="found"><strong>Summary.</strong> 10 result(s) of the paper were examined. None was found wrong as printed. In Lean: 10 proved, 0 taken from the literature as cited, 0 not certified, 0 not formalized.</p>
+    <div class="actions">
+      <a class="main" href="papers/oai_close_separable_cstar/">Read the paper</a>
+      <a href="papers/oai_close_separable_cstar/corrected_paper/main.pdf">Revised PDF</a>
+      <a href="papers/oai_close_separable_cstar/lean/">Lean code</a>
+      <a href="papers/oai_close_separable_cstar/#report">Full report</a>
+      <span class="grow"></span>
+      <span class="seal" title="Checksum of the reviewers' verdicts and every file of the bundle: b07d8665a77b8f3f1e915d707ce5c0de2aa55ff7de0ad7bdba5856ca800c05d4">seal b07d8665a77b</span>
+    </div>
+    
+  </article>
+
+  <article class="paper" data-date="2026-10-28T18:43:30.426Z" data-corrections="0" data-subject="" data-flags="clean" data-search="an exact semidefinite lift of a nonspectrahedral hyperbolicity cone openai  oai_exact_semidefinite_lift jiyuan-tan ">
+    <div class="kicker recent">Most recent</div>
+    <h2><a href="papers/oai_exact_semidefinite_lift/">An Exact Semidefinite Lift of a Nonspectrahedral Hyperbolicity Cone</a></h2>
+    <div class="authors">OpenAI</div>
+    <div class="meta">shared 2026-10-28 by @Jiyuan-Tan</div>
+    <div class="badges"><span class="badge green"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 6.5l2.6 2.6L10 3.4"/></svg>5/5 proved in Lean</span><span class="badge grey">No revisions required</span><span class="badge blue">28 clarifications</span><span class="badge grey" title="76,337,726 tokens in 104 model calls, as the run's own ledger counted them">76.3M tokens</span></div>
+    <p class="found"><strong>Summary.</strong> 5 result(s) of the paper were examined. None was found wrong as printed. In Lean: 5 proved, 0 taken from the literature as cited, 0 not certified, 0 not formalized.</p>
+    <div class="actions">
+      <a class="main" href="papers/oai_exact_semidefinite_lift/">Read the paper</a>
+      <a href="papers/oai_exact_semidefinite_lift/corrected_paper/main.pdf">Revised PDF</a>
+      <a href="papers/oai_exact_semidefinite_lift/lean/">Lean code</a>
+      <a href="papers/oai_exact_semidefinite_lift/#report">Full report</a>
+      <span class="grow"></span>
+      <span class="seal" title="Checksum of the reviewers' verdicts and every file of the bundle: 8674522eee671a5751b193c31403ef463eee015c5015565d80c5d33b4b3c239b">seal 8674522eee67</span>
+    </div>
+    
+  </article>
+
+  <article class="paper" data-date="2026-10-28T18:43:12.499Z" data-corrections="0" data-subject="" data-flags="clean cited" data-search="graph decompositions at the integral expectation threshold openai  oai_graph_decompositions_integral jiyuan-tan ">
+    <div class="kicker recent">Most recent</div>
+    <h2><a href="papers/oai_graph_decompositions_integral/">Graph Decompositions at the Integral Expectation Threshold</a></h2>
+    <div class="authors">OpenAI</div>
+    <div class="meta">shared 2026-10-28 by @Jiyuan-Tan</div>
+    <div class="badges"><span class="badge green"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 6.5l2.6 2.6L10 3.4"/></svg>10/10 proved in Lean</span><span class="badge grey">No revisions required</span><span class="badge blue">33 clarifications</span><span class="badge grey">Depends on 3 cited results</span><span class="badge grey" title="107,324,422 tokens in 178 model calls, as the run's own ledger counted them">107M tokens</span></div>
+    <p class="found"><strong>Summary.</strong> 9 result(s) of the paper were examined. None was found wrong as printed. In Lean: 8 proved, 1 taken from the literature as cited, 0 not certified, 0 not formalized.</p>
+    <div class="actions">
+      <a class="main" href="papers/oai_graph_decompositions_integral/">Read the paper</a>
+      <a href="papers/oai_graph_decompositions_integral/corrected_paper/main.pdf">Revised PDF</a>
+      <a href="papers/oai_graph_decompositions_integral/lean/">Lean code</a>
+      <a href="papers/oai_graph_decompositions_integral/#report">Full report</a>
+      <span class="grow"></span>
+      <span class="seal" title="Checksum of the reviewers' verdicts and every file of the bundle: edfa613ad3856ca976b2e587698592c3decf74f94ae2cc5171f2de9e17aae3ee">seal edfa613ad385</span>
+    </div>
+    
+  </article>
+
+  <article class="paper" data-date="2026-10-28T18:41:54.975Z" data-corrections="0" data-subject="" data-flags="clean" data-search="an \(l^3\) bound for the dyadic triangular hilbert form openai  oai_bound_dyadic_triangular jiyuan-tan ">
+    <div class="kicker recent">Most recent</div>
+    <h2><a href="papers/oai_bound_dyadic_triangular/">An \(L^3\) bound for the dyadic triangular Hilbert form</a></h2>
+    <div class="authors">OpenAI</div>
+    <div class="meta">shared 2026-10-28 by @Jiyuan-Tan</div>
+    <div class="badges"><span class="badge green"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 6.5l2.6 2.6L10 3.4"/></svg>8/8 proved in Lean</span><span class="badge grey">No revisions required</span><span class="badge blue">22 clarifications</span><span class="badge grey" title="82,236,610 tokens in 129 model calls, as the run's own ledger counted them">82.2M tokens</span></div>
+    <p class="found"><strong>Summary.</strong> 8 result(s) of the paper were examined. None was found wrong as printed. In Lean: 8 proved, 0 taken from the literature as cited, 0 not certified, 0 not formalized.</p>
+    <div class="actions">
+      <a class="main" href="papers/oai_bound_dyadic_triangular/">Read the paper</a>
+      <a href="papers/oai_bound_dyadic_triangular/corrected_paper/main.pdf">Revised PDF</a>
+      <a href="papers/oai_bound_dyadic_triangular/lean/">Lean code</a>
+      <a href="papers/oai_bound_dyadic_triangular/#report">Full report</a>
+      <span class="grow"></span>
+      <span class="seal" title="Checksum of the reviewers' verdicts and every file of the bundle: 678f0ec6b6cbd26edbb6f977fe875e87d9da2578999bd5c787a24a7871585303">seal 678f0ec6b6cb</span>
+    </div>
+    
+  </article>
+
+  <article class="paper" data-date="2026-10-28T18:41:33.274Z" data-corrections="0" data-subject="" data-flags="clean" data-search="near inclusions of von neumann algebras without small spatial embeddings openai  oai_near_inclusions_von jiyuan-tan ">
+    <div class="kicker recent">Most recent</div>
+    <h2><a href="papers/oai_near_inclusions_von/">Near Inclusions of von Neumann Algebras Without Small Spatial Embeddings</a></h2>
+    <div class="authors">OpenAI</div>
+    <div class="meta">shared 2026-10-28 by @Jiyuan-Tan</div>
+    <div class="badges"><span class="badge green"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 6.5l2.6 2.6L10 3.4"/></svg>5/5 proved in Lean</span><span class="badge grey">No revisions required</span><span class="badge blue">34 clarifications</span><span class="badge grey" title="158,756,440 tokens in 123 model calls, as the run's own ledger counted them">159M tokens</span></div>
+    <p class="found"><strong>Summary.</strong> 5 result(s) of the paper were examined. None was found wrong as printed. In Lean: 5 proved, 0 taken from the literature as cited, 0 not certified, 0 not formalized.</p>
+    <div class="actions">
+      <a class="main" href="papers/oai_near_inclusions_von/">Read the paper</a>
+      <a href="papers/oai_near_inclusions_von/corrected_paper/main.pdf">Revised PDF</a>
+      <a href="papers/oai_near_inclusions_von/lean/">Lean code</a>
+      <a href="papers/oai_near_inclusions_von/#report">Full report</a>
+      <span class="grow"></span>
+      <span class="seal" title="Checksum of the reviewers' verdicts and every file of the bundle: 514ec76dab9eb12f4da10c7da919e43869d81fef8df9c9c088ed005ddb4681d8">seal 514ec76dab9e</span>
+    </div>
+    
+  </article>
+
+  <article class="paper" data-date="2026-10-28T18:41:13.793Z" data-corrections="0" data-subject="" data-flags="clean" data-search="the geometric case of the erd os similarity conjecture openai  oai_geometric_erdos_similarity jiyuan-tan ">
+    <div class="kicker recent">Most recent</div>
+    <h2><a href="papers/oai_geometric_erdos_similarity/">The geometric case of the Erd os similarity conjecture</a></h2>
+    <div class="authors">OpenAI</div>
+    <div class="meta">shared 2026-10-28 by @Jiyuan-Tan</div>
+    <div class="badges"><span class="badge green"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 6.5l2.6 2.6L10 3.4"/></svg>9/9 proved in Lean</span><span class="badge grey">No revisions required</span><span class="badge blue">30 clarifications</span><span class="badge grey" title="85,152,967 tokens in 191 model calls, as the run's own ledger counted them">85.2M tokens</span></div>
+    <p class="found"><strong>Summary.</strong> 9 result(s) of the paper were examined. None was found wrong as printed. In Lean: 9 proved, 0 taken from the literature as cited, 0 not certified, 0 not formalized.</p>
+    <div class="actions">
+      <a class="main" href="papers/oai_geometric_erdos_similarity/">Read the paper</a>
+      <a href="papers/oai_geometric_erdos_similarity/corrected_paper/main.pdf">Revised PDF</a>
+      <a href="papers/oai_geometric_erdos_similarity/lean/">Lean code</a>
+      <a href="papers/oai_geometric_erdos_similarity/#report">Full report</a>
+      <span class="grow"></span>
+      <span class="seal" title="Checksum of the reviewers' verdicts and every file of the bundle: cc61aa0c7307d73ec826756c19781c42708e85d284cdf297f0093f09b504b7c4">seal cc61aa0c7307</span>
+    </div>
+    
+  </article>
+
+  <article class="paper" data-date="2026-10-26T23:44:58.809Z" data-corrections="0" data-subject="" data-flags="clean cited" data-search="metric markov cotype two of _1 openai  oai_metric_markov_cotype jiyuan-tan ">
+    <div class="kicker recent">Most recent</div>
+    <h2><a href="papers/oai_metric_markov_cotype/">Metric Markov Cotype Two of _1</a></h2>
+    <div class="authors">OpenAI</div>
+    <div class="meta">shared 2026-10-26 by @Jiyuan-Tan</div>
+    <div class="badges"><span class="badge green"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 6.5l2.6 2.6L10 3.4"/></svg>7/7 proved in Lean</span><span class="badge grey">No revisions required</span><span class="badge blue">21 clarifications</span><span class="badge grey">Depends on 1 cited result</span><span class="badge grey" title="61,181,737 tokens in 146 model calls, as the run's own ledger counted them">61.2M tokens</span></div>
+    <p class="found"><strong>Summary.</strong> 7 result(s) of the paper were examined. None was found wrong as printed. In Lean: 7 proved, 0 taken from the literature as cited, 0 not certified, 0 not formalized.</p>
+    <div class="actions">
+      <a class="main" href="papers/oai_metric_markov_cotype/">Read the paper</a>
+      <a href="papers/oai_metric_markov_cotype/corrected_paper/main.pdf">Revised PDF</a>
+      <a href="papers/oai_metric_markov_cotype/lean/">Lean code</a>
+      <a href="papers/oai_metric_markov_cotype/#report">Full report</a>
+      <span class="grow"></span>
+      <span class="seal" title="Checksum of the reviewers' verdicts and every file of the bundle: 141a77b2b6ecca50853f88e37f33f9f893ef0a78803147859607a34cc2271b58">seal 141a77b2b6ec</span>
+    </div>
+    
+  </article>
+
+  <article class="paper" data-date="2026-10-26T23:04:44.632Z" data-corrections="0" data-subject="" data-flags="clean" data-search="a uniform influence bound for hypergraph properties openai  oai_uniform_influence_hypergraph jiyuan-tan ">
+    <div class="kicker recent">Most recent</div>
+    <h2><a href="papers/oai_uniform_influence_hypergraph/">A uniform influence bound for hypergraph properties</a></h2>
+    <div class="authors">OpenAI</div>
+    <div class="meta">shared 2026-10-26 by @Jiyuan-Tan</div>
+    <div class="badges"><span class="badge green"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 6.5l2.6 2.6L10 3.4"/></svg>5/5 proved in Lean</span><span class="badge grey">No revisions required</span><span class="badge blue">16 clarifications</span><span class="badge grey" title="1,071,026,700 tokens in 17,657 model calls, as the run's own ledger counted them">1.1B tokens</span></div>
+    <p class="found"><strong>Summary.</strong> 5 result(s) of the paper were examined. None was found wrong as printed. In Lean: 5 proved, 0 taken from the literature as cited, 0 not certified, 0 not formalized.</p>
+    <div class="actions">
+      <a class="main" href="papers/oai_uniform_influence_hypergraph/">Read the paper</a>
+      <a href="papers/oai_uniform_influence_hypergraph/corrected_paper/main.pdf">Revised PDF</a>
+      <a href="papers/oai_uniform_influence_hypergraph/lean/">Lean code</a>
+      <a href="papers/oai_uniform_influence_hypergraph/#report">Full report</a>
+      <span class="grow"></span>
+      <span class="seal" title="Checksum of the reviewers' verdicts and every file of the bundle: d37bd1f129e9e3d733a9530b039ce66f12fed9f372c432b06689f585b703b09c">seal d37bd1f129e9</span>
+    </div>
+    
+  </article>
+
+  <article class="paper" data-date="2026-10-26T23:04:26.125Z" data-corrections="0" data-subject="" data-flags="clean" data-search="a sharp threshold bound for monotone graph properties openai  oai_sharp_threshold_monotone jiyuan-tan ">
+    <div class="kicker recent">Most recent</div>
+    <h2><a href="papers/oai_sharp_threshold_monotone/">A Sharp Threshold Bound for Monotone Graph Properties</a></h2>
+    <div class="authors">OpenAI</div>
+    <div class="meta">shared 2026-10-26 by @Jiyuan-Tan</div>
+    <div class="badges"><span class="badge green"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 6.5l2.6 2.6L10 3.4"/></svg>6/6 proved in Lean</span><span class="badge grey">No revisions required</span><span class="badge blue">20 clarifications</span><span class="badge grey" title="55,089,035 tokens in 158 model calls, as the run's own ledger counted them">55.1M tokens</span></div>
+    <p class="found"><strong>Summary.</strong> 6 result(s) of the paper were examined. None was found wrong as printed. In Lean: 6 proved, 0 taken from the literature as cited, 0 not certified, 0 not formalized.</p>
+    <div class="actions">
+      <a class="main" href="papers/oai_sharp_threshold_monotone/">Read the paper</a>
+      <a href="papers/oai_sharp_threshold_monotone/corrected_paper/main.pdf">Revised PDF</a>
+      <a href="papers/oai_sharp_threshold_monotone/lean/">Lean code</a>
+      <a href="papers/oai_sharp_threshold_monotone/#report">Full report</a>
+      <span class="grow"></span>
+      <span class="seal" title="Checksum of the reviewers' verdicts and every file of the bundle: 2bf26ed94141d312bba8c1244c851c74d2015fbc4e4390be300882397e269314">seal 2bf26ed94141</span>
+    </div>
+    
+  </article>
+
+  <article class="paper" data-date="2026-10-25T16:03:51.293Z" data-corrections="3" data-subject="" data-flags="repaired cited" data-search="adaptive estimation and inference in conditional moment models via the discrepancy principle jiyuan tan, vasilis syrgkanis  ts_adaptive_estimation_inference jiyuan-tan ">
+    <div class="kicker recent">Most recent</div>
+    <h2><a href="papers/ts_adaptive_estimation_inference/">Adaptive Estimation and Inference in Conditional Moment Models via the Discrepancy Principle</a></h2>
+    <div class="authors">Jiyuan Tan, Vasilis Syrgkanis</div>
+    <div class="meta">shared 2026-10-25 by @Jiyuan-Tan</div>
+    <div class="badges"><span class="badge green"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 6.5l2.6 2.6L10 3.4"/></svg>28/29 proved in Lean</span><span class="badge amber">3 revisions</span><span class="badge blue">87 clarifications</span><span class="badge grey">Depends on 11 cited results</span><span class="badge grey" title="2,478,565,735 tokens in 2,367 model calls, as the run's own ledger counted them">2.5B tokens</span></div>
+    <p class="found"><strong>Summary.</strong> 29 result(s) of the paper were examined. 3 were found wrong as printed: 3 corrected, 0 not repaired. In Lean: 28 proved, 1 taken from the literature as cited, 0 not certified, 0 not formalized.</p>
+    <div class="actions">
+      <a class="main" href="papers/ts_adaptive_estimation_inference/">Read the paper</a>
+      <a href="papers/ts_adaptive_estimation_inference/corrected_paper/main.pdf">Revised PDF</a>
+      <a href="papers/ts_adaptive_estimation_inference/lean/">Lean code</a>
+      <a href="papers/ts_adaptive_estimation_inference/#report">Full report</a>
+      <span class="grow"></span>
+      <span class="seal" title="Checksum of the reviewers' verdicts and every file of the bundle: 37af8cef98ae269d5f3b15474c1ef7e92f33de9fa3b81499d6deab8483093668">seal 37af8cef98ae</span>
+    </div>
+    <details>
+      <summary>Revisions (4)</summary>
+      <ul>
+        <li>Corollary 3.19 — statement revised, proved in Lean</li>
+        <li>Lemma B.1 — proof revised, statement unchanged, proved in Lean</li>
+        <li>Lemma C.2 — proof revised, statement unchanged, proved in Lean</li>
+        <li>lemma lem:trae-squared-norm-lemma-14 — cited result, taken as stated, not proved in Lean</li>
+      </ul>
+    </details>
+  </article>
+
+  <article class="paper" data-date="2026-10-24T23:03:17.080Z" data-corrections="0" data-subject="" data-flags="clean cited" data-search="paired states and hamiltonian cycles in cubic bipartite planar graphs openai  oai_paired_states_hamiltonian jiyuan-tan ">
+    <div class="kicker recent">Most recent</div>
+    <h2><a href="papers/oai_paired_states_hamiltonian/">Paired states and Hamiltonian cycles in cubic bipartite planar graphs</a></h2>
+    <div class="authors">OpenAI</div>
+    <div class="meta">shared 2026-10-24 by @Jiyuan-Tan</div>
+    <div class="badges"><span class="badge green"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 6.5l2.6 2.6L10 3.4"/></svg>12/12 proved in Lean</span><span class="badge grey">No revisions required</span><span class="badge blue">27 clarifications</span><span class="badge grey">Depends on 2 cited results</span><span class="badge grey" title="248,858,250 tokens in 271 model calls, as the run's own ledger counted them">249M tokens</span></div>
+    <p class="found"><strong>Summary.</strong> 12 result(s) of the paper were examined. None was found wrong as printed. In Lean: 12 proved, 0 taken from the literature as cited, 0 not certified, 0 not formalized.</p>
+    <div class="actions">
+      <a class="main" href="papers/oai_paired_states_hamiltonian/">Read the paper</a>
+      <a href="papers/oai_paired_states_hamiltonian/corrected_paper/paper.pdf">Revised PDF</a>
+      <a href="papers/oai_paired_states_hamiltonian/lean/">Lean code</a>
+      <a href="papers/oai_paired_states_hamiltonian/#report">Full report</a>
+      <span class="grow"></span>
+      <span class="seal" title="Checksum of the reviewers' verdicts and every file of the bundle: b7a6f9e6bb1f2e19c004dab9abaf8d4a2c33fd4ddc0e3d75041dc2d0e5034f79">seal b7a6f9e6bb1f</span>
+    </div>
+    
+  </article>
+
+  <article class="paper" data-date="2026-10-24T23:02:36.630Z" data-corrections="0" data-subject="" data-flags="clean cited" data-search="linear variance of the random 3-sat hitting time openai  oai_linear_variance_random jiyuan-tan ">
+    <div class="kicker recent">Most recent</div>
+    <h2><a href="papers/oai_linear_variance_random/">Linear Variance of the Random 3-SAT Hitting Time</a></h2>
+    <div class="authors">OpenAI</div>
+    <div class="meta">shared 2026-10-24 by @Jiyuan-Tan</div>
+    <div class="badges"><span class="badge green"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 6.5l2.6 2.6L10 3.4"/></svg>10/10 proved in Lean</span><span class="badge grey">No revisions required</span><span class="badge blue">38 clarifications</span><span class="badge grey">Depends on 1 cited result</span><span class="badge grey" title="104,804,101 tokens in 218 model calls, as the run's own ledger counted them">105M tokens</span></div>
+    <p class="found"><strong>Summary.</strong> 11 result(s) of the paper were examined. None was found wrong as printed. In Lean: 10 proved, 1 taken from the literature as cited, 0 not certified, 0 not formalized.</p>
+    <div class="actions">
+      <a class="main" href="papers/oai_linear_variance_random/">Read the paper</a>
+      <a href="papers/oai_linear_variance_random/corrected_paper/main.pdf">Revised PDF</a>
+      <a href="papers/oai_linear_variance_random/lean/">Lean code</a>
+      <a href="papers/oai_linear_variance_random/#report">Full report</a>
+      <span class="grow"></span>
+      <span class="seal" title="Checksum of the reviewers' verdicts and every file of the bundle: ad725eda2ce38123a42ea218b690990bfa169acd8107a0c3863e8db0f5046d2b">seal ad725eda2ce3</span>
+    </div>
+    
+  </article>
+
+  <article class="paper" data-date="2026-10-22T16:54:17.821Z" data-corrections="15" data-subject="" data-flags="repaired cited" data-search="consistency of neural causal partial identification jiyuan tan, jose blanchet, vasilis syrgkanis  tbs_neural_causal_pi jiyuan-tan ">
+    <div class="kicker recent">Most recent</div>
+    <h2><a href="papers/tbs_neural_causal_pi/">Consistency of Neural Causal Partial Identification</a></h2>
+    <div class="authors">Jiyuan Tan, Jose Blanchet, Vasilis Syrgkanis</div>
+    <div class="meta">shared 2026-10-22 by @Jiyuan-Tan</div>
+    <div class="badges"><span class="badge green"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 6.5l2.6 2.6L10 3.4"/></svg>20/20 proved in Lean</span><span class="badge amber">15 revisions</span><span class="badge blue">237 clarifications</span><span class="badge grey">Depends on 10 cited results</span><span class="badge grey" title="2,479,824,668 tokens in 3,129 model calls, as the run's own ledger counted them">2.5B tokens</span></div>
+    <p class="found"><strong>Summary.</strong> 19 result(s) of the paper were examined, and 1 corollary a correction split off them. 13 were found wrong as printed: 13 corrected (7 by a weaker statement), 0 not repaired. In Lean: 20 proved, 0 taken from the literature as cited, 0 not certified, 0 not formalized.</p>
+    <div class="actions">
+      <a class="main" href="papers/tbs_neural_causal_pi/">Read the paper</a>
+      <a href="papers/tbs_neural_causal_pi/corrected_paper/Main.pdf">Revised PDF</a>
+      <a href="papers/tbs_neural_causal_pi/lean/">Lean code</a>
+      <a href="papers/tbs_neural_causal_pi/#report">Full report</a>
+      <span class="grow"></span>
+      <span class="seal" title="Checksum of the reviewers' verdicts and every file of the bundle: 91b1e2b991630b5f9c171af02b1535ad4e9fd5136316437012fbde2144672a87">seal 91b1e2b99163</span>
+    </div>
+    <details>
+      <summary>Revisions (17)</summary>
+      <ul>
+        <li>Theorem 3.3 — statement revised, proved in Lean</li>
+        <li>Lemma B.3 — statement revised, proved in Lean</li>
+        <li>Proposition B.2 — proof revised, statement unchanged, proved in Lean</li>
+        <li>Lemma E.1 — statement revised, proved in Lean</li>
+        <li>Theorem 3.6 — statement revised, proved in Lean</li>
+        <li>Corollary 3.8 — statement revised, proved in Lean</li>
+        <li>Proposition C.1 — statement revised, proved in Lean</li>
+        <li>Lemma E.6 — statement revised, proved in Lean</li>
+        <li>Lemma E.5 — statement revised, proved in Lean</li>
+        <li>Theorem 4.2 — statement revised, proved in Lean</li>
+        <li>Proposition 4.3 — statement revised, proved in Lean</li>
+        <li>Corollary 4.4 — statement revised, proved in Lean</li>
+        <li>Proposition B.1 — statement revised, proved in Lean</li>
+        <li>lemma lem:wide-nn-perekrestenko-theorem-viii-1 — cited result, taken as stated, not proved in Lean</li>
+        <li>lemma lem:sup-wasserstein-anthony-theorems — statement revised, not proved in Lean</li>
+        <li>lemma lem:sup-wasserstein-anthony-theorem-17-1 — statement revised, not proved in Lean</li>
+        <li>lemma lem:sinkhorn-luise-proposition-1 — cited result, taken as stated, not proved in Lean</li>
+      </ul>
+    </details>
+  </article>
+
+  <article class="paper" data-date="2026-10-22T16:53:04.897Z" data-corrections="0" data-subject="" data-flags="clean cited" data-search="partial identification of policy-relevant treatment effects with instrumental variables via optimal transport jiyuan tan, jose blanchet, vasilis syrgkanis  tbs_prte_optimal_transport jiyuan-tan ">
+    <div class="kicker recent">Most recent</div>
+    <h2><a href="papers/tbs_prte_optimal_transport/">Partial Identification of Policy-Relevant Treatment Effects with Instrumental Variables via Optimal Transport</a></h2>
+    <div class="authors">Jiyuan Tan, Jose Blanchet, Vasilis Syrgkanis</div>
+    <div class="meta">shared 2026-10-22 by @Jiyuan-Tan</div>
+    <div class="badges"><span class="badge green"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 6.5l2.6 2.6L10 3.4"/></svg>12/12 proved in Lean</span><span class="badge grey">No revisions required</span><span class="badge blue">213 clarifications</span><span class="badge grey">Depends on 1 cited result</span><span class="badge grey" title="1,588,989,294 tokens in 1,369 model calls, as the run's own ledger counted them">1.6B tokens</span></div>
+    <p class="found"><strong>Summary.</strong> 12 result(s) of the paper were examined. None was found wrong as printed. In Lean: 12 proved, 0 taken from the literature as cited, 0 not certified, 0 not formalized.</p>
+    <div class="actions">
+      <a class="main" href="papers/tbs_prte_optimal_transport/">Read the paper</a>
+      <a href="papers/tbs_prte_optimal_transport/corrected_paper/draft.pdf">Revised PDF</a>
+      <a href="papers/tbs_prte_optimal_transport/lean/">Lean code</a>
+      <a href="papers/tbs_prte_optimal_transport/#report">Full report</a>
+      <span class="grow"></span>
+      <span class="seal" title="Checksum of the reviewers' verdicts and every file of the bundle: be587b10e9e9364adac8795a48fa3047ef62bfcf1e9e972e93dac94675851953">seal be587b10e9e9</span>
+    </div>
+    
+  </article>
+
+  <article class="paper" data-date="2026-10-22T05:49:09.570Z" data-corrections="5" data-subject="" data-flags="repaired" data-search="estimation of treatment effects in extreme and unobserved data jiyuan tan, jose blanchet, vasilis syrgkanis  tbs_extreme_effects jiyuan-tan ">
+    <div class="kicker recent">Most recent</div>
+    <h2><a href="papers/tbs_extreme_effects/">Estimation of Treatment Effects in Extreme and Unobserved Data</a></h2>
+    <div class="authors">Jiyuan Tan, Jose Blanchet, Vasilis Syrgkanis</div>
+    <div class="meta">shared 2026-10-22 by @Jiyuan-Tan</div>
+    <div class="badges"><span class="badge green"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 6.5l2.6 2.6L10 3.4"/></svg>7/7 proved in Lean</span><span class="badge amber">5 revisions</span><span class="badge blue">94 clarifications</span><span class="badge grey" title="552,258,532 tokens in 831 model calls, as the run's own ledger counted them">552M tokens</span></div>
+    <p class="found"><strong>Summary.</strong> 7 result(s) of the paper were examined. 5 were found wrong as printed: 5 corrected (5 by a weaker statement), 0 not repaired. In Lean: 7 proved, 0 taken from the literature as cited, 0 not certified, 0 not formalized.</p>
+    <div class="actions">
+      <a class="main" href="papers/tbs_extreme_effects/">Read the paper</a>
+      <a href="papers/tbs_extreme_effects/corrected_paper/Arxiv_template.pdf">Revised PDF</a>
+      <a href="papers/tbs_extreme_effects/lean/">Lean code</a>
+      <a href="papers/tbs_extreme_effects/#report">Full report</a>
+      <span class="grow"></span>
+      <span class="seal" title="Checksum of the reviewers' verdicts and every file of the bundle: 770081c9d1171cf3f395677358785d020af928c2f4a508ff8d2a54aec3e52527">seal 770081c9d117</span>
+    </div>
+    <details>
+      <summary>Revisions (5)</summary>
+      <ul>
+        <li>Proposition 3.3 — statement revised, proved in Lean</li>
+        <li>Theorem 3.5 — statement revised, proved in Lean</li>
+        <li>Lemma A.1 — statement revised, proved in Lean</li>
+        <li>Lemma A.2 — statement revised, proved in Lean</li>
+        <li>Lemma A.3 — statement revised, proved in Lean</li>
+      </ul>
+    </details>
+  </article>
+  </div>
+  <p id="none" class="none" hidden>No paper matches.</p>
+  <nav id="pager" class="pager" aria-label="Pages" hidden></nav>
+
+  <section id="how" class="how">
+    <h2>How a paper is formalized, and shared</h2>
+    <p>PaperFormalizer reads a paper's LaTeX source. Every result is audited against the paper's own proof; where a statement does not hold as written, a revision is proposed, the smallest change that keeps the claim, and the author decides; the statements are then stated and proved in Lean 4, and two reviewers must each pass every Lean statement as saying what the paper says. The tool and its manual are on <a href="https://github.com/Jiyuan-Tan/PaperFormalizer">GitHub</a>; the method is described in the <a href="https://arxiv.org/abs/2610.31810">paper</a> (arXiv:2610.31810).</p>
+    <p>Pressing <em>Share</em> on a finished run sends its bundle and opens a GitHub sign-in that asks for your public name and nothing else. You confirm the share on the page that follows; an automatic check then confirms the bundle is complete and unchanged since the run wrote it, and the paper appears here, after the registry owner's review unless you are a trusted sharer.</p>
+  </section>
+
+  <section id="cite" class="cite" aria-labelledby="cite-h">
+    <div class="top">
+      <h2 id="cite-h">Cite this work</h2>
+      <button type="button" class="copy" data-copy="cite-bib">Copy BibTeX</button>
+    </div>
+    <p>If you use PaperFormalizer, or a paper formalized with it, please cite <a href="https://arxiv.org/abs/2610.31810">the paper</a>:</p>
+    <pre id="cite-bib">@misc{tan2026paperformalizer,
+  title         = {{PaperFormalizer}: Author-in-the-Loop Autoformalization of Research Papers in {Lean}},
+  author        = {Tan, Jiyuan and Blanchet, Jose and Syrgkanis, Vasilis},
+  year          = {2026},
+  eprint        = {2610.31810},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2610.31810}
+}</pre>
+  </section>
+
+  <footer>
+    Every page is built from a bundle whose seal was checked when it was shared: the reviewers' verdicts, the Lean code and the revised paper are the files the run wrote. The seal shows a bundle is complete and unchanged; it does not show who ran it. "Proved in Lean" means the statement shown on the paper's page compiles with no <span class="mono">sorry</span> and its axioms are listed there.
+  </footer>
+
+</div>
+</body>
+</html>

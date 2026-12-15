@@ -1,0 +1,231 @@
+{
+  "hypothesis": "H-Morph-3: Energy-Landscape / Hamiltonian Self-Assembly of Functional Neural Representations",
+  "capability_tags": [
+    "GENERATES_ARCHITECTURE"
+  ],
+  "uses_prng_basis": false,
+  "device": "mps",
+  "decoder_audit": {
+    "file": "decoder_hamiltonian.py",
+    "raw_bytes": 3805,
+    "canonical_bytes": 3645,
+    "ast_passed": true,
+    "sha256_raw": "7a06ed6172a7a00b2c5e4fed57b53bd37d07f93837911180f6d86c9110460b82"
+  },
+  "test3A_sh_stiefel_vision": {
+    "filter_diagnostics": {
+      "H3A_SH_Stiefel_ZeroData": {
+        "eff_rank": 20.377,
+        "mutual_coherence": 0.4698,
+        "orth_defect_per_ch": 0.1512,
+        "mean_laplacian_freq": 2.068,
+        "hamiltonian_bits": 136,
+        "energy_trajectory": [
+          44.59,
+          6.4062,
+          6.2586
+        ]
+      },
+      "Ablat_Laplacian_k0_Zero": {
+        "eff_rank": 9.012,
+        "mutual_coherence": 0.8327,
+        "orth_defect_per_ch": 0.30398,
+        "mean_laplacian_freq": 0.7912,
+        "hamiltonian_bits": 136,
+        "energy_trajectory": [
+          108.7497,
+          8.1622,
+          8.1236
+        ]
+      },
+      "Ablat_StiefelOnly_NoSH": {
+        "eff_rank": 32.0,
+        "mutual_coherence": 0.0004,
+        "orth_defect_per_ch": 0.00015,
+        "mean_laplacian_freq": 3.9062,
+        "hamiltonian_bits": 136,
+        "energy_trajectory": [
+          3.4838,
+          0.0214,
+          0.0
+        ]
+      },
+      "Baseline_Analytical_Gabor": {
+        "eff_rank": 16.718,
+        "mutual_coherence": 0.7818,
+        "orth_defect_per_ch": 0.21758,
+        "mean_laplacian_freq": 3.0159,
+        "hamiltonian_bits": 0,
+        "energy_trajectory": null
+      },
+      "Baseline_RandomGauss": {
+        "eff_rank": 23.246,
+        "mutual_coherence": 0.5583,
+        "orth_defect_per_ch": 0.13762,
+        "mean_laplacian_freq": 3.9318,
+        "hamiltonian_bits": 0,
+        "energy_trajectory": null
+      }
+    },
+    "vision_frozen_readout": {
+      "mnist": {
+        "H3A_SH_Stiefel_ZeroData": {
+          "hamiltonian_bits": 136,
+          "id_acc": 0.9701,
+          "ood_mean_acc": 0.89793,
+          "ood_shift_acc": 0.784,
+          "ood_rot_acc": 0.9437
+        },
+        "Ablat_Laplacian_k0_Zero": {
+          "hamiltonian_bits": 136,
+          "id_acc": 0.9741,
+          "ood_mean_acc": 0.9072,
+          "ood_shift_acc": 0.8044,
+          "ood_rot_acc": 0.947
+        },
+        "Ablat_StiefelOnly_NoSH": {
+          "hamiltonian_bits": 136,
+          "id_acc": 0.9679,
+          "ood_mean_acc": 0.8969,
+          "ood_shift_acc": 0.789,
+          "ood_rot_acc": 0.939
+        },
+        "Baseline_Analytical_Gabor": {
+          "hamiltonian_bits": 0,
+          "id_acc": 0.9691,
+          "ood_mean_acc": 0.8703,
+          "ood_shift_acc": 0.7854,
+          "ood_rot_acc": 0.9305
+        },
+        "Baseline_RandomGauss": {
+          "hamiltonian_bits": 0,
+          "id_acc": 0.9685,
+          "ood_mean_acc": 0.8896,
+          "ood_shift_acc": 0.7708,
+          "ood_rot_acc": 0.9358
+        },
+        "Ref_SupervisedConv2D_AdamW400": {
+          "id_acc": 0.9706,
+          "ood_mean_acc": 0.8991
+        },
+        "Ref_SupervisedConv2D_MatchedRidge": {
+          "id_acc": 0.9774,
+          "ood_mean_acc": 0.9119
+        }
+      },
+      "fashion_mnist": {
+        "H3A_SH_Stiefel_ZeroData": {
+          "hamiltonian_bits": 136,
+          "id_acc": 0.8714,
+          "ood_mean_acc": 0.76903,
+          "ood_shift_acc": 0.704,
+          "ood_rot_acc": 0.7491
+        },
+        "Ablat_Laplacian_k0_Zero": {
+          "hamiltonian_bits": 136,
+          "id_acc": 0.8672,
+          "ood_mean_acc": 0.7712,
+          "ood_shift_acc": 0.7105,
+          "ood_rot_acc": 0.7513
+        },
+        "Ablat_StiefelOnly_NoSH": {
+          "hamiltonian_bits": 136,
+          "id_acc": 0.8631,
+          "ood_mean_acc": 0.765,
+          "ood_shift_acc": 0.7073,
+          "ood_rot_acc": 0.7584
+        },
+        "Baseline_Analytical_Gabor": {
+          "hamiltonian_bits": 0,
+          "id_acc": 0.8678,
+          "ood_mean_acc": 0.75197,
+          "ood_shift_acc": 0.7064,
+          "ood_rot_acc": 0.7572
+        },
+        "Baseline_RandomGauss": {
+          "hamiltonian_bits": 0,
+          "id_acc": 0.8636,
+          "ood_mean_acc": 0.7634,
+          "ood_shift_acc": 0.7072,
+          "ood_rot_acc": 0.7518
+        },
+        "Ref_SupervisedConv2D_AdamW400": {
+          "id_acc": 0.8567,
+          "ood_mean_acc": 0.77123
+        },
+        "Ref_SupervisedConv2D_MatchedRidge": {
+          "id_acc": 0.8694,
+          "ood_mean_acc": 0.77297
+        }
+      }
+    }
+  },
+  "test3B_frame_potential_coherence": {
+    "hamiltonian_bits": 112,
+    "frames": {
+      "64x32": {
+        "welch_lower_bound": 0.12599,
+        "mu_self_assembled": 0.41954,
+        "mu_random_mean": 0.6356,
+        "mu_smooth_regime1": 0.9996,
+        "ratio_to_welch": 3.33,
+        "coherence_reduction_vs_random": 1.515,
+        "kappa_W_self_assembled": 1.0197,
+        "kappa_WTW_self_assembled": 1.0397,
+        "energy_trajectory": [
+          14.5273,
+          0.1067,
+          0.0611
+        ],
+        "noisy_retrieval_acc_self_assembled": 0.92188,
+        "noisy_retrieval_acc_random": 0.91875,
+        "noisy_retrieval_acc_smooth": 0.07344
+      },
+      "128x32": {
+        "welch_lower_bound": 0.15369,
+        "mu_self_assembled": 0.40886,
+        "mu_random_mean": 0.63706,
+        "mu_smooth_regime1": 0.9999,
+        "ratio_to_welch": 2.66,
+        "coherence_reduction_vs_random": 1.558,
+        "kappa_W_self_assembled": 1.0085,
+        "kappa_WTW_self_assembled": 1.0171,
+        "energy_trajectory": [
+          60.9395,
+          0.3538,
+          0.1755
+        ],
+        "noisy_retrieval_acc_self_assembled": 0.89062,
+        "noisy_retrieval_acc_random": 0.89062,
+        "noisy_retrieval_acc_smooth": 0.03828
+      },
+      "64x16": {
+        "welch_lower_bound": 0.21822,
+        "mu_self_assembled": 0.41014,
+        "mu_random_mean": 0.7759,
+        "mu_smooth_regime1": 0.99959,
+        "ratio_to_welch": 1.88,
+        "coherence_reduction_vs_random": 1.892,
+        "kappa_W_self_assembled": 1.0074,
+        "kappa_WTW_self_assembled": 1.0148,
+        "energy_trajectory": [
+          33.4181,
+          0.2005,
+          0.1132
+        ],
+        "noisy_retrieval_acc_self_assembled": 0.66563,
+        "noisy_retrieval_acc_random": 0.59844,
+        "noisy_retrieval_acc_smooth": 0.06875
+      }
+    }
+  },
+  "test3C_honest_taskfree_boundary": {
+    "parity16_acc_taskfree": 0.49463,
+    "parity16_chance": 0.5,
+    "s4_acc_taskfree": 0.04598,
+    "s4_chance": 0.04167,
+    "diagnosis": "Task-free energy minimization yields optimal universal representation geometry (low-coherence tight frames, oriented band-pass filters, low-crosstalk memory attractors) but cannot determine arbitrary task-specific label bijections without coupling to task-driven plasticity (H-Morph-2)."
+  },
+  "total_wall_sec": 12.54,
+  "peak_memory_mb": 10250.78
+}

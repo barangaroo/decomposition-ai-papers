@@ -1,0 +1,183 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,amsmath}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\one}{\mathbf 1}
+
+\title[Thinner lattice coverings in dimensions 11, 12 and 15]{Thinner lattice coverings in dimensions $11$, $12$ and $15$, and a lattice packing--covering constant in dimension $13$}
+\author{Aditya Reddy Pullagurla}
+\address{Independent Researcher}
+\email{aditya@outlook.com.au}
+\date{\today}
+
+\begin{document}
+
+\begin{abstract}
+We give lattices in $\R^{11}$, $\R^{12}$ and $\R^{15}$ with covering densities
+$5.501484$, $6.463795$ and $10.911549$, below the values $5.505591$, $7.465518$ and
+$11.004951$ of the least dense lattice coverings listed by Dutour Sikiri\'c, Sch\"urmann
+and Vallentin; in dimension $12$ the improvement is $13.4\%$. We also give a lattice in
+$\R^{13}$ with packing--covering constant $\sqrt{75/26}=1.698416$, below the value
+$1.718249$ of the Coxeter lattice $\mathsf A_{13}^7$. Each bound is proved by an exact
+Delaunay-subdivision certificate, checked in exact rational arithmetic by two
+independently written verifiers that use only the Python standard library.
+\end{abstract}
+
+\maketitle
+
+\section{Results}
+
+For a lattice $\Lambda\subset\R^n$ let $\mu(\Lambda)$ be its covering radius and
+$\lambda_1(\Lambda)$ its minimal distance. The covering density and the
+packing--covering constant are
+\[
+\Theta(\Lambda)=\frac{\kappa_n\,\mu(\Lambda)^n}{\det\Lambda},\qquad
+\gamma(\Lambda)=\frac{2\mu(\Lambda)}{\lambda_1(\Lambda)},
+\]
+where $\kappa_n=\pi^{n/2}/\Gamma(n/2+1)$. We use the notation $\mathsf A_n^r$ of
+\cite{SV06,DSV08} for the Coxeter lattice containing the root lattice $\mathsf A_n$ with
+index $r$.
+
+\begin{theorem}\label{thm:cov}
+There are lattices $\Lambda_{11},\Lambda_{12},\Lambda_{15}$ (Section~\ref{sec:lat}) with
+\[
+\Theta(\Lambda_{11})=5.5014843304\ldots,\qquad
+\Theta(\Lambda_{12})=6.4637953219\ldots,\qquad
+\Theta(\Lambda_{15})=10.9115487102\ldots .
+\]
+\end{theorem}
+
+The least dense lattice coverings listed in \cite[Table~2]{DSV08} have $\Theta=5.505591$,
+$7.465518$ and $11.004951$ in these dimensions; the new values are $0.075\%$, $13.42\%$
+and $0.85\%$ lower. Garber \cite{Ga} lists the same values as the current ones. We know
+of no published improvement.
+
+\begin{theorem}\label{thm:pc}
+There is a lattice $\Gamma_{13}$ (Section~\ref{sec:lat}) with
+$\gamma(\Gamma_{13})=\sqrt{75/26}=1.6984155512\ldots$.
+\end{theorem}
+
+For comparison, $\mathsf A_{13}^7$, the thinnest lattice covering of $\R^{13}$ listed in
+\cite{SV06}, has $\Theta=7.864060$ \cite{SV06}, determinant $\sqrt{14}/7$ and minimal
+norm $12/7$, hence $\gamma=1.718249$; the new value is $1.15\%$ lower. The laminated
+lattices give larger values \cite[Table~3]{ABPR}. For the packing--covering constant in
+dimensions $7$--$10$ see \cite{LZ,P}.
+
+\section{The lattices}\label{sec:lat}
+
+For integers $n,m$ and a rational $c>-1/n$ let $\mathsf L_{n,m}(c)$ be the lattice
+$\Z^n+\Z\,\tfrac1m\one$ with the quadratic form $x\mapsto|x|^2+c\,(\one\cdot x)^2$, that
+is, with Gram matrix $I+cJ$ on $\Z^n$. Then
+\[
+\Lambda_{12}=\mathsf L_{12,5}(\tfrac{79}{100}),\qquad
+\Lambda_{15}=\mathsf L_{15,7}(\tfrac12).
+\]
+$\Lambda_{11}$ is $\Z^{10}\oplus\Z+\Z\,\tfrac16(\one_{10},3)$ with the quadratic form
+\[
+Q(x,y)=|x|^2+\tfrac{321}{250}\,y^2+\tfrac{36}{125}(\one\cdot x)^2+\tfrac{4}{125}(\one\cdot x)\,y
+\qquad(x\in\R^{10},\ y\in\R).
+\]
+$\Gamma_{13}$ comes from $\mathsf A_{14}^5=\mathsf A_{14}+\Z v_0\subset\one^\perp\subset\R^{15}$,
+with $v_0=\tfrac1{15}(3^{12},(-12)^3)$: project it orthogonally to $v_0$, onto the
+$13$-dimensional space $\{x:\sum_{i\le12}x_i=\sum_{i>12}x_i=0\}$, and give that space the
+form $\sum_{i\le12}x_i^2+\tfrac{13}{8}\sum_{i>12}x_i^2$.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{lllllr}
+lattice & $\mu^2$ & $(\det\Lambda)^2$ & $\lambda_1^2$ (kissing) & result & orbits\\\hline
+$\Lambda_{11}$ & $\frac{4264796577769}{4201335000000}$ & $\frac{31121}{225000}$ & $\frac{321}{250}$ ($2$) & $\Theta=5.5014843304$ & $126$\\[2pt]
+$\Lambda_{12}$ & $\frac{7923733897}{6550000000}$ & $\frac{262}{625}$ & $\frac{179}{100}$ ($24$) & $\Theta=6.4637953219$ & $56$\\[2pt]
+$\Gamma_{13}$ & $\frac{75}{52}$ & $\frac{169}{256}$ & $2$ ($204$) & $\gamma=\sqrt{75/26}$ & $39$\\[2pt]
+$\Lambda_{15}$ & $\frac{454367}{326536}$ & $\frac{17}{98}$ & $\frac32$ ($30$) & $\Theta=10.9115487102$ & $75$\\
+\end{tabular}
+\caption{Exact data. ``Orbits'' is the number of orbits of Delaunay polytopes in the
+certificate.}
+\label{tab:data}
+\end{table}
+
+\section{The proofs}\label{sec:proof}
+
+Each certificate gives the Gram matrix $G$ of the lattice in a basis, and a list of
+lattice polytopes $P_1,\dots,P_N$, one from each orbit of Delaunay polytopes under a
+group of lattice automorphisms. Each $P_q$ comes with a triangulation into lattice
+simplices, and each facet $F$ of each $P_q$ with a witness $(q',U,t)$: an integer matrix
+$U$ with $U^{\mathsf T}GU=G$ and $|\det U|=1$, and a lattice vector $t$, such that
+$F\subseteq UP_{q'}+t$ and $UP_{q'}+t$ lies on the other side of $F$.
+
+\begin{lemma}\label{lem:tile}
+Suppose all vertices of each $P_q$ lie on a sphere of radius $R_q$, and the facet
+witnesses exist. Then $\mu(\Lambda)\le\max_qR_q$. If moreover no lattice point lies inside
+these spheres, then $\mu(\Lambda)=\max_qR_q$.
+\end{lemma}
+
+\begin{proof}
+The images of the $P_q$ under lattice automorphisms and translations form a locally finite
+family of polytopes in which every facet of every member is shared with a member on the
+other side. So their union is closed, and its boundary is contained in the
+$(n-2)$-skeleton, which does not separate $\R^n$; hence the union is $\R^n$. A point of a
+polytope inscribed in a sphere of radius $R$ is within $R$ of one of its vertices, which
+gives the upper bound. For the lower bound, the center of an empty sphere of radius $R_q$
+through lattice points is at distance $R_q$ from $\Lambda$.
+\end{proof}
+
+The verifiers check, in exact rational arithmetic:
+\begin{enumerate}
+\item that $G$ is positive definite, and its determinant;
+\item for each $P_q$, that its vertices lie on one sphere, and that its triangulation is
+valid (every simplex is nondegenerate, and every facet of a simplex either is shared with
+exactly one other simplex on the other side or lies on a supporting hyperplane of $P_q$);
+the first verifier derives the facets of $P_q$ from the triangulation instead of reading
+them from the certificate;
+\item every facet witness;
+\item by exact Fincke--Pohst enumeration, that each sphere is empty and meets $\Lambda$
+exactly in the vertices of $P_q$;
+\item $\lambda_1^2$ and the kissing number, by enumeration.
+\end{enumerate}
+A further script checks that the Gram matrices in the certificates are exactly the
+lattices of Section~\ref{sec:lat}. Table~\ref{tab:data} lists the results; $\Theta$ and
+$\gamma$ follow. A separate floating-point search for deep holes (\texttt{numeric\_holes.py}, not part of
+the proof), using only the Gram matrices, found no point farther from the lattice than $\mu$
+and reached $\mu$ in each case.
+
+\section{Remarks}
+
+The lattices were found by an AI-assisted computer search; the proofs do not depend on it.
+We have not checked whether these lattices are locally optimal, and the values above are
+probably not optimal.
+
+\subsection*{Use of AI}
+The search code, certificates and verifiers were written with substantial help from AI
+assistants; the author directed the work, checked the results and takes full
+responsibility for the paper. Correctness rests only on the exact certificates.
+
+\begin{thebibliography}{9}
+\bibitem{ABPR} A.~Arman, A.~Bondarenko, A.~Prymak, D.~Radchenko,
+\emph{Upper bounds on chromatic number of $\mathbb{E}^n$ in low dimensions},
+Electron. J. Combin. \textbf{31} (2024), no.~2, \#P2.35; arXiv:2112.13438.
+\bibitem{DSV08} M.~Dutour Sikiri\'c, A.~Sch\"urmann, F.~Vallentin,
+\emph{A generalization of Voronoi's reduction theory and its application},
+Duke Math. J. \textbf{142} (2008), 127--164; arXiv:math/0601084.
+\bibitem{Ga} A.~Garber,
+\emph{The Sch\"urmann--Vallentin lattice $\mathsf L_6^c$ gives the thinnest lattice sphere
+covering in dimension six}, arXiv:2611.28562 (2026).
+\bibitem{LZ} Y.~Li, C.~Zong,
+\emph{New lattices with unexpected shallow deep holes}, arXiv:2609.22887 (2026).
+\bibitem{P} A.~R.~Pullagurla,
+\emph{New thinnest known lattice coverings in dimensions $8$, $9$, $10$ and lattice
+packing--coverings in dimensions $7$--$10$}, Zenodo (2026), doi:10.5281/zenodo.24527166.
+\bibitem{SV06} A.~Sch\"urmann, F.~Vallentin,
+\emph{Computational approaches to lattice packing and covering problems},
+Discrete Comput. Geom. \textbf{35} (2006), 73--116.
+\end{thebibliography}
+
+\end{document}

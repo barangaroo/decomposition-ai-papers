@@ -1,0 +1,29 @@
+[1/6] Checking Theorem 1 (generic minimal depth N+1 over GL_N) exact algebra...
+  N=2: det(M_2) = -2; N=3: symbolic det(M_3(r0,r1,r2)) exact, det(M_3(1,2,3)) = 35/12.
+  N=2: actual product leading eps^1 coeff of det(J) = -2 (|lead| = 2).
+  N=3: actual product leading eps^2 coeff of det(J) = -35/12 (|lead| = 35/12).
+  N=2: exact Q-rank of actual product dPsi_{N+1} (start D and C) = 4/4.
+  N=3: exact Q-rank of actual product dPsi_{N+1} (start D and C) = 9/9.
+  N=4: exact Q-rank of actual product dPsi_{N+1} (start D and C) = 16/16.
+  N=5: exact Q-rank of actual product dPsi_{N+1} (start D and C) = 25/25.
+  N=6: exact Q-rank of actual product dPsi_{N+1} (start D and C) = 36/36.
+  N=4..10: exact symbolic O(S) cancellation and Q_N = -N(J_q - I_q), det = -N^q(q-1).
+  N=2,3,4: exact DFT-circulant intertwining identities F^2 = P_rev and F D F^H circulant.
+[2/6] Checking Theorem 3 (L_min(3, F_3) = 5) exact symbolic identities...
+  Exact ray cancellation and degenerate z1 = w^j line orthogonality confirmed.
+  Exact Circulant-Modulus Rigidity and full symbolic 5-mask Fourier assembly confirmed.
+  Exact N=3 depth-4 Frobenius^2 lower bound = 1 - 2*sqrt(2)/3 = (2-sqrt(2))^2/6 > 0.
+[3/6] Checking Theorem 4(a) (2-DFT pure-state ceiling in Q[z]/(z^(2N)+1))...
+  N=2..10,12: exact cyclotomic Q[z]/(z^(2N)+1) attainment of 2/(N^2 sin^2(pi/(2N))).
+[4/6] Checking Theorem 4(b) (N=3 3-DFT pure-state universality identities)...
+  Exact N=3 identity 4x^2 - y^2 >= 1 and exact flat |F3^H v|^2 = (x^2+2y^2)/3 confirmed.
+[5/6] Checking Theorem 5 (N=4 3-DFT pure-state universality identities)...
+  Exact N=4 half-period sign mask, inequality |u^2-s^2| <= p^2+q^2, and flat |F4^H v|^2 confirmed.
+[6/6] Running five adversarial tamper checks (each must detect corruption)...
+  Tamper 1 caught: N=4 with L=4 factors has rank 13/16 < 16.
+  Tamper 2 caught: N=3 clock matrix drops rank to 7/9 < 9.
+  Tamper 3 caught: perturbed zeta coefficient leaves uncanceled O(S) terms.
+  Tamper 4 caught: omitting J3 conjugation on D2 breaks 5-mask assembly.
+  Tamper 5 caught: flipped cos(2*eta) sign gives |u_0|^2 = 23/50 - 3*sin(eta)**2/10 != 1/4.
+
+ALL 6 SYMPY EXACT VERIFICATION SUITES + 5 ADVERSARIAL TAMPER CHECKS COMPLETED (12.82s).

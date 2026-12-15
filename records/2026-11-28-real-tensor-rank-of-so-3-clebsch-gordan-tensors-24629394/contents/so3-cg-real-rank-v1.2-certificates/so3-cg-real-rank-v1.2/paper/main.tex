@@ -1,0 +1,334 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,amsmath}
+\usepackage[margin=1.0in]{geometry}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\br}{\underline{R}}
+
+\title[Real rank of SO(3) Clebsch--Gordan tensors]{Real tensor rank of SO(3) Clebsch--Gordan tensors}
+\author{Aditya Reddy Pullagurla}
+\address{Independent Researcher}
+\email{aditya@outlook.com.au}
+\date{Version 1.2 --- 28 November 2026}
+
+\begin{document}
+\sloppy\emergencystretch=3em
+
+\begin{abstract}
+The Clebsch--Gordan tensor $C^{(\ell_1,\ell_2\to\ell_3)}$ is the $SO(3)$-equivariant bilinear
+map $V_{\ell_1}\times V_{\ell_2}\to V_{\ell_3}$ between real irreducible representations. For
+the stretched channels $\ell_3=\ell_1+\ell_2=d$ its complex rank is $2d+1$, but we show that
+its real border rank is at least $2d+2$, its real rank at least $2d+3$ when $d\ge3$, and at
+least $2d+4$ when $\ell_1,\ell_2\ge2$. This determines the real ranks $6$, $9$ and $12$ of the
+channels $(1,1\to2)$, $(1,2\to3)$ and $(2,2\to4)$. The cause is that the conic
+$x^2+y^2+z^2=0$ has no real points, an instance of the classical fact that rank can grow when
+the field has too few points for interpolation. The channel $(1,\ell\to\ell)$ has complex border
+rank exactly $3\ell+2$ for all $\ell$, by a theorem of Strassen, and we show that its real and
+complex rank are exactly $3\ell+2$ for $\ell=2,\dots,6$ (computer-assisted for $\ell\ge3$). We also
+give certified real rank upper bounds for $27$ distinct channels with $\ell_1,\ell_2\le4$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Equivariant neural networks for molecules and materials spend much of their time evaluating
+Clebsch--Gordan products of spherical-harmonic features, so the number of multiplications
+needed to evaluate $C^{(\ell_1,\ell_2\to\ell_3)}$, its tensor rank, is of practical interest
+\cite{Gaunt,Snyder}. Since the map is unique up to scale, its rank does not depend on the
+choice of bases. For $(1,1\to1)$, the cross product on $\R^3$, the rank is $5$
+\cite{Mirwald,dGH}. The channel $(3,3\to3)$ is the $G_2$-invariant cross product on $\R^7$, whose
+rank we studied separately \cite{P013}. We found no other exact values in the literature.
+
+The real-versus-complex effect in Theorem~\ref{thm:stretched} is an instance of a classical
+principle: a bilinear map whose short algorithms interpolate at points of a curve needs more
+multiplications over a field with too few points, as for multiplication of complex numbers over
+$\R$ (rank $3$ rather than $2$). See \cite{Winograd76} for bilinear forms whose multiplicative
+complexity depends on the field of constants, and \cite{JaJa79} for pairs of bilinear forms. Here the curve is the conic
+$x^2+y^2+z^2=0$, which has no real points at all.
+
+Write $R_K$ and $\br_K$ for rank and border rank over $K\in\{\R,\C\}$.
+
+\begin{theorem}\label{thm:stretched}
+Let $\ell_1,\ell_2\ge1$ and $d=\ell_1+\ell_2$. Then
+$R_\C(C^{(\ell_1,\ell_2\to d)})=\br_\C(C^{(\ell_1,\ell_2\to d)})=2d+1$, while
+\begin{enumerate}
+\item $\br_\R(C^{(\ell_1,\ell_2\to d)})\ge2d+2$;
+\item $R_\R(C^{(\ell_1,\ell_2\to d)})\ge2d+3$ if $d\ge3$;
+\item $R_\R(C^{(\ell_1,\ell_2\to d)})\ge2d+4$ if $\ell_1,\ell_2\ge2$.
+\end{enumerate}
+In particular $R_\R=6,9,12$ for $(1,1\to2)$, $(1,2\to3)$, $(2,2\to4)$.
+\end{theorem}
+
+The exact values follow from rational decompositions with $3d$ terms (Table~\ref{tab:atlas}).
+We expect $R_\R(C^{(\ell_1,\ell_2\to d)})=3d$ for all stretched channels.
+
+\begin{theorem}\label{thm:spin}
+For every $\ell\ge1$, $\br_\C(C^{(1,\ell\to\ell)})=3\ell+2$. For $\ell=2,\dots,6$,
+$R_\R(C^{(1,\ell\to\ell)})=R_\C(C^{(1,\ell\to\ell)})=3\ell+2$, i.e.\ $8$, $11$, $14$, $17$, $20$.
+\end{theorem}
+
+The tensor $C^{(1,\ell\to\ell)}$ is the action $(a,v)\mapsto(a_xJ_x+a_yJ_y+a_zJ_z)v$ of
+$\mathfrak{so}(3)$ on $V_\ell$, a $3\times n\times n$ tensor with $n=2\ell+1$ odd. For such
+tensors Strassen \cite{Strassen} showed that the tensors of border rank below the generic value
+$(3n+1)/2=3\ell+2$ form the hypersurface $\det A_\phi=0$, where $A_\phi$ is the $3n\times3n$ matrix
+below (see \cite[Theorem~3.2 and Remark~3.3]{Ott07}). The border-rank statement of
+Theorem~\ref{thm:spin} is therefore Strassen's, together with the check that
+$C^{(1,\ell\to\ell)}$ is off this hypersurface. The rank statement is not determined by it:
+$C^{(1,\ell\to\ell)}$ is far from generic (all its slices are singular).
+
+\section{The stretched channels}
+
+Let $A=\R[x,y,z]/(x^2+y^2+z^2)=\bigoplus_\ell A_\ell$. Restricting to harmonic polynomials
+identifies $A_\ell$ with $V_\ell$, and multiplication $\mu\colon A_{\ell_1}\times A_{\ell_2}\to A_d$ is
+nonzero and $SO(3)$-equivariant, hence equal to $C^{(\ell_1,\ell_2\to d)}$ up to scale. Over $\C$,
+$x\mapsto u^2-v^2$, $y\mapsto i(u^2+v^2)$, $z\mapsto-2uv$ identifies $A\otimes\C$ with the even part of
+$\C[u,v]$, and $\mu$ with multiplication of binary forms of degrees $2\ell_1,2\ell_2$, whose rank and
+border rank are $2d+1$ (interpolation; \cite[Ch.~14]{BCS}). The real structure corresponds to
+the antilinear map $\tau(u,v)=(i\bar v,-i\bar u)$, which acts on $\mathbb P^1(\C)$ without fixed
+points, because the conic has no real points, and satisfies $\tau^2=-1$ on odd-degree forms.
+
+\begin{lemma}\label{lem:parity}
+For a nonzero real $\lambda\in A_d^*$, the bilinear form $M_\lambda(f,g)=\lambda(fg)$ on
+$A_{\ell_1}\times A_{\ell_2}$ has rank in $\{2,4,\dots,2m\}\cup\{2m+1\}$, $m=\min(\ell_1,\ell_2)$. If the
+rank is $2$, then $\lambda$ is $\alpha\,\mathrm{ev}_q+\bar\alpha\,\mathrm{ev}_{\bar q}$ for a unique
+pair of conjugate points $q\ne\bar q$ of the conic, and the row and column spaces of $M_\lambda$
+are the real planes $U_q$, $V_q$ spanned by the real and imaginary parts of evaluation at $q$.
+\end{lemma}
+
+\begin{proof}
+$M_\lambda$ is a Hankel (catalecticant) matrix of the corresponding functional on binary forms
+of degree $2d$. By Sylvester's theorem (see \cite[Ch.~1]{IK}) the apolar ideal of the functional
+is a complete intersection generated in degrees $s$ and $2d+2-s$ with $s\le d+1$, and its
+Hilbert function is $i\mapsto\min(i+1,s,2d+1-i)$; hence the catalecticant on degrees
+$2\ell_1\times2\ell_2$ has rank $\min(2m+1,s)$, and if this rank is at most $2m$ it equals $s$ and
+the apolar ideal has a unique generator $g$ of degree $s$ in that range. The antilinear map
+$\tau$ acts on the dual ring by $(\tau\phi)(f)=\overline{\phi(\tau f)}$ and satisfies $\tau^2=(-1)^k$ on
+forms of degree $k$. Reality of $\lambda$ makes the apolar ideal $\tau$-stable, so $\tau g=\nu g$ for
+some $\nu\in\C$, and applying $\tau$ twice gives $(-1)^s=|\nu|^2>0$; hence $s$ is even. If $s=2$, then
+$g$ has two distinct roots: a double root, $g=L^2$, would give $\tau L=\nu'L$ with
+$-1=|\nu'|^2$. The two roots are swapped by $\tau$, and $\lambda$ is a combination of evaluations at
+them.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:stretched}]
+(1) If real tensors of rank $\le2d+1$ converge to $\mu$, they are eventually concise in the
+third factor, so a normalized dual-basis functional gives a slice of rank $\le1$; in the
+limit we get a nonzero slice of $\mu$ of rank $\le1$, contradicting Lemma~\ref{lem:parity}.
+
+(2) Suppose $\mu=\sum_{r=1}^{2d+2}u_r\otimes v_r\otimes w_r$ over $\R$, say with $\ell_2\ge2$. The relation
+among the $w_r$ is unique and has no zero coefficient (otherwise some slice would have rank
+$1$). So for each pair $i<j$ some real $\lambda_{ij}$ kills all $w_r$ with $r\ne i,j$, and
+$M_{\lambda_{ij}}=c_iu_i\otimes v_i+c_ju_j\otimes v_j$ has rank $2$; by Lemma~\ref{lem:parity},
+$\mathrm{span}(v_i,v_j)=V_{p_{ij}}$ for a conjugate pair $p_{ij}$. For distinct pairs $p\ne p'$ the
+four evaluation functionals on forms of degree $2\ell_2\ge4$ are independent, so
+$V_p\cap V_{p'}=0$. Since $v_1\in V_{p_{1j}}$ for all $j$, all $p_{1j}$ coincide and all $v_r$ lie in one
+plane, contradicting conciseness ($\dim A_{\ell_2}\ge5$).
+
+(3) Suppose $R\le2d+3$ terms. For any three indices $S$, a real $\lambda_S$ kills the other
+$w_r$, giving a slice of rank $1$, $2$ or $3$; since $2m\ge4$, Lemma~\ref{lem:parity} forces rank
+$2$. Write that slice as $M=\sum_{r\in S}c_ru_r\otimes v_r$. If some $c_r=0$, the other two terms
+give a rank-2 slice and, as in (2), their $u_r$ span a plane $U_p$ and their $v_r$ a plane $V_p$. If
+all $c_r\ne0$, then rank $2$ forces the three $u_r$ or the three $v_r$ to span at most a plane, and
+since the row and column spaces of $M$ are $U_p$ and $V_p$, all three lie in $U_p$ or all three in
+$V_p$. In either case two of the three $u_r$ lie in a common plane $U_p$ or two of the three $v_r$
+lie in a common plane $V_p$. Make a bipartite multigraph with an edge per term, joining the plane (or a
+private vertex) containing $u_r$ to the plane (or private vertex) containing $v_r$; the planes
+are pairwise disjoint as in (2). It has no matching of size $3$, so by K\H{o}nig's theorem a
+vertex cover of size $\le2$. Hence there are subspaces $X\subset A_{\ell_1}^*$, $Y\subset A_{\ell_2}^*$ of
+dimension $\le4$ with $u_r\in X$ or $v_r\in Y$ for every $r$. Taking $f\perp X$, $g\perp Y$ nonzero gives
+$fg=\sum_ru_r(f)v_r(g)w_r=0$ in the domain $A$, a contradiction.
+\end{proof}
+
+\section{The spin channels and two further results}
+
+\begin{proof}[Proof of Theorem~\ref{thm:spin}]
+For the $p=1$ Koszul flattening of a $3\times n\times n$ tensor, each rank-one term contributes rank
+$2$ \cite{LO}; this flattening is Strassen's matrix $A_\phi$ \cite[Theorem~3.2]{Ott07}. For
+$C^{(1,\ell\to\ell)}$ it is, up to scale, the operator $L\cdot J$ on
+$V_1\otimes V_\ell=V_{\ell+1}\oplus V_\ell\oplus V_{\ell-1}$, with eigenvalues proportional to $\ell$, $-1$,
+$-(\ell+1)$, all nonzero; so it has full rank $6\ell+3$ and $\br_\C\ge\lceil(6\ell+3)/2\rceil=3\ell+2$. Conversely
+every $3\times n\times n$ tensor with $n$ odd has border rank at most $(3n+1)/2=3\ell+2$, since the
+$(3n-1)/2$-th secant variety is already a hypersurface \cite[Remark~3.3]{Ott07}. Real
+decompositions with $3\ell+2$ terms exist for $\ell=2,\dots,6$: exact over $\Z$ for $\ell=2$, and for
+$\ell=3,\dots,6$ by a Krawczyk interval proof (Section~\ref{sec:cert}; for $\ell=5,6$ see the addendum there).
+\end{proof}
+
+\begin{proposition}\label{prop:335}
+$\br_\R(C^{(3,3\to5)})\ge14$.
+\end{proposition}
+
+\begin{proof}
+$C^{(3,3\to5)}$ is antisymmetric in its first two arguments. By an exact computation
+(\texttt{verify/v4\_real\_slice\_certs.py}), some positive definite quadratic form in the coefficients
+$c\in V_5$ is a rational combination of the $4\times4$ Pfaffians of the slice $M_c$ (the form we
+find is $SO(3)$-invariant, but only definiteness is used), so every nonzero real slice has rank
+$\ge4$. If
+$\br_\R\le13$, then by the argument of Theorem~\ref{thm:stretched}(1) there is a nonzero real slice
+in the limit that is a combination of $13-10=3$ rank-one terms, hence of rank $\le3$, so of
+rank $\le2$ by skew-symmetry, a contradiction.
+\end{proof}
+
+Over $\C$ this channel has slices of rank $2$, so the argument is specific to $\R$.
+
+\begin{proposition}\label{prop:222}
+$C^{(2,2\to2)}$, which is the polarization of the cubic $\mathrm{tr}(A^3)$ on traceless symmetric
+$3\times3$ matrices, has complex rank, border rank and Waring rank $8$.
+\end{proposition}
+
+\begin{proof}
+The $p=2$ Koszul flattening ($50\times50$) has rank $45$, giving border rank $\ge8$; an explicit
+identity expressing the invariant cubic as a sum of $8$ cubes of linear forms over
+$\Q(\zeta_7,\sqrt{-2})$ gives Waring rank $\le8$.
+\end{proof}
+
+Over $\R$ we only have $R_\R(C^{(2,2\to2)})\le10$. The value $8$ is the generic Waring rank of
+cubics in five variables, and the cubic is classical (it is Cartan's isoparametric cubic), so this
+value may be known.
+
+\section{Certified upper bounds for $27$ channels}\label{sec:cert}
+
+Table~\ref{tab:atlas} lists the best real decompositions we found for channels with
+$\ell_1,\ell_2\le4$, including the stretched channels up to $d=8$. It has $30$ rows, but
+$(3,3\to2)$, $(4,4\to2)$ and $(4,4\to3)$ are the same tensors as $(2,3\to3)$, $(2,4\to4)$ and
+$(3,4\to4)$ with the factors permuted, so it covers $27$ distinct channels. Of the $30$
+channels with $\ell_1,\ell_2\le4$ up to permutation, $(3,4\to6)$, $(4,4\to5)$ and $(4,4\to7)$ are
+missing. Each entry is either an exact decomposition over $\Q$ or $\Z$, or a numerical
+decomposition together with a Krawczyk certificate: an interval Newton test proving that an
+exact real decomposition exists in a small box around a high-precision ($220$-bit) refinement of
+the stored decomposition, in a rescaled integer basis. For the entries of
+\texttt{v3\_krawczyk\_own.py} the rounding errors are bounded by standard floating-point error
+bounds with a factor-of-two margin (the contraction constants are below $7\cdot10^{-7}$, against a
+threshold of $1/2$); the addendum entries are checked in exact integer arithmetic. The ranks of the
+$30$ rows sum to $501$ ($444$ for the $27$ distinct channels). For comparison, the $30$ rows have
+$1683$ nonzero coefficients in the standard real basis, and a sparse evaluation needs $1203$
+distinct products of input components; most entries below are upper bounds only.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{lccc@{\qquad}lccc}
+\toprule
+channel & $R_\R\le$ & proof & lower bound & channel & $R_\R\le$ & proof & lower bound\\
+\midrule
+$(1,1\to1)$ & 5 & $\Z$ & 5 & $(2,4\to5)$ & 22 & K & \\
+$(1,1\to2)$ & 6 & $\Q$ & 6 & $(2,4\to6)$ & 18 & $\Q$ & 16\\
+$(1,2\to2)$ & 8 & $\Z$ & 8 & $(3,3\to2)$ & 14 & K$^*$ & \\
+$(1,2\to3)$ & 9 & $\Q$ & 9 & $(3,3\to3)$ & 19 & K & \\
+$(1,3\to3)$ & 11 & K & 11 & $(3,3\to4)$ & 17 & K & \\
+$(1,3\to4)$ & 12 & $\Q$ & 11 & $(3,3\to5)$ & 24 & K & 14\\
+$(1,4\to4)$ & 14 & K & 14 & $(3,3\to6)$ & 18 & $\Q$ & 16\\
+$(1,4\to5)$ & 15 & $\Q$ & 13 & $(3,4\to4)$ & 25 & K & \\
+$(2,2\to2)$ & 10 & K & 8 & $(3,4\to5)$ & 28 & K & \\
+$(2,2\to3)$ & 13 & K & & $(3,4\to7)$ & 21 & $\Q$ & 18\\
+$(2,2\to4)$ & 12 & $\Q$ & 12 & $(4,4\to2)$ & 18 & K$^*$ & \\
+$(2,3\to3)$ & 14 & K & & $(4,4\to3)$ & 25 & K$^*$ & \\
+$(2,3\to4)$ & 17 & K & & $(4,4\to4)$ & 20 & K & \\
+$(2,3\to5)$ & 15 & $\Q$ & 14 & $(4,4\to6)$ & 29 & K & \\
+$(2,4\to4)$ & 18 & K & & $(4,4\to8)$ & 24 & $\Q$ & 20\\
+\bottomrule
+\end{tabular}
+\caption{Real rank upper bounds. Proof: exact over $\Q$ or $\Z$, Krawczyk certificate (K), or
+the same tensor as a K entry with the factors permuted (K$^*$; these were also certified
+directly). Lower bounds are given only where they
+follow from Theorems~\ref{thm:stretched}--\ref{thm:spin} and Propositions~\ref{prop:335}--\ref{prop:222}
+(for $(2,2\to2)$ the bound $8$ is over $\C$).}
+\label{tab:atlas}
+\end{table}
+
+
+\subsection*{Addendum (version 1.1): the channels $(1,5\to5)$ and $(1,6\to6)$}
+These two channels lie outside the range $\ell_1,\ell_2\le4$ of Table~\ref{tab:atlas}. They have real
+decompositions with $17$ and $20$ terms, which with the lower bound of Theorem~\ref{thm:spin} gives
+$R_\R=R_\C=3\ell+2$ for $\ell=5,6$. Each decomposition is certified by a Krawczyk test on the full
+system of $3(2\ell+1)^2$ equations ($363$ and $507$), without any symmetry assumption on the solution:
+a numerical solution is rounded to dyadic rationals, enough coordinates are fixed to make the
+system square ($62$ and $73$ of them, chosen by column pivoting), and the residual, the Jacobian and the
+matrix $I-YJ$ are computed exactly in integer arithmetic. The contraction constants are
+$\kappa=0.075$ on a box of radius $10^{-6}$ for $\ell=5$ and $\kappa=0.126$ on a box of radius $10^{-7}$
+for $\ell=6$, so each box contains a unique real solution. The program is
+\texttt{verify/v8\_spin\_l5\_l6.py}; \texttt{verify/v9\_spin\_l5\_l6\_e3nn\_identity.py} checks that the
+integer tensors used agree with the standard real Clebsch--Gordan coefficients up to rescaling of
+each basis vector. The rank for $\ell\ge7$ is not determined here: we did not find decompositions with $3\ell+2$
+terms for $\ell=7,8$.
+
+\section*{Verification}
+
+The files accompanying this paper (folders \texttt{data/} and \texttt{verify/})
+contain the tensors, all decompositions and certificates, and checking
+programs written independently of the search code: exact checks of every rational and integer
+decomposition; an independent Krawczyk re-proof of every certified entry; exact certificates
+for the slice-rank statements behind Lemma~\ref{lem:parity} (on $7$ stretched channels) and
+Proposition~\ref{prop:335}; exact Koszul flattening ranks; the $8$-cube identity in exact
+arithmetic in $\Q(\zeta_7,\sqrt{-2})$; and a check that the integer tensors used agree with the
+standard real Clebsch--Gordan coefficients (e3nn) up to rescaling of each basis vector.
+The exact checks use only the Python standard library; from inside \texttt{verify/}, run
+\begin{center}
+\texttt{python3 v1\_exact\_decomps.py}\\
+\texttt{python3 v4\_real\_slice\_certs.py}\\
+\texttt{python3 v5\_koszul.py}\\
+\texttt{python3 v6\_cube\_identity.py}
+\end{center}
+Version~1.1 added \texttt{v8\_spin\_l5\_l6.py} (NumPy) and \texttt{v9\_spin\_l5\_l6\_e3nn\_identity.py} (NumPy, PyTorch, e3nn) for the addendum. The remaining scripts \texttt{v2}, \texttt{v3}, \texttt{v7} need NumPy, PyTorch and e3nn (\texttt{v3} also SciPy). \texttt{README.md} describes every script and gives the reference outputs.
+
+\emph{Changes in version 1.2} (no theorem changed): the border-rank part of Theorem~\ref{thm:spin}
+is credited to Strassen and stated as an equality; the classical interpolation principle is
+cited; the proofs of Lemma~\ref{lem:parity} and Theorem~\ref{thm:stretched}(3) give the steps that
+were left out; Proposition~\ref{prop:335} says which step is a computation; Section~\ref{sec:cert}
+counted $30$ channels where the table has $27$ distinct ones, and described the certificates
+inaccurately; \texttt{v8} needed SciPy, though version~1.1 said NumPy only, and now uses NumPy only.
+
+\subsection*{Use of AI}
+The searches, certificates and code were produced with substantial help from AI assistants.
+The author directed the work, checked the arguments, and takes full responsibility for the
+paper. For version~1.2 the literature was searched again (28 November 2026); the full text of
+\cite[Ch.~19]{BCS} was not available to us, and its content on $3$-slice tensors is used here through
+\cite{Strassen,Ott07}. We found no earlier statement of the real rank bounds or of the exact rank
+values.
+
+\begin{thebibliography}{99}
+\bibitem{BCS} P.~B\"urgisser, M.~Clausen, M.~A.~Shokrollahi,
+\emph{Algebraic Complexity Theory}, Springer, 1997.
+\bibitem{dGH} H.~F.~de Groote, J.~Heintz,
+\emph{A lower bound for the bilinear complexity of some semisimple Lie algebras}, AAECC-3,
+LNCS 229, Springer, 1986.
+\bibitem{IK} A.~Iarrobino, V.~Kanev,
+\emph{Power Sums, Gorenstein Algebras, and Determinantal Loci}, LNM 1721, Springer, 1999.
+\bibitem{LO} J.~M.~Landsberg, G.~Ottaviani,
+\emph{Equations for secant varieties of Veronese and other varieties}, Ann. Mat. Pura Appl.
+\textbf{192} (2013), 569--606; arXiv:1111.4567.
+\bibitem{Gaunt} S.~Luo, T.~Chen, A.~S.~Krishnapriyan,
+\emph{Enabling efficient equivariant operations in the Fourier basis via Gaunt tensor
+products}, arXiv:2401.10216.
+\bibitem{Mirwald} R.~Mirwald,
+\emph{The algorithmic structure of $\mathfrak{sl}(2,k)$}, AAECC-3, LNCS 229, Springer, 1986.
+\bibitem{Snyder} J.~Snyder,
+\emph{Code generation and factoring for fast evaluation of low-order spherical harmonic products
+and squares}, Microsoft Research Tech. Rep. MSR-TR-2006-53, 2006.
+\bibitem{JaJa79} J.~Ja'Ja', \emph{Optimal evaluation of pairs of bilinear forms}, SIAM J. Comput.
+\textbf{8} (1979); doi:10.1137/0208037.
+\bibitem{Ott07} G.~Ottaviani, \emph{Symplectic bundles on the plane, secant varieties and L\"uroth
+quartics revisited}, arXiv:math/0702151.
+\bibitem{P013} A.~R.~Pullagurla, \emph{Tensor rank of the seven-dimensional cross product and of the
+split octonions}, Zenodo, 2026, doi:10.5281/zenodo.24530921.
+\bibitem{Winograd76} S.~Winograd, \emph{Some bilinear forms whose multiplicative complexity depends
+on the field of constants}, Math. Systems Theory \textbf{10} (1976);
+doi:10.1007/BF01683270.
+\bibitem{Strassen} V.~Strassen,
+\emph{Rank and optimal computation of generic tensors}, Linear Algebra Appl. \textbf{52/53}
+(1983), 645--685; doi:10.1016/0024-3795(83)80041-X.
+\end{thebibliography}
+
+\end{document}

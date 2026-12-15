@@ -1,0 +1,326 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,amsmath}
+\usepackage[margin=1.0in]{geometry}
+\usepackage{hyperref}
+\usepackage{url}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Tr}{\operatorname{Tr}}
+
+\title[Frobenius-invariant multiplication in $\F_{7^{10}}$]{Frobenius-invariant symmetric multiplication in $\F_{7^{10}}$ needs $25$ products}
+\author{Aditya Reddy Pullagurla}
+\address{Independent Researcher}
+\email{aditya@outlook.com.au}
+\date{Version 1 --- \today}
+
+\begin{document}
+\sloppy\emergencystretch=3em
+
+\begin{abstract}
+A bilinear multiplication formula for $\F_{q^n}$ over $\F_q$ is Frobenius-invariant if the
+Frobenius $z\mapsto z^q$ permutes its rank-one terms. We show that the shortest
+Frobenius-invariant symmetric formula for $\F_{7^{10}}$ over $\F_7$ has length exactly $25$,
+whereas ordinary symmetric formulae of length $23$ exist. To our knowledge this is the first
+strict gap between Frobenius-invariant and ordinary symmetric bilinear complexity; the only
+strict gap we know of is in the trisymmetric setting. We also show that every
+Frobenius-invariant formula of length below $30$, symmetric or not, contains exactly two free
+Frobenius orbits, so the general invariant complexity lies in $[21,25]$. One half of the lower bound is a short counting argument with the Griesmer bound;
+the other reduces to a finite linear-algebra computation over $\F_{7^5}$, which fails because
+$3$ is not a square modulo $7$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $K=\F_{q^n}$. A \emph{multiplication formula} of length $R$ for $K$ over $\F_q$ is an
+expression
+\[
+  xy=\sum_{r=1}^{R} u_r(x)\,v_r(y)\,w_r\qquad(x,y\in K)
+\]
+with $\F_q$-linear forms $u_r,v_r$ on $K$ and $w_r\in K$; it is \emph{symmetric} if $u_r=v_r$
+for all $r$. The minimal lengths are the bilinear complexity $\mu_q(n)$ and the symmetric
+bilinear complexity $\mu_q^{\mathrm{sym}}(n)$; see the survey \cite{BallettSurvey}.
+
+Let $\sigma(z)=z^q$ generate $G=\mathrm{Gal}(K/\F_q)$. It acts on linear forms by
+$(\sigma u)(x)=u(\sigma^{-1}x)$, and on rank-one tensors by
+$\sigma(u\otimes v\otimes w)=\sigma u\otimes\sigma v\otimes\sigma w$. The multiplication
+tensor $m=\sum_r u_r\otimes v_r\otimes w_r$ is fixed by $\sigma$, since $\sigma$ is a ring
+automorphism.
+
+\begin{definition}
+A multiplication formula is \emph{Frobenius-invariant} if $\sigma$ permutes the multiset of
+its terms $u_r\otimes v_r\otimes w_r$. Write $\mu_q^{G}(n)$ and $\mu_q^{\mathrm{sym},G}(n)$ for
+the minimal lengths of Frobenius-invariant formulae and of Frobenius-invariant symmetric
+formulae.
+\end{definition}
+
+This is the Galois-invariant notion of Randriambololona and Rousseau \cite{RR}, where orbits of
+any size are allowed. Couveignes and Ezome \cite{CE} study the variant in which every orbit is
+free. Invariant formulae are natural in a normal basis, where $\sigma$ is a cyclic shift of
+coordinates: one orbit representative determines the whole orbit, which suits hardware built
+from rotations. Randriambololona and Rousseau computed these complexities for small extensions;
+for example $\mu_7^{\mathrm{sym},G}(5)=\mu_7(5)=10$. They also found a strict gap in the
+trisymmetric setting, $\mu_3^{\mathrm{sym}}(7)\le19<21\le\mu_3^{\mathrm{tri},G}(7)$. We found no
+strict gap in the literature between $\mu^{\mathrm{sym},G}$ and $\mu^{\mathrm{sym}}$.
+
+The extension $\F_{7^{10}}/\F_7$ is the field in which the post-quantum signature scheme
+QR-UOV computes for its parameter sets with $q=7$ and $\ell=10$ \cite{QRUOV}. There
+$21\le\mu_7(10)\le\mu_7^{\mathrm{sym}}(10)\le23$. The upper bound is a Chudnovsky--Chudnovsky
+formula on a genus-$4$ curve over $\F_7$ with $24$ rational points \cite{Rigato,Randriambololona};
+a symmetric formula of length $23$ is shipped with QR-UOV, and one is included in our files. The
+lower bound comes from the Brockett--Dobkin bound \cite{BD}: $\mu_7(10)$ is at least the least
+length $N$ of a linear $[N,10,10]_7$ code, and there is no $[20,10,10]_7$ code, since shortening
+it five times would give a $[15,5,10]_7$ code, which does not exist \cite{Grassl}. This lower
+bound is used only for the interval in Theorem~\ref{thm:orbits}.
+
+\begin{theorem}\label{thm:main}
+$\mu_7^{\mathrm{sym},G}(10)=25$. In particular
+$\mu_7^{\mathrm{sym},G}(10)=25>23\ge\mu_7^{\mathrm{sym}}(10)$.
+\end{theorem}
+
+\begin{theorem}\label{thm:orbits}
+Every Frobenius-invariant multiplication formula for $\F_{7^{10}}$ over $\F_7$ of length
+$R<30$ has exactly two orbits of size $10$. Consequently $21\le\mu_7^{G}(10)\le25$.
+\end{theorem}
+
+Theorem~\ref{thm:orbits} is proved by hand in Section~\ref{sec:orbits}. The lower bound in
+Theorem~\ref{thm:main} reduces, in Section~\ref{sec:main}, to a statement about decompositions
+of multiplication in $\F_{7^5}$ that we check by computer (Proposition~\ref{prop:computation});
+the check solves $156{,}520$ small linear systems over $\F_7$ and takes about two minutes in
+Python. The upper bound is an explicit formula.
+
+\section{Orbits and eigenspaces}\label{sec:setup}
+
+From now on $K=\F_{7^{10}}$, $\sigma(z)=z^7$, $\rho=\sigma^2$ (of order $5$) and
+$\tau=\sigma^5$ (of order $2$). Orbits of terms have size $1$, $2$, $5$ or $10$; write
+$a_1,a_2,a_5,a_{10}$ for the numbers of orbits of each size, so
+$R=a_1+2a_2+5a_5+10a_{10}$.
+
+\begin{lemma}\label{lem:eigen}
+Let $t=u\otimes v\otimes w\neq0$ and let $g\in G$ fix $t$. Then $gu=\lambda u$, $gv=\mu v$ and
+$gw=\nu w$ with $\lambda,\mu,\nu\in\F_7^\times$ and $\lambda\mu\nu=1$. Moreover
+$\lambda^{e}=\mu^{e}=\nu^{e}=1$, where $e$ is the order of $g$.
+\end{lemma}
+
+\begin{proof}
+A nonzero rank-one tensor determines its three factors up to scalars whose product is $1$.
+Applying $g$ $e$ times gives the last claim.
+\end{proof}
+
+A term in an orbit of size $1$ or $2$ is fixed by $\rho$; since $\gcd(5,6)=1$, all three
+scalars are $1$. So $u,v$ are $\rho$-invariant forms and $w\in K^{\rho}=\F_{49}=:F$. A term in
+an orbit of size $5$ is fixed by $\tau$; its scalars $\alpha,\beta,\gamma$ lie in $\{\pm1\}$
+with $\alpha\beta\gamma=1$. We call $(\alpha,\beta,\gamma)$ the \emph{type} of the orbit; the
+four possible types are $(+,+,+)$, $(+,-,-)$, $(-,+,-)$ and $(-,-,+)$.
+
+Let $K_\pm=\{x\in K:\tau x=\pm x\}$. Then $K_+=\F_{7^5}$, $K=K_+\oplus K_-$ and
+$K_\alpha K_\beta\subseteq K_{\alpha\beta}$. Since $3$ is not a square in $\F_7$, there is
+$\theta_0\in F$ with $\theta_0^2=3$. Then $\theta_0^7=3^3\theta_0=-\theta_0$, so
+$\tau\theta_0=-\theta_0$, and $K_-=\theta_0K_+$. Also $F=\F_7\oplus\F_7\theta_0$ with
+$\F_7\subset K_+$ and $\F_7\theta_0\subset K_-$. A linear form $u$ with $\tau u=\alpha u$
+vanishes on $K_{-\alpha}$: for $x\in K_{-\alpha}$ we have
+$\alpha u(x)=(\tau u)(x)=u(\tau^{-1}x)=-\alpha u(x)$.
+
+\section{Proof of Theorem~\ref{thm:orbits}}\label{sec:orbits}
+
+Fix a type $s=(\alpha,\beta,\gamma)$. Let $\pi_\gamma\colon K\to K_\gamma$ be the projection
+along $K_{-\gamma}$, let $Q_\gamma=K_\gamma/(F\cap K_\gamma)$, which has dimension $4$, and let
+\[
+  B_s\colon K_\alpha\times K_\beta\to Q_\gamma,\qquad (x,y)\mapsto xy\bmod F\cap K_\gamma .
+\]
+For a term $t=u\otimes v\otimes w$ write $t|_s=u|_{K_\alpha}\otimes v|_{K_\beta}\otimes
+\overline{\pi_\gamma(w)}$. Restricting the formula gives $B_s=\sum_r t_r|_s$. We count the
+nonzero distinct terms on the right.
+
+\emph{Orbits of size $1$ and $2$} contribute nothing: $w\in F$, $F$ is $\tau$-stable, so
+$\pi_\gamma(w)\in F\cap K_\gamma$.
+
+\emph{Orbits of size $5$} contribute only if their type is $s$, by the last remark of
+Section~\ref{sec:setup}; each such orbit contributes at most $5$ terms.
+
+\emph{Orbits of size $10$}: since $\tau$ acts on $K_\alpha$, $K_\beta$ and $Q_\gamma$ by
+$\alpha$, $\beta$ and $\gamma$, we get $(\tau t)|_s=\alpha\beta\gamma\,t|_s=t|_s$. Hence
+$(\sigma^{k+5}t)|_s=(\sigma^kt)|_s$, and each orbit contributes at most $5$ distinct terms
+(each appearing twice).
+
+So $B_s$ is a sum of at most $5(a_{10}+a_5^{s})$ rank-one tensors, where $a_5^{s}$ is the
+number of size-$5$ orbits of type $s$.
+
+\begin{lemma}\label{lem:griesmer}
+If $B_s=\sum_{r=1}^{N}f_r\otimes g_r\otimes h_r$ then $N\ge8$.
+\end{lemma}
+
+\begin{proof}
+For $0\neq x\in K_\alpha$, multiplication by $x$ maps $K_\beta$ injectively into $K_\gamma$,
+so $y\mapsto B_s(x,y)$ has rank at least $5-1=4$. This linear map equals
+$\sum_r f_r(x)\,g_r\otimes h_r$, so at least four of the $f_r(x)$ are nonzero. Thus
+$x\mapsto(f_r(x))_r$ is injective and its image is a linear $[N,5,\ge4]_7$ code. The Griesmer
+bound gives $N\ge\sum_{i=0}^{4}\lceil 4/7^i\rceil=8$.
+\end{proof}
+
+Hence $5(a_{10}+a_5^{s})\ge8$, that is, $a_{10}+a_5^{s}\ge2$, for each of the four types.
+Summing over the types gives $4a_{10}+a_5\ge8$, so
+\[
+  R\ \ge\ 10a_{10}+5a_5\ \ge\ 10a_{10}+5(8-4a_{10})\ =\ 40-10a_{10}.
+\]
+If $a_{10}\le1$ this gives $R\ge30$, and $a_{10}\ge3$ gives $R\ge30$ directly. So $R<30$ forces
+$a_{10}=2$. The bounds $21\le\mu_7^{G}(10)\le25$ follow from $\mu_7^G(10)\ge\mu_7(10)\ge21$ and
+Theorem~\ref{thm:main}. \qed
+
+\begin{remark}
+In a symmetric formula a size-$5$ orbit has $u=v$, so $\alpha=\beta$ and $\gamma=+$: only the
+types $(+,+,+)$ and $(-,-,+)$ occur. The other two types then give $a_{10}\ge2$ directly.
+\end{remark}
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:main}
+
+\subsection*{Upper bound}
+Our files contain an explicit symmetric Frobenius-invariant formula of length $25$ for
+$K=\F_7[x]/(x^{10}-2x-1)$, with two orbits of size $10$ and one of size $5$. The verifier checks
+directly that it is a correct multiplication formula and that $\sigma$ permutes its terms.
+
+\subsection*{Lower bound}
+Suppose a symmetric Frobenius-invariant formula has length $R\le24$. By
+Theorem~\ref{thm:orbits} it has $a_{10}=2$, and then $20+5a_5\le24$ forces $a_5=0$. Let
+$t_i=u_i\otimes u_i\otimes w_i$ ($i=1,2$) represent the two size-$10$ orbits.
+
+Write $L=K_+=\F_{7^5}$, $m_L$ for its multiplication tensor, and $\Tr$ for the trace
+$L\to\F_7$; $\sigma$ acts on $L$ as a generator of $\mathrm{Gal}(L/\F_7)$. We restrict the
+formula to two of the four blocks, now keeping the full product in $K_+$ (no quotient):
+
+\emph{The block $(+,+,+)$.} Restrict inputs to $L$ and project outputs by $\pi_+$. A term from
+an orbit of size $1$ or $2$ has $\rho$-invariant forms; restricted to $L$, where $\rho$
+generates the Galois group, such a form is a multiple of $\Tr$, and $\pi_+(w)\in F\cap K_+=\F_7$.
+These terms therefore add up to $c\,\Tr\otimes\Tr\otimes1$ for some $c\in\F_7$. Each size-$10$
+orbit contributes its five distinct restricted terms, each twice, as in Section~\ref{sec:orbits}.
+So
+\begin{equation}\label{eq:P}
+  m_L=\sum_{i=1}^{2}\sum_{k=0}^{4}\sigma^k\bigl(a_i\otimes a_i\otimes\omega_i\bigr)+c\,\Tr\otimes\Tr\otimes1,
+  \qquad a_i=u_i|_L,\ \ \omega_i=2\pi_+(w_i).
+\end{equation}
+
+\emph{The block $(-,-,+)$.} Write inputs as $\theta_0x'$, $\theta_0y'$ with $x',y'\in L$; then
+$(\theta_0x')(\theta_0y')=3x'y'$. Put $b_i(x')=u_i(\theta_0x')$. Because
+$\sigma\theta_0=-\theta_0$, the restriction of $\sigma^ku_i$ is $(-1)^k\sigma^kb_i$, and the
+signs cancel in $\sigma^ku_i\otimes\sigma^ku_i$. The small orbits again give a multiple of
+$\Tr\otimes\Tr\otimes1$. Dividing by $3$ (and $3^{-1}=5$),
+\begin{equation}\label{eq:N}
+  m_L=\sum_{i=1}^{2}\sum_{k=0}^{4}\sigma^k\bigl(b_i\otimes b_i\otimes 5\omega_i\bigr)+c'\,\Tr\otimes\Tr\otimes1 .
+\end{equation}
+
+Call an expression of the form \eqref{eq:P} a \emph{two-orbit decomposition} of $m_L$ if $a_1$ and
+$a_2$ are nonzero, are not multiples of $\Tr$, and do not lie in the same $\sigma$-orbit up to
+scalars. (Up to scalars, the only $\sigma$-fixed nonzero form on $L$ is $\Tr$: a fixed point
+satisfies $\sigma a=\lambda a$ with $\lambda^5=1$, so $\lambda=1$.) A decomposition is
+unchanged by $a_i\mapsto\lambda a_i$, $\omega_i\mapsto\lambda^{-2}\omega_i$ and by
+$(a_i,\omega_i)\mapsto(\sigma^ja_i,\sigma^j\omega_i)$. So the \emph{weight class}
+$[\omega_i]=\{\lambda^2\sigma^j\omega_i:\lambda\in\F_7^\times,\ j\}$ is well defined.
+
+\begin{proposition}\label{prop:computation}
+\begin{enumerate}
+\item $m_L\neq\sum_{k=0}^{4}\sigma^k(a\otimes a\otimes\omega)+c\,\Tr\otimes\Tr\otimes1$ for all
+  $a,\omega,c$.
+\item There are no two two-orbit decompositions $D=(a_i,\omega_i)$ and $D'=(b_i,\omega'_i)$
+  (possibly equal) and a non-square $\nu\in\F_7^\times$ with
+  $[\omega'_i]=[\nu\,\omega_{\pi(i)}]$ for $i=1,2$ and some permutation $\pi$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}[Proof by computation]
+In a normal basis $e,\sigma e,\dots,\sigma^4e$ of $L$, the group $\sigma$ acts on forms and on
+$L$ by the same cyclic shift of coordinates, and $\Tr$ and $1$ are proportional to the all-ones
+vector. Up to scalars there are $2801$ nonzero forms: one fixed point and $560$ free orbits.
+For each free orbit (respectively each of the $\binom{560}{2}=156{,}520$ pairs of distinct free
+orbits) we fix representatives and solve the linear system in $\omega$ (respectively
+$\omega_1,\omega_2$) and $c$ given by the $125$ coordinates of $m_L$. There are no solutions for
+single orbits. If $a=0$ or $a$ is a multiple of $\Tr$, the right-hand side of (1) is a multiple of
+$\Tr\otimes\Tr\otimes1$, which has rank at most $1$, while $m_L$ has rank at least $5$. This
+proves (1). The pairs give exactly $72$ two-orbit decompositions, each with a
+unique solution ($36$ with $c=0$ and $36$ with $c\neq0$). Comparing their weight classes shows
+that none is a non-square twist of another, proving (2); with a square twist, every
+decomposition matches itself, as it should.
+
+Two independent programs do this (Python, using the $25$ equations left after Frobenius
+invariance, and C, using all $125$). As a positive control, restricting the length-$25$
+formula to the block $(+,+,+)$ yields one of the $72$ decompositions.
+\end{proof}
+
+\emph{Conclusion.} If $a_1$ or $a_2$ in \eqref{eq:P} is zero or a multiple of $\Tr$, or if
+$a_1$ and $a_2$ lie in one orbit up to scalars, then its orbits merge into the $\Tr$ term or into
+a single orbit, which contradicts Proposition~\ref{prop:computation}(1). The same holds for
+\eqref{eq:N}. So \eqref{eq:P} and \eqref{eq:N} are two-orbit decompositions, and
+$[5\omega_i]=[\nu\omega_i]$ with $\nu=5$, a non-square in $\F_7$. This contradicts
+Proposition~\ref{prop:computation}(2). Hence $R\ge25$. \qed
+
+\section{Remarks}
+
+\begin{itemize}
+\item The obstruction is arithmetic: the blocks $(+,+,+)$ and $(-,-,+)$ must carry the same
+  output weights $\pi_+(w_i)$, but $K_-=\theta_0K_+$ with $\theta_0^2=3$ a non-square, so the
+  two blocks see these weights through a non-square twist. Over $\F_{7^5}$ there is no gap:
+  $\mu_7^{\mathrm{sym},G}(5)=10=\mu_7(5)$ \cite{RR}.
+\item For general formulae we only know $21\le\mu_7^{G}(10)\le25$. Theorem~\ref{thm:orbits}
+  reduces lengths $21$ to $24$ to formulae with $a_{10}=2$, $a_5=0$ and $u_r\ne v_r$; the block
+  argument above then needs a classification of non-symmetric two-orbit decompositions, a much
+  larger computation.
+\item It would be interesting to find the general pattern: for which $q$ and composite $n$ does
+  $\mu_q^{\mathrm{sym},G}(n)$ exceed $\mu_q^{\mathrm{sym}}(n)$? Both ingredients here, the
+  blockwise Griesmer count and the quadratic twist between eigenspaces, make sense for any
+  $q$ and even $n$.
+\end{itemize}
+
+\subsection*{Data and code}
+The formulae, both verifiers and their outputs are archived with this note. The searches and
+code were produced with substantial AI assistance; correctness rests on the arguments above and
+on the exact checks.
+
+\begin{thebibliography}{99}
+
+\bibitem{BallettSurvey}
+S.~Ballet, J.~Chaumine, J.~Pieltant, M.~Rambaud, H.~Randriambololona and R.~Rolland,
+\emph{On the tensor rank of multiplication in finite extensions of finite fields and related
+issues in algebraic geometry}, Russian Math.\ Surveys (2021), doi:10.1070/RM9928;
+arXiv:1906.07456.
+
+\bibitem{BD}
+R.~W.~Brockett and D.~Dobkin, \emph{On the optimal evaluation of a set of bilinear forms},
+Linear Algebra Appl.\ (1978), doi:10.1016/0024-3795(78)90012-5.
+
+\bibitem{CE}
+J.-M.~Couveignes and T.~Ezome, \emph{The equivariant complexity of multiplication in finite
+field extensions}, J.\ Algebra (2023), doi:10.1016/j.jalgebra.2023.01.022; arXiv:2110.13763.
+
+\bibitem{Grassl}
+M.~Grassl, \emph{Bounds on the minimum distance of linear codes and quantum codes},
+\url{http://www.codetables.de}.
+
+\bibitem{QRUOV}
+QR-UOV team, \emph{QR-UOV: round 3 submission and reference implementation},
+\url{https://github.com/qruov/round3}.
+
+\bibitem{RR}
+H.~Randriambololona and \'E.~Rousseau, \emph{Trisymmetric multiplication formulae in finite
+fields}, in: Arithmetic of Finite Fields (WAIFI 2020), Lecture Notes in Comput.\ Sci.\
+\textbf{12542}, Springer, 2021; doi:10.1007/978-3-030-68869-1\_5.
+
+\bibitem{Randriambololona}
+H.~Randriambololona, \emph{Bilinear complexity of algebras and the Chudnovsky--Chudnovsky
+interpolation method}, J.\ Complexity (2012), doi:10.1016/j.jco.2012.02.005.
+
+\bibitem{Rigato}
+A.~Rigato, \emph{The maximum number of rational points for a genus $4$ curve over $\F_7$ is
+$24$}, arXiv:1005.4660 (2010).
+
+\end{thebibliography}
+
+\end{document}

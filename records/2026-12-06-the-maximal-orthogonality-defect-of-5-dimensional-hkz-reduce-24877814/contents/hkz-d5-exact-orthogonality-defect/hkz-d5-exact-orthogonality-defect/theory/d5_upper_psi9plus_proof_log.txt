@@ -1,0 +1,143 @@
+=== PURE-PYTHON fractions.Fraction + math.isqrt Psi_9^+ PROVER ===
+  Script:   prove_d5_upper_psi9plus.py (sha256: 2effc132c878b2770b926bbeac1335716f3e0e3c988178c60357be876886b054)
+  Python:   3.9.6 (arm64, Darwin)
+  Config:   workers=16, SQRT_SHIFT=20, BOUND_SHIFT=20, timeout_sec=0
+  Args:     --self-test --workers 16 53/5 21/2
+=== PART A: SELF-TESTS, EXACT IDENTITIES & NEGATIVE TAMPER SUITE ===
+  [PASS] Zero-float AST source audit (0 float literals, 0 float() calls, only math.isqrt)
+  [PASS] Exact M_3(9/8, 1, 1/3) [A_3^*] = 3/4 (exact)
+  [PASS] Exact M_3(1, 3/4, 1/2) = 2/3, M_3(4/5, 3/5, 1/2) = 8/15 (exact)
+  [PASS] M_3 improves classical M at Psi_9 peak: 0.50229172 > 0.48120000
+  [PASS] Box lower-bound soundness verified over 188 HKZ-feasible rational grid points
+  [PASS] Exact 5D champion prefix Psi_9^+ = 336875/32768 (10.28060913) >= 328125/32768 (10.01358032)
+
+=== Psi_9^+ EXACT RATIONAL CHECK (TAMPER-TAIL): D_5 < 9 (9.00000000) ===
+  Exterior tails: FAIL | max(9381/1024, 63547/6912, 4225/576) = 63547/6912 (9.19372106) >= 9
+  Sign (+++): UNRESOLVED(162)    | infeasible=     45, below_target=    468, total=    513, max_depth=24
+  Sign (++-): UNRESOLVED(158)    | infeasible=     44, below_target=    469, total=    513, max_depth=24
+  Sign (+-+): UNRESOLVED(155)    | infeasible=     48, below_target=    465, total=    513, max_depth=24
+  Sign (+--): UNRESOLVED(158)    | infeasible=     43, below_target=    470, total=    513, max_depth=24
+  Sign (-++): UNRESOLVED(158)    | infeasible=     43, below_target=    470, total=    513, max_depth=24
+  Sign (-+-): UNRESOLVED(164)    | infeasible=     39, below_target=    474, total=    513, max_depth=24
+  Sign (--+): UNRESOLVED(164)    | infeasible=     39, below_target=    474, total=    513, max_depth=24
+  Sign (---): UNRESOLVED(163)    | infeasible=     39, below_target=    474, total=    513, max_depth=24
+--- NOT_CERTIFIED (Psi_9^+, tails FAIL, unresolved=1282): D_5 < 9 (9.00000000) ---
+    Grand total boxes = 4104 (infeasible=340, below=3764, unresolved=1282), max_depth=24, wall=0.518s
+  [PASS] Negative Tamper 9/1 REFUSED (tails FAIL + unresolved boxes)
+
+=== Psi_9^+ EXACT RATIONAL CHECK (TAMPER-10.00): D_5 < 10 (10.00000000) ===
+  Exterior tails: PASS | max(9381/1024, 63547/6912, 4225/576) = 63547/6912 (9.19372106) < 10
+  Sign (+++): UNRESOLVED(214)    | infeasible=     11, below_target=    447, total=    458, max_depth=24
+  Sign (++-): UNRESOLVED(214)    | infeasible=     11, below_target=    447, total=    458, max_depth=24
+  Sign (+-+): UNRESOLVED(192)    | infeasible=     33, below_target=    447, total=    480, max_depth=24
+  Sign (+--): UNRESOLVED(214)    | infeasible=     11, below_target=    447, total=    458, max_depth=24
+  Sign (-++): UNRESOLVED(192)    | infeasible=     32, below_target=    448, total=    480, max_depth=24
+  Sign (-+-): UNRESOLVED(214)    | infeasible=     10, below_target=    448, total=    458, max_depth=24
+  Sign (--+): UNRESOLVED(214)    | infeasible=     10, below_target=    448, total=    458, max_depth=24
+  Sign (---): UNRESOLVED(214)    | infeasible=     10, below_target=    448, total=    458, max_depth=24
+--- NOT_CERTIFIED (Psi_9^+, unresolved=1668): D_5 < 10 (10.00000000) ---
+    Grand total boxes = 3708 (infeasible=128, below=3580, unresolved=1668), max_depth=24, wall=0.584s
+  [PASS] Negative Tamper 10/1 REFUSED (below 5D champion 328125/32768)
+
+=== Psi_9^+ EXACT RATIONAL CHECK (TAMPER-10.40): D_5 < 52/5 (10.40000000) ===
+  Exterior tails: PASS | max(9381/1024, 63547/6912, 4225/576) = 63547/6912 (9.19372106) < 52/5
+  Sign (+++): UNRESOLVED(173)    | infeasible=    123, below_target=    450, total=    573, max_depth=28
+  Sign (++-): UNRESOLVED(223)    | infeasible=     94, below_target=    479, total=    573, max_depth=28
+  Sign (+-+): UNRESOLVED(154)    | infeasible=    126, below_target=    447, total=    573, max_depth=28
+  Sign (+--): UNRESOLVED(195)    | infeasible=     86, below_target=    487, total=    573, max_depth=28
+  Sign (-++): UNRESOLVED(147)    | infeasible=    122, below_target=    451, total=    573, max_depth=28
+  Sign (-+-): UNRESOLVED(193)    | infeasible=     82, below_target=    491, total=    573, max_depth=28
+  Sign (--+): UNRESOLVED(161)    | infeasible=    106, below_target=    467, total=    573, max_depth=28
+  Sign (---): UNRESOLVED(188)    | infeasible=     81, below_target=    492, total=    573, max_depth=28
+--- NOT_CERTIFIED (Psi_9^+, unresolved=1434): D_5 < 52/5 (10.40000000) ---
+    Grand total boxes = 4584 (infeasible=820, below=3764, unresolved=1434), max_depth=28, wall=0.582s
+  [PASS] Negative Tamper 52/5 = 10.40 REFUSED (below Psi_9^+ ceiling)
+
+=== Psi_9 EXACT RATIONAL CHECK (TAMPER-PSI9-10.50): D_5 < 21/2 (10.50000000) ===
+  Exterior tails: PASS | max(9381/1024, 63547/6912, 4225/576) = 63547/6912 (9.19372106) < 21/2
+  Sign (+++): UNRESOLVED(190)    | infeasible=    122, below_target=    437, total=    559, max_depth=28
+  Sign (++-): UNRESOLVED(287)    | infeasible=     75, below_target=    484, total=    559, max_depth=28
+  Sign (+-+): UNRESOLVED(127)    | infeasible=    124, below_target=    435, total=    559, max_depth=28
+  Sign (+--): UNRESOLVED(284)    | infeasible=     75, below_target=    484, total=    559, max_depth=28
+  Sign (-++): UNRESOLVED(128)    | infeasible=    125, below_target=    434, total=    559, max_depth=28
+  Sign (-+-): UNRESOLVED(281)    | infeasible=     73, below_target=    486, total=    559, max_depth=28
+  Sign (--+): UNRESOLVED(162)    | infeasible=    107, below_target=    452, total=    559, max_depth=28
+  Sign (---): UNRESOLVED(224)    | infeasible=     74, below_target=    485, total=    559, max_depth=28
+--- NOT_CERTIFIED (Psi_9, unresolved=1683): D_5 < 21/2 (10.50000000) ---
+    Grand total boxes = 4472 (infeasible=775, below=3697, unresolved=1683), max_depth=28, wall=0.658s
+  [PASS] Negative Tamper plain Psi_9 at 21/2 = 10.50 REFUSED (confirms M_3 is essential)
+=== ALL SELF-TESTS & TAMPER CHECKS PASSED (9/9) ===
+
+=== PART B: RIGOROUS PURE-FRACTION Psi_9^+ CERTIFICATIONS ===
+
+=== Psi_9^+ EXACT RATIONAL CHECK (CERTIFY): D_5 < 53/5 (10.60000000) ===
+  Exterior tails: PASS | max(9381/1024, 63547/6912, 4225/576) = 63547/6912 (9.19372106) < 53/5
+  Sign (+++): PASS               | infeasible=    935, below_target=   1899, total=   2834, max_depth=53
+  Sign (++-): PASS               | infeasible=  21922, below_target=  33895, total=  55817, max_depth=63
+  Sign (+-+): PASS               | infeasible=    711, below_target=   1528, total=   2239, max_depth=53
+  Sign (+--): PASS               | infeasible=  22331, below_target=  34845, total=  57176, max_depth=63
+  Sign (-++): PASS               | infeasible=    720, below_target=   1625, total=   2345, max_depth=53
+  Sign (-+-): PASS               | infeasible=  24199, below_target=  37337, total=  61536, max_depth=63
+  Sign (--+): PASS               | infeasible=    961, below_target=   2032, total=   2993, max_depth=53
+  Sign (---): PASS               | infeasible=  24434, below_target=  37638, total=  62072, max_depth=63
+*** CERTIFIED (0 floats, 0 unresolved, Psi_9^+): D_5 < 53/5 (10.60000000) ***
+    Grand total boxes = 247012 (infeasible=96213, below=150799, unresolved=0), max_depth=63, wall=21.251s
+
+=== Psi_9^+ EXACT RATIONAL CHECK (CERTIFY): D_5 < 21/2 (10.50000000) ===
+  Exterior tails: PASS | max(9381/1024, 63547/6912, 4225/576) = 63547/6912 (9.19372106) < 21/2
+  Sign (+++): PASS               | infeasible=   1610, below_target=   3108, total=   4718, max_depth=59
+  Sign (++-): PASS               | infeasible=  70052, below_target= 108122, total= 178174, max_depth=79
+  Sign (+-+): PASS               | infeasible=   1271, below_target=   2564, total=   3835, max_depth=59
+  Sign (+--): PASS               | infeasible=  71287, below_target= 110280, total= 181567, max_depth=79
+  Sign (-++): PASS               | infeasible=   1295, below_target=   2731, total=   4026, max_depth=59
+  Sign (-+-): PASS               | infeasible=  75499, below_target= 116456, total= 191955, max_depth=79
+  Sign (--+): PASS               | infeasible=   1666, below_target=   3330, total=   4996, max_depth=59
+  Sign (---): PASS               | infeasible=  76438, below_target= 117526, total= 193964, max_depth=79
+*** CERTIFIED (0 floats, 0 unresolved, Psi_9^+): D_5 < 21/2 (10.50000000) ***
+    Grand total boxes = 763235 (infeasible=299118, below=464117, unresolved=0), max_depth=79, wall=67.039s
+EXIT_CODE_SELFTEST_53_5_21_2=0
+=== PURE-PYTHON fractions.Fraction + math.isqrt Psi_9^+ PROVER ===
+  Script:   prove_d5_upper_psi9plus.py (sha256: 2effc132c878b2770b926bbeac1335716f3e0e3c988178c60357be876886b054)
+  Python:   3.9.6 (arm64, Darwin)
+  Config:   workers=16, SQRT_SHIFT=20, BOUND_SHIFT=20, timeout_sec=360
+  Args:     --workers 16 --timeout 360 209/20
+
+=== PART B: RIGOROUS PURE-FRACTION Psi_9^+ CERTIFICATIONS ===
+
+=== Psi_9^+ EXACT RATIONAL CHECK (CERTIFY): D_5 < 209/20 (10.45000000) ===
+  Exterior tails: PASS | max(9381/1024, 63547/6912, 4225/576) = 63547/6912 (9.19372106) < 209/20
+  Sign (+++): PASS               | infeasible=   2342, below_target=   4271, total=   6613, max_depth=70
+  Sign (++-): PASS               | infeasible= 227244, below_target= 377417, total= 604661, max_depth=106
+  Sign (+-+): PASS               | infeasible=   1901, below_target=   3607, total=   5508, max_depth=70
+  Sign (+--): PASS               | infeasible= 229775, below_target= 381361, total= 611136, max_depth=106
+  Sign (-++): PASS               | infeasible=   1973, below_target=   3841, total=   5814, max_depth=70
+  Sign (-+-): PASS               | infeasible= 240046, below_target= 395596, total= 635642, max_depth=106
+  Sign (--+): PASS               | infeasible=   2434, below_target=   4580, total=   7014, max_depth=70
+  Sign (---): PASS               | infeasible= 242216, below_target= 398147, total= 640363, max_depth=106
+*** CERTIFIED (0 floats, 0 unresolved, Psi_9^+): D_5 < 209/20 (10.45000000) ***
+    Grand total boxes = 2516751 (infeasible=947931, below=1568820, unresolved=0), max_depth=106, wall=265.902s
+EXIT_CODE_209_20=0
+
+=== CLI NEGATIVE EXIT-CODE CHECK (52/5 MUST RETURN EXIT CODE 1) ===
+=== PURE-PYTHON fractions.Fraction + math.isqrt Psi_9^+ PROVER ===
+  Script:   prove_d5_upper_psi9plus.py (sha256: 2effc132c878b2770b926bbeac1335716f3e0e3c988178c60357be876886b054)
+  Python:   3.9.6 (arm64, Darwin)
+  Config:   workers=16, SQRT_SHIFT=20, BOUND_SHIFT=20, timeout_sec=5
+  Args:     --workers 16 --timeout 5 52/5
+
+=== PART B: RIGOROUS PURE-FRACTION Psi_9^+ CERTIFICATIONS ===
+
+=== Psi_9^+ EXACT RATIONAL CHECK (CERTIFY): D_5 < 52/5 (10.40000000) ===
+  Exterior tails: PASS | max(9381/1024, 63547/6912, 4225/576) = 63547/6912 (9.19372106) < 52/5
+  Sign (+++): UNRESOLVED(146)    | infeasible=      0, below_target=    235, total=    235, max_depth=24
+  Sign (++-): UNRESOLVED(146)    | infeasible=      0, below_target=    235, total=    235, max_depth=24
+  Sign (+-+): UNRESOLVED(146)    | infeasible=      0, below_target=    235, total=    235, max_depth=24
+  Sign (+--): UNRESOLVED(65)     | infeasible=   9628, below_target=  25841, total=  35469, max_depth=80
+  Sign (-++): UNRESOLVED(21)     | infeasible=   2714, below_target=   6414, total=   9128, max_depth=79
+  Sign (-+-): UNRESOLVED(57)     | infeasible=  10535, below_target=  26374, total=  36909, max_depth=78
+  Sign (--+): UNRESOLVED(12)     | infeasible=   2059, below_target=   4717, total=   6776, max_depth=72
+  Sign (---): UNRESOLVED(126)    | infeasible=   2041, below_target=   4971, total=   7012, max_depth=63
+--- NOT_CERTIFIED (Psi_9^+, unresolved=719): D_5 < 52/5 (10.40000000) ---
+    Grand total boxes = 95999 (infeasible=26977, below=69022, unresolved=719), max_depth=80, wall=6.468s
+Stopping ladder at uncertified target 52/5.
+EXIT_CODE_52_5=1

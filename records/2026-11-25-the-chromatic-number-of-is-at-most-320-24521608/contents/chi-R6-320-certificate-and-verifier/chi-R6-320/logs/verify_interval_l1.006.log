@@ -1,0 +1,8 @@
+certificate: chi-r6-320/data/certificate.json
+  d = 6, k = 320, l = 503/500 ~ 1.006000
+  diam^2 = 0.992936848411;  window |s|^2 <= (1+l)^2 diam^2 = 3.995614
+  enumeration box |z_i| <= [5, 5, 5, 5, 5, 5]
+  PASS  all 60 same-color vectors in the window (of 12222 lattice vectors there) are separated from 2V by more than l * diam
+  smallest (certified dist / diam)^2 = 1.012453341462  ->  certified width >= 1.006207405
+VERIFIED: chi(R^6, [1, l]) <= 320 for l = 503/500   [209.0s, exact arithmetic]
+/usr/bin/python3 -I $V chi-r6-320/data/certificate.json 1006/1000  205.20s user 1.46s system 98% cpu 3:29.13 total

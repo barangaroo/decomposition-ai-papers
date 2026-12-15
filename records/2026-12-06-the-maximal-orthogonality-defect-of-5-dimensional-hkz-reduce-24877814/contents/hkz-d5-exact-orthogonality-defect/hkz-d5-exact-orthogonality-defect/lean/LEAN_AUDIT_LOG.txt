@@ -1,0 +1,79 @@
+========================================================================
+HKZ D5 Lean 4 Formalization — Fresh Build & Axiom Audit Log
+Date (UTC): 2026-12-03T18:18:23Z
+Toolchain: leanprover/lean4:v4.34.1
+Lean version: Lean (version 4.34.1, arm64-apple-darwin24.6.0, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+Lake version: Lake version 5.0.0-src+5045d00 (Lean version 4.34.1)
+Mathlib packages symlink: <local Mathlib checkout>/.lake/packages
+========================================================================
+
+=== STEP 1: Fresh lake build (from clean .lake/build, cached Mathlib) ===
+✔ [2667/2671] Built HKZ5.KernelCheck (1.3s)
+✔ [2668/2671] Built HKZ5.RealBridge (3.2s)
+✔ [2669/2671] Built HKZ5.Main (2.1s)
+✔ [2670/2671] Built HKZ5 (1.7s)
+Build completed successfully (2671 jobs).
+real 9.17
+user 11.15
+sys 4.60
+lake build exit code: 0
+
+=== STEP 2: Programmatic Environment & Axiom Audit (scripts/AuditAxioms.lean) ===
+=== HKZ5 Axiom & Trust-Base Audit (Lean 4.34.1) ===
+Loaded modules: [HKZ5]
+
+--- 1. Zero-Axiom Kernel Decide Certificates & Tamper Rejections ---
+  HKZ5.champion_checkHKZ_kernel -> axioms: []
+  HKZ5.tamper_r5_minus_1e12_rejected -> axioms: []
+  HKZ5.tamper_mu54_minus_1e12_rejected -> axioms: []
+  HKZ5.tamper_mu43_half_rejected -> axioms: []
+  HKZ5.tamper_size_reduced_rejected -> axioms: []
+
+--- 2. Headline Theorems (Standard Axioms Only) ---
+  HKZ5.checkHKZ_sound -> axioms: [Quot.sound, propext]
+  HKZ5.champion_static_box_bound -> axioms: [Classical.choice, Quot.sound, propext]
+  HKZ5.champion_projected_svp_int -> axioms: [Quot.sound, propext]
+  HKZ5.witnessBasis_linearIndependent -> axioms: [Classical.choice, Quot.sound, propext]
+  HKZ5.witnessBasis_gramSchmidt -> axioms: [Classical.choice, Quot.sound, propext]
+  HKZ5.witnessBasis_projOrtho_ofLp -> axioms: [Classical.choice, Quot.sound, propext]
+  HKZ5.witnessBasis_isHKZReduced -> axioms: [Classical.choice, Quot.sound, propext]
+  HKZ5.witnessBasis_projectedSVP_tail -> axioms: [Classical.choice, Quot.sound, propext]
+  HKZ5.det_gramMatrix_eq_prod_gramSchmidt -> axioms: [Classical.choice, Quot.sound, propext]
+  HKZ5.covolume_sq_eq_prod_gramSchmidt -> axioms: [Classical.choice, Quot.sound, propext]
+  HKZ5.champion_norm_sq_0 -> axioms: [Classical.choice, Quot.sound, propext]
+  HKZ5.champion_norm_sq_1 -> axioms: [Classical.choice, Quot.sound, propext]
+  HKZ5.champion_norm_sq_2 -> axioms: [Classical.choice, Quot.sound, propext]
+  HKZ5.champion_norm_sq_3 -> axioms: [Classical.choice, Quot.sound, propext]
+  HKZ5.champion_norm_sq_4 -> axioms: [Classical.choice, Quot.sound, propext]
+  HKZ5.champion_prod_norm_sq -> axioms: [Classical.choice, Quot.sound, propext]
+  HKZ5.champion_prod_gso_norm_sq -> axioms: [Classical.choice, Quot.sound, propext]
+  HKZ5.champion_det_gram -> axioms: [Classical.choice, Quot.sound, propext]
+  HKZ5.champion_det_basis_sq -> axioms: [Classical.choice, Quot.sound, propext]
+  HKZ5.champion_covolume_sq -> axioms: [Classical.choice, Quot.sound, propext]
+  HKZ5.champion_isHKZReduced -> axioms: [Classical.choice, Quot.sound, propext]
+  HKZ5.champion_linearIndependent -> axioms: [Classical.choice, Quot.sound, propext]
+  HKZ5.champion_sizeReduced -> axioms: [Classical.choice, Quot.sound, propext]
+  HKZ5.champion_projectedSVP -> axioms: [Classical.choice, Quot.sound, propext]
+  HKZ5.champion_projectedSVP_tail -> axioms: [Classical.choice, Quot.sound, propext]
+  HKZ5.champion_sqOrthogonalityDefect -> axioms: [Classical.choice, Quot.sound, propext]
+  HKZ5.champion_sqOrthogonalityDefect_via_gram -> axioms: [Classical.choice, Quot.sound, propext]
+  HKZ5.champion_sqOrthogonalityDefect_via_covolume -> axioms: [Classical.choice, Quot.sound, propext]
+  HKZ5.champion_beats_D5_star -> axioms: [Classical.choice, Quot.sound, propext]
+  HKZ5.champion_beats_gamma5_pow5 -> axioms: [Classical.choice, Quot.sound, propext]
+  HKZ5.exists_hkz_reduced_fin5_defect_eq -> axioms: [Classical.choice, Quot.sound, propext]
+  HKZ5.exists_hkz_basis_5d_literal -> axioms: [Classical.choice, Quot.sound, propext]
+
+--- 3. Exhaustive Namespace Scan (`HKZ5.*`) ---
+  Scanned 369 constants in namespace `HKZ5.*` (38032 transitive constants).
+  Union of all axioms across `HKZ5.*`: [Classical.choice, Quot.sound, propext]
+  Non-standard axioms: []
+  Forbidden transitive constants (sorryAx/ofReduceBool/trustCompiler/native_decide): []
+
+AUDIT RESULT: PASS (0 sorryAx, 0 native_decide, 0 ofReduceBool, 0 trustCompiler, standard axioms only)
+real 20.74
+user 18.87
+sys 1.78
+AuditAxioms exit code: 0
+
+=== STEP 3: Source-Level Static Check (sorry / native_decide / custom axioms) ===
+STATIC CHECK: PASS (0 matches for sorry / native_decide / axiom in HKZ5.lean and HKZ5/)

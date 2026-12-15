@@ -1,0 +1,60 @@
+Running H-RecTopo-1 on device=mps (PYTORCH_ENABLE_MPS_FALLBACK=0)
+
+=== EXP 1A: ZERO-TRAINING EXACT OPERAD COMPILATION ===
+  Parity_n (N=8..1024 incl. primes 17,31,61): exact=True, min_acc=1.0
+  Majority_n (N=8..1024 even/odd/prime): exact=True, min_acc=1.0
+  Threshold_k (N=8..256): exact=True, min_acc=1.0
+  InnerProduct_n zip-paired (N=8..1024): exact=True, min_acc=1.0
+  Dyck-1 (L=16..1024): {'id_acc': 1.0, 'ood_L32_acc': 1.0, 'ood_L64_acc': 1.0, 'ood_L128_acc': 1.0, 'ood_L256_acc': 1.0, 'ood_L1024_acc': 1.0}
+  Cumulative seq_parity Blelloch (L=16..1024): 100.0% exact tok & seq at all lengths!
+  Phase 1 group_s4: {'train_acc': 1.0, 'val_acc': 1.0, 'test_unseen_acc': 1.0} (vs Phase 1's 1.2-5.4%!)
+  N-fold S_4 word problem (N=2..1024 incl. primes 17,31): 100.0% exact!
+  Z_31, Z_67, Z_251 mod_add: 100.0% exact unseen (45 B genome independent of p!)
+  [P2-ACCT PASS] operad_parity_z2          : raw= 360b coded= 272b shared_dec=16384b total=17432b fwd_err=0.0
+  [P2-ACCT PASS] operad_majority           : raw= 232b coded= 224b shared_dec=16384b total=17424b fwd_err=0.0
+  [P2-ACCT PASS] operad_ip_zip             : raw= 360b coded= 280b shared_dec=16384b total=17496b fwd_err=0.0
+  [P2-ACCT PASS] operad_dyck1              : raw= 664b coded= 360b shared_dec=16384b total=17520b fwd_err=0.0
+  [P2-ACCT PASS] operad_seq_parity_blelloch: raw= 360b coded= 280b shared_dec=16384b total=17520b fwd_err=0.0
+  [P2-ACCT PASS] operad_s4_4relu           : raw= 176b coded= 176b shared_dec=16384b total=17392b fwd_err=0.0
+  [P2-ACCT PASS] operad_z251               : raw= 360b coded= 280b shared_dec=16384b total=17488b fwd_err=0.0
+
+=== EXP 1B: EXACT OBSTRUCTIONS & LYAPUNOV PRECISION CLIFF (THM RT-1B) ===
+  Concatenated IP_n w/ contiguous XOR tree (obstruction): min_acc=0.496826, per_dim={k: v['acc'] for k,v in ...} -> {'n8': 0.53125, 'n16': 0.505859, 'n32': 0.508057, 'n64': 0.496826}
+  Hard Dyck-2 w/ 2-counter Dyck-1 operad (obstruction): {'id_acc': 0.86914, 'ood_L32_acc': 0.85156, 'ood_L64_acc': 0.82227, 'ood_L128_acc': 0.82422}
+  Sanov SL_2(Z) W(F_2) L=  8 (depth= 4, peak_bits=  4.3): int=1.0000 | fp64=1.0000 | fp32=1.0000
+  Sanov SL_2(Z) W(F_2) L= 12 (depth= 6, peak_bits=  6.0): int=1.0000 | fp64=1.0000 | fp32=1.0000
+  Sanov SL_2(Z) W(F_2) L= 16 (depth= 8, peak_bits=  7.8): int=1.0000 | fp64=1.0000 | fp32=1.0000
+  Sanov SL_2(Z) W(F_2) L= 20 (depth=10, peak_bits=  9.7): int=1.0000 | fp64=1.0000 | fp32=1.0000
+  Sanov SL_2(Z) W(F_2) L= 24 (depth=12, peak_bits= 11.6): int=1.0000 | fp64=1.0000 | fp32=1.0000
+  Sanov SL_2(Z) W(F_2) L= 32 (depth=16, peak_bits= 15.1): int=1.0000 | fp64=1.0000 | fp32=0.6200
+  Sanov SL_2(Z) W(F_2) L= 40 (depth=20, peak_bits= 19.1): int=1.0000 | fp64=1.0000 | fp32=0.9300
+  Sanov SL_2(Z) W(F_2) L= 48 (depth=24, peak_bits= 23.1): int=1.0000 | fp64=1.0000 | fp32=0.6050
+  Sanov SL_2(Z) W(F_2) L= 64 (depth=32, peak_bits= 30.5): int=1.0000 | fp64=0.6050 | fp32=0.5000
+  Sanov SL_2(Z) W(F_2) L= 80 (depth=40, peak_bits= 37.5): int=1.0000 | fp64=1.0000 | fp32=0.5000
+  Sanov SL_2(Z) W(F_2) L= 96 (depth=48, peak_bits= 44.8): int=1.0000 | fp64=0.5950 | fp32=0.5000
+  Sanov SL_2(Z) W(F_2) L=128 (depth=64, peak_bits= 59.9): int=1.0000 | fp64=0.5000 | fp32=0.5000
+  Measured Lyapunov rate = 0.9463 bits/open (JSR upper bound log2(1+sqrt(2)) = 1.2716) -> predicted cliffs L_fp32 ~ 50.7, L_fp64 ~ 112.0!
+
+=== EXP 1C: 1D CELLULAR AUTOMATA & FRACTAL SPECTRAL DIMENSION (THM RT-1C) ===
+  Rule 60 (8-bit CA -> ReLU 1D-CNN) cumulative seq_parity (L=8..128): 100.0% exact!
+  Rule 184+232 (16-bit CA -> ReLU 1D-CNN) Majority_n (N=8..65 even/odd): exact=True!
+  [P2-ACCT PASS] eca_rule60_relu1d       : raw=96b coded=96b total=17376b
+  [P2-ACCT PASS] eca_rule184_232_relu1d  : raw=96b coded=96b total=17448b
+  Rule 60 / Pascal mod 2 EXACT fractal spectral law verified across N=16..1024 (max_rel_err=1.40e-15)!
+    Exponents: alpha_srank=0.19648, alpha_vN=0.55005, alpha_RV=0.85049
+  Rule60_Pascal     : N=512 sgn_srank=   5.72 (slope=0.109), sgn_erank_RV= 204.22 (slope=0.831)
+  Rule90_Sierpinski : N=512 sgn_srank=   5.04 (slope=0.239), sgn_erank_RV= 134.79 (slope=0.839)
+  Rule30_Chaotic    : N=512 sgn_srank=   7.50 (slope=0.071), sgn_erank_RV= 376.01 (slope=0.978)
+  Rule110_Universal : N=512 sgn_srank=   5.08 (slope=0.065), sgn_erank_RV= 268.48 (slope=0.922)
+  Rule184_Traffic   : N=512 sgn_srank= 511.00 (slope=1.010), sgn_erank_RV= 511.00 (slope=1.010)
+
+=== EXP 1D: TRAINED OPERAD + STASHEFF ASSOCIATIVITY REGULARIZATION (5 SEEDS, MPS) ===
+  Parity operad [no_assoc_reg      ] (178 params): defect=0.00681 | L16=0.4854 L64=0.4906 L256=0.4976 L1024=0.5205
+  Parity operad [stasheff_assoc_reg] (178 params): defect=0.00000 | L16=0.4951 L64=0.4969 L256=0.4992 L1024=0.5068
+  Phase 1 group_s4 [mlp_unstructured_p1_like    ] (8856 params): train=1.0000 val=0.0000 UNSEEN_TEST=0.0000 +/- 0.0000
+  Phase 1 group_s4 [bilinear_operad_k3_no_ortho ] ( 217 params): train=1.0000 val=0.9326 UNSEEN_TEST=0.9494 +/- 0.1131
+  Phase 1 group_s4 [bilinear_operad_k3_ortho    ] ( 217 params): train=0.9975 val=0.9651 UNSEEN_TEST=0.9678 +/- 0.0720
+  Phase 1 group_s4 [bilinear_operad_k4_ortho    ] ( 385 params): train=1.0000 val=0.9930 UNSEEN_TEST=0.9839 +/- 0.0131
+  [P2-ACCT PASS] trained_s4_bilinear_operad_k4_int8: unseen_acc=0.9770 | raw=3216b coded=3216b total=20992b
+
+Saved <archive-copy>/phase2/stream4_recursive_topo/exp1_operad_ca_results.json in 39.563 s.

@@ -1,0 +1,15 @@
+certificate: data/certificate.json
+  PASS  L is 7 x 7
+  PASS  L is upper triangular with positive diagonal
+  PASS  [Z^7 : S Z^7] = |det S| = 832
+  PASS  L is a basis (Gram matrix positive definite)
+  PASS  phi(z) = (rows.z mod 2x2x2x2x2x26) kills S Z^7 and is onto a group of order 832, so ker phi = S Z^7 (informational: the proof uses S directly)
+  PASS  40320 distinct vertices, 254 facet vectors
+  PASS  every listed point is a simple vertex of the facet polytope P
+  PASS  edge walks from all vertices stay in the list (P bounded, vertex list complete)
+  PASS  P = Voronoi cell V (checked against all 352 lattice vectors with |v|^2 <= 4 R^2)
+  PASS  vertex list is centrally symmetric
+  PASS  diam(V)^2 = 4 R^2 = 12521072963289573722179136732110549950813740609/12535995870791505750149059508443360063203393600 ~ 0.998809595372 < 1
+  PASS  all 112 same-color vectors with |s|^2 <= 4 are > 1 away (smallest certified dist^2 = 20369462770079663954140893591072536940226767230163997974294745610936687929767257546082797559588172685095291220458553639378390596647090099155211534350355625/20339454815842342174309431442072508487989992542194543647026042884437841258410225293746580218674255291652528969671689612116044052924560293481807270755563856 ~ 1.001475356862)
+VERIFIED: chi(R^7) <= 832   [196.1s, exact rational arithmetic only]
+/usr/bin/python3 -I -u verify/verify.py  192.89s user 1.32s system 98% cpu 3:16.25 total

@@ -1,0 +1,67 @@
+warning: belyi: repository '<local> has local changes
+warning: formal-schemes: repository '<local> has local changes
+warning: elliptic-curves: repository '<local> has local changes
+warning: tempered-fundamental-groups: repository '<local> has local changes
+warning: oka: repository '<local> has local changes
+warning: orbicurve-cores: repository '<local> has local changes
+warning: pi1: repository '<local> has local changes
+warning: heights: repository '<local> has local changes
+warning: genl: repository '<local> has local changes
+warning: tate-curves-theta: repository '<local> has local changes
+warning: iut: repository '<local> has local changes
+OAI.TriangularBilliards.bounded_invariant_spatial_constancy : ∀ (Q : OAI.TriangularBilliards.Triangle)
+  {f : OAI.TriangularBilliards.DoublePhase → ℂ},
+  MeasureTheory.StronglyMeasurable f →
+    ∀ (hf : MeasureTheory.MemLp f 2 (OAI.TriangularBilliards.doubleMeasure Q)) {H : ℝ},
+      (∀ (z : OAI.TriangularBilliards.DoublePhase), ‖f z‖ ≤ H) →
+        (OAI.TriangularBilliards.geodesicHilbertFlow Q).HasGenerator (MeasureTheory.MemLp.toLp f hf) 0 →
+          ∀ᵐ (c : Circle × ZMod 2) ∂OAI.TriangularBilliards.angularMeasure.prod OAI.TriangularBilliards.parityMeasure,
+            (fun x => f ((x, c.1), c.2)) =ᵐ[(MeasureTheory.volume Q.table)⁻¹ • MeasureTheory.volume.restrict Q.table]
+              fun x =>
+              ∫ (x : ℂ), f ((x, c.1), c.2) ∂(MeasureTheory.volume Q.table)⁻¹ • MeasureTheory.volume.restrict Q.table
+OAI.TriangularBilliards.bounded_invariant_rigidity : ∀ (Q : OAI.TriangularBilliards.Triangle) {H : ℝ},
+  0 ≤ H →
+    ∀ {f : ↥(OAI.TriangularBilliards.DoubleL2 Q)},
+      (∀ᵐ (z : OAI.TriangularBilliards.DoublePhase) ∂OAI.TriangularBilliards.doubleMeasure Q, ‖↑↑f z‖ ≤ H) →
+        (∀ (t : ℝ), ((OAI.TriangularBilliards.geodesicHilbertFlow Q).act t) f = f) →
+          ∀ (j : ℤ),
+            OAI.TriangularBilliards.Analysis.RotationalCR (OAI.TriangularBilliards.geodesicHilbertFlow Q)
+              (OAI.TriangularBilliards.transverseHilbertFlow Q) (OAI.TriangularBilliards.angularCircleAction Q)
+              (((OAI.TriangularBilliards.angularCircleAction Q).projection j) f) 0 0
+OAI.TriangularBilliards.bounded_billiard_invariant_constant : ∀ (Q : OAI.TriangularBilliards.Triangle),
+  Q.HasIrrationalAngle →
+    ∀ {f : OAI.TriangularBilliards.Phase → ℂ},
+      MeasureTheory.StronglyMeasurable f →
+        MeasureTheory.MemLp f 2 (OAI.TriangularBilliards.phaseMeasure Q) →
+          ∀ {H : ℝ},
+            (∀ (z : OAI.TriangularBilliards.Phase), ‖f z‖ ≤ H) →
+              (∀ (t : ℝ),
+                  (fun z => f (OAI.TriangularBilliards.billiardFlow Q t z)) =ᵐ[OAI.TriangularBilliards.phaseMeasure Q]
+                    f) →
+                ∃ c, f =ᵐ[OAI.TriangularBilliards.phaseMeasure Q] fun x => c
+OAI.TriangularBilliards.irrational_triangle_invariant_set : ∀ (Q : OAI.TriangularBilliards.Triangle),
+  Q.HasIrrationalAngle →
+    ∀ (A : Set OAI.TriangularBilliards.Phase),
+      MeasurableSet A →
+        (∀ (t : ℝ),
+            (OAI.TriangularBilliards.phaseMeasure Q) (symmDiff (OAI.TriangularBilliards.billiardFlow Q t ⁻¹' A) A) =
+              0) →
+          (OAI.TriangularBilliards.phaseMeasure Q) A = 0 ∨ (OAI.TriangularBilliards.phaseMeasure Q) A = 1
+OAI.TriangularBilliards.irrational_triangle_billiard : ∀ (Q : OAI.TriangularBilliards.Triangle),
+  Q.HasIrrationalAngle → OAI.TriangularBilliards.MainConclusion Q
+OAI.TriangularBilliards.irrational_triangle_nullMeasurable_set : ∀ (Q : OAI.TriangularBilliards.Triangle),
+  Q.HasIrrationalAngle →
+    ∀ (A : Set OAI.TriangularBilliards.Phase),
+      MeasureTheory.NullMeasurableSet A (OAI.TriangularBilliards.phaseMeasure Q) →
+        (∀ (t : ℝ),
+            (OAI.TriangularBilliards.phaseMeasure Q) (symmDiff (OAI.TriangularBilliards.billiardFlow Q t ⁻¹' A) A) =
+              0) →
+          (OAI.TriangularBilliards.phaseMeasure Q) A = 0 ∨ (OAI.TriangularBilliards.phaseMeasure Q) A = 1
+'OAI.TriangularBilliards.bounded_invariant_spatial_constancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.TriangularBilliards.bounded_invariant_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.TriangularBilliards.bounded_billiard_invariant_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.TriangularBilliards.irrational_triangle_invariant_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.TriangularBilliards.irrational_triangle_billiard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.TriangularBilliards.irrational_triangle_nullMeasurable_set' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

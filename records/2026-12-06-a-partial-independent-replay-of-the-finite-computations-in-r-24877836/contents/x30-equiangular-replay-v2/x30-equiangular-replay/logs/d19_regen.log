@@ -1,0 +1,132 @@
+=== 0. Regenerate certs/ with the float LP oracle (8 shards) ===
+# shard 5/8 [grouped rows]: 838/838 types excluded with exactly verified certificates in 34.4s; written to <package>/independent/d19/certs/stageA_5of8.jsonl.gz
+# shard 6/8 [grouped rows]: 838/838 types excluded with exactly verified certificates in 34.6s; written to <package>/independent/d19/certs/stageA_6of8.jsonl.gz
+# shard 7/8 [grouped rows]: 838/838 types excluded with exactly verified certificates in 35.7s; written to <package>/independent/d19/certs/stageA_7of8.jsonl.gz
+# shard 4/8 [grouped rows]: 838/838 types excluded with exactly verified certificates in 36.9s; written to <package>/independent/d19/certs/stageA_4of8.jsonl.gz
+# shard 3/8 [grouped rows]: 838/838 types excluded with exactly verified certificates in 37.1s; written to <package>/independent/d19/certs/stageA_3of8.jsonl.gz
+# shard 2/8 [grouped rows]: 838/838 types excluded with exactly verified certificates in 39.0s; written to <package>/independent/d19/certs/stageA_2of8.jsonl.gz
+# shard 0/8 [grouped rows]: 839/839 types excluded with exactly verified certificates in 39.9s; written to <package>/independent/d19/certs/stageA_0of8.jsonl.gz
+# shard 1/8 [grouped rows]: 838/838 types excluded with exactly verified certificates in 40.5s; written to <package>/independent/d19/certs/stageA_1of8.jsonl.gz
+=== 1. Lower bound witness (Asche 72 lines) ===
+upstream inputs: <upstream>/dimension-19/reproduction/EL19_Certificates.zip
+  zip SHA-256 ca70a54357a533dba21e47b0d71a3cad2218b7a94ea86eea9bba4e61ca002e25 (equals the audited archive); 1 member(s) match their audited SHA-256
+vectors: 72 ambient length: 24
+squared norms: {80} off-diagonal values: [-16, 16]
+cosine = 1/5
+exact rank over Q of vectors: 19  of Gram: 19
+exact LDL^T PSD check: True
+LOWER BOUND WITNESS PASS
+=== 2. Root-type coverage (Table 6) ===
+Part 1 (from scratch): rank | all | allowed
+11 128 124 
+12 193 185 
+13 276 263 
+14 403 380 
+15 570 533 
+16 815 754 
+17 1137 1042 
+18 1599 1449 
+19 2207 1979 
+totals: all 7328 allowed 6709
+ENUMERATION PASS
+upstream inputs: <upstream>/dimension-19/reproduction/EL19_Certificates.zip
+  zip SHA-256 ca70a54357a533dba21e47b0d71a3cad2218b7a94ea86eea9bba4e61ca002e25 (equals the audited archive); 2 member(s) match their audited SHA-256
+Part 2 (against the authors' type lists)
+certificate lines: mixed file 6571 (distinct types 6565), complementary file 140 (distinct 140)
+types with >1 certificate in mixed file: ['A1^2+A3^4+D4^1'] [7]
+rank | mixed-cert types
+11 118 
+12 172 
+13 254 
+14 366 
+15 519 
+16 735 
+17 1025 
+18 1422 
+19 1954 
+homogeneous allowed types: 44 ; complementary file == homogeneous minus 4 exceptional: False (informational)
+6709 = 6565 + 140 + 4 disjoint & complete: True
+COVERAGE PASS
+=== 3. Arithmetic audit (Tables 7, 8, A2^7) ===
+PASS q^2 <= 76/3 from 73 <= 19(1+72/q^2)
+PASS odd q>=3 with q^2<=76/3 are {3,5}
+PASS tr F = 365, tr F^2 = 7081
+PASS ||F-19I||^2 = 70
+PASS rank >= 365^2/7081 = 1825/97 > 18
+PASS B(d) values: B(18)=59,B(17)=48,B(16)=40,B(15)=36,B(14)=28,B(19)=76
+PASS Lemma 3.4: 73-B(18)=14, 73-B(17)=25
+PASS ||F-(365/19)I||^2 = 70-16/19
+PASS r(80-8r) > 70 for 1<=r<=9
+PASS r=10: r(80-8r)=0 (needs refinement)
+PASS r=10: min over real T of (T-170)^2/10+(194-T)^2/9 = 576/19 and 40+576/19 > 70
+PASS D_d (d>=11): spin w=d/2>5 and (19d-146)^2/d > 70
+PASS (restated) T_j <= 73*2 = 146 for vector weights
+PASS r=13: (21) impossible
+PASS r=12: (21) forces t>=68, and t=68 forces d=5,o=0
+PASS r=12, t=68,d=5: 28+(214-204)^2/12+(232-214)^2/7 > 70
+PASS 19 triples: >=108 intersecting pairs; tr T=38, tr T^2<=202, 38^2 > 7*202
+PASS 18 triples: >=96 pairs; tr T^2<=186; 36^2 <= 7*186 and 36^2 > 7*184 (even => =186); 36^2 > 6*186
+PASS P=T-5I: tr P = 1, tr P^2 = 1, tr(PT) = 6 (from tr T=36, tr T^2=186, dim 7)
+PASS (restated) k>=2 eigenvalues, sum sq 1: |prod| <= k^{-k/2} < 1
+PASS r=11: (21) forces t>=59 (>=15 distinct triples)
+PASS (restated) r=11: dim U <= 10 from 2dimU-12<=8
+PASS a<=4: (19a - 8C(a,2))^2/a > 70
+PASS combined bounds a=5..11 = 14,17,13,13,8,5,0
+PASS packing numbers P(b) used are >= true packing numbers for b=0..6
+PASS matching-size vectors with sum>=13, entries<=3 are the four listed
+PASS Table 7 recomputed, every entry EQUAL to the paper (min over allowed sign-word sets); mismatches: {}
+PASS Table 7 quintet row equals -8*C(m,2) (counted, not assumed)
+PASS Table 7: multiplicity caps 2,4,5 for sizes 2,3,5 (no valid set of size cap+1)
+   Table 8 (11, 1) ours: 454/5  paper: 454/5
+   Table 8 (11, 2) ours: 280  paper: 280
+   Table 8 (12, 1) ours: 2578/35  paper: 2578/35
+   Table 8 (12, 2) ours: 2014/21  paper: 2014/21
+   Table 8 (12, 3) ours: None  paper: None
+   Table 8 (13, 1) ours: 2002/15  paper: 2002/15
+   Table 8 (13, 2) ours: 287/4  paper: 287/4
+   Table 8 (13, 3) ours: 1648/9  paper: 1648/9
+   Table 8 (13, 4) ours: 239/3  paper: 239/3
+PASS Table 8 reproduced exactly
+PASS Table 8: all finite minima > 70
+PASS A2^7: energy forces J>=190
+PASS A2^7: J<=136+9p => p>=6
+PASS A2^7 p=6: tr S = 335/3, tr S^2 <= 147559/63, (trS)^2-5trS^2 >= 47780/63 > 0
+PASS A2^7 p=7: stated polynomial equals our expansion on the domain and is <0 (max -2372/7)
+ARITHMETIC AUDIT PASS
+=== 4. Stage B/C algebraic audit (pure A1^11, glue codes, two poset widths) ===
+PASS Pure A1^11 (3, 3, 3, 3, 3) matching records == 2 (got 2)
+PASS Pure A1^11 (3, 3, 3, 3, 3) signed matrices == 128 (got 128), min rank_F3 >= 9 (got 9)
+PASS Pure A1^11 (3, 3, 3, 3, 2) matching records == 24 (got 24)
+PASS Pure A1^11 (3, 3, 3, 3, 2) signed matrices == 768 (got 768), min rank_F3 >= 9 (got 9)
+PASS Pure A1^11 (3, 3, 3, 3, 1) matching records == 24 (got 24)
+PASS Pure A1^11 (3, 3, 3, 3, 1) signed matrices == 384 (got 384), min rank_F3 >= 9 (got 9)
+PASS Pure A1^11 (3, 3, 3, 2, 2) matching records == 288 (got 288)
+PASS Pure A1^11 (3, 3, 3, 2, 2) signed matrices == 13248 (got 13248), min rank_F3 >= 9 (got 9)
+PASS A3^8 glue code: |C|=256, all min norms even, nonzero min >= 4
+PASS A2^12 ternary Golay code: |C|=729, weights {0,6,9,12}, even min norms >= 4
+PASS Analytic A2^12: max antichain in [2]x[3]x[3] == 5 and [2]x[3] == 2
+STAGE B/C ALGEBRAIC AUDIT PASS
+=== 5. Stage A: exact solver-free verification of certs/ (6,705 types) ===
+certificate directory: <package>/independent/d19/certs
+certificate files: 8; records read: 6705; row variant: grouped
+Enumerated: 6705, Certified and verified: 6705, Missing: 0, Extra: 0, Failed: 0, File errors: 0
+  single exact Farkas certificate (c != 1):        4764
+  zero columns after filter (5), no variable left:  492
+  c = 1, certified branch by branch:                1449  (15797 branches: 15797 Farkas, 0 zero-column)
+verification time: 21.5s with 8 worker process(es)
+STAGE A CERTIFICATES PASS (6705/6705 types, exact arithmetic, no solver)
+
+=== Summary ===
+PASS     0. Regenerate certs/ with the float LP oracle (8 shards)  [exit 0, 40.8s]
+PASS     1. Lower bound witness (Asche 72 lines)  [exit 0, 0.1s]
+PASS     2. Root-type coverage (Table 6)  [exit 0, 0.1s]
+PASS     3. Arithmetic audit (Tables 7, 8, A2^7)  [exit 0, 2.4s]
+PASS     4. Stage B/C algebraic audit (pure A1^11, glue codes, two poset widths)  [exit 0, 0.3s]
+PASS     5. Stage A: exact solver-free verification of certs/ (6,705 types)  [exit 0, 21.5s]
+total wall time: 65.2s
+
+ALL D=19 INDEPENDENT CHECKS PASSED
+real 65.23
+user 471.52
+sys 1.60
+EXIT=0

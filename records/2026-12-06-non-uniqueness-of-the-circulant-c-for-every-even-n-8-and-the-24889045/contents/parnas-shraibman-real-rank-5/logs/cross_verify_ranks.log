@@ -1,0 +1,39 @@
+=== 1. VERIFYING rank{3,4,5}_all_certificates.json ===
+  [PASS] d=3: all 3 certificates & live exact optima verified! triples={(3, 3, 3): 2, (4, 4, 4): 1}
+  [PASS] d=4: all 16 certificates & live exact optima verified! triples={(4, 4, 4): 6, (5, 5, 5): 8, (6, 6, 6): 2}
+  [PASS] d=5: all 213 certificates & live exact optima verified! triples={(5, 5, 5): 18, (6, 6, 6): 94, (7, 7, 7): 87, (7, 8, 8): 5, (7, 9, 9): 1, (8, 8, 8): 8}
+
+=== 2. VERIFYING BASIS MINIMA (d=3:7, d=4:43, d=5:661) VIA PURE COMBINATORIAL SOLVERS ===
+  [PASS] d=3 (7 bases): exact triple_dist={'(2,2,3)': 1, '(3,3,3)': 6}
+  [PASS] d=4 (43 bases): exact triple_dist={'(3,3,4)': 12, '(3,4,4)': 2, '(4,4,4)': 29}
+  [PASS] d=5 (661 bases): exact triple_dist={'(3,3,5)': 10, '(3,4,5)': 10, '(4,4,5)': 299, '(4,5,5)': 32, '(5,5,5)': 310}
+
+=== 3. VERIFYING COMPLETE CLASSIFICATION OF ALL BASIC RANK-5 MATRICES WITH R_bin=9 OR R_bool=9 ===
+  [PASS] Verified canonical_form([M_10|1]) == canonical_form(unique R_bin=9 maximal: cleanroom id=199, cert id=198) + explicit witness!
+  [PASS] EXACTLY 4 basic rank-5 classes (any size) have R_bin=9 <=> R_bool=9 (all i=7):
+    shape=10x9, i=7, R_bool=9, R_bin=9, has_2sum=False
+    shape=10x10, i=7, R_bool=9, R_bin=9, has_2sum=False
+    shape=10x10, i=7, R_bool=9, R_bin=9, has_2sum=True
+    shape=10x11, i=7, R_bool=9, R_bin=9, has_2sum=True
+  [PASS] All 10 9x11 submatrices of [M_10|1] and all 54 9x9_no2sum classes verified R_bin <= 8!
+
+=== 4. VERIFYING ALL 689 8x8_no2sum -> EXACT 29 CLASSES WITH R_bin=8 (3 WITH i=8) ===
+  [PASS] Solved all 689 8x8_no2sum in 2.76s -> EXACT 29 classes with R_bin=8!
+  [PASS] Exact 1-to-1 bijection + all 29 certificates verified! R_bin=8 triples={(6, 7, 8): 2, (6, 8, 8): 6, (7, 7, 8): 5, (7, 8, 8): 13, (8, 8, 8): 3}
+
+=== 5. VERIFYING NEW INFINITE NON-TOURNAMENT FAMILY N_{2m+2} (m=3..10, n=8..22) ===
+  m= 3 (n= 8): R_real=5, i=R_bool=R_bin=8, ones=27 (< 32), min_deg=2 -> NON-TOURNAMENT [PASS]
+  m= 4 (n=10): R_real=6, i=R_bool=R_bin=10, ones=43 (< 50), min_deg=2 -> NON-TOURNAMENT [PASS]
+  m= 5 (n=12): R_real=7, i=R_bool=R_bin=12, ones=63 (< 72), min_deg=2 -> NON-TOURNAMENT [PASS]
+  m= 6 (n=14): R_real=8, i=R_bool=R_bin=14, ones=87 (< 98), min_deg=2 -> NON-TOURNAMENT [PASS]
+  m= 7 (n=16): R_real=9, i=R_bool=R_bin=16, ones=115 (< 128), min_deg=2 -> NON-TOURNAMENT [PASS]
+  m= 8 (n=18): R_real=10, i=R_bool=R_bin=18, ones=147 (< 162), min_deg=2 -> NON-TOURNAMENT [PASS]
+  m= 9 (n=20): R_real=11, i=R_bool=R_bin=20, ones=183 (< 200), min_deg=2 -> NON-TOURNAMENT [PASS]
+  m=10 (n=22): R_real=12, i=R_bool=R_bin=22, ones=223 (< 242), min_deg=2 -> NON-TOURNAMENT [PASS]
+
+=== 6. VERIFYING PROPOSITION 14 (J_d - I_d, O_{k,d}, d=1..15) & MASTER TABLE BOUNDS ===
+  [PASS] J_d - I_d (d=3..15): exact det=(-1)^(d-1)(d-1), exact R_real=d, live exact i=3!
+  [PASS] Leading d x d OR-matrices O_{k,d} (d=1..15): exact |det|=1, exact R_real=d, verified R_bool=ceil(log2(d+1))!
+  [PASS] Master Table Kupavskii-Tsarev bounds verified exact: {7: 29, 8: 44, 9: 67, 10: 100, 11: 149, 12: 220} and k_max(2)=2!
+
+ALL rank-solver CERTIFICATES & CLAIMS INDEPENDENTLY VERIFIED in 6.68s!

@@ -1,0 +1,29 @@
+# cd ../verify && python3 -B verify_covers.py  (fresh unzip, 2026-12-15T16:44Z, arm64)
+[PASS] Step 1: Symbolic verification of D_2, C_6, Gamma(2) cap Gamma_0(3), SL_2(R) metrics, and degree-12 factorization H^2 + 27(1-b)K^2
+[PASS] Step 2: Independent deg-12 Rouche certified R_arch(b) in 38.58s:
+       b in [0, 1]:  R_arch <= 0.69999348 (359 subintervals)
+       b in [-1, 1]: R_arch <= 0.71246916 (426 subintervals)
+       Scope guard: b=2 has 12 real roots; R_arch(-1000) = 0.918327 > 0.90 (confirms |y^3|<=|z^k| necessity)
+[PASS] Step 3A (Theorem A):
+       A1 Cover D p=3 (m=5): 3|B loss <= -0.020442 (w=29/100), 3|C loss <= 0.053876 (w=51/100) < 7/78 = 0.08974
+       A1: H_D <= 49.5869 (<50), H_X <= 68.5331 (<69) | A2: H_alpha <= 46.8824 (<47, z^k < 2^94)
+[PASS] Step 3B (Theorem B): j,k>=6 -> H <= 97.311 (D2=97.311, C6=97.173, <98); j,k>=7 -> H <= 94.939 (D2=34.638, C6=94.939, <95)
+[PASS] Step 3C (Theorem C, |y^3| <= |z^k|, b in [-1, 1] \ {0}):
+       k>= 8: H_pos <= 592.704 (int 593) | H_sgn <= 601.528 (int 602) | l2=0.4463, l3=0.1956
+       k>= 9: H_pos <= 246.614 (int 247) | H_sgn <= 250.394 (int 251) | l2=0.4041, l3=0.1519
+       k>=10: H_pos <= 169.331 (int 170) | H_sgn <= 171.939 (int 172) | l2=0.4085, l3=0.1643
+       k>=11: H_pos <= 138.327 (int 139) | H_sgn <= 140.457 (int 141) | l2=0.4087, l3=0.1652
+       k>=12: H_pos <= 121.990 (int 122) | H_sgn <= 123.868 (int 124) | l2=0.4089, l3=0.1661
+       k>=13: H_pos <= 111.870 (int 112) | H_sgn <= 113.592 (int 114) | l2=0.4094, l3=0.1678
+       k>=14: H_pos <= 105.006 (int 106) | H_sgn <= 106.622 (int 107) | l2=0.4098, l3=0.1694
+       k>=15: H_pos <= 100.059 (int 101) | H_sgn <= 101.599 (int 102) | l2=0.4103, l3=0.1709
+       k>=16: H_pos <=  96.314 (int  97) | H_sgn <=  97.796 (int  98) | l2=0.4107, l3=0.1724
+       k>=17: H_pos <=  93.405 (int  94) | H_sgn <=  94.842 (int  95) | l2=0.4110, l3=0.1738
+       k>=18: H_pos <=  91.051 (int  92) | H_sgn <=  92.452 (int  93) | l2=0.4110, l3=0.1738
+       k>=19: H_pos <=  89.139 (int  90) | H_sgn <=  90.511 (int  91) | l2=0.4110, l3=0.1738
+
+ALL INDEPENDENT COVER VERIFICATION CHECKS PASSED in 165.32s!
+[PASS] Cross-check against covers/certified_cutoffs.json PASSED!
+real 165.57
+user 163.21
+sys 0.61

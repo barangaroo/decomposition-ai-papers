@@ -1,0 +1,35 @@
+# /usr/bin/python3 -B -I verify.py (Python 3.9.6)
+=== Conjecture 9.1 (Slonim 2026) Exact Verification ===
+verified Theorem 1: exact A_3 (boundary fail, 3 irreps), A_6 (7 irreps, all nontrivial pos), A_10 (24 irreps, all nontrivial pos), and m=6/3..100 parity law
+verified Theorems 5 & 6: Yamanouchi fillings (m=3..20), square-case betas (75 shapes, m=3..7), and exact H(3..13)
+verified Theorem 7 & Lemma 8: nontrivial hook checks (32395 direct checks m=3..57 + 14 base cases m=58..71 & step inequality); hook identity (535) & inner-Schur factorization (144)
+  m= 3 (A_ 6, p=      11): nz_chi=      5 Parseval=      5 OK max|chi|=1 #(|chi|>=2)=     0 [s1=     0 hook= 0 col4=  0]
+  m= 4 (A_10, p=      42): nz_chi=     21 Parseval=     21 OK max|chi|=1 #(|chi|>=2)=     0 [s1=     0 hook= 0 col4=  0]
+  m= 5 (A_15, p=     176): nz_chi=     45 Parseval=     45 OK max|chi|=1 #(|chi|>=2)=     0 [s1=     0 hook= 0 col4=  0]
+  m= 6 (A_21, p=     792): nz_chi=    231 Parseval=    231 OK max|chi|=1 #(|chi|>=2)=     0 [s1=     0 hook= 0 col4=  0]
+  m= 7 (A_28, p=    3718): nz_chi=    573 Parseval=    585 OK max|chi|=2 #(|chi|>=2)=     4 [s1=     4 hook= 0 col4=  0]
+  m= 8 (A_36, p=   17977): nz_chi=   3321 Parseval=   3465 OK max|chi|=2 #(|chi|>=2)=    48 [s1=    46 hook= 0 col4=  2]
+  m= 9 (A_45, p=   89134): nz_chi=   9321 Parseval=   9945 OK max|chi|=2 #(|chi|>=2)=   208 [s1=   205 hook= 1 col4=  2]
+  m=10 (A_55, p=  451276): nz_chi=  59091 Parseval=  65835 OK max|chi|=3 #(|chi|>=2)=  2168 [s1=  2154 hook= 3 col4= 11]
+  m=11 (A_66, p= 2323520): nz_chi= 183989 Parseval= 208845 OK max|chi|=4 #(|chi|>=2)=  7994 [s1=  7974 hook= 6 col4= 14]
+  m=12 (A_78, p=12132164): nz_chi=1252593 Parseval=1514205 OK max|chi|=6 #(|chi|>=2)= 80594 [s1= 80522 hook=14 col4= 58]
+  m=13 (A_91, p=64112359): nz_chi=4239387 Parseval=5221125 OK max|chi|=7 #(|chi|>=2)=299426 [s1=299286 hook=16 col4=124]
+verified Computational result 9: Conjecture 9.1 certified for all nontrivial irreps across 3 <= m <= 13 (390442 cumulative shapes with |chi|>=2, Parseval exact)
+verified Computational observation 11: Hook-wrapping (B) + Sym^2/Alt^2 verified for m=3,4,5 (partitions [11, 42, 176]); strict (C) verified on 75 pairs (n=6..10)
+all verification checks completed with 0 failures (exact integer/rational arithmetic, zero floats).
+real 10.03
+user 9.86
+sys 0.14
+# /usr/bin/python3 -B -I stress.py (Python 3.9.6)
+=== Conjecture 9.1 (Slonim 2026) Independent Stress & Mutation Suite ===
+verified independent A_6 (360 perms) conjugacy classes & 16-dim polytabloid trace check
+verified independent brute-force Pieri (m=3..5), col<=4 SSYT witnesses (m=3,4), and MN vs Maya (m=3..6)
+verified Theorem 1 over Q(sqrt(-231), sqrt(-35)) across 61 A_21 classes (59 S_21 types) for ALL 408 irreps of A_21 (m=6, eps_6=-1, g(rho_6^3)=24891165)
+verified independent exact g(rho_m, rho_m, nu) >= lb > |chi| on all 4 (m=7, min margin 2892648) and 48 (m=8, min margin 1875920) |chi|>=2 shapes
+verified independent row-length rim-hook generator matches all 5748577 signed nonzero entries across 3 <= m <= 13 (1-to-1 bijection)
+verified boundaries (m=2 fail, all 4 residues mod 4, interior/high-Durfee vanishing, non-strict (C) counterexamples, alg_quad)
+verified 19/19 adversarial mutation tests caught (M1..M19, exact intended failure reasons, incl. -O refusal, Parseval, swap, decoder collision, (B), hooks, and Pieri)
+all stress checks completed: 19 mutations rejected, 0 failures (exact integer/rational arithmetic, zero floats).
+real 53.69
+user 52.94
+sys 0.64

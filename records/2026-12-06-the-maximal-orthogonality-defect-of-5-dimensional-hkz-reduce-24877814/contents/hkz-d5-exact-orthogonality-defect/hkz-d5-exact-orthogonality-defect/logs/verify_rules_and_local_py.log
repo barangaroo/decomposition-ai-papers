@@ -1,0 +1,36 @@
+# date: 2026-12-04T01:30:35Z
+# host: Apple M5 Max, 18 cores; Apple clang version 21.0.0 (clang-2100.4.1.1); Python 3.9.6
+# run in a fresh folder <fresh>/hkz-d5-exact-orthogonality-defect unzipped from the package
+# command: python3 exact_d5_verify/verify_rules_and_local_py.py
+[PASS] AST zero-float self-audit on verify_rules_and_local_py.py
+[PASS] Witness & all 8 unimodular copies verified exact HKZ with Delta = 328125/32768
+[PASS] Stage 0 analytic tails: T1=9381/1024 (9.161132), T2=63547/6912 (9.193721), T3=4225/576 (7.335069) < 328125/32768 (10.013580)
+[PASS] Symbolic identities (4x 4D 12-var + 8x 5D 16-var, all multilinear) & 32 sign-corner uniqueness
+[PASS] B9_abs (Theorem 4): GateA>=0.241056, GateB>=0.031604, GateC_gap=0.016910, GateD_gap=0.054462, 2D_complement=51 boxes (depth 13)
+[PASS] B13_WideD (Theorem 3): GateA>=0.219697, GateB>=0.033586, GateC_gap=0.012112, GateD_gap=0.049139
+[PASS] B13_WideC (Theorem 3): GateA>=0.230445, GateB>=0.032840, GateC_gap=0.020770, GateD_gap=0.033124
+[PASS] B13_Isotropic_1_20 (Theorem 3): GateA>=0.209458, GateB>=0.057670, GateC_gap=0.040569, GateD_gap=0.173349
+[PASS] Algebraic identities verified for PR, M3_lb/h, Gate C cancellation, and opcode 0x14 unit test
+[PASS] Opcode 0x17 (lag): exact H_eta(p*)=0 and KKT stationarity verified on all 8 copies
+[PASS] Cert structural audit: 4,776,505 encoded nodes (4,776,353 merged tree nodes + 152 SHARD_REF, 2,383,620 leaves, 15,586,392 binary bytes)
+       manifest.txt  SHA256: e9d459d853fcc1f49be7f41936c56920edbcc35c43d4624c9235ea85e9c7d580
+       root_tree.bin SHA256: d6ff1560818236ff3707d027725150f2dd631c55cca29d71baa5e2a726ea26ec
+       152 shards    SHA256: 053207c4933fa8667e65a8581f407c2e7ac087ad0f11281e8b7c225932a4f412
+[PASS] Pure-Fraction stratified replay: 4,731 leaves verified (root=168, 100% of loc9=80, 100% of loc13=787)
+       loc9 by copy4: {0: 24, 1: 18, 2: 18, 3: 20}
+       loc13 by bi (0=WideD, 1=WideC, 2=Iso1/20): {0: 373, 1: 0, 2: 414}
+       sampled verified by opcode: 0x10:707/350393, 0x11:346/20219, 0x12:1128/1018012, 0x13:216/137285, 0x14:0/0, 0x15:524/412415, 0x16:510/393798, 0x17:265/50631, 0x18:80/80, 0x19:787/787
+
+--- Running 6 Negative Tamper Tests (all must FAIL) ---
+[TAMPER 1 REJECTED] Perturbed target 328125/32768 - 1/1000000 rejected by loc9 target gate
+[TAMPER 2 REJECTED] Expanded local box 1/16 rejected: [TAMPER_Iso_1_16] Gate B FAIL on (-1,-1,-1) g32 = -6153612907/657370183680
+[TAMPER 3 REJECTED] Perturbed lam0 (+1/1000) left 2 nonzero polynomial terms
+[TAMPER 4 REJECTED] Perturbed 0x17 Lagrangian weights rejected: Nonzero interior partial dH_0/dx_0 = 3125/393216
+[TAMPER 5 REJECTED] Flipped byte in shard_00001.bin rejected: Bad leaf
+[TAMPER 6 REJECTED] Invalid 0x13 leaves (z5=0 and bogus vector) both rejected
+
+=== ALL PURE-PYTHON EXACT FRACTION CHECKS PASSED (15053 ms) ===
+real 15.14
+user 13.40
+sys 0.07
+exit code: 0

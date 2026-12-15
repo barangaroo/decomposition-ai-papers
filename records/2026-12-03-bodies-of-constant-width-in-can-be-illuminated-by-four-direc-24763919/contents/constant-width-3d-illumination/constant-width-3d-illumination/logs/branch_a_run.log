@@ -1,0 +1,47 @@
+# Branch A run, 2026-12-03, Apple M5 Max (18 cores), macOS, Apple clang 21.0.0
+# Command: clang -O3 -Wall -Wextra -Werror -pthread certify_branch_a.c -o certify_branch_a && /usr/bin/time -p ./certify_branch_a 16
+# Source run: sha256 c070e5a72862600fe9f87237a8f35336394556f323d9a9b81772b3d68a5e8858. Published verify/certify_branch_a.c: sha256 6464f658c8331da632b66bbad1f3f5c86241183a46a4a3ed5a4d85e2800c91b3.
+# The two differ only in four comment lines; clang -O3 -S produces identical assembly for both (checked).
+
+Self-verified integer constants (scale 10^9):
+  pi             in [3141592653, 3141592654]
+  arcsin(1/3)    in [339836888, 339836936]
+  arccos(1/sq3)  in [955316598, 955316643]
+  D_min_Jung     in [585685496, 585685584]
+  delta_0        in [934972680, 934972768]  (2*arcsin(105/233))
+Launching Branch A exact integer-interval certifier (8192 init boxes, 16 threads)...
+  progress: 512 / 8192 init boxes done
+  progress: 1024 / 8192 init boxes done
+  progress: 1536 / 8192 init boxes done
+  progress: 2048 / 8192 init boxes done
+  progress: 2560 / 8192 init boxes done
+  progress: 3072 / 8192 init boxes done
+  progress: 3584 / 8192 init boxes done
+  progress: 4096 / 8192 init boxes done
+  progress: 4608 / 8192 init boxes done
+  progress: 5120 / 8192 init boxes done
+  progress: 5632 / 8192 init boxes done
+  progress: 6144 / 8192 init boxes done
+  progress: 6656 / 8192 init boxes done
+  progress: 7168 / 8192 init boxes done
+  progress: 7680 / 8192 init boxes done
+  progress: 8192 / 8192 init boxes done
+
+=== BRANCH A CERTIFICATION SUMMARY ===
+  Jung killed:       0
+  Infeasible killed: 7342
+  Thin-strip killed: 460
+  Pass (3-param):    28855
+  Pass (4-param):    49081
+  FAILURES:          0
+  Max depth:         17
+  Max certified ratio 4pi*p4/sigma_lb <= 1.9999 (< 2.0000)
+  Total 4D vol:      201689306198400000000000000000000000
+  Certified 4D vol:  201689306198400000000000000000000000
+  Volume conserved:  EXACT TRUE
+  Elapsed:           1227.352 s
+BRANCH A STATUS: VERIFIED PASS (ZERO FLOAT TRUST)
+real 1227.67
+user 4738.48
+sys 36.57
+EXIT 0

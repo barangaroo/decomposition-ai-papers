@@ -1,0 +1,185 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\renewcommand{\thetheorem}{\Alph{theorem}}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{definition}
+\newtheorem*{compres}{Computational result}
+\newtheorem*{definition}{Definition}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Tr}{\operatorname{Tr}}
+\title{Worst-case network faults and almost bent functions:\\ three-hop fault thresholds of Cayley graphs from APN maps}
+\author{Aditya Reddy Pullagurla\\ \small Independent Researcher}
+\date{2 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $n\ge3$ be odd, $q=2^n$, and let $f$ be an APN map on $\F_{2^n}$ with $f(0)=0$. The Cayley graph on $\F_2^{2n}$ whose steps are the nonzero points of the graph of $f$ has $q^2$ vertices and degree $q-1$. Its three-hop threshold is the least number of deleted vertices after which two surviving vertices are more than three steps apart. We show that the exact three-hop vertex cut towards a target $z$ outside the graph of $f$ is $3m(z)-i(z)$, where $m(z)$ counts triples of distinct graph points summing to $z$ and $i(z)\in\{0,1\}$ records a two-step route. Combined with the known characterization of almost bent (AB) maps by constant $m$, this gives: the largest threshold over all such graphs is $q/2-2$; it is attained exactly by AB maps; every other APN map gives at most $q/2-4$; edge faults and mixed faults give the same values. At $n=7$ the Gold graph on $16{,}384$ vertices survives any $61$ failures and the inverse-function graph any $52$. We also extend the Mihaila--Thornburgh table of inverse-function exclude multiplicities to $n=17,19,21$ (these values equal their Theorem~6.3 lower bound), prove $-7/2\le T(q)-(q/2-\sqrt q)<11/2$ for the reciprocal graph $\mathrm{Cay}(\F_q^2,\{(u,1/u)\})$ for every prime power $q\ge13$, and prove a Poisson law for the number of surviving pairs at distance more than three under random vertex failures. All finite claims are checked by a standard-library verifier and by separately written clean-room programs.
+\end{abstract}
+
+\section{Setting and results}
+\begin{definition}
+For a simple graph $G$ and nonadjacent vertices $u\ne w$, the \emph{three-hop vertex cut} $\kappa_3(u,w)$ is the least number of vertices other than $u,w$ whose deletion leaves no $u$--$w$ path with at most three edges. The \emph{three-hop vertex threshold} is $T(G)=\min\kappa_3(u,w)$ over nonadjacent pairs. Thus $G$ keeps every surviving pair within three steps after any $T(G)-1$ vertex deletions, and some set of $T(G)$ deletions breaks this. The edge threshold and the mixed (vertices and edges) threshold are defined in the same way, minimizing over all pairs $u\neq w$.
+\end{definition}
+
+Throughout Sections~\ref{sec:A}--\ref{sec:B}, $n\ge3$ is odd, $q=2^n$, $f:\F_{2^n}\to\F_{2^n}$ is APN with $f(0)=0$, $S=\{(x,f(x))\}\subset\F_2^{2n}$, $D=S\setminus\{0\}$, and $G_f=\mathrm{Cay}(\F_2^{2n},D)$. Since $f$ is APN, $S$ is a Sidon set: every nonzero vector is the sum of at most one unordered pair of distinct elements of $S$. For $z\notin S$ let $m(z)$ be the number of unordered triples of distinct elements of $S$ with sum $z$ (the \emph{exclude multiplicity} of $z$), and $i(z)=1$ if $z=a+b$ with $a\ne b$ in $D$, else $i(z)=0$.
+
+The four statements of this note:
+\begin{itemize}
+\item \textbf{Theorem~\ref{thm:A}} (proved): $\kappa_3(0,z)=3m(z)-i(z)$ for every $z\notin S$; the largest threshold over all graphs $G_f$ is $q/2-2$, attained exactly when $f$ is AB; non-AB APN maps give at most $q/2-4$; edge and mixed thresholds take the same values.
+\item \textbf{Computational result B}: exact minimum exclude multiplicities of the inverse function for $n=17,19,21$.
+\item \textbf{Theorem~\ref{thm:C}} (proof outline; relies on Waterhouse's and Voloch's existence theorems): the reciprocal-graph bound for all prime powers $q\ge13$.
+\item \textbf{Theorem~\ref{thm:D}} (proved, standard method): a Poisson law for bad pairs under random vertex retention.
+\end{itemize}
+
+\section{Theorem A: the cut identity and almost bent maps}\label{sec:A}
+
+\begin{lemma}[cut identity]\label{lem:cut}
+For every $z\notin S$, the three-hop vertex cut, edge cut and mixed cut between $0$ and $z$ in $G_f$ all equal $3m(z)-i(z)$, and there are $3m(z)-i(z)$ paths of length at most three from $0$ to $z$ that share no internal vertex and no edge.
+\end{lemma}
+\begin{proof}
+A path $0,s_1,s_1+s_2,z$ with $s_1,s_2,s_3\in D$ and $s_1+s_2+s_3=z$ is simple only if the labels are distinct ($s_1=s_2$ repeats $0$; $s_2=s_3$ or $s_1=s_3$ makes $z\in D$). So three-step paths correspond to orderings of triples $\{s_1,s_2,s_3\}\subset D$ summing to $z$, and two-step paths $0,a,z$ to the pair $\{a,b\}\subset D$ with $a+b=z$, which is unique by the Sidon property and exists iff $i(z)=1$. In that case $\{0,a,b\}$ is the one triple of $S$ through $0$ with sum $z$, so there are $m-i$ triples inside $D$.
+
+Two different triples with sum $z$ share no label: cancelling a common label gives two different pairs with equal sum. The pair $\{a,b\}$ shares no label with a triple $\{a,c,d\}\subset D$, since $b=c+d$ would give $\{0,b\}$ and $\{c,d\}$ the same sum.
+
+\emph{Packing.} From each triple $\{a,b,c\}\subset D$ take the paths $0,a,a+b,z$; $0,b,b+c,z$; $0,c,c+a,z$, and from the pair take $0,a,z$ and $0,b,z$. First internal vertices are distinct labels. A first vertex $s$ equal to a penultimate vertex $z+s'$ would make $s$ a common neighbour of $0$ and $z$, hence $s\in\{a,b\}$ of the pair, which is label-disjoint from the triples; and penultimate vertices $z+s'$ are distinct for distinct $s'$. So the $3(m-i)+2i=3m-i$ paths are internally vertex-disjoint, hence also edge-disjoint. Each deleted vertex or edge meets at most one of them, so every vertex, edge or mixed cut has size at least $3m-i$.
+
+\emph{Cut.} Every path of length at most three from $0$ to $z$ begins with an edge $\{0,s\}$ where $s$ is a label of a triple in $D$ or of the pair. Deleting those $3m-i$ vertices, or those $3m-i$ edges at $0$, destroys all such paths.
+\end{proof}
+
+At an adjacent target $d\in D$ the direct edge and the $q-2$ walks with labels $(b,d,b)$, $b\in D\setminus\{d\}$, are paths with pairwise disjoint internal vertices (if $b+d=b'$ then $\{b,b'\}$ and $\{0,d\}$ have equal sums). So edge and mixed cuts at adjacent targets equal $q-1$ (delete the $q-1$ edges at $0$), which exceeds every value below.
+
+The following characterization is prior work and is used, not reproved: \emph{$f$ is AB if and only if $m$ is constant on $\F_2^{2n}\setminus S$} (van Dam and Fon-Der-Flaass~\cite{vdff}; Thornburgh~\cite[Thm.~2.5]{thornburgh}; Mihaila and Thornburgh~\cite[Thm.~4.1]{mt}).
+
+\begin{theorem}\label{thm:A}
+Let $n\ge3$ be odd, $q=2^n$, and $f$ a normalized APN map. Then:
+\begin{enumerate}
+\item[(i)] for every $z\notin S$ the exact three-hop vertex cut is $\kappa_3(0,z)=3m(z)-i(z)$;
+\item[(ii)] the largest three-hop vertex threshold over all graphs $G_f$ is $q/2-2$ (that is $2$, $14$, $62$ for $n=3,5,7$);
+\item[(iii)] $T(G_f)=q/2-2$ if and only if $f$ is almost bent;
+\item[(iv)] if $f$ is not AB then $T(G_f)\le q/2-4$;
+\item[(v)] the edge threshold and the mixed station/link threshold of $G_f$ equal $T(G_f)$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) is Lemma~\ref{lem:cut}; since $G_f$ is a Cayley graph, $T(G_f)=\min_{z\notin S}(3m(z)-i(z))$ ($z\in D$ are the adjacent targets). Every triple of distinct points of $S$ sums outside $S$ (Sidon), so the mean of $m$ over the $q(q-1)$ outside points is $h=\binom q3/(q(q-1))=(q-2)/6$, an integer since $q\equiv2\pmod 6$ for odd $n$. If $m$ is constant ($f$ AB), then $T=3h-\max i=3h-1=q/2-2$, because any two distinct elements of $D$ sum to an outside point with $i=1$. If $m$ is not constant, some $m(z)\le h-1$, so $T\le3h-3=q/2-4$. This gives (ii)--(iv); AB maps exist for every odd $n$ (e.g.\ the Gold map $x^3$), so the maximum is attained. (v) follows from Lemma~\ref{lem:cut} and the adjacent-target bound $q-1>q/2-2$.
+\end{proof}
+
+\paragraph{Example.} At $n=7$ ($16{,}384$ vertices, degree $127$) the Gold graph $x\mapsto x^3$ has $T=62$, so it survives any $61$ vertex failures with every surviving pair within three steps; the inverse-function graph has $T=53$ and survives any $52$.
+
+\begin{compres}[checks of Theorem A]
+For $n=3,5,7$ and $13$ APN power maps (Gold, Kasami, Welch, Niho, inverse, and Dobbertin at $n=5$) the clean-room program \texttt{cleanroom/apn\_cuts.py} computed the exact three-hop vertex cut at every outside target as (common neighbours) $+$ (maximum matching, K\H{o}nig) and found $0$ mismatches with $3m-i$. Gold, Kasami, Welch and Niho give $T=2,14,62$; the inverse map and Dobbertin's map give $T=9$ at $n=5$; the inverse map gives $T=53$ at $n=7$. A separate exact integer linear program (\texttt{cleanroom/milp\_cuts.py}, HiGHS) over all targets, adjacent ones included, gave edge and mixed minima $14$ (Gold, $n=5$), $9$ (inverse, $n=5$), $62$ (Gold, $n=7$), $53$ (inverse, $n=7$); adjacent targets give $31$ and $127$. The standard-library verifier repeats the K\H{o}nig computation, builds the path families and the cuts of Lemma~\ref{lem:cut} explicitly and checks them on the physical graph (Section~\ref{sec:verify}).
+\end{compres}
+
+\section{Result B: inverse-function exclude multiplicities up to $n=21$}\label{sec:B}
+For the inverse map $x\mapsto x^{-1}$ ($0^{-1}=0$), Lemma~\ref{lem:cut} gives $e_{\min}:=\min_{z\notin S}m(z)=\lceil T/3\rceil$. Mihaila and Thornburgh~\cite{mt} tabulate $e_{\min}$ for odd $n\le15$ (Table~4 in version~3 of the preprint).
+
+\emph{Method.} Write $\psi(x)=(-1)^{\Tr(x)}$ and $K(c)=\sum_{x\in\F_q}\psi(x+c/x)$. The number of ordered $(x,y,w)\in\F_q^3$ with $x+y+w=a$ and $x^{-1}+y^{-1}+w^{-1}=b$ is $N(a,b)=q+q^{-2}\sum_{u,v\ne0}K(uv)^3\psi(ua+vb)$. By the scaling automorphisms $(x,y)\mapsto(\lambda x,y/\lambda)$ every outside target is equivalent to $(1,b)$ or to $(0,1)$, and $N(1,b)$ for all $b$ is obtained from three exact Walsh--Hadamard transforms; then $m=N/6$ and $i(1,b)=1$ iff $b=1/(x^2+x)$ for some $x\notin\{0,1\}$. The program \texttt{cleanroom/inverse\_table.py} was checked against brute-force enumeration for $n\le11$; \texttt{verify/verify.py} re-implements it with Python integers.
+
+\begin{compres}
+\begin{center}
+\begin{tabular}{rrrrl}
+\toprule
+$n$ & threshold $T$ & $e_{\min}$ & MT Thm~6.3 bound & relation to~\cite{mt} \\
+\midrule
+3 & 2 & 1 & 0 & Table 4, reproduced\\
+5 & 9 & 3 & 3 & Table 4, reproduced\\
+7 & 53 & 18 & 17 & Table 4, reproduced\\
+9 & 231 & 77 & 77 & Table 4, reproduced\\
+11 & 978 & 326 & 326 & Table 4, reproduced\\
+13 & 4{,}005 & 1{,}335 & 1{,}335 & Table 4, reproduced\\
+15 & 16{,}203 & 5{,}401 & 5{,}401 & Table 4, reproduced\\
+17 & 65{,}172 & 21{,}724 & 21{,}724 & beyond Table 4\\
+19 & 261{,}420 & 87{,}140 & 87{,}140 & beyond Table 4\\
+21 & 1{,}047{,}126 & 349{,}042 & 349{,}042 & beyond Table 4\\
+\bottomrule
+\end{tabular}
+\end{center}
+The bound column is $\lceil(q-5-\max_{c\ne0}|K(c)-1|)/6\rceil$ as evaluated by \texttt{cleanroom/mt\_bound.py}, with $\max|K-1|=723$, $1447$, $2895$ at $n=17,19,21$. The numbers of normalized target classes $(1,b)$ attaining $T$ are $17$, $19$ and $42$ at $n=17,19,21$.
+\end{compres}
+The three new rows equal the published lower bound of~\cite[Thm.~6.3]{mt}. Their content is that this bound is attained at $n=17,19,21$; they are not unexpected values.
+
+\section{Theorem C: reciprocal graphs over every prime power}\label{sec:C}
+For a prime power $q$ let $H_q=\mathrm{Cay}(\F_q^2,\{(u,1/u):u\ne0\})$ and $T(q)=T(H_q)$. (For $q=2^n$, $n$ odd, adding the step $(0,0)$ to the step set gives the graph of the inverse map, and $T(q)$ coincides with the threshold of Section~\ref{sec:B}.)
+
+\setcounter{theorem}{2}\begin{theorem}\label{thm:C}
+For every prime power $q\ge13$,
+\[
+-\tfrac72\ \le\ T(q)-\Bigl(\frac q2-\sqrt q\Bigr)\ <\ \tfrac{11}2 .
+\]
+In particular $(q/2-T(q))/\sqrt q\to1$ as $q\to\infty$ over prime powers.
+\end{theorem}
+
+\emph{Proof outline.} By the automorphisms $(x,y)\mapsto(\lambda x,y/\lambda)$ and $(x,y)\mapsto(y,x)$ it suffices to consider targets $(1,t)$, with $(1,1)$ adjacent and $(1,0)$ the axis class. Ordered three-step walks to $(1,t)$ are the solutions of $x+y+w=1$, $x^{-1}+y^{-1}+w^{-1}=t$; they are in bijection with the points of the plane cubic $E_t:(X+Y+Z)(XY+YZ+ZX)=tXYZ$ off its six rational boundary points, so $N(t)=\#E_t(\F_q)-6$. For $t\notin\{0,1,9\}$, $E_t$ is an elliptic curve; the substitution $(U:V:W)=(t(t-1)X:-(t-1)(X+Z):t^2(X+Y+Z-tX))$ with $c=-1/t$, $b=c+c^2$ carries it to the Tate normal form $V^2W+(1-c)UVW-bVW^2=U^3-bU^2W$ (an integral polynomial identity, checked exactly by the verifier), so the smooth fibres are exactly the elliptic curves over $\F_q$ with a rational point of order six.
+
+\emph{Lower bound.} Common neighbours of $0$ and $(1,t)$ number at most two and must be deleted. A fixed first step has at most one unordered completion, so the usable first labels fall into label-disjoint blocks; within each block the bipartite graph between first and last neighbours has a matching covering all labels except possibly one per repeated-label block, and at most two labels are lost. With $N\ge q-5-2\sqrt q$ (Hasse) at smooth targets and direct counts at the node $t=9$ and the axis, K\H{o}nig's theorem gives $\kappa_3\ge N/2-1\ge(q-7)/2-\sqrt q$ at every nonadjacent target, in every characteristic.
+
+\emph{Upper bound.} Let $M$ be the least multiple of $6$ with $M\ge q+1-2\sqrt q$ whose trace $q+1-M$ is prime to $p$; if the first multiple has trace divisible by $p$, the next one does not (in characteristics $2$ and $3$ the first one always qualifies). Then $M<q+1-2\sqrt q+12$, and $M$ lies in the Hasse interval for $q\ge13$. By Waterhouse~\cite[Thm.~4.1]{waterhouse} there is an ordinary curve with $M$ points, and by Voloch~\cite[Lemma~1]{voloch} one with cyclic group $\mathbb Z/M$; it has a point of order six and so occurs as a smooth fibre $E_t$. Cyclicity gives exactly one rational point of order two, so no walk to this target repeats its last two steps; the cut at this target is then at most $N/2+2=(M-6)/2+2<q/2-\sqrt q+11/2$.\hfill$\square$
+
+\emph{Dependencies.} The constants follow arithmetically from per-characteristic exact characterizations of $T(q)$, which depend on Waterhouse's and Voloch's existence results; we cite these and did not re-derive them. The proof outline above has been audited once inside the lab; it has not been seen by an outside specialist.
+
+\begin{compres}[checks of Theorem C]
+\texttt{cleanroom/recip\_cuts.py} computed $T(q)$ exactly (common neighbours plus K\H{o}nig matching, every target class) for all $104$ prime powers $2\le q\le400$ together with $q=529,625,729,841,961,1024,1331$. All $96$ of these with $q\ge13$ satisfy the bound. The smallest deviation $T-(q/2-\sqrt q)$ is $-3.5$ (at $q=625$, $T=284$, on the inclusive endpoint) and the largest is $0.3137$ (at $q=128$, $T=53$). Values include $T(128)=53$, $T(243)=105$, $T(625)=284$, $T(729)=336$, $T(1024)=480$, $T(1331)=627$. The exact formulas from the derivation
+\begin{gather*}
+T(p^{2k})=\tfrac{q-3}2-\sqrt q-2\cdot\mathbf 1[p\equiv5\ (\mathrm{mod}\ 6),\ k\text{ even}]\quad(p\ge5),\\
+T(4^k)=\tfrac q2-\sqrt q-\mathbf 1[k\text{ even}],\qquad
+T(3^j)=3\Bigl\lceil\tfrac{q+1-2\sqrt q}{6}\Bigr\rceil-3
+\end{gather*}
+agree with the computed $T(q)$ in all $21$ fields of these forms in the range, and all $30$ values recorded in the lab's earlier computations agree.
+\end{compres}
+
+\section{Theorem D: a Poisson law for random vertex failures}\label{sec:D}
+\begin{theorem}\label{thm:D}
+Let $G_q$ be one of: the reciprocal graph $H_q$ ($q$ any prime power); the Cayley graph $G_f$ of a normalized AB map with $q=2^n$, $n$ odd; or the affine-plane base graph $AP_q$ of the zig-zag construction~\cite{rvw}, where $(a,b)\sim(c,d)$ iff $ac=b+d$, loops removed. Retain each vertex independently with probability $v$ and let $X$ be the number of unordered pairs of surviving vertices at distance more than three in the surviving graph (disconnected pairs included). If $q v^2=3\log q+\log\log q+c+o(1)$ (natural logarithms) with $c$ fixed, then $X$ converges in distribution to $\mathrm{Poisson}(\tfrac32e^{-c})$, and the surviving graph has diameter $3$ or $4$ with probability tending to $1$.
+\end{theorem}
+
+\emph{Ingredients.} (1) An exact local law for $G_f$ (and every binary Sidon Cayley graph): for $z\notin S$, given that $0$ and $z$ survive and every other vertex fails independently with probability $f=1-v$, all routes of length at most three fail with probability $B(f)^{m(z)-i(z)}A(f)^{i(z)}$, where $B(f)=2f^3+3f^4-6f^5+2f^6$ (each triple block is a six-cycle of middle edges; $1+6x+9x^2+2x^3$ is its independence polynomial) and $A(f)=f^2$. (2) A deterministic criterion: maximum degree $O(q)$, codegree at most a constant $C$, and $q+o(q/\log q)$ distinct middle edges of three-step paths for every nonadjacent pair, uniformly. The three host families satisfy it: AB graphs have exactly $q-2-6i$ middle edges by the block structure; reciprocal graphs have codegree at most $2$ and $q+O(\sqrt q)$ middle edges by Hasse's bound; $AP_q$ has between $q-5$ and $q-1$. (3) For $k$ fixed pairs, Janson's inequality on the union of their middle-edge graphs gives the upper bound $v^r\exp(-kqv^2+o(1))$ and Harris's inequality the matching lower bound on the main configurations; hence $\mathbb E[(X)_k]\to(\tfrac32e^{-c})^k$ for each $k$. The diameter statement follows from minimum-degree concentration and $X=O_P(1)$.
+
+This proof has been audited once inside the lab with no gap found; it uses the standard Janson/Harris factorial-moment method (see~\cite{alonspencer}).
+
+\begin{compres}[finite inputs]
+The block law was compared with a physical brute force (all simple paths of length $\le3$, exact rational probabilities over every survivor pattern of each path component) at every outside target of the Gold and inverse graphs for $n=3,5$ at $f=1/2$ and $f=1/3$: $4192$ exact tests, $0$ mismatches. For AB hosts at $c=0$, $\mathbb E[X]=24.346$ ($n=7$), $4.2323$ ($n=15$), $1.5900$ ($n=31$), $1.5146$ ($n=255$), against the limit $3/2$. For the $7$-bit Gold graph at $f=1/2$, $\mathbb E[X]=8.4891\times10^{-5}$, so by the union bound every surviving pair is within three steps with probability at least $0.999915$. Mean pair outage at $f=1/2$ over outside targets, inverse divided by Gold: $1.000$, $3.011$, $5.898$ for $q=8,32,128$.
+\end{compres}
+
+\section{Verification}\label{sec:verify}
+\paragraph{How to verify.} In the unpacked folder run
+\begin{verbatim}
+python3 verify/verify.py            # Python 3.9+, standard library only
+\end{verbatim}
+Expected last line: \texttt{ALL CHECKS PASSED} (about 4 minutes on an Apple M5 Max laptop). It checks: (A) for $n=3,5$ every outside target and for $n=7$ one target per orbit of the scaling automorphisms (Gold and inverse; \texttt{--full} adds all eight $7$-bit maps): K\H{o}nig cut $=3m-i$, the disjoint path family and the vertex and edge cuts of Lemma~\ref{lem:cut} checked on the physical graph, adjacent targets, AB test via the Walsh spectrum, and the thresholds; (B) the table of Section~\ref{sec:B} for odd $n\le21$ with brute force for $n\le9$ ($n\le11$ with \texttt{--full}); (C) $T(q)$ for every prime power $q\le400$ ($q=529,625,729$ added with \texttt{--full}), the bound, the exact families and the Tate identity; (D) the block law ($4192$ tests) and the $\mathbb E[X]$ values. Each value is compared with \texttt{data/expected.json}, which holds the clean-room outputs.
+
+\paragraph{Clean-room programs.} The folder \texttt{cleanroom/} holds the programs written by the referee pass without reading the lab's verifiers (numpy, scipy; outputs \texttt{*.out}). \texttt{logs/rerun/} holds the re-run of the lab's original verifiers (all exit codes $0$ apart from three argument-usage errors of the driver, re-run with arguments, and one script that asserts $p\ge5$ by design).
+
+\section{Prior work and literature search}
+The AB characterization by constant exclude multiplicity is due to van Dam and Fon-Der-Flaass~\cite{vdff}, who also studied the associated coset graphs and codes; it appears as Theorem~2.5 in Thornburgh~\cite{thornburgh} and Theorem~4.1 in~\cite{mt}. Mihaila and Thornburgh~\cite{mt} relate exclude multiplicities to distances between APN functions, prove $m_F=3e_{\min}$, give the bound of their Theorem~6.3 and Table~4, and list open problems; they do not discuss graphs, paths or fault tolerance. Budaghyan, Carlet, Helleseth and Kaleyski~\cite{bchk} computed these quantities for the known APN functions in small dimensions. The packing--cut equality for paths of length at most three is classical (Lov\'asz, Neumann-Lara and Plummer~\cite{lnp}). Diameter Poisson laws are classical for $G(n,p)$ (Bollob\'as~\cite{bollobas}); site percolation on pseudo-random graphs is studied in~\cite{krivelevich,dk}.
+
+Search (2 December 2026; arXiv, IACR ePrint, general web; about $15$ queries): ``exclude multiplicity'' with $n=17$--$21$; APN or AB Cayley graphs with disjoint paths or fault tolerance; fault and wide diameter of distance-regular graphs; hyperbola and Kloosterman Cayley graphs with vertex deletion; Poisson diameter laws under site percolation on pseudo-random hosts. We found no prior statement of the cut identity $\kappa_3=3m-i$, the AB extremal fault threshold, the reciprocal-graph $\sqrt q$ correction, inverse-function $e_{\min}$ values beyond $n=15$, or a vertex-retention Poisson diameter law. Work on the spectrum and chromatic number of the finite hyperbola graph (arXiv:1405.7657, arXiv:1511.02427) concerns different questions. ePrint 2026/2799 could be checked only through its abstract. This is a targeted search, not an exhaustive one.
+
+\section{Limits}
+\begin{itemize}
+\item Theorem~\ref{thm:A} concerns the class of graphs $G_f$ from normalized APN maps in odd dimension; it says nothing about other graphs of the same size and degree. The new part is the cut identity and its extremal corollary; the AB characterization is prior work.
+\item Result B is a computation; its three new rows equal the published lower bound of~\cite[Thm.~6.3]{mt}.
+\item Theorem~\ref{thm:C} is given as a proof outline. It depends on Waterhouse's and Voloch's existence theorems, which were not re-derived. Numerical checks reach $q=1331$.
+\item Theorem~\ref{thm:D} is an asymptotic statement; the finite values of $\mathbb E[X]$ at $c=0$ approach $3/2$ slowly ($24.346$ at $n=7$). Only the three-hop case is claimed here.
+\item No outside specialist has reviewed these results.
+\end{itemize}
+
+\paragraph{Acknowledgement.} Programs and text were produced with substantial help from AI assistants, including Claude (Anthropic); the author directed the work.
+
+\begin{thebibliography}{99}
+\bibitem{mt} M.~Mihaila and D.~Thornburgh, On lower bounds for the distances between APN functions, \emph{Cryptography and Communications} (2026), \href{https://doi.org/10.1007/s12095-026-00908-9}{doi:10.1007/s12095-026-00908-9}; arXiv:2509.02280 (v3 consulted).
+\bibitem{thornburgh} D.~Thornburgh, Uniform exclude distributions of Sidon sets, arXiv:2407.11783 (2024).
+\bibitem{vdff} E.~R.~van Dam and D.~Fon-Der-Flaass, Codes, graphs, and schemes from nonlinear functions, \emph{European J.\ Combin.} 24 (2003), \href{https://doi.org/10.1016/S0195-6698(02)00116-6}{doi:10.1016/S0195-6698(02)00116-6}.
+\bibitem{bchk} L.~Budaghyan, C.~Carlet, T.~Helleseth and N.~Kaleyski, On the distance between APN functions, \emph{IEEE Trans.\ Inform.\ Theory} 66 (2020), \href{https://doi.org/10.1109/TIT.2020.2983684}{doi:10.1109/TIT.2020.2983684}.
+\bibitem{waterhouse} W.~C.~Waterhouse, Abelian varieties over finite fields, \emph{Ann.\ Sci.\ \'Ec.\ Norm.\ Sup.} 2 (1969), \href{https://doi.org/10.24033/asens.1183}{doi:10.24033/asens.1183}.
+\bibitem{voloch} J.~F.~Voloch, A note on elliptic curves over finite fields, \emph{Bull.\ Soc.\ Math.\ France} 116 (1988), \href{https://doi.org/10.24033/bsmf.2107}{doi:10.24033/bsmf.2107}.
+\bibitem{lnp} L.~Lov\'asz, V.~Neumann-Lara and M.~D.~Plummer, Mengerian theorems for paths of bounded length, \emph{Period.\ Math.\ Hungar.} 9 (1978), \href{https://doi.org/10.1007/BF02019432}{doi:10.1007/BF02019432}.
+\bibitem{rvw} O.~Reingold, S.~Vadhan and A.~Wigderson, Entropy waves, the zig-zag graph product, and new constant-degree expanders, \emph{Ann.\ of Math.} 155 (2002), \href{https://doi.org/10.2307/3062153}{doi:10.2307/3062153}.
+\bibitem{bollobas} B.~Bollob\'as, The diameter of random graphs, \emph{Trans.\ Amer.\ Math.\ Soc.} 267 (1981), \href{https://doi.org/10.1090/S0002-9947-1981-0621971-7}{doi:10.1090/S0002-9947-1981-0621971-7}.
+\bibitem{krivelevich} M.~Krivelevich, The phase transition in site percolation on pseudo-random graphs, \emph{Electron.\ J.\ Combin.} 23 (2016), \href{https://doi.org/10.37236/5392}{doi:10.37236/5392}.
+\bibitem{dk} S.~Diskin and M.~Krivelevich, Site percolation on pseudo-random graphs, \emph{Random Structures Algorithms} (2023), \href{https://doi.org/10.1002/rsa.21141}{doi:10.1002/rsa.21141}.
+\bibitem{alonspencer} N.~Alon and J.~H.~Spencer, \emph{The Probabilistic Method}, 4th ed., Wiley, 2016 (Janson and Harris inequalities).
+\end{thebibliography}
+\end{document}

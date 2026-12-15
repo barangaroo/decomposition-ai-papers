@@ -1,0 +1,2684 @@
+{
+  "hypothesis": "H-Morph-1: Scale-Covariant Renormalization-Group / Continuum-Limit Morphogenesis (SC-MIO)",
+  "capability_tags": [
+    "GENERATES_TRAINED_PARAMS",
+    "GENERATES_ARCHITECTURE"
+  ],
+  "uses_prng_basis": false,
+  "device": "mps",
+  "decoder_audit": {
+    "file": "decoder_scmio.py",
+    "raw_bytes": 3152,
+    "canonical_bytes": 3150,
+    "ast_passed": true,
+    "sha256_raw": "23029b2d007f84468d23a0b248dc258b05ef9d6584066c9967c8360fa9b03931"
+  },
+  "test1_theory_float64": {
+    "B_nyquist": 8,
+    "H_crit": 17,
+    "nyquist_sweep": [
+      {
+        "H": 8,
+        "regime": "aliased_below_nyquist",
+        "gram_max_err": 1.4142135623730954,
+        "sv_max_err": 0.8634602665018577
+      },
+      {
+        "H": 12,
+        "regime": "aliased_below_nyquist",
+        "gram_max_err": 1.0000000000000004,
+        "sv_max_err": 0.5414788974602031
+      },
+      {
+        "H": 16,
+        "regime": "aliased_below_nyquist",
+        "gram_max_err": 1.0000000000000004,
+        "sv_max_err": 0.18703733260829347
+      },
+      {
+        "H": 17,
+        "regime": "sub_nyquist_exact",
+        "gram_max_err": 1.887959277269569e-15,
+        "sv_max_err": 4.440892098500626e-16
+      },
+      {
+        "H": 24,
+        "regime": "sub_nyquist_exact",
+        "gram_max_err": 9.70070975590217e-16,
+        "sv_max_err": 6.661338147750939e-16
+      },
+      {
+        "H": 32,
+        "regime": "sub_nyquist_exact",
+        "gram_max_err": 6.799579444925307e-16,
+        "sv_max_err": 1.7763568394002505e-15
+      },
+      {
+        "H": 64,
+        "regime": "sub_nyquist_exact",
+        "gram_max_err": 5.127351569101528e-16,
+        "sv_max_err": 8.881784197001252e-16
+      },
+      {
+        "H": 128,
+        "regime": "sub_nyquist_exact",
+        "gram_max_err": 6.661338147750939e-16,
+        "sv_max_err": 8.881784197001252e-16
+      },
+      {
+        "H": 256,
+        "regime": "sub_nyquist_exact",
+        "gram_max_err": 1.3322676295501878e-15,
+        "sv_max_err": 4.440892098500626e-16
+      },
+      {
+        "H": 512,
+        "regime": "sub_nyquist_exact",
+        "gram_max_err": 6.661338147750939e-16,
+        "sv_max_err": 1.1102230246251565e-15
+      }
+    ],
+    "quadrature_convergence": {
+      "periodic_poly2_exact": {
+        "qmode": 0,
+        "activation": "poly2",
+        "rel_l2_vs_H2048": {
+          "16": 0.2108000674005931,
+          "20": 2.0841937650099418e-15,
+          "24": 1.942814857968156e-15,
+          "32": 1.7601411254179293e-15,
+          "48": 1.8163414680745858e-15,
+          "64": 1.4979876626267502e-15,
+          "96": 1.3480731970211542e-15,
+          "128": 1.6098716020677279e-15,
+          "256": 1.4770277754969962e-15,
+          "512": 1.977233242844756e-15
+        },
+        "empirical_loglog_slope": null,
+        "empirical_exp_decay_gamma": null
+      },
+      "periodic_tanh_exp": {
+        "qmode": 0,
+        "activation": "tanh",
+        "rel_l2_vs_H2048": {
+          "16": 0.21561617521191795,
+          "20": 0.14873491508622858,
+          "24": 0.08387877878850997,
+          "32": 0.043342929546072634,
+          "48": 0.014700700999990192,
+          "64": 0.006606586533512768,
+          "96": 0.0013939165721433236,
+          "128": 0.00032876383661404864,
+          "256": 3.218011301436783e-06,
+          "512": 1.986502211488956e-09
+        },
+        "empirical_loglog_slope": -5.96,
+        "empirical_exp_decay_gamma": 0.0622
+      },
+      "periodic_gelu_exp": {
+        "qmode": 0,
+        "activation": "gelu",
+        "rel_l2_vs_H2048": {
+          "16": 0.11453021408919654,
+          "20": 0.05190126556591649,
+          "24": 0.026392476581640498,
+          "32": 0.014669626685711546,
+          "48": 0.004306806046569744,
+          "64": 0.0013512644979544687,
+          "96": 0.0003284419250827808,
+          "128": 7.083437554641705e-05,
+          "256": 1.1679824807011118e-08,
+          "512": 1.7663408843420244e-15
+        },
+        "empirical_loglog_slope": -6.407,
+        "empirical_exp_decay_gamma": 0.0705
+      },
+      "periodic_relu_algH2": {
+        "qmode": 0,
+        "activation": "relu",
+        "rel_l2_vs_H2048": {
+          "16": 0.10151367829552595,
+          "20": 0.047326116714907794,
+          "24": 0.027995346941065306,
+          "32": 0.016117552925548003,
+          "48": 0.006606532549310283,
+          "64": 0.0038674511845988293,
+          "96": 0.0017144877463822687,
+          "128": 0.0010044134779968626,
+          "256": 0.00023827362030858447,
+          "512": 6.005032970814492e-05
+        },
+        "empirical_loglog_slope": -2.006,
+        "empirical_exp_decay_gamma": 0.0475
+      },
+      "gauss_leg_tanh_exp": {
+        "qmode": 2,
+        "activation": "tanh",
+        "rel_l2_vs_H2048": {
+          "16": 0.18154124173960454,
+          "20": 0.09701136957723808,
+          "24": 0.08466133845951909,
+          "32": 0.037653231250072444,
+          "48": 0.015205677705617369,
+          "64": 0.006234061295564296,
+          "96": 0.0019376597037980153,
+          "128": 0.0006611046222886342,
+          "256": 4.8986114781122515e-05,
+          "512": 4.0435101461267626e-07
+        },
+        "empirical_loglog_slope": -4.007,
+        "empirical_exp_decay_gamma": 0.0557
+      },
+      "uniform_leg_tanh_bdryH2": {
+        "qmode": 3,
+        "activation": "tanh",
+        "rel_l2_vs_H2048": {
+          "16": 0.32600686694108394,
+          "20": 0.2908433386221672,
+          "24": 0.26724004322312267,
+          "32": 0.20671845775883882,
+          "48": 0.07935482149285307,
+          "64": 0.03581936269001643,
+          "96": 0.020573010419115342,
+          "128": 0.010647298926273393,
+          "256": 0.0023453366609816613,
+          "512": 0.00046795355473519274
+        },
+        "empirical_loglog_slope": -2.152,
+        "empirical_exp_decay_gamma": 0.0378
+      }
+    }
+  },
+  "test2_func_approx": {
+    "train_width": 32,
+    "eval_widths": [
+      16,
+      23,
+      31,
+      32,
+      47,
+      64,
+      127,
+      256,
+      512
+    ],
+    "models": {
+      "SCMIO_Zone3_Strict_B5_GELU": {
+        "B": 5,
+        "tau_sobolev": 0.02,
+        "genome_coded_bits": 1528,
+        "train_wall_sec": 2.17,
+        "widths": {
+          "16": {
+            "test_rel_l2": 0.26067,
+            "drift_vs_H512": 0.152469
+          },
+          "23": {
+            "test_rel_l2": 0.217071,
+            "drift_vs_H512": 0.070326
+          },
+          "31": {
+            "test_rel_l2": 0.205942,
+            "drift_vs_H512": 0.02661
+          },
+          "32": {
+            "test_rel_l2": 0.203247,
+            "drift_vs_H512": 0.024147
+          },
+          "47": {
+            "test_rel_l2": 0.203462,
+            "drift_vs_H512": 0.004675
+          },
+          "64": {
+            "test_rel_l2": 0.203662,
+            "drift_vs_H512": 0.001022
+          },
+          "127": {
+            "test_rel_l2": 0.20367,
+            "drift_vs_H512": 2e-06
+          },
+          "256": {
+            "test_rel_l2": 0.20367,
+            "drift_vs_H512": 0.0
+          },
+          "512": {
+            "test_rel_l2": 0.20367,
+            "drift_vs_H512": 0.0
+          }
+        }
+      },
+      "SCMIO_Zone3_Strict_B6_GELU": {
+        "B": 6,
+        "tau_sobolev": 0.02,
+        "genome_coded_bits": 1904,
+        "train_wall_sec": 1.65,
+        "widths": {
+          "16": {
+            "test_rel_l2": 0.49317,
+            "drift_vs_H512": 0.383464
+          },
+          "23": {
+            "test_rel_l2": 0.177581,
+            "drift_vs_H512": 0.165756
+          },
+          "31": {
+            "test_rel_l2": 0.191188,
+            "drift_vs_H512": 0.065561
+          },
+          "32": {
+            "test_rel_l2": 0.138691,
+            "drift_vs_H512": 0.072942
+          },
+          "47": {
+            "test_rel_l2": 0.171686,
+            "drift_vs_H512": 0.018908
+          },
+          "64": {
+            "test_rel_l2": 0.169884,
+            "drift_vs_H512": 0.007141
+          },
+          "127": {
+            "test_rel_l2": 0.171696,
+            "drift_vs_H512": 0.000188
+          },
+          "256": {
+            "test_rel_l2": 0.171645,
+            "drift_vs_H512": 0.0
+          },
+          "512": {
+            "test_rel_l2": 0.171645,
+            "drift_vs_H512": 0.0
+          }
+        }
+      },
+      "SCMIO_Zone3_Strict_B6_ReLU": {
+        "B": 6,
+        "tau_sobolev": 0.02,
+        "genome_coded_bits": 1904,
+        "train_wall_sec": 1.2,
+        "widths": {
+          "16": {
+            "test_rel_l2": 0.398796,
+            "drift_vs_H512": 0.364607
+          },
+          "23": {
+            "test_rel_l2": 0.187317,
+            "drift_vs_H512": 0.1091
+          },
+          "31": {
+            "test_rel_l2": 0.154995,
+            "drift_vs_H512": 0.064226
+          },
+          "32": {
+            "test_rel_l2": 0.131769,
+            "drift_vs_H512": 0.062594
+          },
+          "47": {
+            "test_rel_l2": 0.145752,
+            "drift_vs_H512": 0.026994
+          },
+          "64": {
+            "test_rel_l2": 0.143412,
+            "drift_vs_H512": 0.014441
+          },
+          "127": {
+            "test_rel_l2": 0.142525,
+            "drift_vs_H512": 0.003396
+          },
+          "256": {
+            "test_rel_l2": 0.142734,
+            "drift_vs_H512": 0.000904
+          },
+          "512": {
+            "test_rel_l2": 0.142666,
+            "drift_vs_H512": 0.0
+          }
+        }
+      },
+      "SCMIO_Zone2_Mid_B10_GELU": {
+        "B": 10,
+        "tau_sobolev": 0.0,
+        "genome_coded_bits": 3920,
+        "train_wall_sec": 1.05,
+        "widths": {
+          "16": {
+            "test_rel_l2": 2.133575,
+            "drift_vs_H512": 2.061839
+          },
+          "23": {
+            "test_rel_l2": 0.403876,
+            "drift_vs_H512": 0.398363
+          },
+          "31": {
+            "test_rel_l2": 0.22271,
+            "drift_vs_H512": 0.152746
+          },
+          "32": {
+            "test_rel_l2": 0.081096,
+            "drift_vs_H512": 0.169543
+          },
+          "47": {
+            "test_rel_l2": 0.197406,
+            "drift_vs_H512": 0.055629
+          },
+          "64": {
+            "test_rel_l2": 0.189261,
+            "drift_vs_H512": 0.025579
+          },
+          "127": {
+            "test_rel_l2": 0.183406,
+            "drift_vs_H512": 0.002409
+          },
+          "256": {
+            "test_rel_l2": 0.183538,
+            "drift_vs_H512": 2e-05
+          },
+          "512": {
+            "test_rel_l2": 0.18354,
+            "drift_vs_H512": 0.0
+          }
+        }
+      },
+      "SCMIO_Zone1_Super_B28_GELU": {
+        "B": 28,
+        "tau_sobolev": 0.0,
+        "genome_coded_bits": 22080,
+        "train_wall_sec": 1.09,
+        "widths": {
+          "16": {
+            "test_rel_l2": 1.388879,
+            "drift_vs_H512": 2.483869
+          },
+          "23": {
+            "test_rel_l2": 0.896401,
+            "drift_vs_H512": 1.715117
+          },
+          "31": {
+            "test_rel_l2": 0.80137,
+            "drift_vs_H512": 1.157673
+          },
+          "32": {
+            "test_rel_l2": 0.053579,
+            "drift_vs_H512": 1.421669
+          },
+          "47": {
+            "test_rel_l2": 0.836199,
+            "drift_vs_H512": 0.960606
+          },
+          "64": {
+            "test_rel_l2": 0.706054,
+            "drift_vs_H512": 0.22726
+          },
+          "127": {
+            "test_rel_l2": 0.677053,
+            "drift_vs_H512": 0.031344
+          },
+          "256": {
+            "test_rel_l2": 0.678146,
+            "drift_vs_H512": 0.004658
+          },
+          "512": {
+            "test_rel_l2": 0.678382,
+            "drift_vs_H512": 0.0
+          }
+        }
+      }
+    }
+  },
+  "test3_vision_3seed": {
+    "train_width": 32,
+    "eval_widths": [
+      16,
+      23,
+      31,
+      32,
+      47,
+      64,
+      127,
+      256,
+      512
+    ],
+    "datasets": {
+      "mnist": {
+        "SCMIO_Zone3_B6_GELU_4b": {
+          "B": 6,
+          "accounting_s0": {
+            "genome_raw_bits": 26368,
+            "genome_coded_bits": 26368,
+            "decoder_code_bits": 9728,
+            "total_executable_bits": 37344,
+            "max_fwd_err": 0.0,
+            "cross_process_deterministic": true
+          },
+          "genome_coded_bits_mean": 26096.0,
+          "widths_summary": {
+            "16": {
+              "id_acc_mean": 0.8899,
+              "id_acc_std": 0.02763,
+              "ood_mean_acc_mean": 0.71932,
+              "logit_drift_mean": 0.300829
+            },
+            "23": {
+              "id_acc_mean": 0.93643,
+              "id_acc_std": 0.0024,
+              "ood_mean_acc_mean": 0.76831,
+              "logit_drift_mean": 0.096887
+            },
+            "31": {
+              "id_acc_mean": 0.94023,
+              "id_acc_std": 0.00195,
+              "ood_mean_acc_mean": 0.77217,
+              "logit_drift_mean": 0.046666
+            },
+            "32": {
+              "id_acc_mean": 0.94093,
+              "id_acc_std": 0.00239,
+              "ood_mean_acc_mean": 0.77437,
+              "logit_drift_mean": 0.044143
+            },
+            "47": {
+              "id_acc_mean": 0.9404,
+              "id_acc_std": 0.0019,
+              "ood_mean_acc_mean": 0.77359,
+              "logit_drift_mean": 0.019446
+            },
+            "64": {
+              "id_acc_mean": 0.9402,
+              "id_acc_std": 0.00242,
+              "ood_mean_acc_mean": 0.77388,
+              "logit_drift_mean": 0.010364
+            },
+            "127": {
+              "id_acc_mean": 0.94043,
+              "id_acc_std": 0.00208,
+              "ood_mean_acc_mean": 0.77398,
+              "logit_drift_mean": 0.002704
+            },
+            "256": {
+              "id_acc_mean": 0.9404,
+              "id_acc_std": 0.00221,
+              "ood_mean_acc_mean": 0.77403,
+              "logit_drift_mean": 0.000719
+            },
+            "512": {
+              "id_acc_mean": 0.94043,
+              "id_acc_std": 0.00235,
+              "ood_mean_acc_mean": 0.77401,
+              "logit_drift_mean": 0.0
+            }
+          },
+          "seeds": [
+            {
+              "seed": 0,
+              "wall_sec": 2.56,
+              "genome_coded_bits": 26368,
+              "widths": {
+                "16": {
+                  "id_acc": 0.9053,
+                  "ood_mean_acc": 0.73843,
+                  "logit_drift_vs_H512": 0.275871
+                },
+                "23": {
+                  "id_acc": 0.9388,
+                  "ood_mean_acc": 0.77143,
+                  "logit_drift_vs_H512": 0.096212
+                },
+                "31": {
+                  "id_acc": 0.9422,
+                  "ood_mean_acc": 0.7765,
+                  "logit_drift_vs_H512": 0.046256
+                },
+                "32": {
+                  "id_acc": 0.9426,
+                  "ood_mean_acc": 0.7781,
+                  "logit_drift_vs_H512": 0.043817
+                },
+                "47": {
+                  "id_acc": 0.942,
+                  "ood_mean_acc": 0.77747,
+                  "logit_drift_vs_H512": 0.019408
+                },
+                "64": {
+                  "id_acc": 0.9424,
+                  "ood_mean_acc": 0.7777,
+                  "logit_drift_vs_H512": 0.010477
+                },
+                "127": {
+                  "id_acc": 0.9421,
+                  "ood_mean_acc": 0.7779,
+                  "logit_drift_vs_H512": 0.002756
+                },
+                "256": {
+                  "id_acc": 0.9421,
+                  "ood_mean_acc": 0.77793,
+                  "logit_drift_vs_H512": 0.000733
+                },
+                "512": {
+                  "id_acc": 0.9423,
+                  "ood_mean_acc": 0.7779,
+                  "logit_drift_vs_H512": 0.0
+                }
+              }
+            },
+            {
+              "seed": 1,
+              "wall_sec": 1.44,
+              "genome_coded_bits": 27368,
+              "widths": {
+                "16": {
+                  "id_acc": 0.9064,
+                  "ood_mean_acc": 0.72637,
+                  "logit_drift_vs_H512": 0.2985
+                },
+                "23": {
+                  "id_acc": 0.934,
+                  "ood_mean_acc": 0.7592,
+                  "logit_drift_vs_H512": 0.096793
+                },
+                "31": {
+                  "id_acc": 0.9383,
+                  "ood_mean_acc": 0.76273,
+                  "logit_drift_vs_H512": 0.048093
+                },
+                "32": {
+                  "id_acc": 0.9382,
+                  "ood_mean_acc": 0.76427,
+                  "logit_drift_vs_H512": 0.04484
+                },
+                "47": {
+                  "id_acc": 0.9383,
+                  "ood_mean_acc": 0.76393,
+                  "logit_drift_vs_H512": 0.019442
+                },
+                "64": {
+                  "id_acc": 0.9376,
+                  "ood_mean_acc": 0.76407,
+                  "logit_drift_vs_H512": 0.010318
+                },
+                "127": {
+                  "id_acc": 0.9381,
+                  "ood_mean_acc": 0.76377,
+                  "logit_drift_vs_H512": 0.002694
+                },
+                "256": {
+                  "id_acc": 0.9379,
+                  "ood_mean_acc": 0.7638,
+                  "logit_drift_vs_H512": 0.000727
+                },
+                "512": {
+                  "id_acc": 0.9378,
+                  "ood_mean_acc": 0.76377,
+                  "logit_drift_vs_H512": 0.0
+                }
+              }
+            },
+            {
+              "seed": 2,
+              "wall_sec": 1.29,
+              "genome_coded_bits": 24552,
+              "widths": {
+                "16": {
+                  "id_acc": 0.858,
+                  "ood_mean_acc": 0.69317,
+                  "logit_drift_vs_H512": 0.328116
+                },
+                "23": {
+                  "id_acc": 0.9365,
+                  "ood_mean_acc": 0.7743,
+                  "logit_drift_vs_H512": 0.097657
+                },
+                "31": {
+                  "id_acc": 0.9402,
+                  "ood_mean_acc": 0.77727,
+                  "logit_drift_vs_H512": 0.045648
+                },
+                "32": {
+                  "id_acc": 0.942,
+                  "ood_mean_acc": 0.78073,
+                  "logit_drift_vs_H512": 0.043772
+                },
+                "47": {
+                  "id_acc": 0.9409,
+                  "ood_mean_acc": 0.77937,
+                  "logit_drift_vs_H512": 0.019489
+                },
+                "64": {
+                  "id_acc": 0.9406,
+                  "ood_mean_acc": 0.77987,
+                  "logit_drift_vs_H512": 0.010298
+                },
+                "127": {
+                  "id_acc": 0.9411,
+                  "ood_mean_acc": 0.78027,
+                  "logit_drift_vs_H512": 0.002662
+                },
+                "256": {
+                  "id_acc": 0.9412,
+                  "ood_mean_acc": 0.78037,
+                  "logit_drift_vs_H512": 0.000698
+                },
+                "512": {
+                  "id_acc": 0.9412,
+                  "ood_mean_acc": 0.78037,
+                  "logit_drift_vs_H512": 0.0
+                }
+              }
+            }
+          ]
+        },
+        "SCMIO_Zone3_B6_ReLU_4b": {
+          "B": 6,
+          "accounting_s0": {
+            "genome_raw_bits": 26888,
+            "genome_coded_bits": 26888,
+            "decoder_code_bits": 9728,
+            "total_executable_bits": 37888,
+            "max_fwd_err": 0.0,
+            "cross_process_deterministic": true
+          },
+          "genome_coded_bits_mean": 26848.0,
+          "widths_summary": {
+            "16": {
+              "id_acc_mean": 0.88683,
+              "id_acc_std": 0.03534,
+              "ood_mean_acc_mean": 0.72049,
+              "logit_drift_mean": 0.300927
+            },
+            "23": {
+              "id_acc_mean": 0.93613,
+              "id_acc_std": 0.0017,
+              "ood_mean_acc_mean": 0.7701,
+              "logit_drift_mean": 0.095681
+            },
+            "31": {
+              "id_acc_mean": 0.9393,
+              "id_acc_std": 0.00231,
+              "ood_mean_acc_mean": 0.77277,
+              "logit_drift_mean": 0.046221
+            },
+            "32": {
+              "id_acc_mean": 0.9392,
+              "id_acc_std": 0.00315,
+              "ood_mean_acc_mean": 0.77425,
+              "logit_drift_mean": 0.04334
+            },
+            "47": {
+              "id_acc_mean": 0.9394,
+              "id_acc_std": 0.002,
+              "ood_mean_acc_mean": 0.77378,
+              "logit_drift_mean": 0.019158
+            },
+            "64": {
+              "id_acc_mean": 0.93917,
+              "id_acc_std": 0.00243,
+              "ood_mean_acc_mean": 0.7741,
+              "logit_drift_mean": 0.010052
+            },
+            "127": {
+              "id_acc_mean": 0.9395,
+              "id_acc_std": 0.0028,
+              "ood_mean_acc_mean": 0.77415,
+              "logit_drift_mean": 0.002497
+            },
+            "256": {
+              "id_acc_mean": 0.9394,
+              "id_acc_std": 0.00285,
+              "ood_mean_acc_mean": 0.77406,
+              "logit_drift_mean": 0.00067
+            },
+            "512": {
+              "id_acc_mean": 0.93947,
+              "id_acc_std": 0.0028,
+              "ood_mean_acc_mean": 0.774,
+              "logit_drift_mean": 0.0
+            }
+          },
+          "seeds": [
+            {
+              "seed": 0,
+              "wall_sec": 1.5,
+              "genome_coded_bits": 26888,
+              "widths": {
+                "16": {
+                  "id_acc": 0.9159,
+                  "ood_mean_acc": 0.7481,
+                  "logit_drift_vs_H512": 0.271344
+                },
+                "23": {
+                  "id_acc": 0.9381,
+                  "ood_mean_acc": 0.77217,
+                  "logit_drift_vs_H512": 0.089969
+                },
+                "31": {
+                  "id_acc": 0.9411,
+                  "ood_mean_acc": 0.77627,
+                  "logit_drift_vs_H512": 0.044167
+                },
+                "32": {
+                  "id_acc": 0.9424,
+                  "ood_mean_acc": 0.779,
+                  "logit_drift_vs_H512": 0.040834
+                },
+                "47": {
+                  "id_acc": 0.9414,
+                  "ood_mean_acc": 0.77737,
+                  "logit_drift_vs_H512": 0.018034
+                },
+                "64": {
+                  "id_acc": 0.9418,
+                  "ood_mean_acc": 0.77833,
+                  "logit_drift_vs_H512": 0.009528
+                },
+                "127": {
+                  "id_acc": 0.9423,
+                  "ood_mean_acc": 0.77827,
+                  "logit_drift_vs_H512": 0.002438
+                },
+                "256": {
+                  "id_acc": 0.9423,
+                  "ood_mean_acc": 0.77823,
+                  "logit_drift_vs_H512": 0.000652
+                },
+                "512": {
+                  "id_acc": 0.9422,
+                  "ood_mean_acc": 0.77817,
+                  "logit_drift_vs_H512": 0.0
+                }
+              }
+            },
+            {
+              "seed": 1,
+              "wall_sec": 1.25,
+              "genome_coded_bits": 27016,
+              "widths": {
+                "16": {
+                  "id_acc": 0.8971,
+                  "ood_mean_acc": 0.7235,
+                  "logit_drift_vs_H512": 0.276304
+                },
+                "23": {
+                  "id_acc": 0.9352,
+                  "ood_mean_acc": 0.76747,
+                  "logit_drift_vs_H512": 0.080647
+                },
+                "31": {
+                  "id_acc": 0.9367,
+                  "ood_mean_acc": 0.76737,
+                  "logit_drift_vs_H512": 0.04112
+                },
+                "32": {
+                  "id_acc": 0.9361,
+                  "ood_mean_acc": 0.76847,
+                  "logit_drift_vs_H512": 0.037688
+                },
+                "47": {
+                  "id_acc": 0.9374,
+                  "ood_mean_acc": 0.768,
+                  "logit_drift_vs_H512": 0.016851
+                },
+                "64": {
+                  "id_acc": 0.937,
+                  "ood_mean_acc": 0.76817,
+                  "logit_drift_vs_H512": 0.008847
+                },
+                "127": {
+                  "id_acc": 0.9367,
+                  "ood_mean_acc": 0.76807,
+                  "logit_drift_vs_H512": 0.002185
+                },
+                "256": {
+                  "id_acc": 0.9366,
+                  "ood_mean_acc": 0.76783,
+                  "logit_drift_vs_H512": 0.000583
+                },
+                "512": {
+                  "id_acc": 0.9366,
+                  "ood_mean_acc": 0.76783,
+                  "logit_drift_vs_H512": 0.0
+                }
+              }
+            },
+            {
+              "seed": 2,
+              "wall_sec": 1.02,
+              "genome_coded_bits": 26640,
+              "widths": {
+                "16": {
+                  "id_acc": 0.8475,
+                  "ood_mean_acc": 0.68987,
+                  "logit_drift_vs_H512": 0.355133
+                },
+                "23": {
+                  "id_acc": 0.9351,
+                  "ood_mean_acc": 0.77067,
+                  "logit_drift_vs_H512": 0.116426
+                },
+                "31": {
+                  "id_acc": 0.9401,
+                  "ood_mean_acc": 0.77467,
+                  "logit_drift_vs_H512": 0.053376
+                },
+                "32": {
+                  "id_acc": 0.9391,
+                  "ood_mean_acc": 0.77527,
+                  "logit_drift_vs_H512": 0.051499
+                },
+                "47": {
+                  "id_acc": 0.9394,
+                  "ood_mean_acc": 0.77597,
+                  "logit_drift_vs_H512": 0.02259
+                },
+                "64": {
+                  "id_acc": 0.9387,
+                  "ood_mean_acc": 0.7758,
+                  "logit_drift_vs_H512": 0.01178
+                },
+                "127": {
+                  "id_acc": 0.9395,
+                  "ood_mean_acc": 0.7761,
+                  "logit_drift_vs_H512": 0.002867
+                },
+                "256": {
+                  "id_acc": 0.9393,
+                  "ood_mean_acc": 0.77613,
+                  "logit_drift_vs_H512": 0.000776
+                },
+                "512": {
+                  "id_acc": 0.9396,
+                  "ood_mean_acc": 0.776,
+                  "logit_drift_vs_H512": 0.0
+                }
+              }
+            }
+          ]
+        },
+        "SCMIO_Zone2_B10_GELU_4b": {
+          "B": 10,
+          "accounting_s0": {
+            "genome_raw_bits": 39176,
+            "genome_coded_bits": 39176,
+            "decoder_code_bits": 9728,
+            "total_executable_bits": 50368,
+            "max_fwd_err": 0.0,
+            "cross_process_deterministic": true
+          },
+          "genome_coded_bits_mean": 40733.3,
+          "widths_summary": {
+            "16": {
+              "id_acc_mean": 0.42877,
+              "id_acc_std": 0.09454,
+              "ood_mean_acc_mean": 0.35818,
+              "logit_drift_mean": 1.352494
+            },
+            "23": {
+              "id_acc_mean": 0.85167,
+              "id_acc_std": 0.08341,
+              "ood_mean_acc_mean": 0.69449,
+              "logit_drift_mean": 0.46792
+            },
+            "31": {
+              "id_acc_mean": 0.94693,
+              "id_acc_std": 0.00591,
+              "ood_mean_acc_mean": 0.78456,
+              "logit_drift_mean": 0.139553
+            },
+            "32": {
+              "id_acc_mean": 0.9573,
+              "id_acc_std": 0.00195,
+              "ood_mean_acc_mean": 0.79731,
+              "logit_drift_mean": 0.130838
+            },
+            "47": {
+              "id_acc_mean": 0.9524,
+              "id_acc_std": 0.0041,
+              "ood_mean_acc_mean": 0.79125,
+              "logit_drift_mean": 0.054209
+            },
+            "64": {
+              "id_acc_mean": 0.95303,
+              "id_acc_std": 0.00435,
+              "ood_mean_acc_mean": 0.79181,
+              "logit_drift_mean": 0.028392
+            },
+            "127": {
+              "id_acc_mean": 0.95323,
+              "id_acc_std": 0.00415,
+              "ood_mean_acc_mean": 0.7922,
+              "logit_drift_mean": 0.006991
+            },
+            "256": {
+              "id_acc_mean": 0.95317,
+              "id_acc_std": 0.00386,
+              "ood_mean_acc_mean": 0.79204,
+              "logit_drift_mean": 0.001904
+            },
+            "512": {
+              "id_acc_mean": 0.95313,
+              "id_acc_std": 0.00385,
+              "ood_mean_acc_mean": 0.79209,
+              "logit_drift_mean": 0.0
+            }
+          },
+          "seeds": [
+            {
+              "seed": 0,
+              "wall_sec": 1.19,
+              "genome_coded_bits": 39176,
+              "widths": {
+                "16": {
+                  "id_acc": 0.3495,
+                  "ood_mean_acc": 0.2949,
+                  "logit_drift_vs_H512": 1.543324
+                },
+                "23": {
+                  "id_acc": 0.8847,
+                  "ood_mean_acc": 0.71707,
+                  "logit_drift_vs_H512": 0.408837
+                },
+                "31": {
+                  "id_acc": 0.9485,
+                  "ood_mean_acc": 0.78433,
+                  "logit_drift_vs_H512": 0.134243
+                },
+                "32": {
+                  "id_acc": 0.9572,
+                  "ood_mean_acc": 0.79577,
+                  "logit_drift_vs_H512": 0.117759
+                },
+                "47": {
+                  "id_acc": 0.9524,
+                  "ood_mean_acc": 0.7891,
+                  "logit_drift_vs_H512": 0.048246
+                },
+                "64": {
+                  "id_acc": 0.9528,
+                  "ood_mean_acc": 0.78893,
+                  "logit_drift_vs_H512": 0.025329
+                },
+                "127": {
+                  "id_acc": 0.9532,
+                  "ood_mean_acc": 0.79027,
+                  "logit_drift_vs_H512": 0.006277
+                },
+                "256": {
+                  "id_acc": 0.9534,
+                  "ood_mean_acc": 0.79013,
+                  "logit_drift_vs_H512": 0.001714
+                },
+                "512": {
+                  "id_acc": 0.9533,
+                  "ood_mean_acc": 0.79003,
+                  "logit_drift_vs_H512": 0.0
+                }
+              }
+            },
+            {
+              "seed": 1,
+              "wall_sec": 1.06,
+              "genome_coded_bits": 40264,
+              "widths": {
+                "16": {
+                  "id_acc": 0.4034,
+                  "ood_mean_acc": 0.34577,
+                  "logit_drift_vs_H512": 1.563062
+                },
+                "23": {
+                  "id_acc": 0.7568,
+                  "ood_mean_acc": 0.61757,
+                  "logit_drift_vs_H512": 0.640749
+                },
+                "31": {
+                  "id_acc": 0.9404,
+                  "ood_mean_acc": 0.77807,
+                  "logit_drift_vs_H512": 0.171343
+                },
+                "32": {
+                  "id_acc": 0.9554,
+                  "ood_mean_acc": 0.79753,
+                  "logit_drift_vs_H512": 0.162356
+                },
+                "47": {
+                  "id_acc": 0.9483,
+                  "ood_mean_acc": 0.78857,
+                  "logit_drift_vs_H512": 0.06711
+                },
+                "64": {
+                  "id_acc": 0.9488,
+                  "ood_mean_acc": 0.78913,
+                  "logit_drift_vs_H512": 0.035458
+                },
+                "127": {
+                  "id_acc": 0.9491,
+                  "ood_mean_acc": 0.78883,
+                  "logit_drift_vs_H512": 0.008573
+                },
+                "256": {
+                  "id_acc": 0.9492,
+                  "ood_mean_acc": 0.7887,
+                  "logit_drift_vs_H512": 0.002355
+                },
+                "512": {
+                  "id_acc": 0.9492,
+                  "ood_mean_acc": 0.7887,
+                  "logit_drift_vs_H512": 0.0
+                }
+              }
+            },
+            {
+              "seed": 2,
+              "wall_sec": 1.1,
+              "genome_coded_bits": 42760,
+              "widths": {
+                "16": {
+                  "id_acc": 0.5334,
+                  "ood_mean_acc": 0.43387,
+                  "logit_drift_vs_H512": 0.951095
+                },
+                "23": {
+                  "id_acc": 0.9135,
+                  "ood_mean_acc": 0.74883,
+                  "logit_drift_vs_H512": 0.354173
+                },
+                "31": {
+                  "id_acc": 0.9519,
+                  "ood_mean_acc": 0.79127,
+                  "logit_drift_vs_H512": 0.113073
+                },
+                "32": {
+                  "id_acc": 0.9593,
+                  "ood_mean_acc": 0.79863,
+                  "logit_drift_vs_H512": 0.112399
+                },
+                "47": {
+                  "id_acc": 0.9565,
+                  "ood_mean_acc": 0.79607,
+                  "logit_drift_vs_H512": 0.047271
+                },
+                "64": {
+                  "id_acc": 0.9575,
+                  "ood_mean_acc": 0.79737,
+                  "logit_drift_vs_H512": 0.02439
+                },
+                "127": {
+                  "id_acc": 0.9574,
+                  "ood_mean_acc": 0.7975,
+                  "logit_drift_vs_H512": 0.006123
+                },
+                "256": {
+                  "id_acc": 0.9569,
+                  "ood_mean_acc": 0.7973,
+                  "logit_drift_vs_H512": 0.001643
+                },
+                "512": {
+                  "id_acc": 0.9569,
+                  "ood_mean_acc": 0.79753,
+                  "logit_drift_vs_H512": 0.0
+                }
+              }
+            }
+          ]
+        },
+        "SCMIO_Zone1_B28_GELU_4b": {
+          "B": 28,
+          "accounting_s0": {
+            "genome_raw_bits": 95016,
+            "genome_coded_bits": 95016,
+            "decoder_code_bits": 9728,
+            "total_executable_bits": 106944,
+            "max_fwd_err": 0.0,
+            "cross_process_deterministic": true
+          },
+          "genome_coded_bits_mean": 100861.3,
+          "widths_summary": {
+            "16": {
+              "id_acc_mean": 0.11623,
+              "id_acc_std": 0.07118,
+              "ood_mean_acc_mean": 0.11463,
+              "logit_drift_mean": 1.690907
+            },
+            "23": {
+              "id_acc_mean": 0.2938,
+              "id_acc_std": 0.02839,
+              "ood_mean_acc_mean": 0.25723,
+              "logit_drift_mean": 2.979455
+            },
+            "31": {
+              "id_acc_mean": 0.3193,
+              "id_acc_std": 0.09972,
+              "ood_mean_acc_mean": 0.27536,
+              "logit_drift_mean": 1.645425
+            },
+            "32": {
+              "id_acc_mean": 0.9655,
+              "id_acc_std": 0.00113,
+              "ood_mean_acc_mean": 0.81252,
+              "logit_drift_mean": 2.770571
+            },
+            "47": {
+              "id_acc_mean": 0.53507,
+              "id_acc_std": 0.05004,
+              "ood_mean_acc_mean": 0.43671,
+              "logit_drift_mean": 0.883472
+            },
+            "64": {
+              "id_acc_mean": 0.6117,
+              "id_acc_std": 0.0533,
+              "ood_mean_acc_mean": 0.50099,
+              "logit_drift_mean": 0.345019
+            },
+            "127": {
+              "id_acc_mean": 0.80243,
+              "id_acc_std": 0.05119,
+              "ood_mean_acc_mean": 0.65713,
+              "logit_drift_mean": 0.047868
+            },
+            "256": {
+              "id_acc_mean": 0.79953,
+              "id_acc_std": 0.0552,
+              "ood_mean_acc_mean": 0.6559,
+              "logit_drift_mean": 0.01191
+            },
+            "512": {
+              "id_acc_mean": 0.7999,
+              "id_acc_std": 0.05468,
+              "ood_mean_acc_mean": 0.65614,
+              "logit_drift_mean": 0.0
+            }
+          },
+          "seeds": [
+            {
+              "seed": 0,
+              "wall_sec": 1.01,
+              "genome_coded_bits": 95016,
+              "widths": {
+                "16": {
+                  "id_acc": 0.0905,
+                  "ood_mean_acc": 0.089,
+                  "logit_drift_vs_H512": 2.30444
+                },
+                "23": {
+                  "id_acc": 0.2745,
+                  "ood_mean_acc": 0.23777,
+                  "logit_drift_vs_H512": 2.753158
+                },
+                "31": {
+                  "id_acc": 0.3703,
+                  "ood_mean_acc": 0.31677,
+                  "logit_drift_vs_H512": 1.542926
+                },
+                "32": {
+                  "id_acc": 0.9649,
+                  "ood_mean_acc": 0.8094,
+                  "logit_drift_vs_H512": 2.782171
+                },
+                "47": {
+                  "id_acc": 0.4961,
+                  "ood_mean_acc": 0.41653,
+                  "logit_drift_vs_H512": 1.087669
+                },
+                "64": {
+                  "id_acc": 0.5944,
+                  "ood_mean_acc": 0.48623,
+                  "logit_drift_vs_H512": 0.352311
+                },
+                "127": {
+                  "id_acc": 0.7657,
+                  "ood_mean_acc": 0.6309,
+                  "logit_drift_vs_H512": 0.049647
+                },
+                "256": {
+                  "id_acc": 0.7606,
+                  "ood_mean_acc": 0.6275,
+                  "logit_drift_vs_H512": 0.012141
+                },
+                "512": {
+                  "id_acc": 0.7615,
+                  "ood_mean_acc": 0.62723,
+                  "logit_drift_vs_H512": 0.0
+                }
+              }
+            },
+            {
+              "seed": 1,
+              "wall_sec": 1.39,
+              "genome_coded_bits": 98920,
+              "widths": {
+                "16": {
+                  "id_acc": 0.1967,
+                  "ood_mean_acc": 0.18057,
+                  "logit_drift_vs_H512": 1.240055
+                },
+                "23": {
+                  "id_acc": 0.2805,
+                  "ood_mean_acc": 0.2556,
+                  "logit_drift_vs_H512": 2.599822
+                },
+                "31": {
+                  "id_acc": 0.3832,
+                  "ood_mean_acc": 0.3234,
+                  "logit_drift_vs_H512": 1.397226
+                },
+                "32": {
+                  "id_acc": 0.9668,
+                  "ood_mean_acc": 0.81603,
+                  "logit_drift_vs_H512": 3.150973
+                },
+                "47": {
+                  "id_acc": 0.5915,
+                  "ood_mean_acc": 0.4805,
+                  "logit_drift_vs_H512": 0.84155
+                },
+                "64": {
+                  "id_acc": 0.6715,
+                  "ood_mean_acc": 0.55523,
+                  "logit_drift_vs_H512": 0.320591
+                },
+                "127": {
+                  "id_acc": 0.8609,
+                  "ood_mean_acc": 0.7067,
+                  "logit_drift_vs_H512": 0.045036
+                },
+                "256": {
+                  "id_acc": 0.8627,
+                  "ood_mean_acc": 0.70943,
+                  "logit_drift_vs_H512": 0.01144
+                },
+                "512": {
+                  "id_acc": 0.8625,
+                  "ood_mean_acc": 0.70963,
+                  "logit_drift_vs_H512": 0.0
+                }
+              }
+            },
+            {
+              "seed": 2,
+              "wall_sec": 1.44,
+              "genome_coded_bits": 108648,
+              "widths": {
+                "16": {
+                  "id_acc": 0.0615,
+                  "ood_mean_acc": 0.07433,
+                  "logit_drift_vs_H512": 1.528226
+                },
+                "23": {
+                  "id_acc": 0.3264,
+                  "ood_mean_acc": 0.27833,
+                  "logit_drift_vs_H512": 3.585386
+                },
+                "31": {
+                  "id_acc": 0.2044,
+                  "ood_mean_acc": 0.1859,
+                  "logit_drift_vs_H512": 1.996123
+                },
+                "32": {
+                  "id_acc": 0.9648,
+                  "ood_mean_acc": 0.81213,
+                  "logit_drift_vs_H512": 2.37857
+                },
+                "47": {
+                  "id_acc": 0.5176,
+                  "ood_mean_acc": 0.4131,
+                  "logit_drift_vs_H512": 0.721198
+                },
+                "64": {
+                  "id_acc": 0.5692,
+                  "ood_mean_acc": 0.4615,
+                  "logit_drift_vs_H512": 0.362155
+                },
+                "127": {
+                  "id_acc": 0.7807,
+                  "ood_mean_acc": 0.6338,
+                  "logit_drift_vs_H512": 0.048922
+                },
+                "256": {
+                  "id_acc": 0.7753,
+                  "ood_mean_acc": 0.63077,
+                  "logit_drift_vs_H512": 0.012149
+                },
+                "512": {
+                  "id_acc": 0.7757,
+                  "ood_mean_acc": 0.63157,
+                  "logit_drift_vs_H512": 0.0
+                }
+              }
+            }
+          ]
+        }
+      },
+      "fashion_mnist": {
+        "SCMIO_Zone3_B6_GELU_4b": {
+          "B": 6,
+          "accounting_s0": {
+            "genome_raw_bits": 26744,
+            "genome_coded_bits": 26744,
+            "decoder_code_bits": 9728,
+            "total_executable_bits": 37728,
+            "max_fwd_err": 0.0,
+            "cross_process_deterministic": true
+          },
+          "genome_coded_bits_mean": 25957.3,
+          "widths_summary": {
+            "16": {
+              "id_acc_mean": 0.80203,
+              "id_acc_std": 0.03873,
+              "ood_mean_acc_mean": 0.62378,
+              "logit_drift_mean": 0.2836
+            },
+            "23": {
+              "id_acc_mean": 0.8452,
+              "id_acc_std": 0.00656,
+              "ood_mean_acc_mean": 0.66351,
+              "logit_drift_mean": 0.081956
+            },
+            "31": {
+              "id_acc_mean": 0.85113,
+              "id_acc_std": 0.00321,
+              "ood_mean_acc_mean": 0.66972,
+              "logit_drift_mean": 0.042135
+            },
+            "32": {
+              "id_acc_mean": 0.85147,
+              "id_acc_std": 0.00221,
+              "ood_mean_acc_mean": 0.67042,
+              "logit_drift_mean": 0.038154
+            },
+            "47": {
+              "id_acc_mean": 0.8505,
+              "id_acc_std": 0.00372,
+              "ood_mean_acc_mean": 0.67067,
+              "logit_drift_mean": 0.017056
+            },
+            "64": {
+              "id_acc_mean": 0.85103,
+              "id_acc_std": 0.00346,
+              "ood_mean_acc_mean": 0.67118,
+              "logit_drift_mean": 0.009262
+            },
+            "127": {
+              "id_acc_mean": 0.8516,
+              "id_acc_std": 0.00321,
+              "ood_mean_acc_mean": 0.67148,
+              "logit_drift_mean": 0.002394
+            },
+            "256": {
+              "id_acc_mean": 0.85117,
+              "id_acc_std": 0.00315,
+              "ood_mean_acc_mean": 0.67124,
+              "logit_drift_mean": 0.000631
+            },
+            "512": {
+              "id_acc_mean": 0.85123,
+              "id_acc_std": 0.00318,
+              "ood_mean_acc_mean": 0.67121,
+              "logit_drift_mean": 0.0
+            }
+          },
+          "seeds": [
+            {
+              "seed": 0,
+              "wall_sec": 1.09,
+              "genome_coded_bits": 26744,
+              "widths": {
+                "16": {
+                  "id_acc": 0.8268,
+                  "ood_mean_acc": 0.65423,
+                  "logit_drift_vs_H512": 0.239743
+                },
+                "23": {
+                  "id_acc": 0.852,
+                  "ood_mean_acc": 0.6774,
+                  "logit_drift_vs_H512": 0.070627
+                },
+                "31": {
+                  "id_acc": 0.8545,
+                  "ood_mean_acc": 0.67903,
+                  "logit_drift_vs_H512": 0.036724
+                },
+                "32": {
+                  "id_acc": 0.854,
+                  "ood_mean_acc": 0.67963,
+                  "logit_drift_vs_H512": 0.032922
+                },
+                "47": {
+                  "id_acc": 0.8548,
+                  "ood_mean_acc": 0.68033,
+                  "logit_drift_vs_H512": 0.015872
+                },
+                "64": {
+                  "id_acc": 0.855,
+                  "ood_mean_acc": 0.68167,
+                  "logit_drift_vs_H512": 0.008382
+                },
+                "127": {
+                  "id_acc": 0.8553,
+                  "ood_mean_acc": 0.68187,
+                  "logit_drift_vs_H512": 0.002222
+                },
+                "256": {
+                  "id_acc": 0.8548,
+                  "ood_mean_acc": 0.68183,
+                  "logit_drift_vs_H512": 0.00058
+                },
+                "512": {
+                  "id_acc": 0.8549,
+                  "ood_mean_acc": 0.68177,
+                  "logit_drift_vs_H512": 0.0
+                }
+              }
+            },
+            {
+              "seed": 1,
+              "wall_sec": 1.49,
+              "genome_coded_bits": 24432,
+              "widths": {
+                "16": {
+                  "id_acc": 0.8219,
+                  "ood_mean_acc": 0.63747,
+                  "logit_drift_vs_H512": 0.258
+                },
+                "23": {
+                  "id_acc": 0.8447,
+                  "ood_mean_acc": 0.66467,
+                  "logit_drift_vs_H512": 0.074795
+                },
+                "31": {
+                  "id_acc": 0.8481,
+                  "ood_mean_acc": 0.66693,
+                  "logit_drift_vs_H512": 0.041335
+                },
+                "32": {
+                  "id_acc": 0.8499,
+                  "ood_mean_acc": 0.66773,
+                  "logit_drift_vs_H512": 0.037399
+                },
+                "47": {
+                  "id_acc": 0.8484,
+                  "ood_mean_acc": 0.66907,
+                  "logit_drift_vs_H512": 0.015093
+                },
+                "64": {
+                  "id_acc": 0.8486,
+                  "ood_mean_acc": 0.66857,
+                  "logit_drift_vs_H512": 0.007873
+                },
+                "127": {
+                  "id_acc": 0.8499,
+                  "ood_mean_acc": 0.66903,
+                  "logit_drift_vs_H512": 0.002074
+                },
+                "256": {
+                  "id_acc": 0.8495,
+                  "ood_mean_acc": 0.66873,
+                  "logit_drift_vs_H512": 0.000548
+                },
+                "512": {
+                  "id_acc": 0.8494,
+                  "ood_mean_acc": 0.6687,
+                  "logit_drift_vs_H512": 0.0
+                }
+              }
+            },
+            {
+              "seed": 2,
+              "wall_sec": 1.33,
+              "genome_coded_bits": 26696,
+              "widths": {
+                "16": {
+                  "id_acc": 0.7574,
+                  "ood_mean_acc": 0.57963,
+                  "logit_drift_vs_H512": 0.353057
+                },
+                "23": {
+                  "id_acc": 0.8389,
+                  "ood_mean_acc": 0.64847,
+                  "logit_drift_vs_H512": 0.100445
+                },
+                "31": {
+                  "id_acc": 0.8508,
+                  "ood_mean_acc": 0.6632,
+                  "logit_drift_vs_H512": 0.048346
+                },
+                "32": {
+                  "id_acc": 0.8505,
+                  "ood_mean_acc": 0.6639,
+                  "logit_drift_vs_H512": 0.04414
+                },
+                "47": {
+                  "id_acc": 0.8483,
+                  "ood_mean_acc": 0.6626,
+                  "logit_drift_vs_H512": 0.020202
+                },
+                "64": {
+                  "id_acc": 0.8495,
+                  "ood_mean_acc": 0.6633,
+                  "logit_drift_vs_H512": 0.011532
+                },
+                "127": {
+                  "id_acc": 0.8496,
+                  "ood_mean_acc": 0.66353,
+                  "logit_drift_vs_H512": 0.002887
+                },
+                "256": {
+                  "id_acc": 0.8492,
+                  "ood_mean_acc": 0.66317,
+                  "logit_drift_vs_H512": 0.000764
+                },
+                "512": {
+                  "id_acc": 0.8494,
+                  "ood_mean_acc": 0.66317,
+                  "logit_drift_vs_H512": 0.0
+                }
+              }
+            }
+          ]
+        },
+        "SCMIO_Zone3_B6_ReLU_4b": {
+          "B": 6,
+          "accounting_s0": {
+            "genome_raw_bits": 27120,
+            "genome_coded_bits": 27120,
+            "decoder_code_bits": 9728,
+            "total_executable_bits": 38112,
+            "max_fwd_err": 0.0,
+            "cross_process_deterministic": true
+          },
+          "genome_coded_bits_mean": 25928.0,
+          "widths_summary": {
+            "16": {
+              "id_acc_mean": 0.81543,
+              "id_acc_std": 0.01469,
+              "ood_mean_acc_mean": 0.63205,
+              "logit_drift_mean": 0.276473
+            },
+            "23": {
+              "id_acc_mean": 0.8466,
+              "id_acc_std": 0.00916,
+              "ood_mean_acc_mean": 0.66397,
+              "logit_drift_mean": 0.077524
+            },
+            "31": {
+              "id_acc_mean": 0.85387,
+              "id_acc_std": 0.00188,
+              "ood_mean_acc_mean": 0.67064,
+              "logit_drift_mean": 0.0395
+            },
+            "32": {
+              "id_acc_mean": 0.8555,
+              "id_acc_std": 0.00062,
+              "ood_mean_acc_mean": 0.67101,
+              "logit_drift_mean": 0.036402
+            },
+            "47": {
+              "id_acc_mean": 0.8544,
+              "id_acc_std": 0.00259,
+              "ood_mean_acc_mean": 0.67194,
+              "logit_drift_mean": 0.016266
+            },
+            "64": {
+              "id_acc_mean": 0.85433,
+              "id_acc_std": 0.00191,
+              "ood_mean_acc_mean": 0.67181,
+              "logit_drift_mean": 0.008594
+            },
+            "127": {
+              "id_acc_mean": 0.85433,
+              "id_acc_std": 0.00178,
+              "ood_mean_acc_mean": 0.67206,
+              "logit_drift_mean": 0.00217
+            },
+            "256": {
+              "id_acc_mean": 0.85473,
+              "id_acc_std": 0.00175,
+              "ood_mean_acc_mean": 0.67202,
+              "logit_drift_mean": 0.000568
+            },
+            "512": {
+              "id_acc_mean": 0.8547,
+              "id_acc_std": 0.00181,
+              "ood_mean_acc_mean": 0.67203,
+              "logit_drift_mean": 0.0
+            }
+          },
+          "seeds": [
+            {
+              "seed": 0,
+              "wall_sec": 1.11,
+              "genome_coded_bits": 27120,
+              "widths": {
+                "16": {
+                  "id_acc": 0.82,
+                  "ood_mean_acc": 0.64417,
+                  "logit_drift_vs_H512": 0.2697
+                },
+                "23": {
+                  "id_acc": 0.8461,
+                  "ood_mean_acc": 0.6752,
+                  "logit_drift_vs_H512": 0.078551
+                },
+                "31": {
+                  "id_acc": 0.8535,
+                  "ood_mean_acc": 0.6805,
+                  "logit_drift_vs_H512": 0.039825
+                },
+                "32": {
+                  "id_acc": 0.8557,
+                  "ood_mean_acc": 0.68077,
+                  "logit_drift_vs_H512": 0.037386
+                },
+                "47": {
+                  "id_acc": 0.8552,
+                  "ood_mean_acc": 0.68027,
+                  "logit_drift_vs_H512": 0.016744
+                },
+                "64": {
+                  "id_acc": 0.8549,
+                  "ood_mean_acc": 0.68077,
+                  "logit_drift_vs_H512": 0.008743
+                },
+                "127": {
+                  "id_acc": 0.8547,
+                  "ood_mean_acc": 0.68053,
+                  "logit_drift_vs_H512": 0.002224
+                },
+                "256": {
+                  "id_acc": 0.8552,
+                  "ood_mean_acc": 0.68053,
+                  "logit_drift_vs_H512": 0.000579
+                },
+                "512": {
+                  "id_acc": 0.8549,
+                  "ood_mean_acc": 0.68047,
+                  "logit_drift_vs_H512": 0.0
+                }
+              }
+            },
+            {
+              "seed": 1,
+              "wall_sec": 1.44,
+              "genome_coded_bits": 24192,
+              "widths": {
+                "16": {
+                  "id_acc": 0.8273,
+                  "ood_mean_acc": 0.6405,
+                  "logit_drift_vs_H512": 0.195634
+                },
+                "23": {
+                  "id_acc": 0.856,
+                  "ood_mean_acc": 0.66417,
+                  "logit_drift_vs_H512": 0.05817
+                },
+                "31": {
+                  "id_acc": 0.8559,
+                  "ood_mean_acc": 0.6644,
+                  "logit_drift_vs_H512": 0.030181
+                },
+                "32": {
+                  "id_acc": 0.856,
+                  "ood_mean_acc": 0.6653,
+                  "logit_drift_vs_H512": 0.026825
+                },
+                "47": {
+                  "id_acc": 0.8565,
+                  "ood_mean_acc": 0.66713,
+                  "logit_drift_vs_H512": 0.011795
+                },
+                "64": {
+                  "id_acc": 0.8559,
+                  "ood_mean_acc": 0.66643,
+                  "logit_drift_vs_H512": 0.006309
+                },
+                "127": {
+                  "id_acc": 0.8559,
+                  "ood_mean_acc": 0.66707,
+                  "logit_drift_vs_H512": 0.001615
+                },
+                "256": {
+                  "id_acc": 0.8562,
+                  "ood_mean_acc": 0.6669,
+                  "logit_drift_vs_H512": 0.000419
+                },
+                "512": {
+                  "id_acc": 0.8564,
+                  "ood_mean_acc": 0.66703,
+                  "logit_drift_vs_H512": 0.0
+                }
+              }
+            },
+            {
+              "seed": 2,
+              "wall_sec": 1.41,
+              "genome_coded_bits": 26472,
+              "widths": {
+                "16": {
+                  "id_acc": 0.799,
+                  "ood_mean_acc": 0.61147,
+                  "logit_drift_vs_H512": 0.364084
+                },
+                "23": {
+                  "id_acc": 0.8377,
+                  "ood_mean_acc": 0.65253,
+                  "logit_drift_vs_H512": 0.095852
+                },
+                "31": {
+                  "id_acc": 0.8522,
+                  "ood_mean_acc": 0.66703,
+                  "logit_drift_vs_H512": 0.048493
+                },
+                "32": {
+                  "id_acc": 0.8548,
+                  "ood_mean_acc": 0.66697,
+                  "logit_drift_vs_H512": 0.044996
+                },
+                "47": {
+                  "id_acc": 0.8515,
+                  "ood_mean_acc": 0.66843,
+                  "logit_drift_vs_H512": 0.02026
+                },
+                "64": {
+                  "id_acc": 0.8522,
+                  "ood_mean_acc": 0.66823,
+                  "logit_drift_vs_H512": 0.01073
+                },
+                "127": {
+                  "id_acc": 0.8524,
+                  "ood_mean_acc": 0.66857,
+                  "logit_drift_vs_H512": 0.002671
+                },
+                "256": {
+                  "id_acc": 0.8528,
+                  "ood_mean_acc": 0.66863,
+                  "logit_drift_vs_H512": 0.000705
+                },
+                "512": {
+                  "id_acc": 0.8528,
+                  "ood_mean_acc": 0.6686,
+                  "logit_drift_vs_H512": 0.0
+                }
+              }
+            }
+          ]
+        },
+        "SCMIO_Zone2_B10_GELU_4b": {
+          "B": 10,
+          "accounting_s0": {
+            "genome_raw_bits": 38120,
+            "genome_coded_bits": 38120,
+            "decoder_code_bits": 9728,
+            "total_executable_bits": 49280,
+            "max_fwd_err": 0.0,
+            "cross_process_deterministic": true
+          },
+          "genome_coded_bits_mean": 40402.7,
+          "widths_summary": {
+            "16": {
+              "id_acc_mean": 0.5307,
+              "id_acc_std": 0.03183,
+              "ood_mean_acc_mean": 0.42081,
+              "logit_drift_mean": 1.012834
+            },
+            "23": {
+              "id_acc_mean": 0.79727,
+              "id_acc_std": 0.02749,
+              "ood_mean_acc_mean": 0.6356,
+              "logit_drift_mean": 0.332017
+            },
+            "31": {
+              "id_acc_mean": 0.8505,
+              "id_acc_std": 0.00322,
+              "ood_mean_acc_mean": 0.67638,
+              "logit_drift_mean": 0.099354
+            },
+            "32": {
+              "id_acc_mean": 0.86317,
+              "id_acc_std": 0.0027,
+              "ood_mean_acc_mean": 0.68566,
+              "logit_drift_mean": 0.096292
+            },
+            "47": {
+              "id_acc_mean": 0.85673,
+              "id_acc_std": 0.00136,
+              "ood_mean_acc_mean": 0.68106,
+              "logit_drift_mean": 0.040294
+            },
+            "64": {
+              "id_acc_mean": 0.85643,
+              "id_acc_std": 0.00266,
+              "ood_mean_acc_mean": 0.68088,
+              "logit_drift_mean": 0.020219
+            },
+            "127": {
+              "id_acc_mean": 0.8575,
+              "id_acc_std": 0.00191,
+              "ood_mean_acc_mean": 0.68134,
+              "logit_drift_mean": 0.005066
+            },
+            "256": {
+              "id_acc_mean": 0.8577,
+              "id_acc_std": 0.0015,
+              "ood_mean_acc_mean": 0.68157,
+              "logit_drift_mean": 0.001393
+            },
+            "512": {
+              "id_acc_mean": 0.85757,
+              "id_acc_std": 0.0015,
+              "ood_mean_acc_mean": 0.6815,
+              "logit_drift_mean": 0.0
+            }
+          },
+          "seeds": [
+            {
+              "seed": 0,
+              "wall_sec": 1.32,
+              "genome_coded_bits": 38120,
+              "widths": {
+                "16": {
+                  "id_acc": 0.5508,
+                  "ood_mean_acc": 0.4307,
+                  "logit_drift_vs_H512": 0.930378
+                },
+                "23": {
+                  "id_acc": 0.8172,
+                  "ood_mean_acc": 0.64493,
+                  "logit_drift_vs_H512": 0.296335
+                },
+                "31": {
+                  "id_acc": 0.8501,
+                  "ood_mean_acc": 0.67677,
+                  "logit_drift_vs_H512": 0.100229
+                },
+                "32": {
+                  "id_acc": 0.8608,
+                  "ood_mean_acc": 0.68557,
+                  "logit_drift_vs_H512": 0.094031
+                },
+                "47": {
+                  "id_acc": 0.8559,
+                  "ood_mean_acc": 0.68307,
+                  "logit_drift_vs_H512": 0.039501
+                },
+                "64": {
+                  "id_acc": 0.8549,
+                  "ood_mean_acc": 0.6813,
+                  "logit_drift_vs_H512": 0.020401
+                },
+                "127": {
+                  "id_acc": 0.8557,
+                  "ood_mean_acc": 0.68163,
+                  "logit_drift_vs_H512": 0.00501
+                },
+                "256": {
+                  "id_acc": 0.8562,
+                  "ood_mean_acc": 0.6818,
+                  "logit_drift_vs_H512": 0.001407
+                },
+                "512": {
+                  "id_acc": 0.8561,
+                  "ood_mean_acc": 0.68167,
+                  "logit_drift_vs_H512": 0.0
+                }
+              }
+            },
+            {
+              "seed": 1,
+              "wall_sec": 5.92,
+              "genome_coded_bits": 39784,
+              "widths": {
+                "16": {
+                  "id_acc": 0.494,
+                  "ood_mean_acc": 0.40127,
+                  "logit_drift_vs_H512": 1.050569
+                },
+                "23": {
+                  "id_acc": 0.8087,
+                  "ood_mean_acc": 0.6385,
+                  "logit_drift_vs_H512": 0.309508
+                },
+                "31": {
+                  "id_acc": 0.8539,
+                  "ood_mean_acc": 0.673,
+                  "logit_drift_vs_H512": 0.091679
+                },
+                "32": {
+                  "id_acc": 0.8626,
+                  "ood_mean_acc": 0.68133,
+                  "logit_drift_vs_H512": 0.094749
+                },
+                "47": {
+                  "id_acc": 0.8583,
+                  "ood_mean_acc": 0.67563,
+                  "logit_drift_vs_H512": 0.040656
+                },
+                "64": {
+                  "id_acc": 0.8595,
+                  "ood_mean_acc": 0.6771,
+                  "logit_drift_vs_H512": 0.01839
+                },
+                "127": {
+                  "id_acc": 0.8595,
+                  "ood_mean_acc": 0.677,
+                  "logit_drift_vs_H512": 0.004759
+                },
+                "256": {
+                  "id_acc": 0.8592,
+                  "ood_mean_acc": 0.67707,
+                  "logit_drift_vs_H512": 0.001286
+                },
+                "512": {
+                  "id_acc": 0.8591,
+                  "ood_mean_acc": 0.67723,
+                  "logit_drift_vs_H512": 0.0
+                }
+              }
+            },
+            {
+              "seed": 2,
+              "wall_sec": 1.24,
+              "genome_coded_bits": 43304,
+              "widths": {
+                "16": {
+                  "id_acc": 0.5473,
+                  "ood_mean_acc": 0.43047,
+                  "logit_drift_vs_H512": 1.057554
+                },
+                "23": {
+                  "id_acc": 0.7659,
+                  "ood_mean_acc": 0.62337,
+                  "logit_drift_vs_H512": 0.390208
+                },
+                "31": {
+                  "id_acc": 0.8475,
+                  "ood_mean_acc": 0.67937,
+                  "logit_drift_vs_H512": 0.106153
+                },
+                "32": {
+                  "id_acc": 0.8661,
+                  "ood_mean_acc": 0.69007,
+                  "logit_drift_vs_H512": 0.100096
+                },
+                "47": {
+                  "id_acc": 0.856,
+                  "ood_mean_acc": 0.68447,
+                  "logit_drift_vs_H512": 0.040724
+                },
+                "64": {
+                  "id_acc": 0.8549,
+                  "ood_mean_acc": 0.68423,
+                  "logit_drift_vs_H512": 0.021867
+                },
+                "127": {
+                  "id_acc": 0.8573,
+                  "ood_mean_acc": 0.6854,
+                  "logit_drift_vs_H512": 0.005429
+                },
+                "256": {
+                  "id_acc": 0.8577,
+                  "ood_mean_acc": 0.68583,
+                  "logit_drift_vs_H512": 0.001487
+                },
+                "512": {
+                  "id_acc": 0.8575,
+                  "ood_mean_acc": 0.6856,
+                  "logit_drift_vs_H512": 0.0
+                }
+              }
+            }
+          ]
+        },
+        "SCMIO_Zone1_B28_GELU_4b": {
+          "B": 28,
+          "accounting_s0": {
+            "genome_raw_bits": 100200,
+            "genome_coded_bits": 100200,
+            "decoder_code_bits": 9728,
+            "total_executable_bits": 112192,
+            "max_fwd_err": 0.0,
+            "cross_process_deterministic": true
+          },
+          "genome_coded_bits_mean": 105949.3,
+          "widths_summary": {
+            "16": {
+              "id_acc_mean": 0.11383,
+              "id_acc_std": 0.04156,
+              "ood_mean_acc_mean": 0.10584,
+              "logit_drift_mean": 1.238819
+            },
+            "23": {
+              "id_acc_mean": 0.28007,
+              "id_acc_std": 0.02497,
+              "ood_mean_acc_mean": 0.24463,
+              "logit_drift_mean": 2.199284
+            },
+            "31": {
+              "id_acc_mean": 0.37403,
+              "id_acc_std": 0.02165,
+              "ood_mean_acc_mean": 0.30485,
+              "logit_drift_mean": 1.561947
+            },
+            "32": {
+              "id_acc_mean": 0.86823,
+              "id_acc_std": 0.00275,
+              "ood_mean_acc_mean": 0.68643,
+              "logit_drift_mean": 3.163929
+            },
+            "47": {
+              "id_acc_mean": 0.46407,
+              "id_acc_std": 0.04349,
+              "ood_mean_acc_mean": 0.36905,
+              "logit_drift_mean": 0.744354
+            },
+            "64": {
+              "id_acc_mean": 0.54787,
+              "id_acc_std": 0.13446,
+              "ood_mean_acc_mean": 0.42001,
+              "logit_drift_mean": 0.354455
+            },
+            "127": {
+              "id_acc_mean": 0.69433,
+              "id_acc_std": 0.10079,
+              "ood_mean_acc_mean": 0.52935,
+              "logit_drift_mean": 0.045594
+            },
+            "256": {
+              "id_acc_mean": 0.69227,
+              "id_acc_std": 0.1022,
+              "ood_mean_acc_mean": 0.52982,
+              "logit_drift_mean": 0.010726
+            },
+            "512": {
+              "id_acc_mean": 0.69313,
+              "id_acc_std": 0.10243,
+              "ood_mean_acc_mean": 0.53018,
+              "logit_drift_mean": 0.0
+            }
+          },
+          "seeds": [
+            {
+              "seed": 0,
+              "wall_sec": 1.15,
+              "genome_coded_bits": 100200,
+              "widths": {
+                "16": {
+                  "id_acc": 0.1591,
+                  "ood_mean_acc": 0.13817,
+                  "logit_drift_vs_H512": 1.167265
+                },
+                "23": {
+                  "id_acc": 0.2517,
+                  "ood_mean_acc": 0.22283,
+                  "logit_drift_vs_H512": 1.986914
+                },
+                "31": {
+                  "id_acc": 0.374,
+                  "ood_mean_acc": 0.3136,
+                  "logit_drift_vs_H512": 1.752859
+                },
+                "32": {
+                  "id_acc": 0.8664,
+                  "ood_mean_acc": 0.68723,
+                  "logit_drift_vs_H512": 2.827448
+                },
+                "47": {
+                  "id_acc": 0.4253,
+                  "ood_mean_acc": 0.3524,
+                  "logit_drift_vs_H512": 0.699556
+                },
+                "64": {
+                  "id_acc": 0.4158,
+                  "ood_mean_acc": 0.3515,
+                  "logit_drift_vs_H512": 0.320486
+                },
+                "127": {
+                  "id_acc": 0.6101,
+                  "ood_mean_acc": 0.47907,
+                  "logit_drift_vs_H512": 0.043084
+                },
+                "256": {
+                  "id_acc": 0.6076,
+                  "ood_mean_acc": 0.4791,
+                  "logit_drift_vs_H512": 0.010112
+                },
+                "512": {
+                  "id_acc": 0.6085,
+                  "ood_mean_acc": 0.47897,
+                  "logit_drift_vs_H512": 0.0
+                }
+              }
+            },
+            {
+              "seed": 1,
+              "wall_sec": 0.92,
+              "genome_coded_bits": 106728,
+              "widths": {
+                "16": {
+                  "id_acc": 0.105,
+                  "ood_mean_acc": 0.10373,
+                  "logit_drift_vs_H512": 1.171875
+                },
+                "23": {
+                  "id_acc": 0.2987,
+                  "ood_mean_acc": 0.26827,
+                  "logit_drift_vs_H512": 2.174104
+                },
+                "31": {
+                  "id_acc": 0.3957,
+                  "ood_mean_acc": 0.31883,
+                  "logit_drift_vs_H512": 1.36666
+                },
+                "32": {
+                  "id_acc": 0.8714,
+                  "ood_mean_acc": 0.68723,
+                  "logit_drift_vs_H512": 3.446048
+                },
+                "47": {
+                  "id_acc": 0.5111,
+                  "ood_mean_acc": 0.40663,
+                  "logit_drift_vs_H512": 0.802311
+                },
+                "64": {
+                  "id_acc": 0.6846,
+                  "ood_mean_acc": 0.50953,
+                  "logit_drift_vs_H512": 0.398692
+                },
+                "127": {
+                  "id_acc": 0.806,
+                  "ood_mean_acc": 0.6162,
+                  "logit_drift_vs_H512": 0.046145
+                },
+                "256": {
+                  "id_acc": 0.8058,
+                  "ood_mean_acc": 0.61857,
+                  "logit_drift_vs_H512": 0.011451
+                },
+                "512": {
+                  "id_acc": 0.807,
+                  "ood_mean_acc": 0.6191,
+                  "logit_drift_vs_H512": 0.0
+                }
+              }
+            },
+            {
+              "seed": 2,
+              "wall_sec": 5.75,
+              "genome_coded_bits": 110920,
+              "widths": {
+                "16": {
+                  "id_acc": 0.0774,
+                  "ood_mean_acc": 0.07563,
+                  "logit_drift_vs_H512": 1.377318
+                },
+                "23": {
+                  "id_acc": 0.2898,
+                  "ood_mean_acc": 0.2428,
+                  "logit_drift_vs_H512": 2.436835
+                },
+                "31": {
+                  "id_acc": 0.3524,
+                  "ood_mean_acc": 0.28213,
+                  "logit_drift_vs_H512": 1.566321
+                },
+                "32": {
+                  "id_acc": 0.8669,
+                  "ood_mean_acc": 0.68483,
+                  "logit_drift_vs_H512": 3.21829
+                },
+                "47": {
+                  "id_acc": 0.4558,
+                  "ood_mean_acc": 0.34813,
+                  "logit_drift_vs_H512": 0.731195
+                },
+                "64": {
+                  "id_acc": 0.5432,
+                  "ood_mean_acc": 0.399,
+                  "logit_drift_vs_H512": 0.344186
+                },
+                "127": {
+                  "id_acc": 0.6669,
+                  "ood_mean_acc": 0.49277,
+                  "logit_drift_vs_H512": 0.047552
+                },
+                "256": {
+                  "id_acc": 0.6634,
+                  "ood_mean_acc": 0.4918,
+                  "logit_drift_vs_H512": 0.010616
+                },
+                "512": {
+                  "id_acc": 0.6639,
+                  "ood_mean_acc": 0.49247,
+                  "logit_drift_vs_H512": 0.0
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "test4_control_3seed": {
+    "train_width": 32,
+    "eval_widths": [
+      16,
+      23,
+      31,
+      32,
+      47,
+      64,
+      127,
+      256,
+      512
+    ],
+    "models": {
+      "SCMIO_Zone3_B5_Tanh_4b": {
+        "B": 5,
+        "genome_coded_bits_mean": 1016.0,
+        "widths_summary": {
+          "16": {
+            "id_return_mean": -307.04,
+            "id_return_std": 38.76,
+            "ood_mean_return_mean": -373.83
+          },
+          "23": {
+            "id_return_mean": -330.93,
+            "id_return_std": 117.15,
+            "ood_mean_return_mean": -330.4
+          },
+          "31": {
+            "id_return_mean": -265.77,
+            "id_return_std": 1.91,
+            "ood_mean_return_mean": -282.81
+          },
+          "32": {
+            "id_return_mean": -263.13,
+            "id_return_std": 3.68,
+            "ood_mean_return_mean": -287.36
+          },
+          "47": {
+            "id_return_mean": -265.63,
+            "id_return_std": 2.65,
+            "ood_mean_return_mean": -283.91
+          },
+          "64": {
+            "id_return_mean": -265.32,
+            "id_return_std": 3.15,
+            "ood_mean_return_mean": -277.55
+          },
+          "127": {
+            "id_return_mean": -265.07,
+            "id_return_std": 3.27,
+            "ood_mean_return_mean": -277.25
+          },
+          "256": {
+            "id_return_mean": -265.06,
+            "id_return_std": 3.27,
+            "ood_mean_return_mean": -277.25
+          },
+          "512": {
+            "id_return_mean": -265.07,
+            "id_return_std": 3.26,
+            "ood_mean_return_mean": -277.25
+          }
+        },
+        "seeds": [
+          {
+            "seed": 0,
+            "wall_sec": 2.27,
+            "genome_coded_bits": 1016,
+            "widths": {
+              "16": {
+                "id_return": -341.33,
+                "ood_mean_return": -350.74
+              },
+              "23": {
+                "id_return": -257.41,
+                "ood_mean_return": -276.2
+              },
+              "31": {
+                "id_return": -263.62,
+                "ood_mean_return": -274.54
+              },
+              "32": {
+                "id_return": -258.88,
+                "ood_mean_return": -289.87
+              },
+              "47": {
+                "id_return": -262.71,
+                "ood_mean_return": -294.09
+              },
+              "64": {
+                "id_return": -261.87,
+                "ood_mean_return": -289.65
+              },
+              "127": {
+                "id_return": -261.39,
+                "ood_mean_return": -289.09
+              },
+              "256": {
+                "id_return": -261.39,
+                "ood_mean_return": -289.1
+              },
+              "512": {
+                "id_return": -261.4,
+                "ood_mean_return": -289.1
+              }
+            }
+          },
+          {
+            "seed": 1,
+            "wall_sec": 2.38,
+            "genome_coded_bits": 1016,
+            "widths": {
+              "16": {
+                "id_return": -314.8,
+                "ood_mean_return": -470.84
+              },
+              "23": {
+                "id_return": -466.03,
+                "ood_mean_return": -427.04
+              },
+              "31": {
+                "id_return": -267.25,
+                "ood_mean_return": -279.88
+              },
+              "32": {
+                "id_return": -265.35,
+                "ood_mean_return": -280.5
+              },
+              "47": {
+                "id_return": -267.87,
+                "ood_mean_return": -275.23
+              },
+              "64": {
+                "id_return": -268.04,
+                "ood_mean_return": -272.93
+              },
+              "127": {
+                "id_return": -267.65,
+                "ood_mean_return": -272.5
+              },
+              "256": {
+                "id_return": -267.65,
+                "ood_mean_return": -272.51
+              },
+              "512": {
+                "id_return": -267.65,
+                "ood_mean_return": -272.51
+              }
+            }
+          },
+          {
+            "seed": 2,
+            "wall_sec": 2.2,
+            "genome_coded_bits": 1016,
+            "widths": {
+              "16": {
+                "id_return": -264.98,
+                "ood_mean_return": -299.9
+              },
+              "23": {
+                "id_return": -269.34,
+                "ood_mean_return": -287.97
+              },
+              "31": {
+                "id_return": -266.44,
+                "ood_mean_return": -294.01
+              },
+              "32": {
+                "id_return": -265.16,
+                "ood_mean_return": -291.7
+              },
+              "47": {
+                "id_return": -266.31,
+                "ood_mean_return": -282.42
+              },
+              "64": {
+                "id_return": -266.05,
+                "ood_mean_return": -270.08
+              },
+              "127": {
+                "id_return": -266.17,
+                "ood_mean_return": -270.15
+              },
+              "256": {
+                "id_return": -266.15,
+                "ood_mean_return": -270.14
+              },
+              "512": {
+                "id_return": -266.15,
+                "ood_mean_return": -270.14
+              }
+            }
+          }
+        ]
+      },
+      "SCMIO_Zone1_B24_Tanh_4b": {
+        "B": 24,
+        "genome_coded_bits_mean": 9197.3,
+        "widths_summary": {
+          "16": {
+            "id_return_mean": -1527.88,
+            "id_return_std": 88.11,
+            "ood_mean_return_mean": -1502.38
+          },
+          "23": {
+            "id_return_mean": -1400.32,
+            "id_return_std": 162.46,
+            "ood_mean_return_mean": -1335.37
+          },
+          "31": {
+            "id_return_mean": -1128.02,
+            "id_return_std": 329.49,
+            "ood_mean_return_mean": -1192.18
+          },
+          "32": {
+            "id_return_mean": -260.37,
+            "id_return_std": 3.73,
+            "ood_mean_return_mean": -306.78
+          },
+          "47": {
+            "id_return_mean": -705.82,
+            "id_return_std": 325.42,
+            "ood_mean_return_mean": -722.91
+          },
+          "64": {
+            "id_return_mean": -1230.16,
+            "id_return_std": 294.16,
+            "ood_mean_return_mean": -1176.91
+          },
+          "127": {
+            "id_return_mean": -935.63,
+            "id_return_std": 402.38,
+            "ood_mean_return_mean": -1021.8
+          },
+          "256": {
+            "id_return_mean": -908.42,
+            "id_return_std": 441.03,
+            "ood_mean_return_mean": -997.72
+          },
+          "512": {
+            "id_return_mean": -942.98,
+            "id_return_std": 406.35,
+            "ood_mean_return_mean": -1013.66
+          }
+        },
+        "seeds": [
+          {
+            "seed": 0,
+            "wall_sec": 2.12,
+            "genome_coded_bits": 9200,
+            "widths": {
+              "16": {
+                "id_return": -1542.42,
+                "ood_mean_return": -1536.82
+              },
+              "23": {
+                "id_return": -1236.41,
+                "ood_mean_return": -1063.33
+              },
+              "31": {
+                "id_return": -1470.62,
+                "ood_mean_return": -1477.35
+              },
+              "32": {
+                "id_return": -258.04,
+                "ood_mean_return": -293.71
+              },
+              "47": {
+                "id_return": -1037.12,
+                "ood_mean_return": -936.43
+              },
+              "64": {
+                "id_return": -890.59,
+                "ood_mean_return": -983.89
+              },
+              "127": {
+                "id_return": -775.71,
+                "ood_mean_return": -915.92
+              },
+              "256": {
+                "id_return": -742.32,
+                "ood_mean_return": -877.41
+              },
+              "512": {
+                "id_return": -762.07,
+                "ood_mean_return": -862.12
+              }
+            }
+          },
+          {
+            "seed": 1,
+            "wall_sec": 1.91,
+            "genome_coded_bits": 9088,
+            "widths": {
+              "16": {
+                "id_return": -1607.81,
+                "ood_mean_return": -1604.23
+              },
+              "23": {
+                "id_return": -1403.25,
+                "ood_mean_return": -1409.61
+              },
+              "31": {
+                "id_return": -1099.99,
+                "ood_mean_return": -1119.33
+              },
+              "32": {
+                "id_return": -258.41,
+                "ood_mean_return": -354.59
+              },
+              "47": {
+                "id_return": -693.72,
+                "ood_mean_return": -764.36
+              },
+              "64": {
+                "id_return": -1392.76,
+                "ood_mean_return": -1406.61
+              },
+              "127": {
+                "id_return": -1393.38,
+                "ood_mean_return": -1321.1
+              },
+              "256": {
+                "id_return": -1408.39,
+                "ood_mean_return": -1341.29
+              },
+              "512": {
+                "id_return": -1408.36,
+                "ood_mean_return": -1329.0
+              }
+            }
+          },
+          {
+            "seed": 2,
+            "wall_sec": 2.13,
+            "genome_coded_bits": 9304,
+            "widths": {
+              "16": {
+                "id_return": -1433.4,
+                "ood_mean_return": -1366.08
+              },
+              "23": {
+                "id_return": -1561.29,
+                "ood_mean_return": -1533.16
+              },
+              "31": {
+                "id_return": -813.44,
+                "ood_mean_return": -979.87
+              },
+              "32": {
+                "id_return": -264.67,
+                "ood_mean_return": -272.03
+              },
+              "47": {
+                "id_return": -386.61,
+                "ood_mean_return": -467.95
+              },
+              "64": {
+                "id_return": -1407.13,
+                "ood_mean_return": -1140.23
+              },
+              "127": {
+                "id_return": -637.8,
+                "ood_mean_return": -828.37
+              },
+              "256": {
+                "id_return": -574.56,
+                "ood_mean_return": -774.47
+              },
+              "512": {
+                "id_return": -658.5,
+                "ood_mean_return": -849.87
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "test5_joint_pde": {
+    "B_ch": 4,
+    "H_ch_crit": 9,
+    "train_N_grid": 32,
+    "train_H_ch": 16,
+    "param_count": 553,
+    "train_wall_sec": 6.84,
+    "joint_grid": {
+      "8": {
+        "r32": 0.67412,
+        "r64": 0.6059,
+        "r128": 0.66518,
+        "hf": 2.58636
+      },
+      "12": {
+        "r32": 0.11116,
+        "r64": 0.10554,
+        "r128": 0.10811,
+        "hf": 0.52755
+      },
+      "16": {
+        "r32": 0.02275,
+        "r64": 0.02064,
+        "r128": 0.02013,
+        "hf": 0.44024
+      },
+      "32": {
+        "r32": 0.05818,
+        "r64": 0.05423,
+        "r128": 0.0565,
+        "hf": 0.46829
+      },
+      "64": {
+        "r32": 0.05679,
+        "r64": 0.05261,
+        "r128": 0.05509,
+        "hf": 0.4701
+      },
+      "128": {
+        "r32": 0.05679,
+        "r64": 0.05261,
+        "r128": 0.05509,
+        "hf": 0.4701
+      }
+    }
+  },
+  "total_wall_sec": 117.02,
+  "peak_memory_mb": 1083.73
+}

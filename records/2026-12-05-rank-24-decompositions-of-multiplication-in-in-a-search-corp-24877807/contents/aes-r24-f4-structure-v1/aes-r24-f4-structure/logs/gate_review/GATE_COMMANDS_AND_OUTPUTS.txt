@@ -1,0 +1,51 @@
+Review of this record -- commands run and their outputs (2026-12-02)
+Claim under test: 322/322 rank-24 F_{2^8}/F_2 schemes (AES poly 0x11b) in the lab corpus factor
+through F_4^8 or F_4^5 x F_16.
+
+A. Re-run of the original exact verifiers (on copies in rerun_mirror/, so that nothing outside gate/ is written)
+   cd gate/rerun_mirror
+   clang++ -O3 -std=c++17 -Wall -Wextra -Werror .../verify/verify_earlier.cpp -o .../verify/verify_earlier_rebuilt   -> OK
+   clang++ -O3 -std=c++17 -Wall -Wextra -Werror .../verify/crosscheck_earlier.cpp -o .../verify/crosscheck_earlier_rebuilt -> OK
+   .../verify_earlier_rebuilt         (log: rerun_verify_earlier.log, real 120.65 s, exit 0)
+       328/328 raw R=24 files -> 317 unique; classes 261 "5x3+9 (4,4,4; centroid F_16)" + 56 "8x3";
+       lit 2/2 and C8 3/3 "8x3"; 188/188 tamper/control checks PASS.
+       Output cleanroom_results.json sha256 2dc5f07b...aad0f == the archived file (byte-identical).
+   .../crosscheck_earlier_rebuilt     (log: rerun_crosscheck_earlier.log, real 28.54 s, exit 0) -> "327/327 schemes ... 100% MATCHED"
+   python3 src/run_aes_census.py  (Pool size patched 8 -> 1 in the mirror copy only, to respect the 2-core limit;
+                                   log: rerun_run_aes_census.log; see section D)
+
+B. Clean-room verifier (written before reading any EARLIER-LAB / verifier source; pure stdlib Python, exact bits)
+   python3 -I gate_f4_partition_verifier.py $(cat gate_input_files.txt) > gate_results.jsonl
+       438 input files: every scheme JSON under aes-field-exact-rank/{lit, track_a_frob_sat, track_a_flip/seeds_r24*,
+       track_a_flip/results, track_a_flip/tensors}. real 553 s, exit 0.
+   Method per scheme: (1) rebuild the product table from the terms, compare to F_2[x]/(0x11b) on 8x8 basis and on all
+       256x256 pairs; (2) basis-free: check the table is a field of order 256, find omega with omega^2+omega+1=0 in it;
+       (3) enumerate all 3-subsets of terms that have F_2-dims (2,2,2) and are F_4-bilinear
+       (T_S(wx,y)=T_S(x,wy)=w T_S(x,y)); (4) exact maximum set packing of those triples, all maximum packings;
+       (5) residual must be empty, or 9 terms with dims (4,4,4), F_4-bilinear, F_4-invariant spans, and
+       T_S(x,y)=0 only when x or y lies in the block's kernel (checked on all 65536 pairs).
+   python3 -I gate_summarize.py gate_results.jsonl > gate_summary.json
+       corpus (lit + frob_sat + seeds_r24{,_shattered,_deep,_hyper}), rank 24, AES: 333 raw files -> 322 unique
+       term multisets (317 flip + 2 lit + 3 C8). Verdicts: F4^8 = 61 (56 flip + 2 lit + 3 C8), F4^5 x F16 = 261 (all flip).
+       0 failures. Maximum packing is unique in every file (num_max_packings = 1). All 256x256 checks true.
+       Also: every other rank-24 F_256 file in results/ and tensors/ (incl. 0x11d, normal, self-dual bases) is F4^8 or
+       F4^5 x F16; every rank 26/27(flipped)/33/34/64 file has 0 F_4-bilinear triples (no partition);
+       seed_aes_tower_r27 -> F4^9.
+   python3 -I gate_isotopy_f16_check.py gate_results.jsonl > gate_isotopy_results.jsonl
+       276/276 files with an F4^5 x F16 verdict (261 unique corpus schemes + duplicates/results copies): the Albert
+       isotope c1 o c2 = T_S(L^-1 c1, R^-1 c2) on the 16-element image is commutative, associative, unital, no zero
+       divisors => it IS F_16 (Wedderburn). Explicit isotopy certificate, no appeal to semifield classification.
+   python3 -I gate_controls.py .../lit/rank24_seed.json > gate_controls_output.jsonl
+       C1: of 245 random nonsingular 4x4x4 F_2-bilinear maps (spread sets), 240 have a NON-field isotope
+           (proper semifields of order 16) -> "no zero divisors" alone does NOT imply isotopic to F_16; the check is not vacuous.
+       C2: scheme transported by a non-F_4-compatible basis change still detected as F4^8 (basis-free omega) -> PASS.
+       C3: single-bit tamper rejected -> PASS.
+
+C. Lab-wide search for other AES rank-24 schemes: grep for 0x11b / AES polynomial in *.json under 02_DISCOVERIES:
+   only aes-field-exact-rank holds F_256 schemes (other hits are unrelated hex strings). The tested set is the whole
+   lab corpus of rank-24 F_256 schemes.
+
+D. Author census rerun: see rerun_run_aes_census.log (filled in below when finished).
+   RESULT: run_aes_census.py rerun real 1740 s (1 process), exit 0. Headline: lit 2, C8 3, flip 56 strict 8x3 + 261
+   5x3+9, macro_f4_tower_preserved 317, true_f4_escape 0. Output data/aes_r24_census.json equal to the archived one
+   (ignoring elapsed_ms). Mirror copy deleted after the run; logs and sha256 kept (rerun_output_sha256.txt).

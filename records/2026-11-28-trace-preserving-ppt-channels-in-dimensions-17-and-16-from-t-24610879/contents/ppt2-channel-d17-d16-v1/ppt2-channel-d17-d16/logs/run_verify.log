@@ -1,0 +1,38 @@
+== ppt2-channel-d17-d16: verification ==
+[1/4] Definition-level check (Python, integers and fractions only)
+[PASS] (a) M_i^T M_j = M_j^T M_i for all i, j, and M_0^T M_0 = 36 I
+[PASS]     Psi_2 is the Hilbert-Schmidt adjoint of R~ (checked on all matrix units)
+[PASS] (b) Psi_1 : M_10 -> M_6 is CP and PPT
+[PASS] (b) Psi_2 : M_6 -> M_10 is CP and PPT
+[PASS] (c) Zt has integer entries, Zt[0][0] = 40310784, tr Zt = 1381419987480
+[PASS]     Zt is positive semidefinite and nonzero
+[PASS]     tr A_1 = tr A_2 = 4923190, so c_1 = c_2 = 1/4923191
+[PASS] (d) Theta_17 is trace preserving (all 289 matrix units)
+[PASS] (d) Theta_17 is CP   (J >= 0; nonzero blocks of sizes [60, 60, 10, 6, 1])
+[PASS] (d) Theta_17 is PPT  (J of T o Theta_17 >= 0; blocks of sizes [60, 60, 10, 6, 1])
+[PASS] (d) corner of J(Theta_17 o Theta_17) equals c_1 c_2 Zt (all 10000 entries)
+[PASS] (e) A_2 = Psi_2^dagger(I_10) is positive definite
+[PASS] (e) At_1 = Psi_1^dagger(A_2) is positive definite
+ALL CHECKS PASSED
+[2/4] Verifier V1 (Python). Suite 4 is the one that belongs to this note.
+==========================================================================
+VERIFIER V1 (Python Pure int/Fraction — Zero Inexact Arithmetic)
+==========================================================================
+[PASS] Suite 1 (F2 Gate-0): Faisal d=8 Werner alpha=-3/23 certified (5 full U(8) blocks + 262,144 (3d) entries).
+[PASS] Suite 2 (F2 Sharp d=8): rho_{20/151} (alpha=-20/151 < -3/23) certified across all 5 full U(8) blocks + 262,144 (3d) entries.
+[PASS] Suite 3 (F2 d<=7 Impossibility): All 13 continuous McCormick-SDP Farkas duals for D=3..7 certified (exact grad=0, c<0).
+[PASS] Suite 4 (T-09 d=17 & d=16 Channels): Theta_17 CP/PPT/TP/corner, Theta_16 strict-PD gauge filters, & 3-prime S_20 Galois certified.
+[PASS] Suite 5 (Adversarial Tamper Checks): All 8 corrupted certificates strictly rejected.
+ALL SUITES PASSED IN 18321 ms (0 inexact operations).
+[3/4] Compile verifier V2 (C++20)
+[4/4] Verifier V2 (C++20). Suite 4 is the one that belongs to this note.
+==========================================================================
+VERIFIER V2 (C++20 Pure BigInt/BigRat — Zero Inexact Types)
+==========================================================================
+[PASS] Suite 1 (F2 Gate-0): Faisal d=8 Werner alpha=-3/23 certified (5 full U(8) blocks + 262,144 (3d) entries).
+[PASS] Suite 2 (F2 Sharp d=8): rho_{20/151} (alpha=-20/151 < -3/23) certified across all 5 full U(8) blocks + 262,144 (3d) entries.
+[PASS] Suite 3 (F2 d<=7 Impossibility): All 13 continuous McCormick-SDP Farkas duals for D=3..7 certified (exact grad=0, c<0).
+[PASS] Suite 4 (T-09 d=17 & d=16 Channels): Theta_17 CP/PPT/TP/corner, Theta_16 strict-PD gauge filters, & 3-prime S_20 Galois certified.
+[PASS] Suite 5 (Adversarial Tamper Checks): All 8 corrupted certificates strictly rejected.
+ALL SUITES PASSED IN 41248 ms (0 inexact operations).
+== ALL CHECKS PASSED ==

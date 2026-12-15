@@ -1,0 +1,40 @@
+Fresh copy of the archive tree into a new empty directory; 2026-12-06 02:28 UTC
+python: Python 3.9.6; machine: arm64, Apple M5 Max
+
+$ python3 -I verify_eight.py
+A1 concise: gradient rank 8
+A2 center equations: rank 59 of 64 unknowns, center dimension 5
+A3 projected Koszul flattening (80 x 80): exact rank 58
+    illustrative: K of four sample cubes has rank <= 6
+A4 sum-of-cubes maps dominant for (m,r)=(2,2),(3,4),(4,5); five blocks give <= 9 cubes; 6*9=54 < 58
+A5 four-block family: polynomial in t, f_0 = F, forms independent; weights ['3', '-6', '-3', '-1', '1']
+ALL ASSERTIONS HELD (0.16 s)
+exit code 0, wall time 0.22 s
+
+$ python3 -I replay_modular.py
+Projected Koszul minor of size 58, determinant mod 101: 9
+Rows: [4, 5, 6, 7, 8, 9, 14, 15, 16, 17, 18, 19, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 66, 67, 68, 70, 71, 72, 74, 75, 77]
+Columns: [39, 38, 37, 36, 35, 34, 49, 48, 47, 33, 32, 31, 43, 42, 41, 58, 19, 18, 17, 9, 8, 7, 6, 5, 4, 67, 29, 28, 27, 56, 61, 54, 16, 15, 14, 59, 62, 55, 46, 53, 44, 66, 30, 50, 68, 45, 52, 64, 63, 57, 40, 60, 77, 75, 74, 72, 71, 70]
+First flattening rank 8, dimension of cubic gradient space 5 mod 101
+exit code 0, wall time 0.06 s
+
+$ python3 -I verify_five.py
+B1 Perazzo cubic: concise, Hessian identically 0, center dimension 5; five-cube family checked; weights ['1', '-4', '6', '-4', '1']
+B2 trace cubics: (1,3,1) -> 3w^2b + 3w(a1^2+a2^2+a3^2); (1,2,1,1) -> 3w^2b + 6wac + a^3 + 3we^2; both concise, center dimension 5
+B3 (1,2,1,1) family: weights nu = ['-25/222', '25/496', '-25/1566', '25/10752', '244140625/3218793984'] (times t^-6)
+   (1,3,1) family: weights ['2', '-1', '-1', '-1', '1'], second-moment matrix [['0', '1', '1'], ['1', '0', '1'], ['1', '1', '0']] (nonsingular)
+B4 square-zero case: secant and tangent three-block families checked on one instance each
+B5 illustrative: reducible normal forms have nonzero Hessian determinant (n = 5 instances)
+ALL ASSERTIONS HELD (0.01 s)
+exit code 0, wall time 0.08 s
+
+$ python3 -I mutation_test.py
+M1: caught as expected (center dimension 6 != 5)
+M2: caught as expected (f_0 != F)
+M3: caught as expected (moment system does not have a one-dimensional kernel)
+ALL MUTATIONS CAUGHT
+exit code 0, wall time 0.09 s
+
+$ python3 -O verify_eight.py   (must refuse)
+Run without -O: assertions are required.
+exit code 1

@@ -1,0 +1,229 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,amsmath}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\dist}{dist}
+
+\title[Chromatic numbers of $\mathbb{R}^{11}$--$\mathbb{R}^{14}$ below $3^n$]{Chromatic numbers of $\mathbb{R}^{11},\dots,\mathbb{R}^{14}$ below $3^n$, and colorings of $\mathbb{R}^9$ and $\mathbb{R}^{10}$ avoiding an interval of distances}
+\author{Aditya Reddy Pullagurla}
+\address{Independent Researcher}
+\email{aditya@outlook.com.au}
+\date{\today}
+
+\begin{document}
+
+\begin{abstract}
+We prove $\chi(\R^{11})\le 137781$, $\chi(\R^{12})\le 400221$, $\chi(\R^{13})\le 1240029$
+and $\chi(\R^{14})\le 4251528$. The previous best bounds in these dimensions were $3^n$,
+from the coloring of the laminated lattice $\Lambda_n$ by the cosets of $3\Lambda_n$; the
+improvements are $22.2\%$, $24.7\%$, $22.2\%$ and $11.1\%$. We also give explicit
+bounds for colorings of $\R^9$ and $\R^{10}$ with no monochromatic distance in $[1,3/2]$
+or in $[1,2]$. All colorings are lattice colorings by the cosets of a sublattice. The
+lattices are sheared fibrations of $E_8$ or of the Coxeter lattice $A_{11}^4$ over small
+base lattices. Every bound is a finite computation in exact rational arithmetic, checked
+by two independently written verifiers that use only the Python standard library.
+\end{abstract}
+
+\maketitle
+
+\section{Results}
+
+For $\ell\ge1$, $\chi(\R^n,[1,\ell])$ is the least number of colors needed to color $\R^n$
+so that no two points of the same color are at a distance in $[1,\ell]$, and
+$\chi(\R^n)=\chi(\R^n,[1,1])$ is the chromatic number of $\R^n$.
+
+\begin{theorem}\label{thm:main}
+\[
+\chi(\R^{11})\le 137781,\quad
+\chi(\R^{12})\le 400221,\quad
+\chi(\R^{13})\le 1240029,\quad
+\chi(\R^{14})\le 4251528 .
+\]
+\end{theorem}
+
+Arman, Bondarenko, Prymak and Radchenko \cite[Table 1]{ABPR} record $\chi(\R^n)\le 3^n$
+for $10\le n\le 21$. In dimension $10$ this has since been improved
+\cite{IG,P10}, and Ivanov and Glushkova \cite{IG} also treat dimension $12$, where they
+obtain $3^{12}$. We found no published bound below $3^n$ for $n=11,13,14$, nor below
+$3^{12}$ for $n=12$. The bounds of Theorem~\ref{thm:main} are $3^9\cdot7$,
+$3^8\cdot61$, $3^{11}\cdot7$ and $2^3\cdot3^{12}$, that is $7/9$, $61/81$, $7/9$ and $8/9$
+of $3^n$.
+
+\begin{theorem}\label{thm:int}
+\[
+\begin{aligned}
+\chi(\R^9,[1,\tfrac32])&\le 82944, & \chi(\R^9,[1,2])&\le 393216,\\
+\chi(\R^{10},[1,\tfrac32])&\le 371293=13^5, & \chi(\R^{10},[1,2])&\le 2818048 .
+\end{aligned}
+\]
+\end{theorem}
+
+We found no published explicit bounds for these four quantities; Ivanov and Glushkova
+\cite{IG} treat only intervals $[1,\ell]$ with $\ell$ close to $1$. The asymptotic bound
+$\chi(\R^n)\le(3+o(1))^n$ of Larman and Rogers \cite{LR} gives no explicit values in
+these dimensions.
+
+\section{The colorings}
+
+Each coloring is given by a positive definite rational Gram matrix $G_L$ of a lattice
+$\Lambda=L\Z^n$ and an integer matrix $S$ with $|\det S|=k$. Let $V$ be the Voronoi
+cell of $\Lambda$ at $0$. Color each point of $V+Lz$, $z\in\Z^n$, by the coset
+$z+S\Z^n$, with any choice on cell boundaries. This uses $k$ colors. The exact $G_L$,
+$S$ and all certificates are in the ancillary files; Table~\ref{tab:data} summarizes them.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{llllrr}
+bound & $\Z^n/S\Z^n$ & blocks of $G_L$ & $D^2$ & $|W|$ & $\rho$\\\hline
+$\chi(\R^{11})\le137781$ & $(\Z/3)^8\times\Z/21$ & $E_8$, planar, $\Z$ & $7.908090$ & $766$ & $1.005793$\\
+$\chi(\R^{12})\le400221$ & $(\Z/3)^7\times\Z/183$ & $E_8$, $A_4^*$ & $7.930418$ & $754$ & $1.004375$\\
+$\chi(\R^{13})\le1240029$ & $(\Z/3)^{10}\times\Z/21$ & $A_{11}^4$, planar & $7.575245$ & $1750$ & $1.027587$\\
+$\chi(\R^{14})\le4251528$ & $(\Z/3)^{11}\times\Z/24$ & $A_{11}^4$, $A_3^*$ & $7.403243$ & $2020$ & $1.039372$\\
+$\chi(\R^9,[1,\frac32])\le82944$ & $(\Z/2)^5(\Z/6)^3\times\Z/12$ & $E_8$, $\Z$ & $4.716947$ & $272$ & $1.503778$\\
+$\chi(\R^9,[1,2])\le393216$ & $\Z/2\times(\Z/4)^7\times\Z/12$ & $E_8$, $\Z$ & $4.426526$ & $272$ & $2.016530$\\
+$\chi(\R^{10},[1,\frac32])\le371293$ & $(\Z/13)^5$ & $E_8$, planar & $5.579200$ & $358$ & $1.506763$\\
+$\chi(\R^{10},[1,2])\le2818048$ & $(\Z/4)^7\times\Z/172$ & $E_8$, planar & $4.485921$ & $336$ & $2.003118$\\
+\end{tabular}
+\caption{The eight colorings. $D^2$ is the certified bound on $(\diam V)^2$
+(Lemma~\ref{lem:fib}); $W$ is the set of same-colored lattice vectors that must be
+checked (both signs); $\rho=\min_{s}\dist(s,2V)/D$ over $s\in W$, certified from below.
+Each bound holds because $\rho>\ell$.}
+\label{tab:data}
+\end{table}
+
+\section{The proof}
+
+Write $R(\Gamma)$ for the covering radius of a lattice $\Gamma$. Since $V=-V$,
+$\diam V=2R(\Lambda)$.
+
+\begin{lemma}[fibration]\label{lem:fib}
+Split the coordinates of $\Z^n$ into consecutive blocks $I_1,\dots,I_m$. Let $\Gamma_j$ be
+the projection of the lattice spanned by the basis vectors in $I_j$ orthogonally to the
+span of those in $I_1\cup\dots\cup I_{j-1}$; its Gram matrix is a Schur complement of
+$G_L$. Then $R(\Lambda)^2\le\sum_j R(\Gamma_j)^2$.
+\end{lemma}
+
+\begin{proof}
+Write $x=\sum_j x_j$ with $x_j$ in the $j$-th orthogonal layer, and choose the
+coefficients of the basis vectors block by block, from $I_m$ down to $I_1$, so that the
+residual in layer $j$ is within $R(\Gamma_j)$ of $0$ (nearest-plane rounding). The
+residuals in different layers are orthogonal.
+\end{proof}
+
+So $\diam V\le D:=2\bigl(\sum_jR(\Gamma_j)^2\bigr)^{1/2}$. The blocks are identified
+exactly, and their covering radii are classical, with one exception:
+\begin{itemize}
+\item $E_8$: the Schur block is $t$ times an even unimodular integral matrix of rank $8$,
+hence $\sqrt t\,E_8$ (with $E_8$ at minimal norm $2$), and $R^2=t$ \cite[Ch.~4]{CS}.
+\item $\Z$ (rank $1$, Gram $g$): $R^2=g/4$.
+\item planar: Gauss reduction gives an obtuse superbase; $R^2$ is the squared circumradius
+of the non-obtuse Delaunay triangle.
+\item $A_m^*$ ($m=4$, and $m=3$ where $A_3^*=D_3^*$): $cG^{-1}$ is an even integral lattice
+of determinant $m+1$ with $m(m+1)$ roots, hence the root lattice $A_m$; so the block is a
+scaled $A_m^*$ and $R^2=c\,m(m+2)/(12(m+1))$ \cite[Ch.~4, \S6]{CS}.
+\item $A_{11}^4$ (dimensions $13$ and $14$): the Schur block is, in an explicit unimodular
+basis, the Gram matrix of the Coxeter lattice $A_{11}^4$ with minimal norm $2$,
+determinant $3/4$ and kissing number $132$. Its covering radius is $R^2=19/16$; this
+matches the covering density $5.598338$ listed for it by Schürmann and Vallentin
+\cite[Table 2]{SV}, after Anzin. We do not rely on the literature value: the ancillary
+certificate lists $16$ orbits of Delaunay polytopes under an explicit group of lattice
+automorphisms, and the verifier checks that each polytope has an empty circumsphere
+meeting $\Lambda$ exactly in its vertices, and that every facet of every polytope is
+matched by a certified neighbour (an automorphism carrying a listed polytope across that
+facet). The polytopes therefore tile space, and $R^2$ is the largest circumradius$^2$,
+which is $19/16$.
+\end{itemize}
+
+\begin{lemma}[separation]\label{lem:sep}
+Let $s\in\Lambda$ and let $g=\sum_i\lambda_iv_i$ with $v_i\in\Lambda$, $\lambda_i\ge0$ and
+$g\ne0$. Then $\dist(V,V+s)=\dist(s,2V)\ge(s\cdot g-\sum_i\lambda_i|v_i|^2)/|g|$.
+\end{lemma}
+
+\begin{proof}
+$V-V=2V$ since $V$ is convex and centrally symmetric, and
+$2V=\{y:y\cdot v\le|v|^2\ \forall v\in\Lambda\}$, so $y\cdot g\le\sum_i\lambda_i|v_i|^2$
+on $2V$.
+\end{proof}
+
+\begin{proof}[Proof of Theorems~\ref{thm:main} and~\ref{thm:int}]
+Same-colored cells differ by some $s\in LS\Z^n\setminus\{0\}$. If $|s|>(1+\ell)D$ then
+$\dist(s,2V)\ge|s|-D>\ell D$, since $2V$ lies in the ball of radius $D$. The finitely
+many same-colored $s$ with $|s|\le(1+\ell)D$ (the set $W$) are enumerated exactly, and for
+each the certificate gives $\lambda_i,v_i$ with
+$(s\cdot g-\sum_i\lambda_i|v_i|^2)^2>\ell^2D^2|g|^2$ and $s\cdot g>\sum_i\lambda_i|v_i|^2$.
+Hence $\dist(V,V+s)>\ell D$ for all same-colored cells $V\neq V+s$, while
+$\diam V\le D$. As $\rho>\ell$ we may choose $c$ with $\ell/(\rho D)<c<1/D$ and scale the
+coloring by $c$. Then two same-colored points in one cell are at distance at most $cD<1$,
+and two in different cells are at distance at least $c\rho D>\ell$. No monochromatic distance lies in $[1,\ell]$.
+\end{proof}
+
+All margins are small ($\rho/\ell-1$ ranges from $0.0044$ to $0.039$), but every step is
+exact, so they suffice.
+
+\section{Verification}
+
+The ancillary files contain the eight certificates and the $A_{11}^4$ Delaunay
+certificate, and three verifiers, all Python standard library and exact
+(\texttt{fractions.Fraction}):
+\begin{itemize}
+\item \texttt{check\_delaunay.py} verifies the $A_{11}^4$ certificate as described above
+($1362$ simplices, $2434$ facets, $0$ errors; $R^2=19/16$, $\lambda_1^2=2$, $132$ minimal
+vectors).
+\item \texttt{check\_fib.py} identifies each block from the Gram matrix alone (not from
+its label), recomputes $D$, enumerates $W$ itself rather than reading it from the
+certificate, and checks every separation. Corrupted certificates (a raised $\ell$, a
+deleted witness, a stretched block) are rejected.
+\item \texttt{verify\_fib\_2.py}, written separately, repeats these checks and re-verifies
+the $A_{11}^4$ certificate itself.
+\end{itemize}
+\texttt{verify/run\_all.sh} runs all of them in a few minutes; reference outputs are in
+\texttt{logs/}.
+
+\section{How the colorings were found}
+
+By an AI-assisted computer search; the proofs do not depend on it. The orthogonal product
+of the Eisenstein coloring $E_8/(3+\omega)E_8$ with a coloring of $\R^{n-8}$, as in
+\cite{IG}, does not reach these bounds: in dimension $11$ the $E_8$ factor uses $6/7$ of
+the diameter budget, and the remaining $3$-dimensional factor would need at least $216$
+colors. As in our $10$-dimensional coloring \cite{P10}, the gain comes from shearing the
+base lattice against the fiber, which lengthens the same-colored vectors that leave the
+fiber without increasing the covering radius (Lemma~\ref{lem:fib}). In dimensions $13$ and
+$14$ the fiber is the Coxeter lattice $A_{11}^4$, a thin lattice covering of $\R^{11}$
+\cite{SV}.
+
+\subsection*{Use of AI}
+The search code, certificates and verifiers were written with substantial help from AI
+assistants; the author directed the work, checked the results and takes full
+responsibility for the paper. Correctness rests only on the exact certificates.
+
+\begin{thebibliography}{9}
+\bibitem{ABPR} A.~Arman, A.~Bondarenko, A.~Prymak, D.~Radchenko,
+\emph{Upper bounds on chromatic number of $\mathbb{E}^n$ in low dimensions},
+Electron. J. Combin. \textbf{31} (2024), no.~2, \#P2.35; arXiv:2112.13438.
+\bibitem{CS} J.~H.~Conway, N.~J.~A.~Sloane,
+\emph{Sphere Packings, Lattices and Groups}, 3rd ed., Springer, 1999.
+\bibitem{IG} L.~L.~Ivanov, N.~V.~Glushkova,
+\emph{New upper bounds for the chromatic numbers of Euclidean spaces},
+arXiv:2609.20436 (2026).
+\bibitem{LR} D.~G.~Larman, C.~A.~Rogers,
+\emph{The realization of distances within sets in Euclidean space},
+Mathematika \textbf{19} (1972), 1--24.
+\bibitem{P10} A.~R.~Pullagurla,
+\emph{The chromatic number of $\mathbb{R}^{10}$ is at most $31213$},
+Zenodo (2026), doi:10.5281/zenodo.24524903.
+\bibitem{SV} A.~Sch\"urmann, F.~Vallentin,
+\emph{Computational approaches to lattice packing and covering problems},
+Discrete Comput. Geom. \textbf{35} (2006), 73--116.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,56 @@
+# bash run_all.sh, Apple M5 Max (arm64, macOS), Python 3.9.6, Apple clang 21.0.0, Lean 4 v4.36.0 / Lake 5.0.0; wall time about 9 s
+=== [1/4] Static zero-float audit ===
+[AUDIT] data/alg4_certificates.json: zero float tokens
+[AUDIT] data/source_schemes.json: zero float tokens
+=== [2/4] Verifier V1 (Python standard library: int / Fraction) ===
+[V1-PY] Suite 1 (Theorem 1B rank-14 scalar + Theorem 1C rank-20 Steinitz over Q(sqrt(-5)) & O_H): PASS
+[V1-PY] Suite 2 (Theorem 2: 13/13 Q8 Hurwitz census + norm-41 LLL clear + Farkas + 13/13 D4 M_2(Z)): PASS
+[V1-PY] Suite 3 (Theorem 3: L, H, D rank-8 ternary + Gamma_0(2) rank-7/mod2-6 + zero-SAT D/2D>=8): PASS
+[V1-PY] Suite 4 (Theorem 4: zero-SAT B_D=10 < B_Q=11 + D4/Q8 F_2 & Z witnesses): PASS
+[V1-PY] Suite 5 (Adversarial Tamper/Mutation Tests): 12/12 REJECTED AS EXPECTED
+          - T1_thm1b_tensor_corrupt: REJECTED (PASS)
+          - T2_thm1c_hcf_conjugator_corrupt: REJECTED (PASS)
+          - T3_thm2_seed4_norm41_corrupt: REJECTED (PASS)
+          - T4_thm2_seed1_farkas_p7_unbalanced: REJECTED (PASS)
+          - T5_thm2_d4_scalar_product_corrupt: REJECTED (PASS)
+          - T6_thm3_lipschitz_witness_corrupt: REJECTED (PASS)
+          - T7_thm4_zerosat_positive_control_BD_rank6: REJECTED (PASS)
+          - T8_thm4_ZQ8_witness_corrupt: REJECTED (PASS)
+          - T9_M1_zero_BD_tensor_and_witness: REJECTED (PASS)
+          - T10_M2_thm1b_trivialize_integral_Ostar_Pstar: REJECTED (PASS)
+          - T11_M3_seed4_spurious_prime_101: REJECTED (PASS)
+          - T12_thm4_C8_abelian_table_rejected: REJECTED (PASS)
+[V1-PY] ALL VERIFICATION CHECKS + 12/12 TAMPERS PASSED in 3.09s (ZERO floats, ZERO SAT).
+=== [3/4] Verifier V2 (standalone C++17, own BigInt / BigRat; -Wall -Wextra -Werror) ===
+[V2-CPP] Suite 1 (Theorem 1B rank-14 scalar + Theorem 1C rank-20 Steinitz over Q(sqrt(-5)) & O_H): PASS
+[V2-CPP] Suite 2 (Theorem 2: 13/13 Q8 Hurwitz census vs source bundle + norm-41 LLL clear + Farkas + 13/13 D4 M_2(Z)): PASS
+[V2-CPP] Suite 3 (Theorem 3: L, H, D rank-8 ternary + Gamma_0(2) rank-7/mod2-6 + zero-SAT D/2D>=8): PASS
+[V2-CPP] Suite 4 (Theorem 4: zero-SAT B_D=10 < B_Q=11 + D4/Q8 F_2 & Z witnesses): PASS
+[V2-CPP] Suite 5 (Adversarial Tamper/Mutation Tests): running 12/12...
+          - T1_thm1b_tensor_corrupt: REJECTED (PASS)
+          - T2_thm1c_hcf_conjugator_corrupt: REJECTED (PASS)
+          - T3_thm2_seed4_norm41_corrupt: REJECTED (PASS)
+          - T4_thm2_seed1_farkas_p7_unbalanced: REJECTED (PASS)
+          - T5_thm2_d4_scalar_product_corrupt: REJECTED (PASS)
+          - T6_thm3_lipschitz_witness_corrupt: REJECTED (PASS)
+          - T7_thm4_zerosat_positive_control_BD_rank6: REJECTED (PASS)
+          - T8_thm4_ZQ8_witness_corrupt: REJECTED (PASS)
+          - T9_M1_zero_BD_tensor_and_witness: REJECTED (PASS)
+          - T10_M2_thm1b_trivialize_integral_Ostar_Pstar: REJECTED (PASS)
+          - T11_M3_seed4_spurious_prime_101: REJECTED (PASS)
+          - T12_thm4_C8_abelian_table_rejected: REJECTED (PASS)
+[V2-CPP] ALL VERIFICATION CHECKS + 12/12 TAMPERS PASSED in 1105 ms (ZERO floats, ZERO SAT).
+=== [4/4] Core-Lean 4 build and transitive axiom audit ===
+info: Alg4Lean: no previous manifest, creating one from scratch
+info: toolchain not updated; already up-to-date
+✔ [2/4] Built Alg4Lean (629ms)
+Build completed successfully (4 jobs).
+[LEAN-AUDIT] Alg4Lean.norm_eq_two_impossible: PASS (axioms=[Classical.choice, Quot.sound, propext], 0 sorryAx, 0 native_decide, 0 ofReduceBool)
+[LEAN-AUDIT] Alg4Lean.p2_not_principal_in_Z_sqrt_m5: PASS (axioms=[Classical.choice, Quot.sound, propext], 0 sorryAx, 0 native_decide, 0 ofReduceBool)
+[LEAN-AUDIT] Alg4Lean.hcf_p2_principal_in_OH: PASS (axioms=[Quot.sound, Classical.choice, propext], 0 sorryAx, 0 native_decide, 0 ofReduceBool)
+[LEAN-AUDIT] Alg4Lean.lipschitz_Z_rank_le_8: PASS (axioms=[Classical.choice, Quot.sound, propext], 0 sorryAx, 0 native_decide, 0 ofReduceBool)
+[LEAN-AUDIT] Alg4Lean.hurwitz_Z_rank_le_8: PASS (axioms=[Classical.choice, Quot.sound, propext], 0 sorryAx, 0 native_decide, 0 ofReduceBool)
+[LEAN-AUDIT] Alg4Lean.dihedral_Z_rank_le_8: PASS (axioms=[Classical.choice, Quot.sound, propext], 0 sorryAx, 0 native_decide, 0 ofReduceBool)
+[LEAN-AUDIT] Alg4Lean.eichler_gamma0_2_Z_rank_le_7: PASS (axioms=[Classical.choice, Quot.sound, propext], 0 sorryAx, 0 native_decide, 0 ofReduceBool)
+[LEAN-AUDIT] ALL 7/7 THEOREMS CLEAN!
+=== all verification steps in run_all.sh completed with exit status 0 ===

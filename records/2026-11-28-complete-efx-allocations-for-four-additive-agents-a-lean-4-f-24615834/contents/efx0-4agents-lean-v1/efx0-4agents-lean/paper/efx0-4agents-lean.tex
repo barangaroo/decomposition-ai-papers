@@ -1,0 +1,298 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,amsmath}
+\usepackage[margin=1.0in]{geometry}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{alltt}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{compresult}[theorem]{Computational result}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\efx}{\mathrm{EFX}_0}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+
+\title[A Lean 4 formalization of EFX$_0$ for four additive agents]{Complete EFX$_0$ allocations for four additive agents: a Lean~4 formalization for at most seven goods, of the four-distinct-favourites lemma for at most nine goods, and profiles with exactly four EFX$_0$ allocations for $5\le m\le 10$}
+\author{Aditya Reddy Pullagurla}
+\address{Independent Researcher}
+\email{aditya@outlook.com.au}
+\date{Version 1 --- November 28, 2026}
+
+\begin{document}
+\sloppy\emergencystretch=3em
+
+\begin{abstract}
+We give a Lean~4.34.1 proof, without Mathlib, that every profile of non-negative integer
+additive valuations with four agents and $m\le 7$ goods has a complete $\efx$ allocation
+(envy-free up to any good, zero-valued goods included). This is the four-agent additive case
+of Mahara's theorem for $m\le n+3$; it is not a new theorem. We also formalize the
+four-distinct-favourites lemma of Alkassar, Fouz and Mehlhorn for $m\le 9$, which they left
+for future formalization. The kernel accepts both with the axioms \texttt{propext},
+\texttt{Classical.choice}, \texttt{Quot.sound} only. Separately, for each $m=5,\dots,10$ we give
+an integer profile with exactly $4$ complete $\efx$ allocations, counted by exhaustive
+enumeration in three programs. For $m=5,6$ this meets the lower bound $n=4$ of Neoh and Teh; for
+$m=7,\dots,10$ it is an upper bound on the minimum, consistent with their conjecture that every
+instance has at least $n$ EFX allocations.
+\end{abstract}
+
+\maketitle
+
+\section{Setting and prior work}
+
+There are $n$ agents and $m$ indivisible goods. Agent $i$ has an additive valuation
+$v_i(S)=\sum_{g\in S}v_i(g)$ with $v_i(g)\ge 0$. A complete allocation gives every good to some
+agent; $A_j$ is agent $j$'s bundle.
+
+\begin{definition}
+A complete allocation $A$ is $\efx$ if $v_i(A_j\setminus\{g\})\le v_i(A_i)$ for all agents
+$i\ne j$ and \emph{every} good $g\in A_j$, including goods with $v_i(g)=0$.
+\end{definition}
+
+This is the definition used by Mahara~\cite{mahara} (``for any $g\in X_j$''), by Neoh and
+Teh~\cite{neohteh} (Definition~2.2, which they note is sometimes called $\efx$) and by Alkassar,
+Fouz and Mehlhorn~\cite{afm} (Definition~1). The weaker variant that ranges only over goods with
+$v_i(g)>0$ is not used in this note.
+
+\smallskip\noindent\textbf{Known existence results} (all for $\efx$):
+\begin{itemize}
+\item $m\le n+2$, additive valuations: Amanatidis, Markakis and Ntokos~\cite{amn}, as credited
+  in~\cite{mahara}.
+\item $m\le n+3$, general monotone valuations: Mahara~\cite[Theorem~3]{mahara}. For $n=4$ this
+  covers $m\le 7$, the main formal result below.
+\item $n=3$, additive valuations, any $m$: Chaudhury, Garg and Mehlhorn~\cite{cgm}.
+\item $n=4$, additive valuations, $m\le 9$, real valuations: Alkassar, Fouz and
+  Mehlhorn~\cite[Theorem~1]{afm}, by $56$ branches proved by hand and $109$ branches certified with
+  the SMT solver Z3. Their Lemma~5 (four distinct favourite goods) is one of the hand
+  branches; they state that it is elementary and claim no novelty for it, and that formalizing
+  the hand statements ``was not undertaken and is left as future work''~\cite[\S5]{afm}.
+\item In the other direction, Akrami et al.~\cite{akrami} show that EFX need not exist for three
+  agents and eight goods with weighted coverage (hence submodular) valuations.
+\end{itemize}
+The case $n=4$, $m=10$, additive, is open as far as we know.
+
+\smallskip\noindent\textbf{Earlier machine-checked work.} The Lean library
+EconCSLib~\cite{econcslib} lists EFX existence for two agents among its completed results and
+states general additive EFX existence as an open problem. Akrami et al.~\cite{akrami} obtained
+their three-agent results with a SAT encoding whose correctness is checked in Lean. We found no
+earlier machine-checked proof of the four-agent case $m\le 7$ or of~\cite[Lemma~5]{afm}; our search
+(2026-11-28) covered those two works, \cite{afm}, and an OpenAlex title search for ``EFX
+allocations formal verification Lean''. We also checked the repository of Garg's EconCSLib~\cite{garg}
+(github.com/nikhgarg/EconCSLib, 2026-11-28); its only EFX entry concerns EFX for chores.
+
+\smallskip\noindent\textbf{Known counting results.} Neoh and Teh~\cite{neohteh} prove that every
+instance has at least $n$ EFX allocations when $m=n+1$ (Proposition~3.6, tight) and when $m=n+2$
+(Theorem~3.8), that identical valuations give at least $n!$ for $m\ge n$ (Theorem~3.13), give
+instances with exactly $n$ EFX allocations for $(n,m)\in\{(2,4),(3,5),(4,6)\}$ (Remark~1), and
+state:
+
+\begin{conjecture}[Neoh and Teh~{\cite[Conjecture~6.1]{neohteh}}]
+With $n$ agents, there are at least $n$ EFX allocations.
+\end{conjecture}
+
+\section{What is formalized}
+
+The Lean package \texttt{EFX4Lean} (toolchain \texttt{leanprover/lean4:v4.34.1}, no Mathlib, no
+other dependencies) represents a profile as \texttt{Val n m := Fin n \ensuremath{\to} Fin m \ensuremath{\to} Int}, a complete
+allocation as \texttt{Alloc n m := Fin m \ensuremath{\to} Fin n}, and $\efx$ as
+\begin{alltt}
+def IsEFX0 (V : Val n m) (A : Alloc n m) : Prop :=
+  \ensuremath{\forall} (i j : Fin n) (g : Fin m), i \ensuremath{\neq} j \ensuremath{\to} A g = j \ensuremath{\to}
+    bundleValWithout (V i) A j g \ensuremath{\le} bundleVal (V i) A i
+\end{alltt}
+which is the definition above. The main statements (the first quoted from the source):
+
+\begin{theorem}[\texttt{exists\_complete\_efx0\_4agents\_m\_le\_7}, \texttt{CompleteM7.lean}]
+\label{thm:m7}
+Every non-negative integer profile with four agents and $m\le 7$ goods has a complete $\efx$
+allocation. In Lean:
+\begin{alltt}
+theorem exists\_complete\_efx0\_4agents\_m\_le\_7 \{m : Nat\} (hle : m \ensuremath{\le} 7)
+    (V : Val 4 m) (hV : NonnegVal V) :
+    \ensuremath{\exists} A : Alloc 4 m, IsEFX0 V A
+\end{alltt}
+\end{theorem}
+
+The proof follows Mahara's method for $m\le n+3$ specialised to $n=4$: a perturbation
+$V'_{i}(g)=2^mV_i(g)+2^g$ that makes all subset sums distinct and transfers $\efx$ back to $V$,
+partial allocations, minimum preferred sets, a champion graph on four vertices, and a bounded
+lexicographic potential. Finite case analyses over all maps $\{0,1,2,3\}\to\{0,1,2,3\}$ are
+discharged by \texttt{decide +kernel}. A version for non-negative rational valuations,
+\texttt{exists\_complete\_efx0\_4agents\_rat\_m\_le\_7}, states the conclusion for the integer
+matrix obtained by clearing each row's denominators. Lean has no $\efx$ predicate over $\Q$ in
+this package, so the passage from that integer matrix back to the rational one (row scaling,
+proved separately as \texttt{isEFX0\_scaleRows\_iff}) is not chained into one statement. The
+extension to real valuations is the usual density argument (the set of counterexamples is
+relatively open in the non-negative orthant) and is not formalized.
+
+\begin{theorem}[\texttt{four\_distinct\_favorites\_efx0\_le\_9}, \texttt{Reductions.lean}]
+\label{thm:l1}
+For $m\le 9$, non-negative \texttt{V : Val 4 m} and \texttt{fav : Fin 4 \ensuremath{\to} Fin m} with
+\texttt{HasFourDistinctFavorites V fav} (the four goods $\mathtt{fav}\,i$ are pairwise distinct
+and $V_i(x)\le V_i(\mathtt{fav}\,i)$ for every $i,x$), there is $A$ with \texttt{IsEFX0 V A}.
+\end{theorem}
+
+This is the content of~\cite[Lemma~5]{afm}, stated without their normalisation. It covers only
+the profiles in which the four agents have distinct favourite goods; it does not give
+existence for all profiles with $m=8$ or $9$.
+
+Other formal statements in the package: $\efx$ exists for every $n\ge1$ and $m\le n+1$
+(\texttt{exists\_efx0\_m\_le\_n\_plus\_1}; known, see~\cite{neohteh,amn}); adding zero-valued goods,
+relabelling agents and replacing all-zero rows preserve existence; and universal existence of
+$\efx$ over non-negative valuations is equivalent to universal existence of the positive-goods
+variant over positive valuations (\texttt{forall\_exists\_efx0\_iff\_forall\_exists\_efxPlus}).
+
+\smallskip\noindent\textbf{A certificate checker.} \texttt{FarkasKernel.lean} defines proof
+trees (case splits on linear inequalities, leaves that are either an explicit allocation shown
+$\efx$ on the region or a Farkas certificate that the region is empty) and proves them sound
+(\texttt{exists\_efx0\_of\_coneProof}). \texttt{ChambersCheck.lean} checks $15$ such trees by
+\texttt{decide +kernel}, for $m=5,\dots,10$ ($639$ splits, $297$ allocation leaves, $357$ Farkas
+leaves). Each region fixes a complete preference order for every agent and normalises the four
+row sums to be equal. Each region is a polyhedral cone given by weak inequalities and one strict
+inequality, inside the codimension-$3$ subspace of $\R^{4m}$ where the four row sums are equal; we
+did not compute its dimension. The certificate files show that $4$ of the $15$ regions contain an explicit
+integer profile (the profiles $v^A$, $v^B$ of~\cite{afm} at $m=9$ and two analogues at $m=10$);
+we did not check the other $11$ for non-emptiness in exact arithmetic. These regions are
+examples. They cover a negligible part of the valuation space and give no existence result for
+$m=8,9,10$ beyond the regions themselves.
+
+\smallskip\noindent\textbf{Trust.} The script \texttt{lean/audit\_x76\_axioms.lean} walks the
+dependency graph of $46$ named declarations and reports their axioms. All $46$ use a subset of
+$\{\texttt{propext},\texttt{Classical.choice},\texttt{Quot.sound}\}$; the $24$ of them that are kernel
+evaluations (region data, tamper rejections, finite case checks) use none. No declaration depends on \texttt{sorryAx},
+\texttt{Lean.ofReduceBool} or \texttt{Lean.trustCompiler}; the words \texttt{sorry} and
+\texttt{native\_decide} occur only in comments and in the
+audit script's search strings. The $46$ include $5$ lemmas stating that the
+checker rejects deliberately corrupted certificates and $15$ kernel evaluations of region data, so
+the count is not a count of independent theorems; the substantive statements are the ones named
+in this section.
+
+\section{Profiles with exactly four $\efx$ allocations}
+
+\begin{compresult}\label{cr:four}
+For each $m\in\{5,6,7,8,9,10\}$ the file \texttt{data/x76\_efx\_certs.json} (key
+\texttt{extremal\_min\_survivor\_frontier}) contains a profile $V\in\Z_{>0}^{4\times m}$ with
+exactly $4$ complete $\efx$ allocations out of $4^m$; for $m=10$ it also contains a profile with
+some zero entries and exactly $4$. For $m=4$ it contains a positive profile with exactly
+$24=4!$.
+\end{compresult}
+
+The $m=10$ positive profile (rows are agents, columns goods $0,\dots,9$) is
+\[
+\begin{array}{rrrrrrrrrr}
+553&661&974&84&124&33&143&73&102&61\\
+789&531&684&95&6&82&80&18&20&99\\
+361&679&253&58&112&87&48&47&222&83\\
+693&661&669&115&2&67&55&195&140&128
+\end{array}
+\]
+and its four $\efx$ allocations, written as the owner of each good, are
+$(1,2,0,3,k,3,3,3,3,3)$ for $k\in\{0,1,2,3\}$: goods $0,1,2$ go to agents $1,2,0$, the other
+goods except good~$4$ go to agent~$3$, and good~$4$ can go to anyone. All the profiles in the file
+for $m=5,\dots,10$ have this shape (one good that can go to any agent, the rest fixed).
+
+\smallskip\noindent\textbf{How the counts were obtained.} Each count is an exhaustive enumeration
+of all $4^m$ allocations in integer arithmetic, by three programs: the Python verifier
+\texttt{verify/verifier\_v1\_py.py}, its C++20 port \texttt{verify/verifier\_v2\_cpp.cpp}, and
+\texttt{verify/count\_efx0.py}, a short brute-force counter written separately for this note that
+shares no code with the other two. All three agree. The first two programs come from the same
+source and are not independent of each other. In Lean, \texttt{extremalPos4x10\_four\_survivors\_kernel\_ok}
+checks only that the four listed allocations of the $m=10$ profile are $\efx$; that no other
+allocation is $\efx$ is not proved in Lean.
+
+\smallskip\noindent\textbf{Relation to the conjecture.} For $n=4$ the minimum number of $\efx$
+allocations over all profiles is therefore exactly $4$ at $m=5$ (Neoh--Teh's lower bound
+$n$~\cite[Prop.~3.6]{neohteh} and our profile, or theirs) and at $m=6$
+(\cite[Thm.~3.8]{neohteh}; they also give an instance with exactly $4$). For $m=7,8,9,10$ our
+profiles show that the minimum is at most $4$. The known lower bound there is $1$ for $m\le 9$
+(from existence~\cite{mahara,afm}) and nothing for $m=10$. We know of no earlier explicit
+four-agent instance with exactly four $\efx$ allocations for $m\ge 7$. Our search, on
+2026-11-28, was limited: \cite{neohteh} (which gives instances only up to $m=n+2$), the
+$16$ works that cite it according to OpenAlex (checked by title only; none is about counting
+EFX allocations, and we did not read them in full), and an OpenAlex title search for
+``number of EFX allocations lower bound''. If Conjecture~6.1 of~\cite{neohteh} holds for $n=4$, these profiles show it is tight
+for $5\le m\le 10$.
+
+\section{A seeded search at $m=10$}
+
+\begin{compresult}\label{cr:search}
+The program \texttt{search/m10\_frontier\_campaign.cpp} evaluates $1{,}128{,}480$ integer profiles
+with $n=4$, $m=10$ and counts the complete $\efx$ allocations of each exactly. None has $0$; the
+minimum is $4$, reached by $611$ profiles.
+\end{compresult}
+
+The profiles come from eight generators with a fixed random seed: seven families of $144{,}000$
+profiles each (uniform values in $[1,1000]$, near-identical rows, three large goods and seven
+small ones, many zeros and ties, mixed rank orders, powers of two, and one family named
+\texttt{F6\_submodular\_linearized\_proj} that is in fact additive random data with some zeros and
+has no connection to submodular valuations) and one family of $120{,}480$ steps of hill-climbing
+chains that minimise the count. The program prints a nominal figure of
+$1{,}183{,}297{,}044{,}480$ allocation checks, which is $1{,}128{,}480\times 4^{10}$; its
+enumeration prunes, so fewer allocations are examined. The sample is not uniform and its
+coverage of $\R_{\ge0}^{4\times10}$ is unknown. This is evidence, not a proof, and $m=10$ stays
+open.
+
+\section{What this note does not show}
+\begin{itemize}
+\item No new existence theorem: $m\le 7$ is due to Mahara~\cite{mahara} and $m\le 9$ to Alkassar,
+  Fouz and Mehlhorn~\cite{afm}. The contribution is a machine-checked proof of the first and of
+  one hand lemma of the second.
+\item No existence result in Lean for all profiles with $m=8$ or $9$, and none at all for $m=10$.
+\item No lower bound on the number of $\efx$ allocations beyond those of Neoh and Teh; for
+  $m=7,\dots,10$ the value $4$ is an upper bound on the minimum, shown by example.
+\item The Lean statements are over non-negative integers; the rational statement concerns the
+  matrix after clearing denominators, and the real case is not formalized.
+\item Nothing about submodular or general monotone valuations.
+\end{itemize}
+
+\section{How to verify}
+From the unzipped package, with \texttt{elan}, \texttt{python3} and a C++20 compiler:
+\begin{verbatim}
+bash verify/run_verify.sh
+\end{verbatim}
+It builds the Lean package and runs the axiom audit (expected line
+\texttt{=== SUMMARY: 46/46 theorems audited | bad=false ===}), runs both certificate verifiers
+(expected \texttt{[V1 PASS]}, \texttt{[V2 PASS]}, each with $8/8$ corrupted certificates
+rejected) and the independent counter (expected \texttt{COUNT PASS}), and ends with
+\texttt{== ALL CHECKS PASSED ==}. On an Apple M5 Max the Lean build takes about $60$\,s from clean,
+the counter $14$\,s, and the verifiers under $1$\,s each. The $m=10$ search is run separately with
+\texttt{bash verify/run\_search.sh} ($34$\,s on $16$ threads, expected last line beginning
+\texttt{TOTAL\_EVALS=1128480 | \dots\ | COUNTEREXAMPLES=0 | GLOBAL\_MIN\_EFX0=4 | FLOOR4\_HITS=611}).
+Logs of our runs are in \texttt{logs/}.
+
+\section*{Acknowledgements and AI use}
+The Lean development, the certificate files, the programs and a first draft were produced by AI
+agents (Gemini, Google) working in the author's lab; a separate review with Claude (Anthropic)
+compared the claims against the literature, wrote \texttt{count\_efx0.py}, re-ran every check and
+rewrote this note. This note has not been refereed.
+
+\begin{thebibliography}{9}
+\bibitem{afm} E.~Alkassar, M.~Fouz, K.~Mehlhorn, \emph{Complete EFX allocations exist for four
+  additive agents and up to nine goods}, arXiv:2608.08590 (2026).
+\bibitem{akrami} H.~Akrami, S.~Mackenzie, A.~Mayorov, K.~Mehlhorn, S.~Srinivas, M.~Suzuki,
+  C.~Weidenbach, \emph{EFX need not exist}, arXiv:2604.18216 (2026).
+\bibitem{amn} G.~Amanatidis, E.~Markakis, A.~Ntokos, \emph{Multiple birds with one stone: beating
+  $1/2$ for EFX and GMMS via envy cycle elimination}, Theoret. Comput. Sci. (2020),
+  doi:10.1016/j.tcs.2020.07.006.
+\bibitem{cgm} B.~R.~Chaudhury, J.~Garg, K.~Mehlhorn, \emph{EFX exists for three agents}, J. ACM
+  (2024), doi:10.1145/3616009.
+\bibitem{econcslib} X.~Bei et al., \emph{EconCSLib: a Lean library for computational economics and
+  AI-assisted research}, arXiv:2606.16144 (2026).
+\bibitem{garg} N.~Garg, \emph{EconCSLib: AI-assisted Lean formalization for economics \& computation
+  research}, arXiv:2606.13306 (2026).
+\bibitem{mahara} R.~Mahara, \emph{Extension of additive valuations to general valuations on the
+  existence of EFX}, Math. Oper. Res. 49(2) (2024) 1263--1277, doi:10.1287/moor.2022.0044; arXiv:2107.09901
+  (theorem numbers in this note follow the arXiv version).
+\bibitem{neohteh} T.~Y.~Neoh, N.~Teh, \emph{Understanding EFX allocations: counting and
+  variants}, Proc. AAAI 39(13) (2025) 14036--14044, doi:10.1609/aaai.v39i13.33536;
+  arXiv:2504.03951.
+\end{thebibliography}
+
+\end{document}

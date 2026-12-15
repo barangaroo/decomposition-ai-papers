@@ -1,0 +1,52 @@
+# fresh unzip run, 2026-12-04T12:02Z, Apple M5 Max, Python 3.9.6, Apple clang version 21.0.0 (clang-2100.4.1.1)
+$ python3 verify/verify_norrell_exact.py
+exit=0
+ALL EXACT ZERO-FLOAT UPPER-BOUND & MUTATION CHECKS SUCCEEDED (39.93s).
+real 39.96
+user 27.22
+sys 0.11
+$ cmp verify/norrell_witnesses_exact.json data/norrell_witnesses_exact.json
+exit=0
+$ python3 verify/cleanroom/v2_cleanroom_upper.py
+exit=0
+ALL CLEAN-ROOM UPPER-BOUND & MUTATION CHECKS PASSED in 72.34s.
+real 72.38
+user 40.20
+sys 0.23
+$ clang++ -std=c++20 -O3 -march=native -pthread verify/verify_lower_bounds_exact.cpp -o lb
+exit=0
+$ ./lb 1000000009
+exit=0
+ALL EXACT ZERO-FLOAT LOWER-BOUND PROOFS COMPLETED mod 1000000009 in 58.08s.
+real 58.44
+user 258.71
+sys 1.91
+$ ./lb 1000000297
+exit=0
+ALL EXACT ZERO-FLOAT LOWER-BOUND PROOFS COMPLETED mod 1000000297 in 43.87s.
+real 43.88
+user 261.29
+sys 2.24
+$ ./lb 2000000089
+exit=0
+ALL EXACT ZERO-FLOAT LOWER-BOUND PROOFS COMPLETED mod 2000000089 in 42.49s.
+real 42.50
+user 261.08
+sys 1.32
+$ clang++ -std=c++20 -O3 -march=native -pthread verify/cleanroom/v2_cleanroom_lower.cpp -o lbc
+exit=0
+$ ./lbc 1000000513
+exit=0
+[v2 CLEAN-ROOM COMPLETE] ALL LOWER BOUNDS INDEPENDENTLY PROVED mod 1000000513 in 68.13s (fcol=65844635).
+real 68.43
+user 280.79
+sys 2.29
+$ ./lbc 2000000089
+exit=0
+[v2 CLEAN-ROOM COMPLETE] ALL LOWER BOUNDS INDEPENDENTLY PROVED mod 2000000089 in 74.07s (fcol=65844635).
+real 74.07
+user 283.24
+sys 1.49
+$ ./lb 2147483648  (boundary check, expected exit 2)
+FATAL: P=2147483648 must be an integer < 2^31
+exit=2

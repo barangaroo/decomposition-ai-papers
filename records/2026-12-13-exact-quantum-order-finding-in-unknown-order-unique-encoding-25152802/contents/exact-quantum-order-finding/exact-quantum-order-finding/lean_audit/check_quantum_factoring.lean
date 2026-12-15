@@ -1,0 +1,57 @@
+import OAI.Computability.QuantumFactoring.Main
+import OAI.Computability.QuantumFactoring.FactoringCircuit
+import OAI.Computability.QuantumFactoring.TreeReadOnly
+import OAI.Computability.QuantumFactoring.OracleReadOnly
+import OAI.Computability.QuantumFactoring.TotientAccumulator
+import OAI.Computability.QuantumFactoring.TotientCircuit
+import OAI.Computability.QuantumFactoring.OrderTrialLaw
+import OAI.Computability.QuantumFactoring.OrderSamplerMass
+import OAI.Computability.QuantumFactoring.OrderTransition
+import OAI.Computability.QuantumFactoring.ArithmeticBounds
+import OAI.Computability.QuantumFactoring.DyadicCompletion
+import OAI.Computability.QuantumFactoring.PhysicalAmplification
+
+set_option pp.funBinderTypes true
+#print Turing.TM2ComputableInPolyTime
+#print OAI.ExactQuantumFactoring.Circuit.encode
+#print OAI.ExactQuantumFactoring.paddedLength
+#print OAI.ExactQuantumFactoring.CorrectEncoding
+#print OAI.ExactQuantumFactoring.Circuit.correctProbability
+#print OAI.ExactQuantumFactoring.Uniform
+#print OAI.ExactQuantumFactoring.PolynomialResources
+#print OAI.ExactQuantumFactoring.MainTheorem
+set_option pp.funBinderTypes false
+
+#check @OAI.ExactQuantumFactoring.exact_quantum_factoring
+#check @OAI.ExactQuantumFactoring.PhysicalTree.finalCircuit_exact
+#check @OAI.ExactQuantumFactoring.PhysicalTree.finalCircuit_spec
+#check @OAI.ExactQuantumFactoring.PhysicalTree.finalCircuit_uniform
+#check @OAI.ExactQuantumFactoring.PhysicalTree.finalCircuit_resources
+#check @OAI.ExactQuantumFactoring.PhysicalTree.quarterProgram_readOnly
+#check @OAI.ExactQuantumFactoring.BooleanNetwork.oracleOn_target
+#check @OAI.ExactQuantumFactoring.totientFoldNat_exact
+#check @OAI.ExactQuantumFactoring.BitArithmetic.totientScanNet_value
+#check @OAI.ExactQuantumFactoring.OrderTrial.selectedSampleProbability_sum
+#check @OAI.ExactQuantumFactoring.OrderTrial.reduced_mass_sum
+#check @OAI.ExactQuantumFactoring.OrderTrial.orderResult_mass
+#check @OAI.ExactQuantumFactoring.totient_ratio_lower
+#check @OAI.ExactQuantumFactoring.le_succ_mul_totient
+#check @OAI.ExactQuantumFactoring.Completion.passed_mass
+#check @OAI.ExactQuantumFactoring.physical_quarter_amplification
+
+#print axioms OAI.ExactQuantumFactoring.exact_quantum_factoring
+#print axioms OAI.ExactQuantumFactoring.PhysicalTree.finalCircuit_exact
+#print axioms OAI.ExactQuantumFactoring.PhysicalTree.finalCircuit_spec
+#print axioms OAI.ExactQuantumFactoring.PhysicalTree.finalCircuit_uniform
+#print axioms OAI.ExactQuantumFactoring.PhysicalTree.finalCircuit_resources
+#print axioms OAI.ExactQuantumFactoring.PhysicalTree.quarterProgram_readOnly
+#print axioms OAI.ExactQuantumFactoring.BooleanNetwork.oracleOn_target
+#print axioms OAI.ExactQuantumFactoring.totientFoldNat_exact
+#print axioms OAI.ExactQuantumFactoring.BitArithmetic.totientScanNet_value
+#print axioms OAI.ExactQuantumFactoring.OrderTrial.selectedSampleProbability_sum
+#print axioms OAI.ExactQuantumFactoring.OrderTrial.reduced_mass_sum
+#print axioms OAI.ExactQuantumFactoring.OrderTrial.orderResult_mass
+#print axioms OAI.ExactQuantumFactoring.totient_ratio_lower
+#print axioms OAI.ExactQuantumFactoring.le_succ_mul_totient
+#print axioms OAI.ExactQuantumFactoring.Completion.passed_mass
+#print axioms OAI.ExactQuantumFactoring.physical_quarter_amplification

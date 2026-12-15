@@ -1,0 +1,334 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,tabularx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\raggedbottom
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Sph}{\mathbb{S}}
+\newcommand{\vol}{\operatorname{vol}}
+\renewcommand{\epsilon}{\varepsilon}
+
+\input{figures/fig1_points.tex}
+
+\title[Which radii can a dense forest have?]{Which distances from the origin can a dense forest have?\\ An exact criterion in all dimensions $d\ge2$}
+\author{Aditya Reddy Pullagurla}
+\address{decomposition.ai}
+\date{2026-12-15. doi:10.5281/zenodo.25229758. Preprint, not peer reviewed.}
+
+\begin{document}
+
+\begin{abstract}
+A dense forest in $\R^d$ is a set of points of finite density that comes within any given distance $\epsilon>0$ of every sufficiently long line segment. We determine exactly which lists of distances from the origin can occur. For $d\ge2$, a multiset $A$ of positive reals is the list of distances $\{|y|\}$ of a dense forest if and only if $A$ has at most $O(R^d)$ elements up to $R$ and every shell $[r,r+h)$ with $r$ large contains at least $c(h)\,r^{d-1}$ of them. A uniformly discrete dense forest exists if and only if, in addition, $A$ is finite on bounded intervals and has $O(r^{d-1})$ elements in each unit shell. Neither criterion constrains the directions of the points. Applied to the radii $n^{1/d}$ of a spiral set, the second criterion recovers that uniformly discrete spiral dense forests exist in every dimension $d\ge2$. That statement, with a logarithmic visibility bound, was posted publicly by Y.~Lin on 2026-12-07; Adiceam and Tsokanos had conjectured that no spiral set is a dense forest. The proofs combine thin grids, a Fourier count of lattice points in thin spherical shells, random thinning of a separated set, and disjoint classes of indices reserved for each scale. All proofs are on paper. They were read by AI referees and have not been peer reviewed. Companion scripts check the elementary counting lemmas in exact arithmetic.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{Dense forests and the question}
+Throughout, $d\ge2$, $|\cdot|$ is the Euclidean norm, $B_R$ is the closed ball of radius $R$ about the origin and $\omega_d=\vol(B_1)$.
+
+\begin{definition}\label{def:forest}
+A set $Y\subset\R^d$ has \emph{finite density} if $\limsup_{R\to\infty}\#(Y\cap B_R)/R^d<\infty$. It is a \emph{dense forest} if it has finite density and for every $\epsilon\in(0,1)$ there is $V(\epsilon)<\infty$ such that every line segment of length $V(\epsilon)$ has a point of its relative interior at distance less than $\epsilon$ from $Y$. It is \emph{uniformly discrete} if $\inf\{|y-y'|:y\ne y'\in Y\}>0$. Its \emph{radial multiset} is the multiset $\{|y|:y\in Y\}$, each point counted once (we take $0\notin Y$).
+\end{definition}
+
+This is Definition~1.4 of Adiceam and Tsokanos \cite[p.~3]{AT} (with their dimension $d+1$ written as $d$), except that they allow distance at most $\epsilon$; replacing $\epsilon$ by $\epsilon/2$ shows that the two definitions give the same sets. Dense forests arose from Danzer's question whether a set of finite density can meet every convex set of volume one, which is open \cite[\S1.1, Problem~1]{Adiceam}; Solomon and Weiss \cite{SW} constructed uniformly discrete dense forests in every dimension, Shirandami \cite[Thm.~1.1]{Shirandami} gave a criterion for unions of finitely many grids to be dense forests, and later work bounds the visibility function $V$ (Table~\ref{tab:compare}).
+
+A \emph{spiral set} is a set $\{n^{1/d}u_n:n\ge1\}$ with unit vectors $u_n$; its radii $n^{1/d}$ are chosen so that the ball $B_R$ contains $\lfloor R^d\rfloor$ points \cite[eq.~(1.1)]{AT}. In the plane, the radii $\sqrt n$ with directions turning by the golden angle give Vogel's model of a sunflower head (Figure~\ref{fig:one}(a)). Adiceam and Tsokanos wrote that whether some spiral set is a dense forest was open, and that they conjecture none is \cite[p.~6]{AT}. Tevet proved that no planar spiral set with a constant turn (a Fermat spiral) is a dense forest \cite[Cor.~7]{Tevet} and conjectured that some planar spiral set with freely chosen directions is one \cite[Further Questions, p.~12]{Tevet}.
+
+This raises a question about the radii alone: \emph{which multisets of distances from the origin can a dense forest have, if the directions are free?} We answer it exactly, with and without uniform discreteness.
+
+\subsection{Results}
+For a multiset $A$ of positive reals (elements counted with multiplicity) write $A(I)$ for the number of elements in an interval $I$.
+
+\begin{theorem}[radial criterion]\label{thm:radii}
+Let $d\ge2$ and let $A$ be a finite or countable multiset of positive reals. There is a dense forest in $\R^d$ whose radial multiset is exactly $A$ if and only if
+\begin{enumerate}
+\item[(R1)] $A((0,R])=O(R^d)$ as $R\to\infty$, and
+\item[(R2)] for each $h>0$ there are $c(h)>0$ and $R(h)<\infty$ with $A([r,r+h))\ge c(h)\,r^{d-1}$ for all $r\ge R(h)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[uniformly discrete criterion]\label{thm:separated}
+Let $d\ge2$ and let $A$ be a finite or countable multiset of positive reals. There is a uniformly discrete dense forest in $\R^d$ whose radial multiset is exactly $A$ if and only if
+\begin{enumerate}
+\item[(U1)] $A((0,R])<\infty$ for every $R>0$,
+\item[(U2)] there is $C<\infty$ with $A([r,r+1])\le C r^{d-1}$ for all sufficiently large $r$, and
+\item[(U3)] condition \textup{(R2)} holds.
+\end{enumerate}
+\end{theorem}
+
+The conditions concern only counts in shells: no rate is imposed on $c(h)$, and nothing is assumed about directions, gaps between consecutive radii, or multiplicities beyond (U2). For $A=\{n^{1/d}:n\ge1\}$ one has $A((0,R])=\lfloor R^d\rfloor$ and $A([r,r+h))=(r+h)^d-r^d+\theta$ with $|\theta|\le1$, so (U1)--(U3) hold.
+
+\begin{corollary}[spiral dense forests]\label{cor:spiral}
+For every $d\ge2$ there are unit vectors $u_n$ such that $\{n^{1/d}u_n:n\ge1\}$ is a uniformly discrete dense forest.
+\end{corollary}
+
+Corollary~\ref{cor:spiral} is not new. It was stated publicly on 2026-12-07, with the visibility bound $V(\epsilon)=O_d(\epsilon^{1-d}\log(2/\epsilon))$, in the manuscript and Lean~4 development of the repository \cite{Lin}; we have not checked that development. Here it is the special case $A=\{n^{1/d}\}$ of Theorem~\ref{thm:separated}, without a rate. The criteria also rule families out. The radii $\lfloor n^{1/d}\rfloor$ have $(\lfloor R\rfloor+1)^d-1$ elements up to $R$, asymptotically the same number as the spiral radii, but they put every point on a sphere of integer radius; shells strictly between two integers are empty, so (R2) fails and no dense forest has these radii. The radii $n^{1/(d-1)}$ fail (R2) because their shells hold only about $r^{d-2}$ points. On the other hand, each radius $n^{1/d}$ may be repeated up to a fixed number of times, and the radii of any uniformly discrete set may be added, without leaving the class of Theorem~\ref{thm:separated}.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}p{2.9cm}@{}}
+\toprule
+Source & Statement (setting) & Uniformly discrete & Visibility $V(\epsilon)$\\
+\midrule
+Solomon--Weiss \cite[Thm.~1.3]{SW} & dense forests exist ($\R^d$, any $d$) & yes & no rate\\
+Alon \cite[Thm.~1.1]{Alon} & a dense forest ($\R^2$) & yes & $\epsilon^{-1}2^{C\sqrt{\log(1/\epsilon)}}$\\
+Kashkan \cite[Thm.~1.1]{Kashkan} & a dense forest ($\R^d$, $d\ge2$) & no & $O(\epsilon^{1-d}\log(1/\epsilon))$\\
+Adiceam--Tsokanos \cite[Thm.~1.6]{AT} & criterion for a given spiral set to be a dense forest; conjecture that none is (p.~6) & -- & --\\
+Tevet \cite[Cor.~7]{Tevet} & no Fermat spiral is a dense forest ($\R^2$) & -- & --\\
+Lin \cite{Lin} (repository, not refereed) & a spiral set that is a dense forest ($\R^d$, $d\ge2$) & yes & $O_d(\epsilon^{1-d}\log(2/\epsilon))$\\
+\midrule
+Theorem~\ref{thm:radii} & exact criterion: which radial multisets occur ($\R^d$, $d\ge2$) & not required & no rate\\
+Theorem~\ref{thm:separated} & exact criterion for uniformly discrete forests; spiral sets are one case & yes & no rate\\
+\bottomrule
+\end{tabularx}
+\caption{The results compared in this paper. Rows for other sources restate the cited statement as read in the source (arXiv versions listed in the references); we have not reproduced their proofs. The repository \cite{Lin} is a public claim that has not been refereed; we have not checked it.}
+\label{tab:compare}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{scope}
+\figsunflower
+\node at (0,-3.35) {\small (a) golden-angle spiral};
+\end{scope}
+\begin{scope}[xshift=6.6cm]
+\figfilled
+\figassigned
+\node at (0,-3.35) {\small (b) one scale of the proof of Thm.~\ref{thm:radii}};
+\end{scope}
+\end{tikzpicture}
+\caption{Two planar spiral sets with the same radii $\sqrt n$, $n\le 3600$. (a) Directions turn by the golden angle (Vogel's model of a sunflower head). (b) Schematic of one scale of the construction in Section~\ref{sec:radii}: the points of two grids (lines $8$ apart, points $1$ apart along each line) are moved radially by less than $h=0.7071$ onto the circles $|x|=\sqrt n$ (black squares, $2148$ points); the other $1452$ radii get golden-angle directions (grey dots). The $676$ grid points in bins with fewer radii than grid points are left out, as in the proof; this causes the visible gaps. Every long segment must cross the bent grid lines. The proof uses infinitely many scales and reserves a separate class of indices for each; this picture shows one scale with all indices available. Drawn exactly from these definitions by the script \texttt{make\_figs.py} in the folder \texttt{paper/figures} of the archive.}
+\label{fig:one}
+\end{figure}
+
+\subsection{How the proofs go}
+Necessity comes from tangent segments. Near a large sphere one can place about $r^{d-1}$ disjoint short segments, each of which must be seen, so every thin shell must hold about $r^{d-1}$ points (Figure~\ref{fig:tangent}). For sufficiency we use, at scale $2^{-k}$, a union of $d$ rectangular grids whose lines are far apart. Any long segment crosses a grid hyperplane and then passes near a grid point (Lemma~\ref{lem:grid}). A Fourier argument counts lattice points in thin spherical shells (Lemma~\ref{lem:shell}), so the grid fits into a small share of the prescribed radii in each shell. Moving its points radially onto those spheres changes distances by less than the scale; for the radii $n^{1/d}$ this step, and the greedy placement of the remaining radii used for Theorem~\ref{thm:separated}, also appear in the final section of \cite{Lin}, where the shell counts come with a rate. Each scale $k$ uses its own class of indices (Lemma~\ref{lem:reserve}), so all scales coexist. For uniformly discrete forests the grids are replaced by sparse layers chosen from one fixed separated set by random thinning on a large torus (Lemmas~\ref{lem:sites} and~\ref{lem:layers}), and the unused radii are placed greedily away from existing points (Lemma~\ref{lem:fill}). Figure~\ref{fig:map} shows how the lemmas combine.
+
+\subsection{Prior work}
+We searched for earlier statements of Theorems~\ref{thm:radii} and~\ref{thm:separated} and of Corollary~\ref{cor:spiral} on 2026-12-15. The search covered arXiv full-text queries; Crossref, OpenAlex and Semantic Scholar, including the works citing \cite{AT}, \cite{Tevet} and \cite{Alon}; Zenodo through DataCite; GitHub repositories and code; and the web. The queries included ``dense forest'' with ``spiral'', ``prescribed radii'', ``radial'', ``concentric spheres'' and ``uniformly discrete'', and the objects described in words. The only earlier statement we found is the spiral case in \cite{Lin}, described above. Kashkan's thesis \cite[Ch.~4]{KashkanThesis} lists the existence of a uniformly discrete forest with visibility $O(\epsilon^{1-d}\log(1/\epsilon))$ as open; \cite{Lin} claims such a forest. We found no earlier criterion for general radial multisets; this is not a claim of priority. The search log is in the archive.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw,rounded corners=2pt,align=center,font=\small,inner sep=4pt,minimum height=0.9cm},
+  arr/.style={-{Latex[length=2mm]},thick}]
+\node[box] (shell) at (3.7,0) {Lem.~\ref{lem:shell}\\ lattice points in shells};
+\node[box] (res) at (3.7,-1.5) {Lem.~\ref{lem:reserve}\\ index classes};
+\node[box] (grid) at (0,-0.75) {Lem.~\ref{lem:grid}\\ grids see segments};
+\node[box] (sites) at (7.4,0) {Lem.~\ref{lem:sites}\\ separated sites};
+\node[box] (tail) at (10.8,0) {Lem.~\ref{lem:tail}\\ tail bound};
+\node[box] (layers) at (7.4,-1.5) {Lem.~\ref{lem:layers}\\ sparse layers};
+\node[box] (fill) at (10.8,-1.5) {Lem.~\ref{lem:fill}\\ filling};
+\node[box,fill=black!8] (T1) at (1.3,-3.1) {Thm.~\ref{thm:radii}};
+\node[box,fill=black!8] (T2) at (6.2,-3.1) {Thm.~\ref{thm:separated}};
+\node[box,fill=black!8] (C3) at (10.8,-3.1) {Cor.~\ref{cor:spiral}};
+\draw[arr] (shell.south west) to[bend right=25] (T1.north east);
+\draw[arr] (grid) -- (T1);
+\draw[arr] (res) -- (T1);
+\draw[arr] (res) -- (T2);
+\draw[arr] (shell.south east) to[bend left=25] (T2.north);
+\draw[arr] (sites) -- (layers);
+\draw[arr] (tail) -- (layers);
+\draw[arr] (layers) -- (T2);
+\draw[arr] (fill) -- (T2);
+\draw[arr] (T2) -- (C3);
+\end{tikzpicture}
+\caption{Map of the proofs. An arrow means the first statement is used to prove the second. Theorem~\ref{thm:radii} is proved in Section~\ref{sec:radii}, Theorem~\ref{thm:separated} and Corollary~\ref{cor:spiral} in Section~\ref{sec:separated}.}
+\label{fig:map}
+\end{figure}
+
+\section{Proof of Theorem~\ref{thm:radii}}\label{sec:radii}
+
+\subsection{Necessity}
+Let $Y$ be a dense forest with radial multiset $A$. Finite density is (R1). Fix $h>0$, put $\delta=\min(h/8,1/2)$ and $L=\max(1,V(\delta))$, and let $s=r+h/2$ with $r$ large. Choose a maximal set of points on the sphere $|x|=s$ at mutual distance at least $4(L+1)$. Caps of chord radius $4(L+1)$ about them cover the sphere, and for $s>8(L+1)$ each has area at most $C_d(L+1)^{d-1}$ (project to the tangent plane), so there are at least $c_d(s/(L+1))^{d-1}$ points. At each point draw the segment of length $L$ tangent to the sphere with midpoint there (Figure~\ref{fig:tangent}). Its points have radii between $s$ and $\sqrt{s^2+L^2/4}\le s+L^2/(8s)$. For large $r$ the closed $\delta$-neighbourhoods of these segments therefore lie in the open shell $r<|x|<r+h$. They are pairwise disjoint because the midpoints are $4(L+1)$ apart. Each contains a point of $Y$, so $A([r,r+h))\ge c_d(s/(L+1))^{d-1}$, which gives (R2).
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=1.05]
+\draw[black!40] (0,0) circle (2.3);
+\draw[black!40] (0,0) circle (2.75);
+\draw[dashed,black!60] (0,0) circle (2.525);
+\foreach \a in {90,135,180,225,270,315,0,45} {
+  \draw[very thick] ($(\a:2.525)+(\a+90:0.55)$) -- ($(\a:2.525)+(\a-90:0.55)$);
+  \draw[black!50] ($(\a:2.525)+(\a+90:0.55)+(\a:0.17)$) -- ($(\a:2.525)+(\a-90:0.55)+(\a:0.17)$);
+  \draw[black!50] ($(\a:2.525)+(\a+90:0.55)+(\a:-0.17)$) -- ($(\a:2.525)+(\a-90:0.55)+(\a:-0.17)$);
+}
+\fill (0,0) circle (1pt) node[below left] {\small $0$};
+\draw[-{Latex[length=2mm]}] (0,0) -- (200:2.3) node[midway,below] {\small $r$};
+\node[anchor=west,align=left,font=\small] at (3.4,1.3) {shell $r\le|x|<r+h$};
+\draw[black!60] (3.35,1.3) -- (2.6,0.6);
+\node[anchor=west,align=left,font=\small] at (3.4,-1.4) {tangent segments of length $L$,\\ with their $\delta$-neighbourhoods};
+\draw[black!60] (3.35,-1.4) -- (2.2,-1.6);
+\end{tikzpicture}
+\caption{Schematic of the necessity of (R2). Disjoint tangent segments of length $L=V(\delta)$, thickened by $\delta$, fit inside a thin shell; each must contain a point of the forest, so the shell holds at least a constant times $r^{d-1}$ points. Only $8$ segments are drawn; their number grows like $(r/L)^{d-1}$.}
+\label{fig:tangent}
+\end{figure}
+
+\subsection{Three lemmas}
+
+\begin{lemma}[lattice points in thin shells]\label{lem:shell}
+Let $\Lambda\subset\R^d$, $d\ge2$, be a translate of a full-rank lattice with $\rho$ points per unit volume, and let $h>0$. Then
+\[\#\{x\in\Lambda: r\le|x|<r+h\}=\rho\,d\,\omega_d\,h\,r^{d-1}+o(r^{d-1})\qquad(r\to\infty).\]
+The same holds for a finite union of such translates, counted with multiplicity, with $\rho$ the sum of the densities.
+\end{lemma}
+
+\begin{proof}
+Fix $0<\eta<h/3$ and a smooth nonnegative $\psi$ of integral one supported in the open ball of radius $\eta$. Let $F^+=\psi*\mathbf 1_{\{r-\eta\le|x|<r+h+\eta\}}$ and $F^-=\psi*\mathbf 1_{\{r+\eta\le|x|<r+h-\eta\}}$. Then $F^-\le\mathbf 1_{\{r\le|x|<r+h\}}\le F^+$ pointwise, including on both boundary spheres. Write $\Lambda=v+\Gamma$ and sum $F^\pm$ over $\Lambda$ by periodising over a fundamental domain of $\Gamma$. The resulting Fourier series has coefficient $\rho\,\widehat\psi(\xi)\,\widehat{\mathbf 1}_{\mathrm{shell}}(\xi)\,e^{2\pi i\xi\cdot v}$ at each dual lattice point $\xi\in\Gamma^*$. It converges absolutely because $\widehat\psi$ decays rapidly, and its value at the origin is $\sum_{x\in\Lambda}F^\pm(x)$.
+
+Divide by $r^{d-1}$. The terms with $\xi=0$ tend to $\rho\,d\,\omega_d(h\pm2\eta)$. For $\xi\neq0$, write the shell transform in polar coordinates. It is an integral, over radii $t$ in an interval of bounded length, of $t^{d-1}$ times a constant multiple of
+\[\int_{-1}^{1}e^{-2\pi i t|\xi|u}(1-u^2)^{(d-3)/2}\,du.\]
+This integral tends to $0$ as $t\to\infty$ by the Riemann--Lebesgue lemma, since $(1-u^2)^{(d-3)/2}$ is integrable for $d\ge2$. So each normalised nonzero term tends to $0$, uniformly over radial intervals of bounded width whose inner radius tends to infinity. The normalised shell transforms are bounded by normalised shell volumes, which are bounded, and $\sum_{\xi\in\Gamma^*}|\widehat\psi(\xi)|<\infty$. By dominated convergence the nonzero terms contribute $o(1)$. Hence the count lies between $\rho d\omega_d(h-2\eta)r^{d-1}+o(r^{d-1})$ and $\rho d\omega_d(h+2\eta)r^{d-1}+o(r^{d-1})$. Let $\eta\to0$. For finite unions add the counts.
+\end{proof}
+
+\begin{lemma}[disjoint index classes]\label{lem:reserve}
+For $k\ge1$ let $I_k$ be the set of positive integers $n$ such that $2^{k-1}$ divides $n$ and $2^k$ does not. The $I_k$ are pairwise disjoint and every set of $m$ consecutive positive integers contains at least $2^{-k}m-1$ elements of $I_k$.
+\end{lemma}
+
+\begin{proof}
+$I_k$ is the residue class $2^{k-1}$ modulo $2^k$, and $m$ consecutive integers contain at least $\lfloor m/2^k\rfloor$ elements of each residue class modulo $2^k$.
+\end{proof}
+
+\begin{lemma}[grids see long segments]\label{lem:grid}
+Let $a,B>0$. For $i=1,\dots,d$ let $G_i$ be the grid with spacing $B$ in coordinate $i$ and spacing $a$ in every other coordinate. Every line segment of length $3\sqrt d\,B$ has a point of its relative interior within distance $\sqrt{d-1}\,a/2$ of $G_1\cup\dots\cup G_d$. The union has $d/(Ba^{d-1})$ points per unit volume, counted with multiplicity.
+\end{lemma}
+
+\begin{proof}
+A segment of length $3\sqrt dB$ has displacement at least $3B$ in some coordinate $i$, so its relative interior crosses a hyperplane $\{x_i=jB\}$. On that hyperplane $G_i$ is a cubic lattice of spacing $a$ in the remaining $d-1$ coordinates, so the crossing point is within $\sqrt{d-1}\,a/2$ of $G_i$.
+\end{proof}
+
+\subsection{Sufficiency}
+Assume (R1) and (R2). By (R1) and monotonicity, $A((0,R])$ is finite for every $R$. So after ordering ties once we can index the elements of $A$ as $\alpha_1\le\alpha_2\le\cdots$; (R2) forces $A$ to be infinite. For each $k\ge1$ the indices in $I_k$ (Lemma~\ref{lem:reserve}) are reserved for scale $k$.
+
+Fix $k$. Put $\epsilon=2^{-k}$, $h=\epsilon/8$ and $a=\epsilon/(4\sqrt d)$, and choose $B\ge1$ with
+\begin{equation}\label{eq:B}
+d\,\omega_d\,h\cdot\frac{d}{Ba^{d-1}}<2^{-k-1}c(h).
+\end{equation}
+Let $G=G_1\cup\dots\cup G_d$ be the grids of Lemma~\ref{lem:grid} with these $a,B$, counted with multiplicity, and let $L=3\sqrt dB$. Every segment of length $L$ has an interior point within $\sqrt{d-1}a/2<\epsilon/8$ of $G$.
+
+Partition $(0,\infty)$ into the bins $[jh,(j+1)h)$. The indices $n$ with $\alpha_n$ in a bin form a block of consecutive integers of size $m\ge c(h)(jh)^{d-1}$ once $jh\ge R(h)$. By Lemma~\ref{lem:reserve}, at least $2^{-k}m-1$ of them lie in $I_k$. By Lemma~\ref{lem:shell} and \eqref{eq:B}, $G$ has at most $2^{-k-1}c(h)(jh)^{d-1}(1+o(1))$ points in the bin. Hence there is $J=J_k$ such that for every $j\ge J$ the points of $G$ in the $j$-th bin can be matched injectively to reserved indices of that bin.
+
+Discard the points of $G$ in earlier bins. Move each remaining grid point radially to its assigned radius $\alpha_n$; it moves by less than $h$. If necessary, then move it along the sphere $|x|=\alpha_n$ by less than $\epsilon/8$ so that it differs from all previously placed points. These choices are made one at a time in a fixed order, and at each step only finitely many points have been placed on that sphere. After all scales, place the indices used by no scale at distinct points of their spheres, again one at a time. The result $Y$ has radial multiset exactly $A$, and it has finite density by (R1).
+
+\emph{Visibility at scale $k$.} Let $R_k=J_kh+1$. Any segment of length $2R_k+3L$ has a subsegment of length $L$ outside $B_{R_k}$, since its part inside the ball has length at most $2R_k$ and the rest consists of at most two pieces. That subsegment has an interior point within $\epsilon/8$ of some $g\in G$. Then $|g|>J_kh$, so $g$ was kept, and its final position is within $\epsilon/8+h+\epsilon/8<\epsilon$ of the segment. So $V(2^{-k})\le 2R_k+3L$. For general $\epsilon\in(0,1)$ use the next dyadic scale below $\epsilon$. \qed
+
+\begin{remark}
+One scale is not enough: the grid of a single scale leaves empty strips, about as wide as its line spacing, at every finer scale. The hypothesis $d\ge2$ is needed: $\Z\setminus\{0\}$ is a dense forest in $\R$ (the interior of every segment of length $3$ contains at least two integers, so at least one nonzero integer), but its radii, each positive integer twice, fail (R2) for $h=1/2$. Correspondingly, in dimension one the spherical integral in Lemma~\ref{lem:shell} does not decay.
+\end{remark}
+
+\section{Proof of Theorem~\ref{thm:separated}}\label{sec:separated}
+
+\subsection{Necessity}
+Let $Y$ be uniformly discrete with separation $s>0$ and put $t=\min(s/3,1/4)$. The balls of radius $t$ about the points of $Y$ are disjoint. Counting those inside $B_{R+t}$ gives (U1). Counting those inside the shell $r-t\le|x|\le r+1+t$ gives $A([r,r+1])\le((r+1+t)^d-(r-t)^d)/t^d=O(r^{d-1})$, which is (U2). Condition (U3) is the necessity part of Theorem~\ref{thm:radii}. Conversely, (U1) and (U2) imply (R1) by summing over unit shells.
+
+\subsection{Four lemmas}
+Let $\varphi(x)=c_0\max(0,1-|x|)$, with $c_0$ chosen so that $\int\varphi=1$. For a set $S$ of sites let $f_S=\sum_{s\in S}\varphi(\cdot-s)$.
+
+\begin{lemma}[tail bound]\label{lem:tail}
+Let $X$ be a finite sum of independent random variables with values in $[0,U]$ and $\mathbb EX\ge\mu>0$. Then $\Pr(X\le\mu/2)\le e^{-\mu/(8U)}$.
+\end{lemma}
+
+\begin{proof}
+Scale to $U=1$. For $\lambda<0$, convexity gives $e^{\lambda X_i}\le1+(e^\lambda-1)X_i$, so $\mathbb Ee^{\lambda X}\le\exp((e^\lambda-1)\mathbb EX)\le\exp((e^\lambda-1)\mu)$. Markov's inequality with $\lambda=-\log2$ gives $\Pr(X\le\mu/2)\le\exp(-\mu/2+(\log2)\mu/2)\le e^{-\mu/8}$, since $(1-\log2)/2>1/8$.
+\end{proof}
+
+\begin{lemma}[separated sites]\label{lem:sites}
+There are a periodic $10$-separated set $S\subset\R^d$, $a_0>0$ and $T_0<\infty$ such that the average of $f_S$ over every segment of length $T\ge T_0$ is at least $a_0$.
+\end{lemma}
+
+\begin{proof}
+Let $b\ge100\sqrt d$ be an integer and $T$ a large integer. Consider the grid of mesh $1/b$ on the torus $\R^d/P\Z^d$ with $P=100T$. Activate grid sites independently with probability $1/2$, and keep an active site only if no other active site lies within distance $10$. Lift periodically; the kept sites are $10$-separated, also across the seams.
+
+For a fixed segment of length $T$, mark points along it at spacing $30$, at distance at least $1$ from its ends, and take a nearest grid site to each mark. Each such site is kept with probability at least a constant $p_0>0$ depending only on $d$ and $b$. These events for different marks depend on disjoint sets of grid sites, because the period exceeds twice the segment length plus the test diameters. So the probability that no marked site is kept is at most $e^{-cT}$. Take a net of segment starts modulo $P$ with mesh radius $1/32$, and a net of directions with mesh radius $1/(32T)$; it has size polynomial in $T$. For $T$ large, with positive probability every net segment has a kept marked site. Then every segment of length $T$ passes within $1/4$ of a kept site at a parameter at least $1$ from its ends. Integrating $\varphi$ over a stretch of length $1/2$ there gives a fixed positive lower bound for the average. Concatenating pieces of length $T$ and discarding the remainder gives the bound for every longer segment.
+\end{proof}
+
+\begin{lemma}[sparse layers]\label{lem:layers}
+Let $S$ be as in Lemma~\ref{lem:sites}, and let $\rho_k>0$ and $\epsilon_k=2^{-k}$ for $k\ge1$. There are pairwise disjoint subsets $S^{(k)}\subset S$, and for each $k$ a set $Z^{(k)}$ obtained by moving every site of $S^{(k)}$ by at most $1$, with the following properties. Each $Z^{(k)}$ is a finite union of translates of a lattice and has at most $\rho_k$ points per unit volume. Every segment of some finite length $L_k$ has an interior point within $\epsilon_k/4$ of $Z^{(k)}$. The union of all $Z^{(k)}$ is $8$-separated.
+\end{lemma}
+
+\begin{proof}
+We choose the layers one at a time. Before step $k$ the unused sites have a common integer period, and their bump sum $f$ has average at least some $a>0$ over all sufficiently long segments. Choose $p\in(0,1/4)$ such that $p$ times the current site density is less than $\rho_k/4$. Choose a new common period $P$, a multiple of the old one, with $P\in[100T,200T]$ for a large $T$. Independently for each unused site modulo $P$, with probability $p$ replace it by a random point with density $\varphi$ about it, and mark the site used.
+
+\emph{Hits.} For a segment of length $T$ consider the cylinder of radius $\epsilon_k/16$ about it. Since $f$ averages at least $a$ along each parallel segment, the expected number of new points in the cylinder is at least $\mu=p\,a\,T\,\omega_{d-1}(\epsilon_k/16)^{d-1}$. The contributions come from distinct sites modulo $P$, so the probability of no point is at most $e^{-\mu}$. A net of starts and directions with errors $\epsilon_k/32$ and $\epsilon_k/(32T)$ has size polynomial in $T$. So for $T$ large, every net segment gets a point with probability close to one. The margins give distance $\epsilon_k/4$ for all segments of length $T$, and an open segment of length $2T$ contains one of them.
+
+\emph{The unused sites stay dense.} The integral of the unused bump sum along a fixed segment has mean at least $(1-p)aT\ge 3aT/4$. It is a sum of independent terms in $[0,2\|\varphi\|_\infty]$, so by Lemma~\ref{lem:tail} it is at most $3aT/8$ with probability exponentially small in $T$. The unused sum is uniformly Lipschitz, so a net of polynomial size keeps its average at least $a/4$ on all segments of length $T$, and hence at least $a/8$ on all longer segments.
+
+\emph{Density.} By Markov's inequality, the new layer has more than $\rho_k$ points per unit volume with probability at most $1/4$.
+
+For $T$ large all three requirements hold together with positive probability; fix such a choice. The new layer and the unused sites are periodic with period $P$, and a $P$-periodic discrete set is a finite union of translates of $P\Z^d$. Separation: the sites are $10$-separated and each moves by at most $1$, so the moved points are $8$-separated.
+\end{proof}
+
+\begin{lemma}[filling]\label{lem:fill}
+Let $A$ satisfy \textup{(U1)} and \textup{(U2)}, and suppose a uniformly discrete set has already been placed, its radii assigned injectively to elements of $A$. Then the remaining elements of $A$ can be given distinct points on their spheres so that the whole set is uniformly discrete.
+\end{lemma}
+
+\begin{proof}
+Choose $\sigma\in(0,1/4)$ smaller than the existing separation, and place the remaining elements one at a time. At radius $r$, a candidate point at distance less than $\sigma$ from an already placed point $y$ satisfies $||y|-r|<\sigma$ and lies in the cap of the $r$-sphere of chord radius $2\sigma$ about $r\,y/|y|$. That cap has area at most $C_d\sigma^{d-1}$. By (U2), for large $r$ there are at most $C'r^{d-1}$ such $y$, counting points placed earlier in this step. So the forbidden caps have total area at most $C'C_d\sigma^{d-1}r^{d-1}$. Once $\sigma$ is small, this is less than the sphere's area $d\omega_dr^{d-1}$, uniformly in large $r$. By (U1), only finitely many elements of $A$ lie below that range, and the least of them is positive; decreasing $\sigma$ further handles them. The placed set is $\sigma$-separated.
+\end{proof}
+
+\subsection{Sufficiency}
+Take $S$ from Lemma~\ref{lem:sites}. Put $h_k=\epsilon_k/8$ and choose $\rho_k$ with $\rho_k\,d\,\omega_d\,h_k<2^{-k-1}c(h_k)$. Build the layers $Z^{(k)}$ of Lemma~\ref{lem:layers}. As in Section~\ref{sec:radii}, Lemma~\ref{lem:shell} (applied to the finite union of lattice translates $Z^{(k)}$) and Lemma~\ref{lem:reserve} let each layer be matched, bin by bin from some $J_k$ on, to the reserved indices $I_k$. Each point moves radially by less than $h_k\le1/16$, so separation stays above $7$, and the exterior-segment argument of Section~\ref{sec:radii} gives visibility at every scale. Lemma~\ref{lem:fill} places the unused elements; for the radii $n^{1/d}$ the same greedy step appears in \cite{Lin}. The result is uniformly discrete, so it has finite density. \qed
+
+\begin{remark}
+Condition (U1) is needed separately. Adding the radii $1/n$, $n\ge1$, to the spiral radii keeps (U2) and (U3) but rules out separation near the origin. Condition (U2) cannot be replaced by (R1): many copies of one large radius must still be separated on its sphere.
+\end{remark}
+
+\begin{proof}[Proof of Corollary~\ref{cor:spiral}]
+For $A=\{n^{1/d}\}$, (U1) holds since $A((0,R])=\lfloor R^d\rfloor$. Since $A([r,r+h))=(r+h)^d-r^d+\theta$ with $|\theta|\le1$, (U2) holds with $C=d2^{d-1}+1$ for $r\ge1$, and (U3) holds with $c(h)=dh/2$ for large $r$. Apply Theorem~\ref{thm:separated}.
+\end{proof}
+
+\section{Verification}
+The proofs above are on paper. The folder \texttt{verify/} of the archive holds two scripts, \texttt{verify.py} and \texttt{stress.py}, which need only Python~3.9 or later and its standard library. For the stated ranges they check in exact integer and rational arithmetic:
+\begin{itemize}
+\item the counts and shell bounds for the spiral radii used in Corollary~\ref{cor:spiral}, for $2\le d\le 6$ and $r\le 60$;
+\item Lemma~\ref{lem:reserve}, by exhaustion for $k\le 8$;
+\item Lemma~\ref{lem:grid}, on 3000 random segments with rational endpoints in dimensions $2$ to $4$.
+\end{itemize}
+They also give floating-point sanity checks: Lemma~\ref{lem:shell} for $\Z^2$ and $\Z^3$, and the one-scale picture of Figure~\ref{fig:one}(b), whose points are checked to lie on the circles $|x|=\sqrt n$ with each $n$ used once.
+
+The stress file recomputes the counts by a second method and tests boundary cases: dimension one, the radii $1/n$, the radii $n^{1/(d-1)}$ and the radii $\lfloor n^{1/d}\rfloor$. It also rejects 7 deliberate corruptions; three of them feed corrupted inputs to the checks of \texttt{verify.py} itself (a sparser index class, doubled grid spacing, all grids but the first removed). Every summary line is printed only after its assertions pass, and both scripts refuse to run under \texttt{python3 -O}. The scripts do not check the proofs. Commands, expected output and runtimes on Apple M5 Max (18 CPU cores, arm64), Python 3.9.6 are in the archive's \texttt{README.md}.
+
+\section{Scope and limits}
+\begin{itemize}
+\item All statements are proved on paper only. The proofs were read by AI referees, not by human experts; the paper has not been peer reviewed, and no step is formalised.
+\item The theorems give no rate for the visibility function, and the constructions are not explicit: they use random choices.
+\item Corollary~\ref{cor:spiral} is not new (see Section~1.2). We have not checked the manuscript or Lean development of \cite{Lin}, which also gives the rate $O_d(\epsilon^{1-d}\log(2/\epsilon))$ for the spiral case.
+\item Nothing is said about spiral sets with a prescribed angular rule, such as the golden-angle spiral of Figure~\ref{fig:one}(a), or about Danzer's question.
+\item We read the arXiv versions of \cite{AT,Tevet,Kashkan,SW}, the IAS preprint of \cite{Alon}, the arXiv versions of \cite{Adiceam,Shirandami} and the thesis \cite{KashkanThesis}. We did not read the journal versions, and theorem numbers refer to the versions read.
+\end{itemize}
+
+\section{AI disclosure}
+Text and code were produced with substantial help from AI systems; the author directed the work.
+
+{\raggedright
+\begin{thebibliography}{9}
+\bibitem{Adiceam} F.~Adiceam, Around the Danzer problem and the construction of dense forests, \emph{Enseign. Math.} 68 (2022), 25--60. doi:10.4171/lem/1020. arXiv:2010.06756v4.
+\bibitem{AT} F.~Adiceam and I.~Tsokanos, Visibility properties of spiral sets, \emph{Moscow J. Comb. Number Theory} 11 (2022), 149--159. doi:10.2140/moscow.2022.11.149. arXiv:2111.01843v2.
+\bibitem{Alon} N.~Alon, Uniformly discrete forests with poor visibility, \emph{Combin. Probab. Comput.} 27 (2018), 442--448. doi:10.1017/S0963548317000505.
+\bibitem{Kashkan} K.~Kashkan, A new construction of forests with low visibility, \emph{Mathematika} 71 (2025), e70013. doi:10.1112/mtk.70013. arXiv:2407.01633v3.
+\bibitem{KashkanThesis} K.~Kashkan, \emph{Dense Forests with Low Visibility}, PhD thesis, University of Toronto, 2025. \url{https://hdl.handle.net/1807/150516}.
+\bibitem{Lin} Y.~Lin (repository owner), \emph{Uniformly discrete forests and spirals with logarithmic visibility}, manuscript and Lean~4 development, public GitHub repository \url{https://github.com/CoolRmal/dense-forests}, created 2026-12-07, commit 5e92974. Not refereed.
+\bibitem{Shirandami} V.~Shirandami, Dense forests constructed from grids, \emph{Math. Z.} 305 (2023), Paper No.~15. doi:10.1007/s00209-023-03331-5. arXiv:2303.14719v2.
+\bibitem{SW} Y.~Solomon and B.~Weiss, Dense forests and Danzer sets, \emph{Ann. Sci. \'Ec. Norm. Sup\'er.} 49 (2016), 1053--1074. doi:10.24033/asens.2303. arXiv:1406.3807v2.
+\bibitem{Tevet} Y.~Ailon Tevet, Chabauty limits of Fermat spirals, \emph{Combin. Number Theory} 14 (2025), pp.~239ff. doi:10.2140/cnt.2025.14.239. arXiv:2506.22863v2.
+\end{thebibliography}
+}
+
+\end{document}

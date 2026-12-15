@@ -1,0 +1,65 @@
+=== H-Spec-2 Universal GSF-v2 Decoder PASS: 4081 B raw | 20960 b coded | dev=mps ===
+
+--- [1/4] Control: Pendulum-Swingup (5 seeds) ---
+  [GSFv2_K1_pendulum_d128_3b   |s=5] raw= 776b coded= 776b (saved=+176b) | ID=-364.50 OOD=-329.57 | 3.9s
+  [GSFv2_K1_pendulum_d128_3b   |s=6] raw= 776b coded= 776b (saved=+168b) | ID=-305.43 OOD=-492.25 | 3.4s
+  [GSFv2_K1_pendulum_d128_3b   |s=7] raw= 760b coded= 760b (saved=+176b) | ID=-293.32 OOD=-468.01 | 3.1s
+  [GSFv2_K1_pendulum_d128_3b   |s=8] raw= 784b coded= 784b (saved=+168b) | ID=-292.58 OOD=-637.95 | 3.1s
+  [GSFv2_K1_pendulum_d128_3b   |s=9] raw= 768b coded= 768b (saved=+176b) | ID=-316.27 OOD=-368.56 | 3.1s
+  [GSFv2_K1_pendulum_d128_4b   |s=5] raw= 904b coded= 904b (saved=+232b) | ID=-305.93 OOD=-323.11 | 3.1s
+  [GSFv2_K1_pendulum_d128_4b   |s=6] raw= 904b coded= 904b (saved=+224b) | ID=-282.29 OOD=-290.51 | 3.1s
+  [GSFv2_K1_pendulum_d128_4b   |s=7] raw= 904b coded= 904b (saved=+232b) | ID=-285.77 OOD=-304.55 | 3.1s
+  [GSFv2_K1_pendulum_d128_4b   |s=8] raw= 888b coded= 888b (saved=+224b) | ID=-283.67 OOD=-354.97 | 3.5s
+  [GSFv2_K1_pendulum_d128_4b   |s=9] raw= 904b coded= 904b (saved=+232b) | ID=-271.92 OOD=-308.30 | 2.9s
+  [GSFv2_K2_pendulum_d128_4b   |s=5] raw=1184b coded=1184b (saved=+248b) | ID=-343.73 OOD=-639.13 | 3.1s
+  [GSFv2_K2_pendulum_d128_4b   |s=6] raw=1168b coded=1168b (saved=+264b) | ID=-356.31 OOD=-405.79 | 3.2s
+  [GSFv2_K2_pendulum_d128_4b   |s=7] raw=1168b coded=1168b (saved=+272b) | ID=-295.55 OOD=-323.98 | 3.2s
+  [GSFv2_K2_pendulum_d128_4b   |s=8] raw=1176b coded=1176b (saved=+272b) | ID=-281.26 OOD=-405.51 | 3.2s
+  [GSFv2_K2_pendulum_d128_4b   |s=9] raw=1160b coded=1160b (saved=+264b) | ID=-328.60 OOD=-504.61 | 3.2s
+
+--- [2/4] PDE Operator: 1D Burgers 32->64->128->256 + hf (5 seeds) ---
+  [GSFv2_K1_burgers_d160_4b    |s=5] raw=1072b coded=1072b (saved=+224b) | r32=0.0722 r128=0.0720 r256=0.0699 hf=0.8999 | 8.6s
+  [GSFv2_K1_burgers_d160_4b    |s=6] raw=1048b coded=1048b (saved=+232b) | r32=0.0647 r128=0.0645 r256=0.0656 hf=0.6929 | 8.4s
+  [GSFv2_K1_burgers_d160_4b    |s=7] raw=1080b coded=1080b (saved=+240b) | r32=0.0719 r128=0.0707 r256=0.0708 hf=0.5795 | 9.3s
+  [GSFv2_K1_burgers_d160_4b    |s=8] raw=1048b coded=1048b (saved=+216b) | r32=0.0715 r128=0.0736 r256=0.0726 hf=0.8167 | 9.7s
+  [GSFv2_K1_burgers_d160_4b    |s=9] raw=1048b coded=1048b (saved=+232b) | r32=0.0611 r128=0.0610 r256=0.0636 hf=0.6456 | 10.5s
+  [GSFv2_K2_burgers_d160_4b    |s=5] raw=1344b coded=1344b (saved=+256b) | r32=0.0546 r128=0.0532 r256=0.0543 hf=0.5150 | 11.9s
+  [GSFv2_K2_burgers_d160_4b    |s=6] raw=1304b coded=1304b (saved=+272b) | r32=0.0700 r128=0.0701 r256=0.0692 hf=0.9244 | 11.0s
+  [GSFv2_K2_burgers_d160_4b    |s=7] raw=1344b coded=1344b (saved=+272b) | r32=0.0712 r128=0.0735 r256=0.0704 hf=0.6952 | 10.6s
+  [GSFv2_K2_burgers_d160_4b    |s=8] raw=1344b coded=1344b (saved=+280b) | r32=0.0595 r128=0.0590 r256=0.0602 hf=0.4607 | 10.0s
+  [GSFv2_K2_burgers_d160_4b    |s=9] raw=1312b coded=1312b (saved=+272b) | r32=0.0486 r128=0.0481 r256=0.0497 hf=0.5048 | 9.8s
+
+--- [3/4] Vision: MNIST CNN-S (5 seeds: K=1 vs K=2 ablation) ---
+  [GSFv2_K1_mnist_cnns_d512_3b |s=5] raw=1840b coded=1840b (saved=+104b) | ID=88.94% OOD=76.51% | 12.0s
+  [GSFv2_K1_mnist_cnns_d512_3b |s=6] raw=1864b coded=1864b (saved=+104b) | ID=88.28% OOD=75.29% | 12.2s
+  [GSFv2_K1_mnist_cnns_d512_3b |s=7] raw=1832b coded=1832b (saved=+120b) | ID=91.29% OOD=78.95% | 12.3s
+  [GSFv2_K1_mnist_cnns_d512_3b |s=8] raw=1840b coded=1840b (saved=+120b) | ID=89.95% OOD=76.52% | 12.2s
+  [GSFv2_K1_mnist_cnns_d512_3b |s=9] raw=1840b coded=1840b (saved=+128b) | ID=90.44% OOD=77.31% | 12.2s
+  [GSFv2_K2_mnist_cnns_d512_3b |s=5] raw=2504b coded=2504b (saved=+160b) | ID=90.70% OOD=79.65% | 12.5s
+  [GSFv2_K2_mnist_cnns_d512_3b |s=6] raw=2496b coded=2496b (saved=+160b) | ID=89.79% OOD=75.56% | 12.6s
+  [GSFv2_K2_mnist_cnns_d512_3b |s=7] raw=2536b coded=2536b (saved=+144b) | ID=91.42% OOD=77.59% | 12.7s
+  [GSFv2_K2_mnist_cnns_d512_3b |s=8] raw=2528b coded=2528b (saved=+160b) | ID=91.46% OOD=78.18% | 12.8s
+  [GSFv2_K2_mnist_cnns_d512_3b |s=9] raw=2504b coded=2504b (saved=+144b) | ID=89.88% OOD=74.77% | 12.8s
+
+--- [4/4] Sequence Transformer: LongRangeAR V=64 (3 seeds: StdRoPE ca=1 vs NyquistPi ca=3) ---
+  [GSFv2_K1_tf64_d4096_3b_StdRoPE    |s=5] coded=11024b | L16=  3.1% L32=  1.6% L64=  2.0% L128=  2.3% | 35.3s
+  [GSFv2_K1_tf64_d4096_3b_StdRoPE    |s=6] coded=10304b | L16=  1.6% L32=  0.8% L64=  3.1% L128=  2.3% | 37.0s
+  [GSFv2_K1_tf64_d4096_3b_StdRoPE    |s=7] coded=11640b | L16=  2.0% L32=  1.2% L64=  3.5% L128=  2.7% | 38.7s
+  [GSFv2_K1_tf64_d4096_3b_NyquistPi  |s=5] coded=10584b | L16=  3.5% L32=  3.1% L64=  2.3% L128=  1.2% | 38.7s
+  [GSFv2_K1_tf64_d4096_3b_NyquistPi  |s=6] coded=11160b | L16=  1.6% L32=  0.8% L64=  2.0% L128=  2.0% | 38.8s
+  [GSFv2_K1_tf64_d4096_3b_NyquistPi  |s=7] coded= 7792b | L16=  1.2% L32=  2.3% L64=  0.4% L128=  2.0% | 38.4s
+
+=== ALL 41/41 H-Spec-2 GSF-v2 RECORDS VERIFIED -> <archive-copy>/phase2/stream2_spectral_operator/h_spec2_results.json (556.37s) ===
+  CMP Pendulum K2_4b vs K1_4b                              | A=-321.0880 (1171.2b) vs B=-285.9145 (900.8b) | p_W=0.067572 p_U=0.150794
+  CMP Burgers K2_4b vs K1_4b (r128)                        | A=0.0608 (1329.6b) vs B=0.0684 (1059.2b) | p_W=0.212228 p_U=0.222222
+  CMP Burgers K2_4b vs K1_4b (r256)                        | A=0.0607 (1329.6b) vs B=0.0685 (1059.2b) | p_W=0.134399 p_U=0.150794
+  CMP MNIST K2_3b vs K1_3b (ID)                            | A=0.9065 (2513.6b) vs B=0.8978 (1843.2b) | p_W=0.218444 p_U=0.309524
+  CMP MNIST K2_3b vs K1_3b (OOD)                           | A=0.7715 (2513.6b) vs B=0.7692 (1843.2b) | p_W=0.832721 p_U=0.84127
+  CMP TF64 NyquistPi vs StdRoPE (L16)                      | A=0.0208 (9845.3b) vs B=0.0221 (10989.3b) | p_W=0.888818 p_U=0.824778
+  CMP TF64 NyquistPi vs StdRoPE (L32)                      | A=0.0208 (9845.3b) vs B=0.0117 (10989.3b) | p_W=0.316164 p_U=0.506555
+  CMP TF64 NyquistPi vs StdRoPE (L64)                      | A=0.0156 (9845.3b) vs B=0.0286 (10989.3b) | p_W=0.165458 p_U=0.268286
+  CMP Pendulum GSFv2_K1_3b vs B1_mlp_tiny8_4bit            | A=-314.4213 (772.8b) vs B=-300.4380 (1040.0b) | p_W=0.755569 p_U=0.150794
+  CMP Pendulum GSFv2_K1_4b vs B1_mlp_tiny8_4bit            | A=-285.9145 (900.8b) vs B=-300.4380 (1040.0b) | p_W=0.738634 p_U=0.150794
+  CMP Burgers GSFv2_K1_4b vs B2_fno1d_w8_m6_L2_4bit (r128) | A=0.0684 (1059.2b) vs B=0.0525 (6971.2b) | p_W=0.084534 p_U=0.150794
+  CMP Burgers GSFv2_K1_4b vs B2_fno1d_w8_m6_L2_4bit (hf)   | A=0.7269 (1059.2b) vs B=1.3040 (6971.2b) | p_W=0.020276 p_U=0.015873
+  CMP MNIST GSFv2_K1_3b vs B5_sublora_d768_4bit (ID)       | A=0.8978 (1843.2b) vs B=0.8779 (3624.0b) | p_W=0.016138 p_U=0.031746

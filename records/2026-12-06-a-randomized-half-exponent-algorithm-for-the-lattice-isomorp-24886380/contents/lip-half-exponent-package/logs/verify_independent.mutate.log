@@ -1,0 +1,11 @@
+verify/verify_independent.py:755: RuntimeWarning: divide by zero encountered in matmul
+  pts = coords @ B_star.T
+verify/verify_independent.py:755: RuntimeWarning: overflow encountered in matmul
+  pts = coords @ B_star.T
+verify/verify_independent.py:755: RuntimeWarning: invalid value encountered in matmul
+  pts = coords @ B_star.T
+Running independent mutation tests (each corrupted check MUST raise AssertionError)...
+  [MUTATION CAUGHT] Local-Global (drop prime 5): Local-Global failed on trial 2: lhs=False, rhs=True
+  [MUTATION CAUGHT] Discrete Gaussian Holder (impossible constant 1.0): Z^3: E[|<z,u>|]=0.707538673970552 < 1.0*sigma*||u||=2.449489742783178
+  [MUTATION CAUGHT] Minkowski bound (too-small C=2): M(2) = 24 > (2*2)^2
+All 3 independent mutation tests caught corruption in 0.01s.

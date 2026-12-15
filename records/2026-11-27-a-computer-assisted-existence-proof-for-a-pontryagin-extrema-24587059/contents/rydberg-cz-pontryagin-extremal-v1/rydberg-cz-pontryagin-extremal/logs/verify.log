@@ -1,0 +1,49 @@
+# Run of verify/run_verify.sh on 2026-11-27
+# compiler: Apple clang version 21.0.0 (clang-2100.4.1.1)
+# python: Python 3.9.6
+# platform: Darwin arm64
+
+=== [1/4] Static check: no inexact-arithmetic types in the verifier sources ===
+  [OK] no forbidden tokens in verify_cz_cpp.cpp, verify_cz_py.py
+
+=== [2/4] Compiling C++20 verifier V2 ===
+  [OK] compiled with -std=c++20 -Wall -Wextra -Werror
+
+=== [3/4] Running C++20 verifier V2 ===
+======================================================================
+ X-54 Verifier V2 (`verify_cz_cpp` — Clean-Room Exact-Rational C++20 BigRat)
+======================================================================
+[PASS] Gate 0: Strict Exact-Rational Recursive-Descent JSON Audit
+[PASS] Gate 1: Schwartz-Zippel Rational Grid Identities (1,296 pts) & Mod-4 Abnormal Non-Existence
+[PASS] Gate 2: Positive Controls (Gauss pi, 1Q pi-gate T=pi, Universal IBP T>2.4189, 48-step JP Table 1)
+[PASS] Gate 3: Quadrant-Monotone Floquet Switching & Oscillation Bound (M <= 251, 1217 boxes)
+[PASS] Gate 4: Global 2-Segment Phase-Jump Lower Bound T > 17/2 = 8.50 (1115 boxes + AC-Stark tail + LP root)
+[PASS] Gate 5: 36-Step Order-13 Krawczyk Existence, Uniqueness & Refinement Omega_0 T* in [7.611389105, 7.611389110]
+[PASS] Gate 6: Contiguous 4D Duration-Tube (36 boxes, T in [7.58, 7.611389105]) & Wide 4D Costate Slice
+[PASS] Gate 7: Adversarial Tamper-Rejection Suite (10 / 10 tampers rejected)
+----------------------------------------------------------------------
+ ALL 8/8 GATES (INCLUDING 10/10 TAMPER TESTS) PASSED IN C++20 BIGRAT!
+======================================================================
+
+=== [4/4] Running Python verifier V1 ===
+======================================================================
+ X-54 Verifier V1 (`verify_cz_py.py` — Pure Exact-Rational Python Fraction)
+======================================================================
+[PASS] Gate 0: Self-AST & JSON Exact-Rational Hygiene Audit (0 inexact/complex tokens)
+[PASS] Gate 1: Lie-Poisson Casimirs, Quartic ODE, Spinor Unitarity, SOS Infidelity & Abnormal Non-Existence
+[PASS] Gate 2: Positive Controls (Machin pi, 1Q pi-gate T=pi, Universal IBP T>2.4189, JP Table 1 Audit)
+[PASS] Gate 3: Exact Bernoulli-Floquet Switching & Oscillation Bound (0 switches, M <= 251, 1217 boxes)
+[PASS] Gate 4: Global 2-Segment Phase-Jump Lower Bound T > 17/2 = 8.50 (1115 boxes + AC-Stark tail + T_LP* in [8.58536, 8.58537])
+[PASS] Gate 5: Exact 4D Krawczyk Existence, Uniqueness & Refinement Omega_0 T* in [7.611389105, 7.611389110] (< 7.6114828)
+[PASS] Gate 6: Contiguous 4D Duration-Tube (36 boxes, T in [7.58, 7.611389105]) & Wide 4D Costate Slice (4,096x vol)
+[PASS] Gate 7: Adversarial Tamper-Rejection Suite (10 / 10 tampers rejected)
+----------------------------------------------------------------------
+ ALL 8/8 GATES (INCLUDING 10/10 TAMPER TESTS) PASSED IN EXACT Q!
+======================================================================
+
+======================================================================
+ BOTH VERIFIERS PASSED.
+ This certifies the computational statements listed in the paper's
+ section 'What is and is not machine-checked'. It does not certify
+ time-optimality, and Gate 3 (M <= 251) is not claimed in the paper.
+======================================================================

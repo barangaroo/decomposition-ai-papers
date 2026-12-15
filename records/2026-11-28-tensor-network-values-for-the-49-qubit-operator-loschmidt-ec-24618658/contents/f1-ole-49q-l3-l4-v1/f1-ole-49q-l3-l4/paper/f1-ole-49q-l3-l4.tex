@@ -1,0 +1,80 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,hyperref}\sloppy
+\title{Tensor-network values for the 49-qubit operator Loschmidt echo at $L=3$ and $L=4$}
+\author{Aditya Reddy Pullagurla\\ \small Independent Researcher}
+\date{28 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the 49-qubit heavy-hex operator Loschmidt echo of Barron et al.\ \cite{barron}, with $O=Z_{52}Z_{59}Z_{72}$, $\delta=0.15$, $b=0.25$, we contract $f_\delta(O)$ as a tensor network without truncation. At $L=3$ (tracker instance \texttt{49x648}) we obtain $0.8224883181962013$ in complex128, which agrees with the 12 digits posted in tracker issue \#256 \cite{i256}. At $L=4$, a depth for which the tracker has no circuit file and for which we found no posted value, two different contraction trees give $0.7312233080$ and $0.7312231416$ in complex64 on one 40\,GB A100 GPU ($0.85$\,h and $2.72$\,h); we report $f_\delta(O)=0.731223$ to 6 digits. The $L=4$ circuit is rebuilt from the published $L=3$ and $L=6$ files. We give no value for $L=5$ or $L=6$.
+\end{abstract}
+
+\section{Setting}
+The quantum advantage tracker \cite{tracker} lists the operator Loschmidt echo
+\[ f_\delta(O)=2^{-n}\,\mathrm{Tr}\!\left(U O U^\dagger V_\delta^\dagger\, U O U^\dagger V_\delta\right) \]
+on $n=49$ qubits, with circuit files for $L=3$ (instance \texttt{49x648}) and $L=6$ (instance \texttt{49x1296}). Writing $W$ for the circuit in the file, we compute $2^{-49}\,\mathrm{Tr}(W^\dagger O W O)$. All statements below are \textbf{computational results} verified by the attached code and logs; nothing here is a theorem.
+
+\section{The $L=4$ circuit}
+The tracker has no $L=4$ file. Both published files are sequences of barrier-separated blocks: $24L+1$ blocks, in four segments, each with a 6-block period per unit of $L$. The script \path{verify/check_l4_circuit.py}, which shares no code with the contraction engine and compares raw text, confirms: the rule rebuilds the $L=6$ file from the $L=3$ file and the $L=3$ file from the $L=6$ file, line for line; the files have 648 and 1296 CZ gates, as in the instance names; the $L=4$ circuit built from either file is the same (97 blocks, 864 CZ gates, 6268 gate lines, 49 qubits). We take this circuit as the $L=4$ member of the family. This assumes the family is periodic in $L$ between the two published depths.
+
+\section{Method}
+The echo network is simplified by cancelling gates between $W$ and $W^\dagger$ outside the support that $O$ reaches; at $L=4$ this leaves 2046 tensors and 1292 indices (756 of the 1728 CZ gates of the echo). Contraction paths were searched with cotengra 0.8.4 \cite{gray} (KaHyPar and greedy, then simulated annealing and slicing) on 8 CPU cores. Contraction used cupy 14.0.1 with cuTENSOR on one Colab A100 (39.5\,GB); intermediates that do not depend on a sliced index are contracted once.
+
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+network & $\log_2$ ops & $\log_2$ largest tensor & slices & arithmetic & wall time\\
+\midrule
+$L=3$ & 26.851 & 21 & 1 & complex128 & 4.2\,s\\
+$L=4$, tree 1 & 52.116 & 30 & 2048 & complex64 & 0.849\,h\\
+$L=4$, tree 2 & 51.329 & 30 & 16384 & complex64 & 2.717\,h\\
+\bottomrule
+\end{tabular}
+\end{center}
+``Ops'' is cotengra's scalar-operation count for the whole sliced contraction.
+
+\section{Results}
+\begin{center}
+\small\begin{tabular}{llll}
+\toprule
+depth & real part & imaginary part & comparison\\
+\midrule
+$L=3$ & $0.8224883181962013$ & $-4.2\times10^{-15}$ & $2.0\times10^{-13}$ from $0.822488318196$ \cite{i256}\\
+$L=4$, tree 1 & $0.7312233080$ & $4.7\times10^{-8}$ & \\
+$L=4$, tree 2 & $0.7312231416$ & $1.9\times10^{-8}$ & differs from tree 1 by $1.7\times10^{-7}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The exact value is real; the imaginary parts measure rounding. The two $L=4$ trees are different contraction orders with different sliced indices.
+
+\paragraph{Prior values searched.} On 28 November 2026 we searched the issues of the tracker repository for ``loschmidt'' (35 results). Issue \#256 posts the $L=3$ value; we read its body and comments and the titles of the other results and found no posted $L=4$ value. We did not search beyond the tracker repository and \cite{barron}.
+
+\paragraph{Larger depths.} A 6-minute search with two seeds gave best trees of $2^{79.97}$ operations at $L=5$ and $2^{107.56}$ at $L=6$ (unsliced, largest tensors $2^{74}$ and $2^{100}$). These are the best we found in a short search, not lower bounds.
+
+\section{What this paper does not show}
+\begin{itemize}
+\item No value at $L=5$ or $L=6$. $L=6$ is the other 49-qubit instance the tracker lists; $L=4$ is an intermediate depth.
+\item The $L=4$ value is single precision only. No complex128 run was made; the 6 stated digits rest on the agreement of two complex64 runs.
+\item Both $L=4$ trees share the same circuit simplifier and executor. The simplifier is checked at full size only through the $L=3$ agreement with \cite{i256}, which is itself a classical submission that the tracker has not marked as verified, and by comparisons with a state-vector simulator on 10, 12 and 16 qubits (\texttt{data/selftest\_small\_sizes.json}, absolute differences below $10^{-13}$).
+\item The $L=4$ circuit rests on the periodicity assumption of Section 2.
+\item No comparison with hardware data is made.
+\end{itemize}
+
+\section{How to verify}
+Without a GPU, standard library only, a few seconds on a laptop:
+\begin{verbatim}
+python3 -I verify/check_l4_circuit.py data/tracker
+python3 -I verify/check_sums.py data
+\end{verbatim}
+Both must end in \texttt{RESULT: ALL PASS}; the expected output is \texttt{logs/verify\_log.txt}. The first checks the circuit rule of Section 2. The second re-adds the stored per-slice sums (2048 and 16384 complex numbers) and compares with the logged values. Neither recomputes a contraction. To recompute, run \texttt{code/gate\_b\_gpu.py} as in the README ($0.85$\,h and $2.72$\,h on one 40\,GB A100).
+
+\paragraph{Disclosure.} Code, runs and this note were produced with an AI system (Claude, Anthropic) in the author's lab. The note has not been refereed.
+
+\begin{thebibliography}{9}
+\bibitem{barron} S. V. Barron et al., \emph{Observable Estimation in the Absence of Classical Verification}, arXiv:2607.25998 (2026).
+\bibitem{tracker} Quantum advantage tracker, \url{https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io}, commit \texttt{4d27f88}, directory \texttt{data/observable-estimations/circuit-models/operator\_loschmidt\_echo}.
+\bibitem{i256} Issue \#256 of \cite{tracker}, ``operator\_loschmidt\_echo\_49x648: exact tensor-network contraction'', opened 7 October 2026, \url{https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/256}.
+\bibitem{gray} J. Gray and S. Kourtis, \emph{Hyper-optimized tensor network contraction}, Quantum \textbf{5}, 410 (2021), doi:10.22331/q-2021-03-15-410.
+\end{thebibliography}
+\end{document}

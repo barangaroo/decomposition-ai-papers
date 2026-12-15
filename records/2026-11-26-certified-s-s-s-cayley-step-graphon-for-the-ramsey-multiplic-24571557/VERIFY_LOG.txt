@@ -1,0 +1,185 @@
+== python3 verify_89c_py.py --self-test
+=== Verifier 1 (Python stdlib) --self-test ===
+[PASS] Strict JSON parser rejects duplicate keys, booleans, floats, NaN
+[PASS] Random symmetric_matrix m in {2,3,4,5,6} (nonzero diagonals) match O(m^6) Fraction oracle
+[PASS] Random cayley_xor n in {1,2,3} (direct & block splits incl. [[0,1],[2]]) match O(m^6) oracle
+[PASS] n=4 (m=16) splits [[0,1],[2,3]], [[0,2],[1,3]], [[0,1,2,3]] match direct Cayley & symmetric_matrix
+[PASS] [Fra2002] exact match: 51162598917/2^50 (123 ms)
+[PASS] [SK2026] exact match (1622 ms)
+[PASS] [SCIEL2026] exact match: 2^14*c6 = 0.742204211528050305946108884638... (2076 ms)
+=== ALL V1 SELF-TESTS PASSED ===
+== python3 verify_89c_py.py z2_10_s4x4x2_d32768.json
+STATUS=PASS
+VERIFIER=V1_python_stdlib
+LABEL=z2_10_s4x4x2_d32768
+REPRESENTATION=cayley_xor
+M=1024
+DENOM=32768
+N_RED=1322476951200378822721325863637272459277979072731593043642649471209889625758760960
+N_BLUE=1489752170856023742928115746291772075366447580625675480291678582320089155397222400
+N_TOTAL=2812229122056402565649441609929044534644426653357268523934328053529978781155983360
+M_DENOM=62165404551223330269422781018352605012557018849668464680057997111644937126566671941632
+REDUCED_NUM=1083231255329250500234212073078539693680720094445
+REDUCED_DEN=23945242826029513411849172299223580994042798784118784
+C6_30DP_TRUNC=0.000045237848001763896457508647
+C6_30DP_ROUND=0.000045237848001763896457508648
+C6_X2P14_30DP_TRUNC=0.741176901660899679559821683168
+C6_X2P14_30DP_ROUND=0.741176901660899679559821683169
+CRT_PRIME_COUNT=5
+CHECK_PRIME=2305843009213693669
+CHECK_PRIME_OK=True
+INEQ_FACTOR_2M14=PASS (< 0.7411769017 * 2^-14)
+INEQ_UPPER_BOUND=PASS (< 0.0000452378480018)
+ELAPSED_MS=3335
+== ./verify_89c_cpp z2_10_s4x4x2_d32768.json
+STATUS=PASS
+VERIFIER=V2_cpp17_standalone
+LABEL=z2_10_s4x4x2_d32768
+REPRESENTATION=cayley_xor
+M=1024
+DENOM=32768
+N_RED=1322476951200378822721325863637272459277979072731593043642649471209889625758760960
+N_BLUE=1489752170856023742928115746291772075366447580625675480291678582320089155397222400
+N_TOTAL=2812229122056402565649441609929044534644426653357268523934328053529978781155983360
+M_DENOM=62165404551223330269422781018352605012557018849668464680057997111644937126566671941632
+REDUCED_NUM=1083231255329250500234212073078539693680720094445
+REDUCED_DEN=23945242826029513411849172299223580994042798784118784
+C6_30DP_TRUNC=0.000045237848001763896457508647
+C6_30DP_ROUND=0.000045237848001763896457508648
+C6_X2P14_30DP_TRUNC=0.741176901660899679559821683168
+C6_X2P14_30DP_ROUND=0.741176901660899679559821683169
+CRT_PRIME_COUNT=5
+CHECK_PRIME=1152921504606847189
+CHECK_PRIME_OK=True
+INEQ_FACTOR_2M14=PASS (< 0.7411769017 * 2^-14)
+INEQ_UPPER_BOUND=PASS (< 0.0000452378480018)
+ELAPSED_MS=141
+== python3 run_tamper_tests.py z2_10_s4x4x2_d32768.json
+=== Row 89c Mandatory 5-Case Tamper Test Suite (V1 + V2) ===
+
+--- Tamper Suite on [cayley_n3_blocks] ---
+  [BASELINE PASS] V1==V2 exact (0ms / 0ms) | 2^14*c6 = 9.02859876107200000000...
+  [PASS-REJECTED] cayley_n3_blocks_case1a_gt_denom
+    V1: Entry q[0]=101 out of valid range [0, 100]
+    V2: Entry q[0] exceeds denom
+  [PASS-REJECTED] cayley_n3_blocks_case1b_negative
+    V1: Entry q[0]=-1 out of valid range [0, 100]
+    V2: Field 'q[i]' must be a non-negative integer
+  [PASS-REJECTED] cayley_n3_blocks_case2a_broken_block_sym
+    V1: Block-symmetry violation at z=2 (canonical z=1): q[2]=39 != q[1]=40
+    V2: Block-symmetry violation at z=2 (canonical z=1)
+  [PASS-REJECTED] cayley_n3_blocks_case2b_invalid_partition
+    V1: Duplicate bit index 0 in verified_bit_blocks
+    V2: Duplicate bit index in verified_bit_blocks
+  [PASS-REJECTED] cayley_n3_blocks_case2c_non_pow2_m
+    V1: For cayley_xor, m must be a power of 2, got 6
+    V2: For cayley_xor, m must be a power of 2
+  [PASS-REJECTED] cayley_n3_blocks_case3_valid_perturb_raises_c6
+    V1: ineq_2m14=FAIL, ineq_ub=FAIL
+    V2: ineq_2m14=FAIL, ineq_ub=FAIL
+  [PASS-REJECTED] cayley_n3_blocks_case4a_m_mismatch
+    V1: Metadata mismatch: len(q)=8 != m=16
+    V2: Metadata mismatch: len(q) != m
+  [PASS-REJECTED] cayley_n3_blocks_case4b_denom_mismatch
+    V1: Entry q[0]=100 out of valid range [0, 99]
+    V2: Entry q[0] exceeds denom
+  [PASS-REJECTED] cayley_n3_blocks_case4c_duplicate_json_key
+    V1: Duplicate JSON object key rejected: 'label'
+    V2: Duplicate JSON object key rejected: label
+  [PASS-REJECTED] cayley_n3_blocks_case4d_boolean_literal
+    V1: Boolean value rejected at $.tamper_flag: True
+    V2: Boolean literal rejected in certificate JSON
+  [PASS-REJECTED] cayley_n3_blocks_case4e_float_literal
+    V1: Floating-point literal rejected in certificate JSON: '1.0'
+    V2: Floating-point literal rejected in certificate JSON
+  [PASS-REJECTED] cayley_n3_blocks_case5a_sub_f64_factor_2m14
+    V1: ineq_2m14=FAIL, ineq_ub=PASS
+    V2: ineq_2m14=FAIL, ineq_ub=PASS
+  [PASS-REJECTED] cayley_n3_blocks_case5b_sub_f64_upper_bound
+    V1: ineq_2m14=PASS, ineq_ub=FAIL
+    V2: ineq_2m14=PASS, ineq_ub=FAIL
+
+--- Tamper Suite on [sym_m4] ---
+  [BASELINE PASS] V1==V2 exact (0ms / 0ms) | 2^14*c6 = 1.82435320000000000000...
+  [PASS-REJECTED] sym_m4_case1a_gt_denom
+    V1: Entry W[0][0]=11 out of valid range [0, 10]
+    V2: Entry W[i][j] exceeds denom
+  [PASS-REJECTED] sym_m4_case1b_negative
+    V1: Entry W[0][0]=-1 out of valid range [0, 10]
+    V2: Field 'W[i][j]' must be a non-negative integer
+  [PASS-REJECTED] sym_m4_case2d_asymmetric_W
+    V1: Asymmetric matrix W: W[0][1]=10 != W[1][0]=0
+    V2: Asymmetric matrix W detected
+  [PASS-REJECTED] sym_m4_case3_valid_perturb_raises_c6
+    V1: ineq_2m14=FAIL, ineq_ub=FAIL
+    V2: ineq_2m14=FAIL, ineq_ub=FAIL
+  [PASS-REJECTED] sym_m4_case4a_m_mismatch
+    V1: Metadata mismatch: len(W)=4 != m=5
+    V2: Metadata mismatch: len(W) != m
+  [PASS-REJECTED] sym_m4_case4b_denom_mismatch
+    V1: Entry W[0][2]=8 out of valid range [0, 7]
+    V2: Entry W[i][j] exceeds denom
+  [PASS-REJECTED] sym_m4_case4c_duplicate_json_key
+    V1: Duplicate JSON object key rejected: 'label'
+    V2: Duplicate JSON object key rejected: label
+  [PASS-REJECTED] sym_m4_case4d_boolean_literal
+    V1: Boolean value rejected at $.tamper_flag: True
+    V2: Boolean literal rejected in certificate JSON
+  [PASS-REJECTED] sym_m4_case4e_float_literal
+    V1: Floating-point literal rejected in certificate JSON: '1.0'
+    V2: Floating-point literal rejected in certificate JSON
+  [PASS-REJECTED] sym_m4_case5a_sub_f64_factor_2m14
+    V1: ineq_2m14=FAIL, ineq_ub=PASS
+    V2: ineq_2m14=FAIL, ineq_ub=PASS
+  [PASS-REJECTED] sym_m4_case5b_sub_f64_upper_bound
+    V1: ineq_2m14=PASS, ineq_ub=FAIL
+    V2: ineq_2m14=PASS, ineq_ub=FAIL
+
+--- Exact Strict-Inequality Boundary Test (W=1/2, c_6 = 2^-14 exact) ---
+  [PASS-REJECTED] boundary_half_strict_lt
+    V1: ineq_2m14=FAIL, ineq_ub=FAIL
+    V2: ineq_2m14=FAIL, ineq_ub=FAIL
+
+--- Tamper Suite on [z2_10_s4x4x2_d32768] ---
+  [BASELINE PASS] V1==V2 exact (3486ms / 147ms) | 2^14*c6 = 0.74117690166089967955...
+  [PASS-REJECTED] z2_10_s4x4x2_d32768_case1a_gt_denom
+    V1: Entry q[0]=32769 out of valid range [0, 32768]
+    V2: Entry q[0] exceeds denom
+  [PASS-REJECTED] z2_10_s4x4x2_d32768_case1b_negative
+    V1: Entry q[0]=-1 out of valid range [0, 32768]
+    V2: Field 'q[i]' must be a non-negative integer
+  [PASS-REJECTED] z2_10_s4x4x2_d32768_case2a_broken_block_sym
+    V1: Block-symmetry violation at z=2 (canonical z=1): q[2]=1 != q[1]=0
+    V2: Block-symmetry violation at z=2 (canonical z=1)
+  [PASS-REJECTED] z2_10_s4x4x2_d32768_case2b_invalid_partition
+    V1: Duplicate bit index 0 in verified_bit_blocks
+    V2: Duplicate bit index in verified_bit_blocks
+  [PASS-REJECTED] z2_10_s4x4x2_d32768_case2c_non_pow2_m
+    V1: For cayley_xor, m must be a power of 2, got 6
+    V2: For cayley_xor, m must be a power of 2
+  [PASS-REJECTED] z2_10_s4x4x2_d32768_case3_valid_perturb_raises_c6
+    V1: ineq_2m14=FAIL, ineq_ub=FAIL
+    V2: ineq_2m14=FAIL, ineq_ub=FAIL
+  [PASS-REJECTED] z2_10_s4x4x2_d32768_case4a_m_mismatch
+    V1: Metadata mismatch: len(q)=1024 != m=2048
+    V2: Metadata mismatch: len(q) != m
+  [PASS-REJECTED] z2_10_s4x4x2_d32768_case4b_denom_mismatch
+    V1: Entry q[0]=32768 out of valid range [0, 32767]
+    V2: Entry q[0] exceeds denom
+  [PASS-REJECTED] z2_10_s4x4x2_d32768_case4c_duplicate_json_key
+    V1: Duplicate JSON object key rejected: 'label'
+    V2: Duplicate JSON object key rejected: label
+  [PASS-REJECTED] z2_10_s4x4x2_d32768_case4d_boolean_literal
+    V1: Boolean value rejected at $.tamper_flag: True
+    V2: Boolean literal rejected in certificate JSON
+  [PASS-REJECTED] z2_10_s4x4x2_d32768_case4e_float_literal
+    V1: Floating-point literal rejected in certificate JSON: '1.0'
+    V2: Floating-point literal rejected in certificate JSON
+  [PASS-REJECTED] z2_10_s4x4x2_d32768_case5a_sub_f64_factor_2m14
+    V1: ineq_2m14=FAIL, ineq_ub=PASS
+    V2: ineq_2m14=FAIL, ineq_ub=PASS
+  [PASS-REJECTED] z2_10_s4x4x2_d32768_case5b_sub_f64_upper_bound
+    V1: ineq_2m14=PASS, ineq_ub=FAIL
+    V2: ineq_2m14=PASS, ineq_ub=FAIL
+
+=== ALL TAMPER TESTS PASSED (100% REJECTED BY BOTH V1 AND V2) ===

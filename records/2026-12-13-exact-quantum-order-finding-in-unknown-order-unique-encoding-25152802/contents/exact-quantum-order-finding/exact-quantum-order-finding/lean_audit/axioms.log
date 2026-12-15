@@ -1,0 +1,198 @@
+warning: belyi: repository '<local>' has local changes
+warning: formal-schemes: repository '<local>' has local changes
+warning: elliptic-curves: repository '<local>' has local changes
+warning: tempered-fundamental-groups: repository '<local>' has local changes
+warning: oka: repository '<local>' has local changes
+warning: orbicurve-cores: repository '<local>' has local changes
+warning: pi1: repository '<local>' has local changes
+warning: heights: repository '<local>' has local changes
+warning: genl: repository '<local>' has local changes
+warning: tate-curves-theta: repository '<local>' has local changes
+warning: iut: repository '<local>' has local changes
+structure Turing.TM2ComputableInPolyTime {α β αΓ βΓ : Type} (ea : α → List αΓ) (eb : β → List βΓ) (f : α → β) : Type 1
+number of parameters: 7
+parents:
+  Turing.TM2ComputableInPolyTime.toTM2ComputableAux : Turing.TM2ComputableAux αΓ βΓ
+fields:
+  Turing.TM2ComputableAux.tm : Turing.FinTM2
+  Turing.TM2ComputableAux.inputAlphabet : self.tm.Γ self.tm.k₀ ≃ αΓ
+  Turing.TM2ComputableAux.outputAlphabet : self.tm.Γ self.tm.k₁ ≃ βΓ
+  Turing.TM2ComputableInPolyTime.time : Polynomial ℕ
+  Turing.TM2ComputableInPolyTime.outputsFun : (a : α) →
+      Turing.TM2OutputsInTime self.tm (List.map self.inputAlphabet.invFun (ea a))
+        (some (List.map self.outputAlphabet.invFun (eb (f a)))) (Polynomial.eval (ea a).length self.time)
+constructor:
+  Turing.TM2ComputableInPolyTime.mk {α β αΓ βΓ : Type} {ea : α → List αΓ} {eb : β → List βΓ} {f : α → β}
+    (toTM2ComputableAux : Turing.TM2ComputableAux αΓ βΓ) (time : Polynomial ℕ)
+    (outputsFun :
+      (a : α) →
+        Turing.TM2OutputsInTime toTM2ComputableAux.tm (List.map toTM2ComputableAux.inputAlphabet.invFun (ea a))
+          (some (List.map toTM2ComputableAux.outputAlphabet.invFun (eb (f a)))) (Polynomial.eval (ea a).length time)) :
+    Turing.TM2ComputableInPolyTime ea eb f
+field notation resolution order:
+  Turing.TM2ComputableInPolyTime, Turing.TM2ComputableAux
+def OAI.ExactQuantumFactoring.Circuit.encode : OAI.ExactQuantumFactoring.Circuit → List Bool :=
+fun (c : OAI.ExactQuantumFactoring.Circuit) =>
+  OAI.ExactQuantumFactoring.natWord c.qubits ++ OAI.ExactQuantumFactoring.natWord c.instructions.length ++
+    List.flatMap OAI.ExactQuantumFactoring.Instruction.encode c.instructions
+def OAI.ExactQuantumFactoring.paddedLength : ℕ → ℕ :=
+fun (ℓ : ℕ) => max 128 ℓ
+def OAI.ExactQuantumFactoring.CorrectEncoding : ℕ → ℕ → List ℕ → Prop :=
+fun (N n : ℕ) (xs : List ℕ) =>
+  ∃ (ps : List ℕ),
+    (∀ p ∈ ps, Nat.Prime p) ∧
+      List.Pairwise (fun (x1 x2 : ℕ) => x1 ≤ x2) ps ∧
+        ps.prod = N ∧ ps.length ≤ n ∧ xs = ps ++ List.replicate (n - ps.length) 0
+def OAI.ExactQuantumFactoring.Circuit.correctProbability : OAI.ExactQuantumFactoring.Circuit → ℕ → ℕ → ℝ :=
+fun (c : OAI.ExactQuantumFactoring.Circuit) (ℓ N : ℕ) =>
+  ∑ x : OAI.ExactQuantumFactoring.Basis c.qubits,
+    if
+        OAI.ExactQuantumFactoring.CorrectEncoding N (OAI.ExactQuantumFactoring.paddedLength ℓ)
+          (OAI.ExactQuantumFactoring.outputList ℓ x) then
+      Complex.normSq (c.outputState ℓ N x)
+    else 0
+def OAI.ExactQuantumFactoring.Uniform : (ℕ → OAI.ExactQuantumFactoring.Circuit) → Prop :=
+fun (family : ℕ → OAI.ExactQuantumFactoring.Circuit) =>
+  ∃ (generator :
+    Turing.TM2ComputableInPolyTime (fun (ℓ : ℕ) => List.replicate ℓ true) OAI.ExactQuantumFactoring.Circuit.encode
+      family),
+    ∀ (k : generator.tm.K), Finite (generator.tm.Γ k)
+def OAI.ExactQuantumFactoring.PolynomialResources : (ℕ → OAI.ExactQuantumFactoring.Circuit) → Prop :=
+fun (family : ℕ → OAI.ExactQuantumFactoring.Circuit) =>
+  ∃ (bound : Polynomial ℕ),
+    ∀ (ℓ : ℕ), (family ℓ).qubits ≤ Polynomial.eval ℓ bound ∧ (family ℓ).instructions.length ≤ Polynomial.eval ℓ bound
+def OAI.ExactQuantumFactoring.MainTheorem : Prop :=
+∃ (family : ℕ → OAI.ExactQuantumFactoring.Circuit),
+  OAI.ExactQuantumFactoring.Uniform family ∧
+    OAI.ExactQuantumFactoring.PolynomialResources family ∧
+      ∀ (ℓ N : ℕ),
+        2 ≤ N →
+          N.size = ℓ →
+            ℓ + OAI.ExactQuantumFactoring.paddedLength ℓ ^ 2 ≤ (family ℓ).qubits ∧ (family ℓ).correctProbability ℓ N = 1
+OAI.ExactQuantumFactoring.exact_quantum_factoring : OAI.ExactQuantumFactoring.MainTheorem
+OAI.ExactQuantumFactoring.PhysicalTree.finalCircuit_exact : ∀ (ℓ N : ℕ),
+  2 ≤ N → N < 2 ^ ℓ → (OAI.ExactQuantumFactoring.PhysicalTree.finalCircuit ℓ).correctProbability ℓ N = 1
+OAI.ExactQuantumFactoring.PhysicalTree.finalCircuit_spec : ∀ (ℓ N : ℕ),
+  2 ≤ N →
+    N.size = ℓ →
+      ℓ + OAI.ExactQuantumFactoring.paddedLength ℓ ^ 2 ≤
+          (OAI.ExactQuantumFactoring.PhysicalTree.finalCircuit ℓ).qubits ∧
+        (OAI.ExactQuantumFactoring.PhysicalTree.finalCircuit ℓ).correctProbability ℓ N = 1
+OAI.ExactQuantumFactoring.PhysicalTree.finalCircuit_uniform : OAI.ExactQuantumFactoring.Uniform
+  OAI.ExactQuantumFactoring.PhysicalTree.finalCircuit
+OAI.ExactQuantumFactoring.PhysicalTree.finalCircuit_resources : OAI.ExactQuantumFactoring.PolynomialResources
+  OAI.ExactQuantumFactoring.PhysicalTree.finalCircuit
+OAI.ExactQuantumFactoring.PhysicalTree.quarterProgram_readOnly : ∀ (n : ℕ),
+  OAI.ExactQuantumFactoring.ReadOnly (OAI.ExactQuantumFactoring.PhysicalTree.inputWires n)
+    (OAI.ExactQuantumFactoring.PhysicalTree.quarterProgram n)
+@OAI.ExactQuantumFactoring.BooleanNetwork.oracleOn_target : ∀ {n m r : ℕ}
+  (c : OAI.ExactQuantumFactoring.BooleanNetwork n m) (hr : c.net.count ≤ r), ∀ o ∈ c.oracleOn hr, n ≤ ↑o.target
+OAI.ExactQuantumFactoring.totientFoldNat_exact : ∀ (B : ℕ) (ps : List ℕ) (v : ℕ),
+  1 < B →
+    0 < v →
+      v < B →
+        (∀ p ∈ ps, Nat.Prime p) → v ∣ ps.prod → (OAI.ExactQuantumFactoring.totientFoldNat B ps (v, 1)).2 = v.totient
+@OAI.ExactQuantumFactoring.BitArithmetic.totientScanNet_value : ∀ {k w : ℕ},
+  0 < w →
+    ∀ (qs : List (OAI.ExactQuantumFactoring.BooleanNetwork k w)) (x : OAI.ExactQuantumFactoring.Basis k)
+      (s : OAI.ExactQuantumFactoring.Basis (w + w)),
+      ∃ s',
+        (OAI.ExactQuantumFactoring.BitArithmetic.totientScanNet qs).eval (Fin.append x s) = Fin.append x s' ∧
+          ((OAI.ExactQuantumFactoring.bitsValue (s' ∘ Fin.castAdd w)).toNat,
+              (OAI.ExactQuantumFactoring.bitsValue (s' ∘ Fin.natAdd w)).toNat) =
+            OAI.ExactQuantumFactoring.totientFoldNat (2 ^ w)
+              (List.map (fun q => (OAI.ExactQuantumFactoring.bitsValue (q.eval x)).toNat) qs)
+              ((OAI.ExactQuantumFactoring.bitsValue (s ∘ Fin.castAdd w)).toNat,
+                (OAI.ExactQuantumFactoring.bitsValue (s ∘ Fin.natAdd w)).toNat)
+@OAI.ExactQuantumFactoring.OrderTrial.selectedSampleProbability_sum : ∀ {G : Type u_1} [inst : Group G]
+  [inst_1 : Fintype G] (Q j : ℕ) (a : G),
+  ∑ u,
+      Complex.normSq
+        (OAI.ExactQuantumFactoring.OrderTrial.selectedSampleAmplitude Q
+          (OAI.ExactQuantumFactoring.OrderTrial.bin Q (orderOf a) j) a u) =
+    ∑ t, OAI.ExactQuantumFactoring.OrderTrial.residueProbability Q (orderOf a) j ↑t
+@OAI.ExactQuantumFactoring.OrderTrial.reduced_mass_sum : ∀ {n Q B d : ℕ},
+  0 < B →
+    0 < d →
+      ∑ j ∈ Finset.range d with j.Coprime d,
+          (OAI.ExactQuantumFactoring.OrderTrial.firstModeMass n Q B d j +
+              OAI.ExactQuantumFactoring.OrderTrial.secondModeMass n Q B d j +
+            OAI.ExactQuantumFactoring.OrderTrial.thirdModeMass n Q B d j) =
+        ↑d.totient * ↑(OAI.ExactQuantumFactoring.OrderTrial.prescribedMass d)
+@OAI.ExactQuantumFactoring.OrderTrial.orderResult_mass : ∀ {w n s : ℕ},
+  1 ≤ n →
+    2 ^ (s + 2) = (2 ^ n) ^ 16 →
+      ∀ (a m : OAI.ExactQuantumFactoring.Basis w),
+        2 ≤ (OAI.ExactQuantumFactoring.bitsValue m).toNat →
+          ∀ (u : (ZMod (OAI.ExactQuantumFactoring.bitsValue m).toNat)ˣ),
+            ↑(OAI.ExactQuantumFactoring.bitsValue a).toNat = ↑u →
+              orderOf u < 2 ^ n →
+                ∀ (K : ℕ),
+                  OAI.ExactQuantumFactoring.Exactness.outcomeMass
+                      (fun x => OAI.ExactQuantumFactoring.OrderTrial.orderResult s n a m K x = orderOf u)
+                      (OAI.ExactQuantumFactoring.RepeatedTrials.tensorState
+                        (OAI.ExactQuantumFactoring.OrderTrial.rawState s n a m) K) =
+                    1 -
+                      (1 - ↑(orderOf u).totient * ↑(OAI.ExactQuantumFactoring.OrderTrial.prescribedMass (orderOf u))) ^
+                        K
+@OAI.ExactQuantumFactoring.totient_ratio_lower : ∀ {d n : ℕ}, 0 < d → d < 2 ^ n → 1 / (↑n + 1) ≤ ↑d.totient / ↑d
+@OAI.ExactQuantumFactoring.le_succ_mul_totient : ∀ {d n : ℕ}, 0 < d → d < 2 ^ n → d ≤ (n + 1) * d.totient
+@OAI.ExactQuantumFactoring.Completion.passed_mass : ∀ {α : Type u_1} [inst : Fintype α] {W t d j : ℕ} (ψ : α → ℂ)
+  (good : α → Prop) (y₀ : OAI.ExactQuantumFactoring.Basis W) (s z : ℚ),
+  ∑ x, Complex.normSq (ψ x) = 1 →
+    OAI.ExactQuantumFactoring.Exactness.outcomeMass good ψ = ↑s →
+      OAI.ExactQuantumFactoring.OrderTrial.DyadicAt d s →
+        OAI.ExactQuantumFactoring.OrderTrial.DyadicAt j z →
+          j ≤ OAI.ExactQuantumFactoring.Completion.coinBits W t d →
+            0 < s →
+              s ≤ 1 →
+                0 < t →
+                  0 < z →
+                    z ≤ (1 - 1 / 2 ^ t) * s →
+                      OAI.ExactQuantumFactoring.Exactness.outcomeMass
+                          (OAI.ExactQuantumFactoring.Completion.passed good y₀ s z)
+                          (OAI.ExactQuantumFactoring.Completion.fresh ψ W t d) =
+                        ↑z
+@OAI.ExactQuantumFactoring.physical_quarter_amplification : ∀ {n r : ℕ}
+  (ops : List (OAI.ExactQuantumFactoring.Instruction n)) (good zero : OAI.ExactQuantumFactoring.BooleanNetwork n 1)
+  (hg : good.net.count ≤ r) (hz : zero.net.count ≤ r) (S : OAI.ExactQuantumFactoring.Basis n → Prop),
+  OAI.ExactQuantumFactoring.RespectsSector S (OAI.ExactQuantumFactoring.programMatrix ops) →
+    ∀ (z : OAI.ExactQuantumFactoring.Basis n),
+      S z →
+        (∀ (x : OAI.ExactQuantumFactoring.Basis n), S x → (zero.eval x 0 = true ↔ x = z)) →
+          OAI.ExactQuantumFactoring.Exactness.outcomeMass (fun x => good.eval x 0 = true)
+                ((OAI.ExactQuantumFactoring.programMatrix ops).mulVec (OAI.ExactQuantumFactoring.basisVector z)) =
+              1 / 4 →
+            (OAI.ExactQuantumFactoring.programMatrix
+                    (OAI.ExactQuantumFactoring.amplificationProgram ops good zero hg hz)).mulVec
+                (OAI.ExactQuantumFactoring.basisVector
+                  (OAI.ExactQuantumFactoring.BooleanNetwork.packed r z fun x => false)) =
+              OAI.ExactQuantumFactoring.encodeState
+                (fun x => OAI.ExactQuantumFactoring.BooleanNetwork.packed r x fun x => false) fun x =>
+                -2 *
+                  OAI.ExactQuantumFactoring.Exactness.goodPart (fun y => good.eval y 0 = true)
+                    ((OAI.ExactQuantumFactoring.programMatrix ops).mulVec (OAI.ExactQuantumFactoring.basisVector z)) x
+'OAI.ExactQuantumFactoring.exact_quantum_factoring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.ExactQuantumFactoring.PhysicalTree.finalCircuit_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.ExactQuantumFactoring.PhysicalTree.finalCircuit_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.ExactQuantumFactoring.PhysicalTree.finalCircuit_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.ExactQuantumFactoring.PhysicalTree.finalCircuit_resources' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.ExactQuantumFactoring.PhysicalTree.quarterProgram_readOnly' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.ExactQuantumFactoring.BooleanNetwork.oracleOn_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.ExactQuantumFactoring.totientFoldNat_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.ExactQuantumFactoring.BitArithmetic.totientScanNet_value' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.ExactQuantumFactoring.OrderTrial.selectedSampleProbability_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.ExactQuantumFactoring.OrderTrial.reduced_mass_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.ExactQuantumFactoring.OrderTrial.orderResult_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.ExactQuantumFactoring.totient_ratio_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.ExactQuantumFactoring.le_succ_mul_totient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.ExactQuantumFactoring.Completion.passed_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.ExactQuantumFactoring.physical_quarter_amplification' depends on axioms: [propext, Classical.choice, Quot.sound]

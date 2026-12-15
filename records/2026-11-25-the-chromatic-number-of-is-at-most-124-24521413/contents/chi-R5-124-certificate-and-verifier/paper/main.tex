@@ -1,0 +1,237 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,amsmath}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\dist}{dist}
+
+\title{The chromatic number of $\mathbb{R}^5$ is at most $124$}
+\author{Aditya Reddy Pullagurla}
+\address{Independent Researcher}
+\email{aditya@outlook.com.au}
+\date{\today}
+
+\emergencystretch=1.5em
+\begin{document}
+
+\begin{abstract}
+We give an explicit coloring of $\R^5$ with $124$ colors in which no two points at
+distance $1$ receive the same color, improving the bound $\chi(\R^5)\le 132$ of
+Ivanov and Glushkova. The coloring is a lattice coloring: the Voronoi cells of a
+lattice with rational Gram matrix of denominator $999^2$ are colored by the cosets of a
+sublattice of index $124$ with non-cyclic quotient $\Z/2\times\Z/62$. The proof is a
+finite computation in exact rational arithmetic; a self-contained verifier using only
+the Python standard library is provided as an ancillary file. As a corollary, $\R^5$
+has a proper coloring with $621$ everywhere dense color classes.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+The chromatic number $\chi(\R^n)$ of Euclidean space is the least number of colors
+needed to color $\R^n$ so that no two points at distance exactly $1$ share a color.
+For $n=5$ the best upper bounds have come from \emph{lattice colorings}: the space is
+cut into the Voronoi cells of a lattice $\Lambda$ and each cell is colored by the coset
+of its center modulo a sublattice $\Lambda'$, giving $[\Lambda:\Lambda']$ colors.
+Arman, Bondarenko, Prymak and Radchenko~\cite{ABPR} proved $\chi(\R^5)\le 140$ with
+sublattices of $A_5^*$, showed by exhaustive computer search that $140$ is optimal
+among sublattices of $A_5^*$, and asked whether $140$ is optimal among all lattice
+colorings of $\R^5$ \cite[Open question~1]{ABPR}. Ivanov and Glushkova~\cite{IG}
+answered this negatively, proving $\chi(\R^5)\le 132$ with a deformed lattice and a
+cyclic quotient $\Z/132$. In the other direction, Davies~\cite{Davies} recently proved
+$\chi(\R^5)\ge 24$.
+
+\begin{theorem}\label{thm:main}
+$\chi(\R^5)\le 124$.
+\end{theorem}
+
+Thus $24\le\chi(\R^5)\le 124$.
+
+The improvement comes from combining the two ingredients above: a lattice deformed
+away from the classical ones (here starting from $D_5^*$) and a non-cyclic quotient
+group. For comparison, the best cyclic coloring found in the same search uses $126$
+colors (Remark~\ref{rem:search}).
+
+\section{The construction}
+
+Let $\Lambda=L\Z^5$, where the columns of
+\[
+L=\frac{1}{999}\begin{pmatrix}
+694 & -19 & 338 & -288 & -372\\
+0 & 696 & 347 & -294 & -385\\
+0 & 0 & 561 & -186 & -252\\
+0 & 0 & 0 & 500 & -244\\
+0 & 0 & 0 & 0 & 472
+\end{pmatrix}
+\]
+form a basis. Define $\varphi\colon\Z^5\to \Z/2\times\Z/2\times\Z/31$ by
+\[
+\varphi(z)=\bigl(z_1 \bmod 2,\; z_2 \bmod 2,\; 27z_1+27z_2+z_3+23z_4+20z_5 \bmod 31\bigr).
+\]
+The map $\varphi$ is surjective, and its kernel is $S\Z^5$ for
+\[
+S=\begin{pmatrix}
+2&0&0&0&0\\
+-2&2&0&0&0\\
+0&-54&31&-23&-20\\
+0&0&0&1&0\\
+0&0&0&0&1
+\end{pmatrix},
+\]
+whose columns generate the kernel. We have $|\det S|=124$, and the Smith normal form
+of $S$ is $\operatorname{diag}(1,1,1,2,62)$, so that
+$\Z^5/S\Z^5\cong\Z/2\times\Z/62$.
+
+Let $V=\{x\in\R^5: |x|\le|x-v|\text{ for all }v\in\Lambda\}$ be the Voronoi cell of
+$\Lambda$. Every point of $\R^5$ lies in some translate $V+Lz$; give it the color
+$\varphi(z)$ of one such translate (any choice on cell boundaries). This uses $124$
+colors. Theorem~\ref{thm:main} follows from the next two facts.
+
+\begin{proposition}\label{prop:cell}
+$V$ has $62$ facets and $720$ vertices, and
+\[
+\diam(V)^2=\frac{1304653725367470564540221}{1307748342499633267200000}\approx 0.997634<1.
+\]
+\end{proposition}
+
+\begin{proposition}\label{prop:sep}
+For every $s\in LS\Z^5\setminus\{0\}$, $\dist(V,V+s)>1$. The minimum over $s$ is
+attained at $s=\pm L(0,-2,1,0,-2)^{\mathsf T}$ and equals
+\[
+\min_s \dist(V,V+s)^2=\frac{42859588398212038}{42726404206255365}\approx 1.003117.
+\]
+\end{proposition}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $p,q$ have the same color. If they lie in the same cell, $|p-q|\le\diam V<1$ by
+Proposition~\ref{prop:cell}. Otherwise they lie in cells $V+a$ and $V+b$ with
+$b-a\in LS\Z^5\setminus\{0\}$, and $|p-q|\ge\dist(V,V+(b-a))>1$ by
+Proposition~\ref{prop:sep}.
+\end{proof}
+
+\section{Verification}
+
+Both propositions are finite statements about one explicit polytope with rational
+vertices, and are checked in exact rational arithmetic. We describe the certificate
+checked by the ancillary program \texttt{verify.py}.
+
+\emph{The cell.} The certificate lists $62$ lattice vectors $v_1,\dots,v_{62}$ and
+$720$ points with rational coordinates. The program checks that (i) each point is a
+simple vertex of $P=\{x: x\cdot v_i\le |v_i|^2/2\}$, i.e.\ it satisfies all $62$
+inequalities with exactly five tight and linearly independent; (ii) for each vertex
+and each of its five tight facets, moving along the edge that leaves that facet ends at
+a listed vertex, so the list is closed under adjacency in the (connected) graph of $P$
+and is therefore its whole vertex set, and $P$ is bounded; (iii) no lattice vector $v$
+with $|v|^2\le 4\max_x|x|^2$ has $x\cdot v>|v|^2/2$ at a vertex $x$. Since a vector
+with $|v|>2|x|$ cannot cut $x$, (iii) shows $P\subseteq V$, and $V\subseteq P$
+trivially, so $P=V$. The diameter of a polytope is attained at a pair of vertices,
+which gives Proposition~\ref{prop:cell}.
+
+\emph{Separation.} Since $V$ is convex and centrally symmetric, $V-V=2V$, so
+$\dist(V,V+s)=\dist(s,2V)$. If $|s|^2>4$ then $\dist(s,2V)\ge |s|-\diam V>1$. The
+$40$ nonzero vectors $s\in LS\Z^5$ with $|s|^2\le 4$ are enumerated exactly (with the
+bound $z_i^2\le r^2\,(G^{-1})_{ii}$, $G=L^{\mathsf T}L$). For each the certificate gives
+a rational vector $g$, and the program checks
+\[
+\gamma=s\cdot g-\max_{x\in\operatorname{vert}V} 2x\cdot g>0\quad\text{and}\quad
+\gamma^2>|g|^2,
+\]
+so the hyperplane $\{y: y\cdot g=s\cdot g-\gamma\}$ separates $s$ from $2V$ at
+distance $\gamma/|g|>1$. The exact minimum in Proposition~\ref{prop:sep} was computed
+by exact projection (KKT) in the verifier of~\cite{IG} applied to our data.
+
+\emph{Independent checks.} The construction was verified by three independently
+written programs: \texttt{verify.py} (standard-library Python, about $25$ seconds), a
+separate exact checker, and the unmodified exact verifier
+\texttt{verify\_exact\_voronoi.py} distributed with~\cite{IG}, which also certifies
+the slightly stronger interval statement $\chi(\R^5,[1,\ell])\le 124$ for
+$1\le\ell\le 10027/10000$ in their notation. This interval statement improves on
+\cite{IG} only for $\ell\le 10027/10000$: their $132$-coloring has a wider margin and
+remains the best known bound for $10027/10000<\ell\le 101/100$. The interval statement
+is also checked from our own data by two further programs included with the
+certificate: \texttt{verify/\allowbreak verify\_interval.py} (standard library, exact) and
+\texttt{tools/\allowbreak check\_voronoi\_\allowbreak coloring.py}, which recomputes the cell and its own
+separating vectors from the lattice alone. Deliberately corrupted
+certificates (a perturbed or deleted vertex, a deleted facet, a deleted separation, a
+different sublattice, a $0.2\%$ dilation) are all rejected by \texttt{verify.py}.
+
+\section{Consequences}
+
+A coloring is \emph{everywhere dense} if every color class is dense in the space, and
+$\chi_{ed}(\R^n)$ denotes the least number of colors in a proper everywhere dense
+coloring of $\R^n$. Didin and Voronov proved that if $\R^n$ admits a proper coloring
+with $k$ colors, then $\chi_{ed}(\R^n)\le nk+1$ \cite[Theorem~1]{DV}. With
+Theorem~\ref{thm:main} this gives:
+
+\begin{corollary}
+$\chi_{ed}(\R^5)\le 5\cdot 124+1=621$.
+\end{corollary}
+
+\section{How the coloring was found}\label{sec:search}
+
+The lattice and sublattice were found by an AI-assisted computer search; the proof
+above does not depend on it. Sublattices of index $k$ of several parent lattices
+($D_5^*$, $A_5^*$, $D_5$ and previously optimized lattices) were screened, ranked by
+the ratio $\min_s\dist(V,V+s)/\diam V$, and the most promising were optimized over the
+$15$ parameters of the lattice by a trust-region method. The resulting lattice was
+rounded to the denominator $999$ while keeping a margin of about $0.27\%$
+($\min_s\dist(V,V+s)/\diam V\approx 1.00274$).
+
+\begin{remark}\label{rem:search}
+In the same search the best cyclic quotient found had index $k=126$. Below $124$ no
+valid coloring was found. For every $k$ with $113\le k\le 123$ and every abelian group of order $k$
+($16$ groups in all), the sublattices with that quotient of several parent lattices
+were screened and the best candidates optimized; the largest ratio reached was
+$0.9873$ (at $k=119$), followed by $0.9758$ ($k=120$), $0.9752$ ($k=123$) and $0.9730$
+($k=116$), where a valid coloring needs a ratio above $1$. Tilings by two or three
+different convex cells per period (Laguerre tilings) did no better (best $0.9666$, at
+$k=116$), and attempts to eliminate one color class of the $124$-coloring by
+recoloring its points produced no certified $123$-coloring. These are numerical search
+outcomes, not proofs; they suggest that $124$ is close to the limit of single-cell
+lattice colorings found by this method.
+Coulson's bound \cite{Coulson} shows that any such coloring of $\R^5$ needs at least
+$2^{6}-1=63$ colors, so the gap remains wide.
+\end{remark}
+
+\subsection*{Use of AI}
+The search code, certificate export and verifier were written with substantial help
+from AI assistants; the author directed the search, checked the results and takes full
+responsibility for the paper. Correctness of Theorem~\ref{thm:main} rests only on the
+exact certificate.
+
+\begin{thebibliography}{9}
+
+\bibitem{ABPR} A.~Arman, A.~Bondarenko, A.~Prymak, D.~Radchenko,
+\emph{Upper bounds on chromatic number of $\mathbb{E}^n$ in low dimensions},
+Electron. J. Combin. \textbf{31} (2024), no.~2, \#P2.35; arXiv:2112.13438.
+
+\bibitem{Coulson} D.~Coulson,
+\emph{A 15-colouring of 3-space omitting distance one},
+Discrete Math. \textbf{256} (2002), 83--90.
+
+\bibitem{Davies} J.~Davies,
+\emph{Measurable obstructions for unmeasurable colourings},
+arXiv:2610.12301 (2026).
+
+\bibitem{DV} M.~Didin, V.~Voronov,
+\emph{The chromatic number of Euclidean space with dense color classes},
+arXiv:2607.19946 (2026).
+
+\bibitem{IG} L.~L.~Ivanov, N.~V.~Glushkova,
+\emph{New upper bounds for the chromatic numbers of Euclidean spaces},
+arXiv:2609.20436 (2026).
+
+\end{thebibliography}
+
+\end{document}

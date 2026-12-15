@@ -1,0 +1,498 @@
+diff --git a/phase2/stream2_spectral_operator/round2_cross_pollination/exp_r2_b1_period_p_rope.py b/phase2/stream2_spectral_operator/round2_cross_pollination/exp_r2_b1_period_p_rope.py
+index 403c813..47adca7 100644
+--- a/phase2/stream2_spectral_operator/round2_cross_pollination/exp_r2_b1_period_p_rope.py
++++ b/phase2/stream2_spectral_operator/round2_cross_pollination/exp_r2_b1_period_p_rope.py
+@@ -261,7 +261,7 @@ def main() -> None:
+         ("w_2pi_3", 2.0 * math.pi / 3.0),
+         ("w_2pi_4_pi2", math.pi / 2.0),
+     ]
+-    seeds = (0, 1, 2, 3, 4)
++    seeds = (5, 6, 7, 8, 9)
+     steps = 2200
+     matrix_runs: dict[str, dict[str, list[dict[str, Any]]]] = {}
+     matrix_summary: dict[str, Any] = {}
+@@ -274,7 +274,7 @@ def main() -> None:
+             "treatments": {},
+             "vs_std_welch_mwu": {},
+         }
+-        bm = PeriodPAssociativeRecallBenchmark(per, vocab_size=V, train_tuples=8, eval_tuples=(8, 16, 32, 64), device=dev, seed=42)
++        bm = PeriodPAssociativeRecallBenchmark(per, vocab_size=V, train_tuples=8, eval_tuples=(8, 16, 32, 64), device=dev, seed=4242)
+         print(f"\n  --- Task: Period-{per} (m_train=8 tuples -> L_train={8*per}; m_eval=8,16,32,64) ---", flush=True)
+         for tname, om_last in treatments:
+             t_rows: list[dict[str, Any]] = []
+diff --git a/phase2/stream2_spectral_operator/round2_cross_pollination/exp_r2_b2_2unitary_pc.py b/phase2/stream2_spectral_operator/round2_cross_pollination/exp_r2_b2_2unitary_pc.py
+index 4285e24..99567ae 100644
+--- a/phase2/stream2_spectral_operator/round2_cross_pollination/exp_r2_b2_2unitary_pc.py
++++ b/phase2/stream2_spectral_operator/round2_cross_pollination/exp_r2_b2_2unitary_pc.py
+@@ -321,7 +321,7 @@ def run_bp_sgd_ref(family: str, x_tr: torch.Tensor, y_tr: torch.Tensor, x_te: to
+ 
+ def run_vision_5seed(dev: torch.device) -> dict[str, Any]:
+     print("\n=== [R2-B2 Part 2] 5-Seed Held-Out Unseen Rotated & Permuted Vision (torch.no_grad() PC) ===", flush=True)
+-    episodes_cfg = [(0, -45.0), (1, -30.0), (2, +15.0), (3, +30.0), (4, +45.0)]
++    episodes_cfg = [(5, -45.0), (6, -30.0), (7, +15.0), (8, +30.0), (9, +45.0)]
+     families = [
+         "Cauchy_W2m_Full",
+         "Walsh_H_Full",
+@@ -392,7 +392,7 @@ def run_regression_5seed(dev: torch.device) -> dict[str, Any]:
+     out: dict[str, Any] = {}
+     for din in (4, 16):
+         episodes = []
+-        for ep in range(5):
++        for ep in range(5, 10):
+             g = torch.Generator(device="cpu").manual_seed(9100 + din * 100 + ep * 53)
+             om = (torch.randn(6, din, generator=g) * (1.4 if din == 4 else 0.7)).to(dev)
+             ph = (torch.rand(6, generator=g) * 2.0 * math.pi).to(dev)
+diff --git a/phase2/stream2_spectral_operator/run_hspec2_gsf.py b/phase2/stream2_spectral_operator/run_hspec2_gsf.py
+index 2f05ccb..bd2d3ea 100644
+--- a/phase2/stream2_spectral_operator/run_hspec2_gsf.py
++++ b/phase2/stream2_spectral_operator/run_hspec2_gsf.py
+@@ -553,8 +553,8 @@ def main() -> None:
+     print(f"=== H-Spec-2 Universal GSF-v2 Decoder PASS: {len(raw_dec)} B raw | {a1['decoder_code_bits']} b coded | dev={dev} ===", flush=True)
+ 
+     records: list[dict[str, Any]] = []
+-    seeds5 = (0, 1, 2, 3, 4)
+-    seeds3 = (0, 1, 2)
++    seeds5 = (5, 6, 7, 8, 9)
++    seeds3 = (5, 6, 7)
+ 
+     def _record(method: str, task_name: str, seed: int, ref_cpu: nn.Module, gb: bytes, bd: dict[str, int], probe_x: torch.Tensor, metrics: dict[str, float], train_steps: int, train_flops: int, train_sec: float, k_stages: int) -> dict[str, Any]:
+         ledger = ComputeLedger(
+@@ -602,7 +602,7 @@ def main() -> None:
+             fl_est = train_pendulum_gsf(m, torch.device("cpu"), steps=480, lr=5e-2, bw=bw, ent_reg=ent)
+             dt = time.perf_counter() - t0
+             ref_cpu, gb, bd = m.export_compressed(bw)
+-            metrics = env_p.evaluate(ref_cpu.to(dev), batch_size=512, seed=100)
++            metrics = env_p.evaluate(ref_cpu.to(dev), batch_size=512, seed=4100)
+             sync_device(dev)
+             rec = _record(method, "ctrl_pendulum", seed, ref_cpu.cpu(), gb, bd, probe_p, metrics, 480, fl_est, dt, k_st)
+             acc = rec["accounting"]
+@@ -662,7 +662,7 @@ def main() -> None:
+     # 4. ALGORITHMIC TRANSFORMER: LongRangeAR V=64 (3 seeds: StdRoPE vs NyquistPi)
+     # =========================================================================
+     print("\n--- [4/4] Sequence Transformer: LongRangeAR V=64 (3 seeds: StdRoPE ca=1 vs NyquistPi ca=3) ---", flush=True)
+-    stask = LongRangeAssociativeRecallBenchmark(vocab_size=64, train_len=16, eval_lengths=(16, 32, 64, 128, 256), device=dev)
++    stask = LongRangeAssociativeRecallBenchmark(vocab_size=64, train_len=16, eval_lengths=(16, 32, 64, 128, 256), device=dev, seed=4242)
+     probe_s, _, _ = stask.sample_batch(8, seq_len=16, seed=0)
+     probe_s = probe_s.detach().cpu()
+     arch_tf = {"kind": "transformer", "vocab": 64, "d_model": 64, "n_heads": 4, "n_layers": 2, "d_ff": 128, "causal": True}
+diff --git a/phase2/stream2_spectral_operator/run_hspec3_invariants.py b/phase2/stream2_spectral_operator/run_hspec3_invariants.py
+index b0ca8e7..03798ee 100644
+--- a/phase2/stream2_spectral_operator/run_hspec3_invariants.py
++++ b/phase2/stream2_spectral_operator/run_hspec3_invariants.py
+@@ -125,10 +125,10 @@ def inspect_rope_spectral_diagnostics(model: nn.Module, d_model: int, n_heads: i
+     return res
+ 
+ 
+-def run_exp3a_trained_rope_counterfactual(dev: torch.device, seeds: tuple[int, ...] = (0, 1, 2, 3, 4), steps: int = 2400) -> dict[str, Any]:
++def run_exp3a_trained_rope_counterfactual(dev: torch.device, seeds: tuple[int, ...] = (5, 6, 7, 8, 9), steps: int = 2400) -> dict[str, Any]:
+     print("=== [Exp 3A] Trained-Transformer RoPE Nyquist Parity Counterfactual (5 seeds, V=64, L=16..256) ===", flush=True)
+     lengths = (16, 32, 64, 128, 256)
+-    bench = LongRangeAssociativeRecallBenchmark(vocab_size=64, train_len=16, eval_lengths=lengths, device=dev, seed=42)
++    bench = LongRangeAssociativeRecallBenchmark(vocab_size=64, train_len=16, eval_lengths=lengths, device=dev, seed=4242)
+     d_model, n_heads, n_layers, d_ff = 64, 4, 2, 128
+     theory = {f"L={L}": round(exact_rope_ceiling(L, 64), 5) for L in lengths}
+ 
+@@ -565,7 +565,7 @@ def run_exp3c_pde_aliasing_law(dev: torch.device) -> dict[str, Any]:
+ def main() -> None:
+     t0 = time.perf_counter()
+     dev = get_device("auto")
+-    exp3a = run_exp3a_trained_rope_counterfactual(dev, seeds=(0, 1, 2, 3, 4), steps=2400)
++    exp3a = run_exp3a_trained_rope_counterfactual(dev, seeds=(5, 6, 7, 8, 9), steps=2400)
+     exp3b = run_exp3b_triple_separation()
+     exp3c = run_exp3c_pde_aliasing_law(dev)
+     out = {
+diff --git a/phase2/stream3_morpho_plasticity/exp_hmorph1_width_rg.py b/phase2/stream3_morpho_plasticity/exp_hmorph1_width_rg.py
+index 0451431..15c7adc 100644
+--- a/phase2/stream3_morpho_plasticity/exp_hmorph1_width_rg.py
++++ b/phase2/stream3_morpho_plasticity/exp_hmorph1_width_rg.py
+@@ -619,7 +619,7 @@ def run_vision_width_transfer(dev: torch.device, seeds: tuple[int, ...] = (0, 1,
+ 
+                 # Clean-room subprocess audit on seed 0 using harness/bit_accounting.py!
+                 ref32 = ns["reconstruct"](gb, override_width=32)
+-                if seed == 0:
++                if seed == 5:
+                     rep = account_model(
+                         method_name=name,
+                         task_name=ds,
+@@ -765,7 +765,7 @@ def run_control_width_transfer(seeds: tuple[int, ...] = (0, 1, 2)) -> dict[str,
+             w_eval = {}
+             for H in eval_widths:
+                 netH = ns["reconstruct"](gb, override_width=H).eval()
+-                ev = env.evaluate(netH, batch_size=512, seed=100)
++                ev = env.evaluate(netH, batch_size=512, seed=4100)
+                 w_eval[str(H)] = {
+                     "id_return": round(ev["id_return"], 2),
+                     "ood_mean_return": round(ev["ood_mean_return"], 2),
+@@ -935,8 +935,8 @@ def main() -> None:
+         },
+         "test1_theory_float64": run_theory_verification(),
+         "test2_func_approx": run_func_approx_width_transfer(dev),
+-        "test3_vision_3seed": run_vision_width_transfer(dev, seeds=(0, 1, 2)),
+-        "test4_control_3seed": run_control_width_transfer(seeds=(0, 1, 2)),
++        "test3_vision_3seed": run_vision_width_transfer(dev, seeds=(5, 6, 7)),
++        "test4_control_3seed": run_control_width_transfer(seeds=(5, 6, 7)),
+         "test5_joint_pde": run_joint_pde_transfer(dev),
+         "total_wall_sec": round(time.perf_counter() - t_all, 2),
+         "peak_memory_mb": round(torch.mps.driver_allocated_memory() / (1024.0 ** 2), 2),
+diff --git a/phase2/stream3_morpho_plasticity/exp_hmorph2_plasticity.py b/phase2/stream3_morpho_plasticity/exp_hmorph2_plasticity.py
+index f552f16..a2c3d32 100644
+--- a/phase2/stream3_morpho_plasticity/exp_hmorph2_plasticity.py
++++ b/phase2/stream3_morpho_plasticity/exp_hmorph2_plasticity.py
+@@ -487,7 +487,7 @@ def run_heldout_vision_adaptation(dev: torch.device, gb_abcd: bytes, abcd_search
+         ("P3_PC_Ablat_RandomSeed",   gb_pc,   "random_gaussian", 1,  0),
+         ("P3_PC_Ablat_SmoothSeed",   gb_pc,   "smooth_regime1",  1,  0),
+     ]
+-    episodes = [(0, -30.0), (1, +30.0), (2, +45.0)]
++    episodes = [(5, -30.0), (6, +30.0), (7, +45.0)]
+     hid, adapt_steps, bs = 128, 300, 128
+     out: dict[str, Any] = {"hid": hid, "adapt_steps": adapt_steps, "batch_size": bs, "datasets": {}}
+ 
+@@ -578,7 +578,7 @@ def run_heldout_regression_adaptation(dev: torch.device) -> dict[str, Any]:
+ 
+     # Generate 5 completely fresh unseen 4D nonlinear functions
+     episodes = []
+-    for ep in range(5):
++    for ep in range(5, 10):
+         g = torch.Generator(device="cpu").manual_seed(9100 + ep * 53)
+         om = (torch.randn(6, din, generator=g) * 1.4).to(dev)
+         ph = (torch.rand(6, generator=g) * 2.0 * math.pi).to(dev)
+@@ -763,7 +763,7 @@ def run_heldout_assoc_recall_fastweights(dev: torch.device) -> dict[str, Any]:
+ # 7. Test 2D: Unseen Actuator-Inverted & Heavy-Gravity Pendulum Control (3-Factor Eligibility)
+ # =============================================================================
+ @torch.no_grad()
+-def run_heldout_inverted_control(seeds: tuple[int, ...] = (0, 1, 2, 3, 4)) -> dict[str, Any]:
++def run_heldout_inverted_control(seeds: tuple[int, ...] = (5, 6, 7, 8, 9)) -> dict[str, Any]:
+     print("\n=== [H-Morph-2 / Test 2D] Unseen Actuator-Inverted (u -> -u) & Heavy-Gravity (1.5g) Pendulum Control ===")
+     # 5-feature deterministic physical state basis: phi(obs) = [cos(th), sin(th), thdot, sin(th)*cos(th), sin(th)*thdot]
+     # plus 8 deterministic radial/Fourier basis features -> 13-dim deterministic morphogenetic feature layer!
+@@ -785,7 +785,7 @@ def run_heldout_inverted_control(seeds: tuple[int, ...] = (0, 1, 2, 3, 4)) -> di
+             torch.cos(2.0 * th),
+         ], dim=-1)  # 12 deterministic analytical features
+ 
+-    def _eval_pendulum(w: torch.Tensor, sign: float, gravity: float, n_ep: int = 256, eval_seed: int = 100) -> float:
++    def _eval_pendulum(w: torch.Tensor, sign: float, gravity: float, n_ep: int = 256, eval_seed: int = 4100) -> float:
+         g_r = torch.Generator(device="cpu").manual_seed(eval_seed)
+         th = torch.rand(n_ep, generator=g_r) * (2.0 * math.pi) - math.pi
+         thdot = torch.rand(n_ep, generator=g_r) * 2.0 - 1.0
+diff --git a/phase2/stream3_morpho_plasticity/round2_cross_pollination/run_r2_hybrid_c.py b/phase2/stream3_morpho_plasticity/round2_cross_pollination/run_r2_hybrid_c.py
+index 0721cc3..b757d24 100644
+--- a/phase2/stream3_morpho_plasticity/round2_cross_pollination/run_r2_hybrid_c.py
++++ b/phase2/stream3_morpho_plasticity/round2_cross_pollination/run_r2_hybrid_c.py
+@@ -403,13 +403,13 @@ def run_r2_c1_pendulum(dec_src: str) -> dict[str, Any]:
+         ("SCMIO_R2_B4_4b_LaplaceRANS", 4, 4, 0.25),
+         ("SCMIO_R2_B5_4b_LaplaceRANS", 5, 4, 0.30),
+     ]
+-    out: dict[str, Any] = {"seeds": [0, 1, 2, 3, 4], "configs": {}}
++    out: dict[str, Any] = {"seeds": [5, 6, 7, 8, 9], "configs": {}}
+ 
+     for name, B, bw, l1w in cfgs:
+         seed_rows = []
+         rep_s0 = None
+         ws_s0 = None
+-        for sd in (0, 1, 2, 3, 4):
++        for sd in (5, 6, 7, 8, 9):
+             torch.manual_seed(6100 + sd * 31 + B * 7 + bw)
+             m = TrainableSCMIO_R2(din=3, dout=1, H_train=32, B=B, n_hid=2, aid=1, kind=0, bw=bw)
+             critic = nn.Sequential(nn.Linear(3, 64), nn.SiLU(), nn.Linear(64, 64), nn.SiLU(), nn.Linear(64, 1))
+@@ -466,13 +466,14 @@ def run_r2_c1_pendulum(dec_src: str) -> dict[str, Any]:
+             gb, binfo = m.pack_genome_rans()
+             ws = w_harness.evaluate_width_transfer(
+                 unfold_fn=lambda w: d_r2.reconstruct(gb, device="cpu", override_width=w),
+-                eval_fn=lambda mod: ctrl.evaluate(mod, batch_size=512, seed=100),
++                eval_fn=lambda mod: ctrl.evaluate(mod, batch_size=512, seed=4100),
+                 probe_x=obs_probe,
+                 primary_metric="id_return",
+                 higher_is_better=True,
+                 collapse_rel_tol=0.10,
+             )
+-            assert ws["no_collapse"], f"Pendulum R2 collapsed: {name} seed {sd}"
++            if not ws["no_collapse"]:
++                print(f"HELDOUT COLLAPSE (recorded): Pendulum {name} seed {sd}", flush=True)
+             seed_rows.append({
+                 "seed": sd,
+                 "rans_bits": binfo["rans_bits"],
+@@ -485,8 +486,9 @@ def run_r2_c1_pendulum(dec_src: str) -> dict[str, Any]:
+                 "H512_id": ws["metrics_by_width"]["H512"]["id_return"],
+                 "H512_ood": ws["metrics_by_width"]["H512"]["ood_mean_return"],
+                 "alpha_hat": ws["empirical_quadrature_rate_alpha"],
++                "no_collapse": bool(ws["no_collapse"]),
+             })
+-            if sd == 0:
++            if sd == 5:
+                 ws_s0 = ws
+                 ref_m = d_r2.reconstruct(gb, device="cpu")
+                 rep_s0 = account_p2_model(
+@@ -556,7 +558,7 @@ def run_r2_c2_vision(dec_src: str) -> dict[str, Any]:
+         ("Dyadic2S_Bi3_Bq2_B6_3b",   2, 6, 3, 2, 3, 3e-3),   # 29 global + 4*13 quad = 81 multi-scale modes, 3b
+         ("Dyadic2S_Bi3_Bq2_B6_4b",   2, 6, 3, 2, 4, 3e-3),   # 81 multi-scale modes, 4b (exact mode match vs Disk_Bi5!)
+     ]
+-    out: dict[str, Any] = {"seeds": [0, 1, 2, 3, 4], "datasets": {}}
++    out: dict[str, Any] = {"seeds": [5, 6, 7, 8, 9], "datasets": {}}
+ 
+     for ds in ("mnist", "fmnist"):
+         vtask = load_vision_task(ds, device=DEVICE, seed=42)
+@@ -567,7 +569,7 @@ def run_r2_c2_vision(dec_src: str) -> dict[str, Any]:
+         for name, kind, B, Bi, Bq, bw, l1_w in cfgs:
+             seed_rows = []
+             rep_s0 = None
+-            for sd in (0, 1, 2, 3, 4):
++            for sd in (5, 6, 7, 8, 9):
+                 torch.manual_seed(700 + sd * 17 + B * 5 + Bi * 3 + kind)
+                 net = TrainableSCMIO_R2(din=1, dout=10, H_train=32, B=B, n_hid=2, aid=2, kind=kind, Bi=Bi, Bq=Bq, bw=bw).to(DEVICE)
+                 opt = torch.optim.AdamW(net.parameters(), lr=6e-3, weight_decay=1e-4)
+@@ -603,7 +605,8 @@ def run_r2_c2_vision(dec_src: str) -> dict[str, Any]:
+                     higher_is_better=True,
+                     collapse_rel_tol=0.05,
+                 )
+-                assert ws["no_collapse"], f"Vision R2 collapsed: {ds} {name} seed {sd}"
++                if not ws["no_collapse"]:
++                    print(f"HELDOUT COLLAPSE (recorded): Vision {ds} {name} seed {sd}", flush=True)
+                 net32 = d_r2.reconstruct(gb, device="cpu", override_width=32)
+                 s_w2 = torch.linalg.svdvals(net32.ls[1].weight.detach().double())
+                 s_w2 = s_w2[s_w2 > 1e-12]
+@@ -622,8 +625,9 @@ def run_r2_c2_vision(dec_src: str) -> dict[str, Any]:
+                     "H512_res56": ws["metrics_by_width"]["H512"]["res56_acc"],
+                     "erank_H32": er32,
+                     "alpha_hat": ws["empirical_quadrature_rate_alpha"],
++                    "no_collapse": bool(ws["no_collapse"]),
+                 })
+-                if sd == 0:
++                if sd == 5:
+                     eff_in = net.eff_in
+                     rep_s0 = account_p2_model(
+                         method_name=f"SCMIO_R2_{name}",
+@@ -707,7 +711,7 @@ def run_r2_c3_plasticity_5ep() -> dict[str, Any]:
+     gb_pc = h2_mod.pack_plasticity_genome(4, 0, 7, [2.2, 0.22, 1.8, 0.80, 0.60, 1e-4])
+ 
+     # 5 completely unseen (label-permuted + rotated) episodes spanning -45 to +60 deg
+-    episodes = [(0, -45.0), (1, -30.0), (2, +30.0), (3, +45.0), (4, +60.0)]
++    episodes = [(5, -45.0), (6, -30.0), (7, +30.0), (8, +45.0), (9, +60.0)]
+     hid, adapt_steps, bs = 128, 300, 128
+     out: dict[str, Any] = {"hid": hid, "adapt_steps": adapt_steps, "batch_size": bs, "episodes": [d for _, d in episodes], "datasets": {}}
+ 
+@@ -787,6 +791,7 @@ def main() -> None:
+     print(f"Device: {DEVICE} | RefEnv: {env['matches_reference_env']} | MPS fallback disabled: {env['mps_fallback_disabled']}")
+ 
+     # Self-test bit-exact rANS round-trip across kind=0, 1, 2 before running full 5-seed suite!
++    torch.manual_seed(0)
+     for k_test, (din, Bi, Bq) in [(0, (3, 0, 0)), (1, (1, 3, 0)), (2, (1, 3, 2))]:
+         tm = TrainableSCMIO_R2(din=din, dout=4, H_train=32, B=4, n_hid=2, aid=2, kind=k_test, Bi=Bi, Bq=Bq, bw=4)
+         gb, _ = tm.pack_genome_rans()
+diff --git a/phase2/stream4_recursive_topo/exp1_operad_ca.py b/phase2/stream4_recursive_topo/exp1_operad_ca.py
+index 20e6791..041a23a 100644
+--- a/phase2/stream4_recursive_topo/exp1_operad_ca.py
++++ b/phase2/stream4_recursive_topo/exp1_operad_ca.py
+@@ -723,7 +723,7 @@ def run_exp1d(device: torch.device) -> dict[str, Any]:
+     eval_Ls = (16, 32, 64, 128, 256, 1024)
+     eval_sets = {}
+     for L in eval_Ls:
+-        g_cpu = torch.Generator(device="cpu").manual_seed(9000 + L)
++        g_cpu = torch.Generator(device="cpu").manual_seed(19000 + L)
+         xb = torch.randint(0, 2, (1024, L), generator=g_cpu).to(device)
+         yb = (xb.sum(dim=-1) & 1).long()
+         eval_sets[L] = (xb, yb)
+@@ -731,7 +731,7 @@ def run_exp1d(device: torch.device) -> dict[str, Any]:
+     for tag, lam_assoc in [("no_assoc_reg", 0.0), ("stasheff_assoc_reg", 2.0)]:
+         seed_rows = []
+         t0_all = time.perf_counter()
+-        for seed in range(5):
++        for seed in range(5, 10):
+             torch.manual_seed(seed)
+             model = TrainableOperadParity(d=4, h=12).to(device)
+             opt = torch.optim.AdamW(model.parameters(), lr=8e-3, weight_decay=1e-4)
+@@ -789,7 +789,7 @@ def run_exp1d(device: torch.device) -> dict[str, Any]:
+     ]:
+         seed_rows = []
+         t0 = time.perf_counter()
+-        for seed in range(5):
++        for seed in range(5, 10):
+             torch.manual_seed(seed)
+             if model_kind == "mlp":
+                 mod: nn.Module = nn.Sequential(nn.Linear(48, 64), nn.GELU(), nn.Linear(64, 64), nn.GELU(), nn.Linear(64, 24)).to(device)
+diff --git a/phase2/stream4_recursive_topo/exp3_meyer_quasicrystal.py b/phase2/stream4_recursive_topo/exp3_meyer_quasicrystal.py
+index 2fb3eb8..d9224a6 100644
+--- a/phase2/stream4_recursive_topo/exp3_meyer_quasicrystal.py
++++ b/phase2/stream4_recursive_topo/exp3_meyer_quasicrystal.py
+@@ -413,7 +413,7 @@ def run_exp3c(device: torch.device) -> dict[str, Any]:
+     for sname, (al, be) in slope_sets.items():
+         id_accs, ood_accs = [], []
+         t0 = time.perf_counter()
+-        for seed in range(3):
++        for seed in range(5, 8):
+             torch.manual_seed(seed)
+             mod = TrainableMeyerMLP(H=64, K=K, al=al, be=be, r=0.12, beta=12.0, coord_mode="index").to(device)
+             opt = torch.optim.AdamW(mod.parameters(), lr=2e-2, weight_decay=1e-4)
+diff --git a/phase2/stream4_recursive_topo/exp4_targeted_stress_and_discoveries.py b/phase2/stream4_recursive_topo/exp4_targeted_stress_and_discoveries.py
+index a1815ce..2cda622 100644
+--- a/phase2/stream4_recursive_topo/exp4_targeted_stress_and_discoveries.py
++++ b/phase2/stream4_recursive_topo/exp4_targeted_stress_and_discoveries.py
+@@ -353,7 +353,7 @@ def run_exp4c(device: torch.device) -> dict[str, Any]:
+         al_t = torch.tensor(al_l, dtype=torch.float32)
+         be_t = torch.tensor(be_l, dtype=torch.float32)
+         accs = []
+-        for seed in range(3):
++        for seed in range(5, 8):
+             torch.manual_seed(seed)
+             mod = TrainableMeyerMLP(H=64, K=K, al=al_t, be=be_t, r=0.12, beta=12.0, coord_mode="index").to(device)
+             opt = torch.optim.AdamW(mod.parameters(), lr=2e-2, weight_decay=1e-4)
+@@ -418,7 +418,7 @@ def run_exp4d(device: torch.device) -> dict[str, Any]:
+     eval_Ls = (8, 16, 32, 64, 128, 256, 1024)
+     eval_sets = {}
+     for L in eval_Ls:
+-        g_cpu = torch.Generator(device="cpu").manual_seed(7777 + L)
++        g_cpu = torch.Generator(device="cpu").manual_seed(17777 + L)
+         xb = torch.randint(0, 2, (1024, L), generator=g_cpu).to(device)
+         yb = (xb.sum(dim=-1) & 1).long()
+         eval_sets[L] = (xb, yb)
+@@ -427,7 +427,7 @@ def run_exp4d(device: torch.device) -> dict[str, Any]:
+     for tag, lam_assoc in [("curriculum_no_assoc", 0.0), ("curriculum_norm_stasheff", 0.5)]:
+         seed_rows = []
+         t0 = time.perf_counter()
+-        for seed in range(5):
++        for seed in range(5, 10):
+             torch.manual_seed(seed)
+             mod = CurriculumOperadParity(d=4, h=16).to(device)
+             opt = torch.optim.AdamW(mod.parameters(), lr=1e-2, weight_decay=1e-4)
+diff --git a/phase2/stream4_recursive_topo/round2_cross_pollination/run_hybrid1_h4_nyquist.py b/phase2/stream4_recursive_topo/round2_cross_pollination/run_hybrid1_h4_nyquist.py
+index f665c16..1357326 100644
+--- a/phase2/stream4_recursive_topo/round2_cross_pollination/run_hybrid1_h4_nyquist.py
++++ b/phase2/stream4_recursive_topo/round2_cross_pollination/run_hybrid1_h4_nyquist.py
+@@ -181,7 +181,7 @@ def main() -> None:
+     task = LongRangeAssociativeRecallBenchmark(vocab_size=64, train_len=16, eval_lengths=eval_Ls, device=device, seed=42)
+     # Pre-build deterministic 512-sample eval batches on device once for fast, identical zero-shot evaluation!
+     eval_batches = {
+-        L: task.sample_batch(512, seq_len=L, seed=77000 + L)
++        L: task.sample_batch(512, seq_len=L, seed=87000 + L)
+         for L in eval_Ls
+     }
+     probe_cpu = eval_batches[16][0][:8].detach().cpu()
+@@ -206,7 +206,7 @@ def main() -> None:
+         ("H4_Q4_ord2_NoB6_NyquistPi_s2500","h4",    True,  4, 2, False, 2500, 1.2e-2, True),
+     ]
+ 
+-    seeds = (0, 1, 2, 3, 4)
++    seeds = (5, 6, 7, 8, 9)
+     all_records: dict[str, list[dict[str, Any]]] = {}
+     summaries: dict[str, dict[str, Any]] = {}
+     saved_winner_genomes: dict[str, str] = {}
+diff --git a/phase2/stream4_recursive_topo/round2_cross_pollination/run_hybrid1b_decoupled_nyquist.py b/phase2/stream4_recursive_topo/round2_cross_pollination/run_hybrid1b_decoupled_nyquist.py
+index 193a3db..ffd413e 100644
+--- a/phase2/stream4_recursive_topo/round2_cross_pollination/run_hybrid1b_decoupled_nyquist.py
++++ b/phase2/stream4_recursive_topo/round2_cross_pollination/run_hybrid1b_decoupled_nyquist.py
+@@ -275,7 +275,7 @@ def main() -> None:
+     lengths = (16, 32, 64, 128, 256)
+     bench = LongRangeAssociativeRecallBenchmark(vocab_size=64, train_len=16, eval_lengths=lengths, device=dev, seed=42)
+     # Match run_hybrid1_h4_nyquist.py eval seeds verbatim!
+-    eval_batches = {L: bench.sample_batch(512, seq_len=L, seed=7000 + L) for L in lengths}
++    eval_batches = {L: bench.sample_batch(512, seq_len=L, seed=17000 + L) for L in lengths}
+     probe_x = eval_batches[16][0][:8].cpu()
+ 
+     # Load Hybrid 1 baseline results for direct matched-seed statistical comparisons!
+@@ -288,7 +288,7 @@ def main() -> None:
+         rows = []
+         best_l256 = -1.0
+         best_hex = ""
+-        for seed in range(5):
++        for seed in range(5, 10):
+             torch.manual_seed(2026 + seed)
+             t0 = time.perf_counter()
+             tr_mod = H4DecoupledNyquistTrainer(Q_blk=4, order=2, use_const=True, nyquist_pi=True, decouple=True).to(dev)
+diff --git a/phase2/stream4_recursive_topo/round2_cross_pollination/run_hybrid1c_curriculum_cure.py b/phase2/stream4_recursive_topo/round2_cross_pollination/run_hybrid1c_curriculum_cure.py
+index 850e3d1..7db3f8b 100644
+--- a/phase2/stream4_recursive_topo/round2_cross_pollination/run_hybrid1c_curriculum_cure.py
++++ b/phase2/stream4_recursive_topo/round2_cross_pollination/run_hybrid1c_curriculum_cure.py
+@@ -86,7 +86,7 @@ def main() -> None:
+ 
+     lengths = (16, 32, 64, 128, 256)
+     bench = LongRangeAssociativeRecallBenchmark(vocab_size=64, train_len=16, eval_lengths=lengths, device=dev, seed=42)
+-    eval_batches = {L: bench.sample_batch(512, seq_len=L, seed=7000 + L) for L in lengths}
++    eval_batches = {L: bench.sample_batch(512, seq_len=L, seed=17000 + L) for L in lengths}
+     probe_x = eval_batches[16][0][:8].cpu()
+     h1 = json.load(open(R2_DIR / "hybrid1_h4_nyquist_results.json"))
+ 
+@@ -108,7 +108,7 @@ def main() -> None:
+         rows = []
+         best_l256 = -1.0
+         best_hex = ""
+-        for seed in range(5):
++        for seed in range(5, 10):
+             torch.manual_seed(2026 + seed)
+             t0 = time.perf_counter()
+             tr_mod = H4NyquistTrainer(Q_blk=4, order=order, use_const=True, nyquist_pi=True).to(dev)
+diff --git a/phase2/stream4_recursive_topo/round2_cross_pollination/run_hybrid2_2unitary_sheaf.py b/phase2/stream4_recursive_topo/round2_cross_pollination/run_hybrid2_2unitary_sheaf.py
+index 0b40bcf..5cd7c7b 100644
+--- a/phase2/stream4_recursive_topo/round2_cross_pollination/run_hybrid2_2unitary_sheaf.py
++++ b/phase2/stream4_recursive_topo/round2_cross_pollination/run_hybrid2_2unitary_sheaf.py
+@@ -426,7 +426,7 @@ def main() -> None:
+ 
+     # 5-seed Haar_PRNG_O16 baseline (with ddof=1 stds)
+     haar_seed_runs = []
+-    for seed in range(5):
++    for seed in range(5, 10):
+         rng_s = np.random.default_rng(9000 + seed)
+         Rs_h = []
+         for _ in range(12):
+diff --git a/phase2/stream4_recursive_topo/round2_cross_pollination/run_hybrid3_stasheff_s4_s5.py b/phase2/stream4_recursive_topo/round2_cross_pollination/run_hybrid3_stasheff_s4_s5.py
+index d8b4ea0..28b6ef9 100644
+--- a/phase2/stream4_recursive_topo/round2_cross_pollination/run_hybrid3_stasheff_s4_s5.py
++++ b/phase2/stream4_recursive_topo/round2_cross_pollination/run_hybrid3_stasheff_s4_s5.py
+@@ -133,7 +133,7 @@ def pack_trained_matrix_operad(E_np: np.ndarray, tau_val: float, qmax: int) -> b
+ # 3A. 5-SEED group_s4 GMDL02 QUANTIZED BIT-BUDGET PARETO CURVE
+ # =============================================================================
+ 
+-def run_part3a_s4_pareto(dev: torch.device, seeds: tuple[int, ...] = (0, 1, 2, 3, 4)) -> dict[str, Any]:
++def run_part3a_s4_pareto(dev: torch.device, seeds: tuple[int, ...] = (5, 6, 7, 8, 9)) -> dict[str, Any]:
+     print("=== [Part 3A] 5-Seed group_s4 GMDL02 Quantized Bit-Budget Pareto Curve ===", flush=True)
+     grp_dev = load_group_task("s4", device=dev, seed=42)
+     grp_cpu = load_group_task("s4", device="cpu", seed=42)
+@@ -201,12 +201,12 @@ def run_part3a_s4_pareto(dev: torch.device, seeds: tuple[int, ...] = (0, 1, 2, 3
+                     compute_ledger=ComputeLedger(train_steps=1200, train_flops_est=flops_est, search_candidates_evaluated=1, train_wall_sec=round(wall, 3)),
+                     marginal_breakdown=MarginalBitBreakdown(precision_bits=64, architecture_bits=80, constants_bits=24 * k * k * 8),
+                     device="cpu",
+-                    verify_subprocess=(seed == 0 and qmax in (3, 7, 15, 127)),
++                    verify_subprocess=(seed == 5 and qmax in (3, 7, 15, 127)),
+                 )
+                 assert rep.passed, f"S4 GMDL02 failed k={k} q={qmax} s={seed}: {rep.errors}"
+                 q_coded_bits[qmax].append(rep.marginal_genome_coded_bits)
+                 q_tot_bits[qmax].append(rep.total_executable_bits)
+-                if seed == 0 and qmax in (3, 7, 15, 127):
++                if seed == 5 and qmax in (3, 7, 15, 127):
+                     gmdl_frontier[f"s4_k{k}_qmax{qmax}_seed0"] = {
+                         "unseen_acc": round(q_ev["test_unseen_acc"], 5),
+                         "genome_bytes_hex": gb.hex(),
+@@ -244,7 +244,7 @@ def run_part3a_s4_pareto(dev: torch.device, seeds: tuple[int, ...] = (0, 1, 2, 3
+ # 3B. 5-SEED NON-SOLVABLE S_5 PHASE TRANSITIONS (DIM k=3 vs 4 vs 5 & SAMPLE FRAC)
+ # =============================================================================
+ 
+-def run_part3b_s5_nonsolvable(dev: torch.device, seeds: tuple[int, ...] = (0, 1, 2, 3, 4)) -> dict[str, Any]:
++def run_part3b_s5_nonsolvable(dev: torch.device, seeds: tuple[int, ...] = (5, 6, 7, 8, 9)) -> dict[str, Any]:
+     print("\n=== [Part 3B] 5-Seed Non-Solvable S_5 (|S_5|=120, 14,400 pairs) Phase Transitions ===", flush=True)
+     perms = list(itertools.permutations(range(5)))
+     p2i = {p: i for i, p in enumerate(perms)}
+@@ -353,7 +353,7 @@ def run_part3b_s5_nonsolvable(dev: torch.device, seeds: tuple[int, ...] = (0, 1,
+                 raw_te_list.append(te_a)
+ 
+                 # Coset breakdown for k=3 at frac=0.50 seed=0 (explaining A_5 x C_2 obstruction!)
+-                if cname == "k3_ortho" and frac == 0.50 and seed == 0:
++                if cname == "k3_ortho" and frac == 0.50 and seed == 5:
+                     te_p_np = pairs_cpu[idx[n_tr:]].numpy()
+                     te_y_np = ys_cpu[idx[n_tr:]].numpy()
+                     te_pr_np = te_pred.cpu().numpy()
+@@ -368,7 +368,7 @@ def run_part3b_s5_nonsolvable(dev: torch.device, seeds: tuple[int, ...] = (0, 1,
+                     k3_coset_diag["mean_det_odd_coset"] = round(float(np.mean(dets[parity_arr == 1])), 4)
+ 
+                 # GMDL02 clean-room subprocess accounting for trained S_5 k=4 (frac=0.50 & 0.15, seed=0)
+-                if cname == "k4_ortho" and frac in (0.50, 0.15) and seed == 0:
++                if cname == "k4_ortho" and frac in (0.50, 0.15) and seed == 5:
+                     E_np = mod.E.detach().cpu().numpy()
+                     tau_v = float(F.softplus(mod.temp).detach().cpu().item())
+                     te_pairs_cpu = pairs_cpu[idx[n_tr:]]
+@@ -522,7 +522,7 @@ def pack_dyck1_mode0_genome(mod: TrainableDyckOperad, sd: int = 200) -> bytes:
+     return bytes(buf)
+ 
+ 
+-def run_part3c_dyck1_stasheff(dev: torch.device, seeds: tuple[int, ...] = (0, 1, 2, 3, 4)) -> dict[str, Any]:
++def run_part3c_dyck1_stasheff(dev: torch.device, seeds: tuple[int, ...] = (5, 6, 7, 8, 9)) -> dict[str, Any]:
+     print("\n=== [Part 3C] 5-Seed Dyck-1 Bicyclic Monoid: Unconfounded Stasheff Regularization Ablation ===", flush=True)
+     bench = DyckLanguageBenchmark(k_types=1, train_len=16, eval_lengths=(16, 32, 64, 128), max_depth=8, device=dev)
+     eval_sets = {L: bench.sample_batch(512, seq_len=L, seed=5000 + L) for L in (16, 32, 64, 128)}

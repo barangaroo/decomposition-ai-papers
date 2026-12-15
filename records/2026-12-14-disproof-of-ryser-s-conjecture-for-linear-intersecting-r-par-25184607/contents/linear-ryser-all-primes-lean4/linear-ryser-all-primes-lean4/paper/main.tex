@@ -1,0 +1,451 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[hyphens]{url}
+\usepackage{hyperref}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!45!black,
+  citecolor=blue!45!black,
+  urlcolor=blue!45!black,
+  pdftitle={Disproof of Ryser's Conjecture for Linear Intersecting r-Partite Hypergraphs in Every Prime Characteristic and Dual P3-Free Cluster-Colored Complete Graphs with Clique-Cover Number r (Lean 4 Verified)},
+  pdfauthor={Aditya Reddy Pullagurla}
+}
+\urlstyle{same}
+\setlength{\emergencystretch}{2em}
+\setlist{itemsep=3pt,topsep=5pt}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{claim}[theorem]{Computational result}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\code}[1]{{\normalfont\small\ttfamily #1}}
+
+\title{Disproof of Ryser's Conjecture for Linear Intersecting $r$-Partite Hypergraphs in Every Prime Characteristic and Dual $P_3$-Free Cluster-Colored Complete Graphs with Clique-Cover Number $r$ (Lean 4 Verified)}
+\author{Aditya Reddy Pullagurla\\{\small decomposition.ai}}
+\date{December 14, 2026\\[4pt]{\small \href{https://doi.org/10.5281/zenodo.25184607}{doi:10.5281/zenodo.25184607} \textperiodcentered{} Preprint, not peer reviewed}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Ryser's covering conjecture asserts that every $r$-partite $r$-uniform hypergraph $H$ satisfies $\tau(H) \le (r-1)\nu(H)$. In the linear intersecting regime---where any two distinct edges meet in a unique vertex ($|e \cap f| = 1$, so $\nu(H) = 1$)---Franceti\'c, Herke, McKay, and Wanless (2017) proved $\tau(H) \le r-1$ for $r \le 9$. Building on the finite-field projective framework of OpenAI (September 23, 2026), which produced intersecting counterexamples for primes $s \ge s_0$ with $s \equiv 2 \pmod 3$ via $(x,y) \mapsto (x^3,y)$ without stating linearity or covering $s < s_0$ or $s \not\equiv 2 \pmod 3$, we prove in Lean~4 (zero \code{sorry}, standard axioms \code{propext}, \code{Classical.choice}, \code{Quot.sound} only, rechecked with \code{leanchecker}) that the placed configuration with coordinate change $(x,y) \mapsto (x^e,y)$ is strictly linear intersecting ($|e \cap f| = 1$), yielding $\nu(H) = 1$ and $\tau(H) = r$. In particular, because \code{powerMap 3} and OpenAI's \code{cubeMap} have the same defining body, our four-case linearity lemma \code{placedPowerHypergraph\_linear} at $e = 3$ applies to OpenAI's own \code{placedConfiguration} hypergraph under the same separation hypotheses and $\gcd(3, |k| - 1) = 1$ (by definitional unfolding; not stated as a separate Lean declaration), establishing strict linearity as an unstated property of OpenAI's September 23, 2026 construction. Instantiating OpenAI's general-degree deletion-rigidity theorem at arbitrary $e \ge 2$ over odd prime powers $\F_{p^a}$ gives a uniform threshold $Q_0(e)$ whenever $\gcd(e, p^a - 1) = 1$ and $p^a \ge Q_0(e)$ (including $a = 1$ at $e = 3$ for $p \equiv 2 \pmod 3$ and $e = 5$ for $p \not\equiv 1 \pmod 5$). Taking the Frobenius exponent $e = p$ removes the base-prime threshold and congruence condition on $p$ at the cost of an existential, non-explicit (very large) odd base-field exponent $a = a(p) = 2 Q_0(p) + 1$: for every prime $p \ge 2$ (including $p = 2$, $p = 3$, and all $p \equiv 1 \pmod 3$), there exist odd $a \ge 1$ and $M \ge 3$ such that every odd $m \ge M$ yields a finite linear intersecting $(p^{am}+1)$-partite hypergraph with $\tau(H) = p^{am}+1$. Conversely, for the specific cubic placed configuration \code{placedConfiguration} ($e = 3$), we prove that when $p \equiv 1 \pmod 3$, $3 \mid (p^a - 1)$ so $x \mapsto x^3$ fails injectivity on $\F_{p^a}$ via a nontrivial cube root of unity $\omega \neq 1$, and whenever the group index set $G$ is nonempty and $(1,0), (\omega,0) \in Y$, the distinct edges $e_{i,(1,0)}$ and $e_{i,(\omega,0)}$ share at least $|\F_{p^a}| > 1$ vertices, violating linearity (this applies to that specific placement and does not rule out other cubic constructions). Finally, we formalize the direct two-way reformulation of the standard Ryser--Gy\'arf\'as correspondence for linear intersecting hypergraphs, obtaining at ranks $r = p^{a(p) m} + 1$ (for every prime $p \ge 2$ and every odd $m \ge M$) finite complete graphs with $P_3$-free cluster $r$-edge-colorings whose monochromatic clique-cover number and component-cover number equal $r$. Concrete finite-field algebraic invariants, three-orientation $P_3$-freeness, two-way duality, boundary cases, and 10 live mutations are independently checked in exact integer arithmetic by stdlib-only Python scripts. Preprint, not peer reviewed.
+\end{abstract}
+
+\section{Introduction and prior work}
+\label{sec:intro}
+
+Let $H$ be a finite hypergraph on a vertex set $V$. Its \emph{matching number} $\nu(H)$ is the maximum size of a pairwise disjoint family of edges, and its \emph{covering number} (or transversal number) $\tau(H)$ is the minimum size of a subset $C \subseteq V$ meeting every edge of $H$. A hypergraph is \emph{$r$-partite $r$-uniform} if $V$ can be partitioned into $r$ parts $V_1, \dots, V_r$ such that every edge meets each part $V_i$ in a unique vertex. Ryser's covering conjecture, whose earliest written equivalent formulation appears in Henderson's thesis~\cite{Henderson1971} (see Best and Wanless~\cite{BestWanless2018} for the attribution history), asserts that every $r$-partite $r$-uniform hypergraph satisfies
+\begin{equation}\label{eq:ryser}
+  \tau(H) \le (r-1)\nu(H).
+\end{equation}
+For $r = 2$, \eqref{eq:ryser} is K\H{o}nig's theorem; for $r = 3$, it was proved by Aharoni~\cite{Aharoni2001}. When $H$ is nonempty and \emph{intersecting} ($e \cap f \neq \emptyset$ for all distinct $e,f \in H$), we have $\nu(H) = 1$, and \eqref{eq:ryser} reduces to $\tau(H) \le r - 1$. Equality is attained whenever a projective plane of order $r - 1$ exists (by deleting one point and its incident lines, partitioning the remaining points by the deleted lines, and taking the remaining lines as hyperedges), and Aharoni, Bar\'at, and Wanless~\cite{AharoniBaratWanless2016} studied extremal families attaining equality.
+
+A hypergraph is \emph{linear} if any two distinct edges meet in at most one vertex ($|e \cap f| \le 1$), and \emph{linear intersecting} if $|e \cap f| = 1$ for all distinct $e, f \in H$. Because linear intersecting $r$-partite hypergraphs closely resemble truncated projective planes, the linear intersecting subcase of~\eqref{eq:ryser} received dedicated study: Franceti\'c, Herke, McKay, and Wanless~\cite{FranceticHerkeMcKayWanless2017} established $\tau(H) \le r-1$ for all linear intersecting $r$-partite hypergraphs with $r \le 9$, disproved a stronger conjecture of Aharoni at $r = 13$, and reported computational results on small tight configurations; V\'azquez~\'Avila~\cite{VazquezAvila2021} studied extremal intersecting linear $r$-partite systems achieving $\tau(H) = r - 1$, proving lower bounds on their minimum number of edges and sufficient conditions for $\tau(H) \le r - 1$.
+
+In September 2026, OpenAI released two preprints with accompanying Lean~4 formalizations disproving the intersecting case of~\eqref{eq:ryser}:
+\begin{itemize}
+  \item \emph{A counterexample to Ryser's covering conjecture} (September 23, 2026)~\cite{OpenAI2026Extension}: proves (Theorem~1.1, lines 115--125 of \code{build/paper.tex}, commit \code{0a7d702ba75d}) that there exists an existential threshold $s_0$ such that for every prime $s \ge s_0$ with $s \equiv 2 \pmod 3$ and every sufficiently large odd integer $n \ge n_0(s)$, there is a finite intersecting $(s^n+1)$-partite $(s^n+1)$-uniform hypergraph with $\tau(H) = s^n + 1$. Its construction uses the cubic coordinate change $(x,y) \mapsto (x^3,y)$ on $\F_s^2$, sum--product incidence bounds in the style of Bourgain, Katz, and Tao~\cite{BKT2004}, random deletion rigidity, and independent-transversal placement. That preprint neither states nor proves linearity ($|e \cap f| = 1$): in the proof of its monochromatic tree-cover corollary (Corollary~1.2, \code{build/paper.tex}, lines 184--185), it explicitly hedges: \emph{``Only one color is chosen even when the two hyperedges meet in several parts.''} Furthermore, its hypothesis requires $s \ge s_0$ and $s \equiv 2 \pmod 3$, excluding $p = 2$, $p = 3$, every prime $p \equiv 1 \pmod 3$, and every prime $p \equiv 2 \pmod 3$ below $s_0$.
+  \item \emph{Balanced counterexamples to Ryser's conjecture at prime orders} (September 27, 2026)~\cite{OpenAI2026Balanced}: produces intersecting $(q+1)$-partite counterexamples for every sufficiently large prime $q$ with exactly $q+1$ nonisolated vertices per part (Theorem~1.1, lines 121--129 of \code{build/paper.tex}, commit \code{0a7d702ba75d}). Its construction merges two parallel lines per direction into a single vertex block (\code{build/paper.tex}, lines 185--186), which breaks linearity: two retained points lying on distinct constituent lines of a merged pair whose joining line is not split share both the merged block and their joining line ($|e \cap f| \ge 2$).
+\end{itemize}
+
+\paragraph{Relation to prior work and dated search.}
+Our construction builds directly on the finite-field projective framework of OpenAI (September 23, 2026)~\cite{OpenAI2026Extension} and imports its unmodified Apache-2.0 Lean~4 library \code{OAI.Combinatorics.Ryser} for incidence bounds, deletion-rigidity estimates, independent-transversal selection, and ambient placement. Specifically, OpenAI's general deletion-rigidity theorem \code{LineCover.uniform\_linecover\_probability} already accepts an arbitrary degree parameter $D$ and any finite field $k$ satisfying \code{SmallProperSubfields k}, though OpenAI's library specialized it only to $D = 3$ and prime fields $\F_p$. What is proved and formalized here is:
+\begin{enumerate}
+  \item \textbf{Strict linearity ($|e \cap f| = 1$)} of the placed power-map hypergraph across all four edge-pair types (\code{placedPowerHypergraph\_linear}), refuting Ryser's conjecture in the linear intersecting setting of Franceti\'c, Herke, McKay, and Wanless~\cite{FranceticHerkeMcKayWanless2017}. Because \code{powerMap 3} and OpenAI's \code{cubeMap} have the same defining body, this four-case linearity lemma at $e = 3$ applies to OpenAI's own \code{placedConfiguration} hypergraph under the same \code{havoid}/\code{hseparate} hypotheses and $\gcd(3, |k| - 1) = 1$ (by definitional unfolding; not stated as a separate Lean declaration), while Theorem~\ref{thm:specializations}(2) itself is stated existentially.
+  \item \textbf{Instantiation of OpenAI's general-$D$ rigidity theorem with power-map and Frobenius coordinate changes $(x,y) \mapsto (x^e,y)$ ($e \ge 2$)}, which:
+  \begin{itemize}
+    \item for any fixed $e \ge 2$, yields a uniform threshold $Q_0(e)$ over all odd prime powers $p^a \ge Q_0(e)$ with $\gcd(e, p^a - 1) = 1$, including $a = 1$ ($r = p^m + 1$) for $e = 3$ ($p \equiv 2 \pmod 3$, giving an existential linear counterpart to Theorem~1.1 of~\cite{OpenAI2026Extension}; see item~(1) for \code{placedPowerHypergraph\_linear}) and $e = 5$ ($p \not\equiv 1 \pmod 5$, capturing primes $p \equiv 4, 7, 13 \pmod{15}$ with $p \equiv 1 \pmod 3$);
+    \item for $e = p$ (the Frobenius map on $\F_{p^a}$), removes both the base-prime threshold $s_0$ and the congruence condition $p \equiv 2 \pmod 3$ at the cost of an existential, non-explicit (very large) odd exponent $a = a(p) = 2 Q_0(p) + 1$, yielding linear intersecting counterexamples along the progression $r = p^{am} + 1$ for \emph{every prime} $p \ge 2$ (including $p = 2$, $p = 3$, and all $p \equiv 1 \pmod 3$).
+  \end{itemize}
+  \item \textbf{Exact cubic obstruction for \code{placedConfiguration} when $p \equiv 1 \pmod 3$}: a formal proof that for $p \equiv 1 \pmod 3$, $3 \mid (p^a - 1)$ and $x \mapsto x^3$ fails injectivity on $\F_{p^a}$ (so OpenAI's cubic construction is not even defined in this regime), and that in the specific placement \code{placedConfiguration}, whenever $G$ is nonempty ($i \in G$), $\omega \neq 1$, $\omega^3 = 1$, and $(1,0), (\omega,0) \in Y$, the distinct edges $e_{i,(1,0)}$ and $e_{i,(\omega,0)}$ share at least $|\F_{p^a}| > 1$ vertices, violating \code{Linear}. This rules out only that specific placement and does not rule out other cubic constructions or retained sets avoiding such pairs.
+  \item \textbf{Formalized two-way $P_3$-free cluster-coloring reformulation}: a direct specialization of the standard intersecting-Ryser / Gy\'arf\'as correspondence to the linear intersecting case, formalized in both directions in Lean~4: for every $r \ge 1$, a linear intersecting $r$-partite counterexample exists if and only if a nonempty finite complete graph admits a $P_3$-free cluster $r$-edge-coloring (every monochromatic connected component is a clique) whose monochromatic clique-cover number and component-cover number equal $r$.
+\end{enumerate}
+
+We searched arXiv, Zenodo (DataCite and Zenodo REST API), OpenAlex (work metadata lookup; search endpoints returned HTTP~429), and the web on December 14, 2026 for proofs or Lean~4 formalizations of linear intersecting counterexamples to Ryser's conjecture, characteristic-free extensions of~\cite{OpenAI2026Extension}, or $P_3$-free cluster-colored clique-cover examples with cover number $r$. Recent 2026 Zenodo preprints found treat distinct questions: edge lower bounds at $r = 6$~\cite{Zhang2026}, Lean~4 positive resolution at $r = 6$~\cite{Uyar2026}, linear $(r,\nu) = (5,2)$~\cite{Ma2026}, small-edge linear $r = 8$ hypergraphs~\cite{Correia2026}, and necessary order bounds ($q \ge 53$) for the September~27 balanced construction~\cite{Towell2026}. We found no earlier proof of the theorems below (arXiv, Zenodo, web; searched December 14, 2026); this is not a claim of priority.
+
+\section{Definitions and main results}
+\label{sec:results}
+
+We follow the exact formal definitions in \code{LinearRyser/Definitions.lean}, which builds directly on the base hypergraph definitions of \code{OAI.\allowbreak Combinatorics.\allowbreak Ryser.\allowbreak Hypergraph.\allowbreak Definitions}.
+
+\begin{definition}\label{def:linear}
+Let $V$ be a finite type with decidable equality and $H$ a finite family of finite subsets of $V$.
+\begin{enumerate}
+  \item $H$ is \emph{linear} (\code{Linear H}) if $|e \cap f| \le 1$ for all $e, f \in H$ with $e \neq f$, and \emph{linear intersecting} (\code{LinearIntersecting H}) if $|e \cap f| = 1$ for all $e, f \in H$ with $e \neq f$.
+  \item \code{LinearExplicitFailureAt r} holds if there exist a finite type $V$ and a nonempty $r$-partite $r$-uniform linear intersecting hypergraph $H$ on $V$ ($r > 0$) admitting a cover, with $\nu(H) = 1$, $\tau(H) = r$, and $(r-1)\nu(H) < \tau(H)$.
+\end{enumerate}
+\end{definition}
+
+\begin{definition}\label{def:cluster}
+Let $W$ be a finite type, $r \in \N$, and $c : W \to W \to \mathrm{Fin}\, r$.
+\begin{enumerate}
+  \item $c$ is a \emph{cluster $r$-edge-coloring} (\code{IsClusterColoring r c}) if $c(x,y) = c(y,x)$ for all $x \neq y$, and $c(x,y) = c(y,z) \implies c(x,z) = c(x,y)$ for all pairwise distinct $x, y, z \in W$.
+  \item $c$ has \emph{no induced $P_3$} (\code{NoInducedP3 r c}) if for all pairwise distinct $x, y, z \in W$, all three implications hold: $c(x,y)=c(y,z) \Rightarrow c(x,z)=c(x,y)$, $c(x,y)=c(x,z) \Rightarrow c(y,z)=c(x,y)$, and $c(x,z)=c(y,z) \Rightarrow c(x,y)=c(x,z)$.
+  \item A subset $K \subseteq W$ is a \emph{monochromatic clique of color $i$} (\code{IsMonoClique c i K}) if $c(x,y) = i$ for all distinct $x, y \in K$; it lies in a single \emph{monochromatic connected component of color $i$} (\code{InSameMonoComponent c i K}) if every $x, y \in K$ are linked by a path of color-$i$ edges.
+  \item \code{ClusterCliqueCoverFailureAt r} holds if there exist a nonempty finite type $W$ and a cluster $r$-edge-coloring $c : W \to W \to \mathrm{Fin}\, r$ such that $W$ can be covered by at most $r$ monochromatic cliques, yet any cover of $W$ by subsets each contained in a monochromatic connected component has size at least $r$.
+\end{enumerate}
+\end{definition}
+
+We now state the six main theorems proved in Lean~4, together with our independent computational verification result.
+
+\begin{theorem}[Master uniform-exponent linear disproof]\label{thm:master-power}
+For every integer $e \ge 2$, there exists a constant $Q_0(e) \in \N$ with the following property. For every prime $p$ and every odd integer $a \ge 1$ satisfying $\gcd(e, p^a - 1) = 1$ and $p^a \ge Q_0(e)$, there exists an integer $M \ge 3$ such that for every odd integer $m \ge M$, the predicate \code{LinearExplicitFailureAt} holds at rank $r = (p^a)^m + 1$: there exists a finite linear intersecting $r$-partite $r$-uniform hypergraph $H$ with $|e_1 \cap e_2| = 1$ for all $e_1 \neq e_2$, $\nu(H) = 1$, and $\tau(H) = r$.
+\end{theorem}
+
+\begin{theorem}[All-primes Frobenius disproof]\label{thm:all-primes}
+For \emph{every} prime $p \ge 2$ (with no base-prime threshold and no congruence restriction on $p$), there exist an existential, non-explicit (and in the proof, very large: $a = 2 Q_0(p) + 1$) odd integer $a = a(p) \ge 1$ and an integer $M \ge 3$ such that for every odd integer $m \ge M$, \code{LinearExplicitFailureAt} holds at rank $r = p^{am} + 1$. In particular, every prime $p$ yields infinitely many odd integers $n$ (of the form $n = a(p) m$) such that rank $r = p^n + 1$ admits a finite linear intersecting $r$-partite $r$-uniform hypergraph with $\nu(H) = 1$ and $\tau(H) = r$.
+\end{theorem}
+
+\begin{theorem}[Uniform-threshold specializations for $e = 3$ and $e = 5$]\label{thm:specializations}
+\mbox{}
+\begin{enumerate}
+  \item There exists a single threshold $Q_0$ such that for every prime $p \not\equiv 1 \pmod 3$ ($p = 2$, $p = 3$, or $p \equiv 2 \pmod 3$) and every odd $a \ge 1$ with $p^a \ge Q_0$, every sufficiently large odd $m$ satisfies \code{LinearExplicitFailureAt} at $r = (p^a)^m + 1$.
+  \item Setting $e = 3$ and $a = 1$ gives an existential linear counterpart to Theorem~1.1 of~\cite{OpenAI2026Extension} (September~23, 2026, commit \code{0a7d702ba75d}): for every sufficiently large prime $p \equiv 2 \pmod 3$ and every sufficiently large odd $m$, \code{LinearExplicitFailureAt} holds at $r = p^m + 1$.
+  \item Setting $e = 5$ and $a = 1$, for every sufficiently large prime $p \not\equiv 1 \pmod 5$ (including all sufficiently large primes $p \equiv 4, 7, 13 \pmod{15}$, which satisfy $p \equiv 1 \pmod 3$) and every sufficiently large odd $m$, \code{LinearExplicitFailureAt} holds at $r = p^m + 1$.
+  \item Explicitly, $p = 2$, $p = 3$, and $p = 7$ each admit an existential odd $a$ and $M \ge 3$ such that \code{LinearExplicitFailureAt} holds at $r = p^{am} + 1$ for all odd $m \ge M$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Exact cubic-map obstruction for \code{placedConfiguration} when $p \equiv 1 \pmod 3$]\label{thm:cubic-obstruction}
+If $p \equiv 1 \pmod 3$, then $3 \mid (p^a - 1)$ for every $a \in \N$. Over any finite field $k$ with $3 \mid (|k| - 1)$, there exists a nontrivial cube root of unity $\omega \in k \setminus \{1\}$ with $\omega^3 = 1$, so $x \mapsto x^3$ is not injective on $k$ (in particular, OpenAI's cubic construction is not defined for $p \equiv 1 \pmod 3$). In the specific cubic placed configuration \code{placedConfiguration}, for any group $i \in G$ and any $\omega \in k$ with $\omega^3 = 1$, the two exceptional edges $e_{i,(1,0)}$ and $e_{i,(\omega,0)}$ share at least $|k|$ distinct vertices (the horizontal axis vertex plus all $|k| - 1$ special vertices of group $i$). Consequently, under the formal hypotheses that $G$ is nonempty ($i \in G$), $\omega \neq 1$, $\omega^3 = 1$, and $(1,0), (\omega,0) \in Y$, those two edges are distinct yet satisfy $|e_{i,(1,0)} \cap e_{i,(\omega,0)}| \ge |k| > 1$, so this cubic placed hypergraph fails \code{Linear}. (This theorem applies only to the placement \code{placedConfiguration} with $(1,0), (\omega,0) \in Y$ and does not rule out other cubic constructions.)
+\end{theorem}
+
+\begin{theorem}[Formalized two-way cluster-coloring reformulation]\label{thm:duality}
+\mbox{}
+\begin{enumerate}
+  \item A symmetric $r$-edge-coloring $c$ satisfies \code{IsClusterColoring r c} if and only if it satisfies \code{NoInducedP3 r c}. In any cluster coloring, \code{IsMonoClique c i K} holds if and only if \code{InSameMonoComponent c i K} holds.
+  \item Specializing the standard Ryser--Gy\'arf\'as correspondence to linear intersecting hypergraphs, for every integer $r > 0$,
+  \[
+    \mbox{\code{LinearExplicitFailureAt}}\ r \iff \mbox{\code{ClusterCliqueCoverFailureAt}}\ r.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Dual $P_3$-free cluster-colored complete graphs at $r = p^{a(p) m} + 1$]\label{thm:cluster-all-primes}
+For every prime $p \ge 2$, there exist an existential odd integer $a = a(p) \ge 1$ and $M \ge 3$ such that for every odd $m \ge M$ and $r = p^{am} + 1$, there exists a nonempty finite complete graph with a $P_3$-free cluster $r$-edge-coloring whose vertices can be covered by at most $r$ monochromatic cliques (\code{IsMonoClique}), yet cannot be covered by any $r - 1$ subsets each contained in a monochromatic connected component (\code{InSameMonoComponent}), so both its monochromatic clique-cover number and its monochromatic component-cover number equal $r$. Building on OpenAI's refutation of Gy\'arf\'as's monochromatic tree-cover conjecture and its bounded-diameter strengthenings (Corollary~1.2 of~\cite{OpenAI2026Extension}, September~23, 2026, commit \code{0a7d702ba75d}), it follows directly on paper (not formalized separately) that those $(r - 1)$-cover bounds continue to fail at every rank $r = p^{a(p) m} + 1$ ($p \ge 2$ prime, $m \ge M$ odd) even under the additional restriction that every monochromatic component is a clique (diameter~$1$, $P_3$-free).
+\end{theorem}
+
+\noindent Table~\ref{tab:lean-map} lists the exact Lean~4 declaration names in \code{LinearRyser} proving Theorems~\ref{thm:master-power}--\ref{thm:cluster-all-primes}.
+
+Recall that Erd\H{o}s, Gy\'arf\'as, and Pyber~\cite{ErdosGyarfasPyber1991} (as cited in~\cite{OpenAI2026Extension}) recorded the equivalence of the intersecting case of Ryser's conjecture with Gy\'arf\'as's conjecture on covering complete graphs by monochromatic trees, and Mili\'cevi\'c~\cite{Milicevic2017} and DeBiasio, Kamel, McCourt, and Sheats~\cite{DeBiasioKamelMcCourtSheats2021} (as cited in~\cite{OpenAI2026Extension}) studied bounded-diameter strengthenings. Theorem~\ref{thm:duality} formalizes the direct linear-regime specialization of this correspondence, and Theorem~\ref{thm:cluster-all-primes} shows that the $(r-1)$-cover bound fails at every rank $r = p^{a(p) m} + 1$ ($p \ge 2$ prime, $m \ge M$ odd) even when every monochromatic component is a complete graph.
+
+\begin{claim}[Exact finite-field and mutation audit]\label{comp:python}
+Implemented in \code{verify/verify.py} and \code{verify/stress.py} using exact integer finite-field arithmetic (Python standard library only, zero floating-point operations in any mathematical check):
+\begin{enumerate}
+  \item Exhaustive verification of bijectivity and the curve-line bound $|F_{d,z}^{(e)} \cap \ell| \le e < |k|$ across all $(|k|-1)|k|$ shapes and $(|k|+1)|k|$ lines in $\F_5$ ($e=3$, max intersection $3$), $\F_8$ ($e=2$, max $2$; $e=3$, max $3$), $\F_{27}$ ($e=3$, max $3$), and $\F_7$ ($e=5$, max $3 \le 5$).
+  \item Exhaustive verification of field-embedding homomorphisms, $r$-partiteness, $r$-uniformity, strict linearity ($|e \cap f| = 1$ across all 15,739 edge pairs), complete three-orientation $P_3$-freeness (both by connected-component clique checks and by exhaustive triple enumeration over 414,589 triples total), and exact two-way duality round-trip $H \to c_H \to H'$ across six explicit multi-group instances spanning characteristics $p = 5$ (full $Y = \F_5^2$, $r = 126$), $p = 2$ ($e=2$ Frobenius and $e=3$ cubic, $r = 513$), $p = 3$ ($e=3$ Frobenius, $r = 730$), and $p = 7 \equiv 1 \pmod 3$ ($e=5$ quintic at $r = 344$ and $e=7$ Frobenius at $r = 2402$).
+  \item Exact brute-force verification of $\tau(H) = \mathrm{cc}(K_H, c_H) = q$ on truncated projective planes $\mathrm{PG}(2,q)\setminus\{\mathrm{pt}\}$ for $q = 2, 3$; independent discrete-logarithm field recomputation on $\F_8$ and $\F_{27}$; independent boolean adjacency-matrix squaring for $P_3$-freeness; boundary confirmations for $p = 7, e = 3$ ($|e \cap f| = 7$), $\F_3$ ($e = 3$), $\F_4$ ($e = 3$ vs $e = 2$), and $e = 1$; and 10/10 live mutations rejected (including all three orientations of induced $P_3$) plus refusal of \code{python3 -O}.
+\end{enumerate}
+\end{claim}
+
+\section{Proofs}
+\label{sec:proofs}
+
+Every proof below corresponds directly to the Lean~4 modules in \code{lean/LinearRyser/}.
+
+\subsection{Generalized power-map gadget (\code{PowerGadget.lean})}
+
+Let $k$ be a finite field of order $s = |k|$, and let $e \ge 2$ satisfy $\gcd(e, s - 1) = 1$ and $e < s$. Define
+\[
+  f_e : k^2 \to k^2, \qquad f_e(x,y) = (x^e, y).
+\]
+Because $k^\times$ is a finite group of order $s - 1$ coprime to $e$, $x \mapsto x^e$ permutes $k^\times$ and maps $0 \mapsto 0$ (as $e \ge 1$), so $f_e$ is a bijection on $k^2$ that preserves the horizontal parallel class identically and permutes the vertical parallel class bijectively.
+
+For any nonzero slope $d \in k^\times$ and intercept $z \in k$, the image of the affine line $y = dx + z$ under $f_e$ is the curve
+\[
+  F_{d,z}^{(e)} = \{(x^e, dx + z) : x \in k\}, \qquad |F_{d,z}^{(e)}| = s.
+\]
+Its intersection with a vertical line $X = b$ is governed by the roots of $X^e - b \in k[X]$, whose $X^e$-coefficient is $1 \neq 0$. Its intersection with a non-vertical line $Y = mX + b$ is governed by the roots of
+\[
+  P_{d,z,m,b}(X) = d X + z - m X^e - b \in k[X].
+\]
+Because $e \ge 2$, the monomials $X^1$ and $X^e$ have distinct degrees, so the coefficient of $X^1$ in $P_{d,z,m,b}$ is $d \neq 0$. Thus $P_{d,z,m,b}$ is a nonzero polynomial of degree at most $e$, hence has at most $e$ roots in $k$. Consequently $|F_{d,z}^{(e)} \cap \ell| \le e$ for every affine line $\ell \subset k^2$. Since $e < s = |F_{d,z}^{(e)}|$, no curve $F_{d,z}^{(e)}$ coincides with an affine line.
+
+In the random gadget experiment selecting one omitted line $\ell_d$ uniformly for each $d \in k^\times$, each point of $k^2$ is deleted by trial $d$ with probability $1/s$ (since $f_e$ is bijective), giving uniform survival probability $(1 - 1/s)^{s-1} \ge 1/4$ and exact-line probability $0$. The family $\mathcal{S}_e = \{F_{d,z}^{(e)} : d \in k^\times, z \in k\}$ satisfies $|\mathcal{S}_e| \le s^2 \le e s^e$, $|S| = s \le e s$, and $e$-sparsity against every affine line. Because OpenAI's uniform deletion-rigidity theorem \code{LineCover.uniform\_linecover\_probability} from~\cite{OpenAI2026Extension} is already proved for a general degree parameter $D$ and any finite field $k$ with \code{SmallProperSubfields k} (though OpenAI's library only instantiated it at $D = 3$ and prime fields $\F_p$), instantiating that theorem directly with $D = e$, $\delta = 1/4$, $\rho = 1/100$, and failure probability $\eta = 1/4$, together with the original-coordinate line-density bound \code{prob\_originalLineDensity\_ge} (which depends only on $|k| \ge 2048$ and not on $e$), yields a threshold $Q_0(e)$ such that every finite field $k$ with $|k| \ge Q_0(e)$, $\gcd(e, |k|-1) = 1$, and \code{SmallProperSubfields k} (every proper subfield has order at most $|k|^{1/3}$) admits a good power gadget $a$ (\code{exists\_threshold\_goodPowerGadget}).
+
+\subsection{Strict linearity and cover obstruction (\code{PowerConfiguration.lean})}
+
+Given a field embedding $\sigma : k \hookrightarrow F$, invertible linear maps $M_i$ on $F^2$ ($i \in G$), translation shifts $b_i \in F^2$, retained points $Y \subseteq k^2$, and surviving ambient points $X \subseteq F^2$, let \code{placedPowerConfiguration} denote the configuration with base points $y_{i,w} = b_i + M_i(\sigma(w))$, altered direction sets $S_i = M_i(\sigma(k^\times))$, axis directions $A_i = \{M_i(\infty), M_i(0)\}$, and coordinate change $f_e$. Its vertex parts are indexed by $d \in \PP^1(F)$, consisting of ordinary vertices $o_\ell$ (for ambient lines $\ell$ of direction $d$) and group-tagged special vertices $v_{i,d,c}$ (for $d \in S_i$ and subfield intercept $c \in k$). Ordinary edges are $e_x = \{o_{\ell_d(x)} : d \in \PP^1(F)\}$ ($x \in X$), and exceptional edges $e_{i,w}$ ($i \in G, w \in Y$) choose $v_{i,d,\mathrm{proj}_{t_i(d)}(f_e(w))}$ for $d \in S_i$ and $o_{\ell_d(y_{i,w})}$ for $d \notin S_i$. Note that because \code{powerMap 3} and OpenAI's \code{cubeMap} have the same defining body, \code{placedPowerConfiguration 3} has the same fields as OpenAI's \code{placedConfiguration}, so the four-case linearity lemma \code{placedPowerHypergraph\_linear} below applies at $e = 3$ to OpenAI's own hypergraph under the same \code{havoid}/\code{hseparate} hypotheses and $\gcd(3, |k| - 1) = 1$ (by definitional unfolding; not stated as a separate Lean declaration).
+
+Assume the two separation conditions hold:
+\begin{itemize}
+  \item (\code{havoid}) for all $x \in X$, $i \in G$, $w \in Y$, $d \in S_i$, $\mathrm{proj}_d(x) \neq \mathrm{proj}_d(y_{i,w})$;
+  \item (\code{hseparate}) for all $i \neq j$, $w, z \in Y$, $d \in S_i$, $\mathrm{proj}_d(y_{i,w}) \neq \mathrm{proj}_d(y_{j,z})$.
+\end{itemize}
+
+\begin{proof}[Proof of strict linearity ($|e_1 \cap e_2| = 1$)]
+Intersection ($|e_1 \cap e_2| \ge 1$) follows immediately from \code{hypergraph\_intersecting\_of\_geometric\_data} because $f_e$ preserves the two axis parallel classes bijectively. We prove $|e_1 \cap e_2| \le 1$ in all four edge-pair cases:
+\begin{enumerate}
+  \item \emph{Two ordinary edges $e_x, e_y$ ($x \neq y$):} any shared vertex $o_\ell$ satisfies $\mathrm{proj}_d(x) = \mathrm{proj}_d(y)$ for $d = \mathrm{dir}(\ell)$. Two distinct directions determine a unique point in $F^2$, so at most one direction can occur.
+  \item \emph{Ordinary edge $e_x$ vs.\ exceptional edge $e_{j,z}$:} since $S_j \neq \emptyset$, \code{havoid} gives $x \neq y_{j,z}$. Because $e_x$ contains only ordinary vertices, any shared vertex is an ordinary line through both $x$ and $y_{j,z}$, which is uniquely determined by their join.
+  \item \emph{Exceptional edges $e_{i,w}, e_{j,z}$ in distinct groups ($i \neq j$):} special vertices carry the group tag, so $e_{i,w}$ and $e_{j,z}$ share no special vertex. By \code{hseparate} and $S_i \neq \emptyset$, $y_{i,w} \neq y_{j,z}$, so any shared ordinary vertex must have the unique direction of the join of $y_{i,w}$ and $y_{j,z}$; by partiteness, at most one vertex lies in that part.
+  \item \emph{Exceptional edges $e_{i,w}, e_{i,z}$ in the same group ($w \neq z$):} by bijectivity of $f_e$, $f_e(w) \neq f_e(z)$. Consider any shared vertex $v \in e_{i,w} \cap e_{i,z}$.
+  \begin{itemize}
+    \item If $v = o_\ell$ is ordinary, then $\ell$ is incident to both $y_{i,w}$ and $y_{i,z}$ with $d = \mathrm{dir}(\ell) \notin S_i$. Since every join of two distinct points of $b_i + M_i(\sigma(k^2))$ has direction in $S_i \cup A_i$, we must have $d \in A_i$, so $d = M_i(a)$ for an axis direction $a \in \{\infty, 0\}$. Because $f_e$ preserves horizontal and vertical parallel classes bijectively, $\mathrm{proj}_a(f_e(w)) = \mathrm{proj}_a(f_e(z))$.
+    \item If $v = v_{g,d,c}$ is special, then $g = i$ and $d = M_i(a)$ for the nonzero subfield slope $a = t_i(d)$, and by definition $\mathrm{proj}_a(f_e(w)) = c = \mathrm{proj}_a(f_e(z))$.
+  \end{itemize}
+  In both cases, $v$ determines a subfield direction $a \in \PP^1(k)$ with $\mathrm{part}(v) = M_i(a)$ and $\mathrm{proj}_a(f_e(w)) = \mathrm{proj}_a(f_e(z))$. Because $f_e(w) \neq f_e(z)$, this subfield direction $a$ is unique, so $\mathrm{part}(v)$ is unique. By partiteness of $e_{i,w}$, at most one vertex of $e_{i,w} \cap e_{i,z}$ can exist.
+\end{enumerate}
+Combining $|e_1 \cap e_2| \ge 1$ and $|e_1 \cap e_2| \le 1$ yields $|e_1 \cap e_2| = 1$.
+\end{proof}
+
+For the covering-number lower bound $\tau(H) = |F| + 1$, observe that the ambient-pool existence theorem \code{exists\_\allowbreak goodAmbientPool\_\allowbreak uniform} and the outside-center cover exclusion \code{not\_\allowbreak isCover\_\allowbreak of\_\allowbreak finite\_\allowbreak outside\_\allowbreak placedSubplanes} of~\cite{OpenAI2026Extension} depend only on the original-coordinate density \code{OriginalLineDensity a} and not on the coordinate transform. In the remaining three pencil-center cases (infinite center of multiplicity $1$ or $2$, and finite center inside an embedded subplane $P_i$), every cover-resource translation relies solely on bijectivity of $f_e$, preservation of the two axis parallel classes, and \code{GadgetCoverProperty} of $f_e(Y)$. Thus no cover of size at most $|F|$ exists (\code{not\_\allowbreak isCover\_\allowbreak actual\_\allowbreak power\_\allowbreak group\_\allowbreak configuration}). Since $H$ is nonempty and linear intersecting, $\nu(H) = 1$, and every edge is a cover of size $|F| + 1$, giving $\tau(H) = |F| + 1$ (\code{linearExplicitFailureAt\_\allowbreak of\_\allowbreak goodAmbientPool\_\allowbreak power}).
+
+\subsection{Proof of Theorems~\ref{thm:master-power}--\ref{thm:specializations} (\code{MainTheorems.lean})}
+
+\begin{proof}[Proof of Theorem~\ref{thm:master-power}]
+Fix $e \ge 2$ and let $Q_0 = \max(Q_0(e), 3)$ where $Q_0(e)$ comes from \code{exists\_\allowbreak threshold\_\allowbreak goodPowerGadget}. For any prime $p$ and odd $a \ge 1$ with $\gcd(e, p^a - 1) = 1$ and $p^a \ge Q_0$, let $k = \F_{p^a}$. Since $a$ is odd, every proper subfield $S \subsetneq k$ has $[k : S] \ge 3$ and hence $|S|^3 \le |k|$, so \code{SmallProperSubfields k} holds. Thus $k$ admits a good power gadget $g$ with $|k| \ge 3$, supplying distinct nonzero $u, v \in k^\times$. Applying \code{exists\_\allowbreak goodAmbientPool\_\allowbreak uniform} yields $(K, Q)$. For any odd $m \ge \max(3, Q)$, the extension $F = \F_{p^{am}}$ again has odd degree $am$, satisfies \code{SmallProperSubfields F} and $|F| = p^{am} \ge m \ge Q$, and embeds $k \hookrightarrow F$ because $a \mid am$. Instantiating \code{linearExplicitFailureAt\_\allowbreak of\_\allowbreak goodAmbientPool\_\allowbreak power} gives \code{LinearExplicitFailureAt} at rank $(p^a)^m + 1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:all-primes}]
+Let $p \ge 2$ be any prime, and apply Theorem~\ref{thm:master-power} with the Frobenius exponent $e = p \ge 2$, obtaining a non-explicit existential threshold $Q_0(p)$. Set $a = 2 Q_0(p) + 1$ (an existential, very large odd integer depending on $p$). Then $a$ is odd, $a \ge 1$, and $p^a > a \ge Q_0(p)$. Moreover, $p \mid p^a$ implies $\gcd(p, p^a - 1) = 1$ (\code{coprime\_prime\_pow\_sub\_one}): any common divisor of $p$ and $p^a - 1$ divides $p^a - (p^a - 1) = 1$. Theorem~\ref{thm:master-power} then yields $M \ge 3$ such that every odd $m \ge M$ satisfies \code{LinearExplicitFailureAt $(p^{am} + 1)$}. Because $p^{am} + 1$ is unbounded over odd $m \ge M$, infinitely many odd powers $n = am$ occur for every prime $p$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:specializations}]
+For $e = 3$, if $p \not\equiv 1 \pmod 3$ and $a$ is odd, then either $p = 3$ (so $3 \mid p^a$, hence $p^a \equiv 0 \pmod 3$) or $p \equiv 2 \pmod 3$ (so $p^a \equiv 2^a \equiv 2 \pmod 3$). In both cases $3 \nmid (p^a - 1)$, so $\gcd(3, p^a - 1) = 1$, and Theorem~\ref{thm:master-power} with $e = 3$ yields the uniform constant $Q_0(3)$. Setting $a = 1$ gives item~(2). For $e = 5$ and $a = 1$, any prime $p \not\equiv 1 \pmod 5$ satisfies $\gcd(5, p - 1) = 1$, giving item~(3). Item~(4) instantiates Theorem~\ref{thm:all-primes} at $p = 2, 3, 7$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:cubic-obstruction} (\code{CubicObstruction.lean})}
+
+\begin{proof}
+If $p \equiv 1 \pmod 3$, then $p^a \equiv 1^a = 1 \pmod 3$, so $3 \mid (p^a - 1)$ (\code{three\_dvd\_\allowbreak pow\_sub\_one\_\allowbreak of\_mod\_three\_\allowbreak eq\_one}). In any finite field $k$ with $3 \mid (|k| - 1) = |k^\times|$, Cauchy's theorem yields an element $\omega \in k^\times$ of order $3$, so $\omega \neq 1$ and $\omega^3 = 1$, refuting injectivity of $x \mapsto x^3$ (\code{exists\_nontrivial\_\allowbreak cube\_root}, \code{not\_injective\_cube\_\allowbreak of\_three\_dvd\_\allowbreak card\_sub\_one}).
+
+Now let $i \in G$ and let $\omega \in k$ satisfy $\omega^3 = 1$, with $w_1 = (1,0)$, $w_2 = (\omega,0)$, and $e_1 = e_{i,w_1}$, $e_2 = e_{i,w_2}$ in \code{placedConfiguration}. Since $w_1$ and $w_2$ have the same second coordinate ($0 = 0$), $e_1$ and $e_2$ share the ordinary vertex $v_{\mathrm{horiz}}$ in the horizontal axis direction $M_i(0) \notin S_i$. Furthermore, $f_3(w_1) = (1^3, 0) = (\omega^3, 0) = f_3(w_2)$, so for every $d \in S_i$, $e_1$ and $e_2$ also share the special vertex $v_{i,d,\mathrm{proj}_{t_i(d)}(f_3(w_1))}$. Mapping $\mathrm{none} \mapsto v_{\mathrm{horiz}}$ and $\mathrm{some}\,d \mapsto v_{i,d,\mathrm{proj}_{t_i(d)}(f_3(w_1))}$ defines an injection from $\mathrm{Option}\,\{d : d \in S_i\}$ into $e_1 \cap e_2$ (ordinary and special vertices are disjoint, and distinct $d \in S_i$ have distinct vertex parts), yielding $|e_1 \cap e_2| \ge 1 + |S_i| = 1 + (|k| - 1) = |k|$ (\code{placedCubicHypergraph\_\allowbreak inter\_card\_ge\_field}). Finally, if $\omega \neq 1$ and $w_1, w_2 \in Y$, then $e_1, e_2 \in H$ and their ordinary vertices in the vertical axis direction $M_i(\infty) \notin S_i$ differ (because $w_1$ and $w_2$ have distinct first coordinates $1 \neq \omega$), so $e_1 \neq e_2$ yet $|e_1 \cap e_2| \ge |k| > 1$, contradicting \code{Linear} (\code{placedCubicHypergraph\_\allowbreak not\_linear\_of\_cubeRoot}). Note that this argument uses the exact placement \code{placedConfiguration} and the membership $(1,0), (\omega,0) \in Y$; it does not rule out other cubic constructions or retained sets avoiding such pairs.
+\end{proof}
+
+\subsection{Proof of Theorems~\ref{thm:duality} and~\ref{thm:cluster-all-primes} (\code{ClusterDuality.lean})}
+
+\begin{proof}
+For part~(1) of Theorem~\ref{thm:duality}, symmetry immediately converts transitivity in one orientation into all three orientations of \code{NoInducedP3}. Conversely, \code{NoInducedP3} trivially contains transitivity. By induction on path length, in any cluster coloring, any two distinct vertices connected by a color-$i$ path are joined by a color-$i$ edge, so \code{InSameMonoComponent} coincides with \code{IsMonoClique}.
+
+For part~(2) of Theorem~\ref{thm:duality}, assume $r > 0$.
+\begin{itemize}
+  \item ($\Rightarrow$) Given a linear intersecting $r$-partite $r$-uniform hypergraph $H$ with parts $V_1, \dots, V_r$ and $\tau(H) = r$, let $W = H$ (nonempty) and let $x_i(e)$ be the unique vertex of $e$ in part $i$. For distinct $e, f \in W$, linearity ($|e \cap f| = 1$) guarantees a \emph{unique} color $c(e,f) \in \mathrm{Fin}\, r$ with $x_{c(e,f)}(e) = x_{c(e,f)}(f)$. Symmetry is immediate. If $c(e,f) = c(f,g) = i$ for distinct $e, f, g$, then $x_i(e) = x_i(f) = x_i(g)$, so uniqueness forces $c(e,g) = i$; thus $c$ is a cluster coloring. Fixing any $w_0 \in W$, the $r$ sets $K_i = \{w \in W : w = w_0 \text{ or } c(w_0, w) = i\}$ ($i \in \mathrm{Fin}\, r$) are monochromatic cliques covering $W$. Conversely, if $S$ covers $W$ with subsets contained in monochromatic connected components, each $(i, K) \in S$ is a monochromatic clique by part~(1), so $x_i(w)$ is constant on $K$; picking one vertex $x_i(u) \in V_i$ per nonempty $(i, K) \in S$ yields a vertex cover of $H$ of size at most $|S|$, forcing $|S| \ge \tau(H) = r$.
+  \item ($\Leftarrow$) Conversely, given a nonempty finite $W$ and a cluster $r$-coloring $c$ satisfying \code{ClusterClique\allowbreak CoverFailureAt} at $r$, for each $i \in \mathrm{Fin}\, r$ and $w \in W$ let $K(i, w) = \{u \in W : u = w \text{ or } c(w,u) = i\}$. By symmetry and transitivity, $K(i, w)$ is a monochromatic color-$i$ clique and
+  \[
+    K(i, w_1) = K(i, w_2) \iff \bigl(w_1 = w_2 \lor c(w_1, w_2) = i\bigr).
+  \]
+  Define the vertex set $V = \{(i, K) : \exists w \in W,\ K = K(i, w)\}$ partitioned by the first coordinate, and hyperedges $e(w) = \{(i, K(i, w)) : i \in \mathrm{Fin}\, r\}$ for $w \in W$, setting $H = \{e(w) : w \in W\}$. If $e(w_1) \neq e(w_2)$, then $w_1 \neq w_2$, and $(i, K) \in e(w_1) \cap e(w_2)$ holds if and only if $K = K(i, w_1) = K(i, w_2)$, which holds if and only if $i = c(w_1, w_2)$; hence $|e(w_1) \cap e(w_2)| = 1$. Thus $H$ is nonempty, $r$-partite, $r$-uniform, and linear intersecting ($\nu(H) = 1$). Any cover $C$ of $H$ projects to a cover of $W$ by $|C|$ monochromatic cliques $K$, so $|C| \ge r$, giving $\tau(H) = r$.
+\end{itemize}
+Theorem~\ref{thm:cluster-all-primes} follows directly from Theorem~\ref{thm:all-primes} and Theorem~\ref{thm:duality}. Since every monochromatic tree and every connected monochromatic bounded-diameter subgraph lies inside a single monochromatic connected component, the formalized component-cover lower bound immediately implies on paper that no $r - 1$ monochromatic trees or connected bounded-diameter monochromatic subgraphs cover $W$.
+\end{proof}
+
+\section{Formal and computational verification}
+\label{sec:verification}
+
+\subsection{Lean 4 formal verification}
+
+\begin{itemize}
+  \item \textbf{Toolchain and library versions:} Lean \code{v4.34.1} (\code{leanprover/lean4:v4.34.1}) and Mathlib pinned at commit \code{d13f23b723b8a846827a\allowbreak 245b89c10fc7d3f11612}. The project in \code{lean/} depends solely on Mathlib (no external patches).
+  \item \textbf{Build and independent kernel recheck:} From a fresh unzip of the archive, running \code{lake build} inside \code{lean/} compiles all 2,686 jobs (including all 221 unmodified upstream modules in \code{OAI/Combinatorics/Ryser/}, the root aggregator \code{LinearRyser.lean}, and all 6 original submodules in \code{LinearRyser/}) with 0 errors and 0 warnings. Running \code{lake env leanchecker LinearRyser} independently rechecks the entire compiled environment and exits with status~0 (transcript in \code{logs/lean\_replay.log}).
+  \item \textbf{Axiom audit:} Running \code{lake env lean AxiomCheck.lean} (full transcript in \code{logs/axioms.log}) checks all 35 exported declarations across \code{Definitions}, \code{PowerGadget}, \code{PowerConfiguration}, \code{ClusterDuality}, \code{CubicObstruction}, and \code{MainTheorems}. Every declaration depends exclusively on subsets of the three standard Lean axioms \code{propext}, \code{Classical.choice}, and \code{Quot.sound}, with zero \code{sorryAx}, zero \code{Lean.ofReduceBool} / \code{native\_decide}, and zero custom axioms.
+  \item \textbf{Source scan and upstream provenance:} A Python scan across all 229 \code{.lean} files under \code{lean/} excluding \code{.lake} (221 in \code{OAI/Combinatorics/Ryser/}, \code{LinearRyser.lean}, 6 in \code{LinearRyser/}, and \code{AxiomCheck.lean}) found zero occurrences of \code{sorry}, \code{admit} (tactic), \code{axiom}, \code{native\_decide}, \code{implemented\_by}, \code{unsafe}, or \code{@[extern} (the single raw substring hit is the English word ``admit'' inside a docstring comment in \code{MainTheorems.lean}). A byte-for-byte \code{diff -rq} confirms that all 221 files in \code{lean/OAI/Combinatorics/Ryser/} are identical to \code{openai/math} commit \code{0a7d702ba75db81ba09d\allowbreak e7600adeefcd637588c1}.
+  \item \textbf{Lean mutation tests:} Four mutated scratch files---relaxing $2 \le e$ to $1 \le e$ in Theorem~\ref{thm:master-power}, dropping the coprimality hypothesis in \code{power\_bijective}, mismatching the rank in the forward duality map, and dropping $\omega^3 = 1$ in \code{placedCubicHypergraph\_\allowbreak inter\_card\_ge\_field}---were all rejected by \code{lake env lean} with exit code~1 (4/4 rejected; logged in \code{logs/lean\_replay.log}).
+\end{itemize}
+
+Table~\ref{tab:lean-map} maps every theorem in Section~\ref{sec:results} to its Lean~4 declaration.
+
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Result & Lean 4 declaration (\code{LinearRyser.*}) & Axioms \\
+\midrule
+Thm.~\ref{thm:master-power} & \code{linearEventualPowerOddPrimePowers} & Standard (3) \\
+Thm.~\ref{thm:all-primes} & \code{linearEventualAllPrimes} & Standard (3) \\
+Thm.~\ref{thm:all-primes} & \code{linearInfiniteRanks\_for\_every\_prime} & Standard (3) \\
+Thm.~\ref{thm:specializations}(1) & \code{linearEventualOddPrimePowers\_cubic} & Standard (3) \\
+Thm.~\ref{thm:specializations}(2) & \code{linearEventualOddFailures\_and\_infinite} & Standard (3) \\
+Thm.~\ref{thm:specializations}(3) & \code{linearEventualModFiveNonOnePrimes} & Standard (3) \\
+Thm.~\ref{thm:specializations}(4) & \code{linearEventualPowersOfTwo} & Standard (3) \\
+Thm.~\ref{thm:specializations}(4) & \code{linearEventualPowersOfThree} & Standard (3) \\
+Thm.~\ref{thm:specializations}(4) & \code{linearEventualPowersOfSeven} & Standard (3) \\
+Thm.~\ref{thm:cubic-obstruction} & \code{three\_dvd\_pow\_sub\_one\_of\_mod\_three\_eq\_one} & \code{\{propext, Quot.sound\}} \\
+Thm.~\ref{thm:cubic-obstruction} & \code{exists\_nontrivial\_cube\_root} & Standard (3) \\
+Thm.~\ref{thm:cubic-obstruction} & \code{not\_injective\_cube\_of\_three\_dvd\_card\_sub\_one} & Standard (3) \\
+Thm.~\ref{thm:cubic-obstruction} & \code{placedCubicHypergraph\_inter\_card\_ge\_field} & Standard (3) \\
+Thm.~\ref{thm:cubic-obstruction} & \code{placedCubicHypergraph\_not\_linear\_of\_cubeRoot} & Standard (3) \\
+Thm.~\ref{thm:duality}(1) & \code{isClusterColoring\_iff\_noInducedP3} & None \\
+Thm.~\ref{thm:duality}(1) & \code{isMonoClique\_iff\_inSameMonoComponent} & Standard (3) \\
+Thm.~\ref{thm:duality}(2) & \code{linearExplicitFailureAt\_iff\_clusterCliqueCoverFailureAt} & Standard (3) \\
+Thm.~\ref{thm:cluster-all-primes} & \code{clusterCliqueCover\_allPrimes} & Standard (3) \\
+\bottomrule
+\end{tabular}
+\caption{Audited Lean~4 theorem interface and verified axiom footprints. ``Standard~(3)'' denotes \code{\{propext, Classical.choice, Quot.sound\}}.}
+\label{tab:lean-map}
+\end{table}
+
+\subsection{Independent Python verification and stress suite}
+
+Both \code{verify/verify.py} and \code{verify/stress.py} use only the Python standard library, exact integer arithmetic (zero floats in any mathematical check), and begin with an explicit \code{\_\_debug\_\_} guard refusing \code{python3 -O}. From a fresh unzip of the archive on Apple M5 Max (18 cores, arm64), single-threaded runs completed cleanly under two distinct Python interpreters (and can be replayed via \code{bash reproduce.sh --python}, or together with Lean via \code{bash reproduce.sh}):
+\begin{itemize}
+  \item Python~3.12.13: \code{python3 -B -I verify/\allowbreak verify.py} completed in 4.30 s with exit~0 (\code{logs/\allowbreak verify.log}); \code{python3 -B -I verify/\allowbreak stress.py} completed in 0.14 s with exit~0 (\code{logs/\allowbreak stress.log}).
+  \item Python~3.9.6: \code{/usr/bin/python3 -B -I verify/\allowbreak verify.py} completed in 6.24 s and \code{verify/\allowbreak stress.py} in 0.28 s with exit~0 (\code{logs/\allowbreak python39\_\allowbreak isolated.log}).
+  \item Stress suite (\code{verify/\allowbreak stress.py}) under both interpreters: exit~0, 10/10 live mutations rejected (all three orientations of induced $P_3$, violations of \code{havoid}, \code{hseparate}, \code{hcop}, group-tag removal, asymmetry, broken $r$-uniformity, and non-linear tie-breaking), plus confirmed non-zero refusal of \code{-O} for both scripts (\code{logs/\allowbreak optimized\_\allowbreak refused.log}).
+\end{itemize}
+
+Table~\ref{tab:verify-instances} summarizes the six concrete multi-group instances verified by \code{verify/\allowbreak verify.py}.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Instance ($k \hookrightarrow F$, exponent $e$) & $r$ & $|G|$ & $|Y|$ & $|X|$ & $|E|$ & Pairs ($|e \cap f| = 1$) & Triples ($P_3$-free) \\
+\midrule
+$\F_5 \hookrightarrow \F_{125}$, $e=3$ (full $Y=\F_5^2$) & 126 & 3 & 25 & 30 & 105 & 5,460 & 187,460 \\
+$\F_8 \hookrightarrow \F_{512}$, $e=2$ (Frobenius) & 513 & 4 & 8 & 40 & 72 & 2,556 & 59,640 \\
+$\F_8 \hookrightarrow \F_{512}$, $e=3$ (cubic) & 513 & 4 & 8 & 40 & 72 & 2,556 & 59,640 \\
+$\F_{27} \hookrightarrow \F_{729}$, $e=3$ (Frobenius) & 730 & 4 & 6 & 40 & 64 & 2,016 & 41,664 \\
+$\F_7 \hookrightarrow \F_{343}$, $e=5$ (quintic) & 344 & 4 & 8 & 40 & 72 & 2,556 & 59,640 \\
+$\F_{49} \hookrightarrow \F_{2401}$, $e=7$ (Frobenius) & 2,402 & 3 & 5 & 20 & 35 & 595 & 6,545 \\
+\midrule
+\textbf{Total (6 instances)} & --- & --- & --- & --- & --- & \textbf{15,739} & \textbf{414,589} \\
+\bottomrule
+\end{tabular}
+\caption{Exact finite-field hypergraph and cluster-coloring instances checked by \code{verify/verify.py}, including exhaustive field-embedding verification, two-way duality round-trips $H \to c_H \to H'$, and clique-component checks. Because \code{placedPowerHypergraph\_linearIntersecting} imposes no odd-degree hypothesis on $k$ or $F$, the concrete Frobenius instances on $\F_{27} \hookrightarrow \F_{729}$ and $\F_{49} \hookrightarrow \F_{2401}$ use degree-2 extensions for computational tractability while exercising the exact algebraic linearity and duality invariants (whereas the Lean asymptotic theorems enforce odd $a, m$ for \code{SmallProperSubfields}).}
+\label{tab:verify-instances}
+\end{table}
+
+\textbf{What the Python code does and does not check.} The Python scripts independently verify the algebraic curve-line bounds, strict linearity, complete three-orientation $P_3$-freeness, two-way cluster duality, boundary obstructions, and small-rank exact $\tau = \mathrm{cc}$ equality on concrete finite-field instances. They do \emph{not} check $\tau(H) = r$ on the large placed instances or the asymptotic probabilistic existence of good gadgets or ambient pools at large field orders; those existence and cover-obstruction proofs are verified formally by the Lean~4 kernel.
+
+\section{Scope and limits}
+\label{sec:limits}
+
+\begin{itemize}
+  \item \textbf{Non-explicit thresholds and existential exponent $a(p)$:} The constants $Q_0(e)$, $a = a(p) = 2 Q_0(p) + 1$, and $M$ in Theorems~\ref{thm:master-power}--\ref{thm:cluster-all-primes} are existential and non-explicit (in particular, $a(p)$ in Theorem~\ref{thm:all-primes} is very large); no explicit numerical upper bound on the smallest linear intersecting counterexample rank is proved here. For $r \le 9$, Franceti\'c, Herke, McKay, and Wanless~\cite{FranceticHerkeMcKayWanless2017} showed that linear intersecting $r$-partite hypergraphs satisfy $\tau(H) \le r-1$, leaving open all ranks $r \ge 10$ not covered by the existential family $r = (p^a)^m + 1$ ($e \ge 2$, $p^a \ge Q_0(e)$, $\gcd(e, p^a - 1) = 1$, $a$ odd, $m \ge M(e, p, a)$ odd, which includes $e = p$, $a = a(p)$).
+  \item \textbf{Unbalanced parts, cubic obstruction scope, and relation to OpenAI's library:} Our linear counterexamples occur at ranks $r = p^{am} + 1$ with $a, m$ odd and have unequal part sizes (parts in altered directions contain both ordinary and special vertices); whether \emph{balanced} linear intersecting counterexamples exist at prime ranks $r = q + 1$ remains open (the balanced construction of~\cite{OpenAI2026Balanced} is non-linear). Because \code{powerMap 3} and \code{cubeMap} have the same defining body, our lemma \code{placedPowerHypergraph\_linear} at $e = 3$ applies to OpenAI's own $e = 3$ hypergraph under the same \code{havoid}/\code{hseparate} hypotheses and $\gcd(3, |k| - 1) = 1$ (by definitional unfolding; not stated as a separate Lean declaration, while Theorem~\ref{thm:specializations}(2) is stated existentially), and Theorem~\ref{thm:master-power} instantiates OpenAI's general-degree rigidity theorem \code{LineCover.uniform\_linecover\_probability} at arbitrary $e \ge 2$ over odd prime powers $\F_{p^a}$. Theorem~\ref{thm:cubic-obstruction} rules out linearity only for the specific placement \code{placedConfiguration} when $(1,0), (\omega,0) \in Y$, and does not rule out other cubic constructions.
+  \item \textbf{Audited Lean interface vs.\ internal lemmas:} Table~\ref{tab:lean-map} lists the 18 audited headline Lean~4 theorem declarations (and \code{AxiomCheck.lean} prints axioms for all 35 exported declarations in \code{LinearRyser}); internal helper lemmas in \code{LinearRyser/} and the 221 upstream modules in \code{OAI/Combinatorics/Ryser/} are verified by the Lean~4 kernel and \code{leanchecker} without individual prose-to-Lean audits. In Theorem~\ref{thm:cluster-all-primes}, the component-cover lower bound is formalized in Lean~4, while its corollaries for trees and connected bounded-diameter subgraphs are proved on paper.
+  \item \textbf{Unread full texts of historical references:} We read the complete LaTeX sources and Lean formalizations of~\cite{OpenAI2026Extension,OpenAI2026Balanced} verbatim, and verified arXiv/DOI metadata and abstracts for~\cite{FranceticHerkeMcKayWanless2017,VazquezAvila2021,AharoniBaratWanless2016,BestWanless2018,Milicevic2017,DeBiasioKamelMcCourtSheats2021,Zhang2026,Uyar2026,Ma2026,Correia2026,Towell2026}. The full texts of~\cite{Henderson1971,Aharoni2001,ErdosGyarfasPyber1991,BKT2004} and the body sections of~\cite{FranceticHerkeMcKayWanless2017,VazquezAvila2021,Milicevic2017,DeBiasioKamelMcCourtSheats2021} were not read directly; accordingly, no internal theorem numbers from those papers are cited.
+  \item \textbf{Prior-work channel limits:} During the December 14, 2026 sweep, OpenAlex search/citer endpoints returned HTTP~429 and the local GitHub GraphQL client hit a TLS certificate error; those channels were supplemented by direct arXiv API, Zenodo REST API, and web searches, all logged in \code{PRIOR\_WORK\_SWEEP\_2026-12-14.md} (external online queries are not offline-reproducible).
+  \item \textbf{Third-party provenance and licence:} The 221 files under \code{lean/\allowbreak OAI/\allowbreak Combinatorics/\allowbreak Ryser/} form an unmodified copy of OpenAI's Apache-2.0 formalization (\code{openai/math}, commit \code{0a7d702ba75d\allowbreak b81ba09de760\allowbreak 0adeefcd6375\allowbreak 88c1}); the upstream licence and attribution notice are preserved in \code{lean/\allowbreak LICENSE-OAI-APACHE-2.0} and \code{lean/\allowbreak NOTICE}. The root module \code{lean/\allowbreak LinearRyser.lean} and all files in \code{lean/\allowbreak LinearRyser/}, \code{lean/\allowbreak AxiomCheck.lean}, \code{verify/}, \code{reproduce.sh}, and \code{paper/} are original to this work.
+  \item \textbf{Peer review status:} This preprint has not undergone journal peer review.
+\end{itemize}
+
+\section{AI disclosure}
+\label{sec:ai}
+
+Text and code were produced with substantial help from AI systems; the author directed the work.
+
+{\small\raggedright
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+
+\bibitem{Aharoni2001}
+R.~Aharoni,
+\emph{Ryser's conjecture for tripartite 3-graphs},
+Combinatorica \textbf{21} (2001), no.~1, 1--4,
+\href{https://doi.org/10.1007/s004930170001}{doi:10.1007/s004930170001}.
+
+\bibitem{AharoniBaratWanless2016}
+R.~Aharoni, J.~Bar\'at, and I.~M.~Wanless,
+\emph{Multipartite hypergraphs achieving equality in Ryser's conjecture},
+Graphs and Combinatorics \textbf{32} (2016), no.~1, 1--15,
+\href{https://doi.org/10.1007/s00373-015-1575-9}{doi:10.1007/s00373-015-1575-9},
+\href{https://arxiv.org/abs/1409.4833v2}{arXiv:1409.4833v2}.
+
+\bibitem{BestWanless2018}
+D.~Best and I.~M.~Wanless,
+\emph{What did Ryser conjecture?},
+2018, \href{https://arxiv.org/abs/1801.02893v1}{arXiv:1801.02893v1}.
+
+\bibitem{BKT2004}
+J.~Bourgain, N.~Katz, and T.~Tao,
+\emph{A sum-product estimate in finite fields, and applications},
+Geometric and Functional Analysis \textbf{14} (2004), no.~1, 27--57,
+\href{https://doi.org/10.1007/s00039-004-0451-1}{doi:10.1007/s00039-004-0451-1}.
+
+\bibitem{Correia2026}
+T.~Correia,
+\emph{Transversals of size at most six in finite intersecting linear 8-partite 8-uniform hypergraphs with at most 20 edges (computer-assisted)},
+Zenodo preprint, December 5, 2026,
+\href{https://doi.org/10.5281/zenodo.24877454}{doi:10.5281/zenodo.24877454}.
+
+\bibitem{DeBiasioKamelMcCourtSheats2021}
+L.~DeBiasio, Y.~Kamel, G.~McCourt, and H.~Sheats,
+\emph{Generalizations and strengthenings of Ryser's conjecture},
+2021, \href{https://arxiv.org/abs/2009.07239v3}{arXiv:2009.07239v3}.
+
+\bibitem{ErdosGyarfasPyber1991}
+P.~Erd\H{o}s, A.~Gy\'arf\'as, and L.~Pyber,
+\emph{Vertex coverings by monochromatic cycles and trees},
+Journal of Combinatorial Theory, Series B \textbf{51} (1991), no.~1, 90--95,
+\href{https://doi.org/10.1016/0095-8956(91)90007-7}{doi:10.1016/0095-8956(91)90007-7}.
+
+\bibitem{FranceticHerkeMcKayWanless2017}
+N.~Franceti\'c, S.~Herke, B.~D.~McKay, and I.~M.~Wanless,
+\emph{On Ryser's conjecture for linear intersecting multipartite hypergraphs},
+European Journal of Combinatorics \textbf{61} (2017), 91--105,
+\href{https://doi.org/10.1016/j.ejc.2016.10.004}{doi:10.1016/j.ejc.2016.10.004},
+\href{https://arxiv.org/abs/1508.00951v3}{arXiv:1508.00951v3}.
+
+\bibitem{Henderson1971}
+J.~R.~Henderson,
+\emph{Permutation decomposition of $(0,1)$-matrices and decomposition transversals},
+Ph.D.\ thesis, California Institute of Technology, 1971,
+\href{https://doi.org/10.7907/J1Z1-SK19}{doi:10.7907/J1Z1-SK19}.
+
+\bibitem{Ma2026}
+N.~Ma,
+\emph{A sharp 2-coordinate projection theorem for linear 5-partite hypergraphs with $\nu(K) \le 2$, unconditional resolution of linear Ryser's conjecture at $(r, \nu) = (5, 2)$, and exact covering barriers at $(5, 3)$},
+Zenodo preprint, December 6, 2026,
+\href{https://doi.org/10.5281/zenodo.24885027}{doi:10.5281/zenodo.24885027}.
+
+\bibitem{Milicevic2017}
+L.~Mili\'cevi\'c,
+\emph{Covering complete graphs by monochromatically bounded sets},
+2017, \href{https://arxiv.org/abs/1705.09370v1}{arXiv:1705.09370v1}.
+
+\bibitem{OpenAI2026Extension}
+OpenAI,
+\emph{A counterexample to Ryser's covering conjecture},
+OpenAI Math Release preprint (September 23, 2026), repository \code{openai/math} commit \code{0a7d702ba75db81ba09de7600adeefcd637588c1}.
+
+\bibitem{OpenAI2026Balanced}
+OpenAI,
+\emph{Balanced counterexamples to Ryser's conjecture at prime orders},
+OpenAI Math Release preprint (September 27, 2026), repository \code{openai/math} commit \code{0a7d702ba75db81ba09de7600adeefcd637588c1}.
+
+\bibitem{Towell2026}
+A.~R.~Towell,
+\emph{Necessary order bounds for the balanced Ryser construction in Family 162},
+Zenodo preprint, December 11, 2026,
+\href{https://doi.org/10.5281/zenodo.25095951}{doi:10.5281/zenodo.25095951}.
+
+\bibitem{Uyar2026}
+A.~Uyar,
+\emph{A Lean 4 proof of Ryser's conjecture for intersecting 6-partite hypergraphs and of the six-colour case of Gy\'arf\'as's conjecture},
+Zenodo preprint, December 3, 2026,
+\href{https://doi.org/10.5281/zenodo.24765058}{doi:10.5281/zenodo.24765058}.
+
+\bibitem{VazquezAvila2021}
+A.~V\'azquez~\'Avila,
+\emph{A note on extremal intersecting linear Ryser systems},
+2021, \href{https://arxiv.org/abs/2108.01108v1}{arXiv:2108.01108v1}.
+
+\bibitem{Zhang2026}
+Y.~Zhang,
+\emph{At least twenty-four edges in a six-partite intersecting Ryser counterexample},
+Zenodo preprint, November 28, 2026,
+\href{https://doi.org/10.5281/zenodo.24615440}{doi:10.5281/zenodo.24615440}.
+
+\end{thebibliography}
+}
+
+\end{document}

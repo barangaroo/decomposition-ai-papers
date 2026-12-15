@@ -1,0 +1,67 @@
+Fresh unzip run, 2026-12-04T14:40:12Z; archive: segre-arcs-p-plus-1-v1.zip (pre-log build) md5 e0fed8b4b536a336046a98841175711c
+Hardware: Apple M5 Max, single-threaded; Apple clang version 21.0.0 (clang-2100.4.1.1); Python 3.9.6; independent Python: uv ephemeral env, Python 3.14.4 + SymPy 1.14.0
+== bash verify/reproduce.sh: exit 0, wall 13 s ==
+=== MDS Arc Classification & Characteristic-3 Boundary Verification ===
+Date (UTC): 2026-12-04T14:39:42Z
+Compiler: Apple clang version 21.0.0 (clang-2100.4.1.1)
+Python: Python 3.9.6
+
+--- 1. Compiling C99 exact GF(27) exhaustive verifier ---
+Compiled cert_pg4_27_exhaustive cleanly (-Wall -Wextra -Werror).
+
+--- 2. Running C99 PG(4,27) full projective sweep (551,881 points) ---
+PG(4,27) full projective sweep: pts=551881 valid_8arcs=123608 nrc=21 (rk69=21) non_nrc=123587 (rk70=123587) unexpected=0
+VERIFIED_C99_PG4_27_EXHAUSTIVE: all assertions hold (551881 projective points, 21/21 NRC rk=69, 123587/123587 non-NRC rk=70).
+C99 runtime: 5.18s
+
+--- 3. Running Python standard-library exact verification suite ---
+[CHECK 1] Theorem 1 (k = p + 1, n = 1, p >= 5): S-matrix & full H_G^{uparrow 1}
+  VERIFIED_CHECK_1: GF(25) NRC full 462-row H_G^1 (rk=461, ker=1) & S-matrix; GF(125) 10 random + 5 edge-case (1 in span W^perp) full 11-arcs (full 462-row H_G^1: rnd rk=461, edge rk=461); GF(49) NRC 15-arc + 20 generic & 20 edge-case Fredholm S-matrix checks.
+[CHECK 2] Theorem 2 (p = 3, k = 4, n = 2): 7-arc dichotomy, full H_G^2, & symbolic F_3[a,b,c,d]
+  VERIFIED_CHECK_2: symbolic F_3[a,b,c,d] det(M_R) and det(M_ABC) & block-triangularization exact; PG(3,9) S_4-complete 7-arc dichotomy (296 pairs covering all S_4-orbits of the 3060 7-arcs: 40 NRC rk=33/v_out, 256 non-NRC rk=34/v_in); full 56-row H_G^2 verified on NRC+15 random in PG(3,9) (NRC rk=55) & NRC+5 random in PG(3,27) (NRC rk=55).
+[CHECK 3] Theorem 3: Theorem 3(1) explicit preimage c_s = -((s+1)(s+2))^{-1} mod p & complex identity
+  VERIFIED_CHECK_3: Theorem 3(1) exact preimage checked entry-by-entry across 11 (p, r) pairs (p in {3,5,7,11}, h <= 8); partial(H^vee)=0 and F+partial(H)=0 exact on PG(3,9) 7-arc.
+[CHECK 4] Theorem 4: 6-arc D_2^{(1)} dichotomy, NRC kernel formula, & Glynn 10-arc D_3^{(2)} obstruction
+  VERIFIED_CHECK_4: 6-arc D_2^(1) dichotomy verified over GF(9), GF(27) (conic=1, non-conic=0) and GF(25), GF(49) (conic=0, non-conic=0); closed-form NRC kernel e_2(G\C)/Delta(C) verified in PG(4,27); Glynn 10-arc (Cremona rk=5) verified across ALL 10/10 nine-subarcs: every Gale dual H_9 in PG(3,9) is non-NRC with exact dim ker D_3^(2)(H_9)=1, Q_2 corank=1, rank(Gamma)=4, and |V(Gamma)(F_9^*)|=5.
+ALL_PYTHON_CHECKS_VERIFIED: zero floating-point operations; all exact assertions hold.
+Python runtime: 5.74s
+
+--- 4. Running 7 non-vacuity mutation tests (each MUST exit non-zero) ---
+  Mutation 1/7 (c99_pg4_27_corank): rejected as expected (exit != 0).
+  Mutation 2/7 (py_p3_k4_n1): rejected as expected (exit != 0).
+  Mutation 3/7 (py_poly_M_ABC): rejected as expected (exit != 0).
+  Mutation 4/7 (py_nrc_label): rejected as expected (exit != 0).
+  Mutation 5/7 (py_c_s): rejected as expected (exit != 0).
+  Mutation 6/7 (py_glynn_eta): rejected as expected (exit != 0).
+  Mutation 7/7 (py_glynn_corank): rejected as expected (exit != 0).
+
+ALL_VERIFICATIONS_AND_7_MUTATIONS_COMPLETE.
+
+--- SHA-256 digests of certification sources ---
+2bb401f6fd06934359aa5289a40873c703888fbbda9c3abc66884c3ce77a9acc  cert_pg4_27_exhaustive.c
+255ea38cae6f1c75036fe848244df67cee1b735b561d5f41ef340e576ad89b63  cert_mds_classify.py
+5302d07dba794a699a1c27be3e24ba8b81d4ef6acf9d98ee451ee3ec98ae54e9  reproduce.sh
+
+== bash verify/independent/run_independent.sh: exit 0, wall 17 s ==
+[Sweep A: F_3[x]/(x^3+2x+1), base={0..6}] pts=551881 valid=123608 nrc=21(rk69=21, closed_ker_ok=20) non_nrc=123587(rk70=123587) unexpected=0
+[Sweep B: F_3[x]/(x^3+2x^2+1), distinct 7-NRC w/ inf] pts=551881 valid=123667 nrc=21(rk69=21) non_nrc=123646(rk70=123646) unexpected=0
+CLEANROOM_PG4_27_V2_PASS
+C++ runtime: 9 s
+[v2-C1] Theorem 1: literal Chowdhury H_G^1 (different polys!) & explicit Step 2 Psi=w_0 reconstruction...
+  PASS: Literal Chowdhury H_G^1 (F_25=F_5[x]/(x^2+x+2) shuffled NRC + F_125=F_5[x]/(x^3+2x+1) non-NRC) + exact 462-coord Step 2 Psi==w_0 verified!
+[v2-C2] Theorem 2: SymPy GF(3)[a,b,c,d] proofs + FULL UNREDUCED 3,060 7-arcs in PG(3,9) + literal H_G^2...
+  PASS: SymPy GF(3) identities + 9 syzygies + ALL 3,060/3,060 PG(3,9) 7-arcs (420 NRC, 2640 non-NRC) + literal H_G^2!
+[v2-C3] Theorem 3: preimage c_s + Part 2 & Part 3 complex identities on BOTH n=1 and n=2 (Lambda^2 W)...
+  PASS: Theorem 3(1) preimage (6 pairs) + Part 3 partial(H^vee)=0 & F+partial(H)=0 for BOTH n=1 and n=2 (Lambda^2 W)!
+[v2-C4] Theorem 4 & Comp Result 5(2): literal Fan D_2^(1) + Glynn 10-arc over F_3[w]/(w^2+w+2) (ALL 4 eta, ALL 10/10 torus counts)...
+  PASS: Literal Fan D_2^(1) (4 fields) + Glynn 10-arc (ALL 4 eta, ALL 10/10 nine-subarcs incl. ALL 10/10 torus counts = 5)!
+[v2-C5] Running 6 independent clean-room tamper/mutation tests (all 6 MUST fail)...
+  Mut 1 (p=3, k=4, n=1 NRC 7-arc violates Thm 1): properly rejected (6/7 orderings have v not in col, rk=33).
+  Mut 2 (non-arc duplicate point in H_G^2): properly rejected.
+  Mut 3 (tampered c_1 in Thm 3(1)): properly rejected.
+  Mut 4 (Glynn eta=0 collapses Cremona rank 5 -> 2): properly rejected.
+  Mut 5 (7-arc on conic in PG(2,9) has dim ker D_2^(1) = 0, confirming |H|=6 sharpness): verified.
+  Mut 6 (det(M_ABC) exponent tamper): properly rejected.
+
+ALL CLEANROOM_MDS_V2 CHECKS PASSED (6.71s)!
+Python runtime: 7 s

@@ -1,0 +1,266 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\K}{\mathbb{K}}
+\newcommand{\M}{\mathcal{M}}
+\newcommand{\PM}{\mathrm{PM}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\AME}{\mathrm{AME}(4,3)}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Frac}{Frac}
+
+\title{Ancilla-free photonic pair sources cannot produce $\ket{\AME}$,\\
+and complex weights do not raise the three-photon GHZ ceilings}
+\author{Aditya Reddy Pullagurla\\ \small Independent Researcher}
+\date{28 November 2026 \quad (v2; v1 27 November 2026)}
+
+\begin{document}
+\sloppy
+\maketitle
+
+\begin{abstract}
+In the graph model of linear-optical experiments with photon-pair sources, a four-photon experiment without ancillas or heralding is a weighted, edge-coloured $K_4$. We prove that no such experiment produces the four-qutrit absolutely maximally entangled state $\ket{\AME}$, or any state in its local $\mathrm{GL}_3^{\otimes 4}$ orbit, over any integral domain of weights. Nonnegative weights also fail on $K_6$ (two heralds). Four heralded ancillas ($K_8$) realize $\ket{\AME}$ exactly with weights in $\mathbb{Q}(\zeta_8)$, and a $(3{+}1)$-photon hypergraph source realizes it with weights in $\{0,1\}$. On $K_4$, $\ket{\AME}$ has fidelity at least $2/3$ with the model's closure.
+
+For three-photon sources, complex weights do not raise Li and Liu's nonnegative ceilings $g_3(3)=6$ and $f_3(9)=13$ for monochromatic hyperedges, and polychromatic tripartite sources satisfy $g_3^{\mathbb{C}}(m)\le m^2$. A computer-assisted search shows $g_3(4)=6$, closing Li and Liu's range $6\le g_3(4)\le 8$. We state which parts are checked in Lean~4, by two independent exact verifiers, or by a SAT/RUP certificate.
+\end{abstract}
+
+\section{Setting}
+
+\paragraph{Pair-source graphs.} Following Krenn, Gu and Zeilinger~\cite{krenn2017quantum,gu2019graph3}, an $N$-path experiment with $d$ internal modes and photon-pair sources is a set of edge weights $W^{(uv)}\in R^{d\times d}$, one $d\times d$ matrix per pair of paths $u<v$, with entries in a commutative ring $R$. Conditioned on one photon in every path, it produces the (unnormalized) state with amplitudes
+\[
+\omega_c(W)=\sum_{M\in\PM(K_N)}\ \prod_{\{u,v\}\in M} W^{(uv)}_{c_u c_v},\qquad c\in\{0,\dots,d-1\}^N .
+\]
+For $N=4$ there are three perfect matchings and
+\begin{equation}\label{eq:k4}
+\omega_{ijkl}(W)=W^{(12)}_{ij}W^{(34)}_{kl}+W^{(13)}_{ik}W^{(24)}_{jl}+W^{(14)}_{il}W^{(23)}_{jk}.
+\end{equation}
+We write $\M_{4,d}(R)\subseteq (R^d)^{\otimes 4}$ for the set of tensors of this form. Since the three matchings use disjoint edge sets, $\M_{4,d}$ is the sum of the three bipartite rank-one cones $\Sigma_{12|34}+\Sigma_{13|24}+\Sigma_{14|23}$. This is exactly the model of \texttt{MonochromaticQuantumGraph.lean} in Google DeepMind's \emph{Formal Conjectures} repository, and of the recent no-go theorem for high-dimensional GHZ states by Krenn et al.~\cite{krenn2026nexus}, which asks in its conclusion which other states this model can produce.
+
+\paragraph{The target.} Let
+\[
+\Psi=\sum_{i,j\in\F_3}\ket{i,\ j,\ i+j,\ i+2j}\in(\mathbb{Z}^3)^{\otimes 4},
+\]
+the nine codewords of the $[4,2,3]_3$ tetracode. Up to normalization, $\Psi$ is the standard four-qutrit AME state~\cite{helwig2012ame,goyeneche2015ame}. Its existence is classical; the question here is only whether the minimal photonic resources can produce it.
+
+\section{The no-go theorem on \texorpdfstring{$K_4$}{K4}}
+
+\begin{lemma}[Local basis changes]\label{lem:functor}
+For any commutative ring $R$, any $W$ and any $L_1,\dots,L_4\in R^{d\times d}$, put $\widetilde W^{(rs)}=L_rW^{(rs)}L_s^{\top}$. Then $(L_1\otimes L_2\otimes L_3\otimes L_4)\,\omega(W)=\omega(\widetilde W)$. Hence if $X\notin\M_{4,d}(R)$ then $(L_1\otimes\cdots\otimes L_4)X\notin \M_{4,d}(R)$ for all $L_r\in\mathrm{GL}_d(R)$.
+\end{lemma}
+\begin{proof}
+Each matching term factors as a product of two matrix entries, and $(L_r\otimes L_s)$ acts on the entry $W^{(rs)}_{ab}$ as $L_rW^{(rs)}L_s^\top$. For the second claim apply the identity with the inverses.
+\end{proof}
+
+\begin{lemma}[Triangle separator]\label{lem:triangle}
+Let $T=\omega(W)$ with $d=3$, and put $A=W^{(12)}$, $B=W^{(13)}$, $C=W^{(23)}$. For $\lambda_1,\lambda_2,\lambda_3\in R^3$ define $v(\lambda_1,\lambda_2,\lambda_3)_l=\sum_{i,j,k}T_{ijkl}\lambda_1(i)\lambda_2(j)\lambda_3(k)$. If
+\[
+\lambda_1^\top A\lambda_2=\lambda_1^\top B\lambda_3=\lambda_2^\top C\lambda_3=0,
+\]
+then $v(\lambda_1,\lambda_2,\lambda_3)=0$.
+\end{lemma}
+\begin{proof}
+Every perfect matching of $K_4$ contains exactly one edge of the triangle $\{12,13,23\}$. Contracting \eqref{eq:k4} gives
+$v_l=(\lambda_1^\top A\lambda_2)(\lambda_3^\top W^{(34)}e_l)+(\lambda_1^\top B\lambda_3)(\lambda_2^\top W^{(24)}e_l)+(\lambda_2^\top C\lambda_3)(\lambda_1^\top W^{(14)}e_l)$.
+\end{proof}
+
+\begin{lemma}\label{lem:torus}
+Let $\K$ be a field with at least three elements. If $u\in\K^3$ does not have exactly one nonzero entry, then $u\cdot x=0$ for some $x\in(\K^\times)^3$.
+\end{lemma}
+\begin{proof}
+If $u=0$ take $x=(1,1,1)$. If $u_a,u_b\ne0=u_c$ take $x_a=u_b$, $x_b=-u_a$, $x_c=1$. If all $u_i\neq 0$, pick $x_1\in\K^\times$ with $u_0+u_1x_1\ne0$, then $x_0=1$, $x_2=-(u_0+u_1x_1)/u_2$.
+\end{proof}
+
+\begin{theorem}\label{thm:nogo}
+For every commutative integral domain $R$ with $1\neq0$, $\Psi\notin\M_{4,3}(R)$. Consequently, over $\mathbb{C}$, no tensor $c\,(L_1\otimes\cdots\otimes L_4)\Psi$ with $c\neq0$ and $L_r\in\mathrm{GL}_3(\mathbb{C})$ is produced by an ancilla-free pair-source experiment on four paths.
+\end{theorem}
+\begin{proof}
+Embed $R$ in the infinite field $\K=\Frac(R[t])$ and suppose $\Psi=\omega(W)$ over $\K$. For $\Psi$, $v(\lambda_1,\lambda_2,\lambda_3)_l=\sum_{i+2j\equiv l}\lambda_1(i)\lambda_2(j)\lambda_3(i+j)$. If one argument is a basis vector, every coordinate of $v$ is a single monomial; for example $v(e_i,\lambda_2,\lambda_3)_l=\lambda_2(2(l-i))\,\lambda_3(2l-i)$ (indices mod $3$).
+
+\emph{Step 1: $A,B,C$ are monomial matrices.} Suppose row $i$ of $A$ does not have exactly one nonzero entry. Take $\lambda_1=e_i$ and, by Lemma~\ref{lem:torus}, $\lambda_2\in(\K^\times)^3$ with $e_i^\top A\lambda_2=0$. The linear map $z\mapsto(e_i^\top Bz,\ \lambda_2^\top Cz)$ from $\K^3$ to $\K^2$ has a nonzero kernel vector $\lambda_3$. Choose $k_0$ with $\lambda_3(k_0)\ne0$, and put $j_0=k_0-i$, $l_0=i+2j_0$. Then $v_{l_0}=\lambda_2(j_0)\lambda_3(k_0)\ne0$, contradicting Lemma~\ref{lem:triangle}. The same argument with the roles of the slots permuted shows that every row and column of $A$, $B$, $C$ has exactly one nonzero entry. So there are permutations $\pi_A,\pi_B,\pi_C$ of $\F_3$ with $A_{ij}\ne0\iff j=\pi_A(i)$, and similarly for $B$ (rows $i$, columns $k$) and $C$ (rows $j$, columns $k$).
+
+\emph{Step 2: the permutations cannot exist.} For each $(i,j)\in\F_3^2$, the one-hot triple $(e_i,e_j,e_{i+j})$ has $v_{i+2j}=1$, so by Lemma~\ref{lem:triangle} one of $A_{ij}$, $B_{i,i+j}$, $C_{j,i+j}$ is nonzero. Thus $\F_3^2$ is covered by
+$S_A=\{(i,\pi_A(i))\}$, $S_B=\{(i,\pi_B(i)-i)\}$, $S_C=\{(\pi_C(j)-j,\,j)\}$, three sets of size $3$; hence they partition $\F_3^2$. In the row $i=0$: $(0,\pi_A(0))\in S_A$; let $\{j_1,j_2\}=\F_3\setminus\{\pi_A(0)\}$ with $j_1=\pi_B(0)$ (possible since $S_A\cap S_B=\varnothing$). Then $(0,j_2)\in S_C$, i.e.\ $\pi_C(j_2)=j_2$, and $(0,j_1)\notin S_C$, i.e.\ $\pi_C(j_1)\ne j_1$. Hence $j_1\notin\{\pi_C(j_1),j_2\}$. Now put
+\[
+\lambda_1=e_0,\quad \lambda_2=e_{j_1}+e_{j_2},\quad \lambda_3=C_{j_2j_2}\,e_{\pi_C(j_1)}-C_{j_1\pi_C(j_1)}\,e_{j_2}.
+\]
+Then $\lambda_1^\top A\lambda_2=0$ because $\pi_A(0)\notin\{j_1,j_2\}$; $\lambda_1^\top B\lambda_3=B_{0j_1}\lambda_3(j_1)=0$ because $j_1\notin\{\pi_C(j_1),j_2\}$; and $\lambda_2^\top C\lambda_3=C_{j_1\pi_C(j_1)}C_{j_2j_2}-C_{j_2j_2}C_{j_1\pi_C(j_1)}=0$. But $v_{2j_2}=\lambda_1(0)\lambda_2(j_2)\lambda_3(j_2)=-C_{j_1\pi_C(j_1)}\neq0$, contradicting Lemma~\ref{lem:triangle}.
+
+The orbit statement follows from Lemma~\ref{lem:functor}, since scalar multiples are absorbed into $L_1$.
+\end{proof}
+
+\begin{remark}
+Krenn et al.~\cite{krenn2026nexus} contract at the three edges through one vertex; here we contract at the three edges of a triangle instead, which is what makes the argument close for $\Psi$. A second, independent proof via the rank of a $3\times3$ contraction determinant is the one formalized in Lean (Section~\ref{sec:verification}); that proof assumes $2\neq0$ in $R$. The characteristic-$2$ case rests on the proof above, which is checked by our exact verifiers on all $216$ permutation triples but is not formalized.
+\end{remark}
+
+\paragraph{Dimension count.} Each matching has a one-parameter rescaling gauge, so $\dim\overline{\M_{4,d}}\le\min(d^4,6d^2-3)$. Exact Jacobian ranks modulo $p\in\{101,65537\}$ give equality for $d\in\{2,3,4,5\}$ (values $16,51,93,147$). At $d=3$ the closure has dimension $51<81$, so a generic four-qutrit state is out of reach; Theorem~\ref{thm:nogo} shows that $\Psi$, which is far from generic, is too.
+
+\section{What does produce \texorpdfstring{$\ket{\AME}$}{AME(4,3)}}
+
+\begin{proposition}[No interference, no AME]\label{prop:nonneg}
+With weights in $\mathbb{R}_{\ge0}$, a $K_4$ experiment populates at most $3$ of the $9$ kets of $\Psi$ without populating any other ket, and a $K_6$ experiment with two heralded paths (detected in mode $0$) at most $6$. So neither produces $\Psi$.
+\end{proposition}
+\begin{proof}
+Without cancellation, every nonzero matching term must land on a codeword of the tetracode, whose minimum distance is $3$. On $K_6$ every perfect matching contains a signal--signal edge $\{r,s\}$, and the term factors as $W^{(rs)}_{c_rc_s}\cdot M^{(tu)}_{c_tc_u}$ with $M^{(tu)}\ge0$ collecting the rest. If $M^{(tu)}_{c_tc_u}>0$ and $W^{(rs)}$ had two positive entries, two populated kets would differ in at most two coordinates, which is impossible; symmetrically for $M^{(tu)}$. So each of the six signal--signal edges supports at most one codeword. On $K_4$ the same argument applies to each of the three matchings.
+\end{proof}
+An exact Boolean SAT check shows that nonnegative weights also fail on $K_8$.
+
+\begin{theorem}[Four heralds suffice]\label{thm:k8}
+On $K_8$, with signal paths $0,1,2,3$ ($d=3$) and heralded paths $4,5,6,7$ detected in mode $0$, there are weights in $\mathbb{Q}(\zeta_8)=\mathbb{Q}[z]/(z^4+1)$ for which the sum over all $105$ perfect matchings equals $\Psi$ on all $81$ signal kets.
+\end{theorem}
+The weights are given in closed form in the certificate file (\texttt{x46a\_certificates.json}): herald--herald weights $H_{45}=H_{67}=1$ and $0$ otherwise; signal--herald vectors built from $\alpha=(z+z^3)/2$ (so $\alpha^2=-1/2$) and $i=z^2$; and signal--signal matrices fixed by a parity-basis ansatz and transformed back to the computational basis. We verify the identity by expanding all $105$ matchings exactly in $\mathbb{Q}(\zeta_8)$, and again modulo $65537$ (with $z\mapsto 16$) and modulo $101$ ($0/81$ mismatches each time). Two heralds ($K_6$) remain open over $\mathbb{C}$; the closure there has dimension $71<81$.
+
+\begin{proposition}[A $(3{+}1)$-photon source suffices]\label{prop:hyper}
+Allow, on four paths without ancillas, three-photon sources on each triple of paths together with single-photon sources. Then $\Psi$ is produced exactly with all weights in $\{0,1\}$.
+\end{proposition}
+\begin{proof}
+Every tetracode codeword other than $0000$ has weight $3$, so it has exactly one zero coordinate. Put the single-photon source of path $r$ in mode $0$, and let the three-photon source on the other three paths emit the codewords whose zero sits at path $r$ (with $0000$ assigned once). The four assignments are disjoint and cover all nine codewords; the full expansion is checked in Lean over every commutative ring (\texttt{hyper31\_ame43\_has\_solution}).
+\end{proof}
+
+\section{Exact versus border constructibility on \texorpdfstring{$K_4$}{K4}}
+
+Because $\M_{4,d}$ is a sum of three cones, limits $\epsilon^{-1}\bigl(U_1(\epsilon)+U_2(\epsilon)+U_3(\epsilon)\bigr)$ with $\sum U_m(0)=0$ lie in the closure, as for the border rank of the W state.
+
+\begin{theorem}\label{thm:border}
+The following states are not in $\M_{4,d}(R)$ but are in its closure, with explicit Laurent-polynomial certificates over $\mathbb{Z}[1/2,\epsilon,\epsilon^{-1}]$ of fidelity $1-O(\epsilon^2)$:
+\begin{enumerate}
+\item $\Psi_{\mathrm{exc},2}=\sum_{i+j+k+l=2}\ket{ijkl}$ ($d=3$), not in $\M_{4,3}(R)$ for every integral domain $R$;
+\item the qutrit Dicke state $\ket{D_4^{(2,1,0,0)}}$ ($d=3$), not in $\M_{4,3}(R)$ when $\mathrm{char}\,R\neq2$;
+\item the Kronecker square $\ket{W_4}^{\boxtimes2}$ ($d=4$), not in $\M_{4,4}(R)$ when $\mathrm{char}\,R\neq2$.
+\end{enumerate}
+\end{theorem}
+The non-membership proofs again use Lemma~\ref{lem:triangle}: for (1) a $t$-adic valuation argument forces $A,B,C$ to be diagonal of a special shape and then an explicit triple violates the lemma; (3) reduces to (1) and (2) by local maps $R^4\to R^3$ and Lemma~\ref{lem:functor}. For example, the certificate for (1) is, with $\ket{S_2}=\ket{20}+\ket{11}+\ket{02}$,
+\begin{multline*}
+\tfrac1\epsilon(\ket{00}+\epsilon\ket{S_2})_{12}(\ket{00}+\epsilon\ket{S_2})_{34}
+-\tfrac1{2\epsilon}(\ket{00}-2\epsilon\ket{11})_{13}(\ket{00}-2\epsilon\ket{11})_{24}\\
+-\tfrac1{2\epsilon}(\ket{00}-2\epsilon\ket{11})_{14}(\ket{00}-2\epsilon\ket{11})_{23}
+=\Psi_{\mathrm{exc},2}+O(\epsilon).
+\end{multline*}
+Full proofs and all certificates are in the accompanying files.
+
+\begin{proposition}\label{prop:fid}
+$\sup_{\phi\in\M_{4,3}(\mathbb{C})}F(\Psi,\phi)\ge 2/3$.
+\end{proposition}
+\begin{proof}
+An explicit curve with coefficients in $\{0,\pm1\}$ and a single $\epsilon^{-1}$ pole tends to $X_0=\sum_{j\in\{1,2\},\,i\in\F_3}\ket{i,j,i+j,i+2j}$, six of the nine kets of $\Psi$. Then $F(\Psi,X_0)=6^2/(9\cdot6)=2/3$.
+\end{proof}
+Numerical optimization stalls at the same value, and we conjecture that $2/3$ is sharp, which would imply $\Psi\notin\overline{\M_{4,3}}(\mathbb{C})$.
+
+\paragraph{Qubits over $\F_2$.} Although $\overline{\M_{4,2}}(\mathbb{C})$ is all of $(\mathbb{C}^2)^{\otimes4}$, exhaustive enumeration gives $|\M_{4,2}(\F_2)|=64{,}240$ of $65{,}536$. The missing tensors form one $\mathrm{GL}_2(\F_2)^{\otimes4}$ orbit, with representative $\ket{0000}+\ket{0111}+\ket1\ket{W_3}$; that tensor does lie in $\M_{4,2}(\mathbb{Z}[\lambda]/(\lambda^3+3\lambda^2-1))\subset\M_{4,2}(\mathbb{R})$, and the defining cubic is irreducible modulo $2$.
+
+\section{Three-photon sources: does complex interference help?}\label{sec:three}
+
+Li and Liu~\cite{liliu2026} study GHZ states from three-photon sources on $N=3m$ paths. A $3$-graph is \emph{$d$-rigid} if it is the disjoint union of $d$ perfect matchings and has no other perfect matchings; $f_3(n)$ is the largest $d$ for a $d$-rigid $3$-graph on $n$ vertices, and $g_3(m)$ the same for balanced tripartite $3$-graphs with parts of size $m$. With nonnegative weights these are exactly the GHZ dimensions reachable. They prove $g_3(3)=6$, $f_3(9)=13$ and $6\le g_3(4)\le8$. We consider three weighted models over a commutative integral domain $R$, in increasing generality: (M1a) each hyperedge carries one colour and one weight; (M1b) each hyperedge carries an independent weight $W_e^{(c)}$ for every colour; (M2) each hyperedge $(u,v,w)$ carries weights $W^{abc}_{uvw}$ for every mode triple. The target is the GHZ tensor $\Delta$, equal to $1$ on constant colourings and $0$ elsewhere.
+
+\begin{theorem}[Model M1a on $9$ vertices]\label{thm:m1a}
+If an M1a system on $9$ vertices produces $\Delta$ with $D$ colours over an integral domain, then it contains a $D$-rigid $3$-graph. Hence $g_3^{R,\mathrm{M1a}}(3)=6$ and $f_3^{R,\mathrm{M1a}}(9)=13$.
+\end{theorem}
+\begin{proof}
+Let $S_c$ be the hyperedges of colour $c$ with nonzero weight; these are disjoint. The amplitude of the constant colouring $c$ is $1$, so some perfect matching $M_c\subseteq S_c$ has a nonzero product. Let $M=\{f_1,f_2,f_3\}\subseteq\bigsqcup_cM_c$ be any perfect matching, with $f_k\in M_{c_k}$. If $c_1,c_2,c_3$ are distinct, the colouring equal to $c_k$ on $f_k$ is induced only by $M$, so its amplitude is the product of three nonzero weights, but it must be $0$: contradiction. If $c_1\neq c_2=c_3$, then $f_2,f_3$ are two edges of $M_{c_2}$, whose third edge must be the complement $f_1$, contradicting $S_{c_1}\cap S_{c_2}=\varnothing$. So $M=M_c$ for some $c$. Combine with $g_3(3)=6$, $f_3(9)=13$ from~\cite{liliu2026}.
+\end{proof}
+
+\begin{theorem}[Model M1b on $K^{(3)}_{3,3,3}$]\label{thm:m1b}
+There is no M1b system on $K^{(3)}_{3,3,3}$ producing $\Delta$ with $D\ge7$ colours over any integral domain. Hence $g_3^{R,\mathrm{M1b}}(3)=6$.
+\end{theorem}
+\begin{proof}[Proof outline]
+Restrict to $D=7$. For each hyperedge $e$ and colour $c$ let $\mathrm{Cof}_c(e)$ be the sum over the two-edge matchings of the complement. Over an integral domain the equations imply four families of Boolean constraints on the indicators $[W_e^{(c)}\ne0]$ and $[\mathrm{Cof}_c(e)\neq0]$: a vertex expansion $\sum_{e\ni v}W_e^{(c)}\mathrm{Cof}_c(e)=1$; orthogonality $W_e^{(c_1)}\mathrm{Cof}_{c_2}(e)=0$ for $c_1\neq c_2$; exclusion of rainbow matchings; and the fact that a sum with exactly one nonzero term is nonzero. The resulting CNF ($1{,}323$ variables, $12{,}591$ clauses; satisfiable at $D=6$, as Li and Liu's witness requires) is unsatisfiable at $D=7$, certified by a $1{,}593$-step RUP proof that two independent checkers replay.
+\end{proof}
+The step from the algebraic system to the CNF is a written argument; the RUP proof certifies the CNF.
+
+\begin{theorem}[Model M2, tripartite]\label{thm:m2}
+For every field $K$ and every $m\ge2$, no M2 system on $K^{(3)}_{m,m,m}$ produces $\Delta$ with $D>m^2$ colours. Hence $g_3^{\mathbb{C},\mathrm{M2}}(2)=4$ and $6\le g_3^{\mathbb{C},\mathrm{M2}}(3)\le9$.
+\end{theorem}
+\begin{proof}
+Let the parts be $\{u_p\}$, $\{v_r\}$, $\{w_s\}$, and for each $s$ let $A^{(s)}\in K^{m\times D}$ have entries $A^{(s)}_{rj}=\sum_{a,b}W^{abj}_{u_1v_rw_s}$. A colour $j$ is forced to vanish on $\ker A^{(s)}$ only if $e_j^\top$ is in the row space of $A^{(s)}$, which happens for at most $m$ colours. As $D>m^2$, some $j_\star$ is forced for no $s$; pick $\lambda_{w_s}\in\ker A^{(s)}$ with $\lambda_{w_s}(j_\star)=1$. Put $\lambda_{u_2}=e_{j_\star}$ and all other $\lambda=\mathbf 1$, and let $\mathcal F(X)=\sum_c\prod_z\lambda_z(c_z)X_c$. Every perfect matching contains one edge $(u_1,v_r,w_s)$, whose factor is $(A^{(s)}\lambda_{w_s})_r=0$, so $\mathcal F(\omega)=0$; but $\mathcal F(\Delta)=\prod_s\lambda_{w_s}(j_\star)=1$, since $u_2$ and $u_1$ lie in no common hyperedge.
+\end{proof}
+An explicit example at $D=9$ shows that one-vertex contractions of this kind cannot go below $m^2$, so closing $g_3^{\mathbb{C},\mathrm{M2}}(3)$ needs a multi-vertex invariant.
+
+\begin{theorem}\label{thm:g34}
+$g_3(4)=6$.
+\end{theorem}
+\begin{proof}[Proof (computer-assisted)]
+The lower bound is Li and Liu's construction. Suppose a $7$-rigid $H=\bigsqcup_{c=0}^6M_c\subseteq K^{(3)}_{4,4,4}$ exists. After relabelling, $M_0=\{(0,0,0),(1,1,1),(2,2,2),(3,3,3)\}$, and $M_1,\dots,M_6$ use six of the remaining $15$ hyperedges through the first vertex of part~$1$. An exhaustive bitmask search over all $\binom{15}{6}=5{,}005$ such choices, extending each to all candidate families and testing for extra perfect matchings among the $576$ of $K^{(3)}_{4,4,4}$, finds none. We ran it twice with independently written code: once reduced by a symmetry group of order $12$ ($457$ orbits, $331{,}697$ nodes) and once with no symmetry reduction ($4{,}235{,}092$ nodes); a CaDiCaL run on the unreduced CNF agrees.
+\end{proof}
+
+\section{What is checked, and how}\label{sec:verification}
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}p{5.2cm}>{\raggedright\arraybackslash}p{9.8cm}@{}}
+\toprule
+Result & Check \\
+\midrule
+Thm~\ref{thm:nogo}, $2\neq0$ in $R$ & Lean 4: \texttt{ame43\_no\_pair\_source\_solution}, \texttt{ame43\_slocc\_orbit\_no\_solution} \\
+Thm~\ref{thm:nogo}, $\mathrm{char}\,R=2$ & written proof; Step~2 case check (all $216$ permutation triples) by two exact verifiers; not in Lean \\
+Prop.~\ref{prop:nonneg} & written proof; SAT for $K_8$ \\
+Thm~\ref{thm:k8} & two exact verifiers, $\mathbb{Q}(\zeta_8)$, $\F_{65537}$, $\F_{101}$ \\
+Prop.~\ref{prop:hyper} & Lean 4: \texttt{hyper31\_ame43\_has\_solution} \\
+Thm~\ref{thm:border}, Prop.~\ref{prop:fid}, $\F_2$ census & written proofs; two exact verifiers \\
+Thm~\ref{thm:m1a} & Lean 4: \texttt{m1a\_9vertex\_reduces\_to\_rigid} (reduction step) \\
+Thm~\ref{thm:m1b} & RUP proof replayed by two checkers; CNF reduction written \\
+Thm~\ref{thm:m2} & Lean 4: \texttt{m2\_tripartite\_polychromatic\_no\_solution} \\
+Thm~\ref{thm:g34}, upper bound & two independent exact searches + CaDiCaL; not in Lean \\
+Thm~\ref{thm:g34}, lower bound & Lean 4 kernel \texttt{decide}: \texttt{liLiu\_g3\_4\_d6\_kernel\_verified} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The Lean files (Lean v4.34.1, Mathlib pinned) contain no \texttt{sorry} and no \texttt{native\_decide}; every listed theorem depends only on \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The $K_4$ model is stated with the definitions of \texttt{MonochromaticQuantumGraph.lean}. The two verifiers per campaign share no code: one is Python standard library with no floating point, the other C++; each also rejects a set of deliberately corrupted certificates.
+
+\subsection*{How to verify}
+From the root of the archive, run \texttt{sh run\_all.sh}. It needs \texttt{python3} (standard library only) and a C++17 compiler; if \texttt{lake} is installed it also builds the Lean project. Expected final lines of the four verifier logs in \texttt{logs/}:
+\begin{itemize}
+\item \texttt{x46a\_verifier\_v1.log}: \texttt{VERDICT: ALL 7 GATES (0..6) + 10/10 TAMPER REJECTIONS PASSED};
+\item \texttt{x46a\_verifier\_v2.log}: \texttt{ALL 55/55 CLEAN-ROOM V2 CHECKS PASSED FOR X-46a};
+\item \texttt{x46b\_verifier\_v1.log}: \texttt{VERIFIED ALL X-46b CLAIMS};
+\item \texttt{x46b\_verifier\_v2.log}: \texttt{ALL 22/22 CLEAN-ROOM V2 CHECKS PASSED FOR X-46b};
+\end{itemize}
+and, with Lean, \texttt{Build completed successfully}. On an Apple M5 Max (18 cores) with Python~3.9.6 and Apple clang~21, the four verifiers took $264$ seconds wall time in total, most of it the C++ check of the three-photon part ($213$ seconds). That rerun did not include the Lean build (\texttt{lake} not installed); the archived \texttt{logs/lean\_build.log} is from our earlier run.
+
+\section{What this paper does not show}
+
+\begin{itemize}
+\item Theorem~\ref{thm:nogo} rules out \emph{exact} production of $\ket{\AME}$ on $K_4$. It does not rule out approximate production: Proposition~\ref{prop:fid} gives fidelity at least $2/3$ with the closure, and that $2/3$ is sharp is a conjecture supported only by numerical optimization. Whether $\Psi\in\overline{\M_{4,3}}(\mathbb{C})$ is open.
+\item Two heralds ($K_6$) are open over $\mathbb{C}$. We show only that nonnegative weights fail there (Proposition~\ref{prop:nonneg}); the smallest heralded construction we have is $K_8$ (Theorem~\ref{thm:k8}).
+\item Not every step is machine-checked. The characteristic-$2$ case of Theorem~\ref{thm:nogo} and the reduction from the algebraic system to the CNF in Theorem~\ref{thm:m1b} are written arguments; the upper bound $g_3(4)\le6$ rests on two exhaustive searches and a SAT run, not on Lean; and the Lean statement for Theorem~\ref{thm:m1a} covers only the reduction step, with the values $g_3(3)=6$, $f_3(9)=13$ taken from~\cite{liliu2026}.
+\item For general polychromatic sources we have only $6\le g_3^{\mathbb{C},\mathrm{M2}}(3)\le 9$; whether complex weights help there is open.
+\item All results concern the graph and hypergraph models as defined in Section~1 and Section~\ref{sec:three}. They say nothing about linear-optical setups outside these models, and our search for prior results on $\ket{\AME}$ in this model was not exhaustive (Section~\ref{sec:prior}).
+\end{itemize}
+
+\section{Prior work}\label{sec:prior}
+
+The question of which states the pair-source graph model produces goes back to~\cite{krenn2017quantum,gu2019graph3}. For GHZ states, \cite{mantey2023} proved the four-path case ($D\le3$) by a Gr\"obner basis computation; \cite{cervera2022} (by SAT) and \cite{chandran2024} (combinatorially) proved restricted cases; and \cite{krenn2026nexus} proved that no $D$-dimensional GHZ state on $N$ paths is produced for even $N\ge4$ and $D\ge N$. Krenn et al.\ report a later Lean proof of the remaining cases~\cite{rajasekaran2026}; on 28 November 2026 it was an open pull request to the Formal Conjectures repository, and we have not checked it. The design tool PyTheus~\cite{pytheus2023} finds AME$(5,2)$ exactly and AME$(6,2)$ only as a limit of states. We have not found a prior result on AME$(4,3)$ in this model in these works; our search was not exhaustive. The three-photon results build directly on~\cite{liliu2026}.
+
+\paragraph{Changes in v2.} The prior-work paragraph of v1 credited \cite{krenn2026nexus} with the general GHZ case; that paper proves the case $D\ge N$ for even $N\ge4$, and this version says so. v1 also said that the PyTheus AME setups use ancillas, which we could not confirm; that claim is removed. We added the sections ``How to verify'' and ``What this paper does not show'' and shortened the abstract. The theorems, certificates, verifiers and Lean project are unchanged.
+
+\paragraph{AI assistance.} Searches, verifiers, Lean formalizations and drafts of this note were produced with substantial help from AI assistants, including Claude (Anthropic). The author directed the work, re-ran every verifier and the Lean build, and checked the arguments.
+
+\paragraph{Files.} The accompanying archive contains the certificates, both verifiers for each part, the RUP proof, the Lean project, and logs of the runs.
+
+\begin{thebibliography}{99}
+\bibitem{krenn2017quantum} M.~Krenn, X.~Gu, A.~Zeilinger, \emph{Quantum experiments and graphs: multiparty states as coherent superpositions of perfect matchings}, Phys.\ Rev.\ Lett.\ 119, 240403 (2017).
+\bibitem{gu2019graph3} X.~Gu, L.~Chen, A.~Zeilinger, M.~Krenn, \emph{Quantum experiments and graphs III: high-dimensional and multiparticle entanglement}, Phys.\ Rev.\ A 99, 032338 (2019).
+\bibitem{krenn2026nexus} M.~Krenn, M.~Firsching, G.~Tsoukalas, R.~Gajjala, X.~Gu, S.~Chaudhuri, \emph{A tensor-algebraic no-go theorem for high-dimensional photonic Greenberger--Horne--Zeilinger states discovered with AlphaProof Nexus}, arXiv:2611.26300 (2026).
+\bibitem{liliu2026} H.~Li, X.~Liu, \emph{Unbounded GHZ dimension from fixed-order multiphoton sources}, arXiv:2611.32673 (2026).
+\bibitem{helwig2012ame} W.~Helwig, W.~Cui, A.~Riera, J.~I.~Latorre, H.-K.~Lo, \emph{Absolute maximal entanglement and quantum secret sharing}, Phys.\ Rev.\ A 86, 052335 (2012).
+\bibitem{goyeneche2015ame} D.~Goyeneche, D.~Alsina, J.~I.~Latorre, A.~Riera, K.~\.Zyczkowski, \emph{Absolutely maximally entangled states, combinatorial designs and multi-unitary matrices}, Phys.\ Rev.\ A 92, 032316 (2015).
+\bibitem{mantey2023} K.~Mantey, \emph{Proof of Krenn's conjecture for $n=4$}, GitHub repository \texttt{bafflingbits/graph\_n4\_solution} (2023).
+\bibitem{cervera2022} A.~Cervera-Lierta, M.~Krenn, A.~Aspuru-Guzik, \emph{Design of quantum optical experiments with logic artificial intelligence}, Quantum 6, 836 (2022).
+\bibitem{chandran2024} L.~S.~Chandran, R.~Gajjala, A.~M.~Illickan, \emph{Krenn--Gu conjecture for sparse graphs}, in MFCS 2024, LIPIcs 306, 41:1--41:15 (2024).
+\bibitem{pytheus2023} C.~Ruiz-Gonzalez et al., \emph{Digital discovery of 100 diverse quantum experiments with PyTheus}, Quantum 7, 1204 (2023); arXiv:2210.09980.
+\bibitem{rajasekaran2026} R.~Rajasekaran, \emph{the Krenn--Gu conjecture for all even $N\ge6$ and $D\ge3$}, pull request \#6627 to \texttt{google-deepmind/formal-conjectures} (opened 26 September 2026; open on 28 November 2026).
+\end{thebibliography}
+
+\end{document}

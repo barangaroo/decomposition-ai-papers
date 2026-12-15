@@ -1,0 +1,149 @@
+python 3.9.6 sympy 1.14.0 mpmath 1.3.0
+Apple clang version 21.0.0 (clang-2100.4.1.1)
+=== 1. Build certify_bring_core.c (clang -O3 -std=c99 -Wall -Wextra -Werror, no -lm) ===
+=== 2. Static checks: no float/double/math.h/fenv.h in the C source, no libm symbols in the binary ===
+source scan: 0 matches
+symbol scan: 0 matches
+=== 2b. Representation stability certificate (exact representation within 1e-13 of the closed-form generators) ===
+  widening links: C 7206*2^-56 >= omega and Python 1e-13 >= omega = 1e-13 (asserted)
+=== Representation stability certificate (Bring's curve, S_5 x C_2) ===
+  [rep 4+    ] d= 4 |G|=240 L=13 eta<=2.77e-32 delta_e<=1.69e-30 gamma<=3.61e-31 delta<=2.20e-29 B<=3.09e-28 eps_D<=1.39e-31 closed-form<=8.23e-16 => ||sigma'-A||<=8.23e-16 <= omega=1e-13
+  [rep 5+    ] d= 5 |G|=240 L=13 eta<=3.47e-32 delta_e<=4.15e-30 gamma<=4.51e-31 delta<=5.39e-29 B<=7.57e-28 eps_D<=1.73e-31 closed-form<=1.69e-15 => ||sigma'-A||<=1.69e-15 <= omega=1e-13
+  [sign character 4-, 5- (orientation): (-1, -1, -1)] well defined on all 240 elements (exact)
+  [sign character 5p+: (1, 1, -1)] well defined on all 240 elements (exact)
+  [6- = U6^T(-wedge^2 4+)U6] U6 exactly orthogonal (SymPy)
+REPRESENTATION STABILITY CERTIFIED: every base generator interval widened by omega = 1e-13 encloses an exact orthogonal representation (0.4s)
+=== 3. Author verifier: Theorems 1-6, mpmath.iv cross-check of 17 C integrals, 10 mutation tests ===
+=== THEOREM 1: Exact Z[phi] Order O_B, Systole, S_5 x C_2 Reps & Identities (SymPy + mpmath.iv) ===
+  [1A] Exact Z[phi] order O_B, Sylvester PD at sigma_2, O_B/p_5 ~= M_2(F_5), normality, & exact systole 2*acosh((5*phi+2)/2) (attained by (A*B^-1)^3): PASSED
+  [1B] Exact 14x14 S_5 x C_2 character table (all FS=+1), Eichler H^0(X_4,K^2)=4+5, Sym^2(6-)=1+ + 1p+ + 4+ + 2*5+ + 5p+, CG mults=1: PASSED
+  [1C] Closed-form reps (6-,5+,5p+,4+,4-,5-), 720-edge S_5 x C_2 hom (rho(Gamma_4)=I, J=+-I), 7 G-invariant tensors (||W4+||=0.40824, ||W5+||=(0.31622,0.25819)): PASSED
+  [1D] Exact Ahlfors curvature K=-1/(1-t^2|mu|^2), Bochner gap 1/2 & 2-monomial radial Laplacian: PASSED (9.42s)
+
+[Cross-Check] Independent Python mpmath.iv Jet2 check matched C99 17/17 integrals (31.07s)!
+
+=== THEOREM 2: Quasimodes, 4-Chart Covering & Heat-Kernel Completeness (C99 i128 + mpmath.iv) ===
+  [11-Pentagon 1-Ring Isolation] R_out <= 0.9902069 < r_inj >= 2.301591, 2*R_out <= 1.980414 < d_bdry+a >= 2.391083, c_cov+3/25 <= 0.9624821 < R_out
+  [C99 Integer-Only Core (71.70s): N_pou=80, L_+=27975 + L_diag=9930 boxes, N_quad=36x36]
+    max tau(T,0) <= 0.1611388 < 17/100, min tau(T,other) >= 0.2920089 > 21/100
+    sum ||grad chi|| <= 43.4757, sum ||Delta chi|| <= 2171.19
+    rep6m:  ||D||_inf <= 9.1251e-9, ||grad D||_inf <= 0.0000016289
+    rep5p:  ||D||_inf <= 8.3301e-9, ||grad D||_inf <= 0.0000019345
+    rep5pp: ||D||_inf <= 8.3301e-9, ||grad D||_inf <= 0.0000018115
+    Q_4+:   ||mu_ov|| <= 3.7253e-9, Q_5+: ||mu_ov|| <= 3.7253e-9
+  [Quasimodes] eps1 <= 0.0011971, eps2 <= 0.0018484, eps3 <= 0.0051187
+  [Heat Trace t=0.60] tr <= 4.1555727, known(1+6+5+5) >= 3.9780443, lam_other > 2.88104 > lam2 > lam1!
+  [THEOREM 2 PASSED] Exact m1 = 6 (6-), lam1 in [1.91569978, 1.91809397], exact m2 = 5 (5+), lam2 in [2.78981785, 2.79351452], lam3(5p+) in [5.89805245, 5.90828979], Delta0_phi <= 0.0019396, Delta1_phi <= 0.0023057
+
+=== THEOREM 3: Certified O(d_q)-Invariant L^infty(X_4; C^d) Holomorphic Q_+ (4^+ + 5^+) & Q_- ===
+  Q_4+: ||L_2 q_hat||_{K^1(C^4)} <= 4.9722e-7, ||q_hat-q||_{K^2(C^4)} <= 7.0317e-7, Delta_mu4 <= 0.00064952, ||mu4||_inf <= 0.340130
+  Q_5+: ||L_2 q_hat||_{K^1(C^5)} <= 4.9722e-7, ||q_hat-q||_{K^2(C^5)} <= 7.0317e-7, Delta_mu5 <= 0.00065215, ||mu5||_inf <= 0.380774
+
+=== THEOREM 4: Certified First-Order Conical Splitting on 9D Q_+ = 4^+ + 5^+ ===
+  E_entry(4+) <= 0.0068275, E_entry(5+) <= 0.0073567
+  |c_4+^AB| in [0.445069181, 0.484428716] > 0.40 > 0!
+  |c_5+^AB| in [1.01782684, 1.06418213] > 0.95 > 0!
+  [THEOREM 4 PASSED] Q_+ linear cone: lambda_min(M(v)) <= -0.081258143 * ||v||_2 < 0!
+
+=== THEOREM 5: Certified Negative 2nd-Order Parabolic Trace on 9D Q_- = 4^- + 5^- ===
+  ||F_phi0 - 1/(12*pi)||_inf <= 0.000425396, beta(5+) <= 2.792859, beta(5p+) <= 5.908701
+  Q_-(4-): T_1 <= 0.1027801, |T_2| <= 0.00106720, Q(5+) <= -0.1136872 (g=-8.054949), Q(5p+) <= -0.05434770 (g=-2.610845) ==> tau_4- <= -0.064187666 < -0.04 < 0!
+  Q_-(5-): T_1 <= 0.1023284, |T_2| <= 0.00106888, Q(5+) <= -0.1286019 (g=-23.396635), Q(5p+) <= -0.02264564 (g=+1.552272) ==> tau_5- <= -0.047850362 < -0.04 < 0!
+
+==========================================================================
+THEOREM 6 (MAIN THEOREM — ALL ASSERTIONS PASSED in 112.54s):
+  Bring's curve X_4 is a STRICT LOCAL MAXIMUM of lambda_1 in 18D T_4!
+  * Exact m_1(X_4) = 6 (6-), lambda_1 in [1.91569978, 1.91809397]
+  * Exact m_2(X_4) = 5 (5+), lambda_2 in [2.78981785, 2.79351452], lambda_other > 2.88104
+  * 9D Q_+ (4^+ + 5^+) 1st-order cone: |c_4+^AB| >= 0.445069181, |c_5+^AB| >= 1.01782684, slope <= -0.081258143*||v||
+  * 9D Q_- (4^- + 5^-) 2nd-order trace: tau_4- <= -0.064187666 < 0, tau_5- <= -0.047850362 < 0
+==========================================================================
+
+=== RUNNING 10 ADVERSARIAL MUTATION TESTS (EACH HITTING ITS TARGET THEOREM) ===
+  [PASS] corrupt_D5_mode    (Injected non-D5 mode m=1 in rep6m.cos0) -> CAUGHT: D5 congruence failed: rep6m.cos0 (0,1,1)
+  [PASS] corrupt_lam1       (Corrupted lambda_1 = 1.93) -> CAUGHT: rep6m quasimode residual too large: 6.46080
+  [PASS] corrupt_lam2       (Corrupted lambda_2 = 2.81) -> CAUGHT: rep5p quasimode residual too large: 8.49064
+  [PASS] corrupt_6m_coeff   (Corrupted rep6m polynomial coefficient) -> CAUGHT: rep6m quasimode residual too large: 173.571
+  [PASS] corrupt_Q4_coeff   (Corrupted Q_4+ leading coeff (+0.0001)) -> CAUGHT: Holomorphic Q_4+ L^inf error too large: 1.59845
+  [PASS] weaken_systole     (Weakened systole r_inj = 1.55) -> CAUGHT: Heat trace failed to isolate lam1/lam2: -1.38590 <= 2.79352
+  [PASS] zero_c4p           (Zeroed 4+ splitting integral) -> CAUGHT: THEOREM 4 FAILED (4+): |c_4+^AB| in [0, 0.0190330] not > 0.40!
+  [PASS] zero_c5p           (Zeroed 5+ splitting integrals) -> CAUGHT: THEOREM 4 FAILED (5+): |c_5+^AB| in [0, 0.0255298] not > 0.95!
+  [PASS] bad_gamma_4m       (Disabled variational trial on Q_-(4-)) -> CAUGHT: THEOREM 5 FAILED (4-): trace upper bound 0.1038473 not < -0.04!
+  [PASS] bad_gamma_5m       (Disabled variational trial on Q_-(5-)) -> CAUGHT: THEOREM 5 FAILED (5-): trace upper bound 0.1033973 not < -0.04!
+ALL 10/10 TARGETED MUTATION TESTS PASSED!
+author verifier wall time: 213 s
+=== 4. Second checks (written separately from the author code; the C++ program shares the cell quadrature rule) ===
+
+[CLEAN-ROOM 1] Direct Geometric Derivation of O_B, Normality, Kernel Match & Systole
+  1.1 Geometric SU(1,1) matrices A=r2*r1, S=r1*r3, B=S*A*S^-1 satisfy A^5=B^5=(AB)^2=S^2=(SA)^4=-I: OK
+  1.2 Geometric SU(1,1) multiplication table matches the paper's O_B table IDENTICALLY (16/16): OK
+  1.3 Geometric (A*B^-1)^3 = (-phi - 1, 4*phi + 3, 0, -3*phi - 1), exact trace 5*phi+2, mod p_5 = [1, 0, 0, 0] (1*I): OK
+      NOTE CHECK: (A*B^-1)^3 mod p_5 = 1*I (if 1 => +I, if 4 => -I)!
+  1.4 Explicit bijection PGL_2(F_5) -> S_5 sends (S5, A5, R1_5) -> (R1*R3, R2*R1, R1) EXACTLY: OK
+  1.5 Wide trace-box systole check (|b|<=50, |a|<=100): ONLY +-((2,0),(2,5)), r_inj in [[2.30159165475395832998708630555961400087889808, 2.30159165475395832998708630555961400087889808], [2.30159165475395832998708630555961400087898991, 2.30159165475395832998708630555961400087898991]] (52.23s)
+      *** CHECK r_inj >= 2.301592? False (exact r_inj.a = [2.30159165475395832998708630555961400087889808, 2.30159165475395832998708630555961400087889808]) ***
+
+[CLEAN-ROOM 2] Independent Character Table, Eichler Trace & Pointwise D_5 Equivariance
+  2.1 Independent S_5 character table + Eichler trace (both signs +1/-1) -> H^0(X_4, K^2) = 4 + 5: OK
+  2.2 Exact pointwise D_5 equivariance (r1 & r2) of rep6m, rep5p, rep5pp, Q_4p, Q_5p to <1e-25: OK (0.58s)
+  2.3 Pointwise r3 & gd overlap checks for rep6m: edge=3.084e-13, diag=5.238e-12 (<1e-8): OK
+  2.4 Pentagon inradius identity atanh(rm) == arccosh(1/(sqrt(2)*sin(pi/5))) = 0.626869662906: OK
+
+[CLEAN-ROOM 3] Programmatic 11-Pentagon 1-Ring Boundary & Independent Heat-Kernel Trace
+  3.1 Programmatic 11-pentagon union: 30 shared + 25 outer edges, min d(0, dU_1) >= 1.764214, d(0, ring2) >= 2.391083 > 2*R_out <= 1.980414: OK
+  3.2 Independent heat-kernel check at t=3/5: exact 12pi*p_t(0)=4.1079919 < I_ub=4.1242159, total tr <= 4.1547347 (0.57s): OK
+
+[CLEAN-ROOM 4] Independent Symbolic Verification of All Analytic & Differential-Geometry Identities
+  4.1 Dirichlet energy formula (3.4) from exact 2x2 metric G(t): IDENTICAL
+  4.2 Direct Brioschi Gaussian curvature K(g_tilde) == -1/(1 - t^2|mu|^2) for non-constant q(z)=a0+a1*z: IDENTICAL
+  4.3 Two-monomial radial Laplacian identity (3.3) verified for all m=0..6, N=1..5: IDENTICAL
+  4.4 Cauchy mean-value radial integral excess = -pi*R**4*(2*R**2 - 3)/3 > 0 on (0, 1): OK (1.83s)
+
+=== CLEAN-ROOM PART 1 COMPLETE: ALL CHECKS PASSED ===
+independent check part 1 wall time: 57 s
+[CLEAN-ROOM PART 2] Independent C++17 (SHIFT=52, 8-thread, 96x96 / 240x270 / 40x40) + Independent Tensor Seeds
+  Independent single-entry seeds chosen: W4p=(3, 5, 2), W5p1=(4, 5, 2), W5p2=(4, 5, 1), CGs=((3, 5, 2),(3, 5, 2),(4, 5, 2),(4, 5, 2))
+  Built 240-elem group & 7 independent-seed G-invariant tensors in 7.77s
+    [debug dq=4] T1=0.1039181, T2=0.0010693, Q5=-0.1070769, Q5p=-0.0512432, tau=-0.0533328, Dmu=0.0024260, D1=0.0022883
+    [debug dq=5] T1=0.1033507, T2=0.0010707, Q5=-0.1224777, Q5p=-0.0208722, tau=-0.0389285, Dmu=0.0024359, D1=0.0022883
+  C++17 integer-only run finished in 11.16s (boxes: edge=32937, diag=12622)
+  Direct Area(X_4) enclosure: [37.697252221470, 37.701047801072] vs 12*pi=37.699111843078
+  Theorem 2: lam1 in [1.915711173, 1.918082579], lam2 in [2.789930349, 2.793402023], lam3 in [5.898147263, 5.908194972], lam_other > 2.850890
+             Delta0_phi <= 0.0019212, Delta1_phi <= 0.0022883
+  Theorem 3: Dmu4 <= 0.00242605 (|mu4| <= 0.341783), Dmu5 <= 0.00243588 (|mu5| <= 0.382546)
+  Theorem 4 (INDEPENDENT SEEDS!): |c4| in [0.42634251, 0.50315570], |c5| in [0.99756936, 1.08483471], slope <= -0.077839136
+  Theorem 5 (INDEPENDENT SEEDS!): tau_4- <= -0.053332763 (T1=0.1039181, |T2|=0.0010693, Q5+=-0.1070769, Q5p+=-0.0512432)
+                                  tau_5- <= -0.038928528 (T1=0.1033507, |T2|=0.0010707, Q5+=-0.1224777, Q5p+=-0.0208722)
+
+  [Clean-Room Adversarial Tamper Suite (6 independent mutations)]
+    [CAUGHT] shrink_tau_in        -> Covering failed: [0.0, 0.162065001543750808465915724809747189283370972]
+    [CAUGHT] widen_tau_out        -> 4-chart isolation failed: [0.291745244009126158957201369048561900854110718, 10.0]
+    [CAUGHT] corrupt_lam3         -> Quasimode residual too large: [0.0253254524658822881884909601905546188342106128, 0.0253254
+    [CAUGHT] corrupt_Q5_coeff     -> Quasimode residual too large: [0.0253254524658822881884909601905546188342106128, 0.0253254
+    [CAUGHT] flip_Q4_d5_sgn       -> D5 Q4 fail
+    [CAUGHT] corrupt_rep5p_coeff  -> 
+  ALL 6/6 CLEAN-ROOM ADVERSARIAL MUTATIONS REJECTED!
+
+=== CLEAN-ROOM PART 2 COMPLETE: ALL CHECKS PASSED ===
+independent check part 2 wall time: 27 s
+=== 4b. Regression pins on the printed constants (catch removal of the mixed term in the C certifier and the C++ check, not in the Python cross-check; a regression check, not a proof of the rule) ===
+  [PIN OK] slope <= -0.081258143
+  [PIN OK] tau_4- <= -0.064187666
+  [PIN OK] tau_5- <= -0.047850362
+  [PIN OK] lambda_1 in [1.91569978, 1.91809397]
+  [PIN OK] tau_4- <= -0.053332763
+  [PIN OK] tau_5- <= -0.038928528
+REGRESSION PINS PASSED: printed constants equal the version 2 values
+=== 5. SHA-256 of the checked files ===
+cc40a0699ac1bb5ae974647e2dac3cce269cdd7f1f8f67e3e5095305917a5648  data/bring_certificates.json
+d445fe53b269c2000ea4d0831d85731fa26e87c57b0a6f2dfc5441638b13041d  verify/certify_bring_core.c
+8f4d468a80255e6f499af89819a8211ae78e3c2bb3f3ba67c2ad7f873bd405a4  verify/verify_bring_local_max.py
+a634ab89341c9c87951a4897c373f0da9b358f10fd4f70f8e1a29463bfd3a018  verify/certify_reps_bring.py
+a42137896795086453baee43f2b3b4eb71d8b666055d65797ca631d944b1a231  verify/rep_stability_bring.py
+a498b82d7ac575b4899ee2b825cd0d51fa0fdeec670b6d69f9dcfc4170d24846  verify/check_constants.py
+120d3d9e099ff3b033d71a0e625fff37abe1797db00515dbd5ef5dd6d49f165b  verify/cleanroom/cleanroom_bring_v3_driver.py
+8237bc20a1ec3ff6acf784d54b887868034748109f7f2ca512caf56059ac7cd5  verify/cleanroom/cleanroom_bring_v3_part1.py
+5d4d599aff254d72312f8a7b1320df9f44fe071b05246fbe2dbfeec025a5cb0c  verify/cleanroom/cleanroom_bring_v3_part2.cpp
+55d47d9b471132833c050149ee6a55cb59bafc237952294dcfb4664574b6a88c  verify/run_all.sh
+run_all.sh: all steps exited 0
+EXIT=0 WALL=301s

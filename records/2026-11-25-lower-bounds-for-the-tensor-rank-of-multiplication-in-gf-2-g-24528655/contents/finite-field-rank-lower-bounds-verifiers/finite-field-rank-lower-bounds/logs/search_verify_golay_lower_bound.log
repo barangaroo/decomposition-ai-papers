@@ -1,0 +1,14 @@
+=== 1. Verifying Extended Ternary Golay Code G_12 and D(5,6,12) = 2 ===
+  [OK] G_12 verified: [12,6,6]_3 self-dual, wdist={0: 1, 6: 264, 9: 440, 12: 24}, |S0|=132, exact S(5,6,12), self-complementary.
+  [OK] Verified |Aut(S0)| == 95,040 (explicit BFS closure of 4 M_12 generators preserving S0).
+  [OK] Exhaustively verified ALL 12!/95,040 = 5,040 S(5,6,12) systems in S_12-orbit of G_12:
+       pointwise stab(0..4) = 1, distinct systems = 5,040, disjoint from S0 = 144, pairwise-disjoint triples = 0!
+  [PASS] Theorem 2 verified: D(5,6,12) = 2 < 3 => R_{F_3}(D) >= 13 for all 6D division algebras D / F_3!
+
+=== 2. Verifying Uniqueness of [8,4,4]_2 Extended Hamming H_8 and D(3,4,8) = 2 ===
+  [OK] Exhaustively verified uniqueness of [8,4,4]_2 (24 systematic matrices, ALL in H_8 orbit of size 30).
+  [OK] Disjoint from H_8 = 8, pairwise-disjoint triples = 0 => D(3,4,8) = 2 < 3!
+  [PASS] Corollary 3 verified: R_{F_2}(D) >= 9 for all 4D division algebras D / F_2!
+
+ALL GOLAY/STEINER LOWER BOUND CHECKS PASSED WITH 0 ERRORS!
+/usr/bin/python3 -I verify_golay_lower_bound.py  2.33s user 0.12s system 55% cpu 4.446 total

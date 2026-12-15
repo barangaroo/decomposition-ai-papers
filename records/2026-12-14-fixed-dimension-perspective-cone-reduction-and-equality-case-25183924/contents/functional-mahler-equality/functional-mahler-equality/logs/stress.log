@@ -1,0 +1,19 @@
+# cd ../verify && python3 -B -I stress.py  (fresh unzip, 2026-12-14T17:24+0800, arm64, Python 3.12.13)
+[1] Independent recomputations (Gram volumes, degree counts) & shifted-extremizer Santaló check succeeded
+[1D] Independent non-polyhedral geometric slice-identity checks (2 cases):
+    - e^x - x               :  483-gon (4/27)|K||K^o|=1.625509 vs direct quadrature=1.625574
+    - x^2/2 + x on [-1,inf) : 2821-gon (4/27)|K||K^o|=1.348751 vs direct quadrature=1.348760
+[2] Boundary & excluded cases (non-convex counterexample, shift divergence, k-gons, local perturbations) succeeded
+[3] Live mutation tests: 7/7 corruptions rejected:
+    - REJECTED: M1: corrupted ray breaks V^T R = I
+    - REJECTED: M2: wrong homogeneity exponent rejected
+    - REJECTED: M3: shifted extremizer fails M = e^n
+    - REJECTED: M4: dropped vertex from trapezoid rejected
+    - REJECTED: M5: non-interior origin polygon rejected
+    - REJECTED: M6: multi-facet epigraph fails degree-1 check
+    - REJECTED: M7: corrupted Mahler constant rejected
+[4] Python -O refusal verified for both verify.py and stress.py
+ALL STRESS AND MUTATION CHECKS SUCCEEDED in 0.131s
+real 0.17
+user 0.14
+sys 0.02

@@ -1,0 +1,35 @@
+PASS Griesmer g2(8,9)=23>20 so d=8
+PASS w=9: punctured [10,7,3] violates Hamming
+PASS w=10: [10,7,3] violates Hamming
+PASS w=11: [9,7,3] violates Hamming
+PASS w=13: [7,7,2] violates Singleton
+PASS w=17: x+y always has forbidden weight
+PASS w=19: x+y always has forbidden weight
+   w=18, wt(c)=8 -> allowed |c∩Z| values: [1]
+PASS w=18 case wt(c)=8 forces |c∩Z|=1 (or impossible)
+   w=18, wt(c)=12 -> allowed |c∩Z| values: [1]
+PASS w=18 case wt(c)=12 forces |c∩Z|=1 (or impossible)
+   w=18, wt(c)=16 -> allowed |c∩Z| values: []
+PASS w=18 case wt(c)=16 impossible unless c=x
+   w=18, wt(c)=18 -> allowed |c∩Z| values: []
+PASS w=18 case wt(c)=18 impossible unless c=x
+   w=18, wt(c)=20 -> allowed |c∩Z| values: []
+PASS w=18 case wt(c)=20 impossible unless c=x
+   256*B_1 = 1040 + -8*A12 + -16*A16 + -24*A20
+   256*B_2 = -320 + 0*A12 + 64*A16 + 192*A20
+   256*B_3 = -6000 + 56*A12 + -144*A16 + -1112*A20
+   256*B_4 = 0 + 0*A12 + 256*A16 + 4864*A20
+PASS 32 B1 = 130 - A12 - 2A16 - 3A20
+PASS 4 B2 = -5 + A16 + 3A20
+PASS 32 B3 = -750 + 7A12 - 18A16 - 139A20
+PASS B4 = A16 + 19 A20
+PASS 7(32B1)+32(4B2)+32B3 = -64 A20  => 7B1+4B2+B3+2A20=0
+PASS forced A8=130, A12=120, A16=5
+PASS dual weight distribution integral, nonneg, B1..3=0, B4=5
+PASS Griesmer g2(4,8)=15 so z<=1 zero coords in K
+PASS extended Golay [24,12,8]
+   C20 size 256 weights [(0, 1), (8, 130), (12, 120), (16, 5)]
+PASS shortened Golay is [20,8,8] with forced enumerator
+PASS concrete C20: every 4-subset is covered by a weight-8 codeword (4845/4845)
+PASS 300 random permuted pairs (C20, pi C20): none mutually intersecting
+ALL PASS

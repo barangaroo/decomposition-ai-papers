@@ -1,0 +1,469 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,amsmath}
+\usepackage[margin=1.0in]{geometry}
+\usepackage{hyperref}
+\usepackage{url}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\Lc}{\mathsf{L}_7^{c}}
+\newcommand{\Qc}{Q_7^{c}}
+
+\title[Frank--Kasper point sets and the 7-dimensional lattice covering problem]{Exact covering data for three Frank--Kasper point sets, and certificates for the initial steps of the lattice covering problem in dimension $7$}
+\author{Aditya Reddy Pullagurla}
+\address{Independent Researcher}
+\email{aditya@outlook.com.au}
+\date{Version 1 --- November 28, 2026}
+
+\begin{document}
+\sloppy\emergencystretch=3em
+
+\begin{abstract}
+We record exact computations on sphere coverings, checked in rational arithmetic by a
+Python program and a C++ port of it (not independent checks).
+(1)~For the point sets of the Frank--Kasper structures A15 and C15 in $\R^3$ and one
+deformation of A15, the covering densities are $\Theta\approx1.574479$, $1.595404$,
+$1.588441$ and the packing--covering constants are $\gamma\approx1.443376$, $1.421560$,
+$1.507948$; the body-centred cubic lattice has $\Theta\approx1.463503$,
+$\gamma\approx1.290994$.
+(2)~For the Sch\"urmann--Vallentin lattice $\Lc$ we carry out the initial steps of Garber's
+method for dimension~$6$: a rational dual certificate for its local optimality, which is
+their theorem; the $214$ possible types of adjacent unimodular Delaunay simplices;
+certificates excluding $191$ of them; and $650$ simplices with six facet types that the
+determinant test does not exclude. Whether $\Lc$ is the thinnest lattice covering of $\R^7$
+is not decided.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+For a discrete point set $X\subset\R^n$ with point density $\operatorname{dens}X$, packing
+radius $\rho(X)$ (half the smallest distance between two points) and covering radius
+$\mu(X)$, the \emph{covering density} and the \emph{packing--covering constant} are
+\[
+ \Theta(X)=\kappa_n\,\mu(X)^n\operatorname{dens}X,\qquad \gamma(X)=\frac{\mu(X)}{\rho(X)},
+\]
+where $\kappa_n$ is the volume of the unit ball. For a lattice with Gram matrix $Q$ we write
+$\Theta(Q)=\kappa_n\,\mu(Q)^n/\sqrt{\det Q}$.
+
+\subsection*{Three dimensions}
+The body-centred cubic lattice $\mathsf{A}_3^*$ has the smallest covering density among
+lattices in $\R^3$ (Bambah~\cite{Bam}); whether a non-lattice set can do better is open.
+For the packing--covering constant, B\"or\"oczky~\cite{Bor} proved that
+$\gamma(X)\ge\sqrt{5/3}=\gamma(\mathsf{A}_3^*)$ for every point set $X\subset\R^3$.
+The Weaire--Phelan foam~\cite{WP}, whose cells are centred at the points of the
+Frank--Kasper structure A15~\cite{FK}, has less surface area per cell than Kelvin's foam,
+whose cells are centred at $\mathsf{A}_3^*$. So one may ask whether the point sets of
+Frank--Kasper structures also give thinner coverings than $\mathsf{A}_3^*$. Ahrend and
+Dutour Sikiri\'c~\cite{ADS} recently showed that non-lattice periodic sets do beat the best
+known lattices for $\Theta$ in dimensions $6$ and $7$ and for $\gamma$ in dimensions $5$
+to $7$. Theorem~\ref{thm:3d} gives the exact values for A15, C15 and one deformation of
+A15. The answer for these three sets is no.
+
+\subsection*{Seven dimensions}
+The thinnest lattice covering is known in dimensions $n\le5$, and since 21 November 2026
+in dimension $6$: Garber~\cite{Gar} proved that the lattice $\mathsf{L}_6^{c}$ of
+Sch\"urmann and Vallentin~\cite{SV} is the thinnest lattice covering of $\R^6$. In
+dimension $7$ the best known lattice covering is the lattice $\Lc$ of~\cite{SV}, with
+$\Theta\approx2.900024$. This is best known among lattices only: \cite{ADS} gives a
+non-lattice periodic set in $\R^7$ with $\Theta\approx2.734541$.
+In~\cite[Sec.~11]{Gar} Garber writes that for $\Lc$ ``the process of exclusion for all
+additional types seems to require much more computations or an additional idea'' and
+mentions a configuration of more than $600$ simplices with six facet types that is not
+refuted. Section~\ref{sec:7d} carries out the initial steps of his method for $\Lc$ with
+exact certificates and locates where it stops.
+
+\subsection*{Which program checks what}
+The two verifiers of Section~\ref{sec:files} are a Python program and a C++ port of it with
+the same structure, certificates and constants. They guard against arithmetic and
+transcription errors, but they are not independent checks.
+\begin{itemize}
+\item Theorem~\ref{thm:3d}, Proposition~\ref{prop:5d6d}, Theorem~\ref{thm:q7c}(a),(b),
+Proposition~\ref{prop:191} and Proposition~\ref{prop:witness}(b)--(d) are checked by both.
+\item Theorem~\ref{thm:q7c}(c), Proposition~\ref{prop:types} and
+Proposition~\ref{prop:witness}(a),(e) are checked by the script
+\texttt{supplementary\_checks.py} only, a single implementation that imports the exact
+lattice-point enumeration of the Python verifier. With the constants of~\cite{Gar} it
+reproduces his two counts in dimension~$6$.
+\item Statements marked ``numerical'' come from floating-point computations and are not
+proved.
+\end{itemize}
+Section~\ref{sec:notshown} says what the note does not show.
+
+\section{Three Frank--Kasper point sets in dimension 3}
+
+All sets are periodic: $X=\bigcup_{j=1}^{N}(t_j+\Lambda)$ for a lattice $\Lambda$. We use the
+cubic lattice constant $1$.
+\begin{itemize}
+\item \textbf{A15} (space group $Pm\bar3n$, $N=8$, $\Lambda=\Z^3$): the points $(0,0,0)$,
+$(\tfrac12,\tfrac12,\tfrac12)$ and the six points obtained from $(x,\tfrac12,0)$ and
+$(1-x,\tfrac12,0)$ by cyclic permutations of the coordinates, with $x=\tfrac14$.
+\item \textbf{Deformed A15}: the same with $x=\tfrac{6}{25}$. For $x\ne\tfrac14$ the
+operations of $Pm\bar3n$ that exchange the three chain directions with a shift by
+$(\tfrac12,\tfrac12,\tfrac12)$ are lost, and the symmetry group of the set is $Pm\bar3$. This
+set is not the set of cell centres of the Weaire--Phelan foam, which is A15 itself.
+\item \textbf{C15} (the MgCu$_2$ Laves phase, space group $Fd\bar3m$, $N=6$ per primitive
+cell, $\Lambda$ the face-centred cubic lattice): the two points of the $8a$ orbit and the
+four points of the $16d$ orbit per primitive cell; coordinates are in
+\texttt{data/x25\_d3\_C15\_orbit\_cert.json}.
+\end{itemize}
+
+\begin{theorem}\label{thm:3d}
+The exact squared covering radius $\mu^2$, squared minimal distance $4\rho^2$,
+packing--covering constant and covering density of these sets are as in
+Table~\ref{tab:3d}. In particular each of the three sets has a larger covering density and
+a larger packing--covering constant than $\mathsf{A}_3^*$.
+\end{theorem}
+
+\begin{table}[ht]
+\caption{\label{tab:3d}Exact values in dimension $3$. Here $\Theta^2/\pi^2$ is rational.}
+\begin{tabular}{lccccccc}
+set & $N$ & $\mu^2$ & $4\rho^2$ & $\gamma^2$ & $\gamma$ & $\Theta^2/\pi^2$ & $\Theta$\\
+\hline
+$\mathsf{A}_3^*$ & $1$ & $\frac{5}{16}$ & $\frac34$ & $\frac53$ & $1.290994$ & $\frac{125}{576}$ & $1.463503$\\[2pt]
+A15 & $8$ & $\frac{25}{192}$ & $\frac14$ & $\frac{25}{12}$ & $1.443376$ & $\frac{15625}{62208}$ & $1.574479$\\[2pt]
+deformed A15 & $8$ & $\frac{472827}{3610000}$ & $\frac{144}{625}$ & $\frac{157609}{69312}$ & $1.507948$ & see file & $1.588441$\\[2pt]
+C15 & $6$ & $\frac{97}{1536}$ & $\frac18$ & $\frac{97}{48}$ & $1.421560$ & $\frac{912673}{3538944}$ & $1.595404$\\
+\end{tabular}
+\end{table}
+
+\begin{proof}
+For each set the certificate file lists Delaunay polytopes, one for each orbit under the
+symmetries of $X$ (three orbits of tetrahedra for A15 and C15, five for the deformed set,
+one for $\mathsf{A}_3^*$). The verifiers check, in exact arithmetic: that the circumsphere
+of each listed polytope contains no point of $X$ in its interior and exactly the listed
+points on it (by a complete enumeration of the points of each coset within the
+circumradius); and that across every facet of every listed polytope the neighbouring
+Delaunay polytope is the image of a listed polytope under a symmetry of $X$, which is given
+explicitly and checked. A set of Delaunay polytopes that is closed under passing to
+neighbours is the whole Delaunay tessellation, so $\mu^2$ is the largest squared
+circumradius. The minimal distance is computed by exact enumeration.
+\end{proof}
+
+\begin{remark}\label{rem:3d}
+(a) The inequality for $\gamma$ is a special case of B\"or\"oczky's theorem~\cite{Bor}.
+We know of no theorem that implies the inequality for $\Theta$; it concerns these three
+sets only. On 28 November 2026 we looked for the values of Table~\ref{tab:3d} for A15 and
+C15 in~\cite{ADS}, in~\cite{SV}, and with web searches for ``A15'' or ``C15'' or
+``Frank--Kasper'' together with ``covering radius'', ``covering density'' or
+``packing-covering'', and did not find them. The search was not exhaustive, the values are
+elementary, and we make no claim of priority.
+(b) C15 has a smaller $\gamma$ than A15 and a larger $\Theta$.
+(c) Numerical: in floating-point searches over periodic sets with up to six cosets in
+dimensions $3$ and $4$ we found no set with smaller $\Theta$ than $\mathsf{A}_3^*$,
+$\mathsf{A}_4^*$, or smaller $\gamma$ than Horv\'ath's lattice in dimension $4$ (see~\cite{ADS} for
+references). These
+searches are not exhaustive and nothing is proved by them.
+\end{remark}
+
+\begin{proposition}[re-certification of sets of Ahrend and Dutour Sikiri\'c~\cite{ADS}]\label{prop:5d6d}
+The certificate files \texttt{x25\_d5\_ADS\_T1\_gamma}, \texttt{x25\_d6\_ADS\_T1\_gamma} and
+\texttt{x25\_d6\_ADS\_T1\_theta} describe $2$-periodic non-lattice sets with, respectively,
+$\gamma^2=\frac{81}{40}$ in $\R^5$ ($\gamma\approx1.423025$), $\gamma\approx1.409091$ in
+$\R^6$, and $\Theta\approx2.333296$ in $\R^6$, with exact rational values of $\mu^2$ and
+$4\rho^2$ given in the files.
+\end{proposition}
+
+The first value is the value $9/\sqrt{40}$ of~\cite{ADS}. The two six-dimensional sets have
+rational parameters close to those of~\cite{ADS}; their values are slightly worse than the
+records $1.409038$ and $2.333290$ of~\cite{ADS} and still below the best known lattice
+values $1.411081$ and $2.464801$. We include them because they were used to test the
+verifiers on non-lattice sets in higher dimension.
+
+\section{Initial steps of Garber's method in dimension 7}\label{sec:7d}
+
+\subsection{The lattice}
+Let
+\[
+ \Qc=\begin{pmatrix}
+ 12&1&1&1&1&1&5\\ 1&12&1&1&1&1&5\\ 1&1&12&1&1&1&5\\ 1&1&1&12&1&1&5\\
+ 1&1&1&1&12&1&5\\ 1&1&1&1&1&12&-6\\ 5&5&5&5&5&-6&14
+ \end{pmatrix}
+\]
+be the form of~\cite[Sec.~11.5]{SV} (arXiv version), also printed in~\cite[Sec.~11]{Gar}. A direct
+computation shows that $\Qc$ is the Gram matrix of the basis
+$e_1,\dots,e_6,\ \tfrac13(1,\dots,1)-e_6$ of the lattice
+$\Z^7+\Z\cdot\tfrac13(1,\dots,1)$ with respect to the form $x\mapsto 11\,|x|^2+(\sum_ix_i)^2$.
+
+For a simplex $L=\conv\{0,v_1,\dots,v_7\}$ and a positive definite form $Q$ let $B_L(Q)$
+be the $8\times8$ matrix with first row and column $(4,v_1^tQv_1,\dots,v_7^tQv_7)$ and
+remaining entries $v_i^tQv_j$. The circumradius of $L$ with respect to $Q$ is at most $1$
+exactly when $B_L(Q)\succeq0$ (Delone, Dolbilin, Ryshkov and
+\v{S}togrin~\cite{DDRS}; see~\cite[Prop.~7.1]{SV} and \cite[Lemma~5.8]{Gar}). We use the
+following bound in the form given in~\cite[Sec.~5.3]{Gar}.
+
+\begin{lemma}[\cite{SV,Gar}]\label{lem:dual}
+Let $\mathcal L$ be a finite set of simplices in $\R^d$, each with a vertex at the origin,
+and for each $L\in\mathcal L$ let $N_L\succeq0$ be a $(d+1)\times(d+1)$ matrix with entries
+$n_{ij}$, $0\le i,j\le d$. Put $N_L'=(n_{ij})_{i,j\ge1}$, $D_L=\operatorname{diag}(n_{01},\dots,n_{0d})$,
+$P=-\sum_LV_L(N_L'+2D_L)V_L^t$, where $V_L$ has the nonzero vertices of $L$ as columns, and
+$C=4\sum_Ln_{00}(N_L)$. If $P$ is positive definite and $C>0$, then every positive definite
+$Q$ for which all $L\in\mathcal L$ have circumradius at most $1$ satisfies
+\[
+ \det Q\le\Big(\frac{C}{d}\Big)^{d}\frac1{\det P},
+\]
+with equality only if $Q=\frac{C}{d}P^{-1}$.
+\end{lemma}
+
+\begin{proof}
+From $\tr(N_LB_L(Q))\ge0$ one gets $\tr(PQ)\le C$, and the arithmetic--geometric mean
+inequality for the eigenvalues of $Q^{1/2}PQ^{1/2}$ gives the bound. Equality forces all
+these eigenvalues to equal $C/d$.
+\end{proof}
+
+\begin{theorem}\label{thm:q7c}
+\textup{(a) (Sch\"urmann--Vallentin)} $\det\Qc=2\cdot11^6$, the minimum of $\Qc$ is $12$,
+attained by $14$ vectors, and the Delaunay tessellation of $\Qc$ consists of simplices in
+three orbits under the automorphisms of $\Qc$ and translations, with squared circumradii
+$\frac{82}{11}$, $\frac{15}{2}$, $\frac{15}{2}$. Hence $\mu(\Qc)^2=\frac{15}{2}$,
+$\gamma(\Qc)^2=\frac52$ and
+\[
+ \Theta(\Qc)=\frac{225\sqrt{15}\,\pi^3}{9317}\approx2.900024 .
+\]
+\textup{(b)} Let $\mathcal L$ be the set of $2520$ simplices listed in
+\texttt{data/f4\_L7c\_Q7c\_orbit\_cert.json}; they fall into two classes of $1260$. Let
+$N_L=w\,u_Lu_L^t$ with $u_L=(1,-2\alpha_L)$, where $\alpha_L$ are the coordinates of the
+circumcentre of $L$ with respect to its nonzero vertices, and $w=\frac1{960}$ on the first
+class and $w=\frac1{2880}$ on the second. Then $C=7$ and $P=(\tfrac{2}{15}\Qc)^{-1}$ in
+Lemma~\ref{lem:dual}. Consequently every positive definite $Q$ for which these $2520$
+simplices have circumradius at most $1$ satisfies
+\[
+ \det Q\le\frac{2^8\cdot11^6}{15^7}=\frac{453519616}{170859375}\approx2.654344 ,
+\]
+with equality only for $Q=\tfrac{2}{15}\Qc$.\\
+\textup{(c)} The $2520$ simplices are Delaunay simplices of $\Qc$. Hence $\Qc$ is, up to
+scaling, the unique minimiser of the covering density in the closure of its secondary cone.
+\end{theorem}
+
+Theorem~\ref{thm:q7c} is not a new statement. That $\Qc$ is a locally optimal solution of
+the lattice covering problem in the interior of its secondary cone, with $\mu^2=\frac{15}{2}$
+and $\det\Qc=2\cdot11^6$, is \cite[Theorem~11.11]{SV} (numbering of the arXiv version),
+proved there with a MAGMA program in rational arithmetic; and by
+\cite[Proposition~9.2]{SV} the minimum of $\Theta$ over a closed secondary cone is attained
+by one form up to scaling. What we add is the explicit dual certificate with the two
+rational weights of~(b), in the form of~\cite[Lemma~10.1]{Gar}, and a second check of the
+data.
+
+\begin{proof}
+(a) is checked as in the proof of Theorem~\ref{thm:3d}. (b) is an exact computation, done
+by both verifiers. For (c), the supplementary script checks that each of the $2520$
+circumspheres is empty. If $Q$ is in the closure of the secondary cone of $\Qc$ and is
+scaled to covering radius $1$, then the Delaunay triangulation of $\Qc$ refines the
+Delaunay tessellation of $Q$~\cite[Lemma~2.5]{Gar}, so the $2520$ simplices have
+circumradius at most $1$ with respect to $Q$, and (b) applies.
+\end{proof}
+
+We write $\delta_7=2^8\cdot11^6/15^7$. A lattice covering of $\R^7$ with covering radius $1$
+is at least as thin as $\Lc$ exactly when its Gram matrix has determinant at least
+$\delta_7$.
+
+\subsection{Pairs of adjacent simplices}
+Let $\sigma_0=\conv\{0,e_1,\dots,e_7\}$ and, for $x\in\Z^7$ with $\sum_ix_i=2$, let
+$\sigma_x=\conv\{e_1,\dots,e_7,x\}$. Two unimodular simplices with a common facet can be
+mapped to $(\sigma_0,\sigma_x)$ by an affine unimodular map, and $x$ is determined up to a
+permutation of its coordinates and the exchange of the two simplices; following~\cite{Gar}
+we call $x$ the \emph{facet type}.
+
+\begin{proposition}\label{prop:types}
+Let $Q$ be a positive definite form on $\R^7$ with covering radius $1$ and
+$\det Q\ge\delta_7$, and suppose that $\sigma_0$ and $\sigma_x$ are simplices of a Delaunay
+triangulation of $\Z^7$ with respect to $Q$. Then every edge vector $y$ of the triangulation
+satisfies $(\sum_iy_i)^2+\sum_iy_i^2\le64$, there are $1{,}467{,}159$ integer vectors up to
+sign that satisfy this and the parity conditions of~\cite[Lemma~5.2]{Gar} relative to
+$\sigma_0$, and $x$ is, up to a permutation of coordinates, one of $214$ vectors.
+\end{proposition}
+
+\begin{proof}
+This is the argument of~\cite[Lemmas~5.4--5.7, 7.1, 7.2]{Gar} with $7$ in place of $6$. The
+inertia matrix $M$ of $\sigma_0$ has $\tr M\le8$ and $\det M=\frac18\det Q$, so its smallest
+eigenvalue $\lambda$ satisfies $\lambda\big(\frac{8-\lambda}{6}\big)^6\ge\frac18\delta_7$.
+The left-hand side is increasing on $[0,\frac87]$ and is smaller than $\frac18\delta_7$ at
+$\lambda=\frac4{65}$ (exact check). So $\lambda>\frac4{65}$, and an edge $y$, which has
+$y^tQy\le4$, satisfies $(\sum y_i)^2+\sum y_i^2\le4/\lambda<65$. The enumeration of the
+vectors and of the $x$ whose seven edges $x-e_i$ are all in the list is done by the
+supplementary script. With the constants of~\cite{Gar} the same script returns his numbers
+for dimension $6$: norm bound $31$, $17822$ edges and $23$ facet types.
+\end{proof}
+
+\begin{proposition}\label{prop:191}
+For each of the $191$ vectors $x$ listed under \texttt{rejected\_certificates\_7d} in
+\texttt{data/f4\_7d\_step2\_facet\_screen\_certs.json}, every positive definite $Q$ for
+which $\sigma_0$ and $\sigma_x$ both have circumradius at most $1$ satisfies
+$\det Q<\delta_7$; the largest of the $191$ certified bounds is about $2.6222$. So a
+Delaunay triangulation of a lattice covering of $\R^7$ that is at least as thin as $\Lc$
+contains no two adjacent unimodular simplices with one of these $191$ facet types.
+\end{proposition}
+
+\begin{proof}
+For each $x$ the file gives two matrices $N_{\sigma_0},N_{\sigma_x}$ as sums of positive
+integer multiples of squares $uu^t$ of integer vectors, divided by a positive integer. The
+verifiers form $P$ and $C$ of Lemma~\ref{lem:dual}, check $C>0$ and that $P$ is positive
+definite by an exact factorisation, and check that the bound of the lemma is below
+$\delta_7$.
+\end{proof}
+
+The remaining $23$ of the $214$ types are not excluded by the pair test:
+\begin{align*}
+&(1,1,0,0,0,0,0),\ (1,1,1,0,0,0,-1),\ (1,1,1,1,0,-1,-1),\\
+&(2,1,1,0,0,-1,-1),\ (1,1,1,1,0,0,-2),\ (2,1,1,1,-1,-1,-1),\ (1,1,1,1,1,-1,-2),\\
+&(2,1,1,1,0,-1,-2),\ (2,2,1,0,-1,-1,-1),\ (2,1,1,1,1,-2,-2),\ (2,2,2,-1,-1,-1,-1),\\
+&(2,2,1,1,-1,-1,-2),\ (2,1,1,1,0,0,-3),\ (3,2,0,0,-1,-1,-1),\ (3,1,1,0,0,-1,-2),\\
+&(1,1,1,1,1,0,-3),\ (3,1,1,0,-1,-1,-1),\ (3,1,1,1,-1,-1,-2),\ (2,1,1,1,1,-1,-3),\\
+&(3,2,1,-1,-1,-1,-1),\ (2,2,1,1,0,-1,-3),\ (3,2,1,0,-1,-1,-2),\ (3,1,1,1,0,-2,-2).
+\end{align*}
+The first three are the types $B_7$, $A_7$, $C_7$ that occur in the Delaunay triangulation
+of $\Qc$~\cite[Sec.~11]{Gar}. For the other $20$, the floating-point maximum of $\det Q$ over
+the pair is above $\delta_7$ (numerical; between about $2.73$ and $6.01$); no program in the
+archive checks these $20$ values. In dimension $6$ the corresponding numbers are $23$ types, of which
+$18$ are excluded by the pair test and $2$ further types by a search over larger
+configurations~\cite[Sec.~7]{Gar}.
+
+\subsection{A configuration that the relaxation does not exclude}
+In~\cite[Def.~7.4]{Gar} a \emph{configuration} is a finite set of classes of unimodular
+simplices (modulo integer translations and central symmetries) such that (a) no edge is in
+the trivial parity class and every other parity class contains at most one edge up to
+sign; (b) every facet lies in at most two simplices, which are then on opposite sides;
+(c) for every simplex, after the affine map that takes it to $\sigma_0$, all edges are in
+the list of Proposition~\ref{prop:types}. These conditions are necessary for a subset of
+a Delaunay triangulation of a form with covering radius $1$ and determinant at least
+$\delta_7$. Garber's search extends a configuration simplex by simplex and stops a branch
+when the bound of Lemma~\ref{lem:dual}, or the numerical maximum of $\det Q$, falls below
+the threshold.
+
+\begin{proposition}\label{prop:witness}
+The file \texttt{data/f4\_7d\_650simplex\_6type\_witness.json} contains $650$ unimodular
+simplices in $\R^7$ and a rational positive definite matrix $Q_w$ such that
+\begin{itemize}
+\item[(a)] condition \textup{(a)} above holds: the edges represent all $127$ nonzero
+parity classes, each by one vector up to sign;
+\item[(b)] the simplices are pairwise inequivalent under integer translations and central
+symmetries, condition \textup{(b)} holds, and $547$ facets are shared by two simplices;
+\item[(c)] the edges satisfy the norm bound $64$ in the frame of each simplex, so with
+\textup{(a)} condition \textup{(c)} holds; the shared facets have exactly six types,
+namely $B_7$, $A_7$, $C_7$, $(2,1,1,0,0,-1,-1)$, $(2,1,1,1,-1,-1,-1)$ and
+$(1,1,1,1,1,-1,-2)$;
+\item[(d)] every one of the $650$ simplices has circumradius at most $1$ with respect to
+$Q_w$, and $\det Q_w\approx2.674899>\delta_7$;
+\item[(e)] every one of the $650$ simplices is a Delaunay simplex of $Q_w$: its circumsphere
+with respect to $Q_w$ has no point of $\Z^7$ inside and only its eight vertices on it.
+\end{itemize}
+\end{proposition}
+
+So the test ``all circumradii at most $1$ forces $\det Q<\delta_7$'' fails for this
+configuration, which contains three facet types that do not occur for $\Qc$. This is an
+explicit example of the phenomenon reported in~\cite[Sec.~11]{Gar}; we do not know whether
+it is the configuration found there. By (e) the $650$ simplices belong to
+the Delaunay tessellation of $Q_w$. The archive does not compute the covering radius of
+$Q_w$, so we do not know whether $Q_w$ itself gives a covering as thin as $\Lc$; the $650$
+listed simplices have circumradius at most $1$, but other Delaunay cells of $Q_w$ may not.
+We also did not check whether the $650$ classes form one facet-connected patch. The
+proposition therefore says nothing about whether a lattice covering thinner than $\Lc$ exists.
+
+\subsection{Steps that are missing in dimension 7}\label{sec:open}
+A proof along the lines of~\cite{Gar} that $\Lc$ is the thinnest lattice covering of $\R^7$
+would need at least the following, none of which is done here.
+\begin{enumerate}
+\item \emph{Simplices of normalized volume $2$.} The volume bound gives normalized volume
+$V\le2$ for every Delaunay simplex of a form with covering radius $1$ and determinant at
+least $\delta_7$, since $V^2\le8\,(8/7)^7/\delta_7<9$ (exact check). In dimension $6$,
+Garber excludes $V=2$ with the eigenvalue bound $4/\lambda<\frac{15}{4}$
+\cite[Lemma~6.2]{Gar}. In dimension $7$ the same estimate only gives
+$\lambda>0.2962$, that is, $4/\lambda<13.51$, which is far from sufficient. Propositions
+\ref{prop:types} and~\ref{prop:191} therefore concern unimodular simplices only.
+\item \emph{The $20$ additional facet types.} They have to be excluded by an argument that
+uses more than two simplices. Proposition~\ref{prop:witness} shows that extending
+configurations one simplex at a time with the determinant test can run to at least $650$
+simplices without a contradiction.
+\item \emph{The final step.} Even with only the types $A_7$, $B_7$, $C_7$ left, one has to
+show that the triangulation is that of $\Qc$, which has $7!/2=2520$ classes of simplices
+compared with $360$ in dimension~$6$. Theorem~\ref{thm:q7c}(c) would then finish the proof.
+\end{enumerate}
+
+\section{What this paper does not show}\label{sec:notshown}
+\begin{itemize}
+\item It does not show that $\Lc$ is the thinnest lattice covering of $\R^7$; the three
+steps of Section~\ref{sec:open} are missing. It says nothing about non-lattice coverings of
+$\R^7$, where~\cite{ADS} already has $\Theta\approx2.734541<2.900024$.
+\item Theorem~\ref{thm:q7c} repeats \cite[Theorem~11.11 and Proposition~9.2]{SV}; only the
+explicit rational weights are added.
+\item In dimension~$3$ only three point sets are treated. For $\gamma$ the result is a
+special case of~\cite{Bor}. Nothing is shown about other non-lattice sets, and
+Remark~\ref{rem:3d}(c) is numerical.
+\item Propositions~\ref{prop:types} and~\ref{prop:191} concern unimodular simplices only,
+and they use our transfer of the lemmas of~\cite{Gar} from dimension $6$ to $7$, which
+nobody else has reviewed. For $20$ of the $23$ remaining facet types the statement that the
+pair test fails is floating-point only.
+\item The C++ verifier is a port of the Python one, and three statements rest on a single
+script (see the Introduction). The note has not been refereed.
+\end{itemize}
+
+\section{How to verify}\label{sec:files}
+
+The archive that accompanies this note contains
+\begin{itemize}
+\item \texttt{data/}: ten certificate files (integers and fractions written as strings; no
+decimal numbers);
+\item \texttt{verify/verifier\_v1\_py.py}: a verifier in Python that uses only integers
+and the \texttt{fractions} module;
+\item \texttt{verify/verifier\_v2\_cpp.cpp}: a port of it to C++20 with its own
+arbitrary-precision integer and rational types (not an independent check);
+\item \texttt{verify/supplementary\_checks.py}: the single-implementation checks listed in the
+Introduction, labelled S1--S6 in its output (it imports the exact enumeration routine of the Python
+verifier);
+\item \texttt{verify/run\_verify.sh} and \texttt{logs/run\_verify.log}, the log of our run.
+\end{itemize}
+From the top directory of the archive, run
+\begin{verbatim}
+    ./verify/run_verify.sh
+\end{verbatim}
+It needs \texttt{python3} (standard library only) and a C++20 compiler. Each of the two
+verifiers prints ten lines that begin with \texttt{[PASS]} and rejects seven deliberately
+corrupted certificates; the supplementary script prints six \texttt{[PASS]} lines. The last
+line of the output is
+\begin{verbatim}
+    == ALL CHECKS PASSED ==
+\end{verbatim}
+On an Apple M5 Max laptop (one core used) the run took 60 seconds (measured on 28 November 2026).
+
+\subsection*{Use of AI tools}
+The certificates were found by computer search, and the programs and this text were
+produced with substantial help from AI assistants, including Claude (Anthropic) and
+Gemini (Google). The claims rest on the exact certificates and on the written arguments
+above. The note has not been refereed.
+
+\begin{thebibliography}{9}
+\bibitem{ADS} S. Ahrend and M. Dutour Sikiri\'c, \emph{New best-known coverings,
+ packing-coverings and quantizers in low dimensions}, arXiv:2609.30513 (2026).
+\bibitem{Bam} R. P. Bambah, \emph{On lattice coverings by spheres}, Proc.\ Nat.\ Inst.\
+ Sci.\ India \textbf{20} (1954), 25--52.
+\bibitem{Bor} K. B\"or\"oczky, \emph{Closest packing and loosest covering of the space with
+ balls}, Studia Sci.\ Math.\ Hungar.\ \textbf{21} (1986), 79--89.
+\bibitem{DDRS} B. N. Delone, N. P. Dolbilin, S. S. Ryshkov and M. I. \v{S}togrin, \emph{A new
+ construction of the theory of lattice coverings of an $n$-dimensional space by congruent
+ balls}, Math.\ USSR-Izv.\ \textbf{4} (1970), 293--302.
+\bibitem{FK} F. C. Frank and J. S. Kasper, \emph{Complex alloy structures regarded as sphere
+ packings. I. Definitions and basic principles}, Acta Cryst.\ \textbf{11} (1958), 184--190.
+\bibitem{Gar} A. Garber, \emph{The Sch\"urmann--Vallentin lattice $\mathsf{L}_6^{c}$ gives the
+ thinnest lattice sphere covering in dimension six}, arXiv:2611.28562 (21 November 2026).
+ Section and lemma numbers refer to version~1.
+\bibitem{SV} A. Sch\"urmann and F. Vallentin, \emph{Computational approaches to lattice
+ packing and covering problems}, Discrete Comput.\ Geom.\ \textbf{35} (2006), 73--116;
+ arXiv:math/0403272.
+\bibitem{WP} D. Weaire and R. Phelan, \emph{A counter-example to Kelvin's conjecture on
+ minimal surfaces}, Philos.\ Mag.\ Lett.\ \textbf{69} (1994), 107--110.
+\end{thebibliography}
+
+\end{document}

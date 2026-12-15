@@ -1,0 +1,195 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{url}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem*{bremark}{Remark (boundary rule)}
+
+\title{The packing--covering constant of $D_n^+$ for $8 \le n \le 12$, with $\gamma(D_9^+) = \sqrt{17/8}$,\\
+and whole-cell colourings of $E_8$ need at least $2401$ colours\\[4pt]
+\large (computer-assisted; version 2)}
+\author{Aditya Reddy Pullagurla\\ \small Independent researcher, Sydney, Australia\\
+\small ORCID 0009-0005-2870-4637}
+\date{5 December 2026 \quad$\cdot$\quad Version 2 of doi:10.5281/zenodo.24561586 \quad$\cdot$\quad Preprint, not peer reviewed}
+
+\begin{document}
+\sloppy\emergencystretch=3em
+\maketitle
+
+\begin{abstract}
+For the two-coset periodic set $D_n^+ = D_n \cup (D_n + (\tfrac12)^n)$ we determine the covering radius exactly for $8 \le n \le 12$: its square is $n/8$ for even $n$ and $(2n-1)/16$ for odd $n$. With minimal distance $\sqrt 2$ this gives the packing--covering constant (covering radius divided by packing radius) $\gamma(D_n^+)^2 = n/4$ for even $n$ and $(2n-1)/8$ for odd $n$. Version~1 of this note proved only the lower bounds. The new step is the upper bound: a parity estimate reduces the distance to $D_n^+$ to the minimum of two convex quadratics on a simplex, whose maximum lies at one of finitely many explicit vertices. For $n=9$ the vertex values are given in closed form, so the proof can be checked by hand; for all five values of $n$ they are checked in exact rational arithmetic by two programs that share no code and enumerate the vertices in different ways. For $n=9$ the result is $\gamma(D_9^+) = \sqrt{17/8} \approx 1.4577380$. This is smaller than the best lattice values we know in dimension $9$: $1.57982271$ (Li and Zong, arXiv:2609.22887) and $\sqrt{7/3} \approx 1.5275252$ (our earlier Zenodo record). For $n=10$ and $12$ the exact values exceed the best lattice values we know, so $D_n^+$ gives no improvement there; for $n=11$ the same holds if the value $\sqrt{19/8}$ for Anzin's lattice $A_{11}^4$, which we have not rechecked, is correct. Second, any colouring of $\mathbb{R}^8$ that avoids distance $2$ and is constant on each open Voronoi cell of $E_8$ (cell diameter $2$) uses at least $2401$ colours, and $2401$ is attained by a periodic colouring. For colourings by the cosets of a sublattice of $E_8$ both facts are due to Ivanov and Glushkova (arXiv:2609.20436, Theorem~5.4); our only addition is that the lower bound holds for all whole-cell colourings, periodic or not, using Viazovska's theorem in place of Hermite's constant.
+\end{abstract}
+
+\section{Introduction and prior work}
+
+Let $D_n = \{z \in \mathbb{Z}^n : \sum_i z_i \equiv 0 \pmod 2\}$ and $D_n^+ = D_n \cup (D_n + s)$ with $s = (\tfrac12)^n$. For odd $n$ the set $D_n^+$ is not a lattice, since $s \in D_n^+$ but $2s \notin D_n^+$ (see \cite{ADS}, Introduction). For a discrete set $X \subset \mathbb{R}^n$ let $\rho(X)$ be half the minimal distance between points of $X$ and $\mu(X) = \sup_{x \in \mathbb{R}^n} \operatorname{dist}(x, X)$ the covering radius. The packing--covering constant is $\gamma(X) = \mu(X)/\rho(X)$, as in \cite{ADS}. For lattices, Li and Zong \cite[Theorem~1]{LZ} improved the earlier upper bounds on $\gamma$ in dimensions $7$--$10$, among them $\gamma \le 1.57982271$ in dimension~$9$; our earlier record \cite{PA} gives lattices with the smaller values $\gamma_9 \le \sqrt{7/3}$ and $\gamma_{10} \le \sqrt{12/5}$ (not peer reviewed).
+
+Ahrend and Dutour Sikiri\'c \cite{ADS} study the family $D_n^+(\alpha)$ of Cohn, Kumar and Sch\"urmann \cite{CKS} (as described in \cite{ADS}; we have not read \cite{CKS}) and a four-parameter generalisation. They obtain periodic sets in dimensions $5$, $6$ and $7$ whose packing--covering constants are below the best known lattice values, and in their section ``Open questions'' they ask whether similar constructions improve the best known values in higher dimensions. They also report the observation of Agrell and Eriksson \cite{AE} that $D_n^+$ is a better quantizer than the best known lattices in dimensions $7$ and $9$ (as cited in \cite{ADS}). Theorem~\ref{thm:dn} below shows that the undeformed set $D_9^+$ already has $\gamma$ below the lattice values above.
+
+\textbf{Search statement.} On 5 December 2026 we searched Zenodo, the web (including arXiv listings) and Semantic Scholar for works citing \cite{ADS} and \cite{LZ} (the one citing work, arXiv:2612.04192, concerns lattices in dimension $6$) for the covering radius or packing--covering constant of $D_9^+$; the OpenAlex and arXiv search interfaces were rate-limited that day. We read the definitions, results and open questions of \cite{ADS} (v2) and the introduction and Theorem~1 of \cite{LZ} (v1). We found no statement of the value $\mu(D_9^+)^2 = 17/16$ or of the comparison in Corollary~\ref{cor:9}. We could not consult Conway and Sloane \cite{CS}, which treats $D_n^+$ in Chapter~4, and so cannot exclude that the covering radius is recorded there; for even $n$, where $D_n^+$ is a lattice, we expect the values to be classical. This is not a claim of priority.
+
+\section{Results}
+
+\begin{theorem}\label{thm:dn}
+For $8 \le n \le 12$ the minimal distance between distinct points of $D_n^+$ is $\sqrt 2$, and
+\[
+\mu(D_n^+)^2 = R_n := \begin{cases} n/8, & n \text{ even},\\ (2n-1)/16, & n \text{ odd}. \end{cases}
+\qquad\text{Hence}\qquad
+\gamma(D_n^+)^2 = \frac{4R_n}{2} = \begin{cases} n/4, & n \text{ even},\\ (2n-1)/8, & n \text{ odd}. \end{cases}
+\]
+The value $R_n$ is attained at $h_{2m} = ((\tfrac12)^m, 0^m)$ and $h_{2m+1} = (\tfrac14, (\tfrac12)^m, 0^m)$.
+For $n = 9$ every step of the proof can be checked by hand; for $n = 8, 10, 11, 12$ the final vertex evaluation (Lemma~\ref{lem:vertex}) is computer-assisted.
+\end{theorem}
+
+\begin{corollary}\label{cor:9}
+$\gamma(D_9^+) = \sqrt{17/8} = 1.4577379737\ldots$. This is smaller than $1.57982271$ \cite[Theorem~1]{LZ} by $0.12208474$, and smaller than $\sqrt{7/3} = 1.5275252\ldots$ \cite{PA} by $0.0697873$. These are the best values for $9$-dimensional lattices that we know. The covering density of $D_9^+$, $\Theta = \kappa_9 (17/16)^{9/2} = 4.3330917\ldots$ ($\kappa_9$ the volume of the unit ball; $D_9^+$ has one point per unit volume), is larger than the lattice value $4.076691$ of \cite{PA}, so $D_9^+$ is not a better covering.
+\end{corollary}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}rrrrll@{}}
+\toprule
+$n$ & Kissing & $R_n = \mu^2$ & $\gamma(D_n^+)^2$ & $\gamma(D_n^+)$ & Smallest lattice $\gamma$ we know \\
+\midrule
+$8$  & $240$ & $1$       & $2$    & $1.4142136$ & $1.4141304$ \cite[Thm.~1]{LZ}; $1.4140967$ \cite{PA} \\
+$9$  & $144$ & $17/16$   & $17/8$ & $1.4577380$ & $1.5798227$ \cite[Thm.~1]{LZ}; $\sqrt{7/3} = 1.5275252$ \cite{PA} \\
+$10$ & $180$ & $5/4$     & $5/2$  & $1.5811388$ & $\sqrt{12/5} = 1.5491933$ \cite{PA} \\
+$11$ & $220$ & $21/16$   & $21/8$ & $1.6201852$ & $\sqrt{19/8} = 1.5411035$, $A_{11}^4$ \cite{An02} \\
+$12$ & $264$ & $3/2$     & $3$    & $1.7320508$ & $\sqrt{53/20} = 1.6278821$ \cite{PB}; $K_{12}$ \cite{CT}: $\sqrt{8/3}$ \cite[Cor.~4.5]{IG} \\
+\bottomrule
+\end{tabular}
+\caption{Exact values of Theorem~\ref{thm:dn}. ``Kissing'' is the number of points of $D_n^+$ at distance $\sqrt2$ from a given point. $D_8^+ = E_8$. Values from \cite{PA,PB} are our own unreviewed Zenodo records. For $n = 10$ and $12$, $D_n^+$ gives no improvement; for $n = 11$ this rests on the value $\sqrt{19/8}$ for $A_{11}^4$, which we have not rechecked.}
+\label{tab:dn}
+\end{table}
+
+\begin{theorem}\label{thm:e8}
+Let $V = V(E_8)$ be the Voronoi cell of $E_8$ ($\lambda_1^2=2$, covering radius $1$, diameter $D=2$). Suppose $\chi : \mathbb{R}^8 \to \{1,\dots,k\}$ has no two points of the same colour at distance~$2$ and is constant on each open cell $x + \operatorname{int}(V)$ ($x \in E_8$). Then $k \ge 2401$.
+\end{theorem}
+
+Theorem~\ref{thm:e8} concerns upper bounds for the chromatic number of $\mathbb{R}^8$ obtained by colouring the Voronoi cells of a lattice, as in \cite{ABPR,IG}. For colourings by the cosets of a sublattice $\Gamma \subset E_8$, Ivanov and Glushkova \cite[Theorem~5.4]{IG} prove $[E_8:\Gamma] \ge 2401$ with equality for $\Gamma = (3+\omega)E_8$, the colouring of \cite{ABPR} (see \cite[Corollary~4.5]{IG}); their proof also forbids the shell of norm $12$ and then uses Hermite's constant $\gamma_8 = 2$. With the boundary rule in the remark below this colouring satisfies the hypotheses of Theorem~\ref{thm:e8}, so the minimum number of colours there is exactly $2401$. The only new content of Theorem~\ref{thm:e8} is that the lower bound holds for every whole-cell colouring, periodic or not; this uses Viazovska's theorem in place of Hermite's constant. It says nothing about colourings that split cells or use another lattice.
+
+\begin{bremark}
+Let $\Gamma = (3+\omega)E_8$ as in \cite[Theorem~5.4]{IG}, of index $2401$. Give each $x \in \mathbb{R}^8$ the colour $c(x) + \Gamma$, where $c(x)$ is the lexicographically least point of $E_8$ nearest to $x$. This colouring is constant on each open cell and has no two points of the same colour at distance $2$. Indeed, let $\|x-y\| = 2$ with $c(x) + \Gamma = c(y) + \Gamma$, and note $x \in c(x) + V$, $y \in c(y) + V$ (closed cells). If $c(x) \ne c(y)$, then $c(x) - c(y) \in \Gamma \setminus\{0\}$, and by \cite[Theorem~4.4, eq.~(10)]{IG} (applied to the Eisenstein lattice $E_8$, $\lambda_1^2 = 2$) distinct closed cells whose centres differ by a vector of $\Gamma$ are at distance at least $\sqrt{(7/3)\cdot 2} = \sqrt{14/3} > 2$, a contradiction. If $c(x) = c(y) = c$, then $\|x - c\|, \|y - c\| \le 1$ (the covering radius) and $\|x - y\| = 2$ force $y = 2c - x$ and $\|x - c\| = 1$. Since $V \subset B(0,1)$, a point at distance $1$ from $c$ is not interior to $c + V$, so $x$ has a second nearest point $c' \ne c$ of $E_8$, and $c <_{\mathrm{lex}} c'$ because $c = c(x)$. Reflection in $c$ maps $E_8$ to itself and preserves distances, so $2c - c'$ is a nearest point of $E_8$ to $y$; and $c <_{\mathrm{lex}} c'$ gives $2c - c' <_{\mathrm{lex}} c$. Hence $c(y) \ne c$, a contradiction. (We use \cite[Theorem~4.4]{IG} as stated there and did not recheck it.)
+\end{bremark}
+
+\section{Proof of Theorem~\ref{thm:dn}}
+
+\textbf{Packing.} The difference of two points of $D_n^+$ lies in $D_n$ or in $D_n \pm s$; the latter sets consist of vectors with all coordinates in $\tfrac12 + \mathbb{Z}$, of squared norm at least $n/4 \ge 2$ for $n \ge 8$. The nonzero vectors of $D_n$ have squared norm at least $2$, with equality for $e_1 + e_2$. So the minimal distance is $\sqrt2$ and $\rho = \sqrt2/2$, whence $\gamma^2 = \mu^2/\rho^2 = 2\mu^2$.
+
+\textbf{Lower bound.} Let $n = 2m+1$ and $h = h_n$. For $z \in D_n$, each coordinate equal to $\tfrac12$ contributes at least $\tfrac14$ to $\|h - z\|^2$ and the coordinate $\tfrac14$ at least $\tfrac1{16}$, so $\|h-z\|^2 \ge \tfrac{1}{16} + \tfrac m4$. For a point $z + s$ of the other coset, the coordinate $\tfrac14$ contributes at least $\tfrac1{16}$ and each coordinate $0$ at least $\tfrac14$, giving the same bound. Hence $\operatorname{dist}(h, D_n^+)^2 \ge (4m+1)/16 = (2n-1)/16$. For $n = 2m$ the same count gives $m/4 = n/8$. (Version~1 proved these lower bounds by exhaustive enumeration; the programs of Section~\ref{sec:verify} recheck them.)
+
+\textbf{Upper bound.} For $y \in \mathbb{R}$ let $\|y\|_{\mathbb{Z}}$ denote the distance from $y$ to $\mathbb{Z}$.
+
+\begin{lemma}\label{lem:parity}
+For $y \in \mathbb{R}^n$ with $g_i = \|y_i\|_{\mathbb{Z}}$ we have $\operatorname{dist}(y, D_n)^2 \le \sum_i g_i^2 + 1 - 2\max_i g_i$.
+\end{lemma}
+
+\begin{proof}
+Let $z \in \mathbb{Z}^n$ with $|y_i - z_i| = g_i$. If $\sum z_i$ is even, $\operatorname{dist}(y,D_n)^2 \le \sum g_i^2$, and $1 - 2\max g_i \ge 0$ because $g_i \le \tfrac12$. Otherwise move the coordinate $j$ with $g_j = \max_i g_i$ to the other integer neighbour of $y_j$, at distance $1 - g_j$. The coordinate sum changes parity, and the squared distance becomes $\sum g_i^2 - g_j^2 + (1-g_j)^2 = \sum g_i^2 + 1 - 2g_j$.
+\end{proof}
+
+Let $x \in \mathbb{R}^n$, $f_i = \|x_i\|_{\mathbb{Z}} \in [0,\tfrac12]$, and note $\|x_i - \tfrac12\|_{\mathbb{Z}} = \tfrac12 - f_i$. Lemma~\ref{lem:parity} applied to $y = x$ and to $y = x - s$ gives
+\[
+\operatorname{dist}(x, D_n^+)^2 \le \min\Big( \textstyle\sum_i f_i^2 + 1 - 2\max_i f_i,\ \ \sum_i (\tfrac12 - f_i)^2 + 2\min_i f_i \Big).
+\]
+Put $u_i = f_i - \tfrac14 \in [-\tfrac14, \tfrac14]$, $S = \sum_i u_i$, and write $c_n = \tfrac{n}{16} + \tfrac12$. Expanding,
+\[
+A(u) = \textstyle\sum_i u_i^2 + \tfrac{S}{2} - 2\max_i u_i + c_n, \qquad B(u) = \sum_i u_i^2 - \tfrac S2 + 2\min_i u_i + c_n,
+\]
+and $\operatorname{dist}(x, D_n^+)^2 \le \min(A(u), B(u))$. Both $A$ and $B$ are symmetric in the coordinates of $u$, so we may assume $u$ lies in the simplex
+\[
+P = \{u : -\tfrac14 \le u_1 \le u_2 \le \dots \le u_n \le \tfrac14\}.
+\]
+On $P$, $\max u_i = u_n$ and $\min u_i = u_1$ are linear, so $A$ and $B$ are convex quadratics and $H := A - B = S - 2u_1 - 2u_n$ is linear. On $P_+ = P \cap \{H \ge 0\}$ we have $\min(A,B) = B$, and on $P_- = P \cap \{H \le 0\}$ we have $\min(A,B) = A$. A convex function on a polytope attains its maximum at a vertex. Hence
+\[
+\mu(D_n^+)^2 \le \max\Big(\max_{v \in \operatorname{vert} P_+} B(v),\ \max_{v \in \operatorname{vert} P_-} A(v)\Big).
+\]
+The map $u \mapsto -(u_n, \dots, u_1)$ preserves $P$, negates $H$, and carries $B$ to $A$, so the two inner maxima are equal. The vertices of $P$ are $v_j = ((-\tfrac14)^j, (\tfrac14)^{n-j})$, $0 \le j \le n$, and any two of them span an edge. So the vertices of $P_+$ are the $v_j$ with $H(v_j) \ge 0$ together with the points where $H = 0$ on an edge $[v_i, v_j]$ with $H(v_i) > 0 > H(v_j)$.
+
+\begin{lemma}\label{lem:vertex}
+For $8 \le n \le 12$, $\max_{v \in \operatorname{vert} P_+} B(v) = R_n$.
+\end{lemma}
+
+\begin{proof}[Proof for $n = 9$]
+Here $c_9 = \tfrac{17}{16}$, $H(v_0) = \tfrac54$, $H(v_j) = \tfrac{9-2j}{4}$ for $1 \le j \le 8$, and $H(v_9) = -\tfrac54$. So $H > 0$ exactly at $v_0, \dots, v_4$ and $H < 0$ exactly at $v_5, \dots, v_9$.
+
+(i) $B(v_0) = 1$ and $B(v_j) = j/4 \le 1$ for $1 \le j \le 4$.
+
+(ii) Edge $[v_i, v_j]$ with $1 \le i \le 4$, $5 \le j \le 8$. The point with $H = 0$ is $((-\tfrac14)^i, c^{\,d}, (\tfrac14)^{9-j})$ with $d = j - i$, $e = i + j - 9$ and $c = e/(4d)$. There $S = 0$, $u_1 = -\tfrac14$, and $B = (18 - d + e^2/d)/16$. Since $j - \tfrac92$ and $\tfrac92 - i$ are both at least $\tfrac12$ and sum to $d$, we have $|e| \le d - 1$, so $B \le (18 - d + (d-1)^2/d)/16 = (16 + 1/d)/16 \le \tfrac{17}{16}$, with equality only for $(i,j) = (4,5)$, the point $((-\tfrac14)^4, 0, (\tfrac14)^4)$.
+
+(iii) Edge $[v_0, v_j]$, $5 \le j \le 8$. The point with $H=0$ is $(c^{\,j}, (\tfrac14)^{9-j})$ with $c = (j-7)/(4(j-2)) \in \{-\tfrac16, -\tfrac1{16}, 0, \tfrac1{24}\}$, and $B = 149/144,\ 123/128,\ 15/16,\ 67/72$ respectively, all below $\tfrac{17}{16}$.
+
+(iv) Edge $[v_i, v_9]$, $1 \le i \le 4$: the map above sends these points to those of (iii) and $B$ there equals $A$ at the image; since $A = B$ on $\{H=0\}$, the values are again $67/72,\ 15/16,\ 123/128,\ 149/144$.
+
+(v) Edge $[v_0, v_9]$: the point is $u = 0$, with $B = c_9 = \tfrac{17}{16}$.
+
+So the maximum is $\tfrac{17}{16} = R_9$, attained at $u = 0$ (that is, $f = (\tfrac14)^9$) and at $((-\tfrac14)^4, 0, (\tfrac14)^4)$, the vector $u$ of the witness $h_9$ after sorting.
+\end{proof}
+
+\begin{proof}[Proof for $n = 8, 10, 11, 12$ (computer-assisted)]
+The vertex lists of $P_\pm$ have $21, 31, 42, 43$ elements for $n = 8, 10, 11, 12$ (and $30$ for $n = 9$). The two programs of Section~\ref{sec:verify} compute them in different ways and evaluate $B$ on $P_+$ and $A$ on $P_-$ in exact rational arithmetic; the maxima equal $R_n$.
+\end{proof}
+
+Combining the lower bound with Lemma~\ref{lem:vertex} gives $\mu(D_n^+)^2 = R_n$, and Theorem~\ref{thm:dn} follows. \qed
+
+\begin{remark}
+The families (i) and (ii) work for every $n$: $B(v_j) = j/4$, and on the edges with $1 \le i < n/2 < j \le n-1$ the value is $(2n - d + e^2/d)/16$ with $e = i + j - n$. The edges at $v_0$ and $v_n$ were evaluated only by the programs for $n \ne 9$.
+\end{remark}
+
+\section{Proof of Theorem~\ref{thm:e8}}
+(Unchanged from version~1.) The argument is that of \cite[Theorem~5.4]{IG} (forbid the shell of norm $12$, then bound the density of a $\sqrt{14}$-separated set), with Viazovska's theorem in place of Hermite's inequality, which only applies to sublattices. For every nonzero $v \in E_8$ with $\|v\|^2 \le 12$ and every root $r \in \Phi(E_8)$ ($\|r\|^2 = 2$), integrality of $E_8$ and Cauchy--Schwarz give $v \cdot r \in \mathbb{Z}$ and $|v \cdot r| \le \sqrt{24} < 5$, hence $v \cdot r \le 4$. Thus $(\tfrac{1}{2}v)\cdot r \le 2 = \|r\|^2$ for all $240$ roots, so $\tfrac{1}{2}v \in 2V$ and
+\[
+\inf_{p_1,p_2 \in \operatorname{int}(V)} \|v + p_1 - p_2\|^2 = \operatorname{dist}(v, 2V)^2 \le \|v - \tfrac{1}{2}v\|^2 = \tfrac{1}{4}\|v\|^2 \le 3 < 4.
+\]
+Taking the deep hole $w = (\pm 1, 0^7) \in V$ with the sign chosen so that $w \cdot v \ge 0$,
+\[
+\sup_{p_1,p_2 \in \operatorname{int}(V)} \|v + p_1 - p_2\|^2 \ge \|v + 2w\|^2 = \|v\|^2 + 4 w \cdot v + 4 \ge 6 > 4.
+\]
+Since $\operatorname{int}(V)\times\operatorname{int}(V)$ is connected, the intermediate value theorem gives $p_1,p_2 \in \operatorname{int}(V)$ with $\|v + p_1 - p_2\| = 2$. So two cells of the same colour have centres $x, y$ with $\|x - y\|^2 \ge 14$ (norms in $E_8$ are even). By Viazovska's theorem \cite{Vi} on sphere packing in dimension $8$, a subset of $E_8$ with minimal distance $\sqrt{14}$ has upper density at most $(2/14)^4 = 1/2401$ relative to $E_8$, whence $k \ge 2401$. \qed
+
+\section{Verification}\label{sec:verify}
+The archive contains six programs; \texttt{sh verify/run\_all.sh} runs all of them and writes the logs in \texttt{logs/}. All use exact integer or rational arithmetic, and every verdict line is printed only after the assertion that checks it; for the final line of the two $E_8$ programs the assertion checks only the arithmetic $(14/2)^4 = 2401$ and that $14$ is the next norm of $E_8$, since the use of Viazovska's theorem is not machine-checked.
+\begin{itemize}
+\item \texttt{verify\_covering\_radius\_vrep.py} (new; Python 3 standard library, \texttt{fractions.Fraction}): for $8 \le n \le 12$ checks $\lambda_1^2 = 2$ by enumeration, the exact distance $R_n$ from $h_n$ to $D_n^+$, and Lemma~\ref{lem:vertex} by listing the vertices of $P_\pm$ from the vertices of the simplex $P$ and the edge crossings of $H = 0$. It asserts the vertex counts $21, 30, 31, 42, 43$ of $P_+$ (and of $P_-$) for $n = 8, \dots, 12$, which the C++ program finds independently, and prints the full $n = 9$ vertex table of the proof above. As an illustration (not part of the proof) it compares Lemma~\ref{lem:parity}'s bound with the exact distance at $2000$ random rational points.
+\item \texttt{verify\_covering\_radius\_hrep.cpp} (new; C++20, 128-bit integer rationals, no code shared with the Python program): recomputes $R_n$ at $h_n$ by exhaustive enumeration and enumerates the vertices of $P_\pm$ from their $n+2$ defining inequalities, solving every $n \times n$ subsystem exactly and keeping the feasible solutions. It finds the same vertex counts and asserts the maxima equal $R_n$.
+\item \texttt{verify\_dn\_plus\_obstruction.\{py,cpp\}} and \texttt{verify\_8d\_floor\_\{py.py,cpp.cpp\}} (from version~1; computations unchanged, output labels reworded and one assertion added before the final colour-count line): the lower bounds of Theorem~\ref{thm:dn} and the checks of Theorem~\ref{thm:e8}, including all $117{,}360 \times 240 = 28{,}166{,}400$ root inner products.
+\end{itemize}
+The programs do not check Lemma~\ref{lem:parity}, the convexity step, or the use of Viazovska's theorem; these are proved above. Mutation tests make each new program exit with status~$1$: lowering the asserted value of $R_n$ for odd $n$ by $1/1000$, and weakening the vertex enumeration (the Python program without all edge-crossing vertices, or without only those on edges at $v_0$ or $v_n$, which the vertex-count assertion catches; the C++ program with the constraint on $H$ replaced by the vacuous $\pm H \ge -100$). On an Apple M5 Max (one thread) the whole run, including compilation, takes about $18$\,s; exit codes and times are in the archive's \texttt{README.md} and \texttt{logs/}.
+
+\section{Scope and limits}
+\begin{itemize}
+\item Theorem~\ref{thm:dn} is proved for $8 \le n \le 12$ only. For $n=9$ the proof is by hand and is also checked by two programs; for $n = 8, 10, 11, 12$ the vertex evaluation is computer-assisted.
+\item We could not read \cite{CS}, \cite{CKS}, \cite{AE} or \cite{An02}. Statements attributed to \cite{CKS} and \cite{AE} are as reported in \cite{ADS}; the value $\sqrt{19/8}$ for $A_{11}^4$ is as stated in version~1 and is not rechecked here, so the conclusion ``no improvement'' for $n = 11$ is conditional on it. The even-$n$ covering radii may be classical.
+\item The comparison in Corollary~\ref{cor:9} is with lattices. We know of no published non-lattice set in dimension $9$ with smaller $\gamma$, but we did not attempt a systematic search of deformations of $D_9^+$; we do not claim that $D_9^+$ is optimal in any family.
+\item The lattice values from \cite{PA,PB} are our own Zenodo records and have not been peer reviewed.
+\end{itemize}
+
+\section{Changes since version 1}
+Version~1 proved only lower bounds for $\gamma(D_n^+)$ and stated that the covering radii of $D_n^+$ are classical. Version~2 adds the matching upper bound (Lemmas~\ref{lem:parity} and~\ref{lem:vertex}), so the values are exact for $8 \le n \le 12$; adds Corollary~\ref{cor:9}; updates the lattice comparison values in Table~\ref{tab:dn} (\cite{LZ} for $n = 8, 9$ and \cite{PB} for $n = 12$) and replaces percentages by absolute values; replaces the statement about classical covering radii by the search statement of Section~1; and adds two verification programs. Theorem~\ref{thm:e8} and its proof are unchanged, but its context is corrected: version~1 did not cite \cite[Theorem~5.4]{IG}, which already gives the bound $2401$ and its sharpness for sublattice colourings, and it said only that it did not construct a colouring attaining $2401$; version~2 notes that one exists (remark after Theorem~\ref{thm:e8}); the only new part is the extension to all whole-cell colourings. The version~1 programs now use neutral output labels and assert the final colour count.
+
+\section{AI disclosure}
+Text and code were produced with substantial help from AI systems (Google Gemini, Anthropic Claude, OpenAI ChatGPT); the author directed the work and takes responsibility for it.
+
+\begin{thebibliography}{99}
+\bibitem{ADS} S.~Ahrend, M.~Dutour Sikiri\'c, \emph{New best-known coverings, packing-coverings and quantizers in low dimensions}, arXiv:2609.30513v2 (2026), doi:10.48550/arxiv.2609.30513.
+\bibitem{AE} E.~Agrell, T.~Eriksson, \emph{Optimization of lattices for quantization}, IEEE Trans. Inform. Theory \textbf{44} (1998), 1814--1828, doi:10.1109/18.705561.
+\bibitem{An02} M.~M.~Anzin, \emph{The density of a lattice covering for $n = 11$ and $n = 14$}, Russian Math. Surveys \textbf{57} (2002), 407--409, doi:10.1070/RM2002v057n02ABEH000501.
+\bibitem{ABPR} A.~Arman, A.~Bondarenko, A.~Prymak, D.~Radchenko, \emph{Upper bounds on chromatic number of $\mathbb{E}^n$ in low dimensions}, Electron. J. Combin. \textbf{31} (2024), no.~2, P2.35, doi:10.37236/11794; arXiv:2112.13438.
+\bibitem{CKS} H.~Cohn, A.~Kumar, A.~Sch\"urmann, \emph{Ground states and formal duality relations in the Gaussian core model}, Phys. Rev. E \textbf{80} (2009), 061116, doi:10.1103/PhysRevE.80.061116.
+\bibitem{CS} J.~H.~Conway, N.~J.~A.~Sloane, \emph{Sphere Packings, Lattices and Groups}, 3rd ed., Springer, 1999, doi:10.1007/978-1-4757-6568-7.
+\bibitem{CT} H.~S.~M.~Coxeter, J.~A.~Todd, \emph{An extreme duodenary form}, Canad. J. Math. \textbf{5} (1953), 384--392, doi:10.4153/CJM-1953-043-4.
+\bibitem{IG} L.~L.~Ivanov, N.~V.~Glushkova, \emph{New upper bounds for the chromatic numbers of Euclidean spaces}, arXiv:2609.20436v1 (2026), doi:10.48550/arxiv.2609.20436.
+\bibitem{LZ} Y.~Li, C.~Zong, \emph{New lattices with unexpected shallow deep holes}, arXiv:2609.22887v1 (2026), doi:10.48550/arxiv.2609.22887.
+\bibitem{PA} A.~R.~Pullagurla, \emph{New thinnest known lattice coverings in dimensions $8$, $9$, $10$ and lattice packing--coverings in dimensions $7$--$10$}, Zenodo (2026), doi:10.5281/zenodo.24527166.
+\bibitem{PB} A.~R.~Pullagurla, \emph{Exact polar-polytope verification of four lattice covering records in dimensions $8$, $12$, $14$ and $15$}, Zenodo (2026), doi:10.5281/zenodo.24561130.
+\bibitem{Vi} M.~S.~Viazovska, \emph{The sphere packing problem in dimension $8$}, Ann. of Math. \textbf{185} (2017), 991--1015, doi:10.4007/annals.2017.185.3.7.
+\end{thebibliography}
+
+\end{document}

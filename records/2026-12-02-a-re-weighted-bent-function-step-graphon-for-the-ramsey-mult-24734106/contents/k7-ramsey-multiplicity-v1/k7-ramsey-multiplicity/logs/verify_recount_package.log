@@ -1,0 +1,44 @@
+PASS  certificate SHA-256 = d80c144ba8d9e9c96c4f79f932db3c7c9b5a2ebe2d900865fc275890fbf05951
+PASS  shape: n = 10, D = 10^6, 1024 integer entries in [0, D]
+PASS  A[0] = D (red inside the blocks)
+PASS  Q has 496 zeros (including 0)
+PASS  |F| = 32, |G| = 32, |W| = 7
+PASS  round(A/D) = [Q'(z) = 0] at all 1024 points, Q' = Q xor 1_{F u G}
+PASS  (a) all 7 elements of W have A = 10^6 (full red)
+PASS  (b) values on G: [123482, 124524, 125587] (PR #495: 144024)
+      G class sizes: {123482: 8, 124524: 16, 125587: 8}
+PASS  (c) 56 further Q'=1 elements with values [4519, 13719, 14225, 14434]
+      their class sizes: {4519: 24, 13719: 16, 14225: 8, 14434: 8}
+PASS  every other element has A = D if Q' = 0 and A = 0 if Q' = 1 (as in PR #495)
+PASS  three symmetry generators declared
+PASS  generator 1 is a bijective linear map with A(g z) = A(z)
+PASS  generator 2 is a bijective linear map with A(g z) = A(z)
+PASS  generator 3 is a bijective linear map with A(g z) = A(z)
+PASS  cand.red: header n, D and weight classes match the input
+PASS  cand.blue: header n, D and weight classes match the input
+PASS  data/inputs/cand.txt is the certificate's A and D
+      t_red  = 2469159423750201650597198297868582596159887421902681816960182408504212528021153227636388363801725765672933050287333623 / 7205759403792793600000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+      t_blue = 4055643332429122916442003310814972874965133144500783499901619448856301510535728180238057373912655972883 / 14073748835532800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+      t      = 4545648809953912583815503993005848708142035591887082968909811566318638901415446055918273739245005623789029050287333623 / 7205759403792793600000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+      t*2^20 = 4545648809953912583815503993005848708142035591887082968909811566318638901415446055918273739245005623789029050287333623 / 6871947673600000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+      t*2^20 = 0.6614789614037599798489105877533218456871...
+PASS  t equals the stated exact fraction
+PASS  30-digit truncation 0.661478961403759979848910587753
+PASS  t*2^20 <= 0.6614789615 and < 0.66147896141
+PASS  pr495.red: header n, D and weight classes match the input
+PASS  pr495.blue: header n, D and weight classes match the input
+PASS  dem2026.red: header n, D and weight classes match the input
+PASS  dem2026.blue: header n, D and weight classes match the input
+PASS  PR #495 rebuild reproduces its published numerator exactly
+PASS  [Dem2026] rebuild reproduces its published numerator exactly
+      PR #495   t*2^20 = 0.661498613829962759636006590307...
+      [Dem2026] t*2^20 = 0.682544652839519560677845214071...
+PASS  strictly below PR #495 (exact); gap = 1.9652e-05, relative 2.971e-05
+PASS  strictly below [Dem2026] (exact); gap = 0.0210657
+      share of the [Dem2026] gap due to PR #495: 0.02105 of 0.02107
+PASS  below DFL2012 0.6869 and JST1996 0.835
+PASS  recount red from the certificate equals counts/cand.red (28961 lines, 300 s)
+PASS  recount blue from the certificate equals counts/cand.blue (2844 lines, 13 s)
+
+ALL CHECKS PASS
+python3 verify/verify.py --recount  369.09s user 3.35s system 118% cpu 5:14.28 total

@@ -1,0 +1,188 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,amsmath}
+\usepackage[margin=1.0in]{geometry}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\DeclareMathOperator{\dist}{dist}
+
+\title[Colorings of $\mathbb{R}^d$ with a forbidden distance interval]{Colorings of $\mathbb{R}^d$, $d=4,\dots,7$, avoiding a forbidden interval of distances}
+\author{Aditya Reddy Pullagurla}
+\address{Independent Researcher}
+\email{aditya@outlook.com.au}
+\date{\today}
+
+\begin{document}
+
+\begin{abstract}
+Let $\chi(\R^d,[1,\ell])$ be the least number of colors needed to color $\R^d$ so that no
+two points of the same color are at a distance in $[1,\ell]$. We give explicit lattice
+colorings showing, for example, $\chi(\R^4,[1,3/2])\le 112$,
+$\chi(\R^7,[1,3/2])\le 2\cdot3^7$, $\chi(\R^7,[1,2])\le 4^7$ and
+$\chi(\R^7,[1,3])\le 2\cdot5^7$; in all we give twelve bounds for $d=4,5,6,7$ and
+$\ell\in\{3/2,2,3\}$. As far as we know, no explicit bounds for these values of $\ell$
+have been published in these dimensions; the explicit bounds we found for $d=4,\dots,7$
+require $\ell<1.081$. Each coloring is checked in exact rational arithmetic by two independently
+written verifiers that use only the Python standard library.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+For $\ell\ge1$ let $\chi(\R^d,[1,\ell])$ be the least $k$ such that $\R^d$ can be
+colored with $k$ colors so that no two points of the same color have distance in
+$[1,\ell]$. For $\ell=1$ this is the chromatic number of $\R^d$. Upper bounds in small
+dimensions come from lattice colorings \cite{ABPR,IG}. Ivanov and Glushkova \cite{IG}
+observed that such colorings also work on a short interval $[1,\ell]$, with $\ell$
+slightly above $1$; for instance $\chi(\R^4,[1,\ell])\le 49$ and
+$\chi(\R^6,[1,\ell])\le 343$ for $\ell<\sqrt{7/6}\approx1.080$. General bounds of the form
+$\chi(\R^d,[1,\ell])\le(c\ell+o(1))^d$ are known \cite{BVR,Davies}, but they are
+asymptotic. In dimension $12$, \cite{IG} also gives $\chi(\R^{12},[1,\ell])\le3^{12}$ for
+$\ell<3/2$. We found no explicit bounds for $d=4,\dots,7$ and $\ell\ge3/2$.
+
+\begin{theorem}\label{thm:main}
+$\chi(\R^d,[1,\ell])\le k$ for the values in Table~\ref{tab:main}.
+\end{theorem}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{ccrll}
+\toprule
+$d$ & $\ell$ & $k$ & lattice & certified $\delta/D$ \\
+\midrule
+4 & 3/2 & 112 & deformed Eisenstein $\Z[\omega]^2$ & 1.5616 \\
+4 & 2 & 237 & deformed Eisenstein $\Z[\omega]^2$ & 2.0675 \\
+4 & 3 & $750=6\cdot5^3$ & $A_4^*$ & 3.0083 \\
+5 & 3/2 & $405=5\cdot3^4$ & deformed $A_5^*$ & 1.5088 \\
+5 & 2 & $999=27\cdot37$ & deformed $A_5^*$ & 2.0022 \\
+5 & 3 & $4352=17\cdot2^8$ & deformed $A_5^*$ & 3.0396 \\
+6 & 3/2 & $1458=2\cdot3^6$ & deformed $A_6^*$ & 1.5209 \\
+6 & 2 & $4050=2\cdot3^4\cdot5^2$ & deformed $A_6^*$ & 2.00001 \\
+6 & 3 & $24576=6\cdot4^6$ & deformed $A_6^*$ & 3.0197 \\
+7 & 3/2 & $4374=2\cdot3^7$ & $A_7^*$ & 1.5118 \\
+7 & 2 & $16384=4^7$ & $\Gamma_7$ (see below) & 2.0067 \\
+7 & 3 & $156250=2\cdot5^7$ & $A_7^*$ & 3.0237 \\
+\bottomrule
+\end{tabular}
+\caption{The bounds of Theorem~\ref{thm:main}. Here $D$ is the diameter of the Voronoi
+cell and $\delta$ the least distance between two different cells of the same color; the
+coloring is valid for $[1,\ell]$ when $\delta/D>\ell$. The last column is the lower bound
+for $\delta/D$ proved by the second verifier.}
+\label{tab:main}
+\end{table}
+
+\section{Lattice colorings}
+
+Let $\Lambda=B\Z^d$ be a lattice with Voronoi cell $V$ and covering radius $\mu$, so
+$D=\operatorname{diam}V=2\mu$. Let $S=BH\Z^d$ be a sublattice of index $k=|\det H|$.
+Color $V+x$, $x\in\Lambda$, by the coset $x+S$ (points on cell boundaries take the color
+of any adjacent cell).
+
+\begin{lemma}\label{lem:col}
+Let $\delta=\min_{s\in S\setminus\{0\}}\dist(s,2V)$. If $\delta>\ell D$, then
+$\chi(\R^d,[1,\ell])\le k$.
+\end{lemma}
+
+\begin{proof}
+Two points of one cell are at distance at most $D$. If $p\in V+x$ and $q\in V+y$ with
+$y-x=s\in S\setminus\{0\}$, then $q-p\in s+(V-V)=s+2V$, so
+$|q-p|\ge\dist(0,s+2V)=\dist(s,2V)\ge\delta$, using $V=-V$. Since $\delta/D>\ell$ there is
+$t$ with $\ell/\delta<t<1/D$; after scaling by $t$, same-colored points are at distance
+$<1$ or $>\ell$.
+\end{proof}
+
+Only $s$ with $|s|\le(1+\ell)D$ matter, since $\dist(s,2V)\ge|s|-D$. For each of them it
+is enough to find $u\ne0$ with
+\[
+\frac{\langle u,s\rangle-h_{2V}(u)}{|u|}>\ell D,\qquad
+h_{2V}(u)=2\max_{w\in\operatorname{vert}V}\langle u,w\rangle,
+\]
+which bounds $\dist(s,2V)$ from below.
+
+\subsection*{The examples}
+All Gram matrices and sublattices are in the accompanying files. Three examples:
+
+\begin{itemize}
+\item $d=7$, $\ell=3/2$ and $\ell=3$: $\Lambda=A_7^*$ with Gram matrix $\frac18(8I-J)$, and
+$S=p\,M\Z^7$ with $p=3$ and $p=5$, where
+\[
+M=\begin{pmatrix}
+0&0&0&0&0&1&0\\ -1&-1&-1&-1&-1&2&0\\ 1&0&0&0&0&1&0\\ 0&1&0&0&0&1&0\\
+0&0&1&0&0&1&0\\ 0&0&0&1&0&1&-1\\ 0&0&0&0&1&1&-1\end{pmatrix},\qquad |\det M|=2,
+\]
+so $k=2p^7$. The case $d=6$, $\ell=3/2$ is similar, with a rank-one deformation of
+$A_6^*$ and $k=2\cdot3^6$.
+\item $d=7$, $\ell=2$: $\Lambda=\Gamma_7$ is the lattice with packing--covering constant
+$\gamma(\Gamma_7)=1.4949577\ldots$ from the companion paper \cite{Pcov}, and $S=4\Gamma_7$,
+so $k=4^7$.
+\item $d=4$, $\ell=3$: $\Lambda=A_4^*$ (Gram matrix $\frac15(5I-J)$) with a sublattice of
+index $750$.
+\end{itemize}
+
+\section{The proofs}
+
+Both verifiers work in exact rational arithmetic.
+
+\begin{enumerate}
+\item \emph{Voronoi cell.} The second verifier (written by the author independently of
+the search code) takes a Delaunay triangulation of $\Lambda$: the one in the certificate
+if given, otherwise the Kuhn triangulation of the basis parallelepiped, which is the
+Delaunay triangulation for lattices of Voronoi's first kind. It proves that this is a
+Delaunay triangulation by checking empty circumspheres (exact Fincke--Pohst), facet
+pairing modulo $\Z^d$ and a volume sum, as in \cite{Pcov}. The vertices of $V$ are then
+the points $c_T-v$ for Delaunay simplices $T$ with circumcenter $c_T$ and vertices $v$;
+this gives $\mu^2$ and all of $\operatorname{vert}V$ exactly.
+\item \emph{Short sublattice vectors.} All $s\in S\setminus\{0\}$ with
+$|s|^2\le(1+\ell)^2D^2$ are enumerated exactly.
+\item \emph{Separation.} For each such $s$, up to sign, a rational $u$ is given and the
+inequality $(\langle u,s\rangle-h_{2V}(u))^2>\ell^2D^2|u|^2$, with
+$\langle u,s\rangle>h_{2V}(u)$, is checked exactly.
+\end{enumerate}
+
+The vectors $u$ are found numerically, from the nearest point of $2V$ to $s$ or $u=s$;
+only the exact check matters. The first verifier, from the search, uses the same scheme
+but computes $h_{2V}$ for lattices of the first kind from the graphic-zonotope formula
+$h_{2V}(u)=\sum_{a<b}p_{ab}|u_a-u_b|$ (Selling parameters $p_{ab}$) instead of from the
+vertices. Both verifiers accept all twelve colorings. The second reports the last column
+of Table~\ref{tab:main}, in at most a few minutes per coloring.
+
+\section{How the colorings were found}
+
+By an AI-assisted computer search; the proofs do not depend on it. Most colorings come
+from one- and two-parameter deformations of $A_d^*$ with sublattices of the form
+$p\,M\Z^d$ and similar families. The deformed ones were then polished by sequential
+linear programming on the separation ratio. The case $d=7$, $\ell=2$ uses the fact that
+$\gamma(\Gamma_7)<3/2$.
+
+\subsection*{Use of AI}
+The search code, certificates and the first verifier were written with substantial help
+from AI assistants. The author directed the work, checked the results, and takes full
+responsibility for the paper. Correctness rests only on the exact certificates.
+
+\begin{thebibliography}{9}
+\bibitem{ABPR} A.~Arman, A.~Bondarenko, A.~Prymak, D.~Radchenko,
+\emph{Upper bounds on chromatic number of $\mathbb{E}^n$ in low dimensions},
+Electron. J. Combin. \textbf{31} (2024), no.~2, \#P2.35; arXiv:2112.13438.
+\bibitem{BVR} A.~I.~Bikeev, V.~A.~Voronov, A.~M.~Raigorodskii,
+\emph{An improved upper bound on the chromatic number of the $n$-dimensional sphere},
+arXiv:2610.32408 (2026).
+\bibitem{Davies} J.~Davies,
+\emph{Measurable obstructions for unmeasurable colourings}, arXiv:2610.12301 (2026).
+\bibitem{IG} L.~L.~Ivanov, N.~V.~Glushkova,
+\emph{New upper bounds for the chromatic numbers of Euclidean spaces},
+arXiv:2609.20436 (2026).
+\bibitem{Pcov} A.~R.~Pullagurla,
+\emph{New thinnest known lattice coverings in dimensions $8$, $9$, $10$ and lattice
+packing--coverings in dimensions $7$--$10$}, Zenodo (2026), doi:10.5281/zenodo.24526902.
+\end{thebibliography}
+
+\end{document}

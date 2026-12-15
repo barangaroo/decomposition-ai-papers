@@ -1,0 +1,399 @@
+
+==PAGE 1==
+arXiv:cs/0305009v2  [cs.CC]  8 Sep 2003
+The Threshold for Random k-SAT is 2 k log 2 − O(k)
+Dimitris Achlioptas
+Microsoft Research, Redmond, W A
+optas@microsoft.com
+Yuval Peres∗
+Department of Statistics, University of California, Berkeley, CA
+peres@stat.berkeley.edu
+October 26, 2018
+Abstract
+Let Fk(n, m) be a random k-CNF formula formed by selecting uniformly and independent ly m out of
+all possible k-clauses on n variables. It is well-known that if r ≥ 2k log 2, then Fk(n, rn) is unsatisﬁable
+with probability that tends to 1 as n → ∞ . We prove that if r ≤ 2k log 2 − tk, where tk = O(k), then
+Fk(n, rn) is satisﬁable with probability that tends to 1 as n → ∞.
+Our technique, in fact, yields an explicit lower bound for th e random k-SAT threshold for every k.
+For k ≥ 4 our bounds improve all previously known such bounds.
+1 Introduction
+Call a disjunction of k Boolean variables a k-clause. For a set V ofn Boolean variables, let Ck(V ) denote the
+set of all 2 knk possible k-clauses on V . A random k-CNF formula Fk(n,m ) is formed by selecting uniformly,
+independently and with replacement m clauses from Ck and taking their conjunction †. The study of such
+random k-CNF formulas has attracted substantial interest in logic, optimiza tion, combinatorics, theory of
+algorithms and, more recently, statistical physics.
+Say that a sequence of events En occurs with high probability (w.h.p.) if lim n→∞ P[En] = 1 and with
+uniformly positive probability if lim inf n→∞ P[En] > 0. We emphasize that throughout the paper k is
+arbitrarily large but ﬁxed, while n → ∞ . For each k ≥ 2, let
+rk ≡ sup{r :Fk(n,rn ) is satisﬁable w.h.p. } ,
+r∗
+k ≡ inf{r :Fk(n,rn ) is unsatisﬁable w.h.p. } .
+Clearly,rk ≤ r∗
+k. The Satisﬁability Threshold Conjecture asserts that rk = r∗
+k for all k ≥ 3. Our main
+result establishes an asymptotic form of this conjecture.
+Theorem 1 As k → ∞ ,
+rk =r∗
+k(1 − o(1)) .
+As we will see in Section 1.1, a classical and very simple argument gives r∗
+k ≤ 2k log 2. The following
+theorem implies that this bound is asymptotically tight. The theorem a lso sharpens the o(1) term in
+Theorem 1.
+∗Research supported by NSF Grant DMS-0104073, NSF Grant DMS- 0244479 and a Miller Professorship at UC Berkeley.
+Part of this work was done while visiting Microsoft Research .
+†Our results hold in all common models for random k-SAT, e.g., when clause replacement is not allowed. See Sect ion 3.
+1
+==PAGE 2==
+Theorem 2 There exists a sequence δk → 0 such that for all k ≥ 3,
+rk ≥ 2k log 2 − (k + 1) log 2
+2 − 1 − δk .
+Theorem 2 establishes that rk ∼ 2k log 2, in agreement with the predictions of Monasson and Zecchina [2 3]
+based on the “replica method” of statistical mechanics. Like most a rguments based on the replica method,
+the approach in [23] is mathematically sophisticated but far from rigo rous. To the best of our knowledge,
+our result is the ﬁrst rigorous proof of a replica method prediction f or any NP-complete problem at zero
+temperature.
+Obtaining tight bounds for the thresholds rk,r ∗
+k is a benchmark problem for a number of analytic and
+combinatorial techniques of wider applicability [11, 14, 17, 5]. The bes t bounds prior to our work for general
+k, from [1] and [9] respectively, diﬀered roughly by a factor of 2:
+2k− 1 log 2 − Θ(1) ≤ rk ≤ r∗
+k ≤ 2k log 2 − Θ(1) .
+Traditionally, lower bounds for rk have been established by analyzing algorithms for ﬁnding satisfying
+assignments, i.e., by proving in each case that some speciﬁc algorithm succeeds w.h.p. on Fk(n,rn ) for r
+smaller than a certain value. Indeed, until very recently, all lower b ounds for rk were algorithmic and of the
+form Ω(2 k/k ). The bound rk ≥ 2k− 1 log 2 − Θ(1) from [1], derived via a non-algorithmic argument, was the
+ﬁrst to break the 2 k/k barrier.
+Our proof of Theorem 2 is also non-algorithmic, based instead on a de licate application of the second
+moment method. By not going after some particular satisfying trut h assignment, as algorithms do, our
+arguments oﬀer some glimpses of the “geometry” of the set of sat isfying truth assignments. Also, the
+proof yields an explicit lower bound for rk for each k ≥ 3. Already for k ≥ 4 this improves all previously
+known lower bounds for rk. Below, we compare our lower bound with the best known algorithmic lo wer
+bound [15, 18] and the best known upper bound [10, 9, 19] for som e small values of k.
+k 3 4 5 7 10 20 21
+Upper bound 4. 51 10 . 23 21 . 33 87 . 88 708 . 94 726 , 817 1 , 453, 635
+Our lower bound 2. 68 7 . 91 18 . 79 84 . 82 704 . 94 726 , 809 1 , 453, 626
+Algorithmic lower bound 3. 42 5 . 54 9 . 63 33 . 23 172 . 65 95 , 263 181 , 453
+1.1 Background
+Franco and Paull [13], in the early 80’s, observed that r∗
+k ≤ 2k log 2. To see this, ﬁx any truth assignment and
+observe that a random k-clause is satisﬁed by it with probability 1 − 2− k. Therefore, the expected number
+of satisfying truth assignments of Fk(n,rn ) is [2(1 − 2− k)r]n = o(1) for r ≥ 2k log 2. In 1990, Chao and
+Franco [3] complemented this by proving that for r <2k/k a simple algorithm, called Unit Clause (uc) ,
+ﬁnds a satisfying truth assignment with uniformly positive probability .
+At around the same time, experimental results by Cheeseman, Kan efsky and Taylor [4] and Mitchell,
+Selman and Levesque [22] suggested that random k-SAT, while a logical model, also behaves like a physical
+system in the sense that it appears to undergo a phase transition. Perhaps the ﬁrst statement of the
+satisﬁability threshold conjecture appeared about ten years ago in the work of Chv´ atal and Reed [5] who
+proved r2 = r∗
+2 = 1 and, by analyzing an extension of uc, established that rk ≥ (3/ 8)2k/k . A few years
+later, Frieze and Suen [15] improved this lower bound to rk ≥ ck2k/k , where lim k→∞ ck = 1. 817... , and this
+remained the best bound for rk until recently.
+In a breakthrough paper, Friedgut [14] proved the existence of a non-uniform threshold.
+Theorem 3 (F riedgut [14]) For each k ≥ 2, there exists a sequence rk(n) such that for every ǫ> 0,
+lim
+n→∞
+P[Fk(n,rn ) is satisﬁable ] =
+{
+1 if r = (1 − ǫ)rk(n)
+0 if r = (1 +ǫ)rk(n) .
+2
+==PAGE 3==
+As mentioned earlier, in [1], Moore and the ﬁrst author established rk ≥ 2k− 1 log 2 − 1. Independently,
+Frieze and Wormald [16] proved that if k is allowed to grow with n, in particular if k − log2n → +∞ , then
+random k-SAT has a sharp threshold around m =n(2k +O(1)) log 2. See [1] for further background.
+The rest of the paper is organized as follows. In the next section we recall the argument in [1], highlight
+its main weakness and discuss how we overcome it. Our main idea can be implemented either by a simple
+weighting scheme or by a more reﬁned large deviations argument. Bo th approaches yield 2 k log 2 as the
+leading term in the lower bound for rk. The weighting scheme argument is more compact and technically
+simpler. However, it gives away a factor of four in the Θ( k) second order term. The large deviations
+analysis, on the other hand, is tight for our method, up to an additiv e O(1). We present the weighting
+scheme argument in Sections 3—6. The additional material for the la rge deviations argument appears in
+Sections 7—9. In Section 10 we describe our derivation of explicit lowe r bounds for small values of k. We
+conclude with some discussion and open problems in Section 11.
+2 Outline and heuristics
+For any non-negative random variable X one can get a lower bound on P[X >0] by the following inequality.
+Lemma 1 For any non-negative random variable X,
+P[X >0] ≥ E[X]2
+E[X 2] . (1)
+In particular, if X denotes the number of satisfying assignments of a random formula Fk(n,rn ), one can
+get a lower bound on the probability of satisﬁability by applying (1) to X. We will refer to this approach
+as the “vanilla” application of the second moment method. Indeed, t he following immediate corollary of
+Theorem 3 implies that if P[X >0]> 1/C for any constant C >0, then rk ≥ r.
+Corollary 1 Fix k ≥ 2. If Fk(n,rn ) is satisﬁable with uniformly positive probability then rk ≥ r.
+Thus, if for a given r we have E[X 2] = O(E[X]2), then rk ≥ r. Unfortunately, as we will see, this is never
+the case: for every constant r> 0, there exists β =β (r)> 0 such that E[X 2]> (1 +β )n E[X]2.
+2.1 The vanilla second moment method fails
+Given a CNF formula F on n variables let S(F ) = {σ :σ satisﬁes F } ⊂ { 0, 1}n denote the set of satisfying
+truth assignments of F and let X =X(F ) = |S(F )|. Then, for a k-CNF formula with independent clauses
+c1,c 2,...,c m
+E[X 2] = E
+
+
+(∑
+σ
+1σ ∈S (F )
+) 2
+ = E
+[ ∑
+σ,τ
+1σ,τ ∈S (F )
+]
+=
+∑
+σ,τ
+E
+[ ∏
+ci
+1σ,τ ∈S (ci)
+]
+=
+∑
+σ,τ
+∏
+ci
+E[1σ,τ ∈S (ci)] . (2)
+We claim that E[1σ,τ ∈S (ci)], i.e., the probability that a ﬁxed pair of truth assignments σ,τ satisfy the
+ith random clause, depends only on the number of variables z to which σ and τ assign the same value.
+Speciﬁcally, if the overlap of σ and τ is z =αn , we claim that this probability is
+P[σ,τ ∈ S (ci)] = 1 − 21− k + 2− kα k ≡ fS(α ) . (3)
+This follows by observing that if ci is not satisﬁed by σ , the only way for it to also not be satisﬁed by τ is
+for all k variables in ci to lie in the overlap of σ and τ. Thus, fS quantiﬁes the correlation between σ being
+satisfying and τ being satisfying as a function of their overlap. In particular, obser ve that truth assignments
+with overlap n/ 2 are uncorrelated since fS(1/ 2) = (1 − 2− k)2 = P[σ is satisfying] 2.
+3
+==PAGE 4==
+1
+1.2
+1.4
+1.6
+1.8
+2
+0 0.2 0.4 0.6 0.8 1
+α
+E(α ) = 1/ (α α (1 − α )1− α )
+0.94
+0.945
+0.95
+0.955
+0.96
+0.965
+0 0.2 0.4 0.6 0.8 1
+α
+fS(α ) = 1 − 21− k +α k
+0.6
+0.8
+1
+1.2
+1.4
+1.6
+0 0.2 0.4 0.6 0.8 1
+α
+ΛS(α ) = 2 E(α )fS(α )r
+Figure 1: k = 5, r = 14, 16, 20 (top to bottom).
+Since the number of ordered pairs of assignments with overlap z is 2 n (n
+z
+)
+we see that (2) and (3) imply
+E[X 2] = 2 n
+n∑
+z=0
+(n
+z
+)
+fS(z/n )m .
+Writingz =αn and using the approximation
+(n
+z
+)
+= (α α (1 − α )1− α )− n × poly(n) we get
+E[X 2] ≥ 2n
+(
+max
+0≤ α ≤ 1
+[ fS(α )r
+α α (1 − α )1− α
+]) n
+× poly(n) ≡
+(
+max
+0≤ α ≤ 1
+ΛS(α )
+) n
+× poly(n) .
+Note now that E[X]2 =
+(
+2n(1 − 2− k)rn) 2
+= (4fS(1/ 2)r)n = Λ S(1/ 2)n. Therefore, if there exists some
+α ∈ [0, 1] such that Λ S(α )> ΛS(1/ 2), then the second moment is exponentially greater than the squa re of
+the expectation and we only get an exponentially small lower bound fo r P[X > 0]. Put diﬀerently, unless
+the dominant contribution to E[X 2] comes from uncorrelated pairs of satisfying assignments, i.e., pair s with
+overlapn/ 2, the second moment method fails. Indeed, for any constant r> 0 this is precisely what happens
+as the function Λ S is maximized at some α > 1/ 2. The reason for this is as follows: while the entropic
+factor E(α ) = 1 / (α α (1 − α )1− α ) is maximized when α = 1/ 2, the function fS has a positive derivative in
+(0, 1). Therefore, the derivative of Λ S is never 0 at 1/2, instead becoming 0 only when the correlation beneﬁ t
+balances with the penalty of decreasing entropy at some α> 1/ 2.
+2.2 Random NAE k-SAT and balance
+In [1], the second moment method was applied successfully by conside ring only those satisfying truth as-
+signments whose complement is also satisfying. Observe that this is e quivalent to interpreting Fk(n,m ) as
+an instance of Not All Equal k-SAT, where σ is a solution iﬀ under σ every clause has at least one satisﬁed
+literal and at least one unsatisﬁed literal. In particular, if σ,τ have overlapz =αn andc is a random clause
+P[σ,τ NAE-satisfy c] = 1 − 22− k + 21− k(α k + (1 − α )k) ≡ fN (α ) .
+The key point is that fN is symmetric around α = 1/ 2 and, as a result, the product E(α )fN (α )r always has a
+local extremum at 1 / 2. In [1] it was shown that for r ≤ 2k− 1 log 2 − 1 this extremum is a global maximum,
+implying that for such r, Fk(n,m ) is w.h.p. [NAE-] satisﬁable. It is worth noting that for r ≥ 2k− 1 log 2,
+w.h.p. Fk(n,m ) is not NAE-satisﬁable, i.e., the second moment method determines the NAE -satisﬁability
+threshold within an additive constant. Intuitively, the symmetry of fN stems from the fact that NAE-
+satisfying assignments come in complementary pairs and, thus, hav ing overlap z with an NAE-satisfying
+assignmentσ (and n − z with σ ) is indistinguishable from having overlap n − z with σ (and z with σ ).
+4
+==PAGE 5==
+The suspicion motivating this work is that the correlations behind the failure of the vanilla second moment
+method are mainly due to the following form of populism: satisfying assignments tend to lean towards the
+majority vote truth assignment. Observe that truth assignments that satisfy many literal occurr ences in the
+random formula have signiﬁcantly greater probability of being satisf ying. At the same time, such assignments
+are highly correlated since, in order to satisfy many literal occurre nces, they tend to agree with each other
+(and the majority truth assignment) on more than half the variable s.
+Note that our suspicion regarding populism is consistent with the suc cess of the second moment method
+for random NAE k-SAT. In that problem, since we need to have at least one satisﬁed and at least one
+dissatisﬁed literal in each clause, leaning towards majority is a disadv antage. As intuition suggests, “middle
+of the road” assignments have the greatest probability of being NA E-satisfying. Alternatively, observe
+that conditioning on σ being NAE-satisfying does not increase the expected number of sa tisﬁed literal
+occurrences under σ , whereas conditioning on σ being only satisfying increases this expectation by a factor
+2k/ (2k − 1) relative to the unconditional expectation km/ 2. To overcome these correlations, populism must
+be discouraged and the delicacy with which this is done determines the accuracy of the resulting bound.
+An example from a diﬀerent area, which was another inspiration for o ur work, is the recent proof of the
+Erd˝ os-Taylor conjecture from 1960 for the simple random walk in t he planar square lattice (see [12],[7] and
+for a popular account [24]). The conjecture was that the number o f visits to the most frequently visited
+lattice site in the ﬁrst n steps of the walk, is asymptotic to (log n)2/π . Erd˝ os and Taylor [12] obtained a
+(sharp) upper bound via an easy calculation of the expectation of t he number Xa of vertices visited at least
+a(logn)2 times. The lower bound they obtained was four times smaller than the conjectured value. In that
+setting the vanilla second moment method fails, since the events tha t two vertices u,v are visited frequently
+are highly correlated. The conjecture was proved in [7] by ﬁrst rec ognizing the main source of the correlation
+in a certain “populism” (when the random walk spends a long time in the s mallest disk containing both u
+and v). Replacing Xa by a weighted count that discourages such loitering, conﬁrmed tha t this was indeed
+the source of excessive correlations as the weighted second mome nt was successful.
+In a nutshell, our plan is to apply the second moment method to balanced satisfying truth assignments,
+i.e., truth assignments that satisfy, approximately, half of all km literal occurrences. As it turns out, choosing
+a concrete range to represent “approximately half” and only coun ting the satisfying assignments that fall
+within the range leads to analytic diﬃculties due to the polynomial corr ections in certain large deviations
+estimates. Fortunately, these issues can be avoided by i) introduc ing a scheme that weights satisfying truth
+assignments according to their number of satisﬁed literal occurre nces, and ii) tuning the scheme’s control
+parameter so as to concentrate the weight on balanced assignmen ts.
+2.3 Weighted second moments: a transform
+Recall that for a CNF formula F on n variables, S = S(F ) ⊆ { 0, 1}n denotes the set of satisfying truth
+assignments of F . An attractive feature of the second moment method is that we ar e free to apply it to any
+random variable X =X(F ) such that X >0 implies that S ̸ = ∅. Sums of the form
+X =
+∑
+σ
+w(σ,F )
+clearly have this property if w(σ,F ) = 0 for σ ̸∈ S (F ).
+Weighting schemes as above can be viewed as transforms of the original problem and can be particularly
+eﬀective in exploiting insights into the source of correlations. In par ticular, if w(σ,F ) has product structure
+over the clauses, then clause-independence allows one to replace e xpectations of products with products of
+expectations. With this in mind, let us consider random variables of th e form
+X =
+∑
+σ
+∏
+c
+w(σ,c ) ,
+where w is some arbitrary function. (Eventually, we will require that w(σ,c ) = 0 if σ falsiﬁes c.) For
+instance, if w(σ,c ) is the indicator that c is satisﬁed by σ , then X simply counts the number of satisfying
+5
+==PAGE 6==
+truth assignments. By linearity of expectation and clause-indepen dence we see that for any function w,
+E[X] =
+∑
+σ
+∏
+c
+E[w(σ,c )] , (4)
+E[X 2] =
+∑
+σ,τ
+∏
+c
+E[w(σ,c )w(τ,c )] . (5)
+Since we are interested in random formulas where the literals are dra wn uniformly, we will restrict
+attention to functions that are independent of the variable labels. That is, for every truth assignment σ and
+every clause c = ℓ1 ∨ · · · ∨ℓk, we require that w(σ,c ) = w(v), where vi = +1 if ℓi is satisﬁed under σ and
+− 1 if ℓi is falsiﬁed under σ . With that assumption, (4) and (5) simplify to
+E[X] = 2 n (E[w(σ,c )])m , (6)
+E[X 2] =
+∑
+σ,τ
+(E[w(σ,c )w(σ,τ )])m . (7)
+Let A = {− 1, +1}k. Since literals are drawn uniformly and independently we see that for everyσ ,
+E[w(σ,c )] =
+∑
+v∈ A
+w(v) 2− k .
+Similarly, for every pair of truth assignments σ,τ with overlap z =αn ,
+E[w(σ,c )w(σ,τ )] =
+∑
+u, v∈ A
+w(u)w(v) 2 − k
+k∏
+i=1
+(
+α 1ui =vi (1 − α )1ui ̸=vi
+)
+≡
+∑
+u, v∈ A
+w(u)w(v) Φ u, v(α )
+≡ fw(α ) . (8)
+In particular, observe that E[w(σ,c )]2 = fw(1/ 2), i.e., for every function w the weights assigned to truth
+assignments with overlap n/ 2 are independent.
+Recalling the approximation
+(n
+z
+)
+= (α α (1 − α )1− α )− n × poly(n) we see that (7),(8) imply
+E[X 2] = 2 n
+n∑
+z=0
+(n
+z
+)
+fw(z/n )m (9)
+≤ 2n
+(
+max
+0≤ α ≤ 1
+[ fw(α )r
+α α (1 − α )1− α
+]) n
+× poly(n)
+≡
+(
+max
+0≤ α ≤ 1
+Λw(α )
+) n
+× poly(n) . (10)
+Observe that Λ w(1/ 2)n = (4fw(1/ 2)r)n = E[X]2. Moreover, we will see later that a more careful analysis
+of the sum in (9) allows one to replace the polynomial factor in (10) by O(1). Therefore, if Λ w(1/ 2) is the
+global maximum of Λ w then E[X 2]/ E[X]2 =O(1) and the second moment method succeeds.
+A necessary condition for Λ w(1/ 2) to be a global maximum is that Λ ′
+w(1/ 2) = 0. Since Λ w(α ) =
+2E(α )fw(α )r and E ′(1/ 2) = 0, this dictates f ′
+w(1/ 2) = 0. Diﬀerentiating fw we get
+f ′
+w(α ) =
+∑
+u, v∈ A
+w(u)w(v) Φ u, v(α ) [ log Φ u, v(α ) ]′
+=
+∑
+u, v∈ A
+w(u)w(v) Φ u, v(α )
+k∑
+i=1
+(1ui=vi
+α − 1ui̸=vi
+1 − α
+)
+.
+6

@@ -1,0 +1,21 @@
+# /usr/bin/python3 -B -I verify.py (Python 3.9.6)
+[OK] Theorem 1 (odd-d Weyl-Bell & 2-copy conjugation): AME(4,3), |C_5>_3 (59,049 entries), |C_3>_5 (15,625 entries), non-free d=9, mixed (3,9), chi!=1 & non-graph d=5 shifts (100% of S), all odd d <= 45.
+[OK] Theorem 2 (universal catalytic Weyl-Bell & qubit dichotomy): catalytic LU verified (d=2,4,6,mixed), Hamilton Q verified (2<=D<=60), |C_5>_2 2-copy LC max=9/10 across 759375 tuples (unique dim 5), I_sigma=(0, 0, 64), AME(6,2) 1-copy max=4/6 & 2-copy LC-CSS 64/64.
+[OK] Theorem 3 (group algebras & separations): H_{1+t}(S_3) Z[t]-det deg 8 (lead -1), H_{1+t,1+t^2}(D_4) F_2[t]-det deg 21, F_2[S_3] & F_3[A_4] Clifford blocks, B_2 strict drop (2048 < 2187), W_3 support separation (27 < 32).
+[OK] Theorem 4 (non-abelian subgroup codes & non-normal obstructions): |J|=3 Goursat ((1, 6, 1, 1, 1), (2, 1, 1, 1, 3), (1, 1, 1, 4, 4), (1, 1, 1, 4, 4), (9, 1, 1, 1, 9), (3, 1, 1, 1, 4)), |J|=4 p-derived triangularization & Ingleton (32, 32, 18), Schur-Zassenhaus abelianization (36, 192), non-normal S_4 cut-rank break (formula=6, Q=12, F_2=8, F_3=12).
+All exact zero-float verification checks succeeded.
+real 12.79
+user 11.14
+sys 0.04
+# /usr/bin/python3 -B -I stress.py (Python 3.9.6)
+[OK] Stress 1 (independent stabilizer projector rebuild): AME(4,3) 81/81, |C_5>_2 32/32.
+[OK] Stress 2 (independent F_2 linear algebra for I_sigma): alternating rank 14/20 with q(k)=1 witness; T_S parity rank 34/40 -> 2^6 = 64.
+[OK] Stress 3 (independent Hecke determinant evaluations): S_3 matched at 5 Q-points (deg 8); D_4 matched over F_32 (val=10 != 0).
+[OK] Stress 4 (exhaustive Ingleton on normal lattices): D_4 x C_2 (19 normals, 3876 4-tuples), S_3 x S_3 (10 normals, 210 4-tuples).
+[OK] Stress 5 (boundary & excluded cases): mod-4 sols=0, F_4[Q_8] zero-sq lifts=0, S_3 mult non-subgroup, B_2 collinear (8, 9), |C_4>_2 Tier-1 split (4, 4).
+[OK] Stress 6 (15/15 live non-tautological mutations all caught): M1_ame43_phase_flip: caught AssertionError; M2_odd_invalid_ab: caught AssertionError; M3_catalytic_d4_phase_flip: caught AssertionError; M4_hamilton_bad_quad: caught AssertionError; ...
+[OK] Stress 7 (-O refusal): both verify.py and stress.py exit non-zero under -O.
+All independent stress, boundary, and mutation checks succeeded.
+real 10.74
+user 9.65
+sys 0.05

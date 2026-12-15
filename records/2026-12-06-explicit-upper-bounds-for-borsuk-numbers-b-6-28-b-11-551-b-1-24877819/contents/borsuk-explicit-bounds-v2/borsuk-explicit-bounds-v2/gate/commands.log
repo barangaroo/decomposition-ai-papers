@@ -1,0 +1,44 @@
+Gate run 2026-12-02. Python 3.12 venv with mpmath 1.3.0, numpy 2.5.5, scipy 1.18.1 (V below). At most 2 cores.
+
+== (1) Lab verifiers re-run on the exact files ==
+Bundle: 04_STATUS/journal/borsuk-explicit-bounds/borsuk-proof-and-certificates.zip
+  sha256 0a68444731c42bab08eb1da6c59a8bc86f279ef1029e70ad081eee5f26d185ad
+  unzip into gate/rerun/; diff -r against the journal directory: IDENTICAL; SHA256SUMS: 0 failures
+  $V run_checks.py -> rerun/run_checks.out  (7.3 s) "All finite manuscript checks passed."
+    six: 27 sites, 1350 ray incidences, 1268 leaves, 1224234 tests, margin 268555 (both programs)
+    cones: m=10 rays [44,30] minima [299005,10401]; m=11 [68,51,48] [1525076,103,206]; m=12 [76,57,54] [4983218,103,206]
+    illumination (OLD manuscript table): 4314 5975 8204 11180 15135 20370 27274 36349 48242 (n=14..22)
+    four: 124877/125000 at h=251/250; 503/500 variant; Hausdorff/two-circle pass
+concept-links-20261202/geometry:
+  $V -B certify.py               -> rerun/certify.out        14..24: 4067 5671 7825 10650 14513 19528 26146 35020 46542 61234 80285
+  $V -B certify.py --independent -> rerun/certify_indep.out  identical
+research-room-20261202/geometer:
+  $V -B multifold.py               -> rerun/multifold.out       (table of s=2,3,10,100 budgets and 1/p0)
+  $V -B multifold.py --independent -> rerun/multifold_indep.out identical
+discovery-web-20261201/geometry: forward.py simplex.py replay.py -> rerun/dw_*.out (4208..81583 column reproduced)
+16D lattice L16,7(1/2) used for n=16 (2026-12-01-swarm/t1-coverings-16-20):
+  cert sha256 0b4725621bec6c39f859e8b456155ec054ce50a2b7637a1b3bbeab2604370baf
+  verify/construct_check_16.py CERT 16 7 1/2   -> rerun/l16_construct.out  det 9/49 OK
+  verify/check_delaunay.py CERT 2              -> rerun/l16_check_delaunay.out  PASS
+  verify/verify_delaunay_2.py --workers 2 CERT -> rerun/l16_verify2.out  PASS
+  referee/referee_verify.py CERT               -> rerun/l16_referee.out  R^2 = 28467/19208, Theta = 12.78002424897...
+
+== (2) Gate clean-room verifiers (lab verifier code not read) ==
+  $V -B cleanroom_b6.py            -> cleanroom_b6.out      PASS: 1350 rays, 1268 leaves (34 null, 1234 reflection), 1224234 tests, margin 268555
+  $V -B numeric_b6_sanity.py       -> numeric_b6_sanity.out worst found -0.078011 >= -0.078450 (numerical, not proof)
+  $V -B cleanroom_cones.py         -> cleanroom_cones.out   PASS; rays and G-minima equal the paper's; margins 6046560 27469 18032 6675
+  $V -B cleanroom_cones.py --numeric -> cleanroom_cones_numeric.out  worst found m=10 -0.040078 (mu 0.0401), m=11 -0.02553, m=12 -0.02917 (mu 0.03)
+  $V -B cleanroom_illumination.py multi -> cleanroom_illumination_multi.out
+        gate budgets (lab Theta inputs): 4063 5666 7819 10623 14485 19499 26117 34991 46514 61206 80257  (all <= claimed)
+        gate multifold budgets all <= claimed (44/44); 1/p0 = 70.1645 ... 674.7672 (claimed 70.165 ... 674.768 rounded up)
+  $V -B cleanroom_illumination.py lit   -> cleanroom_illumination_lit.out
+        literature-only Theta (DSV 2008 Table 2): n=14 4063, n=15 5667, n=16 7840 (> 7825 claimed), n=18 (A18* balls) 14492
+  $V -B cleanroom_four.py          -> cleanroom_four.out    exact inequalities PASS; planar lemma sampling consistent
+
+== (3) Prior work consulted ==
+  arXiv:2611.16775 (Tolmachev, v1 12 Nov 2026; Table 1; Prop 3.3; Lemmas 3.2, 3.8, 3.9) and github Alexandr-Tolmachev/borsuk-bounds
+  arXiv:2611.17375 (Chalmers, b(4)<=6), 2610.39078 (ABPR, b(4)<=7), 2605.19068 (Tolmachev-Voronov, b(4)<=8)
+  arXiv:2011.06398 (BPR), 2606.30960 (HPS: half-cap Schramm bound, Prop 5.3), 1102.1194 (Bezdek), 2508.14578
+  arXiv:1206.0892 (Hujter-Langi, multiple Borsuk numbers), 1311.3193 (Langi-Naszodi)
+  arXiv search "Borsuk" (sorted by date, to 25 Nov 2026), "constant width illumination", "multiple Borsuk"; teorth optimizationproblems 28a
+  Dutour Sikiric-Schurmann-Vallentin math/0601084 Table 2 (covering densities 14..24)

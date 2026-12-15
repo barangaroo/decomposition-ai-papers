@@ -1,0 +1,45 @@
+=== gd-obsf-local-optimality: verification run ===
+python: Python 3.9.6
+
+--- [1/4] source hygiene ---
+[PASS] no floating-point code in either verifier; no sorry/native_decide token in the Lean sources
+
+--- [2/4] verifier V1 (Python 3, standard library) ---
+[V1-Python] Scanning certificate JSONs for strict exact-integer tokens...
+  [PASS] Exact-integer token audit passed across all 4 certificate JSON files.
+[V1-Python] Verifying Sturm root isolation & exact rank-1 PEP Gram certificates (N=1,2,3,4A,4B,5)...
+  [PASS] All 6 OBS-F schedules verified (controls N=1,2,3 + targets N=4A,4B,5).
+[V1-Python] Verifying exact algebraic local l_inf-cone collars (N=3 [6], N=4A [8], N=4B [8], N=5 [10])...
+  [PASS] All 32 local cones verified in exact Q[theta] arithmetic (rho_4 = 1/512, rho_5 = 1/512).
+[V1-Python] Verifying exact 8-branch 1D-vs-2D dimensional gap & midpoint non-convexity barrier at N=4...
+  [PASS] Complete 8-branch K_4 classification (3 valid 1D adversaries, all <g, v_Z> < 0) & midpoint barrier verified.
+[V1-Python] Verifying exact k-d dyadic partition & 5,679 bulk exclusion leaves on [0, 4096]^4...
+  [PASS] Exact partition of [0, 4096]^4 (zero gaps, zero overlaps) & all 5,679 rational witnesses verified.
+[V1-Python] Running 13 adversarial negative tamper tests...
+  [PASS] All 13/13 tampered certificates caught and rejected.
+
+[V1-Python] ALL VERIFICATION CHECKS PASSED (100% EXACT RATIONAL / ALGEBRAIC ARITHMETIC).
+
+--- [3/4] verifier V2 (C++20) ---
+compiler: c++ (Apple clang version 21.0.0 (clang-2100.4.1.1))
+[V2-C++20] Parsing certificate JSONs with strict exact-integer lexer...
+  [PASS] All 4 JSON bundles parsed (100% exact integers).
+[V2-C++20] Verifying Sturm isolation & exact rank-1 PEP Gram certificates (N=1..5)...
+  [PASS] All 6 schedules verified (N=1,2,3 controls + N=4A,4B,5).
+[V2-C++20] Verifying all 32 local l_inf-cone collars over exact K_N...
+  [PASS] All 32 local cones verified (rho_3=1/256, rho_4A=rho_4B=rho_5=1/512).
+[V2-C++20] Verifying 8-branch 1D-vs-2D dimensional gap & midpoint barrier...
+  [PASS] Exact 8-branch K_4 classification & midpoint barrier verified.
+[V2-C++20] Verifying exact ZInt 32768^4 volume, k-d partition & 5,679 rational leaves...
+  [PASS] Complete [0, 4096]^4 k-d partition & all 5,679 rational witnesses verified.
+[V2-C++20] Running C++20 negative tamper rejection suite...
+  [PASS] All 11/11 C++20 tamper tests caught and rejected.
+
+[V2-C++20] ALL VERIFICATION CHECKS PASSED (100% EXACT RATIONAL / ALGEBRAIC ARITHMETIC).
+
+--- [4/4] Lean 4 build and axiom audit (optional) ---
+[SKIP] Lean step skipped: Mathlib is not fetched (no lean/.lake/packages/mathlib).
+       To run it:  (cd lean && lake exe cache get)  and rerun, or set RUN_LEAN=1.
+       A log of a real Lean run is in logs/lean_build_and_axiom_audit.log.
+
+=== RESULT: V1 (Python) PASSED, V2 (C++) PASSED, Lean step: skipped ===

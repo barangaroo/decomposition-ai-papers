@@ -1,0 +1,47 @@
+$ bash ./reproduce.sh
+(10.5) G_(0, 2, 3, -1): n = 1..24, 0 mismatches
+(10.6) G_(1, 3, 6, 0): n = 1..24, 0 mismatches
+(10.7) G_(1, 1, 0, -2): n = 1..24, 0 mismatches
+(10.8) G_(3, 0, 3, 3): n = 1..24, 0 mismatches
+(10.9) G_(2, 1, 2, 0): n = 1..24, 0 mismatches
+mutation test ((10.7) without its minus sign): 8 of 8 comparisons fail
+All comparisons agree; the mutated formula is rejected in every case.
+20 symbolic product-ratio identities (and 20 mutated ones rejected)
+220 exact comparisons of the encoded harmonic step with the Gram formula (H1), 2 <= t <= 12
+80 direct base comparisons and the size-one case of (10.7)
+96 direct Gram volume comparisons
+208 direct comparisons for the thirteen companion evaluations
+5, n=9 mod 4: second quotient 1
+5, n=10 mod 4: second quotient 1
+5, n=11 mod 4: second quotient 1
+5, n=12 mod 4: second quotient 1
+6, n=9 mod 4: second quotient 1
+6, n=10 mod 4: second quotient 1
+6, n=11 mod 4: second quotient 1
+6, n=12 mod 4: second quotient 1
+7, n=9 mod 4: second quotient 1
+7, n=10 mod 4: second quotient 1
+7, n=11 mod 4: second quotient 1
+7, n=12 mod 4: second quotient 1
+8, n=9 mod 4: second quotient 1
+8, n=10 mod 4: second quotient 1
+8, n=11 mod 4: second quotient 1
+8, n=12 mod 4: second quotient 1
+9, n=9 mod 4: second quotient 1
+9, n=10 mod 4: second quotient 1
+9, n=11 mod 4: second quotient 1
+9, n=12 mod 4: second quotient 1
+80 exact base identities, 80 step evaluations, 40 step comparisons with direct binomial determinants
+147 exact comparisons with the reduced determinant.
+128 exact product comparisons for the four shifted determinants.
+176 exact comparisons with the Krawtchouk determinant.
+72 exact comparisons with the octahedral Gram determinant.
+40 exact comparisons for the two additional Gram formulas.
+52 exact determinant, bandwidth, and fixed-order jet checks.
+30 exact comparisons with the two pentadiagonal products.
+26 exact cross-multiplied comparisons for the size shift.
+78 cases (2 <= n <= 40, p = 0, 1): the eta = 0 determinant behind (H1) times Dunkl's Theorem 3 determinant equals 4^(n d(n,3))
+=== ALL REPRODUCE CHECKS COMPLETED WITHOUT A FAILED ASSERTION ===
+real 15.97
+user 15.77
+sys 0.16

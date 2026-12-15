@@ -1,0 +1,30 @@
+# cd ../verify && B=$(mktemp -d) && for b in fc_power_search fc_descent_search fc_p2_except_search; do clang++ -std=c++17 -O3 -Wall -Wextra -Werror -pthread ../finite/$b.cpp -o $B/$b || exit 1; done && python3 -B cross_descents.py $B && python3 -B cross_cpp.py 40 $B  (fresh unzip, 2026-12-15T16:47Z, arm64)
+ok   d24k H=10: got [(32, 49, 81)] == ref
+ok   d24k H=13: got [(32, 49, 81)] == ref
+ok   d24k H=14: got [(32, 49, 81), (243, 14641, 14884)] == ref
+ok   d24k H=25: got [(32, 49, 81), (243, 14641, 14884)] == ref
+ok   d24k H=35: got [(32, 49, 81), (243, 14641, 14884)] == ref
+ok   d23_2r H=12: exact boundary match (1 sols)
+ok   d23_2r H=12: matches independent pairs()
+ok   d23_2r H=35: exact boundary match (1 sols)
+ok   d23_2r H=35: matches independent pairs()
+ok   d23_2r H=41: exact boundary match (1 sols)
+ok   d23_2r H=42: exact boundary match (2 sols)
+ok   d23_2r H=49: exact boundary match (2 sols)
+ok   d23_2r H=50: exact boundary match (3 sols)
+ok   two_yr_full H=14: exact counts (12, 17, 66, 0, 5, 0, 0) == brute-force (12, 17, 66, 0, 5, 0, 0)
+ok   two_yr_full H=18: exact counts (29, 48, 406, 2, 16, 0, 0) == brute-force (29, 48, 406, 2, 16, 0, 0)
+ok   two_yr_full H=20: exact counts (43, 80, 903, 8, 27, 0, 0) == brute-force (43, 80, 903, 8, 27, 0, 0)
+ok   two_yr H=20: matches brute force (0 sols)
+ok   two_yr H=26: matches brute force (0 sols)
+ok   gauss_2iyr H_alpha=12 kmin=3: got [] == ref []
+ok   gauss_2iyr H_alpha=15 kmin=3: got [] == ref []
+ok   gauss_2iyr H_alpha=15 kmin=5: got [] == ref []
+ok   gauss_2iyr H_alpha=20 kmin=3 boundary for 15613^3: found=False
+ok   gauss_2iyr H_alpha=21 kmin=3 boundary for 15613^3: found=True
+ok   gauss_2iyr H_alpha=22 kmin=3 boundary for 15613^3: found=True
+cross_descents: 24 checks passed
+cross_cpp H=40: p5_p5 0 hits (0.3s), p4_p5 2 (0.0s), p3_pk 3 (0.0s); union 5 == independent Python pairs (1.3s)
+real 10.96
+user 9.45
+sys 0.39

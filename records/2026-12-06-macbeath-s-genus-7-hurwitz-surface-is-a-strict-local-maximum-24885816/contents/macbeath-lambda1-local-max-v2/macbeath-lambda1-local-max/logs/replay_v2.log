@@ -1,0 +1,126 @@
+=== 1. Build the integer-only C99 certifier ===
+=== 2. Static checks: no floating-point types or libm in the C certifier ===
+source scan: 0 matches for float|double|math.h|fenv.h
+symbol scan: 0 libm symbols
+=== 2b. Representation stability certificate (exact representation within 1e-13 of the closed-form generators) ===
+=== Representation stability certificate (Macbeath's surface, PSL_2(F_8) x C_2) ===
+  [rep 7_1-  ] d= 7 |G|=1008 L=27 eta<=5.93e-32 delta_e<=1.20e-28 gamma<=1.60e-30 delta<=3.23e-27 B<=4.53e-26 eps_D<=4.21e-31 closed-form<=1.16e-14 => ||sigma'-A||<=1.16e-14 <= omega=1e-13
+  [rep 9_1+  ] d= 9 |G|=1008 L=27 eta<=9.01e-32 delta_e<=2.45e-28 gamma<=2.43e-30 delta<=6.63e-27 B<=9.28e-26 eps_D<=5.41e-31 closed-form<=3.27e-15 => ||sigma'-A||<=3.27e-15 <= omega=1e-13
+  [rep 9_2+  ] d= 9 |G|=1008 L=27 eta<=8.32e-32 delta_e<=2.13e-28 gamma<=2.25e-30 delta<=5.76e-27 B<=8.06e-26 eps_D<=5.41e-31 closed-form<=3.27e-15 => ||sigma'-A||<=3.27e-15 <= omega=1e-13
+  [rep 9_3+  ] d= 9 |G|=1008 L=27 eta<=7.63e-32 delta_e<=1.84e-28 gamma<=2.06e-30 delta<=4.96e-27 B<=6.94e-26 eps_D<=5.41e-31 closed-form<=4.11e-15 => ||sigma'-A||<=4.11e-15 <= omega=1e-13
+  [sign character 9_2-, 9_3- (orientation): (-1, -1, -1)] well defined on all 1008 elements (exact)
+REPRESENTATION STABILITY CERTIFIED: every base generator interval widened by omega = 1e-13 encloses an exact orthogonal representation (2.4s)
+=== 2c. Quadrature-rule constants, mixed-term source scan, widening consistency ===
+rule constants and corrected-rule enclosure on exact polynomial tests: OK
+mixed-term source scan (C, Python, C++): OK
+widening constants consistent (C 7206*2^-56 = 1.00003e-13, Python 1e-13, stability 1e-13), all base representations widened: OK
+=== 3. Main verifier (Theorems 1-6 inputs) + 10 mutation tests ===
+=== THEOREM 1: Exact Hurwitz Order O_H, Systole, PSL_2(F_8) x C_2 Reps & Identities (SymPy + mpmath.iv) ===
+  [1A] Exact O_H order, Sylvester PD at sigma_2,sigma_3, O_H/2O_H ~= M_2(F_8), normality in Delta^*(2,3,7), torsion-freeness & exact systole 2*acosh(1+4*eta+2*eta^2) (box |a|<=6,|b|<=9,|c|<=5, witness ST^2*ST^4*ST^3*ST^5*ST^3*ST^4): PASSED
+  [1B] Exact 18x18 PSL_2(F_8) x C_2 character table in Q[eta,y] (all FS=+1), cyclotomic Eichler H^0(X_7,K^2)=9_2+9_3, Sym^2(7_1-)=1+ + 9_1+ + 9_2+ + 9_3+, CG mults=1: PASSED
+  [1C] Closed-form reps (7_1-,9_1+,9_2+,9_3+,9_2-,9_3-), 3,024-edge BFS hom (rho(Gamma_7)=I, J=+-I), 6 1D G-invariant tensors (||W92+||=0.14815, ||W93+||=0.040757): PASSED
+  [1D] Exact Ahlfors curvature K=-1/(1-t^2|mu|^2), Bochner gap 1/2 & 2-monomial radial Laplacian: PASSED (102.97s)
+
+[Cross-Check] Independent Python mpmath.iv Jet2 check matched C99 16/16 integrals (39.13s)!
+
+=== THEOREM 2: Quasimodes, 3-Chart Covering & Heat-Kernel Completeness (C99 i128 + mpmath.iv) ===
+  [7-Gon 1-Ring Isolation] R_out <= 0.7865166 < r_inj >= 2.898149, 2*R_out <= 1.573034 < d_v1+a >= 1.732202 (d_v3 >= 1.711221 > d_v2 <= 1.579601, d_v2-b >= 1.296472 > d_v1 <= 1.186929), c_cov+3/20 <= 0.7706718 < R_out
+  [C99 Zero-Float Core (64.90s): N_pou=80, L_+=28767 boxes, N_quad=36x36]
+    max tau(T,0) <= 0.09129813 < 10/100, min tau(T,other) >= 0.1786578 > 14/100
+    sum ||grad chi|| <= 22.4970, sum ||Delta chi|| <= 829.904
+    rep7_1m: ||D||_inf <= 9.8562e-9, ||grad D||_inf <= 0.0000010981
+    rep9_1p: ||D||_inf <= 1.1176e-8, ||grad D||_inf <= 0.0000019211
+    rep9_2p: ||D||_inf <= 1.1176e-8, ||grad D||_inf <= 0.0000065311
+    Q_92+:   ||mu_ov|| <= 2.7121e-8, Q_93+: ||mu_ov|| <= 5.2684e-9
+  [Quasimodes] eps1 <= 0.000057611, eps2 <= 0.000095630, eps3 <= 0.00030731
+  [Heat Trace t=0.90] tr <= 5.0413228, known(1+7+9+9) >= 4.8037332, lam_other > 1.59690 > lam1!
+  [THEOREM 2 PASSED] Exact m1 = 7 (7_1-), lam1 in [1.24005191, 1.24016715], lam(9_1+) in [2.04703968, 2.04723095], lam(9_2+) in [5.17728633, 5.17790095], Delta0_phi <= 0.00022837, Delta1_phi <= 0.00020538
+
+=== THEOREM 3: Certified O(9)-Invariant L^infty(X_7; C^9) Holomorphic Q_+ (9_2^+ + 9_3^+) & Q_- ===
+  Q_92+: ||L_2 q_hat||_{K^1(C^9)} <= 0.0000026490, ||q_hat-q||_{K^2(C^9)} <= 0.0000037462, Delta_mu92 <= 0.0000023968, ||mu92||_inf <= 0.347501
+  Q_93+: ||L_2 q_hat||_{K^1(C^9)} <= 5.1458e-7, ||q_hat-q||_{K^2(C^9)} <= 7.2773e-7, Delta_mu93 <= 0.0000028236, ||mu93||_inf <= 0.349884
+
+=== THEOREM 4: Certified First-Order Conical Splitting on 18D Q_+ = 9_2^+ + 9_3^+ ===
+  E_entry(9_2+) <= 0.00032386, E_entry(9_3+) <= 0.00032710
+  |c_92+^AB| in [0.0445719133, 0.0464775160] > 0.030 > 0!
+  |c_93+^AB| in [0.476914409, 0.478976338] > 0.45 > 0!
+  [THEOREM 4 PASSED] Q_+ linear cone: lambda_min(M(v)) <= -0.0068775955 * ||v||_2 < 0!
+
+=== THEOREM 5: Certified Negative 2nd-Order Parabolic Trace on 18D Q_- = 9_2^- + 9_3^- ===
+  ||F_phi0 - 1/(24*pi)||_inf <= 0.0000122212, beta(9_1+) <= 2.047287, beta(9_2+) <= 5.178349
+  Q_-(9_2-): T_1 <= 0.03291360, |T_2| <= 0.0000228444, Q(9_1+) <= -0.03508580 (g=-114.406989), Q(9_2+) <= -0.01193779 (g=-1.439109) ==> tau_92- <= -0.014087166 < -0.008 < 0!
+  Q_-(9_3-): T_1 <= 0.03290975, |T_2| <= 0.0000230534, Q(9_1+) <= -0.03692795 (g=-15.547591), Q(9_2+) <= -0.006346379 (g=-4.875752) ==> tau_93- <= -0.010341534 < -0.008 < 0!
+
+==========================================================================
+THEOREM 6 (MAIN THEOREM — ALL ASSERTIONS PASSED in 207.31s):
+  Macbeath's surface X_7 is a STRICT LOCAL MAXIMUM of lambda_1 in 36D T_7!
+  * Exact m_1(X_7) = 7 (7_1-), lambda_1 in [1.24005191, 1.24016715], lambda_other > 1.59690
+  * Excited quasimodes: lam(9_1+) in [2.04703968, 2.04723095], lam(9_2+) in [5.17728633, 5.17790095]
+  * 18D Q_+ (9_2^+ + 9_3^+) 1st-order cone: |c_92+^AB| >= 0.0445719133, |c_93+^AB| >= 0.476914409, slope <= -0.0068775955*||v||
+  * 18D Q_- (9_2^- + 9_3^-) 2nd-order trace: tau_92- <= -0.014087166 < 0, tau_93- <= -0.010341534 < 0
+==========================================================================
+
+=== RUNNING 10 ADVERSARIAL MUTATION TESTS (EACH HITTING ITS TARGET THEOREM) ===
+  [PASS] corrupt_D7_mode    (Injected non-D7 mode m=1 in rep7_1m.cos0) -> CAUGHT: D7 congruence failed: rep7_1m.cos0 (0,1,1)
+  [PASS] corrupt_lam1       (Corrupted lambda_1 = 1.26) -> CAUGHT: rep7_1m quasimode residual too large: 2.51395
+  [PASS] corrupt_lam2       (Corrupted lambda_2 = 2.07) -> CAUGHT: rep9_1p quasimode residual too large: 2.80763
+  [PASS] corrupt_7_coeff    (Corrupted rep7_1m polynomial coefficient) -> CAUGHT: rep7_1m quasimode residual too large: 0.524147
+  [PASS] corrupt_Q92_coeff  (Corrupted Q_92+ n=0 leading coeff (+0.001)) -> CAUGHT: Holomorphic Q_92+ L^inf error too large: 0.0426325
+  [PASS] weaken_systole     (Weakened systole r_inj = 2.10) -> CAUGHT: Heat trace failed to isolate lam1: -0.806261 <= 1.24017
+  [PASS] zero_c92           (Zeroed 9_2+ splitting integral) -> CAUGHT: THEOREM 4 FAILED (9_2+): |c_92+^AB| in [0, 0.000931133] not > 0.030!
+  [PASS] zero_c93           (Zeroed 9_3+ splitting integral) -> CAUGHT: THEOREM 4 FAILED (9_3+): |c_93+^AB| in [0, 0.000981708] not > 0.45!
+  [PASS] bad_gamma_92       (Disabled variational trial on Q_-(9_2-)) -> CAUGHT: THEOREM 5 FAILED (9_2-): trace upper bound 0.03293644 not < -0.008!
+  [PASS] bad_gamma_93       (Disabled variational trial on Q_-(9_3-)) -> CAUGHT: THEOREM 5 FAILED (9_3-): trace upper bound 0.03293280 not < -0.008!
+ALL 10/10 TARGETED MUTATION TESTS PASSED!
+main verifier wall time: 284 s
+=== 4. Second, independently written checker, part 1 (algebra, geometry; high-precision floating point) ===
+[v2-P1.1] Deriving O_H multiplication table directly from geometric SU(1,1) matrices on D...
+  PASS: All 16/16 SU(1,1) products match O_H table (<1e-34); W_sys exact geometric l_sys = 5.79629889071, r_inj = 2.89814944536.
+[v2-P1.2] Independent F_8/SL_2(F_8), wider systole box (|a|,|b|,|c|<=20), character table & Eichler...
+  PASS: SL_2(F_8) (504), wider systole box |a|,|b|,|c|<=20 exact, Eichler H^0(K^2)=9_2+9_3 verified for both rotation signs!
+[v2-P1.3] Checking exact 7-gon 1-ring boundary (28 outer edges) & McKean quad vs p_t_upper...
+  PASS: True min dist(0, dU_1) = d_v1 = 1.186928044; edges (2,3)&(3,4) min=1.577754842 >= d_v2-b=1.296472253 > d_v1;
+        d(0, m') >= d_v1 + a = 1.732202876 > 2*R_out = 1.573033025.
+  PASS: McKean exact p_t(d) < p_t_upper(d) at all 5 test distances; 24*pi*p_0.9(0) = 4.975616994.
+[v2-P1.4] Verifying Brioschi Gaussian curvature on non-constant q(z)=a0+a1*z, Bochner gap, Dirichlet (3.4), radial (3.3)...
+  PASS: Brioschi K(g~_t)=-(1-t^2|mu|^2)^{-1} exact on non-constant q(z)=a0+a1*z, (3.4) exact, (3.3) exact for m=0..5, N=1..5.
+[v2-P1.5] Checking pointwise r_1 & r_2 D_7-equivariance (<1e-25) on macbeath_certificates.json...
+  PASS: All 5 witnesses satisfy pointwise r_1 and T=r_2*r_1 D_7-equivariance to <1e-30!
+
+CLEAN-ROOM PART 1 COMPLETE — ALL CHECKS PASSED.
+cleanroom part 1 wall time: 8 s
+=== 5. Second, independently written checker, part 2 (integer C++17 interval certifier, 6 mutation tests) ===
+CLEANROOM_V2 FATAL: d7_cos0
+[v2-P2.1] Compiling independent zero-float C++17 SHIFT=52 8-thread certifier...
+  PASS: Compiled clean with 0 FP tokens and 0 libm symbols.
+[v2-P2.2] Building reps & 6 G-invariant tensors from DISTINCT single-entry seeds...
+  PASS: All 6 single-entry independent-seed tensors nonvanishing & verified.
+[v2-P2.3] Running SHIFT=52 8-thread clean-room certification (N_pou=64, N_ov=180x210, N_quad=28x28)...
+  PASS (6.32s, L_+=19071 boxes):
+    Direct Area(X_7) in [75.3957717, 75.40075235] (24*pi = 75.39822369)
+    lam1 in [1.239973379, 1.240245681], lam_other > 1.595308
+    lam(9_1+) in [2.046920179, 2.047350448], lam(9_2+) in [5.176953439, 5.178233841]
+    |c_92+^AB| in [0.04326675843, 0.04778255679], |c_93+^AB| in [0.4754752494, 0.4804166281]
+    tau_92- <= -0.01380249434 < 0, tau_93- <= -0.01005602193 < 0
+[v2-P2.5] Running 6 independent clean-room adversarial mutations (all 6 MUST fail at their dedicated assertions)...
+  Mutation 'd7' properly rejected at dedicated check: CalledProcessError(77)
+  Mutation 'lam1' properly rejected at dedicated check: Quasimode residual too large: e1=[3.094192301524574592522897580840013093703, 3.0941923015245745
+  Mutation 'Q92' properly rejected at dedicated check: Holomorphic L^inf error too large: [0.1113366330997308661451256781318559845168, 0.1113366330997
+  Mutation 'r3_flip' properly rejected at dedicated check: Glued norm lower bound non-positive
+  Mutation 'zero_c92' properly rejected at dedicated check: Theorem 4 failed: c92_lo=[0.0, 0.0], c93_lo=[0.4647414824290736138031078175136017014524, 0.4647
+  Mutation 'bad_t93' properly rejected at dedicated check: Theorem 5 failed: tau=[0.03320613527577678117855555442267937446438, 0.0332061352757767811785555
+
+ALL CLEAN-ROOM PART 2 CHECKS PASSED (43.25s) — 6/6 TARGETED MUTATIONS REJECTED.
+cleanroom part 2 wall time: 43 s
+=== 6. SHA-256 of verified inputs ===
+3efad8cf80bd05d1b23b860cdcdff66f2d98b7982e0e6c418a61e039d0cbbc2e  verify/certify_macbeath_core.c
+e87620e7f0e9f4430251b00b21fc6bdd322ce6ab5194195aaaa9236fbb747c55  verify/verify_macbeath_local_max.py
+95055b060b2555635b2e3c5ec44648581bb33e29acd38dd84cfa0d3f2669ede7  verify/certify_reps_macbeath.py
+a42137896795086453baee43f2b3b4eb71d8b666055d65797ca631d944b1a231  verify/rep_stability_macbeath.py
+2d6735cc775877edd60ee21cd8049810bf5c5605ffd25e7b774b48de952497c6  verify/test_rule_consistency.py
+5bce918417bfb623495eb7954153cd3cb69a61980bb2fb88b74adeabca48534b  verify/cleanroom/cleanroom_part1.py
+c1f191c63b379d332bd4d93bc61f6d8637dd5ad4739409a2bb594ff21c77bd5f  verify/cleanroom/cleanroom_part2.cpp
+aa1e03e1da064dee48106355717bb4c45bf74ad8ede2df35c3fc1308e3acba54  verify/cleanroom/cleanroom_driver.py
+38239fcffa3f8decb384b49c81a73d3cc9f39ca68154baa7dc6923936a7b048f  data/macbeath_certificates.json
+ALL STEPS EXITED 0
+EXIT=0 WALL=341s

@@ -1,0 +1,1177 @@
+========================================================================
+CLEAN-ROOM C++20 EXACT HKZ VERIFICATION LOG (verify_cpp/verify_hkz.cpp)
+Compiler: Apple clang version 21.0.0 (clang-2100.4.1.1)
+Platform: Darwin 27.2.0 arm64
+Flags:    clang++ -std=c++20 -O3 -Wall -Wextra -Werror
+SanFlags: clang++ -std=c++20 -O1 -g -fsanitize=address,undefined -Wall -Wextra -Werror
+Date:     2026-12-03 19:31:10 UTC
+SHA-256 checksums:
+6f138a4b053c3c58d867f76f924db60c86269425720994bf39c6ed6f230e6eed  verify_cpp/verify_hkz.cpp
+36c2ea68d8af4bfc05ca59c731b52c7a9689cee70dad3a174920fa38e56dcc23  theory/witness_d5_exact.json
+bbbf6d913bbea8e213ef5ea8ba424a4244c7ef4bee7f07e0b0be495db7bcd93a  theory/controls_and_tampers.json
+5dcfa5f5ffdb08cd9b611e3dec51661ce3cc1c6f279c66ab5d5429c631e6326a  theory/family_d6_d8_witnesses.json
+1c34ec16249c423106909ab68a1ec768ecc41f140e81320ea1bd093ff99c47ec  theory/family_a_n4_to_n12.json
+Float audit (grep -En "(float|double)" verify_cpp/verify_hkz.cpp):
+  ZERO float/double occurrences in verify_cpp/verify_hkz.cpp
+========================================================================
+
+### 1. ARITHMETIC SELF-TEST (BigInt, Knuth D, isqrt, BigRat, Bareiss) ###
+BigInt / BigRat / Bareiss arithmetic self-tests: PASS
+EXIT_CODE = 0
+
+### 2. BUILT-IN POSITIVE CONTROLS (strict mode, expect exit 0) ###
+========================================================================
+WITNESS: builtin_D2 (dim=2)
+VERDICT: PASS (EXACT HKZ VERIFIED)
+------------------------------------------------------------------------
+Cleared denominators:
+  D_r  (3 bits) = 4
+  D_mu (2 bits) = 2
+Size-reduction boundary faces (|mu| == 1/2): 1 / 1
+Orthogonality defect Delta(B) [squared convention]:
+  Exact reduced rational : 4/3
+  Exact 18-digit decimal : 1.333333333333333333
+  Gram Bareiss det check : MATCH (8-bit det_gram == det_tri)
+  3-way Delta cross-check: MATCH (delta_gram == delta_tri == delta_direct)
+  claimed_delta match    : MATCH
+Projected-SVP exhaustive integer enumeration (pi_1 .. pi_1):
+  pi_1: nodes=4, leaves=7, violations=0, tight_nonzero=6 (nontrivial_pairs=2), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 1), (1, 1)
+  TOTAL: nodes=4, leaves=7, violations=0, tight_nonzero=6, nontrivial_tight_pairs=2, global_min_nonzero_ratio=1/1
+========================================================================
+========================================================================
+WITNESS: builtin_D3 (dim=3)
+VERDICT: PASS (EXACT HKZ VERIFIED)
+------------------------------------------------------------------------
+Cleared denominators:
+  D_r  (3 bits) = 4
+  D_mu (2 bits) = 2
+Size-reduction boundary faces (|mu| == 1/2): 3 / 3
+Orthogonality defect Delta(B) [squared convention]:
+  Exact reduced rational : 25/12
+  Exact 18-digit decimal : 2.083333333333333333
+  Gram Bareiss det check : MATCH (12-bit det_gram == det_tri)
+  3-way Delta cross-check: MATCH (delta_gram == delta_tri == delta_direct)
+  claimed_delta match    : MATCH
+Projected-SVP exhaustive integer enumeration (pi_1 .. pi_2):
+  pi_1: nodes=11, leaves=5, violations=0, tight_nonzero=4 (nontrivial_pairs=1), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 1, 1)
+  pi_2: nodes=4, leaves=7, violations=0, tight_nonzero=6 (nontrivial_pairs=2), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 1), (1, 1)
+  TOTAL: nodes=15, leaves=12, violations=0, tight_nonzero=10, nontrivial_tight_pairs=3, global_min_nonzero_ratio=1/1
+========================================================================
+========================================================================
+WITNESS: builtin_D4_li (dim=4)
+VERDICT: PASS (EXACT HKZ VERIFIED)
+------------------------------------------------------------------------
+Cleared denominators:
+  D_r  (1 bits) = 1
+  D_mu (2 bits) = 2
+Size-reduction boundary faces (|mu| == 1/2): 6 / 6
+Orthogonality defect Delta(B) [squared convention]:
+  Exact reduced rational : 4375/1024
+  Exact 18-digit decimal : 4.272460937500000000
+  Gram Bareiss det check : MATCH (24-bit det_gram == det_tri)
+  3-way Delta cross-check: MATCH (delta_gram == delta_tri == delta_direct)
+  claimed_delta match    : MATCH
+Projected-SVP exhaustive integer enumeration (pi_1 .. pi_3):
+  pi_1: nodes=24, leaves=7, violations=0, tight_nonzero=6 (nontrivial_pairs=2), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 1, 0, -1), (0, 1, 1, 0)
+  pi_2: nodes=11, leaves=5, violations=0, tight_nonzero=4 (nontrivial_pairs=1), min_ratio=1/1
+       nontrivial tight pairs (+/-): (1, 1, -1)
+  pi_3: nodes=4, leaves=7, violations=0, tight_nonzero=6 (nontrivial_pairs=2), min_ratio=1/1
+       nontrivial tight pairs (+/-): (1, -1), (0, 1)
+  TOTAL: nodes=39, leaves=19, violations=0, tight_nonzero=16, nontrivial_tight_pairs=5, global_min_nonzero_ratio=1/1
+========================================================================
+========================================================================
+WITNESS: builtin_D5_star (dim=5)
+VERDICT: PASS (EXACT HKZ VERIFIED)
+------------------------------------------------------------------------
+Cleared denominators:
+  D_r  (4 bits) = 12
+  D_mu (3 bits) = 6
+Size-reduction boundary faces (|mu| == 1/2): 8 / 10
+Orthogonality defect Delta(B) [squared convention]:
+  Exact reduced rational : 625/64
+  Exact 18-digit decimal : 9.765625000000000000
+  Gram Bareiss det check : MATCH (42-bit det_gram == det_tri)
+  3-way Delta cross-check: MATCH (delta_gram == delta_tri == delta_direct)
+  claimed_delta match    : MATCH
+  5D exact baseline checks:
+    vs Li Prop 3.4 (105/16 = 6.5625)   : STRICTLY GREATER (diff = 3.203125000000)
+    vs gamma_5^5 (8)                   : STRICTLY GREATER (diff = 1.765625000000)
+    vs D_5^* (625/64 = 9.765625)       : EQUAL (diff = 0.000000000000)
+    vs Porter UB (78175/5184 ~ 15.080) : STRICTLY BELOW UB
+Projected-SVP exhaustive integer enumeration (pi_1 .. pi_4):
+  pi_1: nodes=51, leaves=11, violations=0, tight_nonzero=10 (nontrivial_pairs=4), min_ratio=1/1
+       nontrivial tight pairs (+/-): (1, 1, -1, -1, -1), (0, 1, 0, 0, -1), (0, 1, 0, -1, 0), (0, 1, -1, 0, 0)
+  pi_2: nodes=26, leaves=25, violations=0, tight_nonzero=24 (nontrivial_pairs=11), min_ratio=1/1
+       nontrivial tight pairs (+/-): (1, -1, -1, -1), (2, -1, -1, -1), (1, 0, -1, -1), (1, -1, 0, -1), (1, 0, 0, -1), (1, -1, -1, 0), (1, 0, -1, 0), (1, -1, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1)
+  pi_3: nodes=11, leaves=9, violations=0, tight_nonzero=8 (nontrivial_pairs=3), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 1, 0), (0, 0, 1), (1, 1, 1)
+  pi_4: nodes=4, leaves=7, violations=0, tight_nonzero=6 (nontrivial_pairs=2), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 1), (1, 1)
+  TOTAL: nodes=92, leaves=52, violations=0, tight_nonzero=48, nontrivial_tight_pairs=20, global_min_nonzero_ratio=1/1
+========================================================================
+EXIT_CODE = 0
+
+### 3. BUILT-IN TAMPER CONTROLS (strict mode, expect exit 1) ###
+========================================================================
+WITNESS: builtin_tamper_D4_r4_minus_1e12 (dim=4)
+VERDICT: FAIL (NOT HKZ / ASSERTION FAILED)
+------------------------------------------------------------------------
+Cleared denominators:
+  D_r  (40 bits) = 1000000000000
+  D_mu (2 bits) = 2
+Size-reduction boundary faces (|mu| == 1/2): 6 / 6
+Orthogonality defect Delta(B) [squared convention]:
+  Exact reduced rational : 13124999999999475/3071999999999744
+  Exact 18-digit decimal : 4.272460937500185140
+  Gram Bareiss det check : MATCH (184-bit det_gram == det_tri)
+  3-way Delta cross-check: MATCH (delta_gram == delta_tri == delta_direct)
+Projected-SVP exhaustive integer enumeration (pi_1 .. pi_3):
+  pi_1: nodes=24, leaves=7, violations=2, tight_nonzero=4 (nontrivial_pairs=1), min_ratio=19999999999999/20000000000000
+       nontrivial tight pairs (+/-): (0, 1, 1, 0)
+       WORST VIOLATION x = (0, 1, 0, -1) (ratio 0.999999999999950 < 1)
+  pi_2: nodes=11, leaves=5, violations=2, tight_nonzero=2 (nontrivial_pairs=0), min_ratio=15999999999999/16000000000000
+       WORST VIOLATION x = (1, 1, -1) (ratio 0.999999999999938 < 1)
+  pi_3: nodes=4, leaves=7, violations=4, tight_nonzero=2 (nontrivial_pairs=0), min_ratio=15999999999999/16000000000000
+       WORST VIOLATION x = (0, -1) (ratio 0.999999999999938 < 1)
+  TOTAL: nodes=39, leaves=19, violations=8, tight_nonzero=8, nontrivial_tight_pairs=1, global_min_nonzero_ratio=15999999999999/16000000000000
+FAILURE REASONS (3):
+  - Projected-SVP violation at pi_1: count=2, worst x=(0, 1, 0, -1), Q_k(x)/r_k=19999999999999/20000000000000 (approx 0.999999999999950, deficit=1/20000000000000)
+  - Projected-SVP violation at pi_2: count=2, worst x=(1, 1, -1), Q_k(x)/r_k=15999999999999/16000000000000 (approx 0.999999999999938, deficit=1/16000000000000)
+  - Projected-SVP violation at pi_3: count=4, worst x=(0, -1), Q_k(x)/r_k=15999999999999/16000000000000 (approx 0.999999999999938, deficit=1/16000000000000)
+========================================================================
+========================================================================
+WITNESS: builtin_tamper_D5star_r3_minus_1e12 (dim=5)
+VERDICT: FAIL (NOT HKZ / ASSERTION FAILED)
+------------------------------------------------------------------------
+Cleared denominators:
+  D_r  (42 bits) = 3000000000000
+  D_mu (3 bits) = 6
+Size-reduction boundary faces (|mu| == 1/2): 8 / 10
+Orthogonality defect Delta(B) [squared convention]:
+  Exact reduced rational : 158203124999845312500000023749999999999/16199999999978400000000000000000000000
+  Exact 18-digit decimal : 9.765625000003472222
+  Gram Bareiss det check : MATCH (232-bit det_gram == det_tri)
+  3-way Delta cross-check: MATCH (delta_gram == delta_tri == delta_direct)
+  5D exact baseline checks:
+    vs Li Prop 3.4 (105/16 = 6.5625)   : STRICTLY GREATER (diff = 3.203125000003)
+    vs gamma_5^5 (8)                   : STRICTLY GREATER (diff = 1.765625000003)
+    vs D_5^* (625/64 = 9.765625)       : STRICTLY GREATER (diff = 0.000000000003)
+    vs Porter UB (78175/5184 ~ 15.080) : STRICTLY BELOW UB
+Projected-SVP exhaustive integer enumeration (pi_1 .. pi_4):
+  pi_1: nodes=51, leaves=11, violations=8, tight_nonzero=2 (nontrivial_pairs=0), min_ratio=999999999999/1000000000000
+       WORST VIOLATION x = (0, 1, -1, 0, 0) (ratio 0.999999999999000 < 1)
+  pi_2: nodes=26, leaves=25, violations=22, tight_nonzero=2 (nontrivial_pairs=0), min_ratio=999999999999/1000000000000
+       WORST VIOLATION x = (0, -1, 0, 0) (ratio 0.999999999999000 < 1)
+  pi_3: nodes=11, leaves=3, violations=0, tight_nonzero=2 (nontrivial_pairs=0), min_ratio=1/1
+  pi_4: nodes=4, leaves=7, violations=0, tight_nonzero=6 (nontrivial_pairs=2), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 1), (1, 1)
+  TOTAL: nodes=92, leaves=46, violations=30, tight_nonzero=12, nontrivial_tight_pairs=2, global_min_nonzero_ratio=999999999999/1000000000000
+FAILURE REASONS (2):
+  - Projected-SVP violation at pi_1: count=8, worst x=(0, 1, -1, 0, 0), Q_k(x)/r_k=999999999999/1000000000000 (approx 0.999999999999000, deficit=1/1000000000000)
+  - Projected-SVP violation at pi_2: count=22, worst x=(0, -1, 0, 0), Q_k(x)/r_k=999999999999/1000000000000 (approx 0.999999999999000, deficit=1/1000000000000)
+========================================================================
+========================================================================
+WITNESS: builtin_tamper_D5star_mu21_plus_1e12 (dim=5)
+VERDICT: FAIL (NOT HKZ / ASSERTION FAILED)
+------------------------------------------------------------------------
+Cleared denominators:
+  D_r  (4 bits) = 12
+  D_mu (42 bits) = 3000000000000
+Size-reduction boundary faces (|mu| == 1/2): 7 / 10
+Orthogonality defect Delta(B) [squared convention]:
+  Exact reduced rational : 1250000000001000000000001/128000000000000000000000
+  Exact 18-digit decimal : 9.765625000007812500
+  Gram Bareiss det check : MATCH (431-bit det_gram == det_tri)
+  3-way Delta cross-check: MATCH (delta_gram == delta_tri == delta_direct)
+  5D exact baseline checks:
+    vs Li Prop 3.4 (105/16 = 6.5625)   : STRICTLY GREATER (diff = 3.203125000008)
+    vs gamma_5^5 (8)                   : STRICTLY GREATER (diff = 1.765625000008)
+    vs D_5^* (625/64 = 9.765625)       : STRICTLY GREATER (diff = 0.000000000008)
+    vs Porter UB (78175/5184 ~ 15.080) : STRICTLY BELOW UB
+Projected-SVP exhaustive integer enumeration (pi_1 .. pi_4):
+  pi_1: nodes=51, leaves=3, violations=0, tight_nonzero=2 (nontrivial_pairs=0), min_ratio=1/1
+  pi_2: nodes=26, leaves=25, violations=0, tight_nonzero=24 (nontrivial_pairs=11), min_ratio=1/1
+       nontrivial tight pairs (+/-): (1, -1, -1, -1), (2, -1, -1, -1), (1, 0, -1, -1), (1, -1, 0, -1), (1, 0, 0, -1), (1, -1, -1, 0), (1, 0, -1, 0), (1, -1, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1)
+  pi_3: nodes=11, leaves=9, violations=0, tight_nonzero=8 (nontrivial_pairs=3), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 1, 0), (0, 0, 1), (1, 1, 1)
+  pi_4: nodes=4, leaves=7, violations=0, tight_nonzero=6 (nontrivial_pairs=2), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 1), (1, 1)
+  TOTAL: nodes=92, leaves=44, violations=0, tight_nonzero=40, nontrivial_tight_pairs=16, global_min_nonzero_ratio=1/1
+FAILURE REASONS (1):
+  - Size-reduction violation at mu[1][0] = 500000000001/1000000000000 (|2*U|=3000000000006 > D_mu=3000000000000)
+========================================================================
+EXIT_CODE = 1
+
+### 4. 5D EXACT CHAMPION (theory/witness_d5_exact.json, strict mode, expect exit 0) ###
+========================================================================
+WITNESS: D5_exact_champion_328125_32768 (dim=5)
+VERDICT: PASS (EXACT HKZ VERIFIED)
+------------------------------------------------------------------------
+Cleared denominators:
+  D_r  (4 bits) = 15
+  D_mu (3 bits) = 6
+Size-reduction boundary faces (|mu| == 1/2): 9 / 10
+Orthogonality defect Delta(B) [squared convention]:
+  Exact reduced rational : 328125/32768
+  Exact 18-digit decimal : 10.013580322265625000
+  Gram Bareiss det check : MATCH (44-bit det_gram == det_tri)
+  3-way Delta cross-check: MATCH (delta_gram == delta_tri == delta_direct)
+  claimed_delta match    : MATCH
+  5D exact baseline checks:
+    vs Li Prop 3.4 (105/16 = 6.5625)   : STRICTLY GREATER (diff = 3.451080322266)
+    vs gamma_5^5 (8)                   : STRICTLY GREATER (diff = 2.013580322266)
+    vs D_5^* (625/64 = 9.765625)       : STRICTLY GREATER (diff = 0.247955322266)
+    vs Porter UB (78175/5184 ~ 15.080) : STRICTLY BELOW UB
+Projected-SVP exhaustive integer enumeration (pi_1 .. pi_4):
+  pi_1: nodes=47, leaves=11, violations=0, tight_nonzero=10 (nontrivial_pairs=4), min_ratio=1/1
+       nontrivial tight pairs (+/-): (1, 1, 1, 0, 0), (1, 1, 0, 1, 0), (1, 1, 0, 0, 1), (2, 1, 1, 1, 1)
+  pi_2: nodes=24, leaves=7, violations=0, tight_nonzero=6 (nontrivial_pairs=2), min_ratio=1/1
+       nontrivial tight pairs (+/-): (1, 1, 1, 0), (1, 1, 0, 1)
+  pi_3: nodes=11, leaves=13, violations=0, tight_nonzero=12 (nontrivial_pairs=5), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 1, 0), (1, 1, 0), (0, 0, 1), (1, 0, 1), (1, 1, 1)
+  pi_4: nodes=4, leaves=5, violations=0, tight_nonzero=4 (nontrivial_pairs=1), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 1)
+  TOTAL: nodes=86, leaves=36, violations=0, tight_nonzero=32, nontrivial_tight_pairs=12, global_min_nonzero_ratio=1/1
+========================================================================
+EXIT_CODE = 0
+
+### 5. CONTROLS & TAMPERS SUITE (theory/controls_and_tampers.json, --check-expected, expect exit 0) ###
+========================================================================
+WITNESS: D2_exact (dim=2)
+VERDICT: PASS (EXACT HKZ VERIFIED)
+------------------------------------------------------------------------
+Cleared denominators:
+  D_r  (3 bits) = 4
+  D_mu (2 bits) = 2
+Size-reduction boundary faces (|mu| == 1/2): 1 / 1
+Orthogonality defect Delta(B) [squared convention]:
+  Exact reduced rational : 4/3
+  Exact 18-digit decimal : 1.333333333333333333
+  Gram Bareiss det check : MATCH (8-bit det_gram == det_tri)
+  3-way Delta cross-check: MATCH (delta_gram == delta_tri == delta_direct)
+  claimed_delta match    : MATCH
+Projected-SVP exhaustive integer enumeration (pi_1 .. pi_1):
+  pi_1: nodes=4, leaves=7, violations=0, tight_nonzero=6 (nontrivial_pairs=2), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 1), (1, 1)
+  TOTAL: nodes=4, leaves=7, violations=0, tight_nonzero=6, nontrivial_tight_pairs=2, global_min_nonzero_ratio=1/1
+========================================================================
+========================================================================
+WITNESS: D3_exact (dim=3)
+VERDICT: PASS (EXACT HKZ VERIFIED)
+------------------------------------------------------------------------
+Cleared denominators:
+  D_r  (3 bits) = 4
+  D_mu (2 bits) = 2
+Size-reduction boundary faces (|mu| == 1/2): 3 / 3
+Orthogonality defect Delta(B) [squared convention]:
+  Exact reduced rational : 25/12
+  Exact 18-digit decimal : 2.083333333333333333
+  Gram Bareiss det check : MATCH (12-bit det_gram == det_tri)
+  3-way Delta cross-check: MATCH (delta_gram == delta_tri == delta_direct)
+  claimed_delta match    : MATCH
+Projected-SVP exhaustive integer enumeration (pi_1 .. pi_2):
+  pi_1: nodes=11, leaves=5, violations=0, tight_nonzero=4 (nontrivial_pairs=1), min_ratio=1/1
+       nontrivial tight pairs (+/-): (1, 1, 1)
+  pi_2: nodes=4, leaves=7, violations=0, tight_nonzero=6 (nontrivial_pairs=2), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 1), (1, 1)
+  TOTAL: nodes=15, leaves=12, violations=0, tight_nonzero=10, nontrivial_tight_pairs=3, global_min_nonzero_ratio=1/1
+========================================================================
+========================================================================
+WITNESS: D4_li_exact (dim=4)
+VERDICT: PASS (EXACT HKZ VERIFIED)
+------------------------------------------------------------------------
+Cleared denominators:
+  D_r  (3 bits) = 5
+  D_mu (2 bits) = 2
+Size-reduction boundary faces (|mu| == 1/2): 6 / 6
+Orthogonality defect Delta(B) [squared convention]:
+  Exact reduced rational : 4375/1024
+  Exact 18-digit decimal : 4.272460937500000000
+  Gram Bareiss det check : MATCH (16-bit det_gram == det_tri)
+  3-way Delta cross-check: MATCH (delta_gram == delta_tri == delta_direct)
+  claimed_delta match    : MATCH
+Projected-SVP exhaustive integer enumeration (pi_1 .. pi_3):
+  pi_1: nodes=24, leaves=7, violations=0, tight_nonzero=6 (nontrivial_pairs=2), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 1, 1, 0), (0, 1, 0, 1)
+  pi_2: nodes=11, leaves=5, violations=0, tight_nonzero=4 (nontrivial_pairs=1), min_ratio=1/1
+       nontrivial tight pairs (+/-): (1, 1, 1)
+  pi_3: nodes=4, leaves=7, violations=0, tight_nonzero=6 (nontrivial_pairs=2), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 1), (1, 1)
+  TOTAL: nodes=39, leaves=19, violations=0, tight_nonzero=16, nontrivial_tight_pairs=5, global_min_nonzero_ratio=1/1
+========================================================================
+========================================================================
+WITNESS: D5_star_baseline (dim=5)
+VERDICT: PASS (EXACT HKZ VERIFIED)
+------------------------------------------------------------------------
+Cleared denominators:
+  D_r  (4 bits) = 12
+  D_mu (3 bits) = 6
+Size-reduction boundary faces (|mu| == 1/2): 8 / 10
+Orthogonality defect Delta(B) [squared convention]:
+  Exact reduced rational : 625/64
+  Exact 18-digit decimal : 9.765625000000000000
+  Gram Bareiss det check : MATCH (42-bit det_gram == det_tri)
+  3-way Delta cross-check: MATCH (delta_gram == delta_tri == delta_direct)
+  claimed_delta match    : MATCH
+  5D exact baseline checks:
+    vs Li Prop 3.4 (105/16 = 6.5625)   : STRICTLY GREATER (diff = 3.203125000000)
+    vs gamma_5^5 (8)                   : STRICTLY GREATER (diff = 1.765625000000)
+    vs D_5^* (625/64 = 9.765625)       : EQUAL (diff = 0.000000000000)
+    vs Porter UB (78175/5184 ~ 15.080) : STRICTLY BELOW UB
+Projected-SVP exhaustive integer enumeration (pi_1 .. pi_4):
+  pi_1: nodes=51, leaves=11, violations=0, tight_nonzero=10 (nontrivial_pairs=4), min_ratio=1/1
+       nontrivial tight pairs (+/-): (1, 1, -1, -1, -1), (0, 1, 0, 0, -1), (0, 1, 0, -1, 0), (0, 1, -1, 0, 0)
+  pi_2: nodes=26, leaves=25, violations=0, tight_nonzero=24 (nontrivial_pairs=11), min_ratio=1/1
+       nontrivial tight pairs (+/-): (1, -1, -1, -1), (2, -1, -1, -1), (1, 0, -1, -1), (1, -1, 0, -1), (1, 0, 0, -1), (1, -1, -1, 0), (1, 0, -1, 0), (1, -1, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1)
+  pi_3: nodes=11, leaves=9, violations=0, tight_nonzero=8 (nontrivial_pairs=3), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 1, 0), (0, 0, 1), (1, 1, 1)
+  pi_4: nodes=4, leaves=7, violations=0, tight_nonzero=6 (nontrivial_pairs=2), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 1), (1, 1)
+  TOTAL: nodes=92, leaves=52, violations=0, tight_nonzero=48, nontrivial_tight_pairs=20, global_min_nonzero_ratio=1/1
+========================================================================
+========================================================================
+WITNESS: D5_tamper_r5_minus_1e12 (dim=5)
+VERDICT: FAIL (NOT HKZ / ASSERTION FAILED)
+------------------------------------------------------------------------
+Cleared denominators:
+  D_r  (42 bits) = 3000000000000
+  D_mu (3 bits) = 6
+Size-reduction boundary faces (|mu| == 1/2): 8 / 10
+Orthogonality defect Delta(B) [squared convention]:
+  Exact reduced rational : 156249999999875/15999999999968
+  Exact 18-digit decimal : 9.765625000011718750
+  Gram Bareiss det check : MATCH (232-bit det_gram == det_tri)
+  3-way Delta cross-check: MATCH (delta_gram == delta_tri == delta_direct)
+  claimed_delta match    : MATCH
+  5D exact baseline checks:
+    vs Li Prop 3.4 (105/16 = 6.5625)   : STRICTLY GREATER (diff = 3.203125000012)
+    vs gamma_5^5 (8)                   : STRICTLY GREATER (diff = 1.765625000012)
+    vs D_5^* (625/64 = 9.765625)       : STRICTLY GREATER (diff = 0.000000000012)
+    vs Porter UB (78175/5184 ~ 15.080) : STRICTLY BELOW UB
+Projected-SVP exhaustive integer enumeration (pi_1 .. pi_4):
+  pi_1: nodes=51, leaves=11, violations=4, tight_nonzero=6 (nontrivial_pairs=2), min_ratio=999999999999/1000000000000
+       nontrivial tight pairs (+/-): (0, 1, 0, -1, 0), (0, 1, -1, 0, 0)
+       WORST VIOLATION x = (1, 1, -1, -1, -1) (ratio 0.999999999999000 < 1)
+  pi_2: nodes=26, leaves=25, violations=12, tight_nonzero=12 (nontrivial_pairs=5), min_ratio=999999999999/1000000000000
+       nontrivial tight pairs (+/-): (1, -1, -1, 0), (1, 0, -1, 0), (1, -1, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0)
+       WORST VIOLATION x = (1, -1, -1, -1) (ratio 0.999999999999000 < 1)
+  pi_3: nodes=11, leaves=9, violations=4, tight_nonzero=4 (nontrivial_pairs=1), min_ratio=749999999999/750000000000
+       nontrivial tight pairs (+/-): (0, 1, 0)
+       WORST VIOLATION x = (-1, -1, -1) (ratio 0.999999999998667 < 1)
+  pi_4: nodes=4, leaves=7, violations=4, tight_nonzero=2 (nontrivial_pairs=0), min_ratio=1999999999997/2000000000000
+       WORST VIOLATION x = (-1, -1) (ratio 0.999999999998500 < 1)
+  TOTAL: nodes=92, leaves=52, violations=24, tight_nonzero=24, nontrivial_tight_pairs=8, global_min_nonzero_ratio=1999999999997/2000000000000
+FAILURE REASONS (4):
+  - Projected-SVP violation at pi_1: count=4, worst x=(1, 1, -1, -1, -1), Q_k(x)/r_k=999999999999/1000000000000 (approx 0.999999999999000, deficit=1/1000000000000)
+  - Projected-SVP violation at pi_2: count=12, worst x=(1, -1, -1, -1), Q_k(x)/r_k=999999999999/1000000000000 (approx 0.999999999999000, deficit=1/1000000000000)
+  - Projected-SVP violation at pi_3: count=4, worst x=(-1, -1, -1), Q_k(x)/r_k=749999999999/750000000000 (approx 0.999999999998667, deficit=1/750000000000)
+  - Projected-SVP violation at pi_4: count=4, worst x=(-1, -1), Q_k(x)/r_k=1999999999997/2000000000000 (approx 0.999999999998500, deficit=3/2000000000000)
+========================================================================
+========================================================================
+WITNESS: D5_tamper_r2_plus_1e12 (dim=5)
+VERDICT: FAIL (NOT HKZ / ASSERTION FAILED)
+------------------------------------------------------------------------
+Cleared denominators:
+  D_r  (42 bits) = 3000000000000
+  D_mu (3 bits) = 6
+Size-reduction boundary faces (|mu| == 1/2): 8 / 10
+Orthogonality defect Delta(B) [squared convention]:
+  Exact reduced rational : 156250000000218750000000093750000000016250000000001/16000000000016000000000000000000000000000000000000
+  Exact 18-digit decimal : 9.765625000003906250
+  Gram Bareiss det check : MATCH (232-bit det_gram == det_tri)
+  3-way Delta cross-check: MATCH (delta_gram == delta_tri == delta_direct)
+  claimed_delta match    : MATCH
+  5D exact baseline checks:
+    vs Li Prop 3.4 (105/16 = 6.5625)   : STRICTLY GREATER (diff = 3.203125000004)
+    vs gamma_5^5 (8)                   : STRICTLY GREATER (diff = 1.765625000004)
+    vs D_5^* (625/64 = 9.765625)       : STRICTLY GREATER (diff = 0.000000000004)
+    vs Porter UB (78175/5184 ~ 15.080) : STRICTLY BELOW UB
+Projected-SVP exhaustive integer enumeration (pi_1 .. pi_4):
+  pi_1: nodes=33, leaves=3, violations=0, tight_nonzero=2 (nontrivial_pairs=0), min_ratio=1/1
+  pi_2: nodes=26, leaves=25, violations=22, tight_nonzero=2 (nontrivial_pairs=0), min_ratio=1000000000000/1000000000001
+       WORST VIOLATION x = (1, 0, -1, -1) (ratio 0.999999999999000 < 1)
+  pi_3: nodes=11, leaves=9, violations=0, tight_nonzero=8 (nontrivial_pairs=3), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 1, 0), (0, 0, 1), (1, 1, 1)
+  pi_4: nodes=4, leaves=7, violations=0, tight_nonzero=6 (nontrivial_pairs=2), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 1), (1, 1)
+  TOTAL: nodes=74, leaves=44, violations=22, tight_nonzero=18, nontrivial_tight_pairs=5, global_min_nonzero_ratio=1000000000000/1000000000001
+FAILURE REASONS (1):
+  - Projected-SVP violation at pi_2: count=22, worst x=(1, 0, -1, -1), Q_k(x)/r_k=1000000000000/1000000000001 (approx 0.999999999999000, deficit=1/1000000000001)
+========================================================================
+========================================================================
+WITNESS: D5_tamper_mu21_gt_half (dim=5)
+VERDICT: FAIL (NOT HKZ / ASSERTION FAILED)
+------------------------------------------------------------------------
+Cleared denominators:
+  D_r  (4 bits) = 12
+  D_mu (42 bits) = 3000000000000
+Size-reduction boundary faces (|mu| == 1/2): 7 / 10
+Orthogonality defect Delta(B) [squared convention]:
+  Exact reduced rational : 1250000000001000000000001/128000000000000000000000
+  Exact 18-digit decimal : 9.765625000007812500
+  Gram Bareiss det check : MATCH (431-bit det_gram == det_tri)
+  3-way Delta cross-check: MATCH (delta_gram == delta_tri == delta_direct)
+  claimed_delta match    : MATCH
+  5D exact baseline checks:
+    vs Li Prop 3.4 (105/16 = 6.5625)   : STRICTLY GREATER (diff = 3.203125000008)
+    vs gamma_5^5 (8)                   : STRICTLY GREATER (diff = 1.765625000008)
+    vs D_5^* (625/64 = 9.765625)       : STRICTLY GREATER (diff = 0.000000000008)
+    vs Porter UB (78175/5184 ~ 15.080) : STRICTLY BELOW UB
+Projected-SVP exhaustive integer enumeration (pi_1 .. pi_4):
+  pi_1: nodes=51, leaves=3, violations=0, tight_nonzero=2 (nontrivial_pairs=0), min_ratio=1/1
+  pi_2: nodes=26, leaves=25, violations=0, tight_nonzero=24 (nontrivial_pairs=11), min_ratio=1/1
+       nontrivial tight pairs (+/-): (1, -1, -1, -1), (2, -1, -1, -1), (1, 0, -1, -1), (1, -1, 0, -1), (1, 0, 0, -1), (1, -1, -1, 0), (1, 0, -1, 0), (1, -1, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1)
+  pi_3: nodes=11, leaves=9, violations=0, tight_nonzero=8 (nontrivial_pairs=3), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 1, 0), (0, 0, 1), (1, 1, 1)
+  pi_4: nodes=4, leaves=7, violations=0, tight_nonzero=6 (nontrivial_pairs=2), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 1), (1, 1)
+  TOTAL: nodes=92, leaves=44, violations=0, tight_nonzero=40, nontrivial_tight_pairs=16, global_min_nonzero_ratio=1/1
+FAILURE REASONS (1):
+  - Size-reduction violation at mu[1][0] = 500000000001/1000000000000 (|2*U|=3000000000006 > D_mu=3000000000000)
+========================================================================
+========================================================================
+WITNESS: D4_tamper_r4_minus_1e12 (dim=4)
+VERDICT: FAIL (NOT HKZ / ASSERTION FAILED)
+------------------------------------------------------------------------
+Cleared denominators:
+  D_r  (40 bits) = 1000000000000
+  D_mu (2 bits) = 2
+Size-reduction boundary faces (|mu| == 1/2): 6 / 6
+Orthogonality defect Delta(B) [squared convention]:
+  Exact reduced rational : 656249999999475/153599999999744
+  Exact 18-digit decimal : 4.272460937503702799
+  Gram Bareiss det check : MATCH (167-bit det_gram == det_tri)
+  3-way Delta cross-check: MATCH (delta_gram == delta_tri == delta_direct)
+  claimed_delta match    : MATCH
+Projected-SVP exhaustive integer enumeration (pi_1 .. pi_3):
+  pi_1: nodes=24, leaves=7, violations=2, tight_nonzero=4 (nontrivial_pairs=1), min_ratio=999999999999/1000000000000
+       nontrivial tight pairs (+/-): (0, 1, 1, 0)
+       WORST VIOLATION x = (0, -1, 0, -1) (ratio 0.999999999999000 < 1)
+  pi_2: nodes=11, leaves=5, violations=2, tight_nonzero=2 (nontrivial_pairs=0), min_ratio=799999999999/800000000000
+       WORST VIOLATION x = (-1, -1, -1) (ratio 0.999999999998750 < 1)
+  pi_3: nodes=4, leaves=7, violations=4, tight_nonzero=2 (nontrivial_pairs=0), min_ratio=799999999999/800000000000
+       WORST VIOLATION x = (-1, -1) (ratio 0.999999999998750 < 1)
+  TOTAL: nodes=39, leaves=19, violations=8, tight_nonzero=8, nontrivial_tight_pairs=1, global_min_nonzero_ratio=799999999999/800000000000
+FAILURE REASONS (3):
+  - Projected-SVP violation at pi_1: count=2, worst x=(0, -1, 0, -1), Q_k(x)/r_k=999999999999/1000000000000 (approx 0.999999999999000, deficit=1/1000000000000)
+  - Projected-SVP violation at pi_2: count=2, worst x=(-1, -1, -1), Q_k(x)/r_k=799999999999/800000000000 (approx 0.999999999998750, deficit=1/800000000000)
+  - Projected-SVP violation at pi_3: count=4, worst x=(-1, -1), Q_k(x)/r_k=799999999999/800000000000 (approx 0.999999999998750, deficit=1/800000000000)
+========================================================================
+========================================================================
+WITNESS: D5_champion_tamper_r5_minus_1e12 (dim=5)
+VERDICT: FAIL (NOT HKZ / ASSERTION FAILED)
+------------------------------------------------------------------------
+Cleared denominators:
+  D_r  (42 bits) = 3000000000000
+  D_mu (3 bits) = 6
+Size-reduction boundary faces (|mu| == 1/2): 9 / 10
+Orthogonality defect Delta(B) [squared convention]:
+  Exact reduced rational : 2343749999998125/234057142856704
+  Exact 18-digit decimal : 10.013580322276389599
+  Gram Bareiss det check : MATCH (231-bit det_gram == det_tri)
+  3-way Delta cross-check: MATCH (delta_gram == delta_tri == delta_direct)
+  claimed_delta match    : MATCH
+  5D exact baseline checks:
+    vs Li Prop 3.4 (105/16 = 6.5625)   : STRICTLY GREATER (diff = 3.451080322276)
+    vs gamma_5^5 (8)                   : STRICTLY GREATER (diff = 2.013580322276)
+    vs D_5^* (625/64 = 9.765625)       : STRICTLY GREATER (diff = 0.247955322276)
+    vs Porter UB (78175/5184 ~ 15.080) : STRICTLY BELOW UB
+Projected-SVP exhaustive integer enumeration (pi_1 .. pi_4):
+  pi_1: nodes=47, leaves=11, violations=4, tight_nonzero=6 (nontrivial_pairs=2), min_ratio=999999999999/1000000000000
+       nontrivial tight pairs (+/-): (1, 1, 1, 0, 0), (1, 1, 0, 1, 0)
+       WORST VIOLATION x = (-2, -1, -1, -1, -1) (ratio 0.999999999999000 < 1)
+  pi_2: nodes=24, leaves=7, violations=2, tight_nonzero=4 (nontrivial_pairs=1), min_ratio=799999999999/800000000000
+       nontrivial tight pairs (+/-): (1, 1, 1, 0)
+       WORST VIOLATION x = (-1, -1, 0, -1) (ratio 0.999999999998750 < 1)
+  pi_3: nodes=11, leaves=13, violations=6, tight_nonzero=6 (nontrivial_pairs=2), min_ratio=799999999999/800000000000
+       nontrivial tight pairs (+/-): (0, 1, 0), (1, 1, 0)
+       WORST VIOLATION x = (-1, -1, -1) (ratio 0.999999999998750 < 1)
+  pi_4: nodes=4, leaves=5, violations=2, tight_nonzero=2 (nontrivial_pairs=0), min_ratio=599999999999/600000000000
+       WORST VIOLATION x = (0, -1) (ratio 0.999999999998333 < 1)
+  TOTAL: nodes=86, leaves=36, violations=14, tight_nonzero=18, nontrivial_tight_pairs=5, global_min_nonzero_ratio=599999999999/600000000000
+FAILURE REASONS (4):
+  - Projected-SVP violation at pi_1: count=4, worst x=(-2, -1, -1, -1, -1), Q_k(x)/r_k=999999999999/1000000000000 (approx 0.999999999999000, deficit=1/1000000000000)
+  - Projected-SVP violation at pi_2: count=2, worst x=(-1, -1, 0, -1), Q_k(x)/r_k=799999999999/800000000000 (approx 0.999999999998750, deficit=1/800000000000)
+  - Projected-SVP violation at pi_3: count=6, worst x=(-1, -1, -1), Q_k(x)/r_k=799999999999/800000000000 (approx 0.999999999998750, deficit=1/800000000000)
+  - Projected-SVP violation at pi_4: count=2, worst x=(0, -1), Q_k(x)/r_k=599999999999/600000000000 (approx 0.999999999998333, deficit=1/600000000000)
+========================================================================
+========================================================================
+WITNESS: D5_champion_tamper_mu54_minus_1e12 (dim=5)
+VERDICT: FAIL (NOT HKZ / ASSERTION FAILED)
+------------------------------------------------------------------------
+Cleared denominators:
+  D_r  (4 bits) = 15
+  D_mu (42 bits) = 3000000000000
+Size-reduction boundary faces (|mu| == 1/2): 9 / 10
+Orthogonality defect Delta(B) [squared convention]:
+  Exact reduced rational : 131250000000042000000000063/13107200000000000000000000
+  Exact 18-digit decimal : 10.013580322268829346
+  Gram Bareiss det check : MATCH (432-bit det_gram == det_tri)
+  3-way Delta cross-check: MATCH (delta_gram == delta_tri == delta_direct)
+  claimed_delta match    : MATCH
+  5D exact baseline checks:
+    vs Li Prop 3.4 (105/16 = 6.5625)   : STRICTLY GREATER (diff = 3.451080322269)
+    vs gamma_5^5 (8)                   : STRICTLY GREATER (diff = 2.013580322269)
+    vs D_5^* (625/64 = 9.765625)       : STRICTLY GREATER (diff = 0.247955322269)
+    vs Porter UB (78175/5184 ~ 15.080) : STRICTLY BELOW UB
+Projected-SVP exhaustive integer enumeration (pi_1 .. pi_4):
+  pi_1: nodes=43, leaves=9, violations=2, tight_nonzero=6 (nontrivial_pairs=2), min_ratio=4999999999996000000000003/5000000000000000000000000
+       nontrivial tight pairs (+/-): (1, 1, 1, 0, 0), (1, 1, 0, 1, 0)
+       WORST VIOLATION x = (-2, -1, -1, -1, -1) (ratio 0.999999999999200 < 1)
+  pi_2: nodes=20, leaves=5, violations=0, tight_nonzero=4 (nontrivial_pairs=1), min_ratio=1/1
+       nontrivial tight pairs (+/-): (1, 1, 1, 0)
+  pi_3: nodes=11, leaves=9, violations=2, tight_nonzero=6 (nontrivial_pairs=2), min_ratio=3999999999996000000000003/4000000000000000000000000
+       nontrivial tight pairs (+/-): (0, 1, 0), (1, 1, 0)
+       WORST VIOLATION x = (-1, -1, -1) (ratio 0.999999999999000 < 1)
+  pi_4: nodes=4, leaves=3, violations=0, tight_nonzero=2 (nontrivial_pairs=0), min_ratio=1/1
+  TOTAL: nodes=78, leaves=26, violations=4, tight_nonzero=18, nontrivial_tight_pairs=5, global_min_nonzero_ratio=3999999999996000000000003/4000000000000000000000000
+FAILURE REASONS (2):
+  - Projected-SVP violation at pi_1: count=2, worst x=(-2, -1, -1, -1, -1), Q_k(x)/r_k=4999999999996000000000003/5000000000000000000000000 (approx 0.999999999999200, deficit=3999999999997/5000000000000000000000000)
+  - Projected-SVP violation at pi_3: count=2, worst x=(-1, -1, -1), Q_k(x)/r_k=3999999999996000000000003/4000000000000000000000000 (approx 0.999999999999000, deficit=3999999999997/4000000000000000000000000)
+========================================================================
+EXIT_CODE = 0
+
+### 6. HIGHER-DIM WITNESS SUITE (theory/family_d6_d8_witnesses.json, --check-expected, expect exit 0) ###
+========================================================================
+WITNESS: D6_FamilyA_LiD4_A4 (dim=6)
+VERDICT: PASS (EXACT HKZ VERIFIED)
+------------------------------------------------------------------------
+Cleared denominators:
+  D_r  (5 bits) = 30
+  D_mu (4 bits) = 12
+Size-reduction boundary faces (|mu| == 1/2): 12 / 15
+Orthogonality defect Delta(B) [squared convention]:
+  Exact reduced rational : 1640625/65536
+  Exact 18-digit decimal : 25.033950805664062500
+  Gram Bareiss det check : MATCH (70-bit det_gram == det_tri)
+  3-way Delta cross-check: MATCH (delta_gram == delta_tri == delta_direct)
+  claimed_delta match    : MATCH
+Projected-SVP exhaustive integer enumeration (pi_1 .. pi_5):
+  pi_1: nodes=76, leaves=15, violations=0, tight_nonzero=14 (nontrivial_pairs=6), min_ratio=1/1
+       nontrivial tight pairs (+/-): (1, -1, -1, -1, 0, -1), (1, -1, -1, -1, -1, 0), (0, 1, 1, 0, 0, 0), (0, 1, 0, 1, 0, 0), (0, 1, 0, 0, 1, 0), (0, 1, 0, 0, 0, 1)
+  pi_2: nodes=41, leaves=9, violations=0, tight_nonzero=8 (nontrivial_pairs=3), min_ratio=1/1
+       nontrivial tight pairs (+/-): (1, 1, 1, 0, 0), (1, 1, 0, 1, 0), (1, 1, 0, 0, 1)
+  pi_3: nodes=22, leaves=19, violations=0, tight_nonzero=18 (nontrivial_pairs=8), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 1, 0, 0), (1, 1, 0, 0), (0, 0, 1, 0), (1, 0, 1, 0), (1, 1, 1, 0), (0, 0, 0, 1), (1, 0, 0, 1), (1, 1, 0, 1)
+  pi_4: nodes=9, leaves=7, violations=0, tight_nonzero=6 (nontrivial_pairs=2), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 1, 0), (0, 0, 1)
+  pi_5: nodes=4, leaves=5, violations=0, tight_nonzero=4 (nontrivial_pairs=1), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 1)
+  TOTAL: nodes=152, leaves=55, violations=0, tight_nonzero=50, nontrivial_tight_pairs=20, global_min_nonzero_ratio=1/1
+========================================================================
+========================================================================
+WITNESS: D7_FamilyA_LiD4_A5 (dim=7)
+VERDICT: PASS (EXACT HKZ VERIFIED)
+------------------------------------------------------------------------
+Cleared denominators:
+  D_r  (8 bits) = 150
+  D_mu (6 bits) = 60
+Size-reduction boundary faces (|mu| == 1/2): 15 / 21
+Orthogonality defect Delta(B) [squared convention]:
+  Exact reduced rational : 68359375/1048576
+  Exact 18-digit decimal : 65.192580223083496094
+  Gram Bareiss det check : MATCH (129-bit det_gram == det_tri)
+  3-way Delta cross-check: MATCH (delta_gram == delta_tri == delta_direct)
+  claimed_delta match    : MATCH
+Projected-SVP exhaustive integer enumeration (pi_1 .. pi_6):
+  pi_1: nodes=121, leaves=19, violations=0, tight_nonzero=18 (nontrivial_pairs=8), min_ratio=1/1
+       nontrivial tight pairs (+/-): (1, -1, -1, -1, 0, 0, -1), (1, -1, -1, -1, 0, -1, 0), (1, -1, -1, -1, -1, 0, 0), (0, 1, 1, 0, 0, 0, 0), (0, 1, 0, 1, 0, 0, 0), (0, 1, 0, 0, 1, 0, 0), (0, 1, 0, 0, 0, 1, 0), (0, 1, 0, 0, 0, 0, 1)
+  pi_2: nodes=62, leaves=11, violations=0, tight_nonzero=10 (nontrivial_pairs=4), min_ratio=1/1
+       nontrivial tight pairs (+/-): (1, 1, 1, 0, 0, 0), (1, 1, 0, 1, 0, 0), (1, 1, 0, 0, 1, 0), (1, 1, 0, 0, 0, 1)
+  pi_3: nodes=37, leaves=25, violations=0, tight_nonzero=24 (nontrivial_pairs=11), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 1, 0, 0, 0), (1, 1, 0, 0, 0), (0, 0, 1, 0, 0), (1, 0, 1, 0, 0), (1, 1, 1, 0, 0), (0, 0, 0, 1, 0), (1, 0, 0, 1, 0), (1, 1, 0, 1, 0), (0, 0, 0, 0, 1), (1, 0, 0, 0, 1), (1, 1, 0, 0, 1)
+  pi_4: nodes=16, leaves=9, violations=0, tight_nonzero=8 (nontrivial_pairs=3), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1)
+  pi_5: nodes=9, leaves=7, violations=0, tight_nonzero=6 (nontrivial_pairs=2), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 1, 0), (0, 0, 1)
+  pi_6: nodes=4, leaves=5, violations=0, tight_nonzero=4 (nontrivial_pairs=1), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 1)
+  TOTAL: nodes=249, leaves=76, violations=0, tight_nonzero=70, nontrivial_tight_pairs=29, global_min_nonzero_ratio=1/1
+========================================================================
+========================================================================
+WITNESS: D8_FamilyA_LiD4_A6 (dim=8)
+VERDICT: PASS (EXACT HKZ VERIFIED)
+------------------------------------------------------------------------
+Cleared denominators:
+  D_r  (8 bits) = 150
+  D_mu (6 bits) = 60
+Size-reduction boundary faces (|mu| == 1/2): 18 / 28
+Orthogonality defect Delta(B) [squared convention]:
+  Exact reduced rational : 732421875/4194304
+  Exact 18-digit decimal : 174.622982740402221680
+  Gram Bareiss det check : MATCH (147-bit det_gram == det_tri)
+  3-way Delta cross-check: MATCH (delta_gram == delta_tri == delta_direct)
+  claimed_delta match    : MATCH
+Projected-SVP exhaustive integer enumeration (pi_1 .. pi_7):
+  pi_1: nodes=174, leaves=23, violations=0, tight_nonzero=22 (nontrivial_pairs=10), min_ratio=1/1
+       nontrivial tight pairs (+/-): (1, -1, -1, -1, 0, 0, 0, -1), (1, -1, -1, -1, 0, 0, -1, 0), (1, -1, -1, -1, 0, -1, 0, 0), (1, -1, -1, -1, -1, 0, 0, 0), (0, 1, 1, 0, 0, 0, 0, 0), (0, 1, 0, 1, 0, 0, 0, 0), (0, 1, 0, 0, 1, 0, 0, 0), (0, 1, 0, 0, 0, 1, 0, 0), (0, 1, 0, 0, 0, 0, 1, 0), (0, 1, 0, 0, 0, 0, 0, 1)
+  pi_2: nodes=87, leaves=13, violations=0, tight_nonzero=12 (nontrivial_pairs=5), min_ratio=1/1
+       nontrivial tight pairs (+/-): (1, 1, 1, 0, 0, 0, 0), (1, 1, 0, 1, 0, 0, 0), (1, 1, 0, 0, 1, 0, 0), (1, 1, 0, 0, 0, 1, 0), (1, 1, 0, 0, 0, 0, 1)
+  pi_3: nodes=56, leaves=31, violations=0, tight_nonzero=30 (nontrivial_pairs=14), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 1, 0, 0, 0, 0), (1, 1, 0, 0, 0, 0), (0, 0, 1, 0, 0, 0), (1, 0, 1, 0, 0, 0), (1, 1, 1, 0, 0, 0), (0, 0, 0, 1, 0, 0), (1, 0, 0, 1, 0, 0), (1, 1, 0, 1, 0, 0), (0, 0, 0, 0, 1, 0), (1, 0, 0, 0, 1, 0), (1, 1, 0, 0, 1, 0), (0, 0, 0, 0, 0, 1), (1, 0, 0, 0, 0, 1), (1, 1, 0, 0, 0, 1)
+  pi_4: nodes=25, leaves=11, violations=0, tight_nonzero=10 (nontrivial_pairs=4), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 1, 0, 0, 0), (0, 0, 1, 0, 0), (0, 0, 0, 1, 0), (0, 0, 0, 0, 1)
+  pi_5: nodes=16, leaves=9, violations=0, tight_nonzero=8 (nontrivial_pairs=3), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1)
+  pi_6: nodes=9, leaves=7, violations=0, tight_nonzero=6 (nontrivial_pairs=2), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 1, 0), (0, 0, 1)
+  pi_7: nodes=4, leaves=5, violations=0, tight_nonzero=4 (nontrivial_pairs=1), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 1)
+  TOTAL: nodes=371, leaves=99, violations=0, tight_nonzero=92, nontrivial_tight_pairs=39, global_min_nonzero_ratio=1/1
+========================================================================
+========================================================================
+WITNESS: D6_champion_append (dim=6)
+VERDICT: PASS (EXACT HKZ VERIFIED)
+------------------------------------------------------------------------
+Cleared denominators:
+  D_r  (6 bits) = 60
+  D_mu (3 bits) = 6
+Size-reduction boundary faces (|mu| == 1/2): 14 / 15
+Orthogonality defect Delta(B) [squared convention]:
+  Exact reduced rational : 28546875/1015808
+  Exact 18-digit decimal : 28.102628646358366935
+  Gram Bareiss det check : MATCH (64-bit det_gram == det_tri)
+  3-way Delta cross-check: MATCH (delta_gram == delta_tri == delta_direct)
+  claimed_delta match    : MATCH
+Projected-SVP exhaustive integer enumeration (pi_1 .. pi_5):
+  pi_1: nodes=78, leaves=15, violations=0, tight_nonzero=14 (nontrivial_pairs=6), min_ratio=1/1
+       nontrivial tight pairs (+/-): (1, -1, -1, -1, 0, -1), (1, 0, -1, 0, 0, -1), (1, -1, -1, -1, -1, 0), (0, 1, 1, 0, 0, 0), (0, 1, 0, 1, 0, 0), (0, 1, 0, 0, 1, 0)
+  pi_2: nodes=39, leaves=7, violations=0, tight_nonzero=6 (nontrivial_pairs=2), min_ratio=1/1
+       nontrivial tight pairs (+/-): (1, 1, 1, 0, 0), (1, 1, 0, 1, 0)
+  pi_3: nodes=24, leaves=15, violations=0, tight_nonzero=14 (nontrivial_pairs=6), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 1, 0, 0), (1, 1, 0, 0), (0, 0, 1, 0), (1, 0, 1, 0), (1, 1, 1, 0), (1, 1, 0, 1)
+  pi_4: nodes=7, leaves=5, violations=0, tight_nonzero=4 (nontrivial_pairs=1), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 1, 0)
+  pi_5: nodes=4, leaves=3, violations=0, tight_nonzero=2 (nontrivial_pairs=0), min_ratio=1/1
+  TOTAL: nodes=152, leaves=45, violations=0, tight_nonzero=40, nontrivial_tight_pairs=15, global_min_nonzero_ratio=1/1
+========================================================================
+========================================================================
+WITNESS: D6_A1_x_D5_champion (dim=6)
+VERDICT: PASS (EXACT HKZ VERIFIED)
+------------------------------------------------------------------------
+Cleared denominators:
+  D_r  (4 bits) = 15
+  D_mu (3 bits) = 6
+Size-reduction boundary faces (|mu| == 1/2): 14 / 15
+Orthogonality defect Delta(B) [squared convention]:
+  Exact reduced rational : 219375/8192
+  Exact 18-digit decimal : 26.779174804687500000
+  Gram Bareiss det check : MATCH (53-bit det_gram == det_tri)
+  3-way Delta cross-check: MATCH (delta_gram == delta_tri == delta_direct)
+  claimed_delta match    : MATCH
+Projected-SVP exhaustive integer enumeration (pi_1 .. pi_5):
+  pi_1: nodes=58, leaves=5, violations=0, tight_nonzero=4 (nontrivial_pairs=1), min_ratio=1/1
+       nontrivial tight pairs (+/-): (3, 2, 1, 1, 1, 1)
+  pi_2: nodes=47, leaves=11, violations=0, tight_nonzero=10 (nontrivial_pairs=4), min_ratio=1/1
+       nontrivial tight pairs (+/-): (1, 1, 1, 0, 0), (1, 1, 0, 1, 0), (1, 1, 0, 0, 1), (2, 1, 1, 1, 1)
+  pi_3: nodes=24, leaves=7, violations=0, tight_nonzero=6 (nontrivial_pairs=2), min_ratio=1/1
+       nontrivial tight pairs (+/-): (1, 1, 1, 0), (1, 1, 0, 1)
+  pi_4: nodes=11, leaves=13, violations=0, tight_nonzero=12 (nontrivial_pairs=5), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 1, 0), (1, 1, 0), (0, 0, 1), (1, 0, 1), (1, 1, 1)
+  pi_5: nodes=4, leaves=5, violations=0, tight_nonzero=4 (nontrivial_pairs=1), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 1)
+  TOTAL: nodes=144, leaves=41, violations=0, tight_nonzero=36, nontrivial_tight_pairs=13, global_min_nonzero_ratio=1/1
+========================================================================
+========================================================================
+WITNESS: D7_champion_append2 (dim=7)
+VERDICT: PASS (EXACT HKZ VERIFIED)
+------------------------------------------------------------------------
+Cleared denominators:
+  D_r  (12 bits) = 3720
+  D_mu (10 bits) = 744
+Size-reduction boundary faces (|mu| == 1/2): 18 / 21
+Orthogonality defect Delta(B) [squared convention]:
+  Exact reduced rational : 827859375/9224192
+  Exact 18-digit decimal : 89.748714575759047513
+  Gram Bareiss det check : MATCH (213-bit det_gram == det_tri)
+  3-way Delta cross-check: MATCH (delta_gram == delta_tri == delta_direct)
+  claimed_delta match    : MATCH
+Projected-SVP exhaustive integer enumeration (pi_1 .. pi_6):
+  pi_1: nodes=127, leaves=21, violations=0, tight_nonzero=20 (nontrivial_pairs=9), min_ratio=1/1
+       nontrivial tight pairs (+/-): (1, -1, -1, -1, 0, -1, 0), (1, 0, -1, 0, 0, -1, 0), (1, -1, -1, -1, -1, 0, 0), (0, 1, 1, 0, 0, 0, 0), (0, 1, 0, 1, 0, 0, 0), (0, 1, 0, 0, 1, 0, 0), (1, -1, -1, 0, -1, 0, 1), (1, 0, -1, 0, 0, 0, 1), (0, 1, 0, 1, 0, 1, 1)
+  pi_2: nodes=68, leaves=11, violations=0, tight_nonzero=10 (nontrivial_pairs=4), min_ratio=1/1
+       nontrivial tight pairs (+/-): (1, 1, 1, 0, 0, 0), (1, 1, 0, 1, 0, 0), (1, 0, 1, 0, 0, 1), (1, 1, 1, 0, 1, 1)
+  pi_3: nodes=45, leaves=23, violations=0, tight_nonzero=22 (nontrivial_pairs=10), min_ratio=1/1
+       nontrivial tight pairs (+/-): (1, 0, 1, 0, -1), (0, 1, 0, 0, 0), (1, 1, 0, 0, 0), (0, 0, 1, 0, 0), (1, 0, 1, 0, 0), (1, 1, 1, 0, 0), (1, 1, 0, 1, 0), (0, 1, 0, 0, 1), (0, 1, 0, 1, 1), (1, 1, 0, 1, 1)
+  pi_4: nodes=16, leaves=7, violations=0, tight_nonzero=6 (nontrivial_pairs=2), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 1, 0, 0), (1, 0, 1, 1)
+  pi_5: nodes=7, leaves=3, violations=0, tight_nonzero=2 (nontrivial_pairs=0), min_ratio=1/1
+  pi_6: nodes=4, leaves=3, violations=0, tight_nonzero=2 (nontrivial_pairs=0), min_ratio=1/1
+  TOTAL: nodes=267, leaves=68, violations=0, tight_nonzero=62, nontrivial_tight_pairs=25, global_min_nonzero_ratio=1/1
+========================================================================
+========================================================================
+WITNESS: D7_A1_x_E6 (dim=7)
+VERDICT: PASS (EXACT HKZ VERIFIED)
+------------------------------------------------------------------------
+Cleared denominators:
+  D_r  (5 bits) = 24
+  D_mu (4 bits) = 12
+Size-reduction boundary faces (|mu| == 1/2): 15 / 21
+Orthogonality defect Delta(B) [squared convention]:
+  Exact reduced rational : 15625/192
+  Exact 18-digit decimal : 81.380208333333333333
+  Gram Bareiss det check : MATCH (78-bit det_gram == det_tri)
+  3-way Delta cross-check: MATCH (delta_gram == delta_tri == delta_direct)
+  claimed_delta match    : MATCH
+Projected-SVP exhaustive integer enumeration (pi_1 .. pi_6):
+  pi_1: nodes=183, leaves=35, violations=0, tight_nonzero=34 (nontrivial_pairs=16), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 0, 1, 0, 0, 0, -1), (0, 0, 0, 0, 1, 0, -1), (0, 0, 1, 0, -1, 0, 0), (0, 0, 1, -1, 0, 0, 0), (1, 1, 1, 0, 0, 0, 0), (1, 1, 0, 1, 0, 0, 0), (1, 1, 0, 0, 1, 0, 0), (1, 1, -1, 1, 1, 0, 0), (1, 1, 0, 0, 0, 1, 0), (2, 1, 0, 1, 1, 1, 0), (1, 1, 0, 0, 0, 0, 1), (1, 1, -1, 1, 0, 0, 1), (2, 1, 0, 1, 0, 1, 1), (2, 1, -1, 1, 1, 1, 1), (3, 2, 0, 1, 1, 1, 1), (3, 2, -1, 2, 1, 1, 1)
+  pi_2: nodes=110, leaves=73, violations=0, tight_nonzero=72 (nontrivial_pairs=35), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 1, -1, 0, 0, -1), (0, 1, 0, 0, 0, -1), (0, 0, 0, 1, 0, -1), (0, 1, -1, -1, 0, 0), (0, 1, 0, -1, 0, 0), (0, 1, -1, 0, 0, 0), (0, 1, 0, 0, 0, 0), (1, 1, 0, 0, 0, 0), (0, 0, 1, 0, 0, 0), (1, 0, 1, 0, 0, 0), (0, 0, 0, 1, 0, 0), (1, 0, 0, 1, 0, 0), (1, -1, 1, 1, 0, 0), (1, 0, 1, 1, 0, 0), (0, 0, 0, 0, 1, 0), (1, 0, 0, 0, 1, 0), (1, 1, 0, 0, 1, 0), (1, 0, 1, 0, 1, 0), (1, 0, 0, 1, 1, 0), (1, -1, 1, 1, 1, 0), (1, 0, 1, 1, 1, 0), (2, 0, 1, 1, 1, 0), (0, 0, 0, 0, 0, 1), (1, 0, 0, 0, 0, 1), (1, -1, 1, 0, 0, 1), (1, 0, 1, 0, 0, 1), (1, -1, 1, 1, 0, 1), (1, 0, 0, 0, 1, 1), (1, -1, 1, 0, 1, 1), (1, 0, 1, 0, 1, 1), (2, 0, 1, 0, 1, 1), (1, -1, 1, 1, 1, 1), ...
+  pi_3: nodes=43, leaves=21, violations=0, tight_nonzero=20 (nontrivial_pairs=9), min_ratio=1/1
+       nontrivial tight pairs (+/-): (1, -1, -1, -1, -1), (1, -1, 0, 0, -1), (1, -1, -1, 0, 0), (0, 1, 0, 0, 0), (0, 0, 1, 0, 0), (0, 0, 0, 1, 0), (0, 1, 1, 1, 0), (0, 0, 0, 0, 1), (0, 1, 0, 1, 1)
+  pi_4: nodes=24, leaves=19, violations=0, tight_nonzero=18 (nontrivial_pairs=8), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 1, 0, 0), (1, 1, 0, 0), (0, 0, 1, 0), (1, 1, 1, 0), (0, 0, 0, 1), (1, 0, 0, 1), (1, 0, 1, 1), (1, 1, 1, 1)
+  pi_5: nodes=11, leaves=5, violations=0, tight_nonzero=4 (nontrivial_pairs=1), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 0, 1)
+  pi_6: nodes=4, leaves=7, violations=0, tight_nonzero=6 (nontrivial_pairs=2), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 1), (1, 1)
+  TOTAL: nodes=375, leaves=160, violations=0, tight_nonzero=154, nontrivial_tight_pairs=71, global_min_nonzero_ratio=1/1
+========================================================================
+========================================================================
+WITNESS: D8_champion_A1_x_D7 (dim=8)
+VERDICT: PASS (EXACT HKZ VERIFIED)
+------------------------------------------------------------------------
+Cleared denominators:
+  D_r  (12 bits) = 3720
+  D_mu (10 bits) = 744
+Size-reduction boundary faces (|mu| == 1/2): 25 / 28
+Orthogonality defect Delta(B) [squared convention]:
+  Exact reduced rational : 190198125/576512
+  Exact 18-digit decimal : 329.911823171070159858
+  Gram Bareiss det check : MATCH (244-bit det_gram == det_tri)
+  3-way Delta cross-check: MATCH (delta_gram == delta_tri == delta_direct)
+  claimed_delta match    : MATCH
+Projected-SVP exhaustive integer enumeration (pi_1 .. pi_7):
+  pi_1: nodes=148, leaves=11, violations=0, tight_nonzero=10 (nontrivial_pairs=4), min_ratio=1/1
+       nontrivial tight pairs (+/-): (1, 0, 1, 1, 0, 0, 0, 0), (1, 0, 1, 0, 1, 0, 0, 0), (1, 0, 1, 0, 0, 1, 0, 0), (2, 0, 1, 0, 1, 0, 1, 1)
+  pi_2: nodes=127, leaves=21, violations=0, tight_nonzero=20 (nontrivial_pairs=9), min_ratio=1/1
+       nontrivial tight pairs (+/-): (1, -1, -1, -1, 0, -1, 0), (1, 0, -1, 0, 0, -1, 0), (1, -1, -1, -1, -1, 0, 0), (0, 1, 1, 0, 0, 0, 0), (0, 1, 0, 1, 0, 0, 0), (0, 1, 0, 0, 1, 0, 0), (1, -1, -1, 0, -1, 0, 1), (1, 0, -1, 0, 0, 0, 1), (0, 1, 0, 1, 0, 1, 1)
+  pi_3: nodes=68, leaves=11, violations=0, tight_nonzero=10 (nontrivial_pairs=4), min_ratio=1/1
+       nontrivial tight pairs (+/-): (1, 1, 1, 0, 0, 0), (1, 1, 0, 1, 0, 0), (1, 0, 1, 0, 0, 1), (1, 1, 1, 0, 1, 1)
+  pi_4: nodes=45, leaves=23, violations=0, tight_nonzero=22 (nontrivial_pairs=10), min_ratio=1/1
+       nontrivial tight pairs (+/-): (1, 0, 1, 0, -1), (0, 1, 0, 0, 0), (1, 1, 0, 0, 0), (0, 0, 1, 0, 0), (1, 0, 1, 0, 0), (1, 1, 1, 0, 0), (1, 1, 0, 1, 0), (0, 1, 0, 0, 1), (0, 1, 0, 1, 1), (1, 1, 0, 1, 1)
+  pi_5: nodes=16, leaves=7, violations=0, tight_nonzero=6 (nontrivial_pairs=2), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 1, 0, 0), (1, 0, 1, 1)
+  pi_6: nodes=7, leaves=3, violations=0, tight_nonzero=2 (nontrivial_pairs=0), min_ratio=1/1
+  pi_7: nodes=4, leaves=3, violations=0, tight_nonzero=2 (nontrivial_pairs=0), min_ratio=1/1
+  TOTAL: nodes=415, leaves=79, violations=0, tight_nonzero=72, nontrivial_tight_pairs=29, global_min_nonzero_ratio=1/1
+========================================================================
+========================================================================
+WITNESS: D8_A1_x_E7 (dim=8)
+VERDICT: PASS (EXACT HKZ VERIFIED)
+------------------------------------------------------------------------
+Cleared denominators:
+  D_r  (5 bits) = 24
+  D_mu (4 bits) = 12
+Size-reduction boundary faces (|mu| == 1/2): 19 / 28
+Orthogonality defect Delta(B) [squared convention]:
+  Exact reduced rational : 78125/256
+  Exact 18-digit decimal : 305.175781250000000000
+  Gram Bareiss det check : MATCH (89-bit det_gram == det_tri)
+  3-way Delta cross-check: MATCH (delta_gram == delta_tri == delta_direct)
+  claimed_delta match    : MATCH
+Projected-SVP exhaustive integer enumeration (pi_1 .. pi_7):
+  pi_1: nodes=350, leaves=65, violations=0, tight_nonzero=64 (nontrivial_pairs=31), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 0, 1, 0, 0, 0, 0, -1), (0, 0, 0, 0, 1, 0, 0, -1), (0, 0, 0, 0, 0, 0, 1, -1), (0, 0, 1, 0, 0, 0, -1, 0), (0, 0, 0, 0, 1, 0, -1, 0), (0, 0, 1, 0, -1, 0, 0, 0), (0, 0, 1, -1, 0, 0, 0, 0), (1, 1, 1, 0, 0, 0, 0, 0), (1, 1, 0, 1, 0, 0, 0, 0), (1, 1, 0, 0, 1, 0, 0, 0), (1, 1, -1, 1, 1, 0, 0, 0), (1, 1, 0, 0, 0, 1, 0, 0), (2, 1, 0, 1, 1, 1, 0, 0), (1, 1, 0, 0, 0, 0, 1, 0), (1, 1, -1, 1, 0, 0, 1, 0), (2, 1, 0, 1, 0, 1, 1, 0), (2, 1, -1, 1, 1, 1, 1, 0), (3, 2, 0, 1, 1, 1, 1, 0), (3, 2, -1, 2, 1, 1, 1, 0), (1, 1, 0, 0, 0, 0, 0, 1), (1, 1, -1, 1, 0, 0, 0, 1), (2, 1, 0, 1, 0, 1, 0, 1), (2, 1, -1, 1, 1, 1, 0, 1), (3, 2, 0, 1, 1, 1, 0, 1), (3, 2, -1, 2, 1, 1, 0, 1), (2, 1, -1, 1, 0, 1, 1, 1), (3, 2, 0, 1, 0, 1, 1, 1), (3, 2, -1, 2, 0, 1, 1, 1), (3, 2, -1, 1, 1, 1, 1, 1), (3, 2, -2, 2, 1, 1, 1, 1), (4, 3, -1, 2, 1, 1, 1, 1)
+  pi_2: nodes=223, leaves=127, violations=0, tight_nonzero=126 (nontrivial_pairs=62), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 1, -1, 0, 0, 0, -1), (0, 1, 0, 0, 0, 0, -1), (0, 0, 0, 1, 0, 0, -1), (0, 0, 0, 0, 0, 1, -1), (0, 1, -1, 0, 0, -1, 0), (0, 1, 0, 0, 0, -1, 0), (0, 0, 0, 1, 0, -1, 0), (0, 1, -1, -1, 0, 0, 0), (0, 1, 0, -1, 0, 0, 0), (0, 1, -1, 0, 0, 0, 0), (0, 1, 0, 0, 0, 0, 0), (1, 1, 0, 0, 0, 0, 0), (0, 0, 1, 0, 0, 0, 0), (1, 0, 1, 0, 0, 0, 0), (0, 0, 0, 1, 0, 0, 0), (1, 0, 0, 1, 0, 0, 0), (1, -1, 1, 1, 0, 0, 0), (1, 0, 1, 1, 0, 0, 0), (0, 0, 0, 0, 1, 0, 0), (1, 0, 0, 0, 1, 0, 0), (1, 1, 0, 0, 1, 0, 0), (1, 0, 1, 0, 1, 0, 0), (1, 0, 0, 1, 1, 0, 0), (1, -1, 1, 1, 1, 0, 0), (1, 0, 1, 1, 1, 0, 0), (2, 0, 1, 1, 1, 0, 0), (0, 0, 0, 0, 0, 1, 0), (1, 0, 0, 0, 0, 1, 0), (1, -1, 1, 0, 0, 1, 0), (1, 0, 1, 0, 0, 1, 0), (1, -1, 1, 1, 0, 1, 0), (1, 0, 0, 0, 1, 1, 0), ...
+  pi_3: nodes=78, leaves=33, violations=0, tight_nonzero=32 (nontrivial_pairs=15), min_ratio=1/1
+       nontrivial tight pairs (+/-): (1, -2, -1, -1, -1, -1), (1, -1, 0, -1, -1, -1), (1, -1, -1, -1, 0, -1), (1, -1, 0, 0, 0, -1), (1, -1, -1, -1, -1, 0), (1, -1, 0, 0, -1, 0), (1, -1, -1, 0, 0, 0), (0, 1, 0, 0, 0, 0), (0, 0, 1, 0, 0, 0), (0, 0, 0, 1, 0, 0), (0, 1, 1, 1, 0, 0), (0, 0, 0, 0, 1, 0), (0, 1, 0, 1, 1, 0), (0, 0, 0, 0, 0, 1), (0, 1, 0, 1, 0, 1)
+  pi_4: nodes=47, leaves=31, violations=0, tight_nonzero=30 (nontrivial_pairs=14), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 1, 0, 0, 0), (1, 1, 0, 0, 0), (0, 0, 1, 0, 0), (1, 1, 1, 0, 0), (0, 0, 0, 1, 0), (1, 0, 0, 1, 0), (1, 0, 1, 1, 0), (1, 1, 1, 1, 0), (0, 0, 0, 0, 1), (1, 0, 0, 0, 1), (1, 0, 1, 0, 1), (1, 1, 1, 0, 1), (1, 0, 1, 1, 1), (2, 1, 1, 1, 1)
+  pi_5: nodes=24, leaves=7, violations=0, tight_nonzero=6 (nontrivial_pairs=2), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 0, 1, 0), (0, 0, 0, 1)
+  pi_6: nodes=11, leaves=13, violations=0, tight_nonzero=12 (nontrivial_pairs=5), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 1, 0), (1, 1, 0), (0, 0, 1), (1, 0, 1), (1, 1, 1)
+  pi_7: nodes=4, leaves=5, violations=0, tight_nonzero=4 (nontrivial_pairs=1), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 1)
+  TOTAL: nodes=737, leaves=281, violations=0, tight_nonzero=274, nontrivial_tight_pairs=130, global_min_nonzero_ratio=1/1
+========================================================================
+========================================================================
+WITNESS: D6_double_prepend_allhalf (dim=6)
+VERDICT: PASS (EXACT HKZ VERIFIED)
+------------------------------------------------------------------------
+Cleared denominators:
+  D_r  (5 bits) = 25
+  D_mu (2 bits) = 2
+Size-reduction boundary faces (|mu| == 1/2): 15 / 15
+Orthogonality defect Delta(B) [squared convention]:
+  Exact reduced rational : 7551193/262144
+  Exact 18-digit decimal : 28.805515289306640625
+  Gram Bareiss det check : MATCH (37-bit det_gram == det_tri)
+  3-way Delta cross-check: MATCH (delta_gram == delta_tri == delta_direct)
+  claimed_delta match    : MATCH
+Projected-SVP exhaustive integer enumeration (pi_1 .. pi_5):
+  pi_1: nodes=58, leaves=5, violations=0, tight_nonzero=4 (nontrivial_pairs=1), min_ratio=1/1
+       nontrivial tight pairs (+/-): (1, 0, 1, 0, 0, 1)
+  pi_2: nodes=39, leaves=7, violations=0, tight_nonzero=6 (nontrivial_pairs=2), min_ratio=1/1
+       nontrivial tight pairs (+/-): (1, 1, 1, 0, 0), (1, 1, 1, 1, 1)
+  pi_3: nodes=24, leaves=7, violations=0, tight_nonzero=6 (nontrivial_pairs=2), min_ratio=1/1
+       nontrivial tight pairs (+/-): (1, 1, 1, 0), (1, 1, 0, 1)
+  pi_4: nodes=11, leaves=5, violations=0, tight_nonzero=4 (nontrivial_pairs=1), min_ratio=1/1
+       nontrivial tight pairs (+/-): (1, 1, 1)
+  pi_5: nodes=4, leaves=7, violations=0, tight_nonzero=6 (nontrivial_pairs=2), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 1), (1, 1)
+  TOTAL: nodes=136, leaves=31, violations=0, tight_nonzero=26, nontrivial_tight_pairs=8, global_min_nonzero_ratio=1/1
+========================================================================
+========================================================================
+WITNESS: D7_from_D6_append_A3 (dim=7)
+VERDICT: PASS (EXACT HKZ VERIFIED)
+------------------------------------------------------------------------
+Cleared denominators:
+  D_r  (7 bits) = 75
+  D_mu (3 bits) = 6
+Size-reduction boundary faces (|mu| == 1/2): 20 / 21
+Orthogonality defect Delta(B) [squared convention]:
+  Exact reduced rational : 339803685/3670016
+  Exact 18-digit decimal : 92.589156287057059152
+  Gram Bareiss det check : MATCH (76-bit det_gram == det_tri)
+  3-way Delta cross-check: MATCH (delta_gram == delta_tri == delta_direct)
+  claimed_delta match    : MATCH
+Projected-SVP exhaustive integer enumeration (pi_1 .. pi_6):
+  pi_1: nodes=93, leaves=5, violations=0, tight_nonzero=4 (nontrivial_pairs=1), min_ratio=1/1
+       nontrivial tight pairs (+/-): (1, 0, 1, 0, 0, 1, 0)
+  pi_2: nodes=66, leaves=9, violations=0, tight_nonzero=8 (nontrivial_pairs=3), min_ratio=1/1
+       nontrivial tight pairs (+/-): (1, 1, 1, 0, 0, 0), (1, 1, 1, 1, 1, 0), (1, 2, 1, 1, 1, 1)
+  pi_3: nodes=39, leaves=7, violations=0, tight_nonzero=6 (nontrivial_pairs=2), min_ratio=1/1
+       nontrivial tight pairs (+/-): (1, 1, 1, 0, 0), (1, 1, 0, 1, 0)
+  pi_4: nodes=16, leaves=5, violations=0, tight_nonzero=4 (nontrivial_pairs=1), min_ratio=1/1
+       nontrivial tight pairs (+/-): (1, 1, 1, 0)
+  pi_5: nodes=9, leaves=7, violations=0, tight_nonzero=6 (nontrivial_pairs=2), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 1, 0), (1, 1, 0)
+  pi_6: nodes=4, leaves=3, violations=0, tight_nonzero=2 (nontrivial_pairs=0), min_ratio=1/1
+  TOTAL: nodes=227, leaves=36, violations=0, tight_nonzero=30, nontrivial_tight_pairs=9, global_min_nonzero_ratio=1/1
+========================================================================
+========================================================================
+WITNESS: D8_from_D7_append (dim=8)
+VERDICT: PASS (EXACT HKZ VERIFIED)
+------------------------------------------------------------------------
+Cleared denominators:
+  D_r  (9 bits) = 300
+  D_mu (3 bits) = 6
+Size-reduction boundary faces (|mu| == 1/2): 27 / 28
+Orthogonality defect Delta(B) [squared convention]:
+  Exact reduced rational : 84611117565/244056064
+  Exact 18-digit decimal : 346.687216774093349305
+  Gram Bareiss det check : MATCH (102-bit det_gram == det_tri)
+  3-way Delta cross-check: MATCH (delta_gram == delta_tri == delta_direct)
+  claimed_delta match    : MATCH
+Projected-SVP exhaustive integer enumeration (pi_1 .. pi_7):
+  pi_1: nodes=154, leaves=5, violations=0, tight_nonzero=4 (nontrivial_pairs=1), min_ratio=1/1
+       nontrivial tight pairs (+/-): (1, 0, 1, 0, 0, 1, 0, 0)
+  pi_2: nodes=101, leaves=11, violations=0, tight_nonzero=10 (nontrivial_pairs=4), min_ratio=1/1
+       nontrivial tight pairs (+/-): (1, 1, 1, 0, 0, 0, 0), (1, 1, 1, 1, 1, 0, 0), (1, 2, 1, 1, 1, 1, 0), (1, 2, 1, 1, 1, 0, 1)
+  pi_3: nodes=60, leaves=7, violations=0, tight_nonzero=6 (nontrivial_pairs=2), min_ratio=1/1
+       nontrivial tight pairs (+/-): (1, 1, 1, 0, 0, 0), (1, 1, 0, 1, 0, 0)
+  pi_4: nodes=25, leaves=5, violations=0, tight_nonzero=4 (nontrivial_pairs=1), min_ratio=1/1
+       nontrivial tight pairs (+/-): (1, 1, 1, 0, 0)
+  pi_5: nodes=18, leaves=7, violations=0, tight_nonzero=6 (nontrivial_pairs=2), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 1, 0, 0), (1, 1, 0, 0)
+  pi_6: nodes=7, leaves=3, violations=0, tight_nonzero=2 (nontrivial_pairs=0), min_ratio=1/1
+  pi_7: nodes=4, leaves=3, violations=0, tight_nonzero=2 (nontrivial_pairs=0), min_ratio=1/1
+  TOTAL: nodes=369, leaves=41, violations=0, tight_nonzero=34, nontrivial_tight_pairs=10, global_min_nonzero_ratio=1/1
+========================================================================
+EXIT_CODE = 0
+
+### 7. FAMILY A n=4..12 SUITE (theory/family_a_n4_to_n12.json, --check-expected, expect exit 0) ###
+========================================================================
+WITNESS: FamilyA_n4 (dim=4)
+VERDICT: PASS (EXACT HKZ VERIFIED)
+------------------------------------------------------------------------
+Cleared denominators:
+  D_r  (3 bits) = 5
+  D_mu (2 bits) = 2
+Size-reduction boundary faces (|mu| == 1/2): 6 / 6
+Orthogonality defect Delta(B) [squared convention]:
+  Exact reduced rational : 4375/1024
+  Exact 18-digit decimal : 4.272460937500000000
+  Gram Bareiss det check : MATCH (16-bit det_gram == det_tri)
+  3-way Delta cross-check: MATCH (delta_gram == delta_tri == delta_direct)
+  claimed_delta match    : MATCH
+Projected-SVP exhaustive integer enumeration (pi_1 .. pi_3):
+  pi_1: nodes=24, leaves=7, violations=0, tight_nonzero=6 (nontrivial_pairs=2), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 1, 1, 0), (0, 1, 0, 1)
+  pi_2: nodes=11, leaves=5, violations=0, tight_nonzero=4 (nontrivial_pairs=1), min_ratio=1/1
+       nontrivial tight pairs (+/-): (1, 1, 1)
+  pi_3: nodes=4, leaves=7, violations=0, tight_nonzero=6 (nontrivial_pairs=2), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 1), (1, 1)
+  TOTAL: nodes=39, leaves=19, violations=0, tight_nonzero=16, nontrivial_tight_pairs=5, global_min_nonzero_ratio=1/1
+========================================================================
+========================================================================
+WITNESS: FamilyA_n5 (dim=5)
+VERDICT: PASS (EXACT HKZ VERIFIED)
+------------------------------------------------------------------------
+Cleared denominators:
+  D_r  (4 bits) = 15
+  D_mu (3 bits) = 6
+Size-reduction boundary faces (|mu| == 1/2): 9 / 10
+Orthogonality defect Delta(B) [squared convention]:
+  Exact reduced rational : 328125/32768
+  Exact 18-digit decimal : 10.013580322265625000
+  Gram Bareiss det check : MATCH (44-bit det_gram == det_tri)
+  3-way Delta cross-check: MATCH (delta_gram == delta_tri == delta_direct)
+  claimed_delta match    : MATCH
+  5D exact baseline checks:
+    vs Li Prop 3.4 (105/16 = 6.5625)   : STRICTLY GREATER (diff = 3.451080322266)
+    vs gamma_5^5 (8)                   : STRICTLY GREATER (diff = 2.013580322266)
+    vs D_5^* (625/64 = 9.765625)       : STRICTLY GREATER (diff = 0.247955322266)
+    vs Porter UB (78175/5184 ~ 15.080) : STRICTLY BELOW UB
+Projected-SVP exhaustive integer enumeration (pi_1 .. pi_4):
+  pi_1: nodes=47, leaves=11, violations=0, tight_nonzero=10 (nontrivial_pairs=4), min_ratio=1/1
+       nontrivial tight pairs (+/-): (1, -1, -1, -1, -1), (0, 1, 1, 0, 0), (0, 1, 0, 1, 0), (0, 1, 0, 0, 1)
+  pi_2: nodes=24, leaves=7, violations=0, tight_nonzero=6 (nontrivial_pairs=2), min_ratio=1/1
+       nontrivial tight pairs (+/-): (1, 1, 1, 0), (1, 1, 0, 1)
+  pi_3: nodes=11, leaves=13, violations=0, tight_nonzero=12 (nontrivial_pairs=5), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 1, 0), (1, 1, 0), (0, 0, 1), (1, 0, 1), (1, 1, 1)
+  pi_4: nodes=4, leaves=5, violations=0, tight_nonzero=4 (nontrivial_pairs=1), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 1)
+  TOTAL: nodes=86, leaves=36, violations=0, tight_nonzero=32, nontrivial_tight_pairs=12, global_min_nonzero_ratio=1/1
+========================================================================
+========================================================================
+WITNESS: FamilyA_n6 (dim=6)
+VERDICT: PASS (EXACT HKZ VERIFIED)
+------------------------------------------------------------------------
+Cleared denominators:
+  D_r  (5 bits) = 30
+  D_mu (4 bits) = 12
+Size-reduction boundary faces (|mu| == 1/2): 12 / 15
+Orthogonality defect Delta(B) [squared convention]:
+  Exact reduced rational : 1640625/65536
+  Exact 18-digit decimal : 25.033950805664062500
+  Gram Bareiss det check : MATCH (70-bit det_gram == det_tri)
+  3-way Delta cross-check: MATCH (delta_gram == delta_tri == delta_direct)
+  claimed_delta match    : MATCH
+Projected-SVP exhaustive integer enumeration (pi_1 .. pi_5):
+  pi_1: nodes=76, leaves=15, violations=0, tight_nonzero=14 (nontrivial_pairs=6), min_ratio=1/1
+       nontrivial tight pairs (+/-): (1, -1, -1, -1, 0, -1), (1, -1, -1, -1, -1, 0), (0, 1, 1, 0, 0, 0), (0, 1, 0, 1, 0, 0), (0, 1, 0, 0, 1, 0), (0, 1, 0, 0, 0, 1)
+  pi_2: nodes=41, leaves=9, violations=0, tight_nonzero=8 (nontrivial_pairs=3), min_ratio=1/1
+       nontrivial tight pairs (+/-): (1, 1, 1, 0, 0), (1, 1, 0, 1, 0), (1, 1, 0, 0, 1)
+  pi_3: nodes=22, leaves=19, violations=0, tight_nonzero=18 (nontrivial_pairs=8), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 1, 0, 0), (1, 1, 0, 0), (0, 0, 1, 0), (1, 0, 1, 0), (1, 1, 1, 0), (0, 0, 0, 1), (1, 0, 0, 1), (1, 1, 0, 1)
+  pi_4: nodes=9, leaves=7, violations=0, tight_nonzero=6 (nontrivial_pairs=2), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 1, 0), (0, 0, 1)
+  pi_5: nodes=4, leaves=5, violations=0, tight_nonzero=4 (nontrivial_pairs=1), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 1)
+  TOTAL: nodes=152, leaves=55, violations=0, tight_nonzero=50, nontrivial_tight_pairs=20, global_min_nonzero_ratio=1/1
+========================================================================
+========================================================================
+WITNESS: FamilyA_n7 (dim=7)
+VERDICT: PASS (EXACT HKZ VERIFIED)
+------------------------------------------------------------------------
+Cleared denominators:
+  D_r  (8 bits) = 150
+  D_mu (6 bits) = 60
+Size-reduction boundary faces (|mu| == 1/2): 15 / 21
+Orthogonality defect Delta(B) [squared convention]:
+  Exact reduced rational : 68359375/1048576
+  Exact 18-digit decimal : 65.192580223083496094
+  Gram Bareiss det check : MATCH (129-bit det_gram == det_tri)
+  3-way Delta cross-check: MATCH (delta_gram == delta_tri == delta_direct)
+  claimed_delta match    : MATCH
+Projected-SVP exhaustive integer enumeration (pi_1 .. pi_6):
+  pi_1: nodes=121, leaves=19, violations=0, tight_nonzero=18 (nontrivial_pairs=8), min_ratio=1/1
+       nontrivial tight pairs (+/-): (1, -1, -1, -1, 0, 0, -1), (1, -1, -1, -1, 0, -1, 0), (1, -1, -1, -1, -1, 0, 0), (0, 1, 1, 0, 0, 0, 0), (0, 1, 0, 1, 0, 0, 0), (0, 1, 0, 0, 1, 0, 0), (0, 1, 0, 0, 0, 1, 0), (0, 1, 0, 0, 0, 0, 1)
+  pi_2: nodes=62, leaves=11, violations=0, tight_nonzero=10 (nontrivial_pairs=4), min_ratio=1/1
+       nontrivial tight pairs (+/-): (1, 1, 1, 0, 0, 0), (1, 1, 0, 1, 0, 0), (1, 1, 0, 0, 1, 0), (1, 1, 0, 0, 0, 1)
+  pi_3: nodes=37, leaves=25, violations=0, tight_nonzero=24 (nontrivial_pairs=11), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 1, 0, 0, 0), (1, 1, 0, 0, 0), (0, 0, 1, 0, 0), (1, 0, 1, 0, 0), (1, 1, 1, 0, 0), (0, 0, 0, 1, 0), (1, 0, 0, 1, 0), (1, 1, 0, 1, 0), (0, 0, 0, 0, 1), (1, 0, 0, 0, 1), (1, 1, 0, 0, 1)
+  pi_4: nodes=16, leaves=9, violations=0, tight_nonzero=8 (nontrivial_pairs=3), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1)
+  pi_5: nodes=9, leaves=7, violations=0, tight_nonzero=6 (nontrivial_pairs=2), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 1, 0), (0, 0, 1)
+  pi_6: nodes=4, leaves=5, violations=0, tight_nonzero=4 (nontrivial_pairs=1), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 1)
+  TOTAL: nodes=249, leaves=76, violations=0, tight_nonzero=70, nontrivial_tight_pairs=29, global_min_nonzero_ratio=1/1
+========================================================================
+========================================================================
+WITNESS: FamilyA_n8 (dim=8)
+VERDICT: PASS (EXACT HKZ VERIFIED)
+------------------------------------------------------------------------
+Cleared denominators:
+  D_r  (8 bits) = 150
+  D_mu (6 bits) = 60
+Size-reduction boundary faces (|mu| == 1/2): 18 / 28
+Orthogonality defect Delta(B) [squared convention]:
+  Exact reduced rational : 732421875/4194304
+  Exact 18-digit decimal : 174.622982740402221680
+  Gram Bareiss det check : MATCH (147-bit det_gram == det_tri)
+  3-way Delta cross-check: MATCH (delta_gram == delta_tri == delta_direct)
+  claimed_delta match    : MATCH
+Projected-SVP exhaustive integer enumeration (pi_1 .. pi_7):
+  pi_1: nodes=174, leaves=23, violations=0, tight_nonzero=22 (nontrivial_pairs=10), min_ratio=1/1
+       nontrivial tight pairs (+/-): (1, -1, -1, -1, 0, 0, 0, -1), (1, -1, -1, -1, 0, 0, -1, 0), (1, -1, -1, -1, 0, -1, 0, 0), (1, -1, -1, -1, -1, 0, 0, 0), (0, 1, 1, 0, 0, 0, 0, 0), (0, 1, 0, 1, 0, 0, 0, 0), (0, 1, 0, 0, 1, 0, 0, 0), (0, 1, 0, 0, 0, 1, 0, 0), (0, 1, 0, 0, 0, 0, 1, 0), (0, 1, 0, 0, 0, 0, 0, 1)
+  pi_2: nodes=87, leaves=13, violations=0, tight_nonzero=12 (nontrivial_pairs=5), min_ratio=1/1
+       nontrivial tight pairs (+/-): (1, 1, 1, 0, 0, 0, 0), (1, 1, 0, 1, 0, 0, 0), (1, 1, 0, 0, 1, 0, 0), (1, 1, 0, 0, 0, 1, 0), (1, 1, 0, 0, 0, 0, 1)
+  pi_3: nodes=56, leaves=31, violations=0, tight_nonzero=30 (nontrivial_pairs=14), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 1, 0, 0, 0, 0), (1, 1, 0, 0, 0, 0), (0, 0, 1, 0, 0, 0), (1, 0, 1, 0, 0, 0), (1, 1, 1, 0, 0, 0), (0, 0, 0, 1, 0, 0), (1, 0, 0, 1, 0, 0), (1, 1, 0, 1, 0, 0), (0, 0, 0, 0, 1, 0), (1, 0, 0, 0, 1, 0), (1, 1, 0, 0, 1, 0), (0, 0, 0, 0, 0, 1), (1, 0, 0, 0, 0, 1), (1, 1, 0, 0, 0, 1)
+  pi_4: nodes=25, leaves=11, violations=0, tight_nonzero=10 (nontrivial_pairs=4), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 1, 0, 0, 0), (0, 0, 1, 0, 0), (0, 0, 0, 1, 0), (0, 0, 0, 0, 1)
+  pi_5: nodes=16, leaves=9, violations=0, tight_nonzero=8 (nontrivial_pairs=3), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1)
+  pi_6: nodes=9, leaves=7, violations=0, tight_nonzero=6 (nontrivial_pairs=2), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 1, 0), (0, 0, 1)
+  pi_7: nodes=4, leaves=5, violations=0, tight_nonzero=4 (nontrivial_pairs=1), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 1)
+  TOTAL: nodes=371, leaves=99, violations=0, tight_nonzero=92, nontrivial_tight_pairs=39, global_min_nonzero_ratio=1/1
+========================================================================
+========================================================================
+WITNESS: FamilyA_n9 (dim=9)
+VERDICT: PASS (EXACT HKZ VERIFIED)
+------------------------------------------------------------------------
+Cleared denominators:
+  D_r  (11 bits) = 1050
+  D_mu (9 bits) = 420
+Size-reduction boundary faces (|mu| == 1/2): 21 / 36
+Orthogonality defect Delta(B) [squared convention]:
+  Exact reduced rational : 128173828125/268435456
+  Exact 18-digit decimal : 477.484718430787324905
+  Gram Bareiss det check : MATCH (241-bit det_gram == det_tri)
+  3-way Delta cross-check: MATCH (delta_gram == delta_tri == delta_direct)
+  claimed_delta match    : MATCH
+Projected-SVP exhaustive integer enumeration (pi_1 .. pi_8):
+  pi_1: nodes=235, leaves=27, violations=0, tight_nonzero=26 (nontrivial_pairs=12), min_ratio=1/1
+       nontrivial tight pairs (+/-): (1, -1, -1, -1, 0, 0, 0, 0, -1), (1, -1, -1, -1, 0, 0, 0, -1, 0), (1, -1, -1, -1, 0, 0, -1, 0, 0), (1, -1, -1, -1, 0, -1, 0, 0, 0), (1, -1, -1, -1, -1, 0, 0, 0, 0), (0, 1, 1, 0, 0, 0, 0, 0, 0), (0, 1, 0, 1, 0, 0, 0, 0, 0), (0, 1, 0, 0, 1, 0, 0, 0, 0), (0, 1, 0, 0, 0, 1, 0, 0, 0), (0, 1, 0, 0, 0, 0, 1, 0, 0), (0, 1, 0, 0, 0, 0, 0, 1, 0), (0, 1, 0, 0, 0, 0, 0, 0, 1)
+  pi_2: nodes=116, leaves=15, violations=0, tight_nonzero=14 (nontrivial_pairs=6), min_ratio=1/1
+       nontrivial tight pairs (+/-): (1, 1, 1, 0, 0, 0, 0, 0), (1, 1, 0, 1, 0, 0, 0, 0), (1, 1, 0, 0, 1, 0, 0, 0), (1, 1, 0, 0, 0, 1, 0, 0), (1, 1, 0, 0, 0, 0, 1, 0), (1, 1, 0, 0, 0, 0, 0, 1)
+  pi_3: nodes=79, leaves=37, violations=0, tight_nonzero=36 (nontrivial_pairs=17), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 1, 0, 0, 0, 0, 0), (1, 1, 0, 0, 0, 0, 0), (0, 0, 1, 0, 0, 0, 0), (1, 0, 1, 0, 0, 0, 0), (1, 1, 1, 0, 0, 0, 0), (0, 0, 0, 1, 0, 0, 0), (1, 0, 0, 1, 0, 0, 0), (1, 1, 0, 1, 0, 0, 0), (0, 0, 0, 0, 1, 0, 0), (1, 0, 0, 0, 1, 0, 0), (1, 1, 0, 0, 1, 0, 0), (0, 0, 0, 0, 0, 1, 0), (1, 0, 0, 0, 0, 1, 0), (1, 1, 0, 0, 0, 1, 0), (0, 0, 0, 0, 0, 0, 1), (1, 0, 0, 0, 0, 0, 1), (1, 1, 0, 0, 0, 0, 1)
+  pi_4: nodes=36, leaves=13, violations=0, tight_nonzero=12 (nontrivial_pairs=5), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 1, 0, 0, 0, 0), (0, 0, 1, 0, 0, 0), (0, 0, 0, 1, 0, 0), (0, 0, 0, 0, 1, 0), (0, 0, 0, 0, 0, 1)
+  pi_5: nodes=25, leaves=11, violations=0, tight_nonzero=10 (nontrivial_pairs=4), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 1, 0, 0, 0), (0, 0, 1, 0, 0), (0, 0, 0, 1, 0), (0, 0, 0, 0, 1)
+  pi_6: nodes=16, leaves=9, violations=0, tight_nonzero=8 (nontrivial_pairs=3), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1)
+  pi_7: nodes=9, leaves=7, violations=0, tight_nonzero=6 (nontrivial_pairs=2), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 1, 0), (0, 0, 1)
+  pi_8: nodes=4, leaves=5, violations=0, tight_nonzero=4 (nontrivial_pairs=1), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 1)
+  TOTAL: nodes=520, leaves=124, violations=0, tight_nonzero=116, nontrivial_tight_pairs=50, global_min_nonzero_ratio=1/1
+========================================================================
+========================================================================
+WITNESS: FamilyA_n10 (dim=10)
+VERDICT: PASS (EXACT HKZ VERIFIED)
+------------------------------------------------------------------------
+Cleared denominators:
+  D_r  (12 bits) = 2100
+  D_mu (10 bits) = 840
+Size-reduction boundary faces (|mu| == 1/2): 24 / 45
+Orthogonality defect Delta(B) [squared convention]:
+  Exact reduced rational : 1068115234375/805306368
+  Exact 18-digit decimal : 1326.346440085520346959
+  Gram Bareiss det check : MATCH (297-bit det_gram == det_tri)
+  3-way Delta cross-check: MATCH (delta_gram == delta_tri == delta_direct)
+  claimed_delta match    : MATCH
+Projected-SVP exhaustive integer enumeration (pi_1 .. pi_9):
+  pi_1: nodes=306, leaves=31, violations=0, tight_nonzero=30 (nontrivial_pairs=14), min_ratio=1/1
+       nontrivial tight pairs (+/-): (1, -1, -1, -1, 0, 0, 0, 0, 0, -1), (1, -1, -1, -1, 0, 0, 0, 0, -1, 0), (1, -1, -1, -1, 0, 0, 0, -1, 0, 0), (1, -1, -1, -1, 0, 0, -1, 0, 0, 0), (1, -1, -1, -1, 0, -1, 0, 0, 0, 0), (1, -1, -1, -1, -1, 0, 0, 0, 0, 0), (0, 1, 1, 0, 0, 0, 0, 0, 0, 0), (0, 1, 0, 1, 0, 0, 0, 0, 0, 0), (0, 1, 0, 0, 1, 0, 0, 0, 0, 0), (0, 1, 0, 0, 0, 1, 0, 0, 0, 0), (0, 1, 0, 0, 0, 0, 1, 0, 0, 0), (0, 1, 0, 0, 0, 0, 0, 1, 0, 0), (0, 1, 0, 0, 0, 0, 0, 0, 1, 0), (0, 1, 0, 0, 0, 0, 0, 0, 0, 1)
+  pi_2: nodes=149, leaves=17, violations=0, tight_nonzero=16 (nontrivial_pairs=7), min_ratio=1/1
+       nontrivial tight pairs (+/-): (1, 1, 1, 0, 0, 0, 0, 0, 0), (1, 1, 0, 1, 0, 0, 0, 0, 0), (1, 1, 0, 0, 1, 0, 0, 0, 0), (1, 1, 0, 0, 0, 1, 0, 0, 0), (1, 1, 0, 0, 0, 0, 1, 0, 0), (1, 1, 0, 0, 0, 0, 0, 1, 0), (1, 1, 0, 0, 0, 0, 0, 0, 1)
+  pi_3: nodes=106, leaves=43, violations=0, tight_nonzero=42 (nontrivial_pairs=20), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 1, 0, 0, 0, 0, 0, 0), (1, 1, 0, 0, 0, 0, 0, 0), (0, 0, 1, 0, 0, 0, 0, 0), (1, 0, 1, 0, 0, 0, 0, 0), (1, 1, 1, 0, 0, 0, 0, 0), (0, 0, 0, 1, 0, 0, 0, 0), (1, 0, 0, 1, 0, 0, 0, 0), (1, 1, 0, 1, 0, 0, 0, 0), (0, 0, 0, 0, 1, 0, 0, 0), (1, 0, 0, 0, 1, 0, 0, 0), (1, 1, 0, 0, 1, 0, 0, 0), (0, 0, 0, 0, 0, 1, 0, 0), (1, 0, 0, 0, 0, 1, 0, 0), (1, 1, 0, 0, 0, 1, 0, 0), (0, 0, 0, 0, 0, 0, 1, 0), (1, 0, 0, 0, 0, 0, 1, 0), (1, 1, 0, 0, 0, 0, 1, 0), (0, 0, 0, 0, 0, 0, 0, 1), (1, 0, 0, 0, 0, 0, 0, 1), (1, 1, 0, 0, 0, 0, 0, 1)
+  pi_4: nodes=49, leaves=15, violations=0, tight_nonzero=14 (nontrivial_pairs=6), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 1, 0, 0, 0, 0, 0), (0, 0, 1, 0, 0, 0, 0), (0, 0, 0, 1, 0, 0, 0), (0, 0, 0, 0, 1, 0, 0), (0, 0, 0, 0, 0, 1, 0), (0, 0, 0, 0, 0, 0, 1)
+  pi_5: nodes=36, leaves=13, violations=0, tight_nonzero=12 (nontrivial_pairs=5), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 1, 0, 0, 0, 0), (0, 0, 1, 0, 0, 0), (0, 0, 0, 1, 0, 0), (0, 0, 0, 0, 1, 0), (0, 0, 0, 0, 0, 1)
+  pi_6: nodes=25, leaves=11, violations=0, tight_nonzero=10 (nontrivial_pairs=4), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 1, 0, 0, 0), (0, 0, 1, 0, 0), (0, 0, 0, 1, 0), (0, 0, 0, 0, 1)
+  pi_7: nodes=16, leaves=9, violations=0, tight_nonzero=8 (nontrivial_pairs=3), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1)
+  pi_8: nodes=9, leaves=7, violations=0, tight_nonzero=6 (nontrivial_pairs=2), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 1, 0), (0, 0, 1)
+  pi_9: nodes=4, leaves=5, violations=0, tight_nonzero=4 (nontrivial_pairs=1), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 1)
+  TOTAL: nodes=700, leaves=151, violations=0, tight_nonzero=142, nontrivial_tight_pairs=62, global_min_nonzero_ratio=1/1
+========================================================================
+========================================================================
+WITNESS: FamilyA_n11 (dim=11)
+VERDICT: PASS (EXACT HKZ VERIFIED)
+------------------------------------------------------------------------
+Cleared denominators:
+  D_r  (13 bits) = 6300
+  D_mu (12 bits) = 2520
+Size-reduction boundary faces (|mu| == 1/2): 27 / 55
+Orthogonality defect Delta(B) [squared convention]:
+  Exact reduced rational : 16021728515625/4294967296
+  Exact 18-digit decimal : 3730.349362740525975823
+  Gram Bareiss det check : MATCH (379-bit det_gram == det_tri)
+  3-way Delta cross-check: MATCH (delta_gram == delta_tri == delta_direct)
+  claimed_delta match    : MATCH
+Projected-SVP exhaustive integer enumeration (pi_1 .. pi_10):
+  pi_1: nodes=407, leaves=37, violations=0, tight_nonzero=36 (nontrivial_pairs=17), min_ratio=1/1
+       nontrivial tight pairs (+/-): (1, -1, -1, -1, 0, 0, 0, 0, 0, 0, -1), (0, 0, 0, 0, 0, 0, 0, 0, 0, 1, -1), (1, -1, -1, -1, 0, 0, 0, 0, 0, -1, 0), (1, -1, -1, -1, 0, 0, 0, 0, -1, 0, 0), (1, -1, -1, -1, 0, 0, 0, -1, 0, 0, 0), (1, -1, -1, -1, 0, 0, -1, 0, 0, 0, 0), (1, -1, -1, -1, 0, -1, 0, 0, 0, 0, 0), (1, -1, -1, -1, -1, 0, 0, 0, 0, 0, 0), (0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0), (0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0), (0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0), (0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0), (0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0), (0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0), (0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0), (0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0), (0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1)
+  pi_2: nodes=186, leaves=19, violations=0, tight_nonzero=18 (nontrivial_pairs=8), min_ratio=1/1
+       nontrivial tight pairs (+/-): (1, 1, 1, 0, 0, 0, 0, 0, 0, 0), (1, 1, 0, 1, 0, 0, 0, 0, 0, 0), (1, 1, 0, 0, 1, 0, 0, 0, 0, 0), (1, 1, 0, 0, 0, 1, 0, 0, 0, 0), (1, 1, 0, 0, 0, 0, 1, 0, 0, 0), (1, 1, 0, 0, 0, 0, 0, 1, 0, 0), (1, 1, 0, 0, 0, 0, 0, 0, 1, 0), (1, 1, 0, 0, 0, 0, 0, 0, 0, 1)
+  pi_3: nodes=137, leaves=49, violations=0, tight_nonzero=48 (nontrivial_pairs=23), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 1, 0, 0, 0, 0, 0, 0, 0), (1, 1, 0, 0, 0, 0, 0, 0, 0), (0, 0, 1, 0, 0, 0, 0, 0, 0), (1, 0, 1, 0, 0, 0, 0, 0, 0), (1, 1, 1, 0, 0, 0, 0, 0, 0), (0, 0, 0, 1, 0, 0, 0, 0, 0), (1, 0, 0, 1, 0, 0, 0, 0, 0), (1, 1, 0, 1, 0, 0, 0, 0, 0), (0, 0, 0, 0, 1, 0, 0, 0, 0), (1, 0, 0, 0, 1, 0, 0, 0, 0), (1, 1, 0, 0, 1, 0, 0, 0, 0), (0, 0, 0, 0, 0, 1, 0, 0, 0), (1, 0, 0, 0, 0, 1, 0, 0, 0), (1, 1, 0, 0, 0, 1, 0, 0, 0), (0, 0, 0, 0, 0, 0, 1, 0, 0), (1, 0, 0, 0, 0, 0, 1, 0, 0), (1, 1, 0, 0, 0, 0, 1, 0, 0), (0, 0, 0, 0, 0, 0, 0, 1, 0), (1, 0, 0, 0, 0, 0, 0, 1, 0), (1, 1, 0, 0, 0, 0, 0, 1, 0), (0, 0, 0, 0, 0, 0, 0, 0, 1), (1, 0, 0, 0, 0, 0, 0, 0, 1), (1, 1, 0, 0, 0, 0, 0, 0, 1)
+  pi_4: nodes=64, leaves=17, violations=0, tight_nonzero=16 (nontrivial_pairs=7), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 1, 0, 0, 0, 0, 0, 0), (0, 0, 1, 0, 0, 0, 0, 0), (0, 0, 0, 1, 0, 0, 0, 0), (0, 0, 0, 0, 1, 0, 0, 0), (0, 0, 0, 0, 0, 1, 0, 0), (0, 0, 0, 0, 0, 0, 1, 0), (0, 0, 0, 0, 0, 0, 0, 1)
+  pi_5: nodes=49, leaves=15, violations=0, tight_nonzero=14 (nontrivial_pairs=6), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 1, 0, 0, 0, 0, 0), (0, 0, 1, 0, 0, 0, 0), (0, 0, 0, 1, 0, 0, 0), (0, 0, 0, 0, 1, 0, 0), (0, 0, 0, 0, 0, 1, 0), (0, 0, 0, 0, 0, 0, 1)
+  pi_6: nodes=36, leaves=13, violations=0, tight_nonzero=12 (nontrivial_pairs=5), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 1, 0, 0, 0, 0), (0, 0, 1, 0, 0, 0), (0, 0, 0, 1, 0, 0), (0, 0, 0, 0, 1, 0), (0, 0, 0, 0, 0, 1)
+  pi_7: nodes=25, leaves=11, violations=0, tight_nonzero=10 (nontrivial_pairs=4), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 1, 0, 0, 0), (0, 0, 1, 0, 0), (0, 0, 0, 1, 0), (0, 0, 0, 0, 1)
+  pi_8: nodes=16, leaves=9, violations=0, tight_nonzero=8 (nontrivial_pairs=3), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1)
+  pi_9: nodes=9, leaves=7, violations=0, tight_nonzero=6 (nontrivial_pairs=2), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 1, 0), (0, 0, 1)
+  pi_10: nodes=4, leaves=5, violations=0, tight_nonzero=4 (nontrivial_pairs=1), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 1)
+  TOTAL: nodes=933, leaves=182, violations=0, tight_nonzero=172, nontrivial_tight_pairs=76, global_min_nonzero_ratio=1/1
+========================================================================
+========================================================================
+WITNESS: FamilyA_n12_fails_HKZ (dim=12)
+VERDICT: FAIL (NOT HKZ / ASSERTION FAILED)
+------------------------------------------------------------------------
+Cleared denominators:
+  D_r  (13 bits) = 6300
+  D_mu (12 bits) = 2520
+Size-reduction boundary faces (|mu| == 1/2): 30 / 66
+Orthogonality defect Delta(B) [squared convention]:
+  Exact reduced rational : 2002716064453125/188978561024
+  Exact 18-digit decimal : 10597.583416876494249498
+  Gram Bareiss det check : MATCH (413-bit det_gram == det_tri)
+  3-way Delta cross-check: MATCH (delta_gram == delta_tri == delta_direct)
+  claimed_delta match    : MATCH
+Projected-SVP exhaustive integer enumeration (pi_1 .. pi_11):
+  pi_1: nodes=540, leaves=45, violations=2, tight_nonzero=42 (nontrivial_pairs=20), min_ratio=44/45
+       nontrivial tight pairs (+/-): (1, -1, -1, -1, 0, 0, 0, 0, 0, 0, 0, -1), (0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, -1), (1, -1, -1, -1, 0, 0, 0, 0, 0, 0, -1, 0), (0, 0, 0, 0, 0, 0, 0, 0, 0, 1, -1, 0), (1, -1, -1, -1, 0, 0, 0, 0, 0, -1, 0, 0), (1, -1, -1, -1, 0, 0, 0, 0, -1, 0, 0, 0), (1, -1, -1, -1, 0, 0, 0, -1, 0, 0, 0, 0), (1, -1, -1, -1, 0, 0, -1, 0, 0, 0, 0, 0), (1, -1, -1, -1, 0, -1, 0, 0, 0, 0, 0, 0), (1, -1, -1, -1, -1, 0, 0, 0, 0, 0, 0, 0), (0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0), (0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0), (0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0), (0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0), (0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0), (0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0), (0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0), (0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0), (0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0), (0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1)
+       WORST VIOLATION x = (0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, -1) (ratio 0.977777777777778 < 1)
+  pi_2: nodes=227, leaves=21, violations=0, tight_nonzero=20 (nontrivial_pairs=9), min_ratio=1/1
+       nontrivial tight pairs (+/-): (1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0), (1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0), (1, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0), (1, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0), (1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0), (1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0), (1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0), (1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0), (1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1)
+  pi_3: nodes=172, leaves=55, violations=0, tight_nonzero=54 (nontrivial_pairs=26), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 1, 0, 0, 0, 0, 0, 0, 0, 0), (1, 1, 0, 0, 0, 0, 0, 0, 0, 0), (0, 0, 1, 0, 0, 0, 0, 0, 0, 0), (1, 0, 1, 0, 0, 0, 0, 0, 0, 0), (1, 1, 1, 0, 0, 0, 0, 0, 0, 0), (0, 0, 0, 1, 0, 0, 0, 0, 0, 0), (1, 0, 0, 1, 0, 0, 0, 0, 0, 0), (1, 1, 0, 1, 0, 0, 0, 0, 0, 0), (0, 0, 0, 0, 1, 0, 0, 0, 0, 0), (1, 0, 0, 0, 1, 0, 0, 0, 0, 0), (1, 1, 0, 0, 1, 0, 0, 0, 0, 0), (0, 0, 0, 0, 0, 1, 0, 0, 0, 0), (1, 0, 0, 0, 0, 1, 0, 0, 0, 0), (1, 1, 0, 0, 0, 1, 0, 0, 0, 0), (0, 0, 0, 0, 0, 0, 1, 0, 0, 0), (1, 0, 0, 0, 0, 0, 1, 0, 0, 0), (1, 1, 0, 0, 0, 0, 1, 0, 0, 0), (0, 0, 0, 0, 0, 0, 0, 1, 0, 0), (1, 0, 0, 0, 0, 0, 0, 1, 0, 0), (1, 1, 0, 0, 0, 0, 0, 1, 0, 0), (0, 0, 0, 0, 0, 0, 0, 0, 1, 0), (1, 0, 0, 0, 0, 0, 0, 0, 1, 0), (1, 1, 0, 0, 0, 0, 0, 0, 1, 0), (0, 0, 0, 0, 0, 0, 0, 0, 0, 1), (1, 0, 0, 0, 0, 0, 0, 0, 0, 1), (1, 1, 0, 0, 0, 0, 0, 0, 0, 1)
+  pi_4: nodes=81, leaves=19, violations=0, tight_nonzero=18 (nontrivial_pairs=8), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 1, 0, 0, 0, 0, 0, 0, 0), (0, 0, 1, 0, 0, 0, 0, 0, 0), (0, 0, 0, 1, 0, 0, 0, 0, 0), (0, 0, 0, 0, 1, 0, 0, 0, 0), (0, 0, 0, 0, 0, 1, 0, 0, 0), (0, 0, 0, 0, 0, 0, 1, 0, 0), (0, 0, 0, 0, 0, 0, 0, 1, 0), (0, 0, 0, 0, 0, 0, 0, 0, 1)
+  pi_5: nodes=64, leaves=17, violations=0, tight_nonzero=16 (nontrivial_pairs=7), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 1, 0, 0, 0, 0, 0, 0), (0, 0, 1, 0, 0, 0, 0, 0), (0, 0, 0, 1, 0, 0, 0, 0), (0, 0, 0, 0, 1, 0, 0, 0), (0, 0, 0, 0, 0, 1, 0, 0), (0, 0, 0, 0, 0, 0, 1, 0), (0, 0, 0, 0, 0, 0, 0, 1)
+  pi_6: nodes=49, leaves=15, violations=0, tight_nonzero=14 (nontrivial_pairs=6), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 1, 0, 0, 0, 0, 0), (0, 0, 1, 0, 0, 0, 0), (0, 0, 0, 1, 0, 0, 0), (0, 0, 0, 0, 1, 0, 0), (0, 0, 0, 0, 0, 1, 0), (0, 0, 0, 0, 0, 0, 1)
+  pi_7: nodes=36, leaves=13, violations=0, tight_nonzero=12 (nontrivial_pairs=5), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 1, 0, 0, 0, 0), (0, 0, 1, 0, 0, 0), (0, 0, 0, 1, 0, 0), (0, 0, 0, 0, 1, 0), (0, 0, 0, 0, 0, 1)
+  pi_8: nodes=25, leaves=11, violations=0, tight_nonzero=10 (nontrivial_pairs=4), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 1, 0, 0, 0), (0, 0, 1, 0, 0), (0, 0, 0, 1, 0), (0, 0, 0, 0, 1)
+  pi_9: nodes=16, leaves=9, violations=0, tight_nonzero=8 (nontrivial_pairs=3), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1)
+  pi_10: nodes=9, leaves=7, violations=0, tight_nonzero=6 (nontrivial_pairs=2), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 1, 0), (0, 0, 1)
+  pi_11: nodes=4, leaves=5, violations=0, tight_nonzero=4 (nontrivial_pairs=1), min_ratio=1/1
+       nontrivial tight pairs (+/-): (0, 1)
+  TOTAL: nodes=1223, leaves=217, violations=2, tight_nonzero=204, nontrivial_tight_pairs=91, global_min_nonzero_ratio=44/45
+FAILURE REASONS (1):
+  - Projected-SVP violation at pi_1: count=2, worst x=(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, -1), Q_k(x)/r_k=44/45 (approx 0.977777777777778, deficit=1/45)
+========================================================================
+EXIT_CODE = 0
+
+### 8. ASan + UBSan FULL SUITE REPLAY ###
+BigInt / BigRat / Bareiss arithmetic self-tests: PASS
+SAN_SELF_TEST_RC = 0
+SAN_WITNESS_D5_RC = 0
+SAN_CONTROLS_RC = 0
+SAN_FAMILY_D6_D8_RC = 0
+SAN_FAMILY_A_N4_N12_RC = 0

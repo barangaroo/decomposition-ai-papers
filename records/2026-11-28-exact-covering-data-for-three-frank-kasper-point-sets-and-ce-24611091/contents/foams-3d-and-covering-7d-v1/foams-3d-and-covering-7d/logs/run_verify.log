@@ -1,0 +1,61 @@
+== foams-3d-and-covering-7d: verification ==
+[1/4] Verifier V1 (Python, integers and fractions only)
+======================================================================
+VERIFIER V1 (Pure Python int/Fraction, Zero Inexact Types) — Track A (X-25 & F4)
+======================================================================
+[PASS] 3D BCC (A_3^*): det=1/4, R^2=5/16, l1^2=3/4, gamma^2=5/3, Theta^2/pi^2=125/576
+[PASS] 3D A15 (Pm-3n, x=1/4): R^2=25/192, l1^2=1/4, gamma^2=25/12 > 5/3, Theta^2/pi^2=15625/62208 > 125/576
+[PASS] 3D Weaire-Phelan (Pm-3n, x=6/25): R^2=472827/3610000, l1^2=144/625, gamma^2=157609/69312 > 25/12, Theta^2/pi^2=11745304901452587/45943243164062500
+[PASS] 3D C15 (Fd-3m, 6/24 sites): R^2=97/1536, l1^2=1/8, gamma^2=97/48 > 5/3, Theta^2/pi^2=912673/3538944 > 125/576
+[PASS] 5D ADS T1 Calibration: R^2=27/50, l1^2=16/15, gamma^2=81/40 < gamma_5(Ho_5)^2
+[PASS] 6D ADS T1 Theta Calibration: R^2=603784921825009/976562500000000, Theta^2/pi^6=48449977505122197262748720714461174943674998327103664418091656533804912487416052442081441/8555656183517612589639611542224884033203125000000000000000000000000000000000000000000000000 < Theta_6(L_6^c)^2/pi^6
+[PASS] 6D ADS T1 Gamma Calibration: R^2=39258868863789/61035156250000, l1^2=10123483/7812500, gamma^2=39258868863789/19772427734375 < gamma_6(L_6^pc)^2
+[PASS] 7D L_7^c (Q_7^c): det=3543122, R^2=15/2, l1^2=12, gamma^2=5/2, 2520-simplex SC optimality CERTIFIED
+[PASS] 7D Garber Step-2 Screen: 191/214 unimodular facet types exact-SOS rejected (< 453519616/170859375), 23 surviving
+[PASS] 7D 650-Simplex Witness (650 distinct classes, 547 shared facets, 6 facet types, parity/manifold/frame<=64 OK): det(Q_witness) = 133744966351876364561891582151091137/50000000000000000000000000000000000 > 453519616/170859375
+
+--- Running 7 Adversarial Tamper Checks (V1 Pure Python) ---
+  [TAMPER REJECTED OK] Tamper 1a (Non-empty circumsphere: interior point d2 < R2_i): Orbit 0 empty-sphere violation at (4, -4, 0): 145/128 < 193/128
+  [TAMPER REJECTED OK] Tamper 1b (Omitted on-sphere vertex): Orbit 0 has < n+1 vertices
+  [TAMPER REJECTED OK] Tamper 2 (Incomplete triangulation / missing boundary facet): Missing facet witness in orbit 0
+  [TAMPER REJECTED OK] Tamper 3 (Invalid periodic isometry witness shift): Witness (U, w) does not preserve periodic set P
+  [TAMPER REJECTED OK] Tamper 4 (Lattice subgroup disguised as non-lattice): Shifts form a subgroup mod Z^n (point set is a LATTICE, not non-lattice!)
+  [TAMPER REJECTED OK] Tamper 5 (Negative weight in Garber DDRS SOS dual matrix): Non-positive SOS weight w=-14440 (PSD violation!)
+  [TAMPER REJECTED OK] Tamper 6 (Central-inversion duplicate simplex in 650-simplex witness): Duplicate Z^7/inversion-equivalent simplex in witness
+
+[V1 PASS] ALL TRACK A (X-25 & F4) CERTIFICATES + 7 ADVERSARIAL TAMPERS VERIFIED IN PURE EXACT ARITHMETIC!
+[2/4] Compile verifier V2 (C++20)
+[3/4] Verifier V2 (C++20 port of V1, own big-integer and rational types)
+======================================================================
+VERIFIER V2 (Clean-Room C++20 BigInt/BigRat, Zero Non-Exact Types)
+======================================================================
+[PASS] 3D BCC (A_3^*): R^2=5/16, l1^2=3/4, gamma^2=5/3, Theta^2/pi^2=125/576
+[PASS] 3D A15 (Pm-3n, x=1/4): R^2=25/192, l1^2=1/4, gamma^2=25/12 > 5/3, Theta^2/pi^2=15625/62208 > 125/576
+[PASS] 3D Weaire-Phelan (Pm-3n, x=6/25): R^2=472827/3610000, l1^2=144/625, gamma^2=157609/69312, Theta^2/pi^2=11745304901452587/45943243164062500
+[PASS] 3D C15 (Fd-3m, 6/24 sites): R^2=97/1536, l1^2=1/8, gamma^2=97/48 > 5/3, Theta^2/pi^2=912673/3538944 > 125/576
+[PASS] 5D ADS T1 Calibration: R^2=27/50, l1^2=16/15, gamma^2=81/40 < gamma_5(Ho_5)^2
+[PASS] 6D ADS T1 Theta Calibration: R^2=603784921825009/976562500000000, Theta^2/pi^6=48449977505122197262748720714461174943674998327103664418091656533804912487416052442081441/8555656183517612589639611542224884033203125000000000000000000000000000000000000000000000000 < Theta_6(L_6^c)^2/pi^6
+[PASS] 6D ADS T1 Gamma Calibration: R^2=39258868863789/61035156250000, l1^2=10123483/7812500, gamma^2=39258868863789/19772427734375 < gamma_6(L_6^pc)^2
+[PASS] 7D L_7^c (Q_7^c): det=3543122, R^2=15/2, l1^2=12, gamma^2=5/2, 2520-simplex SC optimality CERTIFIED
+[PASS] 7D Garber Step-2 Screen: 191/214 unimodular facet types exact-SOS rejected (< 453519616/170859375)
+[PASS] 7D 650-Simplex Witness (650 distinct classes, 547 shared facets, 6 facet types, parity/manifold/frame<=64 OK): det(Q_witness) = 133744966351876364561891582151091137/50000000000000000000000000000000000 > 453519616/170859375
+
+--- Running 7 Adversarial Tamper Checks (V2 C++20) ---
+  [TAMPER REJECTED OK] Tamper 1a (Non-empty circumsphere: interior point d2 < R2_i): Empty-sphere violation detected
+  [TAMPER REJECTED OK] Tamper 1b (Omitted on-sphere vertex): Orbit has < n+1 vertices
+  [TAMPER REJECTED OK] Tamper 2 (Incomplete triangulation / missing facet): Missing facet witness
+  [TAMPER REJECTED OK] Tamper 3 (Corrupted periodic isometry shift): Witness does not preserve P
+  [TAMPER REJECTED OK] Tamper 4 (BCC lattice subgroup disguised as non-lattice): Point set is a LATTICE (closed under subtraction)
+  [TAMPER REJECTED OK] Tamper 5 (Negative weight in Garber DDRS SOS matrix): Non-positive SOS weight
+  [TAMPER REJECTED OK] Tamper 6 (Central-inversion duplicate simplex in 650-simplex witness): Duplicate Z^7/inversion-equivalent simplex in witness
+
+[V2 PASS] ALL TRACK A (X-25 & F4) CERTIFICATES + 7 ADVERSARIAL TAMPERS VERIFIED IN C++20!
+[4/4] Supplementary checks (Python, single implementation)
+[PASS] S1 6D calibration: norm bound 31, 17822 edges up to sign, 23 facet types (Garber: 31, 17822, 23)
+[PASS] S2 7D: norm bound 64, 1467159 edges up to sign, 214 facet types = 191 rejected + 23 not rejected in the certificate file
+[PASS] S3 7D volume bound: V^2 <= 7.674964 < 9, so V <= 2
+[PASS] S4 all 2520 simplices of the dual certificate are Delaunay simplices of Q_7^c (empty circumspheres, R^2 = 15/2)
+[PASS] S5 witness parity condition: 127 parity classes, one edge each up to sign
+[PASS] S6 all 650 witness simplices are Delaunay simplices of Q_w (empty circumspheres, largest R^2 = 0.999004 <= 1)
+ALL SUPPLEMENTARY CHECKS PASSED
+== ALL CHECKS PASSED ==

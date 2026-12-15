@@ -1,0 +1,11 @@
+[PASS] Suite 1: Theorem 3 Strict 4-Level Separation (Examples 1, 2, 3)
+[PASS] Suite 2: Constructive Z-recovery (2 scrambled schemes)
+[PASS] Suite 3: Exact partial denominator clearing [2, 3, 7, 17, 29, 31, 71, 97, 349] -> [2, 3, 7, 29, 31, 97]
+Traceback (most recent call last):
+  File "<archive>/verify/verify_msy_certificates.py", line 456, in <module>
+    verify_bundle(bundle)
+  File "<archive>/verify/verify_msy_certificates.py", line 389, in verify_bundle
+    if not source_available(entry['source_file']):
+  File "<archive>/verify/verify_msy_certificates.py", line 45, in source_available
+    assert got == sha, f"SHA-256 mismatch for {rel}: {got} != {sha}"
+AssertionError: SHA-256 mismatch for schemes/2x4x5_tensor.mpl: 9aee4cbcbb7673b0449721e85ef771fbbe76ab4bb21f22a620d451852ab64843 != e03c7743a60f53ae21a3413af4a5f019600a12befc8ed22ffdf2baa8b0f7dd4b

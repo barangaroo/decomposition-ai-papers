@@ -1,0 +1,23 @@
+# cd ../verify && python3 -B -I stress.py  (fresh unzip, 2026-12-14T09:46Z, arm64, Python 3.12.13)
+[INDEPENDENT RECOMP OK] GF(8): discrete-log multiplication matches polynomial basis on all 49 nonzero pairs
+[INDEPENDENT RECOMP OK] GF(27): discrete-log multiplication matches polynomial basis on all 676 nonzero pairs
+[INDEPENDENT RECOMP OK] Adjacency-matrix squaring confirmed P3-freeness on n=27 vertices across all 126 colors
+[BOUNDARY CONFIRMED] Cubic obstruction (p=7 ≡ 1 mod 3, e=3): distinct edges meet in 7 > 1 vertices
+[BOUNDARY CONFIRMED] Char 3, a=1 (GF(3)): powerShape(3, 1, 0) == affine line y = x
+[BOUNDARY CONFIRMED] Char 2, a=2 (GF(4)): e=3 not bijective (image size 2), Frobenius e=2 bijective (size 4)
+[BOUNDARY CONFIRMED] Exponent e=1 over GF(5): powerShape(1, 1, 0) == affine line y = x
+[MUTATION 1 REJECTED] non-linear tie-breaking creates induced P3 centered at c_idx
+[MUTATION 2 REJECTED] violate havoid (insert placed point into X)
+[MUTATION 3 REJECTED] violate hseparate (collide two groups)
+[MUTATION 4 REJECTED] drop group tag on specialVertex
+[MUTATION 5 REJECTED] violate hcop (p=7, e=3)
+[MUTATION 6 REJECTED] induced P3 orientation 1 (centered at a=0)
+[MUTATION 7 REJECTED] induced P3 orientation 2 (centered at b=1)
+[MUTATION 8 REJECTED] induced P3 orientation 3 (centered at c=2)
+[MUTATION 9 REJECTED] asymmetric edge coloring c(0,1) != c(1,0)
+[MUTATION 10 REJECTED] drop one vertex from hyperedge (breaks r-uniformity)
+[VERIFIED] Both verify.py and stress.py refuse python -O
+ALL STRESS CHECKS COMPLETE: 10/10 MUTATIONS REJECTED
+real 0.14
+user 0.10
+sys 0.02

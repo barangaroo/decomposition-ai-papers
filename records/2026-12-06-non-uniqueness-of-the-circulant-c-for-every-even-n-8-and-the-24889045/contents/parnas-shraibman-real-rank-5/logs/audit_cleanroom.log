@@ -1,0 +1,60 @@
+=== VERIFYING TOURNAMENT FAMILY M(T*_k) (board #8) ===
+  k= 4 (n= 8): R_real=5, i=R_bool=R_bin=8, C_8 ip(k-1)=8 vs M(T*_4) ip(k-1)=0 -> NON-ISOMORPHIC [PASS]
+  k= 5 (n=10): R_real=6, i=R_bool=R_bin=10, C_10 ip(k-1)=10 vs M(T*_5) ip(k-1)=2 -> NON-ISOMORPHIC [PASS]
+  k= 6 (n=12): R_real=7, i=R_bool=R_bin=12, C_12 ip(k-1)=12 vs M(T*_6) ip(k-1)=4 -> NON-ISOMORPHIC [PASS]
+  k= 7 (n=14): R_real=8, i=R_bool=R_bin=14, C_14 ip(k-1)=14 vs M(T*_7) ip(k-1)=6 -> NON-ISOMORPHIC [PASS]
+  k= 8 (n=16): R_real=9, i=R_bool=R_bin=16, C_16 ip(k-1)=16 vs M(T*_8) ip(k-1)=8 -> NON-ISOMORPHIC [PASS]
+  k= 9 (n=18): R_real=10, i=R_bool=R_bin=18, C_18 ip(k-1)=18 vs M(T*_9) ip(k-1)=10 -> NON-ISOMORPHIC [PASS]
+  k=10 (n=20): R_real=11, i=R_bool=R_bin=20, C_20 ip(k-1)=20 vs M(T*_10) ip(k-1)=12 -> NON-ISOMORPHIC [PASS]
+
+=== PYTHON INDEPENDENT AUDIT OF 213 MAXIMAL BASIC d=5 MATRICES ===
+  Parnas M_10 (10x10): R_real=5, i=7, R_bool=9, R_bin=9, has_2sum=False
+
+  Audited all 213 maximal matrices in 6.27s (ZERO discrepancies!)
+  i(M)      distribution: {5: 18, 6: 94, 7: 93, 8: 8}
+  R_bool(M) distribution: {5: 18, 6: 94, 7: 87, 8: 13, 9: 1}
+  R_bin(M)  distribution: {5: 18, 6: 94, 7: 87, 8: 13, 9: 1}
+  Maximal matrices with R_bool >= 9 (1): [(199, 10, 11, 7, 9)]
+  Maximal matrices with R_bin  >= 9 (1): [(199, 10, 11, 7, 9, 9, True, False)]
+  Maximal matrices with i == 8      (8): [33, 76, 82, 97, 149, 172, 205, 212]
+
+=== AUDITING ALL UNIQUE 8x8 MATRICES WITH R_real=5, R_bin=R_bool=i=8 ===
+  Exact count of unique 8x8 classes with R_real=5, R_bin=R_bool=i=8: 3
+
+  Class #1: NEW 3RD CLASS (NON-TOURNAMENT?!)
+    ones=27, row_degs=[2, 3, 3, 3, 4, 4, 4, 4], col_degs=[2, 3, 3, 3, 4, 4, 4, 4], has_2sum=False
+    row_ips={0: 6, 1: 10, 2: 12}, col_ips={0: 6, 1: 10, 2: 12}
+     [0, 0, 0, 0, 0, 0, 1, 1]
+     [0, 0, 1, 0, 1, 1, 0, 0]
+     [0, 1, 0, 1, 0, 1, 0, 0]
+     [1, 0, 0, 1, 1, 0, 0, 0]
+     [0, 0, 0, 1, 1, 1, 1, 0]
+     [0, 1, 1, 0, 0, 1, 0, 1]
+     [1, 0, 1, 0, 1, 0, 0, 1]
+     [1, 1, 0, 1, 0, 0, 0, 1]
+
+  Class #2: M(T*_4) (flipped tournament / skew-Hadamard)
+    ones=32, row_degs=[4, 4, 4, 4, 4, 4, 4, 4], col_degs=[4, 4, 4, 4, 4, 4, 4, 4], has_2sum=False
+    row_ips={0: 4, 2: 24}, col_ips={0: 4, 2: 24}
+     [0, 0, 0, 0, 1, 1, 1, 1]
+     [0, 0, 1, 1, 0, 0, 1, 1]
+     [0, 1, 0, 1, 0, 1, 0, 1]
+     [0, 1, 1, 0, 1, 0, 0, 1]
+     [1, 0, 0, 1, 0, 1, 1, 0]
+     [1, 0, 1, 0, 1, 0, 1, 0]
+     [1, 1, 0, 0, 1, 1, 0, 0]
+     [1, 1, 1, 1, 0, 0, 0, 0]
+
+  Class #3: C_8 (transitive tournament)
+    ones=32, row_degs=[4, 4, 4, 4, 4, 4, 4, 4], col_degs=[4, 4, 4, 4, 4, 4, 4, 4], has_2sum=False
+    row_ips={0: 4, 1: 8, 2: 8, 3: 8}, col_ips={0: 4, 1: 8, 2: 8, 3: 8}
+     [0, 0, 0, 0, 1, 1, 1, 1]
+     [0, 0, 0, 1, 0, 1, 1, 1]
+     [0, 0, 1, 0, 1, 0, 1, 1]
+     [0, 1, 0, 1, 0, 1, 0, 1]
+     [1, 0, 1, 0, 1, 0, 1, 0]
+     [1, 1, 0, 1, 0, 1, 0, 0]
+     [1, 1, 1, 0, 1, 0, 0, 0]
+     [1, 1, 1, 1, 0, 0, 0, 0]
+
+  Saved full Python-verified audit to 

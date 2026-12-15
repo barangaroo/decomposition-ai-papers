@@ -1,0 +1,92 @@
+# cd ../verify && python3 verify.py  (fresh unzip, 2026-12-13T13:11Z, arm64)
+============================================================================
+CHECK 1: CGH ADJOINT SIGN (-1)^{2d^2 + d} AND HERMITIAN INVOLUTION (6 WEIGHTS)
+============================================================================
+  d =  1/2: 2d^2+d =  1, (-1)^(2d^2+d) = -1, i^(2d)*Z_odd = -1, b = (1j)*a_R => b_r^* = +b_{-r}
+  d =  3/2: 2d^2+d =  6, (-1)^(2d^2+d) = +1, i^(2d)*Z_odd = +1, b = (1)*a_R => b_r^* = +b_{-r}
+  d =  5/2: 2d^2+d = 15, (-1)^(2d^2+d) = -1, i^(2d)*Z_odd = -1, b = (1j)*a_R => b_r^* = +b_{-r}
+  d =  7/2: 2d^2+d = 28, (-1)^(2d^2+d) = +1, i^(2d)*Z_odd = +1, b = (1)*a_R => b_r^* = +b_{-r}
+  d =  9/2: 2d^2+d = 45, (-1)^(2d^2+d) = -1, i^(2d)*Z_odd = -1, b = (1j)*a_R => b_r^* = +b_{-r}
+  d = 11/2: 2d^2+d = 66, (-1)^(2d^2+d) = +1, i^(2d)*Z_odd = +1, b = (1)*a_R => b_r^* = +b_{-r}
+
+============================================================================
+CHECK 2A: FREE FERMION (d = 1/2) FOCK SPACE & KLEIN TWIST Z A Z^* = -i Gamma A
+============================================================================
+  Free fermion Fock space (dim=8, 5 deterministic vectors): exact CAR norm identity verified.
+  Klein twist Z A2 Z^* = -i Gamma A2 verified Hermitian, commuting with A1 and L_0.
+
+============================================================================
+CHECK 2B (ALGEBRAIC CONSISTENCY): N=1 SUPER-VIRASORO (d = 3/2) BORCHERDS CHECK
+============================================================================
+  Symbolic Borcherds {G_r, G_{-r}} = c*r**2/3 - c/12 + 2*h == 2h + (c/3)(r^2 - 1/4).
+  c = 7/10: on v=G_{-3/2}|0>, ||G_{3/2}v||^2 + ||G_{-3/2}v||^2 = 364/225, ||G_{-3/2}v||^2 = 7/5 == ||L_{-3}|0>||^2
+  c =  3/2: on v=G_{-3/2}|0>, ||G_{3/2}v||^2 + ||G_{-3/2}v||^2 = 4, ||G_{-3/2}v||^2 = 3 == ||L_{-3}|0>||^2
+  c =   12: on v=G_{-3/2}|0>, ||G_{3/2}v||^2 + ||G_{-3/2}v||^2 = 88, ||G_{-3/2}v||^2 = 24 == ||L_{-3}|0>||^2
+
+============================================================================
+CHECK 2C (ALGEBRAIC CONSISTENCY): ODD WEIGHTS d = 1/2..11/2 EXPONENT ARITHMETIC
+============================================================================
+  d =  1/2: ||b_r xi|| <= C (1+|r|)^0    ||(1+L_0)^0    xi||  (target = 0)
+  d =  3/2: ||b_r xi|| <= C (1+|r|)^1    ||(1+L_0)^1/2  xi||  (target = 1/2)
+  d =  5/2: ||b_r xi|| <= C (1+|r|)^2    ||(1+L_0)^3/2  xi||  (target = 3/2)
+  d =  7/2: ||b_r xi|| <= C (1+|r|)^3    ||(1+L_0)^5/2  xi||  (target = 5/2)
+  d =  9/2: ||b_r xi|| <= C (1+|r|)^4    ||(1+L_0)^7/2  xi||  (target = 7/2)
+  d = 11/2: ||b_r xi|| <= C (1+|r|)^5    ||(1+L_0)^9/2  xi||  (target = 9/2)
+
+============================================================================
+CHECK 3: FLAT-ZERO BUMP C^k CONVERGENCE (k = 0..6, eps down to 1e-12)
+============================================================================
+  Symbolic identity Faa di Bruno == sp.diff((exp(-1/x)+eps)^s - exp(-s/x), x, k) verified for s=3/2, 5/2 and k=1..6.
+
+  Flat bump f(x) = exp(-1/x), s = 3/2:
+    k=0: sup |D^0(F_eps-F_0)| for eps=1e-2..1e-12: 9.16e-03, 9.10e-05, 9.10e-07, 9.10e-09, 9.10e-11, 9.10e-13  (< 1e-11, tail drop 100.0x/100x)
+    k=1: sup |D^1(F_eps-F_0)| for eps=1e-2..1e-12: 1.48e-02, 1.62e-04, 1.62e-06, 1.62e-08, 1.62e-10, 1.62e-12  (< 1e-10, tail drop 100.0x/100x)
+    k=2: sup |D^2(F_eps-F_0)| for eps=1e-2..1e-12: 1.41e-01, 1.93e-03, 1.54e-05, 1.53e-07, 1.53e-09, 1.53e-11  (< 1e-09, tail drop 100.0x/100x)
+    k=3: sup |D^3(F_eps-F_0)| for eps=1e-2..1e-12: 2.74e+00, 6.87e-02, 7.06e-04, 4.11e-06, 3.64e-08, 3.65e-10  (< 1e-08, tail drop 99.9x/100x)
+    k=4: sup |D^4(F_eps-F_0)| for eps=1e-2..1e-12: 8.96e+01, 4.21e+00, 5.91e-02, 5.38e-04, 3.16e-06, 1.64e-08  (< 1e-06, tail drop 192.7x/100x)
+    k=5: sup |D^5(F_eps-F_0)| for eps=1e-2..1e-12: 5.05e+03, 4.82e+02, 1.47e+01, 1.90e-01, 1.42e-03, 7.34e-06  (< 1e-04, tail drop 193.1x/100x)
+    k=6: sup |D^6(F_eps-F_0)| for eps=1e-2..1e-12: 3.30e+05, 5.54e+04, 3.49e+03, 8.13e+01, 1.02e+00, 8.48e-03  (< 2e-02, tail drop 120.5x/100x)
+
+  Flat bump f(x) = exp(-1/x), s = 5/2:
+    k=0: sup |D^0(F_eps-F_0)| for eps=1e-2..1e-12: 5.69e-03, 5.58e-05, 5.58e-07, 5.58e-09, 5.58e-11, 5.58e-13  (< 1e-11, tail drop 100.0x/100x)
+    k=1: sup |D^1(F_eps-F_0)| for eps=1e-2..1e-12: 9.11e-03, 9.02e-05, 9.02e-07, 9.02e-09, 9.02e-11, 9.02e-13  (< 1e-10, tail drop 100.0x/100x)
+    k=2: sup |D^2(F_eps-F_0)| for eps=1e-2..1e-12: 2.82e-02, 2.83e-04, 2.83e-06, 2.83e-08, 2.83e-10, 2.83e-12  (< 1e-09, tail drop 100.0x/100x)
+    k=3: sup |D^3(F_eps-F_0)| for eps=1e-2..1e-12: 2.04e-01, 2.25e-03, 2.25e-05, 2.25e-07, 2.25e-09, 2.25e-11  (< 1e-08, tail drop 100.0x/100x)
+    k=4: sup |D^4(F_eps-F_0)| for eps=1e-2..1e-12: 2.20e+00, 3.34e-02, 3.33e-04, 3.33e-06, 3.33e-08, 3.33e-10  (< 1e-07, tail drop 100.0x/100x)
+    k=5: sup |D^5(F_eps-F_0)| for eps=1e-2..1e-12: 6.28e+01, 8.19e-01, 7.91e-03, 7.91e-05, 7.91e-07, 7.91e-09  (< 1e-06, tail drop 100.0x/100x)
+    k=6: sup |D^6(F_eps-F_0)| for eps=1e-2..1e-12: 3.12e+03, 3.61e+01, 3.60e-01, 3.60e-03, 3.60e-05, 3.60e-07  (< 1e-04, tail drop 100.0x/100x)
+
+============================================================================
+CHECK 4: ASYMMETRIC FLAT-BUMP tau_n CONTAINMENT & UNIFORM z = -1 CUTOFF
+============================================================================
+  Bump in I = (0, pi): supp=[0.2, 1.8] subset [-2.0, 2.0], eta=0.5708, delta'=0.2074, eps_0=0.2854
+    n=     1: n/N_n=1.001452 in [1, 2.7519], max|tau_n|[-L,L]=1.998343 <= 2.0, max|tau_n|[-L-d',L+d']=2.206060 <= 2.5708, z=-1 cutoff margin OK
+    n=    10: n/N_n=1.013324 in [1, 2.7519], max|tau_n|[-L,L]=1.984790 <= 2.0, max|tau_n|[-L-d',L+d']=2.194969 <= 2.5708, z=-1 cutoff margin OK
+    n=   100: n/N_n=1.076074 in [1, 2.7519], max|tau_n|[-L,L]=1.913155 <= 2.0, max|tau_n|[-L-d',L+d']=2.136350 <= 2.5708, z=-1 cutoff margin OK
+    n=  1000: n/N_n=1.168475 in [1, 2.7519], max|tau_n|[-L,L]=1.807670 <= 2.0, max|tau_n|[-L-d',L+d']=2.050030 <= 2.5708, z=-1 cutoff margin OK
+    n=100000: n/N_n=1.249341 in [1, 2.7519], max|tau_n|[-L,L]=1.715355 <= 2.0, max|tau_n|[-L-d',L+d']=1.974488 <= 2.5708, z=-1 cutoff margin OK
+  Bump in I' = (-pi, 0): supp=[-2.1, -0.3] subset [-2.2, 2.2], eta=0.4708, delta'=0.1411, eps_0=0.2354
+    n=     1: n/N_n=1.007059 in [1, 3.3365], max|tau_n|[-L,L]=2.193353 <= 2.2, max|tau_n|[-L-d',L+d']=2.335455 <= 2.6708, z=-1 cutoff margin OK
+    n=    10: n/N_n=1.053599 in [1, 3.3365], max|tau_n|[-L,L]=2.149531 <= 2.2, max|tau_n|[-L-d',L+d']=2.298201 <= 2.6708, z=-1 cutoff margin OK
+    n=   100: n/N_n=1.175070 in [1, 3.3365], max|tau_n|[-L,L]=2.035155 <= 2.2, max|tau_n|[-L-d',L+d']=2.200965 <= 2.6708, z=-1 cutoff margin OK
+    n=  1000: n/N_n=1.263280 in [1, 3.3365], max|tau_n|[-L,L]=1.952098 <= 2.2, max|tau_n|[-L-d',L+d']=2.130354 <= 2.6708, z=-1 cutoff margin OK
+    n=100000: n/N_n=1.325694 in [1, 3.3365], max|tau_n|[-L,L]=1.893329 <= 2.2, max|tau_n|[-L-d',L+d']=2.080392 <= 2.6708, z=-1 cutoff margin OK
+
+============================================================================
+CHECK 5: MIYAMOTO (arXiv:1306.5031v1, SEC. 4) SYMBOLIC det A(x) = +-1 (Q = 1..6)
+============================================================================
+  Q = 1: det A(x) identically in {+1, -1} in Q[x]  (N'=-1:-1, N'=0:+1, N'=1:-1, N'=2:+1)
+  Q = 2: det A(x) identically in {+1, -1} in Q[x]  (N'=-1:+1, N'=0:+1, N'=1:+1, N'=2:+1)
+  Q = 3: det A(x) identically in {+1, -1} in Q[x]  (N'=-1:-1, N'=0:+1, N'=1:-1, N'=2:+1)
+  Q = 4: det A(x) identically in {+1, -1} in Q[x]  (N'=-1:+1, N'=0:+1, N'=1:+1, N'=2:+1)
+  Q = 5: det A(x) identically in {+1, -1} in Q[x]  (N'=-1:-1, N'=0:+1, N'=1:-1, N'=2:+1)
+  Q = 6: det A(x) identically in {+1, -1} in Q[x]  (N'=-1:+1, N'=0:+1, N'=1:+1, N'=2:+1)
+  Verified 24 symbolic matrices (Q=1..6, N'=-1..2) and vacuum index Omega_{(-x-1)} alpha = delta_{0,x} alpha.
+
+============================================================================
+CORE_VOSA_CHECKS_OK: 6 weights, 8-dim CAR + Klein twist, N=1 & exponent consistency, Faa di Bruno k=0..6 (s=3/2,5/2), 10 asymmetric tau_n configs, 24 Miyamoto matrices det in {+1,-1}
+Elapsed: 1.28s
+============================================================================
+real 1.58
+user 1.58
+sys 0.09

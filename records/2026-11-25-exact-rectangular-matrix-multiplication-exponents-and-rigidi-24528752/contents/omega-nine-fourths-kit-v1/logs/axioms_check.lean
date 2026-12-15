@@ -1,0 +1,12 @@
+import OAI.LinearAlgebra.SpectralBooks.RectangularGateBound
+import OAI.LinearAlgebra.SpectralBooks.ExactExponent
+#print axioms OAI.LinearAlgebra.SpectralBooks.square_exponent
+#print axioms OAI.LinearAlgebra.SpectralBooks.dual_exponent
+#print axioms OAI.LinearAlgebra.SpectralBooks.rectangular_exponent
+#print axioms OAI.LinearAlgebra.SpectralBooks.rpow_nine_fourths_le_tensorRank
+#print axioms OAI.LinearAlgebra.SpectralBooks.productQuotientCount_ceil_lower
+#print axioms OAI.LinearAlgebra.SpectralBooks.algebraicClosure_rank_le_twice_nonscalarCount
+#print axioms OAI.LinearAlgebra.SpectralBooks.nonscalarCount_ceil_lower
+#print axioms OAI.LinearAlgebra.SpectralBooks.exp_U_le_tensorRank
+#print axioms OAI.LinearAlgebra.SpectralBooks.nonscalarCount_benchmark_ceil_lower
+#print axioms OAI.LinearAlgebra.SpectralBooks.nonscalarCount_volume_ceil_lower

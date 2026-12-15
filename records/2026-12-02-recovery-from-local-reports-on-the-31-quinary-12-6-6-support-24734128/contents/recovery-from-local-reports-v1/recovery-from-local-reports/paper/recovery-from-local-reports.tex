@@ -1,0 +1,138 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{booktabs}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{comp}[theorem]{Computational result}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\title{Recovery from local reports on the 31 quinary $[12,6,6]_5$ supports:\\ crosstab minima $7/9/12$ under report loss, and related finite checks}
+\author{Aditya Reddy Pullagurla\\ Independent Researcher (decomposition.ai lab)}
+\date{2 December 2026, v1}
+\begin{document}
+\sloppy
+\maketitle
+
+\begin{abstract}
+We study how many local reports determine a global object supported on one of 31 quinary linear $[12,6,6]_5$ codes from an earlier lab census. For count tables on such a support, released as six-question marginals and compared against alternatives that may use all $5^{12}$ response patterns, the exact minimum number of marginals is $7$ with all reports intact, $9$ after one known loss and $12$ after two known losses; $12$ is also the minimum for one corrupted report at an unknown position. The upper bounds are checked by computer on all $279$ single-deletion and $2{,}046$ pair-deletion lists. The lower bounds combine counting, the Beutelspacher--Heim and Blokhuis theorems on blocking sets, and a census of $794$ covering nine-sets of hyperplane normals, all of syndrome distance $2$. We also record finite checks on the same supports: six seven-site marginals in the star shape of Jones and Linden determine every pure state with all amplitudes nonzero; with zero amplitudes the criterion is connectivity in the Hamming graph $H(6,5)$; on exactly three supports the stored quadratic-phase states have all $924$ six-site marginals diagonal; $63$ standard $5$-uniform code states are pairwise inequivalent; and, inside one translation family of two-level factorial designs, $6$ batches of $1{,}024$ runs identify all effects up to order three for $31$ factors. All computations are exact and come with verifiers.
+\end{abstract}
+
+\section{Setting}
+The input is the list of 31 generator matrices $G\in\F_5^{6\times 12}$ in \texttt{data/classes.json}, from the lab's census of bilinear multiplication algorithms over finite fields \cite{P016}. Write $C=\{uG:u\in\F_5^6\}$ and $C^\perp$ for the dual. Our verifier enumerates all words: for all 31 codes both $C$ and $C^\perp$ have minimum distance $6$. Questions and sites are numbered $1,\dots,12$. Two consequences of $d(C)=d(C^\perp)=6=k$ are used throughout: every five columns of $G$ have rank $5$ (orthogonal array of strength $5$), and for every six-set $S$ the matrix $G_S$ has rank $6$ (an \emph{information set}) or rank $5$ (then $S$ carries exactly one dual word, a \emph{local check}).
+
+Each statement below is labelled Theorem (proof given or cited), Computational result (exact computer check, verifier in the package), or Remark.
+
+\section{Crosstab minima under report loss}
+A \emph{population} is a nonnegative integer table on $C$. A \emph{report} is the full marginal table of the population on a six-set $S$ of questions, fixed in advance. A list of reports is \emph{self-certifying} if, for every population $T$ on $C$, every nonnegative table on $\F_5^{12}$ with the same reports equals $T$. A list \emph{survives $t$ known losses} if every sublist obtained by deleting $t$ reports is self-certifying.
+
+For a list with sets $A$, let $V_A$ be the column span of $G_A$ in $\F_5^6$ and $L$ the span of the dual words supported in some $A$. The lab's crosslab note proves the criterion: the list is self-certifying iff $L=C^\perp$ and $\bigcup_A V_A=\F_5^6$. (If $L\neq C^\perp$, the uniform tables on $C$ and on a translate $w+C$ with $w\in L^\perp\setminus C$ agree on every report; if some $t$ lies in no $V_A$, adding and subtracting one count along a character of $t\cdot u$ preserves every report.) A local check $S$ contributes a hyperplane $V_S=n_S^\perp$; its normal $n_S$ gives a weight-$6$ codeword $n_SG$ vanishing on $S$.
+
+\begin{theorem}[crosstab minima]\label{thm:crosstab}
+For each of the 31 supports, the minimum size of a self-certifying list of six-question reports is $7$; the minimum size of a list surviving one known loss is $9$; the minimum size of a list surviving two known losses is $12$. The minimum size of a list that determines the population when one report, at an unknown position, may be replaced by an arbitrary table is also $12$, under the same unrestricted-alternative semantics.
+\end{theorem}
+
+\paragraph{Upper bounds (Computational result).} \texttt{data/menus.json} gives, per support, a $9$-report and a $12$-report menu. The verifier checks the criterion on the full menus, on all $31\cdot 9=279$ single-deletion lists of the $9$-menus and all $31\cdot 66=2{,}046$ pair-deletion lists of the $12$-menus; all pass. On all $31$ supports the $9$-menu is contained in the $12$-menu and contains a self-certifying $7$-subset, so the menus nest $7\subset 9\subset 12$.
+
+\paragraph{Lower bound $7$.} Six reports must give six independent checks (each six-set gives at most one), so all six are checks and the $V_A$ are six hyperplanes. A cover of a vector space over $\F_q$ by at most $q+2$ proper hyperplanes contains a full pencil of $q+1$ hyperplanes through a codimension-two subspace (pencil lemma, proved in the crosslab note by restricting to the torus $(\F_q^*)^r$). A full pencil gives a two-dimensional subcode all of whose $24$ nonzero words have weight $6$; summing weights gives $24\cdot 6=20h$ for the number $h$ of active coordinates, impossible since $20\nmid 144$. So six reports never suffice. In fact no full projective line of weight-$6$ normals exists on any support (checked by computer).
+
+\paragraph{Lower bound $9$.} Suppose eight reports survive one loss. If at least two are information sets, at most six are checks and losing one leaves at most five checks, which cannot span $C^\perp$. If at most one is an information set, delete it: at most eight hyperplanes remain and must cover $\F_5^6$, i.e.\ their normals form a blocking set with respect to hyperplanes of $\mathrm{PG}(5,5)$ containing no line. By Beutelspacher \cite{Beu} and Heim \cite{Heim} the smallest such nontrivial blocking sets are planar, and by Blokhuis \cite{Blo} a nontrivial blocking set in $\mathrm{PG}(2,p)$ has at least $3(p+1)/2=9$ points. Eight do not suffice.
+
+\paragraph{Lower bound $12$ for two losses.} Let a list have $u$ information sets and $r$ checks. Deleting two checks must leave rank $6$, so the $r$ check rows form a length-$r$ code of dimension $6$ and distance $\ge 3$. Length $\le 7$ is impossible, and length $8$ would need a $2\times 8$ parity-check matrix with eight pairwise non-proportional nonzero columns, while $\mathrm{PG}(1,5)$ has $6$ points (there is no $[8,6,3]_5$ code). So $r\ge 9$ and an $11$-report list has $u\le 2$.
+\emph{$u=0$:} every nonzero vector of $\F_5^6$ must lie in at least $3$ of the $11$ hyperplanes, but each contains $3124$ nonzero vectors and $11\cdot 3124=34{,}364<3\cdot 15{,}624=46{,}872$.
+\emph{$u=1$:} after deleting the information set, every nonzero vector must lie in at least $2$ of the $10$ hyperplanes: $10\cdot 3124=31{,}240<2\cdot 15{,}624=31{,}248$. (For the $9$-report bound the same count reads $8\cdot 3124<2\cdot15{,}624$.)
+\emph{$u=2$:} deleting both information sets leaves nine hyperplanes that must cover; by the blocking-set theorems above their nine normals are distinct and lie in a plane. The census (Computational result) enumerates, for every support, every plane of $\mathrm{PG}(5,5)$ containing at least nine weight-$6$ normals: $5{,}192$ planes in total. In them it finds $794$ nine-sets whose hyperplanes cover $\F_5^6$, and every one has syndrome distance exactly $2$, i.e.\ some two of its checks can be deleted (keeping the information sets) so that the remaining checks no longer span $C^\perp$. Hence no $11$-report list survives two losses.
+
+\paragraph{One corrupted report.} Under the unrestricted semantics a list survives two known losses iff the report vectors of a population on $C$ and of any other nonnegative table differ in at least $3$ positions, which is exactly the condition for correcting one corrupted report at an unknown position. So the minimum is again $12$.
+
+The per-support census counts agree class by class with the lab's statistics census and with an independent referee census (\texttt{logs/replays/stat\_plane\_check.out}, \texttt{ref\_cover\_census.out}).
+
+\paragraph{Scope.} The minima concern alternatives on all $5^{12}$ patterns. If the support $C$ is assumed known, one information-set report already recovers the table, and all $794$ failing nine-sets fail only through off-support alternatives. The lower bound $12$ depends on the cited blocking-set theorems, not on computation alone.
+
+\section{Seven-site quantum marginals}
+For a support $C$ and amplitudes $\alpha:\F_5^6\to\mathbb{C}$ let $|\psi\rangle=\sum_u\alpha(u)|uG\rangle$ on twelve five-level sites. A \emph{report} on a site set $D$ is the reduced density matrix $\rho_D$. Uniqueness is among all density matrices on the twelve sites.
+
+\begin{theorem}[seven-site star]\label{thm:star}
+Let $A=\{1,2,3,4,5,8\}$ and $B$ its complement. For each of the 31 supports, the six reports on $A\cup\{b\}$, $b\in B$, determine every pure state $\psi$ with $\alpha(u)\neq 0$ for all $u$. No list of five seven-site reports determines every such state.
+\end{theorem}
+\begin{proof}[Proof sketch]
+Computational facts (all 31 supports): $A$ and $B$ are information sets; for each $b$, the words of $C$ supported in $A\cup\{b\}$ form a line $\langle a_b G\rangle$ whose restriction to $B$ is a nonzero multiple of the unit vector at $b$; the six $a_b$ span $\F_5^6$; the six dual words supported in the sets $A\cup\{b\}$ span $C^\perp$. Let $\rho$ have the same reports. The local zero-probability patterns force $\rho$ to be supported on $\mathrm{span}\{|c\rangle:c\in C\}$ (a zero diagonal entry of a positive matrix kills its row and column). Projection of $C$ to seven sites is injective, so each report gives every population $|\alpha(u)|^2$ and the single global entry $\rho(u,u+s a_b)$. Writing $\rho$ as a Gram matrix, $|\rho(u,u+sa_b)|=|\alpha(u)||\alpha(u+sa_b)|$ forces equality in Cauchy--Schwarz, so the two Gram vectors are parallel with the target relative phase. Since the $a_b$ span and all amplitudes are nonzero, this propagates to all $15{,}625$ words and $\rho=|\psi\rangle\langle\psi|$. Conversely, each seven-site report sees at most one line of $C$; if the lines of a menu span a proper subspace, dephasing between its cosets changes no report. Five lines cannot span $\F_5^6$.
+\end{proof}
+The menu shape, a fixed half plus each party of the other half, is the one used by Jones and Linden \cite{JL} for generic states with mixed competitors; Theorem~\ref{thm:star} is a deterministic instance for all states with nonzero amplitudes on these 31 supports. For generic even-party states, half-body marginals suffice among pure states \cite{ZSZ}; stabilizer-state determination is treated in \cite{Wu}. A computer check finds $168$ oriented six-sets $S$ such that $S$ and its complement are information sets in all 31 codes.
+
+\begin{theorem}[zero amplitudes]\label{thm:zeros}
+With the six star reports, a pure state supported on $C$ (zeros allowed) is determined among all density matrices iff its nonzero messages induce a connected subgraph of the graph on $\F_5^6$ with edges $u\sim u+sa_b$. This graph is the Hamming graph $H(6,5)$, whose vertex connectivity is its degree $24$ \cite{BK}. Hence any $23$ zero amplitudes are tolerated, and setting the $24$ neighbours of one codeword to zero and rotating its phase gives a different pure state with the same reports.
+\end{theorem}
+The proof is the Gram argument above restricted to the nonzero vertices; if there are two components, rotating the phase of one changes no report. The graph is $H(6,5)$ because each $a_b$ is a unit direction in $B$-coordinates. The connectivity value is classical; the lab's replay (\texttt{phaseconn\_check.out}) also checks $24$ internally disjoint paths.
+
+\section{Hidden labels on three supports}
+The lab census attached to each support a quadratic form $Q(u)=\sum_{i\le j}q_{ij}u_iu_j$ over $\F_5$ (\texttt{data/quadratic\_phases.json}) and the state $\psi_Q$ with $\alpha(u)=5^{-3}\omega^{Q(u)}$, $\omega=e^{2\pi i/5}$.
+
+\begin{comp}\label{comp:hidden}
+All $924$ six-site marginals of $\psi_Q$ are diagonal exactly for the supports $M_{16}$, $M_{25}$ and $M_{30}$. On these three supports the $15{,}625$ states $\psi_{Q+\lambda\cdot u}$, $\lambda\in\F_5^6$, are pairwise orthogonal, and they and the uniform classical mixture $5^{-6}\sum_{c\in C}|c\rangle\langle c|$ have identical six-site marginals.
+\end{comp}
+For a six-set $A$ let $K_A$ be the messages whose words are supported in $A$ (dimension $0$ or $1$ here). The marginal on $A$ is diagonal iff $K_A=0$, or $K_A=\langle a\rangle$, $K_B=\langle b\rangle$ and $\beta(a,b)\ne 0$ for the polar form $\beta(x,y)=Q(x+y)-Q(x)-Q(y)$; adding $\lambda\cdot u$ leaves $\beta$ unchanged. Orthogonality is character orthogonality. Since every state with these marginals lies in the $5^6$-dimensional code space (the six-site local checks span $C^\perp$ on every support, e.g.\ those of the $12$-report menus), no orthogonal family with these marginals has more than $15{,}625$ members. This is standard stabilizer-formalism behaviour (maximum-entropy states compatible with stabilizer marginals, Zhou \cite{Zhou}); what is computed here is the list of supports. Checked by our stdlib and clean-room verifiers and by the lab's \texttt{locality.py} and \texttt{census\_replay.py} (stabilizer rank $6$ versus $12$).
+
+\section{A census of 63 code states}
+\begin{comp}\label{comp:63}
+The $31$ unphased states ($Q=0$), the $31$ states $\psi_Q$ and the state on $M_{28}$ with phase $z^{m(c)^2}$, $z=(3+4i)/5$, $m(c)=\sum_j 5^{j}c_j$, are all $5$-uniform (strength-$5$ orthogonal array plus $d=6$, for any unit-modulus phases). Their Schmidt-rank tables over the $924$ six-site cuts equal \texttt{data/cut\_counts.csv}, and a permutation-invariant fingerprint (global, per-site and per-pair rank histograms) takes $63$ distinct values, so the $63$ states are pairwise inequivalent under invertible local operations and site permutations. The stored $\psi_Q$ reaches the support-permitted Schmidt rank on every cut on $30$ supports, all except $M_{28}$. For the rational phase on $M_{28}$ all $18{,}750$ $5\times 5$ blocks on its $30$ doubly deficient unordered cuts have nonzero determinant modulo a prime ($8$ blocks, over ordered cuts, needed a second prime, $10^{12}+61$).
+\end{comp}
+These are standard constructions of $k$-uniform states from codes and orthogonal arrays \cite{GZ,Shi}. An AME$(12,5)$ state exists \cite{BB}; it is $6$-uniform, hence $5$-uniform. The result is a finite census, not a new existence statement.
+
+\section{Two-level factorial designs in a translation family}
+Factors are the nonzero $x\in\F_{2^n}$. In the base batch the run $(u,v)\in\F_{2^n}^2$ sets factor $x$ to $(-1)^{\Tr(ux+vx^3)}$; batch $h$ multiplies it by $(-1)^{\langle h,x^5\rangle}$, with $\langle h,w\rangle=\Tr(hw)$ (trace pairing) or the bitwise dot product (dot pairing). The model has the intercept, all main effects and all two- and three-factor interactions: $1+31+465+4{,}495=4{,}992$ coefficients for $n=5$ and $341{,}504$ for $n=7$.
+
+\begin{comp}\label{comp:design}
+(a) For $31$ factors, the $6$ batches $h\in\{0,1,2,4,8,16\}$ ($6{,}144$ runs) identify all $4{,}992$ coefficients, for each of the $6$ irreducible quintics and both pairings. All $31$ nonzero label differences occur inside alias groups, so within this family $5$ batches never suffice; counting ($4{,}992>4\cdot 1{,}024$) shows that any design with batches of $1{,}024$ runs needs at least $5$.
+(b) For $127$ factors, $0$ together with the Frobenius orbits of $8,10,27$ in $\F_2[x]/(x^7+x+1)$, trace pairing, gives $22$ batches of $16{,}384$ runs with rank $341{,}504$ (found by our clean-room search; $1$ of the $816$ choices of three orbits works). The counting lower bound is $21$ batches.
+(c) For a set $H$ of $k$ batch labels in $\F_2^5$ let $d(H)$ be the fewest batch losses that make the $31$-factor model unidentifiable. An exhaustive search over all $2^{31}$ label sets containing $0$ (enough by translation) gives $\max_{|H|=k}d(H)=\max\{0,\lfloor k/2\rfloor-2,k-16\}$ for $k=1,\dots,32$, and the lab's ordering $(0,1,2,4,8,16,12,31,29,7,20,6,11,21,24,22,23,13,30,26,17,15,3,14,28,27,25,9,5,10,19,18)$ attains it at all $32$ prefixes.
+(d) For six batches with independent errors of equal variance, the worst alias-group total variance $\max_W\mathrm{tr}((A_W^{\mathsf T}A_W)^{-1})$, in units of $\sigma^2/1024$, has optimum $13/4$ and worst value $19/4$ over identifying designs. Over the $83{,}328$ identifying six-sets containing $0$ the values $13/4, 15/4, 4, 9/2, 19/4$ occur $1{,}860$, $1{,}860$, $930$, $14{,}508$, $64{,}170$ times ($186$ times the class counts $10,10,5,78,345$), identically in all $12$ field/pairing conventions. In the source convention ($x^5+x^2+1$, dot pairing) the coordinate design $(0,1,2,4,8,16)$ gives $15/4$ and $(0,9,20,26,13,15)$ gives $13/4$.
+\end{comp}
+\paragraph{Scope.} Generic designs with $4{,}992$ runs are also full rank, so identifiability alone is not the point; all statements are about this family. The value of the coordinate design depends on the convention ($15/4$, $9/2$ or $19/4$), so only the optimum, the worst value and the distribution are convention-free. We found no literature statement for these translate designs; regular resolution-VII designs for $31$ factors need more runs.
+
+\section{Remark: order of two step sizes under noise}
+\begin{remark}
+On the scalar quadratic $\tfrac{\lambda}{2}x^2$, take $x'=(1-\lambda h)x-h\eta+\xi$ with independent centred gradient noise $\eta$ (variance $G$) and update noise $\xi$ (variance $U$). For step sequences $A=(a,b,c,d)$ and $B=(b,a,c,d)$, composing $V'=(1-\lambda h)^2V+h^2G+U$ gives
+\[
+\mathrm{Var}(A)-\mathrm{Var}(B)=(1-\lambda c)^2(1-\lambda d)^2\,\lambda(a-b)\,\big[U(2-\lambda a-\lambda b)-2abG\big].
+\]
+For the two OBS-F schedules of \cite{P027} (from \cite{GSW}), certified rational intervals give, at $\lambda=1/2$ and unit variance, $1.079640404$ (A) versus $1.078913729$ (B) for update noise, and $2.849475195$ versus $2.856160634$ for gradient noise; at $\lambda=1$, $2.427607258$ versus $2.618492238$ and $6.960192959$ versus $7.811555216$ ($1-\mathrm{Var}(A)/\mathrm{Var}(B)=7.29\%$ and $10.90\%$).
+\end{remark}
+This is elementary variance propagation on a scalar model and makes no claim about training; see \cite{GS} for stochastic analyses of such schedules.
+
+\section{Verification}
+All arithmetic is exact ($\F_5$, $\F_{2^n}$, integers modulo primes, rationals). Hardware: Apple M5 Max, Python~3.9.6, NumPy~2.0.2.
+\begin{itemize}
+\item \texttt{verify/verify.py} (standard library, about $72$\,s) checks the codes, the menus and counting inequalities, the no-line property, $5$-uniformity, the star facts and $168$ splits, the hidden-label supports, the $63$ rank tables and fingerprints (rational blocks by determinants), the design ranks, the precision values $15/4$, $13/4$, $19/4$, the frontier table and ordering, and the variance values and identity. Expected last line: \texttt{ALL CHECKS PASSED}.
+\item \texttt{verify/cleanroom/} (NumPy, C; about $25$ minutes on two cores) was written without reading the source verifiers and adds the plane census ($5{,}192$/$794$/distance $2$), exact block Schmidt ranks, the full precision distribution, the $127$-factor search and the exhaustive $2^{31}$ frontier search.
+\item \texttt{source/} holds the original lab scripts; their re-run on a byte-identical copy (24 commands, all exit $0$) is in \texttt{logs/replays/}.
+\end{itemize}
+The hand-checked arguments are the Gram/Cauchy--Schwarz uniqueness proof, the crosstab lower-bound case analysis, the equivalence of one corruption with two erasures under unrestricted semantics, and the variance identity (also checked exactly at random rational points).
+
+\section{Prior work and limits}
+We searched (web search, 2 December 2026) for minimum self-certifying marginal releases under erasures for code-supported tables and found no prior statement. Closest: marginal polytopes and linear codes \cite{KWA}, and the orthogonal-array and contingency-fiber literature. We did not search exhaustively beyond those queries (for example, arXiv 2020--2026 at large). For the quantum items the relevant prior work is \cite{JL,ZSZ,Wu,Zhou,GZ,Shi,BB}, and our contribution there is a finite set of checks on these 31 supports. Not covered: the general $(n,k,q)$ case; estimation from finite samples (all reports are exact population-level objects); designs outside the translation family.
+
+\paragraph{Acknowledgement.} Programs and text were produced with substantial help from AI assistants, including Claude (Anthropic); the author directed the work. No specialist has reviewed these results.
+
+\begin{thebibliography}{99}
+\bibitem{P016} A.~R.~Pullagurla, Exact and improved bilinear ranks of small finite-field extensions, Zenodo (2026), doi:10.5281/zenodo.24553239.
+\bibitem{P027} A.~R.~Pullagurla, Strict local optimality of the Grimmer--Shu--Wang stepsize schedules for gradient descent with $N=3,4,5$ steps, Zenodo (2026), doi:10.5281/zenodo.24586801.
+\bibitem{Beu} A.~Beutelspacher, Blocking sets and partial spreads in finite projective spaces, Geom.\ Dedicata 9 (1980) 425--449, doi:10.1007/BF00181559.
+\bibitem{Heim} U.~Heim, Blockierende Mengen in endlichen projektiven R\"aumen, Mitt.\ Math.\ Sem.\ Giessen 226 (1996). Statement used as summarized in later surveys; we did not consult the original.
+\bibitem{Blo} A.~Blokhuis, On the size of a blocking set in $\mathrm{PG}(2,p)$, Combinatorica 14 (1994) 111--114, doi:10.1007/BF01305953.
+\bibitem{BK} A.~E.~Brouwer, J.~H.~Koolen, The vertex-connectivity of a distance-regular graph, European J.\ Combin.\ 30 (2009) 668--673, doi:10.1016/j.ejc.2008.07.006.
+\bibitem{KWA} T.~Kahle, W.~Wenzel, N.~Ay, Hierarchical models, marginal polytopes, and linear codes, Kybernetika 45 (2009); arXiv:0805.1301.
+\bibitem{JL} N.~S.~Jones, N.~Linden, Parts of quantum states, Phys.\ Rev.\ A 71 (2005) 012324, doi:10.1103/PhysRevA.71.012324; arXiv:quant-ph/0407117.
+\bibitem{ZSZ} W.~Zhang, F.~Shi, X.~Zhang, Almost all even-particle pure states are determined by their half-body marginals, J.\ Phys.\ A (2024), doi:10.1088/1751-8121/ad91fe; arXiv:2401.07499.
+\bibitem{Wu} X.~Wu et al., Determination of stabilizer states, Phys.\ Rev.\ A 92 (2015) 012305; arXiv:1503.05421.
+\bibitem{Zhou} D.~L.~Zhou, Irreducible multiparty correlations in quantum states without maximal rank, Phys.\ Rev.\ Lett.\ 101 (2008) 180505.
+\bibitem{GZ} D.~Goyeneche, K.~\.{Z}yczkowski, Genuinely multipartite entangled states and orthogonal arrays, Phys.\ Rev.\ A 90 (2014) 022316; arXiv:1404.3586.
+\bibitem{Shi} F.~Shi, M.-S.~Li, L.~Chen, X.~Zhang, $k$-uniform states and quantum information masking, arXiv:2009.12497.
+\bibitem{BB} S.~Bevins, Y.~Bidav, Symmetry-guided constructions of absolutely maximally entangled states in five open cases, arXiv:2608.05781 (2026).
+\bibitem{GSW} B.~Grimmer, K.~Shu, A.~L.~Wang, Composing optimized stepsize schedules for gradient descent, arXiv:2410.16249.
+\bibitem{GS} B.~Grimmer, Q.~Shen, Exact theory and optimal stepsizes for stochastic gradient descent in smooth convex minimization, arXiv:2610.42048.
+\end{thebibliography}
+\end{document}

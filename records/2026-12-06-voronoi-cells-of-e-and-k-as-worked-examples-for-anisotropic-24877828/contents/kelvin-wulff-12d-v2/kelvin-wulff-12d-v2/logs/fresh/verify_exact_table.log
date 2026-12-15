@@ -1,0 +1,25 @@
+OK  D_8: all 255 nonzero classes of L/2L hit (norms <= 8); (min norm, #minimal vectors) -> #classes: {(2, 2): 56, (4, 8): 140, (4, 16): 1, (6, 32): 56, (8, 128): 2}; relevant vectors = the 112 roots
+OK  D_9: all 511 nonzero classes of L/2L hit (norms <= 9); (min norm, #minimal vectors) -> #classes: {(2, 2): 72, (4, 8): 252, (4, 18): 1, (6, 32): 168, (8, 128): 18}; relevant vectors = the 144 roots
+OK  A_8: all 255 nonzero classes of L/2L hit (norms <= 8); (min norm, #minimal vectors) -> #classes: {(2, 2): 36, (4, 6): 126, (6, 20): 84, (8, 70): 9}; relevant vectors = the 72 roots
+OK  A_9: all 511 nonzero classes of L/2L hit (norms <= 10); (min norm, #minimal vectors) -> #classes: {(2, 2): 45, (4, 6): 210, (6, 20): 210, (8, 70): 45, (10, 252): 1}; relevant vectors = the 90 roots
+OK  constructive step of Lemma 4 (a root r with r.v >= 2 for |v|^2 >= 4) on 4000 random vectors of D_n and A_n, n = 8..15
+OK  E_8: R_surf^16 = 384^2 / pi^8, i.e. R_surf = (384/pi^4)^(1/8)
+OK  closed forms: R(Z^n)^n = 2^n/omega_n, R(D_n)^n = 2^(n/2+1)/omega_n, R(A_n)^n = 2^(n/2) sqrt(n+1)/omega_n, R(E_8)^8 = 2^4/omega_8
+
+R_surf (exact closed forms, decimals to 12 places):
+ n   Z^n              D_n              A_n              E_8
+ 8   1.678732369144   1.294479616328   1.361778971472   1.187043042019
+ 9   1.751616971691   1.337740649233   1.407601439213   
+10   1.821265177243   1.380260900578   1.451870296994   
+11   1.888080315321   1.421909087483   1.494717638889   
+12   1.952387869657   1.462638280957   1.536262427830   
+13   2.014455060505   1.502445540723   1.576610567114   
+14   2.074504510099   1.541350927398   1.615855961167   
+15   2.132724040287   1.579386177886   1.654081861764   
+OK  for n = 8..15: R(D_n) < R(A_n) < R(Z^n) (from the closed forms: 2 < sqrt(n+1) and 2^(n/2) sqrt(n+1) < 2^n)
+OK  A_8^*: all 255 nonzero classes hit; the Voronoi-relevant vectors are exactly the 510 vectors u_S
+OK  A_9^*: all 511 nonzero classes hit; the Voronoi-relevant vectors are exactly the 1022 vectors u_S
+OK  A_n^*, n = 8..15: Abel's identity; cone identity with the facet volumes = covolume 1/sqrt(n+1); perimeter equals a second (subset-sum) expression
+R_surf(A_n^*) (closed form of Corollary 6): 8: 1.313604868672, 9: 1.351600781358, 10: 1.388329311778, 11: 1.423910145492, 12: 1.458446083697, 13: 1.492025877216, 14: 1.524726605860, 15: 1.556615626661
+
+ALL EXACT CHECKS PASSED in 72.5 s

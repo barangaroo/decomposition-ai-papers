@@ -1,0 +1,24 @@
+# Mutation: data/bolza_certificates.json "tau_out": "23/100" -> "30/100" on a fresh copy
+$ PY=python3 bash verify/reproduce.sh   (exit code 1)
+=== 1. Fresh C99 build of certify_bolza_core.c (zero-float, no -lm) ===
+=== 2. Static zero-float & zero-libm checks ===
+Zero-float source scan: OK (0 matches across entire certify_bolza_core.c)
+Zero-libm symbol scan: OK (0 math library symbols)
+=== 3. Full Verification + Independent mpmath.iv Cross-Check + 9 Targeted Mutation Tests ===
+=== THEOREM 1: Exact Symbolic Algebra, Systole & Identities (SymPy) ===
+  [1A] Exact Z[sqrt(2)]-quaternion order, Gamma <| Delta*(2,3,8), vertex relation = +I, torsion-free & systole: PASSED
+  [1B] Exact Coxeter reps, rho(Gamma)=I, J^2=iota, Schur dim==1, character orthogonality: PASSED
+  [1C] Exact O_h invariance of c_1 and E_g Clebsch-Gordan tensors: PASSED
+  [1D] Exact Ahlfors curvature identity K(tilde g_t) = -1/(1 - t^2|mu|^2): PASSED
+  [1E] Exact Bochner spectral gap identity L_2 L_2^* - L_1^* L_1 = 1/2: PASSED
+  [1F] Exact 2-monomial polynomial Laplacian residual identity: PASSED (6.78s)
+Traceback (most recent call last):
+  File "./verify/verify_bolza_local_max.py", line 1964, in <module>
+    main()
+  File "./verify/verify_bolza_local_max.py", line 1958, in main
+    res = run_full_verification(args.cert, verbose=True)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./verify/verify_bolza_local_max.py", line 1674, in run_full_verification
+    assert (d_v1 + r_inj / 2).a > (2 * r_out).b, "1-ring isolation (edges 1-2, 5-6): d(0,W) must exceed 2*R_out!"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1-ring isolation (edges 1-2, 5-6): d(0,W) must exceed 2*R_out!

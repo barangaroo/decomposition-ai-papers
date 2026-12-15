@@ -1,0 +1,16 @@
+# cd ../verify && python3 -B -I stress.py  (fresh unzip, 2026-12-13T20:38Z, arm64, Python 3.9.6, Apple clang version 21.0.0 (clang-2100.4.1.1))
+=== Adversarial Exact-Arithmetic Stress & Mutation Suite ===
+python -O refusal verified on verify.py and stress.py.
+AST & source zero-float audit verified across verify.py, stress.py, mackey_cpp.cpp.
+Independent from-scratch B_n tables (n = 2..10, 373732 entries) match verify.py and reproduce Theorem 1 finite cases (even n = 2..10).
+Full B_n table vs coupled Mackey exact equality verified on 229 (gamma, delta) pairs.
+Full Z[zeta_3] C_3 wr S_n table vs coupled Mackey exact multiplicity equality verified on 1114 pairs (n=2..4).
+Explicit Symmetric LR tableau vs character-theoretic LR inner product verified on 159 nonempty partitions (2 <= 2j <= 12).
+Python arbitrary-precision vs C++17 dual-prime checksums match on 8/8 cases (all 16 C++ cases incl. D_25, D_27, PD_26 verified; -DNDEBUG refused).
+2r-cycle F_2 parity obstruction verified for r = 3..9 (contradiction iff r odd).
+Exhaustive boundary & exclusion checks verified (D_3, D_5, D_9, D_13; all real+sgn-inv C_3 wr S_n for n in {4,5,6,7,8,12}; distinct-odd-ge-3 up to m=100).
+Adversarial mutations verified: 16/16 rejected cleanly.
+All stress checks completed: 16 mutations rejected, 0 failures in 33149 ms.
+real 33.24
+user 32.21
+sys 0.71

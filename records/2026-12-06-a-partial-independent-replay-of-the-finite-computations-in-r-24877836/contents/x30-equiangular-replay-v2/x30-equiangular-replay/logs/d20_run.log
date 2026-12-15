@@ -1,0 +1,182 @@
+=== [check_lower.py] Lower bound N(20) >= 90 ===
+O = [1, 3, 6, 9, 10, 11, 12, 13] a = 1 b = 3
+nested section sizes (276, 176, 126, 90) ranks (23, 22, 21, 20)
+heptads meeting O in 2 points: 168; containing a: 42; b: 42; a and b: 6; 168-2*42+6 = 90
+90x90 matrix 5I+S (S Seidel): PSD = True ; exact rank = 20
+stored lines90_seidel.txt is identical to the verified witness (compared, not written)
+stored lines90_vectors.txt is identical to the verified witness (compared, not written)
+LOWER BOUND VERIFIED: 90 equiangular lines in R^20 (cosine 1/5), exact arithmetic
+--- PASSED: check_lower.py (6.35s) ---
+
+=== [check_golay.py] Binary Golay model A1^24 (Sec. 4.4) ===
+Golay weight distribution: {0: 1, 8: 759, 12: 2576, 16: 759, 24: 1}
+759 octads form S(5,8,24): all 42504 5-sets covered exactly once
+octad pairwise intersections: [0, 2, 4]
+norm-4 lattice vectors of the A1^24 model: 195408 (theta check: 196560-24*48 = 195408 )
+4.4.1: candidate points 672 axes 336 blocks 21
+4.4.1: residual design is 2-(21,5,1) (21 blocks, every pair once)
+4.4.1: block capacity (exact max clique) 5
+4.4.1: min #blocks meeting a 5-set of points = 15
+4.4.1: blocks meeting J in exactly one point >= k(6-k) for |J|=1..4 (exhaustive)
+4.4.2: candidate points 576 axes 288 z_a values [0, 1, 2]
+4.4.2: axes with nonzero centered coordinate a: 8
+4.4.2: number of exterior triples 35
+4.4.2: exterior triples form S(2,3,15); each has exactly one complementary T-partition
+4.4.2: internal pairing 0 for triples sharing a point, +-1 for disjoint (all pairs)
+4.4.2: triple capacity 4
+4.4.2: b(s) formula   s=0..15: [0, 0, 0, 1, 1, 3, 4, 7, 7, 8, 10, 13, 17, 22, 28, 35]
+4.4.2: true max in STS s=0..15: [0, 0, 0, 1, 1, 2, 4, 7, 7, 8, 10, 13, 17, 22, 28, 35]
+4.4.2: partition table (b(s) formula) z=0..9: [18, 14, 11, 12, 10, 14, 13, 18, 16, 18]
+4.4.2: partition table with true STS maxima z=0..9: [18, 14, 11, 11, 10, 12, 13, 17, 16, 18]
+4.4.3: candidate points 528 axes 264
+4.4.3: exterior pairs used 66 of 66
+4.4.3: internal intersections 3 (sharing an exterior point) / 2 or 4 (disjoint): all pairs
+GOLAY CHECKS PASSED
+--- PASSED: check_golay.py (3.23s) ---
+
+=== [check_rooted.py] Rooted spot check E8^3, D24, D16E8 ===
+D16+ dominant forms by brute force: {2: [(2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)], 4: [(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1), (2, 2, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), (4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)], 6: [(2, 2, 2, 2, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), (3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, -1), (4, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)]}
+E8^3 marking (0, 0, 6): |R0|=554 axes=552 cells=3 bound=33
+E8^3 marking (0, 2, 4): |R0|=450 axes=456 cells=3 bound=36
+E8^3 marking (0, 4, 2): |R0|=450 axes=456 cells=3 bound=36
+E8^3 marking (0, 6, 0): |R0|=554 axes=552 cells=3 bound=33
+E8^3 marking (2, 0, 4): |R0|=450 axes=456 cells=3 bound=36
+E8^3 marking (2, 2, 2): |R0|=378 axes=168 cells=6 bound=12
+E8^3 marking (2, 4, 0): |R0|=450 axes=456 cells=3 bound=36
+E8^3 marking (4, 0, 2): |R0|=450 axes=456 cells=3 bound=36
+E8^3 marking (4, 2, 0): |R0|=450 axes=456 cells=3 bound=36
+E8^3 marking (6, 0, 0): |R0|=554 axes=552 cells=3 bound=33
+E8^3: maximum direct bound 36 (paper Table 11: 36)
+D24 marking (1^6): |R0|=642 axes=360 cells=1 bound=23
+D24 marking (2,1,1): |R0|=842 axes=840 cells=1 bound=31
+D24 marking (1/2)^24: |R0|=552 axes=0 cells=0 bound=0
+D24: maximum direct bound 31 (paper Table 11: 31)
+D16E8 marking (0, 6): |R0|=554 axes=552 cells=2 bound=33
+D16E8 marking (2, 4): |R0|=450 axes=456 cells=3 bound=36
+D16E8 marking (4, 2): |R0|=546 axes=840 cells=1 bound=43
+D16E8 marking (4, 2): |R0|=402 axes=264 cells=3 bound=22
+D16E8 marking (4, 2): |R0|=366 axes=120 cells=2 bound=8
+D16E8 marking (6, 0): |R0|=450 axes=456 cells=2 bound=36
+D16E8 marking (6, 0): |R0|=554 axes=552 cells=2 bound=31
+D16E8 marking (6, 0): |R0|=450 axes=456 cells=4 bound=36
+D16E8: maximum direct bound 43 (paper Table 11: 43)
+ROOTED SPOT CHECK PASSED (direct maxima equal Table 11) {'E8^3': 36, 'D24': 31, 'D16E8': 43}
+--- PASSED: check_rooted.py (13.83s) ---
+
+=== [check_niemeier20.py] 20 general rooted Niemeier models (Sec. 4.3.1-4.3.3, Table 11) ===
+D24        |roots|=1104 profiles=  2 (env=  2, ref=  0) max_bound=31 (Table11: 31)
+D16E8      |roots|= 720 profiles=  6 (env=  6, ref=  0) max_bound=43 (Table11: 43)
+E8^3       |roots|= 720 profiles= 10 (env= 10, ref=  0) max_bound=36 (Table11: 36)
+A24        |roots|= 600 profiles=  5 (env=  5, ref=  0) max_bound=43 (Table11: 43)
+D12^2      |roots|= 528 profiles=  9 (env=  9, ref=  0) max_bound=47 (Table11: 47)
+A17E7      |roots|= 432 profiles= 13 (env= 13, ref=  0) max_bound=51 (Table11: 51)
+D10E7^2    |roots|= 432 profiles= 19 (env= 17, ref=  2) max_bound=51 (Table11: 51)
+A15D9      |roots|= 384 profiles= 16 (env= 13, ref=  3) max_bound=53 (Table11: 53)
+D8^3       |roots|= 336 profiles= 29 (env= 23, ref=  6) max_bound=56 (Table11: 56)
+A12^2      |roots|= 312 profiles= 24 (env= 12, ref= 12) max_bound=56 (Table11: 56)
+A11D7E6    |roots|= 288 profiles= 39 (env= 31, ref=  8) max_bound=58 (Table11: 58)
+E6^4       |roots|= 288 profiles= 52 (env= 52, ref=  0) max_bound=57 (Table11: 57)
+A9^2D6     |roots|= 240 profiles= 57 (env= 34, ref= 23) max_bound=63 (Table11: 63)
+D6^4       |roots|= 240 profiles= 74 (env= 58, ref= 16) max_bound=63 (Table11: 63)
+A8^3       |roots|= 216 profiles= 72 (env= 39, ref= 33) max_bound=67 (Table11: 67)
+A7^2D5^2   |roots|= 192 profiles=120 (env= 88, ref= 32) max_bound=70 (Table11: 70)
+A6^4       |roots|= 168 profiles=164 (env=104, ref= 60) max_bound=72 (Table11: 72)
+D4^6       |roots|= 144 profiles=344 (env=314, ref= 30) max_bound=84 (Table11: 84)
+A5^4D4     |roots|= 144 profiles=290 (env=214, ref= 76) max_bound=82 (Table11: 82)
+A4^6       |roots|= 120 profiles=540 (env=420, ref=120) max_bound=87 (Table11: 87)
+TOTAL: 1885 profiles (env_pass=1464, refined=421) in 46.93s
+ALL 20 GENERAL ROOTED NIEMEIER MODELS VERIFIED (max bound = 87 <= 90)
+--- PASSED: check_niemeier20.py (47.00s) ---
+
+=== [check_global_a4_6.py] A4^6 by global shell enumeration (cross-check of the tightest Table 11 row) ===
+A4^6 global model: glue code of order 125 ; roots 120 ; norm-4 shell 193680 ; dominant norm-6 markings 666 (norm-6 shell 16803360 accounted for)
+scalar profiles: 540 (Table 11: 540); profiles with more than one dominant marking: 126
+sections computed: 666 ; largest section has 366 axes
+maximum of the Lemma 4.6 section bound over all markings: 87 (attained by 120 markings; Table 11: 87)
+A4^6 GLOBAL CROSS-CHECK PASSED in 18.07s
+--- PASSED: check_global_a4_6.py (18.25s) ---
+
+=== [check_small2.py] 2 small glue models A2^12, A3^8 (Sec. 4.3.4, Table 12) ===
+small product bounds by exhaustive search: five sign blocks -> 5 of 16 axes; sign block + two A3 orbits -> 8 of 36 axes (manuscript: 5 and 8)
+A2^12: |roots|=72, code_order=729, scalar_profiles=3840 (expected 3840)
+  A2^12 pattern (6, 6, 6, 6, 6, 6, 6, 6, 6): 440 profiles, max_bound=84 (Table 12: 84) MATCH
+  A2^12 pattern (18, 6, 6, 6, 6, 6, 6): 1584 profiles, max_bound=90 (Table 12: 90) MATCH
+  A2^12 pattern (18, 18, 18): 220 profiles, max_bound=90 (Table 12: 90) MATCH
+  A2^12 pattern (24, 6, 6, 6, 6, 6): 1584 profiles, max_bound=75 (Table 12: 65) ORDER-DEPENDENT
+  NOTE A2^12 (24, 6, 6, 6, 6, 6): our deletion order ends at 75, Table 12 lists 65; both are <= 90. The value depends on the order of the deletions, which the manuscript does not fix: over all admissible orders the final values are [65, 75], and 65 is reached for each of the 1584 markings of this pattern (asserted).
+  A2^12 pattern (54,): 12 profiles, max_bound=33 (Table 12: 33) MATCH
+A2^12 VERIFIED in 67.18s
+A3^8: |roots|=96, code_order=256, scalar_profiles=1256 (expected 1256)
+  A3^8 pattern (12, 12, 12, 12, 12, 12, 12, 12): 16 profiles, max_bound=84 (Table 12: 84) MATCH
+  A3^8 pattern (16, 16, 16, 12, 12, 12, 12): 112 profiles, max_bound=80 (Table 12: 80) MATCH
+  A3^8 pattern (32, 16, 12, 12, 12, 12): 336 profiles, max_bound=82 (Table 12: 82) MATCH
+  A3^8 pattern (32, 16, 16, 16, 16): 56 profiles, max_bound=78 (Table 12: 78) MATCH
+  A3^8 pattern (32, 32, 32): 56 profiles, max_bound=85 (Table 12: 85) MATCH
+  A3^8 pattern (44, 16, 12, 12, 12): 448 profiles, max_bound=86 (Table 12: 86) MATCH
+  A3^8 pattern (48, 12, 12, 12, 12): 112 profiles, max_bound=84 (Table 12: 84) MATCH
+  A3^8 pattern (48, 16, 16, 16): 56 profiles, max_bound=88 (Table 12: 88) MATCH
+  A3^8 pattern (64, 32): 56 profiles, max_bound=88 (Table 12: 88) MATCH
+  A3^8 pattern (96,): 8 profiles, max_bound=28 (Table 12: 28) MATCH
+  A3^8 pattern (64, 32) WITHOUT the product bound 8: final values over all deletion orders [91] > 90, so the pattern is not closed; the bound 8 is load-bearing (asserted).
+A3^8 VERIFIED in 3.80s
+SMALL GLUE MODELS VERIFIED
+--- PASSED: check_small2.py (71.15s) ---
+
+=== [check_leech.py] Leech lattice & evaluation code C (Sec. 4.5-4.6) ===
+Leech minimal vectors: 196560 ; section points: 552 ; axes: 276
+axes: p_j count 23 ; heptads 253
+heptads form S(4,7,23); distinct heptads meet in 1 or 3 points
+Gram: diag 5, off-diagonal +-1; p.p=1, p.q=2[j in H]-1, q.q=|H cap H'|-2 all verified
+(29) sum v_i v_i^T = 60 P and (30) sum v^{x4} = 12 Sym(P x P) verified exactly as integer tensors
+evaluation code C: dimension 23 over GF(2)
+C weight distribution: {0: 1, 100: 11178, 112: 37950, 128: 1536975, 132: 2608200, 144: 2608200, 148: 1536975, 164: 37950, 176: 11178, 276: 1}
+weights of a+b over pairs of distinct minimum words: {100: 1967328, 112: 6147900, 128: 23054625, 132: 31298400}
+d_1 = 100 ; d_2 = 150
+Fano lines of minimum words: 655776
+d_3 case (i) (line + 4th minimum word): minimum weight sum 744 (violation needs <= 740)
+d_3 case (ii) (frame of 4 minimum words with all three other weights 112): configurations found 0
+=> every 3-dimensional subcode of C has support >= 186 (d_3 >= 186), by exhaustive search
+minimum-lift types (7,2),(8,1),(12,0),(15,0),(23,1): all lifts have y^2 = 5/3; distinct words 11178 of 11178 minimum words
+(37) 36<y_a,y_b>^2 = 100 - 3/4 wt(a+b) verified on all pairs of minimum lifts
+(32)-(33): (y,p_k) = t_k and (y,q_H) = (3 sum_H t - S)/6 verified exactly on a basis of t
+TABLE13 (0, 0, 0) {0: 1} paper [0] EQUAL
+TABLE13 (0, 1, 0) {176: 23} paper [176] EQUAL
+TABLE13 (0, 2, 0) {112: 253} paper [112] EQUAL
+TABLE13 (0, 3, 0) {128: 1771} paper [128] EQUAL
+TABLE13 (7, 0, 0) {148: 253} paper [148] EQUAL
+TABLE13 (7, 1, 0) {112: 4048} paper [112] EQUAL
+TABLE13 (7, 1, 1) {164: 1771} paper [164] EQUAL
+TABLE13 (7, 2, 0) {148: 30360} paper [148] EQUAL
+TABLE13 (7, 2, 1) {128: 28336} paper [128] EQUAL
+TABLE13 (7, 2, 2) {100: 5313} paper [100] EQUAL
+TABLE13 (7, 3, 0) {128: 141680} paper [128] EQUAL
+TABLE13 (7, 3, 1) {132: 212520} paper [132] EQUAL
+TABLE13 (7, 3, 2) {144: 85008} paper [144] EQUAL
+TABLE13 (7, 3, 3) {148: 8855} paper [148] EQUAL
+TABLE13 (8, 0, 0) {176: 506} paper [176] EQUAL
+TABLE13 (8, 1, 0) {128: 7590} paper [128] EQUAL
+TABLE13 (8, 1, 1) {100: 4048} paper [100] EQUAL
+TABLE13 (8, 2, 0) {128: 53130} paper [128] EQUAL
+TABLE13 (8, 2, 1) {148: 60720} paper [148] EQUAL
+TABLE13 (8, 2, 2) {144: 14168} paper [144] EQUAL
+TABLE13 (8, 3, 0) {112: 17710, 144: 212520} paper [112, 128, 144] SUBSET; paper also lists [128], which never occurs
+TABLE13 (8, 3, 1) {132: 425040} paper [132] EQUAL
+TABLE13 (8, 3, 2) {128: 212520} paper [128] EQUAL
+TABLE13 (8, 3, 3) {148: 28336} paper [148] EQUAL
+TABLE13 (11, 0, 0) {176: 1288} paper [176] EQUAL
+TABLE13 (11, 1, 0) {132: 15456} paper [132] EQUAL
+TABLE13 (11, 1, 1) {112: 14168} paper [112] EQUAL
+TABLE13 (11, 2, 0) {128: 85008} paper [128] EQUAL
+TABLE13 (11, 2, 1) {148: 170016} paper [148] EQUAL
+TABLE13 (11, 2, 2) {144: 70840} paper [144] EQUAL
+TABLE13 (11, 3, 0) {148: 283360} paper [148] EQUAL
+TABLE13 (11, 3, 1) {128: 425040, 144: 510048} paper [112, 128, 144] SUBSET; paper also lists [112], which never occurs
+TABLE13 (11, 3, 2) {132: 850080} paper [132] EQUAL
+TABLE13 (11, 3, 3) {144: 212520} paper [144] EQUAL
+Table 13, exhaustive over all 2^23 lifts (g,b): weight distribution equals that of C; every observed weight lies in the manuscript's cell; complement rule holds with multiplicities
+Table 13 cells in which the manuscript lists a weight that never occurs: {(8, 3, 0): [128], (11, 3, 1): [112]}
+LEECH CHECKS PASSED
+--- PASSED: check_leech.py (210.32s) ---
+
+ALL d=20 INDEPENDENT CHECKS PASSED in 370.12s
+EXIT=0 (wall 371 s, 2026-12-06, three runners in parallel on a loaded 18-core Apple M5 Max)

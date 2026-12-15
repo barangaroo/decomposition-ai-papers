@@ -1,0 +1,70 @@
+== 1. Author verifier: verify/independent_cleanroom_verifier.py (drives verify/verify_k54_exact.cpp) ==
+=== INDEPENDENT CLEAN-ROOM VERIFIER FOR ORDER-7 pi(K_5^(4)) ===
+Certificate: K54_turan_order7_certificate.json
+C++17 Core:  verify_k54_exact.cpp
+[PASS] Stage 1: Static zero-float audit + -Wall -Wextra -Werror build + 0 libm symbols
+[PASS] Stage 2: Strict integer-only JSON schema (bound = 698880/1000000 = 0.69888000 < 751/1020, 162 integer PSD factors across 7 blocks)
+[PASS] Stage 3: Exhaustive __int128 scan across all 3,908,438 canonical 7-graphs (19,199,206,747 raw, orbit_sum exact; enum=1146ms, scan=876ms)
+       n_violators=0, max_phi_int=1761177179900458, min_phi_int=1108152284776344, worst_mask=29778432840, max_slack_int=420099542000000, parity_half_sum_128=127202856649918560 (>= 0)
+[PASS] Stage 4: Pure-Python 5,040-permutation Fraction cross-check on 8 7-graphs (incl. worst_mask + 3 S_7 permutations + empty + single-edge + parity-1/2 + 4-partite): 0 discrepancy
+       [MUTATION REJECTED] M1_giraud_11_16: rc=1, viol=226, status=FAIL
+       [MUTATION REJECTED] M2_sharp_minus_1: rc=1, viol=1, status=FAIL
+       [MUTATION REJECTED] M3_drop_56_block_5: rc=1, viol=15, status=FAIL
+       [MUTATION REJECTED] M4_drop_35_block: rc=1, viol=306, status=FAIL
+       [MUTATION REJECTED] M5_corrupt_psd_factor: rc=1, viol=56, status=FAIL
+       [MUTATION REJECTED] M6_inject_float_literal: rc=1, viol=REJECTED, status=PARSE/CHECK_FAIL
+[PASS] Stage 5: All 6/6 adversarial mutations rejected
+
+ALL VERIFICATION CHECKS PASSED in 20.97s: pi(K_5^(4)) <= 698880/1000000 = 0.69888000
+
+real	0m21.047s
+user	1m37.494s
+sys	0m0.565s
+== 2. Independent clean-room verifier: verify/cleanroom_verify_k54.cpp (includes 2^35 brute-force count) ==
+block_dims=2,23,1024,960,904,854,809
+aut_sizes=1,6,120,24,12,12,24
+CLEANROOM_K54_REPORT
+bound=698880/1000000 factor_scale=1000000 n_factors=162
+bruteforce_raw7=19199206747
+canon6=122 raw6=27449 orbit6=27449
+canon7=3908438 ext_raw7=19199206747 orbit7=19199206747
+aut_bf_checked=400 literal5040_checked=120
+n_violators=0
+max_phi_int=1761177179900458
+min_phi_int=1108152284776344
+worst_mask=31909139272
+max_slack_int=420099542000000
+parity_half_sum_128=127202856649918560
+giraud_density_exact_11_16=yes giraud_weight=524288 giraud_slack=159605720057672663040
+ms: bruteforce=8935 enum=3832 scan=1115 checks=749
+STATUS=PASS
+
+real	0m14.954s
+user	1m56.664s
+sys	0m0.292s
+== 3. Independent tamper suite: verify/cleanroom_tamper_k54.py ==
+exact fraction = 880588589950229/1260000000000000 (gcd=2)
+margin vs Sidorenko 751/1020: 23839/637500 = 0.03739451
+margin vs exact:              0.03739468
+worst_mask S_7 isomorphism (29778432840 vs 31909139272): True
+
+Running 10 adversarial tampers against BOTH verifiers:
+  [PASS] T1_sharp_698879          | release_rc=1 (viol=1) | cleanroom_rc=1 (viol=1)
+  [PASS] T2_exact_unrounded_m1    | release_rc=1 (viol=1) | cleanroom_rc=1 (viol=1)
+  [PASS] T3_giraud_11_16          | release_rc=1 (viol=226) | cleanroom_rc=1 (viol=226)
+  [PASS] T4_float_bound_num       | release_rc=1 (viol=REJECTED) | cleanroom_rc=1 (viol=REJECTED)
+  [PASS] T5_float_sci_in_vec      | release_rc=1 (viol=REJECTED) | cleanroom_rc=1 (viol=REJECTED)
+  [PASS] T6_drop_block1_35        | release_rc=1 (viol=306) | cleanroom_rc=1 (viol=306)
+  [PASS] T7_drop_block6_56e4      | release_rc=1 (viol=22) | cleanroom_rc=1 (viol=22)
+  [PASS] T8_corrupt_last_entry    | release_rc=1 (viol=13) | cleanroom_rc=1 (viol=13)
+  [PASS] T9_truncated_vec         | release_rc=1 (viol=REJECTED) | cleanroom_rc=1 (viol=REJECTED)
+  [PASS] T10_wrong_comb_denom     | release_rc=1 (viol=REJECTED) | cleanroom_rc=1 (viol=REJECTED)
+
+ALL 10/10 ADVERSARIAL TAMPERS REJECTED BY BOTH VERIFIERS!
+
+real	0m53.721s
+user	5m18.939s
+sys	0m1.284s
+ALL THREE STAGES EXITED WITH STATUS 0
+bash run_all.sh  534.42s user 2.22s system 588% cpu 1:31.13 total
+rc=0

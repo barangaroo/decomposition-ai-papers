@@ -1,0 +1,130 @@
+========================================================================
+1. LEAN 4.36 KERNEL CHECK (8 STRUCTURAL THEOREMS, ZERO SORRY, STD AXIOMS)
+========================================================================
+'QuantumNonlocality.step1_polytope_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumNonlocality.three_axis_ball_absorption' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumNonlocality.multi_outcome_local_box_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumNonlocality.visibility_ball_shrinkage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumNonlocality.bell_locality_composition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumNonlocality.sq_eq_five_sq_imp_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumNonlocality.zphi_sign_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumNonlocality.tripartite_marginal_anticipation' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+========================================================================
+2. STANDALONE C99 128-BIT EXACT Z[phi] EXHAUSTIVE COVER OF E(u3I)
+========================================================================
+=== CLEAN-ROOM INDEPENDENT VERIFIER #2 (C99 128-bit Exact Z[phi]) ===
+  Exact I_h group order : 120
+  Exact u3I vertices    : 92
+  k=2 (projective)      :      46 extreme points  |    3 I_h-orbits
+  k=3 (coplanar 3-POVM) :     660 extreme points  |   11 I_h-orbits
+  k=4 (noncopl. 4-POVM) :  299340 extreme points  | 2618 I_h-orbits (scanned 2608922 non-coplanar triples x l)
+  TOTAL E(u3I)          :  300046 extreme points  | 2632 I_h-orbits (0.19s)
+  Exported 2632 exact Z[phi]^3 orbit reps to /private/tmp/claude-501/s/353655921430/scratchpad/unz/qnl-werner-povm-certificates/verifiers/u3I_orbits_zphi.txt
+  [EXACT Z[phi] EXHAUSTIVE COVER VERIFIED: 100% of all 300046 extreme points of P_{u3I} lie in the 2632 I_h-orbits!]
+
+========================================================================
+3. CLEAN-ROOM 200-BIT FLINT.ARB VERIFIER #1 (ALL THREE RESULTS)
+========================================================================
+=== CLEAN-ROOM 200-BIT ARB VERIFIER FOR CROWN #1 ===
+  Witness file: /private/tmp/claude-501/s/353655921430/scratchpad/unz/qnl-werner-povm-certificates/witnesses/witness_crown1_Step1_M116.npz
+  Mutation mode: None
+  [Step 0 OK] I_h (120 exact Z[phi]), u3I (92 exact Z[phi]^3), 180 closed facets, eta_cert >= 0.971647014968 (0.03s)
+  [Step 1b OK] Bit-for-bit set equality verified between Arb (2632) and C99 exhaustive Z[phi] (2632) orbits!
+  [Step 1 OK] All 2632 distinct I_h orbits of E(u3I) verified exact in Z[phi] & 200-bit Arb (0.29s)
+  [Step 2 OK] ALL 2632 orbits rigorously certified in 200-bit Arb (Theorem 2)! mu2_cert = 8815512/10000000 = 0.8815512, max(3|lam|/c_R) = 1.3466e-04 < 1.0 (0.97s)
+  [Step 3 OK] FULL 342x342 Werner table certified in 200-bit Arb (Theorems 3 & 4)! max|Delta|=1.690e-11, B_ball<=1.741e-06, eps<=1.741e-06, v0_cert>=0.6975439819 (0.32s)
+  ========================================================================
+  RIGOROUSLY CERTIFIED (200-bit Arb + exact Z[phi] + Lean 4 theorems):
+    eta_cert       >= 0.971647014968
+    mu2_cert       >= 0.881551200000
+    (eta*mu2)^2    >= 0.733689195335
+    v0_cert        >= 0.697543981916
+    v_c^POVM(Wer)  >= 0.511780482803  >  0.500000000000 !!
+  Total clean-room verification time: 1.60s
+  ========================================================================
+=== CLEAN-ROOM 200-BIT ARB VERIFIER FOR CROWN #1 ===
+  Witness file: /private/tmp/claude-501/s/353655921430/scratchpad/unz/qnl-werner-povm-certificates/witnesses/witness_crown1_Step2_M176.npz
+  Mutation mode: None
+  [Step 0 OK] I_h (120 exact Z[phi]), u3I (92 exact Z[phi]^3), 180 closed facets, eta_cert >= 0.971647014968 (0.03s)
+  [Step 1b OK] Bit-for-bit set equality verified between Arb (2632) and C99 exhaustive Z[phi] (2632) orbits!
+  [Step 1 OK] All 2632 distinct I_h orbits of E(u3I) verified exact in Z[phi] & 200-bit Arb (0.30s)
+  [Step 2 OK] ALL 2632 orbits rigorously certified in 200-bit Arb (Theorem 2)! mu2_cert = 8942497/10000000 = 0.8942497, max(3|lam|/c_R) = 1.3624e-04 < 1.0 (0.94s)
+  [Step 3 OK] FULL 582x582 Werner table certified in 200-bit Arb (Theorems 3 & 4)! max|Delta|=9.623e-12, B_ball<=3.188e-06, eps<=3.188e-06, v0_cert>=0.6975206024 (0.88s)
+  ========================================================================
+  RIGOROUSLY CERTIFIED (200-bit Arb + exact Z[phi] + Lean 4 theorems):
+    eta_cert       >= 0.971647014968
+    mu2_cert       >= 0.894249700000
+    (eta*mu2)^2    >= 0.754978610766
+    v0_cert        >= 0.697520602368
+    v_c^POVM(Wer)  >= 0.526613135357  >  0.500000000000 !!
+  Total clean-room verification time: 2.16s
+  ========================================================================
+=== CLEAN-ROOM 200-BIT ARB VERIFIER FOR CROWN #1 ===
+  Witness file: /private/tmp/claude-501/s/353655921430/scratchpad/unz/qnl-werner-povm-certificates/witnesses/witness_crown1_Step3_M236.npz
+  Mutation mode: None
+  [Step 0 OK] I_h (120 exact Z[phi]), u3I (92 exact Z[phi]^3), 180 closed facets, eta_cert >= 0.971647014968 (0.02s)
+  [Step 1b OK] Bit-for-bit set equality verified between Arb (2632) and C99 exhaustive Z[phi] (2632) orbits!
+  [Step 1 OK] All 2632 distinct I_h orbits of E(u3I) verified exact in Z[phi] & 200-bit Arb (0.29s)
+  [Step 2 OK] ALL 2632 orbits rigorously certified in 200-bit Arb (Theorem 2)! mu2_cert = 9023460/10000000 = 0.9023460, max(3|lam|/c_R) = 1.3801e-04 < 1.0 (0.94s)
+  [Step 3 OK] FULL 822x822 Werner table certified in 200-bit Arb (Theorems 3 & 4)! max|Delta|=1.470e-11, B_ball<=1.018e-05, eps<=1.018e-05, v0_cert>=0.6969186315 (2.21s)
+  ========================================================================
+  RIGOROUSLY CERTIFIED (200-bit Arb + exact Z[phi] + Lean 4 theorems):
+    eta_cert       >= 0.971647014968
+    mu2_cert       >= 0.902346000000
+    (eta*mu2)^2    >= 0.768711249324
+    v0_cert        >= 0.696918631488
+    v_c^POVM(Wer)  >= 0.535729191889  >  0.500000000000 !!
+  Total clean-room verification time: 3.47s
+  ========================================================================
+=== CLEAN-ROOM 200-BIT ARB VERIFIER FOR CROWN #2 (K_G(3)) ===
+  Witness: /private/tmp/claude-501/s/353655921430/scratchpad/unz/qnl-werner-povm-certificates/witnesses/witness_kg3_u3u3I_LP.npz | mutate=None
+  [Polyhedron OK] u3u3I: m=406 pairs, closed hull verified, eta>=0.9967561175, eta^2>=0.9935227579 (0.21s)
+  [Orbits OK] D=1469 consistent orbits verified exact in 200-bit Arb (0.10s)
+  [Residual OK] ||X - v0*P||_2 <= 5.9707e-09, nu2 >= 0.9999999940 (1.62s)
+  ========================================================================
+  RIGOROUSLY CERTIFIED (200-bit Arb, Lemma 1):
+    v_c^PVM(Wer) >= 0.688025069149  (prior SOTA: 0.6875)
+    K_G(3)       <= 1.453435412225  (prior SOTA: 1.4546)
+  Total clean-room verification time: 1.93s
+  ========================================================================
+=== CLEAN-ROOM 200-BIT ARB VERIFIER FOR CROWN #3 (GHZ_3 vs W_3) ===
+  Witness: /private/tmp/claude-501/s/353655921430/scratchpad/unz/qnl-werner-povm-certificates/witnesses/witness_w3_D20h_91_5r_v0_0.5250.npz | mutate=None
+  [Polyhedron OK] D_20h: m=91 pairs, closed hull verified, eta>=0.9832186693, eta^3>=0.9504961212 (0.03s)
+  [Orbits OK] D=3497 consistent orbits verified exact in 200-bit Arb (0.26s)
+  [Lemma 2 OK] S(r)<=5.2596e-03 (n1=9.58e-04, n2=4.50e-04, n3=2.82e-03), nu2>=0.9947678800 (10.23s)
+  ========================================================================
+  RIGOROUSLY CERTIFIED (200-bit Arb, Lemma 2 + Lean Theorem 6):
+    v_c(W_3)   >= 0.496399581034  (Erratum PRR 8, 049001: 0.491051)
+    v_c(GHZ_3) <= 0.491599141896  (arXiv:2302.04721v4 Appendix E)
+    STRICT GAP >= +0.004800439138  > 0 !!
+  Total clean-room verification time: 10.53s
+  ========================================================================
+
+========================================================================
+4. INDEPENDENT 55-DIGIT MPMATH + EXACT FRACTION VERIFIER #2
+========================================================================
+
+[MPMATH VERIFIER #2] Crown #1: /private/tmp/claude-501/s/353655921430/scratchpad/unz/qnl-werner-povm-certificates/witnesses/witness_crown1_Step3_M236.npz
+  [MPMATH #2 OK] eta=0.9716470150, mu2=0.9023460, max_r=1.380e-04, B_ball=1.018e-05, v_c^POVM >= 0.535729191889 > 0.5 (8.14s)
+
+[MPMATH VERIFIER #2] Crown #2 (K_G(3)): /private/tmp/claude-501/s/353655921430/scratchpad/unz/qnl-werner-povm-certificates/witnesses/witness_kg3_u3u3I_LP.npz
+  [MPMATH #2 OK] u3u3I: eta^2=0.9935227579, dist=5.971e-09, v_c^PVM >= 0.688025069149, K_G(3) <= 1.453435412225 (4.86s)
+
+[MPMATH VERIFIER #2] Crown #3 (GHZ_3 vs W_3): /private/tmp/claude-501/s/353655921430/scratchpad/unz/qnl-werner-povm-certificates/witnesses/witness_w3_D20h_91_5r_v0_0.5250.npz
+  [MPMATH #2 OK] D_20h: eta^3=0.9504961212, S=5.260e-03, v_c(W_3) >= 0.496399581034 > v_c(GHZ_3) <= 0.491599141896 (20.01s)
+
+========================================================================
+5. ADVERSARIAL MUTATION TEST SUITE (EVERY MUTATION MUST EXIT NONZERO)
+========================================================================
+  [OK - REJECTED] Mutation 'crown1:drop_orbit' exited nonzero as required.
+  [OK - REJECTED] Mutation 'crown1:corrupt_step2_w' exited nonzero as required.
+  [OK - REJECTED] Mutation 'crown1:corrupt_step3_st' exited nonzero as required.
+  [OK - REJECTED] Mutation 'crown1:corrupt_step3_w' exited nonzero as required.
+  [OK - REJECTED] Mutation 'crown2:corrupt_strat' exited nonzero as required.
+  [OK - REJECTED] Mutation 'crown2:corrupt_weight' exited nonzero as required.
+  [OK - REJECTED] Mutation 'crown3:corrupt_strat' exited nonzero as required.
+  [OK - REJECTED] Mutation 'crown3:corrupt_id_slot' exited nonzero as required.
+  [OK - REJECTED] Mutation 'crown3:corrupt_weight' exited nonzero as required.
+
+ALL 4 INDEPENDENT VERIFICATION LAYERS + ALL 9 MUTATION TESTS COMPLETED CLEANLY.

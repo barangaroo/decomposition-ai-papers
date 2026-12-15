@@ -1,0 +1,28 @@
+# fresh unzip run 2026-12-05T13:31:40Z; Python 3.9.6; Apple M5 Max
+== tetra_verify.py
+28 vertices; exact diameter edges by type: {'AB': 12, 'BB': 6, 'BC': 24, 'CC': 12}
+Other squared distances <= 8331704233 / 10000000000
+No triangles. Exact chromatic number 4.
+exit 0, 0.07 s
+== tetra_cube_check.py
+All 378 pairs checked via cubical indexing.
+Unit edges by polynomial: [12, 6, 24, 12]
+All other squared distances bounded by 839721 / 1000000
+No triangles. Explicit proper four-coloring (necessity of four colours: paper, Section 3).
+exit 0, 0.05 s
+== proj_replay.py
+planar 72 distinct polar vertices checked
+spatial 40 distinct polar vertices checked
+375 dyadic squares separated on the closed strip
+exit 0, 0.16 s
+== proj_independent.py
+planar 72 different polar vertices
+spatial 40 different polar vertices
+strip 160 triangles with mesh 12
+exit 0, 0.29 s
+== all four verifiers exited with status 0
+run_all exit 0
+planar bound 1052 -> 1000: corrupted input rejected, exit codes {'proj_replay.py': 1, 'proj_independent.py': 1}
+parameter d = 12/25 -> 47/100: corrupted input rejected, exit codes {'tetra_verify.py': 1, 'tetra_cube_check.py': 1}
+all mutation tests: every corrupted input was rejected
+mutation_test exit 0

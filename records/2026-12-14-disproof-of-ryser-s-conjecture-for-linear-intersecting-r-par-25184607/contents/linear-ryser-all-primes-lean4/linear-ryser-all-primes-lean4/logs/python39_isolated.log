@@ -1,0 +1,42 @@
+# /usr/bin/python3 -B -I verify.py (Python 3.9.6)
+[VERIFIED] Shape check Char-5 cubic (GF(5), e=3): bijective, 20 shapes x 30 lines, max |shape ∩ line| = 3 <= 3
+[VERIFIED] Shape check Char-2 Frobenius (GF(8), e=2): bijective, 56 shapes x 72 lines, max |shape ∩ line| = 2 <= 2
+[VERIFIED] Shape check Char-2 cubic (GF(8), e=3): bijective, 56 shapes x 72 lines, max |shape ∩ line| = 3 <= 3
+[VERIFIED] Shape check Char-3 Frobenius (GF(27), e=3): bijective, 702 shapes x 756 lines, max |shape ∩ line| = 3 <= 3
+[VERIFIED] Shape check Char-7 (p≡1 mod 3) quintic (GF(7), e=5): bijective, 42 shapes x 56 lines, max |shape ∩ line| = 3 <= 5
+[VERIFIED] Char-5 FULL Y=F_5^2 (GF(5)->GF(125), e=3): |k|=5, |F|=125, r=126, e=3, |groups|=3 (overlap=2), |Y|=25, |X|=30, |E|=105, pairs=5460, colors=126, clique_comps=3103, triples=187460, roundtrip=OK (0.35s)
+[VERIFIED] Char-2 Frobenius (GF(8)->GF(512), e=2): |k|=8, |F|=512, r=513, e=2, |groups|=4 (overlap=5), |Y|=8, |X|=40, |E|=72, pairs=2556, colors=510, clique_comps=2323, triples=59640, roundtrip=OK (0.71s)
+[VERIFIED] Char-2 cubic (GF(8)->GF(512), e=3): |k|=8, |F|=512, r=513, e=3, |groups|=4 (overlap=5), |Y|=8, |X|=40, |E|=72, pairs=2556, colors=506, clique_comps=2304, triples=59640, roundtrip=OK (0.70s)
+[VERIFIED] Char-3 Frobenius (GF(27)->GF(729), e=3): |k|=27, |F|=729, r=730, e=3, |groups|=4 (overlap=24), |Y|=6, |X|=40, |E|=64, pairs=2016, colors=691, clique_comps=1898, triples=41664, roundtrip=OK (1.39s)
+[VERIFIED] Char-7 (p≡1 mod 3) quintic (GF(7)->GF(343), e=5): |k|=7, |F|=343, r=344, e=5, |groups|=4 (overlap=4), |Y|=8, |X|=40, |E|=72, pairs=2556, colors=344, clique_comps=2226, triples=59640, roundtrip=OK (0.29s)
+[VERIFIED] Char-7 (p≡1 mod 3) Frobenius (GF(49)->GF(2401), e=7): |k|=49, |F|=2401, r=2402, e=7, |groups|=3 (overlap=46), |Y|=5, |X|=20, |E|=35, pairs=595, colors=506, clique_comps=593, triples=6545, roundtrip=OK (0.78s)
+[VERIFIED] Cumulative across 6 placed instances: total_pairs=15739, total_triples=414589
+[VERIFIED] Exact small duality PG(2,2)\{pt}: r=3, |E|=4, tau(H)=2 == cc(K_H, c_H)=2
+[VERIFIED] Exact small duality PG(2,3)\{pt}: r=4, |E|=9, tau(H)=3 == cc(K_H, c_H)=3
+ALL EXACT FINITE-FIELD, LINEARITY, CLUSTER-COLORING, AND DUALITY CHECKS OK (6.16s)
+real 6.24
+user 6.14
+sys 0.05
+# /usr/bin/python3 -B -I stress.py (Python 3.9.6)
+[INDEPENDENT RECOMP OK] GF(8): discrete-log multiplication matches polynomial basis on all 49 nonzero pairs
+[INDEPENDENT RECOMP OK] GF(27): discrete-log multiplication matches polynomial basis on all 676 nonzero pairs
+[INDEPENDENT RECOMP OK] Adjacency-matrix squaring confirmed P3-freeness on n=27 vertices across all 126 colors
+[BOUNDARY CONFIRMED] Cubic obstruction (p=7 ≡ 1 mod 3, e=3): distinct edges meet in 7 > 1 vertices
+[BOUNDARY CONFIRMED] Char 3, a=1 (GF(3)): powerShape(3, 1, 0) == affine line y = x
+[BOUNDARY CONFIRMED] Char 2, a=2 (GF(4)): e=3 not bijective (image size 2), Frobenius e=2 bijective (size 4)
+[BOUNDARY CONFIRMED] Exponent e=1 over GF(5): powerShape(1, 1, 0) == affine line y = x
+[MUTATION 1 REJECTED] non-linear tie-breaking creates induced P3 centered at c_idx
+[MUTATION 2 REJECTED] violate havoid (insert placed point into X)
+[MUTATION 3 REJECTED] violate hseparate (collide two groups)
+[MUTATION 4 REJECTED] drop group tag on specialVertex
+[MUTATION 5 REJECTED] violate hcop (p=7, e=3)
+[MUTATION 6 REJECTED] induced P3 orientation 1 (centered at a=0)
+[MUTATION 7 REJECTED] induced P3 orientation 2 (centered at b=1)
+[MUTATION 8 REJECTED] induced P3 orientation 3 (centered at c=2)
+[MUTATION 9 REJECTED] asymmetric edge coloring c(0,1) != c(1,0)
+[MUTATION 10 REJECTED] drop one vertex from hyperedge (breaks r-uniformity)
+[VERIFIED] Both verify.py and stress.py refuse python -O
+ALL STRESS CHECKS COMPLETE: 10/10 MUTATIONS REJECTED
+real 0.28
+user 0.21
+sys 0.04

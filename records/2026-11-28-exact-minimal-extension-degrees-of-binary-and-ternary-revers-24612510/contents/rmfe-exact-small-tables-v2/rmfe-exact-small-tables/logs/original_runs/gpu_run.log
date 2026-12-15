@@ -1,0 +1,240 @@
+[11:47:55 +   0.0s] RUN: nvidia-smi --query-gpu=name,memory.total,compute_cap --format=csv,noheader
+Tesla T4, 15360 MiB, 7.5
+[11:47:55 +   0.0s] GPU detected: Tesla T4, 15360 MiB, 7.5
+[11:47:55 +   0.0s] RUN: nvcc -O3 -std=c++17 -arch=native /content/rmfe_exact_gpu.cu -o /content/rmfe_exact_gpu
+[11:48:50 +  54.9s] RUN: nvcc -O3 -std=c++17 -arch=native /content/rmfe_sa_gpu.cu -o /content/rmfe_sa_gpu
+[11:48:54 +  59.5s] RUN: /content/rmfe_exact_gpu --k 5 --m 10 --batch 50
+=== Exact GPU RMFE Solver: (5, 10)_2 | poly=0x409 | max_dimV=5 | reps [0, 106) / 106 ===
+RESULT (5, 10)_2: EXISTS! u=[1,2,377,640,961] | poly=0x409 | elapsed=0.00s | triples=427316 | rare=0
+[11:48:55 +  60.0s] RUN: /content/rmfe_exact_gpu --k 6 --m 12 --batch 50
+=== Exact GPU RMFE Solver: (6, 12)_2 | poly=0x1053 | max_dimV=6 | reps [0, 350) / 350 ===
+[batch] reps_done=50/350 (last_u1=58) | elapsed=3.24s | triples=356912467 | rare=1014
+[batch] reps_done=100/350 (last_u1=142) | elapsed=5.47s | triples=606482081 | rare=1727
+[batch] reps_done=150/350 (last_u1=415) | elapsed=6.87s | triples=777999180 | rare=2131
+[batch] reps_done=200/350 (last_u1=2069) | elapsed=7.61s | triples=884646480 | rare=2392
+[batch] reps_done=250/350 (last_u1=2183) | elapsed=8.02s | triples=940270564 | rare=2551
+[batch] reps_done=300/350 (last_u1=2307) | elapsed=8.20s | triples=960482708 | rare=2592
+[batch] reps_done=350/350 (last_u1=3007) | elapsed=8.24s | triples=963247339 | rare=2604
+RESULT (6, 12)_2: EXHAUSTIVELY IMPOSSIBLE! | poly=0x1053 | elapsed=8.24s | triples=963247339 | rare=2604
+[11:49:03 +  68.5s] RUN: /content/rmfe_exact_gpu --k 6 --m 13 --batch 50
+=== Exact GPU RMFE Solver: (6, 13)_2 | poly=0x201b | max_dimV=7 | reps [0, 630) / 630 ===
+RESULT (6, 13)_2: EXISTS! u=[1,2,42,86,1950,6235] | poly=0x201b | elapsed=0.02s | triples=649765 | rare=0
+[11:49:04 +  68.8s] Starting exact (7, 14)_2 over GF(2^14) (1,170 Frobenius reps)
+[11:49:04 +  68.8s] RUN: /content/rmfe_exact_gpu --k 7 --m 14 --rep-start 0 --rep-end 20 --batch 5 --ckpt /content/exact_7_14.ckpt
+=== Exact GPU RMFE Solver: (7, 14)_2 | poly=0x402b | max_dimV=7 | reps [0, 20) / 1180 ===
+[batch] reps_done=5/20 (last_u1=8) | elapsed=9.49s | triples=666745271 | rare=121
+[batch] reps_done=10/20 (last_u1=13) | elapsed=19.24s | triples=1327882224 | rare=198
+[batch] reps_done=15/20 (last_u1=22) | elapsed=29.25s | triples=1983119282 | rare=295
+[batch] reps_done=20/20 (last_u1=27) | elapsed=39.40s | triples=2632585278 | rare=401
+RESULT (7, 14)_2: NONE IN REPS [0, 20) | poly=0x402b | elapsed=39.40s | triples=2632585278 | rare=401
+[11:49:43 + 108.6s] RUN: /content/rmfe_exact_gpu --k 7 --m 14 --rep-start 20 --rep-end 40 --batch 5 --ckpt /content/exact_7_14.ckpt
+=== Exact GPU RMFE Solver: (7, 14)_2 | poly=0x402b | max_dimV=7 | reps [20, 40) / 1180 ===
+[batch] reps_done=25/40 (last_u1=32) | elapsed=10.20s | triples=643993728 | rare=102
+[batch] reps_done=30/40 (last_u1=37) | elapsed=20.36s | triples=1282527434 | rare=193
+[batch] reps_done=35/40 (last_u1=42) | elapsed=30.27s | triples=1915721239 | rare=330
+[batch] reps_done=40/40 (last_u1=47) | elapsed=40.04s | triples=2543456229 | rare=421
+RESULT (7, 14)_2: NONE IN REPS [20, 40) | poly=0x402b | elapsed=40.04s | triples=2543456229 | rare=421
+[11:50:24 + 148.9s] RUN: /content/rmfe_exact_gpu --k 7 --m 14 --rep-start 40 --rep-end 60 --batch 5 --ckpt /content/exact_7_14.ckpt
+=== Exact GPU RMFE Solver: (7, 14)_2 | poly=0x402b | max_dimV=7 | reps [40, 60) / 1180 ===
+[batch] reps_done=45/60 (last_u1=52) | elapsed=9.60s | triples=621505666 | rare=89
+[batch] reps_done=50/60 (last_u1=57) | elapsed=19.14s | triples=1238812547 | rare=185
+[batch] reps_done=55/60 (last_u1=62) | elapsed=28.64s | triples=1850614996 | rare=291
+[batch] reps_done=60/60 (last_u1=71) | elapsed=38.30s | triples=2457214936 | rare=424
+RESULT (7, 14)_2: NONE IN REPS [40, 60) | poly=0x402b | elapsed=38.30s | triples=2457214936 | rare=424
+[11:51:02 + 187.5s] RUN: /content/rmfe_exact_gpu --k 7 --m 14 --rep-start 60 --rep-end 80 --batch 5 --ckpt /content/exact_7_14.ckpt
+=== Exact GPU RMFE Solver: (7, 14)_2 | poly=0x402b | max_dimV=7 | reps [60, 80) / 1180 ===
+[batch] reps_done=65/80 (last_u1=76) | elapsed=9.66s | triples=601250126 | rare=107
+[batch] reps_done=70/80 (last_u1=83) | elapsed=19.18s | triples=1197024420 | rare=210
+[batch] reps_done=75/80 (last_u1=90) | elapsed=28.67s | triples=1787213140 | rare=323
+[batch] reps_done=80/80 (last_u1=95) | elapsed=38.00s | triples=2371917535 | rare=416
+RESULT (7, 14)_2: NONE IN REPS [60, 80) | poly=0x402b | elapsed=38.00s | triples=2371917535 | rare=416
+[11:51:41 + 225.7s] RUN: /content/rmfe_exact_gpu --k 7 --m 14 --rep-start 80 --rep-end 100 --batch 5 --ckpt /content/exact_7_14.ckpt
+=== Exact GPU RMFE Solver: (7, 14)_2 | poly=0x402b | max_dimV=7 | reps [80, 100) / 1180 ===
+[batch] reps_done=85/100 (last_u1=100) | elapsed=9.22s | triples=579733327 | rare=89
+[batch] reps_done=90/100 (last_u1=105) | elapsed=18.37s | triples=1154067936 | rare=218
+[batch] reps_done=95/100 (last_u1=110) | elapsed=27.34s | triples=1722930810 | rare=307
+[batch] reps_done=100/100 (last_u1=115) | elapsed=36.33s | triples=2286736585 | rare=412
+RESULT (7, 14)_2: NONE IN REPS [80, 100) | poly=0x402b | elapsed=36.33s | triples=2286736585 | rare=412
+[11:52:17 + 262.3s] RUN: /content/rmfe_exact_gpu --k 7 --m 14 --rep-start 100 --rep-end 120 --batch 5 --ckpt /content/exact_7_14.ckpt
+=== Exact GPU RMFE Solver: (7, 14)_2 | poly=0x402b | max_dimV=7 | reps [100, 120) / 1180 ===
+[batch] reps_done=105/120 (last_u1=122) | elapsed=8.85s | triples=558439363 | rare=88
+[batch] reps_done=110/120 (last_u1=127) | elapsed=17.63s | triples=1111937975 | rare=147
+[batch] reps_done=115/120 (last_u1=148) | elapsed=26.46s | triples=1660231791 | rare=249
+[batch] reps_done=120/120 (last_u1=153) | elapsed=35.19s | triples=2203124208 | rare=341
+RESULT (7, 14)_2: NONE IN REPS [100, 120) | poly=0x402b | elapsed=35.19s | triples=2203124208 | rare=341
+[11:52:53 + 297.8s] RUN: /content/rmfe_exact_gpu --k 7 --m 14 --rep-start 120 --rep-end 140 --batch 5 --ckpt /content/exact_7_14.ckpt
+=== Exact GPU RMFE Solver: (7, 14)_2 | poly=0x402b | max_dimV=7 | reps [120, 140) / 1180 ===
+[batch] reps_done=125/140 (last_u1=158) | elapsed=8.63s | triples=537987907 | rare=72
+[batch] reps_done=130/140 (last_u1=163) | elapsed=17.18s | triples=1070484583 | rare=173
+[batch] reps_done=135/140 (last_u1=170) | elapsed=25.69s | triples=1598206283 | rare=262
+[batch] reps_done=140/140 (last_u1=177) | elapsed=34.13s | triples=2120658921 | rare=366
+RESULT (7, 14)_2: NONE IN REPS [120, 140) | poly=0x402b | elapsed=34.13s | triples=2120658921 | rare=366
+[11:53:27 + 332.2s] RUN: /content/rmfe_exact_gpu --k 7 --m 14 --rep-start 140 --rep-end 160 --batch 5 --ckpt /content/exact_7_14.ckpt
+=== Exact GPU RMFE Solver: (7, 14)_2 | poly=0x402b | max_dimV=7 | reps [140, 160) / 1180 ===
+[batch] reps_done=145/160 (last_u1=182) | elapsed=8.38s | triples=517421930 | rare=84
+[batch] reps_done=150/160 (last_u1=187) | elapsed=16.69s | triples=1029404454 | rare=203
+[batch] reps_done=155/160 (last_u1=194) | elapsed=24.92s | triples=1536987546 | rare=318
+[batch] reps_done=160/160 (last_u1=199) | elapsed=32.99s | triples=2039501938 | rare=389
+RESULT (7, 14)_2: NONE IN REPS [140, 160) | poly=0x402b | elapsed=32.99s | triples=2039501938 | rare=389
+[11:54:00 + 365.5s] RUN: /content/rmfe_exact_gpu --k 7 --m 14 --rep-start 160 --rep-end 180 --batch 5 --ckpt /content/exact_7_14.ckpt
+=== Exact GPU RMFE Solver: (7, 14)_2 | poly=0x402b | max_dimV=7 | reps [160, 180) / 1180 ===
+[batch] reps_done=165/180 (last_u1=208) | elapsed=7.96s | triples=497341926 | rare=63
+[batch] reps_done=170/180 (last_u1=213) | elapsed=15.90s | triples=989872160 | rare=146
+[batch] reps_done=175/180 (last_u1=220) | elapsed=23.79s | triples=1477735028 | rare=219
+[batch] reps_done=180/180 (last_u1=229) | elapsed=31.61s | triples=1960531214 | rare=288
+RESULT (7, 14)_2: NONE IN REPS [160, 180) | poly=0x402b | elapsed=31.61s | triples=1960531214 | rare=288
+[11:54:32 + 397.4s] RUN: /content/rmfe_exact_gpu --k 7 --m 14 --rep-start 180 --rep-end 200 --batch 5 --ckpt /content/exact_7_14.ckpt
+=== Exact GPU RMFE Solver: (7, 14)_2 | poly=0x402b | max_dimV=7 | reps [180, 200) / 1180 ===
+[batch] reps_done=185/200 (last_u1=234) | elapsed=7.73s | triples=477898492 | rare=98
+[batch] reps_done=190/200 (last_u1=239) | elapsed=15.41s | triples=950783620 | rare=203
+[batch] reps_done=195/200 (last_u1=244) | elapsed=22.95s | triples=1419131716 | rare=275
+[batch] reps_done=200/200 (last_u1=251) | elapsed=30.45s | triples=1883008741 | rare=331
+RESULT (7, 14)_2: NONE IN REPS [180, 200) | poly=0x402b | elapsed=30.45s | triples=1883008741 | rare=331
+[11:55:03 + 428.1s] RUN: /content/rmfe_exact_gpu --k 7 --m 14 --rep-start 200 --rep-end 220 --batch 5 --ckpt /content/exact_7_14.ckpt
+=== Exact GPU RMFE Solver: (7, 14)_2 | poly=0x402b | max_dimV=7 | reps [200, 220) / 1180 ===
+[batch] reps_done=205/220 (last_u1=274) | elapsed=7.39s | triples=458831600 | rare=66
+[batch] reps_done=210/220 (last_u1=281) | elapsed=14.80s | triples=913247558 | rare=142
+[batch] reps_done=215/220 (last_u1=286) | elapsed=22.12s | triples=1362855909 | rare=230
+[batch] reps_done=220/220 (last_u1=291) | elapsed=29.39s | triples=1807723287 | rare=297
+RESULT (7, 14)_2: NONE IN REPS [200, 220) | poly=0x402b | elapsed=29.39s | triples=1807723287 | rare=297
+[11:55:33 + 457.7s] RUN: /content/rmfe_exact_gpu --k 7 --m 14 --rep-start 220 --rep-end 240 --batch 5 --ckpt /content/exact_7_14.ckpt
+=== Exact GPU RMFE Solver: (7, 14)_2 | poly=0x402b | max_dimV=7 | reps [220, 240) / 1180 ===
+[batch] reps_done=225/240 (last_u1=296) | elapsed=7.17s | triples=440023280 | rare=48
+[batch] reps_done=230/240 (last_u1=307) | elapsed=14.28s | triples=875582377 | rare=134
+[batch] reps_done=235/240 (last_u1=326) | elapsed=21.28s | triples=1306548827 | rare=213
+[batch] reps_done=240/240 (last_u1=331) | elapsed=28.22s | triples=1732697563 | rare=290
+RESULT (7, 14)_2: NONE IN REPS [220, 240) | poly=0x402b | elapsed=28.23s | triples=1732697563 | rare=290
+[11:56:01 + 486.2s] RUN: /content/rmfe_exact_gpu --k 7 --m 14 --rep-start 240 --rep-end 260 --batch 5 --ckpt /content/exact_7_14.ckpt
+=== Exact GPU RMFE Solver: (7, 14)_2 | poly=0x402b | max_dimV=7 | reps [240, 260) / 1180 ===
+[batch] reps_done=245/260 (last_u1=348) | elapsed=6.80s | triples=421918223 | rare=39
+[batch] reps_done=250/260 (last_u1=353) | elapsed=13.60s | triples=839335911 | rare=106
+[batch] reps_done=255/260 (last_u1=358) | elapsed=20.28s | triples=1252073513 | rare=169
+[batch] reps_done=260/260 (last_u1=369) | elapsed=26.94s | triples=1660248768 | rare=244
+RESULT (7, 14)_2: NONE IN REPS [240, 260) | poly=0x402b | elapsed=26.94s | triples=1660248768 | rare=244
+[11:56:28 + 513.4s] RUN: /content/rmfe_exact_gpu --k 7 --m 14 --rep-start 260 --rep-end 280 --batch 5 --ckpt /content/exact_7_14.ckpt
+=== Exact GPU RMFE Solver: (7, 14)_2 | poly=0x402b | max_dimV=7 | reps [260, 280) / 1180 ===
+[batch] reps_done=265/280 (last_u1=408) | elapsed=6.54s | triples=403918884 | rare=66
+[batch] reps_done=270/280 (last_u1=415) | elapsed=13.11s | triples=803302780 | rare=151
+[batch] reps_done=275/280 (last_u1=422) | elapsed=19.57s | triples=1197977028 | rare=243
+[batch] reps_done=280/280 (last_u1=431) | elapsed=25.95s | triples=1588487959 | rare=319
+RESULT (7, 14)_2: NONE IN REPS [260, 280) | poly=0x402b | elapsed=25.95s | triples=1588487959 | rare=319
+[11:56:54 + 539.6s] RUN: /content/rmfe_exact_gpu --k 7 --m 14 --rep-start 280 --rep-end 300 --batch 5 --ckpt /content/exact_7_14.ckpt
+=== Exact GPU RMFE Solver: (7, 14)_2 | poly=0x402b | max_dimV=7 | reps [280, 300) / 1180 ===
+[batch] reps_done=285/300 (last_u1=436) | elapsed=6.30s | triples=385983844 | rare=61
+[batch] reps_done=290/300 (last_u1=443) | elapsed=12.58s | triples=767691269 | rare=141
+[batch] reps_done=295/300 (last_u1=458) | elapsed=18.72s | triples=1145328634 | rare=202
+[batch] reps_done=300/300 (last_u1=463) | elapsed=24.82s | triples=1518669597 | rare=234
+RESULT (7, 14)_2: NONE IN REPS [280, 300) | poly=0x402b | elapsed=24.82s | triples=1518669597 | rare=234
+[11:57:20 + 564.7s] RUN: /content/rmfe_exact_gpu --k 7 --m 14 --rep-start 300 --rep-end 320 --batch 5 --ckpt /content/exact_7_14.ckpt
+=== Exact GPU RMFE Solver: (7, 14)_2 | poly=0x402b | max_dimV=7 | reps [300, 320) / 1180 ===
+[batch] reps_done=305/320 (last_u1=484) | elapsed=6.05s | triples=370128900 | rare=36
+[batch] reps_done=310/320 (last_u1=491) | elapsed=12.06s | triples=735733921 | rare=97
+[batch] reps_done=315/320 (last_u1=506) | elapsed=18.02s | triples=1097065483 | rare=145
+[batch] reps_done=320/320 (last_u1=513) | elapsed=23.90s | triples=1455231881 | rare=196
+RESULT (7, 14)_2: NONE IN REPS [300, 320) | poly=0x402b | elapsed=23.90s | triples=1455231881 | rare=196
+[11:57:44 + 588.9s] RUN: /content/rmfe_exact_gpu --k 7 --m 14 --rep-start 320 --rep-end 340 --batch 5 --ckpt /content/exact_7_14.ckpt
+=== Exact GPU RMFE Solver: (7, 14)_2 | poly=0x402b | max_dimV=7 | reps [320, 340) / 1180 ===
+[batch] reps_done=325/340 (last_u1=518) | elapsed=5.84s | triples=354314144 | rare=76
+[batch] reps_done=330/340 (last_u1=523) | elapsed=11.54s | triples=704361345 | rare=134
+[batch] reps_done=335/340 (last_u1=528) | elapsed=17.18s | triples=1050304694 | rare=202
+[batch] reps_done=340/340 (last_u1=533) | elapsed=22.82s | triples=1392071754 | rare=266
+RESULT (7, 14)_2: NONE IN REPS [320, 340) | poly=0x402b | elapsed=22.82s | triples=1392071754 | rare=266
+[11:58:07 + 612.0s] RUN: /content/rmfe_exact_gpu --k 7 --m 14 --rep-start 340 --rep-end 360 --batch 5 --ckpt /content/exact_7_14.ckpt
+=== Exact GPU RMFE Solver: (7, 14)_2 | poly=0x402b | max_dimV=7 | reps [340, 360) / 1180 ===
+[batch] reps_done=345/360 (last_u1=538) | elapsed=5.53s | triples=337626411 | rare=51
+[batch] reps_done=350/360 (last_u1=544) | elapsed=10.99s | triples=671157267 | rare=90
+[batch] reps_done=355/360 (last_u1=549) | elapsed=16.43s | triples=1000727624 | rare=159
+[batch] reps_done=360/360 (last_u1=554) | elapsed=21.77s | triples=1326225524 | rare=208
+RESULT (7, 14)_2: NONE IN REPS [340, 360) | poly=0x402b | elapsed=21.77s | triples=1326225524 | rare=208
+[11:58:29 + 634.0s] RUN: /content/rmfe_exact_gpu --k 7 --m 14 --rep-start 360 --rep-end 380 --batch 5 --ckpt /content/exact_7_14.ckpt
+=== Exact GPU RMFE Solver: (7, 14)_2 | poly=0x402b | max_dimV=7 | reps [360, 380) / 1180 ===
+[batch] reps_done=365/380 (last_u1=560) | elapsed=5.30s | triples=321539970 | rare=52
+[batch] reps_done=370/380 (last_u1=565) | elapsed=10.58s | triples=639193955 | rare=113
+[batch] reps_done=375/380 (last_u1=570) | elapsed=15.80s | triples=952861100 | rare=161
+[batch] reps_done=380/380 (last_u1=575) | elapsed=20.93s | triples=1262653144 | rare=231
+RESULT (7, 14)_2: NONE IN REPS [360, 380) | poly=0x402b | elapsed=20.93s | triples=1262653144 | rare=231
+[11:58:50 + 655.2s] RUN: /content/rmfe_exact_gpu --k 7 --m 14 --rep-start 380 --rep-end 400 --batch 5 --ckpt /content/exact_7_14.ckpt
+=== Exact GPU RMFE Solver: (7, 14)_2 | poly=0x402b | max_dimV=7 | reps [380, 400) / 1180 ===
+[batch] reps_done=385/400 (last_u1=580) | elapsed=5.07s | triples=305861170 | rare=40
+[batch] reps_done=390/400 (last_u1=585) | elapsed=10.10s | triples=607971819 | rare=103
+[batch] reps_done=395/400 (last_u1=592) | elapsed=15.06s | triples=905972146 | rare=171
+[batch] reps_done=400/400 (last_u1=597) | elapsed=19.97s | triples=1200427832 | rare=212
+RESULT (7, 14)_2: NONE IN REPS [380, 400) | poly=0x402b | elapsed=19.97s | triples=1200427832 | rare=212
+[11:59:10 + 675.4s] RUN: /content/rmfe_exact_gpu --k 7 --m 14 --rep-start 400 --rep-end 420 --batch 5 --ckpt /content/exact_7_14.ckpt
+=== Exact GPU RMFE Solver: (7, 14)_2 | poly=0x402b | max_dimV=7 | reps [400, 420) / 1180 ===
+[batch] reps_done=405/420 (last_u1=602) | elapsed=4.82s | triples=290693149 | rare=51
+[batch] reps_done=410/420 (last_u1=607) | elapsed=9.59s | triples=577645300 | rare=96
+[batch] reps_done=415/420 (last_u1=614) | elapsed=14.29s | triples=860794843 | rare=144
+[batch] reps_done=420/420 (last_u1=619) | elapsed=18.96s | triples=1140140323 | rare=174
+RESULT (7, 14)_2: NONE IN REPS [400, 420) | poly=0x402b | elapsed=18.96s | triples=1140140323 | rare=174
+[11:59:29 + 694.6s] RUN: /content/rmfe_exact_gpu --k 7 --m 14 --rep-start 420 --rep-end 440 --batch 5 --ckpt /content/exact_7_14.ckpt
+=== Exact GPU RMFE Solver: (7, 14)_2 | poly=0x402b | max_dimV=7 | reps [420, 440) / 1180 ===
+[batch] reps_done=425/440 (last_u1=626) | elapsed=4.63s | triples=275608753 | rare=37
+[batch] reps_done=430/440 (last_u1=631) | elapsed=9.22s | triples=547805583 | rare=89
+[batch] reps_done=435/440 (last_u1=636) | elapsed=13.74s | triples=816024559 | rare=122
+[batch] reps_done=440/440 (last_u1=641) | elapsed=18.26s | triples=1080889228 | rare=152
+RESULT (7, 14)_2: NONE IN REPS [420, 440) | poly=0x402b | elapsed=18.26s | triples=1080889228 | rare=152
+[11:59:48 + 713.2s] RUN: /content/rmfe_exact_gpu --k 7 --m 14 --rep-start 440 --rep-end 460 --batch 5 --ckpt /content/exact_7_14.ckpt
+=== Exact GPU RMFE Solver: (7, 14)_2 | poly=0x402b | max_dimV=7 | reps [440, 460) / 1180 ===
+[batch] reps_done=445/460 (last_u1=646) | elapsed=4.45s | triples=261340511 | rare=59
+[batch] reps_done=450/460 (last_u1=657) | elapsed=8.82s | triples=519021910 | rare=75
+[batch] reps_done=455/460 (last_u1=668) | elapsed=13.16s | triples=773053627 | rare=144
+[batch] reps_done=460/460 (last_u1=679) | elapsed=17.41s | triples=1023770430 | rare=179
+RESULT (7, 14)_2: NONE IN REPS [440, 460) | poly=0x402b | elapsed=17.41s | triples=1023770430 | rare=179
+[12:00:06 + 730.8s] RUN: /content/rmfe_exact_gpu --k 7 --m 14 --rep-start 460 --rep-end 480 --batch 5 --ckpt /content/exact_7_14.ckpt
+=== Exact GPU RMFE Solver: (7, 14)_2 | poly=0x402b | max_dimV=7 | reps [460, 480) / 1180 ===
+[batch] reps_done=465/480 (last_u1=684) | elapsed=4.19s | triples=247062752 | rare=24
+[batch] reps_done=470/480 (last_u1=695) | elapsed=8.34s | triples=490898266 | rare=46
+[batch] reps_done=475/480 (last_u1=702) | elapsed=12.40s | triples=730957645 | rare=92
+[batch] reps_done=480/480 (last_u1=709) | elapsed=16.45s | triples=967811844 | rare=133
+RESULT (7, 14)_2: NONE IN REPS [460, 480) | poly=0x402b | elapsed=16.45s | triples=967811844 | rare=133
+[12:00:22 + 747.6s] RUN: /content/rmfe_exact_gpu --k 7 --m 14 --rep-start 480 --rep-end 500 --batch 5 --ckpt /content/exact_7_14.ckpt
+=== Exact GPU RMFE Solver: (7, 14)_2 | poly=0x402b | max_dimV=7 | reps [480, 500) / 1180 ===
+[batch] reps_done=485/500 (last_u1=716) | elapsed=3.94s | triples=233424618 | rare=40
+[batch] reps_done=490/500 (last_u1=723) | elapsed=7.84s | triples=463558285 | rare=68
+[batch] reps_done=495/500 (last_u1=732) | elapsed=11.72s | triples=690196148 | rare=107
+[batch] reps_done=500/500 (last_u1=745) | elapsed=15.52s | triples=913622895 | rare=123
+RESULT (7, 14)_2: NONE IN REPS [480, 500) | poly=0x402b | elapsed=15.52s | triples=913622895 | rare=123
+[12:00:38 + 763.4s] RUN: /content/rmfe_exact_gpu --k 7 --m 14 --rep-start 500 --rep-end 520 --batch 5 --ckpt /content/exact_7_14.ckpt
+=== Exact GPU RMFE Solver: (7, 14)_2 | poly=0x402b | max_dimV=7 | reps [500, 520) / 1180 ===
+[batch] reps_done=505/520 (last_u1=758) | elapsed=3.75s | triples=220135689 | rare=17
+[batch] reps_done=510/520 (last_u1=787) | elapsed=7.48s | triples=437069656 | rare=49
+[batch] reps_done=515/520 (last_u1=804) | elapsed=11.15s | triples=650610722 | rare=88
+[batch] reps_done=520/520 (last_u1=809) | elapsed=14.79s | triples=860949286 | rare=126
+RESULT (7, 14)_2: NONE IN REPS [500, 520) | poly=0x402b | elapsed=14.79s | triples=860949286 | rare=126
+[12:00:53 + 778.4s] Exact budget reached at 520/1170 reps; moving to SA phase.
+[12:00:53 + 778.4s] RUN: /content/rmfe_sa_gpu --mode sym --k 5 --m 10 --chains 16384 --steps 20000 --seed 1001
+SA [sym] (5, 10)_2 | chains=16384 steps=20000 poly=0x409 sub_ord=31 seed=1001
+SA [sym] (5, 10)_2: FOUND in 0.09s! u=[1,830,819,408,325] poly=0x409
+[12:00:54 + 778.8s] RUN: /content/rmfe_sa_gpu --mode sym --k 6 --m 13 --chains 32768 --steps 40000 --seed 1002
+SA [sym] (6, 13)_2 | chains=32768 steps=40000 poly=0x201b sub_ord=0 seed=1002
+SA [sym] (6, 13)_2: FOUND in 0.64s! u=[1,4307,5464,5409,3673,1234] poly=0x201b
+[12:00:54 + 779.7s] RUN: /content/rmfe_sa_gpu --mode sym --k 7 --m 15 --chains 65536 --steps 120000 --seed 2001
+SA [sym] (7, 15)_2 | chains=65536 steps=120000 poly=0x8003 sub_ord=31 seed=2001
+SA [sym] (7, 15)_2: not found in 46.85s | best def=1 dimV=9 (hits=15)
+[12:01:42 + 826.8s] RUN: /content/rmfe_sa_gpu --mode sym --k 7 --m 15 --chains 131072 --steps 150000 --seed 2002
+SA [sym] (7, 15)_2 | chains=131072 steps=150000 poly=0x8003 sub_ord=31 seed=2002
+SA [sym] (7, 15)_2: not found in 124.06s | best def=1 dimV=9 (hits=27)
+[12:03:46 + 951.1s] RUN: /content/rmfe_sa_gpu --mode sym --k 8 --m 17 --chains 65536 --steps 120000 --seed 3001
+SA [sym] (8, 17)_2 | chains=65536 steps=120000 poly=0x20009 sub_ord=0 seed=3001
+SA [sym] (8, 17)_2: not found in 74.15s | best def=2 dimV=11 (hits=2)
+[12:05:00 +1025.5s] RUN: /content/rmfe_sa_gpu --mode sym --k 8 --m 18 --chains 65536 --steps 120000 --seed 4001
+SA [sym] (8, 18)_2 | chains=65536 steps=120000 poly=0x40081 sub_ord=511 seed=4001
+SA [sym] (8, 18)_2: not found in 77.12s | best def=2 dimV=12 (hits=5)
+[12:06:18 +1102.9s] RUN: /content/rmfe_sa_gpu --mode sym --k 8 --m 16 --chains 65536 --steps 100000 --seed 5001
+SA [sym] (8, 16)_2 | chains=65536 steps=100000 poly=0x1002d sub_ord=255 seed=5001
+SA [sym] (8, 16)_2: not found in 57.80s | best def=2 dimV=10 (hits=1)
+[12:07:16 +1160.9s] RUN: /content/rmfe_sa_gpu --mode asym --k 7 --m 15 --chains 65536 --steps 100000 --seed 6001
+SA [asym] (7, 15)_2 | chains=65536 steps=100000 poly=0x8003 sub_ord=31 seed=6001
+SA [asym] (7, 15)_2: not found in 62.84s | best def=3 dimV=11 (hits=7)
+[12:08:19 +1224.1s] RUN: /content/rmfe_sa_gpu --mode asym --k 8 --m 17 --chains 65536 --steps 100000 --seed 6002
+SA [asym] (8, 17)_2 | chains=65536 steps=100000 poly=0x20009 sub_ord=0 seed=6002
+SA [asym] (8, 17)_2: not found in 103.36s | best def=5 dimV=14 (hits=1)
+[12:10:02 +1327.6s] TIMEOUT after 30.9s
+[12:10:02 +1327.6s] Global 21-min budget reached; stopping SA phase.
+[12:10:02 +1327.6s] RUN: python3 /content/verify_witnesses.py /content/gpu_summary.json
+(5,10)_2 [sym]: VERIFIED=True | poly=0x409
+(6,13)_2 [sym]: VERIFIED=True | poly=0x201b
+(5,10)_2 [sym]: VERIFIED=True | poly=0x409
+(6,13)_2 [sym]: VERIFIED=True | poly=0x201b
+[12:10:03 +1327.7s] ALL PHASES COMPLETE.
