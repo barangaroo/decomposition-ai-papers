@@ -1,6 +1,6 @@
 # Simultaneous Composite Two-Error Tensor Cuts via Cyclotomic Companion Factorization and Exact Beyond-Flattening Tensor and Slice Rank Bounds (computer-assisted, Lean 4 core verified)
 
-**Aditya Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-14 · version v1 · CC-BY-4.0
+**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-14 · version v1 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25188615.svg)](https://doi.org/10.5281/zenodo.25188615)
 
@@ -34,7 +34,7 @@ Byte-identical to Zenodo (MD5 checked).
 
 ```bibtex
 @misc{pullagurla_simultaneous_two_error_cuts_composite,
-  author       = {Pullagurla, Aditya},
+  author       = {Pullagurla, Aditya Reddy},
   title        = {Simultaneous Composite Two-Error Tensor Cuts via Cyclotomic Companion Factorization and Exact Beyond-Flattening Tensor and Slice Rank Bounds (computer-assisted, Lean 4 core verified)},
   year         = {2026},
   publisher    = {Zenodo},

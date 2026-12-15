@@ -1,6 +1,6 @@
 # Isolated complex Hadamard matrices of defect 2, 4 and 7, and of order 12
 
-**Aditya Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-11-25 · version v1 · CC-BY-4.0
+**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-11-25 · version v1 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24531563.svg)](https://doi.org/10.5281/zenodo.24531563)
 
@@ -36,7 +36,7 @@ Byte-identical to Zenodo (MD5 checked).
 
 ```bibtex
 @misc{pullagurla_hadamard_isolated_defect,
-  author       = {Pullagurla, Aditya},
+  author       = {Pullagurla, Aditya Reddy},
   title        = {Isolated complex Hadamard matrices of defect 2, 4 and 7, and of order 12},
   year         = {2026},
   publisher    = {Zenodo},

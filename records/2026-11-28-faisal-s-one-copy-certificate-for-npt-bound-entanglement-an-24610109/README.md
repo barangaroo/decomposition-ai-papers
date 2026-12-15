@@ -1,6 +1,6 @@
 # Faisal's one-copy certificate for NPT bound entanglement: an exact check, a further Werner state in dimension 8, and no covariant certificate in dimensions 3 to 7
 
-**Aditya Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-11-28 · version v1 · CC-BY-4.0
+**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-11-28 · version v1 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24610109.svg)](https://doi.org/10.5281/zenodo.24610109)
 
@@ -38,7 +38,7 @@ Byte-identical to Zenodo (MD5 checked).
 
 ```bibtex
 @misc{pullagurla_npt_werner_certificate_d8,
-  author       = {Pullagurla, Aditya},
+  author       = {Pullagurla, Aditya Reddy},
   title        = {Faisal's one-copy certificate for NPT bound entanglement: an exact check, a further Werner state in dimension 8, and no covariant certificate in dimensions 3 to 7},
   year         = {2026},
   publisher    = {Zenodo},

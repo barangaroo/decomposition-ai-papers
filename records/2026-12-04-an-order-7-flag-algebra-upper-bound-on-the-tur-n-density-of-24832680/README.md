@@ -1,6 +1,6 @@
 # An order-7 flag-algebra upper bound on the Turán density of K₅⁽⁴⁾: π(K₅⁽⁴⁾) < 0.69888 (computer-assisted)
 
-**Aditya Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-04 · version v1 · CC-BY-4.0
+**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-04 · version v1 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24832680.svg)](https://doi.org/10.5281/zenodo.24832680)
 
@@ -34,7 +34,7 @@ Byte-identical to Zenodo (MD5 checked).
 
 ```bibtex
 @misc{pullagurla_k5_4_turan_order7,
-  author       = {Pullagurla, Aditya},
+  author       = {Pullagurla, Aditya Reddy},
   title        = {An order-7 flag-algebra upper bound on the Turán density of K₅⁽⁴⁾: π(K₅⁽⁴⁾) < 0.69888 (computer-assisted)},
   year         = {2026},
   publisher    = {Zenodo},

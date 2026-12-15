@@ -1,6 +1,6 @@
 # Product formulas for three families of shifted binomial determinants: Conjecture 13 of Koutschan, Krattenthaler and Schlosser in the range n ≥ max(1, x) (computer-assisted)
 
-**Aditya Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-11 · version v1 · CC-BY-4.0
+**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-11 · version v1 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25077351.svg)](https://doi.org/10.5281/zenodo.25077351)
 
@@ -34,7 +34,7 @@ Byte-identical to Zenodo (MD5 checked).
 
 ```bibtex
 @misc{pullagurla_kks_conjecture_13_shifted_binomial_determinants,
-  author       = {Pullagurla, Aditya},
+  author       = {Pullagurla, Aditya Reddy},
   title        = {Product formulas for three families of shifted binomial determinants: Conjecture 13 of Koutschan, Krattenthaler and Schlosser in the range n ≥ max(1, x) (computer-assisted)},
   year         = {2026},
   publisher    = {Zenodo},

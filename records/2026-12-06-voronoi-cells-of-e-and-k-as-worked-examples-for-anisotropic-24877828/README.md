@@ -1,6 +1,6 @@
 # Voronoi cells of E₈ and K₁₂ as worked examples for anisotropic surface area: Per(Vor(E₈)) = 8√2, quartic Wulff rigidity, and the 12-dimensional quartic convexity window
 
-**Aditya Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-06 · version v2 · CC-BY-4.0
+**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-06 · version v2 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24877828.svg)](https://doi.org/10.5281/zenodo.24877828)
 
@@ -39,7 +39,7 @@ Byte-identical to Zenodo (MD5 checked).
 
 ```bibtex
 @misc{pullagurla_kelvin_wulff_12d,
-  author       = {Pullagurla, Aditya},
+  author       = {Pullagurla, Aditya Reddy},
   title        = {Voronoi cells of E₈ and K₁₂ as worked examples for anisotropic surface area: Per(Vor(E₈)) = 8√2, quartic Wulff rigidity, and the 12-dimensional quartic convexity window},
   year         = {2026},
   publisher    = {Zenodo},

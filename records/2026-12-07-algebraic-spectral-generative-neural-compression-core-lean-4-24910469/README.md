@@ -1,6 +1,6 @@
 # Algebraic-Spectral Generative Neural Compression: Core-Lean 4 Rational Cauchy-Trace Rank Bounds, a 4,094-Byte Zero-PRNG Cross-Architecture Decoder, and RoPE-Commutant Attention
 
-**Aditya Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-07 · version v1 · CC-BY-4.0
+**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-07 · version v1 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24910469.svg)](https://doi.org/10.5281/zenodo.24910469)
 
@@ -34,7 +34,7 @@ Byte-identical to Zenodo (MD5 checked).
 
 ```bibtex
 @misc{pullagurla_genomic_neural_compression,
-  author       = {Pullagurla, Aditya},
+  author       = {Pullagurla, Aditya Reddy},
   title        = {Algebraic-Spectral Generative Neural Compression: Core-Lean 4 Rational Cauchy-Trace Rank Bounds, a 4,094-Byte Zero-PRNG Cross-Architecture Decoder, and RoPE-Commutant Attention},
   year         = {2026},
   publisher    = {Zenodo},

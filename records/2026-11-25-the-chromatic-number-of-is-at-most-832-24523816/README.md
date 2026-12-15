@@ -1,6 +1,6 @@
 # The chromatic number of ℝ⁷ is at most 832
 
-**Aditya Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-11-25 · version v1 · CC-BY-4.0
+**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-11-25 · version v1 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24523816.svg)](https://doi.org/10.5281/zenodo.24523816)
 
@@ -36,7 +36,7 @@ Byte-identical to Zenodo (MD5 checked).
 
 ```bibtex
 @misc{pullagurla_chi_r7_832,
-  author       = {Pullagurla, Aditya},
+  author       = {Pullagurla, Aditya Reddy},
   title        = {The chromatic number of ℝ⁷ is at most 832},
   year         = {2026},
   publisher    = {Zenodo},

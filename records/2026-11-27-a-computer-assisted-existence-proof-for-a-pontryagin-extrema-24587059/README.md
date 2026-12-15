@@ -1,6 +1,6 @@
 # A computer-assisted existence proof for a Pontryagin extremal of the global Rydberg-blockade CZ gate, with Ω₀T* ∈ [7.611389105, 7.611389110]
 
-**Aditya Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-11-27 · version v1 · CC-BY-4.0
+**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-11-27 · version v1 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24587059.svg)](https://doi.org/10.5281/zenodo.24587059)
 
@@ -40,7 +40,7 @@ Byte-identical to Zenodo (MD5 checked).
 
 ```bibtex
 @misc{pullagurla_rydberg_cz_pontryagin_extremal,
-  author       = {Pullagurla, Aditya},
+  author       = {Pullagurla, Aditya Reddy},
   title        = {A computer-assisted existence proof for a Pontryagin extremal of the global Rydberg-blockade CZ gate, with Ω₀T* ∈ [7.611389105, 7.611389110]},
   year         = {2026},
   publisher    = {Zenodo},

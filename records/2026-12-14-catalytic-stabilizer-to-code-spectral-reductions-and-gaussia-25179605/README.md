@@ -1,6 +1,6 @@
 # Catalytic Stabilizer-to-Code Spectral Reductions and Gaussian Cut Formulas Beyond Abelian Codes: Stabilizer States, Modular Group-Algebra Families, and Non-Abelian Subgroup-Code Families (computer-assisted)
 
-**Aditya Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-14 · version v1 · CC-BY-4.0
+**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-14 · version v1 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25179605.svg)](https://doi.org/10.5281/zenodo.25179605)
 
@@ -34,7 +34,7 @@ Byte-identical to Zenodo (MD5 checked).
 
 ```bibtex
 @misc{pullagurla_gaussian_cut_stabilizers_groups,
-  author       = {Pullagurla, Aditya},
+  author       = {Pullagurla, Aditya Reddy},
   title        = {Catalytic Stabilizer-to-Code Spectral Reductions and Gaussian Cut Formulas Beyond Abelian Codes: Stabilizer States, Modular Group-Algebra Families, and Non-Abelian Subgroup-Code Families (computer-assisted)},
   year         = {2026},
   publisher    = {Zenodo},

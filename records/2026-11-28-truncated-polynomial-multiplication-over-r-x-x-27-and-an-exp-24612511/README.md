@@ -1,6 +1,6 @@
 # Truncated polynomial multiplication over 𝔽₃: R(𝔽₃[x]/(x¹⁰)) ≤ 27 and an explicit family of rank 4n − 13
 
-**Aditya Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-11-28 · version v1.2 · CC-BY-4.0
+**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-11-28 · version v1.2 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24612511.svg)](https://doi.org/10.5281/zenodo.24612511)
 
@@ -41,7 +41,7 @@ Byte-identical to Zenodo (MD5 checked).
 
 ```bibtex
 @misc{pullagurla_f3_truncated_crt_jet,
-  author       = {Pullagurla, Aditya},
+  author       = {Pullagurla, Aditya Reddy},
   title        = {Truncated polynomial multiplication over 𝔽₃: R(𝔽₃[x]/(x¹⁰)) ≤ 27 and an explicit family of rank 4n − 13},
   year         = {2026},
   publisher    = {Zenodo},

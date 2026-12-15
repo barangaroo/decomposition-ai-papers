@@ -1,6 +1,6 @@
 # Single-orbit spherical 7-designs on S⁶ (1,092 points) and S⁸ (2,448 points) and multi-orbit 9-designs from real Weil representations of PSL₂(𝔽ₚ) (computer-assisted)
 
-**Aditya Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-06 · version v1 · CC-BY-4.0
+**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-06 · version v1 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24889422.svg)](https://doi.org/10.5281/zenodo.24889422)
 
@@ -38,7 +38,7 @@ Byte-identical to Zenodo (MD5 checked).
 
 ```bibtex
 @misc{pullagurla_weil_single_orbit_7designs_s6_s8,
-  author       = {Pullagurla, Aditya},
+  author       = {Pullagurla, Aditya Reddy},
   title        = {Single-orbit spherical 7-designs on S⁶ (1,092 points) and S⁸ (2,448 points) and multi-orbit 9-designs from real Weil representations of PSL₂(𝔽ₚ) (computer-assisted)},
   year         = {2026},
   publisher    = {Zenodo},

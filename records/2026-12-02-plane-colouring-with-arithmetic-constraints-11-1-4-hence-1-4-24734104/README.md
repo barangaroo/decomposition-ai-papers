@@ -1,6 +1,6 @@
 # Plane colouring with arithmetic constraints: χ(ℚ × ℚ(√11), 1) = 4, hence χ(ℚ × ℝ, 1) ≥ 4, and exact off-diagonal six-colourings for d ∈ [0.3023, 0.3028] ∪ [0.3132, 0.6671]
 
-**Aditya Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-02 · version v1 · CC-BY-4.0
+**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-02 · version v1 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24734104.svg)](https://doi.org/10.5281/zenodo.24734104)
 
@@ -35,7 +35,7 @@ Byte-identical to Zenodo (MD5 checked).
 
 ```bibtex
 @misc{pullagurla_plane_colouring_arithmetic,
-  author       = {Pullagurla, Aditya},
+  author       = {Pullagurla, Aditya Reddy},
   title        = {Plane colouring with arithmetic constraints: χ(ℚ × ℚ(√11), 1) = 4, hence χ(ℚ × ℝ, 1) ≥ 4, and exact off-diagonal six-colourings for d ∈ [0.3023, 0.3028] ∪ [0.3132, 0.6671]},
   year         = {2026},
   publisher    = {Zenodo},

@@ -1,6 +1,6 @@
 # A tetrahedrally symmetric 28-point set in ℝ³ with a triangle-free 4-chromatic diameter graph, and covers of the hyperplane projections of the real projector set in ℝ⁹ by nine sets of smaller diameter
 
-**Aditya Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-05 · version v1 · CC-BY-4.0
+**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-05 · version v1 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24864361.svg)](https://doi.org/10.5281/zenodo.24864361)
 
@@ -34,7 +34,7 @@ Byte-identical to Zenodo (MD5 checked).
 
 ```bibtex
 @misc{pullagurla_borsuk_diameter_graphs_projections,
-  author       = {Pullagurla, Aditya},
+  author       = {Pullagurla, Aditya Reddy},
   title        = {A tetrahedrally symmetric 28-point set in ℝ³ with a triangle-free 4-chromatic diameter graph, and covers of the hyperplane projections of the real projector set in ℝ⁹ by nine sets of smaller diameter},
   year         = {2026},
   publisher    = {Zenodo},

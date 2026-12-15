@@ -1,6 +1,6 @@
 # Lower bounds for the tensor rank of multiplication in GF(2⁸), GF(3⁶) and GF(4⁶)
 
-**Aditya Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-11-25 · version v1 · CC-BY-4.0
+**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-11-25 · version v1 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24528655.svg)](https://doi.org/10.5281/zenodo.24528655)
 
@@ -38,7 +38,7 @@ Byte-identical to Zenodo (MD5 checked).
 
 ```bibtex
 @misc{pullagurla_finite_field_rank_lower_bounds,
-  author       = {Pullagurla, Aditya},
+  author       = {Pullagurla, Aditya Reddy},
   title        = {Lower bounds for the tensor rank of multiplication in GF(2⁸), GF(3⁶) and GF(4⁶)},
   year         = {2026},
   publisher    = {Zenodo},

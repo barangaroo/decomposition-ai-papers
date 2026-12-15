@@ -1,6 +1,6 @@
 # Largest subsets of Taylor's 344 equiangular lines lying in subspaces of dimension 39 to 42 (computer-assisted)
 
-**Aditya Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-05 · version v1 · CC-BY-4.0
+**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-05 · version v1 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24864376.svg)](https://doi.org/10.5281/zenodo.24864376)
 
@@ -34,7 +34,7 @@ Byte-identical to Zenodo (MD5 checked).
 
 ```bibtex
 @misc{pullagurla_taylor_344_lines_sections,
-  author       = {Pullagurla, Aditya},
+  author       = {Pullagurla, Aditya Reddy},
   title        = {Largest subsets of Taylor's 344 equiangular lines lying in subspaces of dimension 39 to 42 (computer-assisted)},
   year         = {2026},
   publisher    = {Zenodo},

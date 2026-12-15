@@ -1,6 +1,6 @@
 # Universal Tensor Squares over ℝ and ℚ for Non-Abelian Finite Simple Groups (Unconditional Outside Aₙ), and Sharp Rational Realizability (ℚ(χ) = ℚ, m_ℚ(χ) = 1) Outside Exceptional PSUₘ(q) (computer-assisted)
 
-**Aditya Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-14 · version v1 · CC-BY-4.0
+**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-14 · version v1 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25162603.svg)](https://doi.org/10.5281/zenodo.25162603)
 
@@ -34,7 +34,7 @@ Byte-identical to Zenodo (MD5 checked).
 
 ```bibtex
 @misc{pullagurla_real_rational_universal_tensor_squares,
-  author       = {Pullagurla, Aditya},
+  author       = {Pullagurla, Aditya Reddy},
   title        = {Universal Tensor Squares over ℝ and ℚ for Non-Abelian Finite Simple Groups (Unconditional Outside Aₙ), and Sharp Rational Realizability (ℚ(χ) = ℚ, m_ℚ(χ) = 1) Outside Exceptional PSUₘ(q) (computer-assisted)},
   year         = {2026},
   publisher    = {Zenodo},

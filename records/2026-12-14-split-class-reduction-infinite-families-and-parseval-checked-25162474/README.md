@@ -1,6 +1,6 @@
 # Split-Class Reduction, Infinite Families, and Parseval-Checked Verification (3 ≤ m ≤ 13) for Conjecture 9.1 of Slonim (2026) on Alternating Groups Aₙ (computer-assisted)
 
-**Aditya Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-14 · version v1 · CC-BY-4.0
+**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-14 · version v1 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25162474.svg)](https://doi.org/10.5281/zenodo.25162474)
 
@@ -34,7 +34,7 @@ Byte-identical to Zenodo (MD5 checked).
 
 ```bibtex
 @misc{pullagurla_slonim_conj91_split_reduction,
-  author       = {Pullagurla, Aditya},
+  author       = {Pullagurla, Aditya Reddy},
   title        = {Split-Class Reduction, Infinite Families, and Parseval-Checked Verification (3 ≤ m ≤ 13) for Conjecture 9.1 of Slonim (2026) on Alternating Groups Aₙ (computer-assisted)},
   year         = {2026},
   publisher    = {Zenodo},

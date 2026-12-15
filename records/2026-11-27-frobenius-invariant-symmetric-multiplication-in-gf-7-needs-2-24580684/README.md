@@ -1,6 +1,6 @@
 # Frobenius-invariant symmetric multiplication in GF(7¹⁰) needs 25 products
 
-**Aditya Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-11-27 · version v1 · CC-BY-4.0
+**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-11-27 · version v1 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24580684.svg)](https://doi.org/10.5281/zenodo.24580684)
 
@@ -34,7 +34,7 @@ Byte-identical to Zenodo (MD5 checked).
 
 ```bibtex
 @misc{pullagurla_frobenius_rank_f7_10,
-  author       = {Pullagurla, Aditya},
+  author       = {Pullagurla, Aditya Reddy},
   title        = {Frobenius-invariant symmetric multiplication in GF(7¹⁰) needs 25 products},
   year         = {2026},
   publisher    = {Zenodo},

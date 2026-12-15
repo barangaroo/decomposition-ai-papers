@@ -1,6 +1,6 @@
 # One genus-14 Hurwitz surface is a strict local maximum of the first Laplace eigenvalue on Teichmüller space 𝒯₁₄, and another is a saddle point (computer-assisted)
 
-**Aditya Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-04 · version v1 · CC-BY-4.0
+**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-04 · version v1 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24834842.svg)](https://doi.org/10.5281/zenodo.24834842)
 
@@ -34,7 +34,7 @@ Byte-identical to Zenodo (MD5 checked).
 
 ```bibtex
 @misc{pullagurla_genus14_hurwitz_lambda1_dichotomy,
-  author       = {Pullagurla, Aditya},
+  author       = {Pullagurla, Aditya Reddy},
   title        = {One genus-14 Hurwitz surface is a strict local maximum of the first Laplace eigenvalue on Teichmüller space 𝒯₁₄, and another is a saddle point (computer-assisted)},
   year         = {2026},
   publisher    = {Zenodo},

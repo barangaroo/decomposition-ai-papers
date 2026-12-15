@@ -1,6 +1,6 @@
 # An upper bound K_G(4) ≤ 1.538396970814 for the order-four real Grothendieck constant via H₄-symmetric polytopes (computer-assisted)
 
-**Aditya Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-06 · version v1 · CC-BY-4.0
+**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-06 · version v1 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24889147.svg)](https://doi.org/10.5281/zenodo.24889147)
 
@@ -34,7 +34,7 @@ Byte-identical to Zenodo (MD5 checked).
 
 ```bibtex
 @misc{pullagurla_grothendieck_kg4_h4,
-  author       = {Pullagurla, Aditya},
+  author       = {Pullagurla, Aditya Reddy},
   title        = {An upper bound K_G(4) ≤ 1.538396970814 for the order-four real Grothendieck constant via H₄-symmetric polytopes (computer-assisted)},
   year         = {2026},
   publisher    = {Zenodo},

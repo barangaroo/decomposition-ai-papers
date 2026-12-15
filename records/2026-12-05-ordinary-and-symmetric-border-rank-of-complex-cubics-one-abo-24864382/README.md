@@ -1,6 +1,6 @@
 # Ordinary and symmetric border rank of complex cubics one above the flattening bound
 
-**Aditya Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-05 · version v1 · CC-BY-4.0
+**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-05 · version v1 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24864382.svg)](https://doi.org/10.5281/zenodo.24864382)
 
@@ -34,7 +34,7 @@ Byte-identical to Zenodo (MD5 checked).
 
 ```bibtex
 @misc{pullagurla_cubic_comon_low_rank_border_rank,
-  author       = {Pullagurla, Aditya},
+  author       = {Pullagurla, Aditya Reddy},
   title        = {Ordinary and symmetric border rank of complex cubics one above the flattening bound},
   year         = {2026},
   publisher    = {Zenodo},

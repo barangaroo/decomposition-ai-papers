@@ -1,6 +1,6 @@
 # Complete EFX₀ allocations for four additive agents: a Lean 4 formalization for at most seven goods, of the four-distinct-favourites lemma for at most nine goods, and profiles with exactly four EFX₀ allocations for 5 ≤ m ≤ 10
 
-**Aditya Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-11-28 · version v1 · CC-BY-4.0
+**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-11-28 · version v1 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24615834.svg)](https://doi.org/10.5281/zenodo.24615834)
 
@@ -32,7 +32,7 @@ Byte-identical to Zenodo (MD5 checked).
 
 ```bibtex
 @misc{pullagurla_efx0_4agents_lean,
-  author       = {Pullagurla, Aditya},
+  author       = {Pullagurla, Aditya Reddy},
   title        = {Complete EFX₀ allocations for four additive agents: a Lean 4 formalization for at most seven goods, of the four-distinct-favourites lemma for at most nine goods, and profiles with exactly four EFX₀ allocations for 5 ≤ m ≤ 10},
   year         = {2026},
   publisher    = {Zenodo},

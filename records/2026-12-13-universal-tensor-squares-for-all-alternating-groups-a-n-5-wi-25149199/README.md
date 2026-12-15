@@ -1,6 +1,6 @@
 # Universal Tensor Squares for All Alternating Groups Aₙ (n ≥ 5), with a Re-Verification of the Sporadic Simple Groups (computer-assisted)
 
-**Aditya Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-13 · version v1 · CC-BY-4.0
+**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-13 · version v1 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25149199.svg)](https://doi.org/10.5281/zenodo.25149199)
 
@@ -34,7 +34,7 @@ Byte-identical to Zenodo (MD5 checked).
 
 ```bibtex
 @misc{pullagurla_alternating_universal_tensor_squares,
-  author       = {Pullagurla, Aditya},
+  author       = {Pullagurla, Aditya Reddy},
   title        = {Universal Tensor Squares for All Alternating Groups Aₙ (n ≥ 5), with a Re-Verification of the Sporadic Simple Groups (computer-assisted)},
   year         = {2026},
   publisher    = {Zenodo},

@@ -1,6 +1,6 @@
 # A reproduction and audit of Vorobyev's upper bounds 4.268 and 4.266785 for the random 3-SAT threshold
 
-**Aditya Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-11-28 · version v1 · CC-BY-4.0
+**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-11-28 · version v1 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24628664.svg)](https://doi.org/10.5281/zenodo.24628664)
 
@@ -37,7 +37,7 @@ Byte-identical to Zenodo (MD5 checked).
 
 ```bibtex
 @misc{pullagurla_x107_3sat_audit,
-  author       = {Pullagurla, Aditya},
+  author       = {Pullagurla, Aditya Reddy},
   title        = {A reproduction and audit of Vorobyev's upper bounds 4.268 and 4.266785 for the random 3-SAT threshold},
   year         = {2026},
   publisher    = {Zenodo},

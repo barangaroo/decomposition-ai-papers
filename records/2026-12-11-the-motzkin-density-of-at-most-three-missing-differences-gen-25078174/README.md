@@ -1,6 +1,6 @@
 # The Motzkin density of at most three missing differences generating an infinite subgroup of a compact abelian group equals the character bound κ (discrete core formalized in Lean 4)
 
-**Aditya Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-11 · version v1 · CC-BY-4.0
+**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-11 · version v1 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25078174.svg)](https://doi.org/10.5281/zenodo.25078174)
 
@@ -34,7 +34,7 @@ Byte-identical to Zenodo (MD5 checked).
 
 ```bibtex
 @misc{pullagurla_motzkin_three_differences_compact_abelian,
-  author       = {Pullagurla, Aditya},
+  author       = {Pullagurla, Aditya Reddy},
   title        = {The Motzkin density of at most three missing differences generating an infinite subgroup of a compact abelian group equals the character bound κ (discrete core formalized in Lean 4)},
   year         = {2026},
   publisher    = {Zenodo},

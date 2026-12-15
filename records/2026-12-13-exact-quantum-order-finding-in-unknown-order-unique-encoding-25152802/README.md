@@ -1,6 +1,6 @@
 # Exact Quantum Order Finding in Unknown-Order Unique-Encoding Finite Black-Box Groups over a Fixed Finite Gate Set with O(n²) Queries
 
-**Aditya Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-13 · version v1 · CC-BY-4.0
+**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-13 · version v1 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25152802.svg)](https://doi.org/10.5281/zenodo.25152802)
 
@@ -34,7 +34,7 @@ Byte-identical to Zenodo (MD5 checked).
 
 ```bibtex
 @misc{pullagurla_exact_quantum_order_finding,
-  author       = {Pullagurla, Aditya},
+  author       = {Pullagurla, Aditya Reddy},
   title        = {Exact Quantum Order Finding in Unknown-Order Unique-Encoding Finite Black-Box Groups over a Fixed Finite Gate Set with O(n²) Queries},
   year         = {2026},
   publisher    = {Zenodo},

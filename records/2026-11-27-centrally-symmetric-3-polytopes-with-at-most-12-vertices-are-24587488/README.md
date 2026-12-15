@@ -1,6 +1,6 @@
 # Centrally symmetric 3-polytopes with at most 12 vertices are illuminated by three pairs of opposite directions
 
-**Aditya Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-11-27 · version v1 · CC-BY-4.0
+**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-11-27 · version v1 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24587488.svg)](https://doi.org/10.5281/zenodo.24587488)
 
@@ -34,7 +34,7 @@ Byte-identical to Zenodo (MD5 checked).
 
 ```bibtex
 @misc{pullagurla_hadwiger_symmetric_3d_v12,
-  author       = {Pullagurla, Aditya},
+  author       = {Pullagurla, Aditya Reddy},
   title        = {Centrally symmetric 3-polytopes with at most 12 vertices are illuminated by three pairs of opposite directions},
   year         = {2026},
   publisher    = {Zenodo},

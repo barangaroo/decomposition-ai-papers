@@ -1,6 +1,6 @@
 # Kernel-checked Lean 4 proofs of χ(ℝ⁵) ≤ 124 and χ(ℝ⁶) ≤ 320 without native_decide (Lean 4 verified)
 
-**Aditya Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-05 · version v1 · CC-BY-4.0
+**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-05 · version v1 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24864393.svg)](https://doi.org/10.5281/zenodo.24864393)
 
@@ -34,7 +34,7 @@ Byte-identical to Zenodo (MD5 checked).
 
 ```bibtex
 @misc{pullagurla_chi_r5_r6_kernel_lean,
-  author       = {Pullagurla, Aditya},
+  author       = {Pullagurla, Aditya Reddy},
   title        = {Kernel-checked Lean 4 proofs of χ(ℝ⁵) ≤ 124 and χ(ℝ⁶) ≤ 320 without native_decide (Lean 4 verified)},
   year         = {2026},
   publisher    = {Zenodo},

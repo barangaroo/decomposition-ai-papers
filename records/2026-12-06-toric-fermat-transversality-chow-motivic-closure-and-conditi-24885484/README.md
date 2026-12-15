@@ -1,6 +1,6 @@
 # Toric–Fermat transversality, Chow-motivic closure, and conditional Hodge, Tate and standard conjectures for smooth toric–Delsarte hypersurfaces
 
-**Aditya Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-06 · version v1 · CC-BY-4.0
+**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-06 · version v1 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24885484.svg)](https://doi.org/10.5281/zenodo.24885484)
 
@@ -34,7 +34,7 @@ Byte-identical to Zenodo (MD5 checked).
 
 ```bibtex
 @misc{pullagurla_toric_delsarte_hodge_tate,
-  author       = {Pullagurla, Aditya},
+  author       = {Pullagurla, Aditya Reddy},
   title        = {Toric–Fermat transversality, Chow-motivic closure, and conditional Hodge, Tate and standard conjectures for smooth toric–Delsarte hypersurfaces},
   year         = {2026},
   publisher    = {Zenodo},
