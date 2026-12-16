@@ -1,4 +1,4 @@
-# All 146 papers by field
+# All 150 papers by field
 
 Grouped by field, then by topic, newest first. Every row links to the files here, the DOI and the web page.
 
@@ -11,6 +11,7 @@ Grouped by field, then by topic, newest first. Every row links to the files here
 - [Formal Verification](#formal-verification) (9)
 - [Number Theory](#number-theory) (5)
 - [Optimization and Machine Learning](#optimization-and-machine-learning) (5)
+- [Probability and Stochastic Geometry](#probability-and-stochastic-geometry) (4)
 
 ## Geometry, Lattices and Coverings
 
@@ -330,3 +331,14 @@ Grouped by field, then by topic, newest first. Every row links to the files here
 |---|---|---|---|
 | 2026-12-07 | [Algebraic, Spectral, Topological, and Continuum Constructions for Generative Neural Compression: 55 Core-Lean 4 Declarations, Task-Period-p RoPE Harmonic Resonance, 2-Unitary Cayley-Dirac Sheaves, and Sub-5-Kilobit Zero-PRNG Decoders](records/2026-12-07-algebraic-spectral-topological-and-continuum-constructions-f-24916027) | [10.5281/zenodo.24916027](https://doi.org/10.5281/zenodo.24916027) | [page](https://decomposition.ai/papers/genomic-neural-compression-phase2/) |
 | 2026-12-07 | [Algebraic-Spectral Generative Neural Compression: Core-Lean 4 Rational Cauchy-Trace Rank Bounds, a 4,094-Byte Zero-PRNG Cross-Architecture Decoder, and RoPE-Commutant Attention](records/2026-12-07-algebraic-spectral-generative-neural-compression-core-lean-4-24910469) | [10.5281/zenodo.24910469](https://doi.org/10.5281/zenodo.24910469) | [page](https://decomposition.ai/papers/genomic-neural-compression/) |
+
+## Probability and Stochastic Geometry
+
+### Random Topology (4)
+
+| Published | Title | DOI | Web |
+|---|---|---|---|
+| 2026-12-16 | [Why the shortest persistent holes in a random point cloud can come in groups](records/2026-12-16-why-the-shortest-persistent-holes-in-a-random-point-cloud-ca-25263013) | [10.5281/zenodo.25263013](https://doi.org/10.5281/zenodo.25263013) | [page](https://decomposition.ai/papers/shortest-intervals/) |
+| 2026-12-16 | [How large can persistent holes be when correlations match a Poisson process through fixed order?](records/2026-12-16-how-large-can-persistent-holes-be-when-correlations-match-a-25263003) | [10.5281/zenodo.25263003](https://doi.org/10.5281/zenodo.25263003) | [page](https://decomposition.ai/papers/poisson-correlations/) |
+| 2026-12-16 | [How often do holes in random point clouds persist across scales?](records/2026-12-16-how-often-do-holes-in-random-point-clouds-persist-across-sca-25262995) | [10.5281/zenodo.25262995](https://doi.org/10.5281/zenodo.25262995) | [page](https://decomposition.ai/papers/persistence-tails/) |
+| 2026-12-16 | [A phase transition in the dimension of holes formed by growing Poisson balls](records/2026-12-16-a-phase-transition-in-the-dimension-of-holes-formed-by-growi-25262976) | [10.5281/zenodo.25262976](https://doi.org/10.5281/zenodo.25262976) | [page](https://decomposition.ai/papers/growth-transition/) |

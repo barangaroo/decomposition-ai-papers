@@ -1,8 +1,8 @@
 # Mathematics papers by Aditya Reddy Pullagurla: proofs, certificates and verifiers
 
-[![ORCID](https://img.shields.io/badge/ORCID-0009--0005--2870--4637-a6ce39)](https://orcid.org/0009-0005-2870-4637) ![Papers](https://img.shields.io/badge/papers-146-blue) [![Website](https://img.shields.io/badge/web-decomposition.ai%2Fpapers-black)](https://decomposition.ai/papers/)
+[![ORCID](https://img.shields.io/badge/ORCID-0009--0005--2870--4637-a6ce39)](https://orcid.org/0009-0005-2870-4637) ![Papers](https://img.shields.io/badge/papers-150-blue) [![Website](https://img.shields.io/badge/web-decomposition.ai%2Fpapers-black)](https://decomposition.ai/papers/)
 
-146 research papers by Aditya Reddy Pullagurla, each with its full verification package: exact certificates, independent verifier programs (Python, C++) and Lean 4 proofs. Every paper has a permanent DOI on Zenodo and a page at [decomposition.ai/papers](https://decomposition.ai/papers/).
+150 research papers by Aditya Reddy Pullagurla, each with its full verification package: exact certificates, independent verifier programs (Python, C++) and Lean 4 proofs. Every paper has a permanent DOI on Zenodo and a page at [decomposition.ai/papers](https://decomposition.ai/papers/).
 
 Topics include: computer-assisted proof, lean 4, tensor rank, bilinear complexity, formal verification, interval arithmetic, finite fields, hadwiger covering problem, exact arithmetic, illumination, exact certificates, voronoi cell, e8 lattice, mathlib, convex bodies, chromatic number, lattice coloring, lattice covering, packing-covering constant, independent verification, illumination problem, discrete geometry, homothetic covering, bodies of constant width, convex geometry, hyperbolic surfaces, teichmüller space, spectral geometry, euclidean space, hadwiger–nelson problem, covering density, linear codes, chromatic number of euclidean space, sat, polynomial multiplication, exact rational arithmetic, shadow boundary, laplace eigenvalue, computer-assisted verification, lattices.
 
@@ -19,14 +19,19 @@ Topics include: computer-assisted proof, lean 4, tensor rank, bilinear complexit
 | [Formal Verification](INDEX.md#formal-verification) | 9 | Formal Audits & Bridges |
 | [Number Theory](INDEX.md#number-theory) | 5 | Diophantine Equations, Diophantine Geometry |
 | [Optimization and Machine Learning](INDEX.md#optimization-and-machine-learning) | 5 | Optimization & Dynamics, Machine Learning & Formal |
+| [Probability and Stochastic Geometry](INDEX.md#probability-and-stochastic-geometry) | 4 | Random Topology |
 
 ## Find a paper
 
-- **[INDEX.md](INDEX.md)**: all 146 papers grouped by field and topic, with DOIs.
+- **[INDEX.md](INDEX.md)**: all 150 papers grouped by field and topic, with DOIs.
 - **records/**: one folder per paper. Each has the files exactly as on Zenodo (MD5 checked), a README with the abstract, BibTeX and links, and any zip archive unpacked under `contents/` so code and proofs can be read here. Unpacked files over 5 MB stay in the zip and are listed in `OMITTED_LARGE_FILES.txt`.
 
 ## Latest papers
 
+- [Why the shortest persistent holes in a random point cloud can come in groups](records/2026-12-16-why-the-shortest-persistent-holes-in-a-random-point-cloud-ca-25263013) (2026-12-16, [doi:10.5281/zenodo.25263013](https://doi.org/10.5281/zenodo.25263013))
+- [How large can persistent holes be when correlations match a Poisson process through fixed order?](records/2026-12-16-how-large-can-persistent-holes-be-when-correlations-match-a-25263003) (2026-12-16, [doi:10.5281/zenodo.25263003](https://doi.org/10.5281/zenodo.25263003))
+- [How often do holes in random point clouds persist across scales?](records/2026-12-16-how-often-do-holes-in-random-point-clouds-persist-across-sca-25262995) (2026-12-16, [doi:10.5281/zenodo.25262995](https://doi.org/10.5281/zenodo.25262995))
+- [A phase transition in the dimension of holes formed by growing Poisson balls](records/2026-12-16-a-phase-transition-in-the-dimension-of-holes-formed-by-growi-25262976) (2026-12-16, [doi:10.5281/zenodo.25262976](https://doi.org/10.5281/zenodo.25262976))
 - [Fermat's equation has no nonzero solutions in ℚ(i) for n ≥ 3, conditional on two unrefereed OpenAI preprints and their consequences (computer-assisted)](records/2026-12-16-fermat-s-equation-has-no-nonzero-solutions-in-i-for-n-3-cond-25253511) (2026-12-16, [doi:10.5281/zenodo.25253511](https://doi.org/10.5281/zenodo.25253511))
 - [No coprime positive solutions to x²+y⁵=zᵏ (k ≥ 7) or x²+y³=z¹¹, assuming two unrefereed OpenAI preprints of 14 December 2026](records/2026-12-16-no-coprime-positive-solutions-to-x-y-z-k-7-or-x-y-z-assuming-25249813) (2026-12-16, [doi:10.5281/zenodo.25249813](https://doi.org/10.5281/zenodo.25249813))
 - [No coprime positive solutions to x² + yʲ = zᵏ (any arrangement) for j, k ≥ 6 or even j ≥ 6, k ≥ 5, or to x² ± y³ = zᵏ with y³ ≤ zᵏ for k ≥ 13, assuming two OpenAI preprints (computer-assisted)](records/2026-12-16-no-coprime-positive-solutions-to-x-y-z-any-arrangement-for-j-25246359) (2026-12-16, [doi:10.5281/zenodo.25246359](https://doi.org/10.5281/zenodo.25246359))
@@ -48,12 +53,8 @@ Topics include: computer-assisted proof, lean 4, tensor rank, bilinear complexit
 - [Universal Tensor Squares for Projective Weyl Groups and Wreath Quotients: Exact Classifications for PB₂ₘ, PB₂ₘ⁺, PD₄ₖ, and Infinite Families of Cᵣ ≀ Sᵣₘ → (Cᵣ ≀ Sᵣₘ)/Z (computer-assisted)](records/2026-12-14-universal-tensor-squares-for-projective-weyl-groups-and-wrea-25162507) (2026-12-14, [doi:10.5281/zenodo.25162507](https://doi.org/10.5281/zenodo.25162507))
 - [Split-Class Reduction, Infinite Families, and Parseval-Checked Verification (3 ≤ m ≤ 13) for Conjecture 9.1 of Slonim (2026) on Alternating Groups Aₙ (computer-assisted)](records/2026-12-14-split-class-reduction-infinite-families-and-parseval-checked-25162474) (2026-12-14, [doi:10.5281/zenodo.25162474](https://doi.org/10.5281/zenodo.25162474))
 - [A 25-variable counterexample to Comon's conjecture](records/2026-12-13-a-25-variable-counterexample-to-comon-s-conjecture-25157615) (2026-12-13, [doi:10.5281/zenodo.25157615](https://doi.org/10.5281/zenodo.25157615))
-- [Exact Quantum Order Finding in Unknown-Order Unique-Encoding Finite Black-Box Groups over a Fixed Finite Gate Set with O(n²) Queries](records/2026-12-13-exact-quantum-order-finding-in-unknown-order-unique-encoding-25152802) (2026-12-13, [doi:10.5281/zenodo.25152802](https://doi.org/10.5281/zenodo.25152802))
-- [Strong Graded-Locality and Graded-Local Conformal Nets for Simple CFT-Type C₂-Cofinite Unitary Vertex Operator Superalgebras](records/2026-12-13-strong-graded-locality-and-graded-local-conformal-nets-for-s-25152800) (2026-12-13, [doi:10.5281/zenodo.25152800](https://doi.org/10.5281/zenodo.25152800))
-- [Weak Mixing and Ergodicity of Geodesic Flows on Closed Flat Cone Surfaces and Multiply-Connected Polygonal Billiards in ℝ²](records/2026-12-13-weak-mixing-and-ergodicity-of-geodesic-flows-on-closed-flat-25152798) (2026-12-13, [doi:10.5281/zenodo.25152798](https://doi.org/10.5281/zenodo.25152798))
-- [Universal Tensor Squares for All Alternating Groups Aₙ (n ≥ 5), with a Re-Verification of the Sporadic Simple Groups (computer-assisted)](records/2026-12-13-universal-tensor-squares-for-all-alternating-groups-a-n-5-wi-25149199) (2026-12-13, [doi:10.5281/zenodo.25149199](https://doi.org/10.5281/zenodo.25149199))
 
-[All 146 papers →](INDEX.md)
+[All 150 papers →](INDEX.md)
 
 ## Citing
 
