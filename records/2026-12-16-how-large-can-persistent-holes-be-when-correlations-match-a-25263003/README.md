@@ -28,8 +28,8 @@ Byte-identical to Zenodo (MD5 checked).
 
 | File | Bytes | MD5 |
 |---|---|---|
-| [poisson-correlations.zip](poisson-correlations.zip) | 272,001 | `d06b9dc553f40f6cc082da819c9dead3` |
 | [poisson-correlations.pdf](poisson-correlations.pdf) | 198,389 | `084a242ded8c76e1ba48bda913d1a49f` |
+| [poisson-correlations.zip](poisson-correlations.zip) | 272,001 | `d06b9dc553f40f6cc082da819c9dead3` |
 
 ## How to cite
 

@@ -1,9 +1,9 @@
-# All 150 papers by field
+# All 152 papers by field
 
 Grouped by field, then by topic, newest first. Every row links to the files here, the DOI and the web page.
 
 - [Geometry, Lattices and Coverings](#geometry-lattices-and-coverings) (45)
-- [Tensor Rank and Algebraic Complexity](#tensor-rank-and-algebraic-complexity) (29)
+- [Tensor Rank and Algebraic Complexity](#tensor-rank-and-algebraic-complexity) (30)
 - [Combinatorics](#combinatorics) (17)
 - [Quantum Information and Physics](#quantum-information-and-physics) (13)
 - [Algebra and Representation Theory](#algebra-and-representation-theory) (12)
@@ -12,6 +12,7 @@ Grouped by field, then by topic, newest first. Every row links to the files here
 - [Number Theory](#number-theory) (5)
 - [Optimization and Machine Learning](#optimization-and-machine-learning) (5)
 - [Probability and Stochastic Geometry](#probability-and-stochastic-geometry) (4)
+- [Algorithms and Data Structures](#algorithms-and-data-structures) (1)
 
 ## Geometry, Lattices and Coverings
 
@@ -92,10 +93,11 @@ Grouped by field, then by topic, newest first. Every row links to the files here
 
 ## Tensor Rank and Algebraic Complexity
 
-### Tensor Rank (22)
+### Tensor Rank (23)
 
 | Published | Title | DOI | Web |
 |---|---|---|---|
+| 2026-12-16 | [A symmetric trilinear form with border rank 91 and symmetric border rank 92](records/2026-12-16-a-symmetric-trilinear-form-with-border-rank-91-and-symmetric-25287230) | [10.5281/zenodo.25287230](https://doi.org/10.5281/zenodo.25287230) | [page](https://decomposition.ai/papers/symmetric-border-rank-91-92/) |
 | 2026-12-14 | [All-Field Strassen Rank Additivity through Excess 4 and Rank 8, Exact Binary Rank of 𝔽₂[x]/(x⁴) × 𝔽₂[x]/(x⁴), and Sharp Binary Waring Thresholds](records/2026-12-14-all-field-strassen-rank-additivity-through-excess-4-and-rank-25188925) | [10.5281/zenodo.25188925](https://doi.org/10.5281/zenodo.25188925) | [page](https://decomposition.ai/papers/all-field-strassen-additivity/) |
 | 2026-12-14 | [Simultaneous Composite Two-Error Tensor Cuts via Cyclotomic Companion Factorization and Exact Beyond-Flattening Tensor and Slice Rank Bounds (computer-assisted, Lean 4 core verified)](records/2026-12-14-simultaneous-composite-two-error-tensor-cuts-via-cyclotomic-25188615) | [10.5281/zenodo.25188615](https://doi.org/10.5281/zenodo.25188615) | [page](https://decomposition.ai/papers/simultaneous-two-error-cuts-composite/) |
 | 2026-12-14 | [Two-Error Ordinary Tensor Rank of Dₕ(n) and ⟨2, 2, 2⟩, Composite-Denominator Simultaneous Cuts, Dedekind 𝒪ₖ Steinitz Obstructions, and Ring-MPC / Modulo-ADC Thresholds (computer-assisted)](records/2026-12-14-two-error-ordinary-tensor-rank-of-d-n-and-2-2-2-composite-de-25181257) | [10.5281/zenodo.25181257](https://doi.org/10.5281/zenodo.25181257) | [page](https://decomposition.ai/papers/two-error-ordinary-tensor-rank/) |
@@ -342,3 +344,11 @@ Grouped by field, then by topic, newest first. Every row links to the files here
 | 2026-12-16 | [How large can persistent holes be when correlations match a Poisson process through fixed order?](records/2026-12-16-how-large-can-persistent-holes-be-when-correlations-match-a-25263003) | [10.5281/zenodo.25263003](https://doi.org/10.5281/zenodo.25263003) | [page](https://decomposition.ai/papers/poisson-correlations/) |
 | 2026-12-16 | [How often do holes in random point clouds persist across scales?](records/2026-12-16-how-often-do-holes-in-random-point-clouds-persist-across-sca-25262995) | [10.5281/zenodo.25262995](https://doi.org/10.5281/zenodo.25262995) | [page](https://decomposition.ai/papers/persistence-tails/) |
 | 2026-12-16 | [A phase transition in the dimension of holes formed by growing Poisson balls](records/2026-12-16-a-phase-transition-in-the-dimension-of-holes-formed-by-growi-25262976) | [10.5281/zenodo.25262976](https://doi.org/10.5281/zenodo.25262976) | [page](https://decomposition.ai/papers/growth-transition/) |
+
+## Algorithms and Data Structures
+
+### Data Structure Lower Bounds (1)
+
+| Published | Title | DOI | Web |
+|---|---|---|---|
+| 2026-12-16 | [Deterministic dictionaries in polynomial space have constant amortized time only for short or very long keys (cell-probe lower bounds verified in Lean)](records/2026-12-16-deterministic-dictionaries-in-polynomial-space-have-constant-25279391) | [10.5281/zenodo.25279391](https://doi.org/10.5281/zenodo.25279391) | [page](https://decomposition.ai/papers/deterministic-dictionaries-polynomial-space/) |

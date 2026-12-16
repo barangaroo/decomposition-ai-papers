@@ -1,0 +1,28 @@
+% Figure 2: which statement feeds which, and how each is checked. Drawn with TikZ.
+\begin{tikzpicture}[font=\footnotesize,
+  box/.style={draw,rounded corners=2pt,align=center,inner sep=3pt,minimum width=3.1cm},
+  lean/.style={box,line width=1.1pt},
+  prose/.style={box,dashed},
+  cited/.style={box,dotted},
+  ->,>=stealth]
+  \node[cited] (up) at (0,0) {Pinning lemma, stage, chase,\\ room claims, cleaning\\ {[YZ26]}, re-proved in Lean};
+  \node[lean]  (L5) at (5.2,0.9) {Lemma 5\\ Delta-Replay};
+  \node[lean]  (T6) at (5.2,-0.9) {Theorem 6\\ induction, factor $C^L$};
+  \node[lean]  (T1) at (9.6,0) {Theorem 1\\ trade-off, any $C$, any $\delta$};
+  \node[lean]  (C2) at (13.6,1.6) {Corollary 2\\ $S\le N^{1+\varepsilon}$};
+  \node[lean]  (T3) at (13.6,0) {Theorem 3(a),(b)\\ $S\le N^{c}$};
+  \node[lean]  (T4) at (13.6,-1.6) {Theorem 4(a)\\ filters};
+  \node[prose] (UB) at (9.6,-2.6) {Theorem 3(c), Theorem 4(b)\\ constructions (paper + simulation)};
+  \node[prose] (P8) at (18.0,0) {Proposition 8\\ RAM transfer};
+  \draw (up) -- (T6); \draw (L5) -- (T6); \draw (T6) -- (T1);
+  \draw (T1) -- (C2); \draw (T1) -- (T3); \draw (T1) -- (T4);
+  \draw (UB) -- (T3); \draw (UB) -- (T4);
+  \draw (T3) -- (P8); \draw (C2.east) -- (P8); \draw (T4.east) -- (P8);
+  \node[prose] (L7) at (9.6,2.4) {Lemma 7\\ floor of one half};
+  \draw (L7) -- (C2); \draw (L7) -- (T3);
+  \begin{scope}[shift={(0,-3.9)}]
+    \node[lean,minimum width=1.2cm] at (0.6,0) {~};  \node[anchor=west] at (1.4,0) {Lean 4 (kernel-checked)};
+    \node[prose,minimum width=1.2cm] at (6.0,0) {~}; \node[anchor=west] at (6.8,0) {proved on paper only};
+    \node[cited,minimum width=1.2cm] at (11.0,0) {~}; \node[anchor=west] at (11.8,0) {from {[YZ26]}};
+  \end{scope}
+\end{tikzpicture}

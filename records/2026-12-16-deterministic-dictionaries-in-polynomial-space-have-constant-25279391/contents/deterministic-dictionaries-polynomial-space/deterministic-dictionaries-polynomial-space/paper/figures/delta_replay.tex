@@ -1,0 +1,38 @@
+% Figure 1 (schematic): the Delta-Replay advice. Drawn with TikZ; no data.
+\begin{tikzpicture}[x=0.62cm,y=0.62cm,font=\footnotesize]
+  \def\n{18}
+  % row labels
+  \node[anchor=east] at (-0.3,3.5) {$M_{\mathrm{base}}$ (fixed)};
+  \node[anchor=east] at (-0.3,2.0) {$M^{(0)}$ (current)};
+  \node[anchor=east] at (-0.3,0.5) {public sample $Z_\alpha$};
+  % cells
+  \foreach \i in {0,...,17} {
+    \draw (\i,3) rectangle ++(1,1);
+    \draw (\i,1.5) rectangle ++(1,1);
+  }
+  % W_0 = cells where M^(0) differs from M_base: hatched
+  \foreach \i in {2,5,6,11,15} {
+    \fill[pattern=north east lines] (\i,1.5) rectangle ++(1,1);
+    \draw (\i,1.5) rectangle ++(1,1);
+  }
+  % Z_alpha: dots under the sampled cells
+  \foreach \i in {1,5,8,12,15,17} {
+    \fill (\i+0.5,0.5) circle (0.16);
+    \draw[densely dotted] (\i+0.5,0.75) -- (\i+0.5,1.5);
+  }
+  % Z_alpha intersect W_0: revealed in the advice (thick frame)
+  \foreach \i in {5,15} {
+    \draw[line width=1.6pt] (\i,1.5) rectangle ++(1,1);
+  }
+  % legend
+  \begin{scope}[shift={(0,-1.4)}]
+    \fill[pattern=north east lines] (0,0) rectangle ++(0.8,0.8); \draw (0,0) rectangle ++(0.8,0.8);
+    \node[anchor=west] at (0.9,0.4) {$W_0$: changed since $M_{\mathrm{base}}$ ($|W_0|\le W$)};
+    \fill (11.4,0.4) circle (0.16);
+    \node[anchor=west] at (11.7,0.4) {$Z_\alpha$: read from $M_{\mathrm{base}}$ for free};
+  \end{scope}
+  \begin{scope}[shift={(0,-2.6)}]
+    \draw[line width=1.6pt] (0,0) rectangle ++(0.8,0.8);
+    \node[anchor=west] at (0.9,0.4) {$Z_\alpha\cap W_0$: the only cell contents written into the advice (about $4pW$ cells, not $pS$)};
+  \end{scope}
+\end{tikzpicture}

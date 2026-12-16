@@ -1,0 +1,42 @@
+name = "delta_replay"
+version = "0.1.0"
+defaultTargets = ["Solution"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "Solution"
+roots = [
+  "Solution.Defs",
+  "Solution.Prelims",
+  "Solution.Params",
+  "Solution.CleanState",
+  "Solution.CacheStruct",
+  "Solution.FirstProbe",
+  "Solution.DepthCollapse",
+  "Solution.InductiveBound",
+  "Solution.Endgame",
+  "Solution.DeltaReplayTheorems",
+  "Solution.RandomnessBounds",
+  "Solution.RealisticRandomness",
+  "Solution.Decoupled.Defs",
+  "Solution.Decoupled.FirstProbe",
+  "Solution.Decoupled.DepthCollapse",
+  "Solution.Decoupled.Params",
+  "Solution.Decoupled.InductiveBound",
+  "Solution.Decoupled.Theorems",
+  "Solution.Decoupled.FailureProb",
+  "Solution.Parallel.Defs",
+  "Solution.Parallel.FirstProbe",
+  "Solution.Parallel.DepthCollapse",
+  "Solution.Parallel.Params",
+  "Solution.Parallel.InductiveBound",
+  "Solution.Parallel.Theorems",
+  "Solution.Parallel.FailureProb",
+]

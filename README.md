@@ -1,17 +1,17 @@
 # Mathematics papers by Aditya Reddy Pullagurla: proofs, certificates and verifiers
 
-[![ORCID](https://img.shields.io/badge/ORCID-0009--0005--2870--4637-a6ce39)](https://orcid.org/0009-0005-2870-4637) ![Papers](https://img.shields.io/badge/papers-150-blue) [![Website](https://img.shields.io/badge/web-decomposition.ai%2Fpapers-black)](https://decomposition.ai/papers/)
+[![ORCID](https://img.shields.io/badge/ORCID-0009--0005--2870--4637-a6ce39)](https://orcid.org/0009-0005-2870-4637) ![Papers](https://img.shields.io/badge/papers-152-blue) [![Website](https://img.shields.io/badge/web-decomposition.ai%2Fpapers-black)](https://decomposition.ai/papers/)
 
-150 research papers by Aditya Reddy Pullagurla, each with its full verification package: exact certificates, independent verifier programs (Python, C++) and Lean 4 proofs. Every paper has a permanent DOI on Zenodo and a page at [decomposition.ai/papers](https://decomposition.ai/papers/).
+152 research papers by Aditya Reddy Pullagurla, each with its full verification package: exact certificates, independent verifier programs (Python, C++) and Lean 4 proofs. Every paper has a permanent DOI on Zenodo and a page at [decomposition.ai/papers](https://decomposition.ai/papers/).
 
-Topics include: computer-assisted proof, lean 4, tensor rank, bilinear complexity, formal verification, interval arithmetic, finite fields, hadwiger covering problem, exact arithmetic, illumination, exact certificates, voronoi cell, e8 lattice, mathlib, convex bodies, chromatic number, lattice coloring, lattice covering, packing-covering constant, independent verification, illumination problem, discrete geometry, homothetic covering, bodies of constant width, convex geometry, hyperbolic surfaces, teichmüller space, spectral geometry, euclidean space, hadwiger–nelson problem, covering density, linear codes, chromatic number of euclidean space, sat, polynomial multiplication, exact rational arithmetic, shadow boundary, laplace eigenvalue, computer-assisted verification, lattices.
+Topics include: computer-assisted proof, lean 4, tensor rank, bilinear complexity, formal verification, interval arithmetic, finite fields, hadwiger covering problem, exact arithmetic, illumination, exact certificates, voronoi cell, e8 lattice, mathlib, convex bodies, chromatic number, lattice coloring, lattice covering, packing-covering constant, independent verification, illumination problem, discrete geometry, homothetic covering, bodies of constant width, convex geometry, hyperbolic surfaces, teichmüller space, spectral geometry, euclidean space, hadwiger–nelson problem, covering density, linear codes, chromatic number of euclidean space, sat, polynomial multiplication, exact rational arithmetic, border rank, shadow boundary, laplace eigenvalue, comon's conjecture.
 
 ## Browse by field
 
 | Field | Papers | Topics |
 |---|---|---|
 | [Geometry, Lattices and Coverings](INDEX.md#geometry-lattices-and-coverings) | 45 | Lattice Coverings, Hadwiger & Illumination, Discrete Geometry, Chromatic Number, Convex Geometry, Forbidden Intervals |
-| [Tensor Rank and Algebraic Complexity](INDEX.md#tensor-rank-and-algebraic-complexity) | 29 | Tensor Rank, Rigidity & Complexity, SO(3) Kernels |
+| [Tensor Rank and Algebraic Complexity](INDEX.md#tensor-rank-and-algebraic-complexity) | 30 | Tensor Rank, Rigidity & Complexity, SO(3) Kernels |
 | [Combinatorics](INDEX.md#combinatorics) | 17 | Extremal Combinatorics, Additive Combinatorics, Symbolic Combinatorics, Ramsey Theory, Graphs and Networks |
 | [Quantum Information and Physics](INDEX.md#quantum-information-and-physics) | 13 | Quantum Control & Optics, Quantum Information, Mathematical Physics, Quantum Algorithms |
 | [Algebra and Representation Theory](INDEX.md#algebra-and-representation-theory) | 12 | Algebra & Geometry, Representation Theory, Operator Algebras, Quantum Categories, Universal Algebra |
@@ -20,14 +20,17 @@ Topics include: computer-assisted proof, lean 4, tensor rank, bilinear complexit
 | [Number Theory](INDEX.md#number-theory) | 5 | Diophantine Equations, Diophantine Geometry |
 | [Optimization and Machine Learning](INDEX.md#optimization-and-machine-learning) | 5 | Optimization & Dynamics, Machine Learning & Formal |
 | [Probability and Stochastic Geometry](INDEX.md#probability-and-stochastic-geometry) | 4 | Random Topology |
+| [Algorithms and Data Structures](INDEX.md#algorithms-and-data-structures) | 1 | Data Structure Lower Bounds |
 
 ## Find a paper
 
-- **[INDEX.md](INDEX.md)**: all 150 papers grouped by field and topic, with DOIs.
+- **[INDEX.md](INDEX.md)**: all 152 papers grouped by field and topic, with DOIs.
 - **records/**: one folder per paper. Each has the files exactly as on Zenodo (MD5 checked), a README with the abstract, BibTeX and links, and any zip archive unpacked under `contents/` so code and proofs can be read here. Unpacked files over 5 MB stay in the zip and are listed in `OMITTED_LARGE_FILES.txt`.
 
 ## Latest papers
 
+- [A symmetric trilinear form with border rank 91 and symmetric border rank 92](records/2026-12-16-a-symmetric-trilinear-form-with-border-rank-91-and-symmetric-25287230) (2026-12-16, [doi:10.5281/zenodo.25287230](https://doi.org/10.5281/zenodo.25287230))
+- [Deterministic dictionaries in polynomial space have constant amortized time only for short or very long keys (cell-probe lower bounds verified in Lean)](records/2026-12-16-deterministic-dictionaries-in-polynomial-space-have-constant-25279391) (2026-12-16, [doi:10.5281/zenodo.25279391](https://doi.org/10.5281/zenodo.25279391))
 - [Why the shortest persistent holes in a random point cloud can come in groups](records/2026-12-16-why-the-shortest-persistent-holes-in-a-random-point-cloud-ca-25263013) (2026-12-16, [doi:10.5281/zenodo.25263013](https://doi.org/10.5281/zenodo.25263013))
 - [How large can persistent holes be when correlations match a Poisson process through fixed order?](records/2026-12-16-how-large-can-persistent-holes-be-when-correlations-match-a-25263003) (2026-12-16, [doi:10.5281/zenodo.25263003](https://doi.org/10.5281/zenodo.25263003))
 - [How often do holes in random point clouds persist across scales?](records/2026-12-16-how-often-do-holes-in-random-point-clouds-persist-across-sca-25262995) (2026-12-16, [doi:10.5281/zenodo.25262995](https://doi.org/10.5281/zenodo.25262995))
@@ -51,10 +54,8 @@ Topics include: computer-assisted proof, lean 4, tensor rank, bilinear complexit
 - [Universal Fusion Squares in Kitaev Quantum Doubles and PSU(N)ₖ Modular Tensor Categories: Obstructions, Alternating and Sporadic Constructions, and Christoffel Uniqueness (computer-assisted)](records/2026-12-14-universal-fusion-squares-in-kitaev-quantum-doubles-and-psu-n-25162622) (2026-12-14, [doi:10.5281/zenodo.25162622](https://doi.org/10.5281/zenodo.25162622))
 - [Universal Tensor Squares over ℝ and ℚ for Non-Abelian Finite Simple Groups (Unconditional Outside Aₙ), and Sharp Rational Realizability (ℚ(χ) = ℚ, m_ℚ(χ) = 1) Outside Exceptional PSUₘ(q) (computer-assisted)](records/2026-12-14-universal-tensor-squares-over-and-for-non-abelian-finite-sim-25162603) (2026-12-14, [doi:10.5281/zenodo.25162603](https://doi.org/10.5281/zenodo.25162603))
 - [Universal Tensor Squares for Projective Weyl Groups and Wreath Quotients: Exact Classifications for PB₂ₘ, PB₂ₘ⁺, PD₄ₖ, and Infinite Families of Cᵣ ≀ Sᵣₘ → (Cᵣ ≀ Sᵣₘ)/Z (computer-assisted)](records/2026-12-14-universal-tensor-squares-for-projective-weyl-groups-and-wrea-25162507) (2026-12-14, [doi:10.5281/zenodo.25162507](https://doi.org/10.5281/zenodo.25162507))
-- [Split-Class Reduction, Infinite Families, and Parseval-Checked Verification (3 ≤ m ≤ 13) for Conjecture 9.1 of Slonim (2026) on Alternating Groups Aₙ (computer-assisted)](records/2026-12-14-split-class-reduction-infinite-families-and-parseval-checked-25162474) (2026-12-14, [doi:10.5281/zenodo.25162474](https://doi.org/10.5281/zenodo.25162474))
-- [A 25-variable counterexample to Comon's conjecture](records/2026-12-13-a-25-variable-counterexample-to-comon-s-conjecture-25157615) (2026-12-13, [doi:10.5281/zenodo.25157615](https://doi.org/10.5281/zenodo.25157615))
 
-[All 150 papers →](INDEX.md)
+[All 152 papers →](INDEX.md)
 
 ## Citing
 

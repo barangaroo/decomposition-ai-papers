@@ -1,0 +1,13 @@
+# fresh unzip, 2026-12-16T09:55Z, arm64, Python 3.9.6
+# time /usr/bin/python3 -B -I verify.py
+real 3.91
+user 3.86
+sys 0.04
+# time /usr/bin/python3 -B -I stress.py
+real 0.40
+user 0.38
+sys 0.01
+# /usr/bin/python3 -B -I -O verify.py (must refuse)
+RuntimeError: Verification requires assertions. Disable Python optimization.
+# /usr/bin/python3 -B -I -O stress.py (must refuse)
+RuntimeError: Verification requires assertions. Disable Python optimization.
