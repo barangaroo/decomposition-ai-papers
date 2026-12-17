@@ -1,10 +1,10 @@
-# All 152 papers by field
+# All 154 papers by field
 
 Grouped by field, then by topic, newest first. Every row links to the files here, the DOI and the web page.
 
-- [Geometry, Lattices and Coverings](#geometry-lattices-and-coverings) (45)
+- [Geometry, Lattices and Coverings](#geometry-lattices-and-coverings) (46)
 - [Tensor Rank and Algebraic Complexity](#tensor-rank-and-algebraic-complexity) (30)
-- [Combinatorics](#combinatorics) (17)
+- [Combinatorics](#combinatorics) (18)
 - [Quantum Information and Physics](#quantum-information-and-physics) (13)
 - [Algebra and Representation Theory](#algebra-and-representation-theory) (12)
 - [Analysis and Spectral Geometry](#analysis-and-spectral-geometry) (11)
@@ -66,10 +66,11 @@ Grouped by field, then by topic, newest first. Every row links to the files here
 | 2026-12-02 | [Exponential rate for spherical polars and constant-width illumination: base C_* < 1.204](records/2026-12-02-exponential-rate-for-spherical-polars-and-constant-width-ill-24733815) | [10.5281/zenodo.24733815](https://doi.org/10.5281/zenodo.24733815) | [page](https://decomposition.ai/papers/borsuk-polar-rate/) |
 | 2026-11-28 | [A note on the Bondarenko–Mitin spherical 7-designs for primes p < 29](records/2026-11-28-a-note-on-the-bondarenko-mitin-spherical-7-designs-for-prime-24625972) | [10.5281/zenodo.24625972](https://doi.org/10.5281/zenodo.24625972) | [page](https://decomposition.ai/papers/weil-7designs-small-primes/) |
 
-### Chromatic Number (8)
+### Chromatic Number (9)
 
 | Published | Title | DOI | Web |
 |---|---|---|---|
+| 2026-12-16 | [Improved upper bounds on Euclidean chromatic numbers and forbidden-interval colorings in dimensions 9, 10 and 12 (computer-assisted)](records/2026-12-16-improved-upper-bounds-on-euclidean-chromatic-numbers-and-for-25280297) | [10.5281/zenodo.25280297](https://doi.org/10.5281/zenodo.25280297) | [page](https://decomposition.ai/papers/chi-rn-updates-2026-12/) |
 | 2026-12-05 | [Kernel-checked Lean 4 proofs of χ(ℝ⁵) ≤ 124 and χ(ℝ⁶) ≤ 320 without native_decide (Lean 4 verified)](records/2026-12-05-kernel-checked-lean-4-proofs-of-124-and-320-without-native-d-24864393) | [10.5281/zenodo.24864393](https://doi.org/10.5281/zenodo.24864393) | [page](https://decomposition.ai/papers/chi-r5-r6-kernel-lean/) |
 | 2026-12-05 | [Sublattice colourings of the Leech and E₈ Voronoi cells avoiding one distance need 7¹² and 7⁴ colours, and χ(ℝ²⁹) ≤ 3125·7¹²](records/2026-12-05-sublattice-colourings-of-the-leech-and-e-voronoi-cells-avoid-24864359) | [10.5281/zenodo.24864359](https://doi.org/10.5281/zenodo.24864359) | [page](https://decomposition.ai/papers/leech-e8-cell-colourings/) |
 | 2026-12-02 | [Plane colouring with arithmetic constraints: χ(ℚ × ℚ(√11), 1) = 4, hence χ(ℚ × ℝ, 1) ≥ 4, and exact off-diagonal six-colourings for d ∈ [0.3023, 0.3028] ∪ [0.3132, 0.6671]](records/2026-12-02-plane-colouring-with-arithmetic-constraints-11-1-4-hence-1-4-24734104) | [10.5281/zenodo.24734104](https://doi.org/10.5281/zenodo.24734104) | [page](https://decomposition.ai/papers/plane-colouring-arithmetic/) |
@@ -169,18 +170,19 @@ Grouped by field, then by topic, newest first. Every row links to the files here
 | 2026-12-11 | [The four-step binomial determinant products (10.5)–(10.7) of Koutschan, Krattenthaler and Schlosser, by octahedral harmonics (computer-assisted)](records/2026-12-11-the-four-step-binomial-determinant-products-10-5-10-7-of-kou-25077353) | [10.5281/zenodo.25077353](https://doi.org/10.5281/zenodo.25077353) | [page](https://decomposition.ai/papers/kks-four-step-determinant-products/) |
 | 2026-12-11 | [Product formulas for three families of shifted binomial determinants: Conjecture 13 of Koutschan, Krattenthaler and Schlosser in the range n ≥ max(1, x) (computer-assisted)](records/2026-12-11-product-formulas-for-three-families-of-shifted-binomial-dete-25077351) | [10.5281/zenodo.25077351](https://doi.org/10.5281/zenodo.25077351) | [page](https://decomposition.ai/papers/kks-conjecture-13-shifted-binomial-determinants/) |
 
+### Graphs and Networks (2)
+
+| Published | Title | DOI | Web |
+|---|---|---|---|
+| 2026-12-17 | [Largest odd independent sets in even-dimensional hypercubes times odd cycles and in 4×n and 4×4×n tori](records/2026-12-17-largest-odd-independent-sets-in-even-dimensional-hypercubes-25298169) | [10.5281/zenodo.25298169](https://doi.org/10.5281/zenodo.25298169) | [page](https://decomposition.ai/papers/odd-independence-cube-cycle/) |
+| 2026-12-15 | [Stars minimize total pairwise resistance when conductance costs grow at most like a square root; four- and five-node rings can win](records/2026-12-15-stars-minimize-total-pairwise-resistance-when-conductance-co-25234163) | [10.5281/zenodo.25234163](https://doi.org/10.5281/zenodo.25234163) | [page](https://decomposition.ai/papers/resistance-optimal-stars/) |
+
 ### Ramsey Theory (2)
 
 | Published | Title | DOI | Web |
 |---|---|---|---|
 | 2026-12-02 | [A re-weighted bent-function step graphon for the Ramsey multiplicity of K₇: C_89d ≤ 0.6614789615 · 2⁻²⁰](records/2026-12-02-a-re-weighted-bent-function-step-graphon-for-the-ramsey-mult-24734106) | [10.5281/zenodo.24734106](https://doi.org/10.5281/zenodo.24734106) | [page](https://decomposition.ai/papers/k7-ramsey-multiplicity/) |
 | 2026-11-26 | [Certified S₄ × S₄ × S₂ Cayley step graphon for the Ramsey multiplicity of K₆: c₆ < 0.7411769017 · 2⁻¹⁴](records/2026-11-26-certified-s-s-s-cayley-step-graphon-for-the-ramsey-multiplic-24571557) | [10.5281/zenodo.24571557](https://doi.org/10.5281/zenodo.24571557) | [page](https://decomposition.ai/papers/ramsey-k6-cayley-graphon/) |
-
-### Graphs and Networks (1)
-
-| Published | Title | DOI | Web |
-|---|---|---|---|
-| 2026-12-15 | [Stars minimize total pairwise resistance when conductance costs grow at most like a square root; four- and five-node rings can win](records/2026-12-15-stars-minimize-total-pairwise-resistance-when-conductance-co-25234163) | [10.5281/zenodo.25234163](https://doi.org/10.5281/zenodo.25234163) | [page](https://decomposition.ai/papers/resistance-optimal-stars/) |
 
 ## Quantum Information and Physics
 

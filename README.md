@@ -1,18 +1,18 @@
 # Mathematics papers by Aditya Reddy Pullagurla: proofs, certificates and verifiers
 
-[![ORCID](https://img.shields.io/badge/ORCID-0009--0005--2870--4637-a6ce39)](https://orcid.org/0009-0005-2870-4637) ![Papers](https://img.shields.io/badge/papers-152-blue) [![Website](https://img.shields.io/badge/web-decomposition.ai%2Fpapers-black)](https://decomposition.ai/papers/)
+[![ORCID](https://img.shields.io/badge/ORCID-0009--0005--2870--4637-a6ce39)](https://orcid.org/0009-0005-2870-4637) ![Papers](https://img.shields.io/badge/papers-154-blue) [![Website](https://img.shields.io/badge/web-decomposition.ai%2Fpapers-black)](https://decomposition.ai/papers/)
 
-152 research papers by Aditya Reddy Pullagurla, each with its full verification package: exact certificates, independent verifier programs (Python, C++) and Lean 4 proofs. Every paper has a permanent DOI on Zenodo and a page at [decomposition.ai/papers](https://decomposition.ai/papers/).
+154 research papers by Aditya Reddy Pullagurla, each with its full verification package: exact certificates, independent verifier programs (Python, C++) and Lean 4 proofs. Every paper has a permanent DOI on Zenodo and a page at [decomposition.ai/papers](https://decomposition.ai/papers/).
 
-Topics include: computer-assisted proof, lean 4, tensor rank, bilinear complexity, formal verification, interval arithmetic, finite fields, hadwiger covering problem, exact arithmetic, illumination, exact certificates, voronoi cell, e8 lattice, mathlib, convex bodies, chromatic number, lattice coloring, lattice covering, packing-covering constant, independent verification, illumination problem, discrete geometry, homothetic covering, bodies of constant width, convex geometry, hyperbolic surfaces, teichmüller space, spectral geometry, euclidean space, hadwiger–nelson problem, covering density, linear codes, chromatic number of euclidean space, sat, polynomial multiplication, exact rational arithmetic, border rank, shadow boundary, laplace eigenvalue, comon's conjecture.
+Topics include: computer-assisted proof, lean 4, tensor rank, bilinear complexity, formal verification, interval arithmetic, finite fields, hadwiger covering problem, exact arithmetic, illumination, exact certificates, lattice coloring, voronoi cell, e8 lattice, mathlib, convex bodies, chromatic number, lattice covering, packing-covering constant, chromatic number of euclidean space, independent verification, illumination problem, discrete geometry, homothetic covering, bodies of constant width, convex geometry, hyperbolic surfaces, teichmüller space, spectral geometry, hadwiger-nelson problem, euclidean space, hadwiger–nelson problem, covering density, linear codes, sat, polynomial multiplication, exact rational arithmetic, border rank, shadow boundary, laplace eigenvalue.
 
 ## Browse by field
 
 | Field | Papers | Topics |
 |---|---|---|
-| [Geometry, Lattices and Coverings](INDEX.md#geometry-lattices-and-coverings) | 45 | Lattice Coverings, Hadwiger & Illumination, Discrete Geometry, Chromatic Number, Convex Geometry, Forbidden Intervals |
+| [Geometry, Lattices and Coverings](INDEX.md#geometry-lattices-and-coverings) | 46 | Lattice Coverings, Hadwiger & Illumination, Discrete Geometry, Chromatic Number, Convex Geometry, Forbidden Intervals |
 | [Tensor Rank and Algebraic Complexity](INDEX.md#tensor-rank-and-algebraic-complexity) | 30 | Tensor Rank, Rigidity & Complexity, SO(3) Kernels |
-| [Combinatorics](INDEX.md#combinatorics) | 17 | Extremal Combinatorics, Additive Combinatorics, Symbolic Combinatorics, Ramsey Theory, Graphs and Networks |
+| [Combinatorics](INDEX.md#combinatorics) | 18 | Extremal Combinatorics, Additive Combinatorics, Symbolic Combinatorics, Graphs and Networks, Ramsey Theory |
 | [Quantum Information and Physics](INDEX.md#quantum-information-and-physics) | 13 | Quantum Control & Optics, Quantum Information, Mathematical Physics, Quantum Algorithms |
 | [Algebra and Representation Theory](INDEX.md#algebra-and-representation-theory) | 12 | Algebra & Geometry, Representation Theory, Operator Algebras, Quantum Categories, Universal Algebra |
 | [Analysis and Spectral Geometry](INDEX.md#analysis-and-spectral-geometry) | 11 | Spectral Geometry, Harmonic Analysis & Fuglede, Dynamical Systems |
@@ -24,12 +24,14 @@ Topics include: computer-assisted proof, lean 4, tensor rank, bilinear complexit
 
 ## Find a paper
 
-- **[INDEX.md](INDEX.md)**: all 152 papers grouped by field and topic, with DOIs.
+- **[INDEX.md](INDEX.md)**: all 154 papers grouped by field and topic, with DOIs.
 - **records/**: one folder per paper. Each has the files exactly as on Zenodo (MD5 checked), a README with the abstract, BibTeX and links, and any zip archive unpacked under `contents/` so code and proofs can be read here. Unpacked files over 5 MB stay in the zip and are listed in `OMITTED_LARGE_FILES.txt`.
 
 ## Latest papers
 
+- [Largest odd independent sets in even-dimensional hypercubes times odd cycles and in 4×n and 4×4×n tori](records/2026-12-17-largest-odd-independent-sets-in-even-dimensional-hypercubes-25298169) (2026-12-17, [doi:10.5281/zenodo.25298169](https://doi.org/10.5281/zenodo.25298169))
 - [A symmetric trilinear form with border rank 91 and symmetric border rank 92](records/2026-12-16-a-symmetric-trilinear-form-with-border-rank-91-and-symmetric-25287230) (2026-12-16, [doi:10.5281/zenodo.25287230](https://doi.org/10.5281/zenodo.25287230))
+- [Improved upper bounds on Euclidean chromatic numbers and forbidden-interval colorings in dimensions 9, 10 and 12 (computer-assisted)](records/2026-12-16-improved-upper-bounds-on-euclidean-chromatic-numbers-and-for-25280297) (2026-12-16, [doi:10.5281/zenodo.25280297](https://doi.org/10.5281/zenodo.25280297))
 - [Deterministic dictionaries in polynomial space have constant amortized time only for short or very long keys (cell-probe lower bounds verified in Lean)](records/2026-12-16-deterministic-dictionaries-in-polynomial-space-have-constant-25279391) (2026-12-16, [doi:10.5281/zenodo.25279391](https://doi.org/10.5281/zenodo.25279391))
 - [Why the shortest persistent holes in a random point cloud can come in groups](records/2026-12-16-why-the-shortest-persistent-holes-in-a-random-point-cloud-ca-25263013) (2026-12-16, [doi:10.5281/zenodo.25263013](https://doi.org/10.5281/zenodo.25263013))
 - [How large can persistent holes be when correlations match a Poisson process through fixed order?](records/2026-12-16-how-large-can-persistent-holes-be-when-correlations-match-a-25263003) (2026-12-16, [doi:10.5281/zenodo.25263003](https://doi.org/10.5281/zenodo.25263003))
@@ -52,10 +54,8 @@ Topics include: computer-assisted proof, lean 4, tensor rank, bilinear complexit
 - [Catalytic Stabilizer-to-Code Spectral Reductions and Gaussian Cut Formulas Beyond Abelian Codes: Stabilizer States, Modular Group-Algebra Families, and Non-Abelian Subgroup-Code Families (computer-assisted)](records/2026-12-14-catalytic-stabilizer-to-code-spectral-reductions-and-gaussia-25179605) (2026-12-14, [doi:10.5281/zenodo.25179605](https://doi.org/10.5281/zenodo.25179605))
 - [Existence of Effective Bombieri–Lang Algorithms off Known Exceptional Loci and Automatic Effective Finiteness Without Knowing E(X), Conditional on OpenAI's Effective Truncated Vojta Theorem at Commit 0a7d702ba75d (computer-assisted)](records/2026-12-14-existence-of-effective-bombieri-lang-algorithms-off-known-ex-25179383) (2026-12-14, [doi:10.5281/zenodo.25179383](https://doi.org/10.5281/zenodo.25179383))
 - [Universal Fusion Squares in Kitaev Quantum Doubles and PSU(N)ₖ Modular Tensor Categories: Obstructions, Alternating and Sporadic Constructions, and Christoffel Uniqueness (computer-assisted)](records/2026-12-14-universal-fusion-squares-in-kitaev-quantum-doubles-and-psu-n-25162622) (2026-12-14, [doi:10.5281/zenodo.25162622](https://doi.org/10.5281/zenodo.25162622))
-- [Universal Tensor Squares over ℝ and ℚ for Non-Abelian Finite Simple Groups (Unconditional Outside Aₙ), and Sharp Rational Realizability (ℚ(χ) = ℚ, m_ℚ(χ) = 1) Outside Exceptional PSUₘ(q) (computer-assisted)](records/2026-12-14-universal-tensor-squares-over-and-for-non-abelian-finite-sim-25162603) (2026-12-14, [doi:10.5281/zenodo.25162603](https://doi.org/10.5281/zenodo.25162603))
-- [Universal Tensor Squares for Projective Weyl Groups and Wreath Quotients: Exact Classifications for PB₂ₘ, PB₂ₘ⁺, PD₄ₖ, and Infinite Families of Cᵣ ≀ Sᵣₘ → (Cᵣ ≀ Sᵣₘ)/Z (computer-assisted)](records/2026-12-14-universal-tensor-squares-for-projective-weyl-groups-and-wrea-25162507) (2026-12-14, [doi:10.5281/zenodo.25162507](https://doi.org/10.5281/zenodo.25162507))
 
-[All 152 papers →](INDEX.md)
+[All 154 papers →](INDEX.md)
 
 ## Citing
 
