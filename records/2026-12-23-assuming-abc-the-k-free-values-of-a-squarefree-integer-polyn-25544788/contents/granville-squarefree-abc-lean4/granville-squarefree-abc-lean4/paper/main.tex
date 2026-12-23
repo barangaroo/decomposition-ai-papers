@@ -1,0 +1,424 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[hyphens]{url}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{tikz}
+\usepackage{xcolor}
+\def\UrlBreaks{\do\/\do\-\do\_\do\.}
+\emergencystretch=1.5em
+\newcommand{\id}[1]{{\small\nolinkurl{#1}}}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Computational Result}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Qbar}{\overline{\mathbb{Q}}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\rad}{\operatorname{rad}}
+
+\title{Assuming $abc$, the $k$-Free Values of a Squarefree Integer Polynomial Have the Euler-Product Density: A Lean~4 Formalization of Granville's Method}
+\author{Aditya Reddy Pullagurla\\
+\small decomposition.ai}
+\date{December 23, 2026\\
+\small Reserved DOI: \href{https://doi.org/10.5281/zenodo.25544788}{\id{10.5281/zenodo.25544788}}\\
+\small Preprint, not peer reviewed}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a standalone, pure-Mathlib Lean~4 (\texttt{v4.34.1}) formalization of the exact asymptotic density theorem for squarefree values of univariate integer polynomials (Granville, 1998, \emph{IMRN}, Theorem~1, in the case where no prime square divides every value of the polynomial) together with its $k$-free ($k \ge 2$) density extension and exact infinitude equivalence via Granville's method, conditional on the classical integer $abc$ conjecture. Every conditional theorem is proved as an explicit Lean~4 implication \id{ClassicalABCStatement} $\to \dots$ without importing \id{openai/math}; in \id{lean/AxiomCheck.lean}, Lean verifies by \id{rfl} that our eight interface definitions match verbatim inline copies of the comparator definitions from \id{OAI.NumberTheory.ABC} and \id{OAI.QuarticPowerFree} (commit \id{0a7d702ba75d}, December~12, 2026). Assuming \id{ClassicalABCStatement}, we prove in Lean~4 that for every nonzero polynomial $f \in \Z[X]$ with no repeated roots over $\Q$ (arbitrary degree $d \ge 0$, reducible or irreducible) and every integer $k \ge 2$, the Euler product $c_{f,k} = \prod_p (1 - \rho_f(p^k)/p^k)$ converges, satisfies $c_{f,k} > 0 \iff \forall p \text{ prime},\ \rho_f(p^k) < p^k$, and equals the exact natural density
+\[
+  \lim_{N \to \infty} \frac{1}{N}\,\#\{1 \le n \le N : f(n)\text{ is }k\text{-free}\} = \prod_{p\text{ prime}} \left(1 - \frac{\rho_f(p^k)}{p^k}\right),
+\]
+together with the real-variable asymptotic $N_{f,k}(X) = c_{f,k} X + o(X)$ and the exact infinitude criterion $\{n \in \N : f(n)\text{ is }k\text{-free}\}\text{ is infinite} \iff \forall p\text{ prime},\ \rho_f(p^k) < p^k$ (specialized at $k = 2$ to Mathlib's \id{Squarefree} predicate). All algebraic and analytic ingredients are formalized directly from Mathlib alone: an elementary polynomial version of Bely\u{\i}'s theorem over $\Q$ with the Riemann--Hurwitz radical degree identity $\deg R = \deg P + 1$ (a re-formalization: the same content is already in Lean in \id{openai/math}, and its existence part in \id{lana-agents/belyi} and \id{TauCetiProject/TauCeti}), a self-contained re-formalization of the Elkies--Langevin--Granville radical lower bound $\rad(|F(n)|) \gg_{\varepsilon, F} n^{\deg F - 1 - \varepsilon}$ (which appears to follow from recent binary-form formalizations), Hensel lifting $\rho_f(p^k) = \rho_f(p) \le \deg f$ for unramified primes, Chinese Remainder Theorem truncated densities, and a shifted-product pigeonhole large-prime tail bound applied to $F_h(X) = f(X) f(X + h)$ that avoids both the Prime Number Theorem and low-degree case splits. We also formalize unconditional sharpness counterexamples for both the squarefree hypothesis on $f$ (via $f(X) = X^2$) and $k \ge 2$ (via $f(X) = X$, $k = 1$), together with the locally obstructed squarefree quartic $X^4 + 3X^2 + 8$. The library (8 Lean files, 3{,}746 lines) builds with zero errors and zero warnings, checks cleanly under \id{leanchecker}, contains zero \id{sorry} or \id{native_decide}, and depends solely on \texttt{\small \{propext, Classical.choice, Quot.sound\}}. An independent pure-stdlib Python suite verifies 6 exact $\Q[X]$ Bely\u{\i} decompositions (cross-checked independently via exact Bareiss--Sylvester resultants and Lagrange interpolation), 5 exact Sylvester resultant conductors, 73 exact Hensel identities, 68 independent Newton--Hensel recomputations, empirical counts for degree $4$--$6$ polynomials, and 11/11 rejected live mutations.
+\end{abstract}
+
+\section{Introduction and Prior Work}
+
+Let $f \in \Z[X]$ be a nonzero polynomial with no repeated roots over $\Q$, and let $k \ge 2$ be an integer. For each positive integer $q$, define the local root count
+\[
+  \rho_f(q) := \#\{a \in \{0, 1, \dots, q - 1\} : q \mid f(a)\}.
+\]
+An integer $m \in \Z$ is $k$-free if no prime $k$-th power $p^k$ divides $m$; in particular, $2$-free coincides with \id{Squarefree} on $\Z$ (since $0$ is divisible by every $p^2$ and fails both conditions). The local heuristic predicts that the natural density of positive integers $n$ for which $f(n)$ is $k$-free equals the Euler product
+\[
+  c_{f,k} := \prod_{p\text{ prime}} \left(1 - \frac{\rho_f(p^k)}{p^k}\right).
+\]
+Let $B$ be the largest integer dividing $f(n)$ for all $n \in \Z$, and let $B'$ be the smallest divisor of $B$ such that $B/B'$ is squarefree. As Granville~\cite[\S1]{Granville1998} summarizes the unconditional history, Erd\H{o}s~\cite{Erdos1953} showed that if $\deg f \le 3$ and $B = 1$ then $f(n)$ is squarefree for infinitely many $n$, and Hooley~\cite{Hooley1967} proved the asymptotic count of squarefree values unconditionally for $\deg f = 3$; Browning~\cite{Browning2011} studied unconditional power-free values of polynomials. Conditional on the $abc$ conjecture, Granville~\cite[Theorem~1]{Granville1998} proved that for every $f \in \Z[X]$ without repeated roots there are $\sim c_f N$ positive integers $n \le N$ for which $f(n)/B'$ is squarefree, where $c_f > 0$ is an explicit product over primes of local densities. His proof combines Bely\u{\i}'s theorem~\cite{Belyi1980} with the radical lower bound for binary forms~\cite[Theorem~5]{Granville1998}, which he credits to Elkies~\cite{Elkies1991} and to Langevin (see also~\cite{Langevin1993}), and its one-variable form~\cite[Corollary~1]{Granville1998}, which is our Theorem~\ref{thm:radical}. Our $k = 2$ result is Granville's Theorem~1 in the case $B' = 1$. That case holds exactly when $\rho_f(p^2) < p^2$ for every prime $p$ (our hypothesis \id{LocallyAdmissible}~$f$~$2$), and then Granville's constant $c_f$ equals our $c_{f,2}$. When $B' \ne 1$ the formalized results give only that the squarefree values of $f$ have density $c_{f,2} = 0$ and are finitely many (in fact there are none, since some $p^2$ divides every value $f(n)$); Granville's count of squarefree values $f(n)/B'$ is not formalized here. Granville's theorems are stated for squarefree values; the $k$-free ($k \ge 2$) density asymptotic and the exact infinitude equivalence formalized here follow by the same method. Poonen~\cite{Poonen2003} subsequently extended conditional-on-$abc$ squarefree value density results to multivariable polynomials $f \in \Z[x_1, \dots, x_n]$ (whereas the present Lean~4 formalization treats univariate polynomials $f \in \Z[X]$).
+
+In \id{github.com/openai/math} (commit \id{0a7d702ba75d}, released December~12, 2026), OpenAI published two related Lean~4 (\id{v4.34.1}) comparator challenges and solution modules:
+\begin{itemize}
+  \item \emph{Classical $abc$ statement:} \id{lean/ComparatorChallenges/ClassicalABC.lean} (solution module \id{OAI.NumberTheory.ABC.Main}; preprint \emph{The abc conjecture} dated December~11, 2026; \id{lean/docs/383.md}), defining \id{OAI.NumberTheory.ABC.radical} and \id{OAI.NumberTheory.ABC.abc} for the classical integer $abc$ conjecture over $\N$. In its LaTeX source \id{preprints/The-abc-conjecture-December-11-2026/build/main.tex} (Theorem~2, label \id{thm:binary}, ``Moving binary forms''), OpenAI states a height-versus-truncated-counting inequality for squarefree binary forms $F$ of degree $r \ge 3$ over number fields, which appears to cover our intermediate radical lower bound (Theorem~\ref{thm:radical}) relative to OpenAI's $abc$ proof (not verified in Lean against Theorem~\ref{thm:radical}).
+  \item \emph{Power-free values:} \id{lean/ComparatorChallenges/PowerFreeValues.lean} (solution module \id{OAI.NumberTheory.PowerFree.Main}; preprint dated September~24, 2026; \id{lean/docs/020.md}), proving \id{OAI.QuarticPowerFree.allDegrees}: unconditional positive-density $k$-free values for \emph{irreducible} $f \in \Z[X]$ of degree $d \ge 4$ at the specific exponent $k = d - 2$ (hence squarefree values $k = 2$ only for quartics $d = 4$, cubefree values $k = 3$ for quintics $d = 5$, and so on).
+\end{itemize}
+Neither OpenAI's manuscripts nor its Lean~4 formalization of $abc$ have undergone human peer review. Our formalization does not import \id{openai/math}; every conditional theorem is stated explicitly as \id{ClassicalABCStatement} $\to \dots$ over Mathlib alone, and \id{lean/AxiomCheck.lean} verifies by \id{rfl} that our interface definitions match verbatim inline copies of OpenAI's comparator definitions.
+
+\paragraph{Dated prior-work searches (2026-12-14 and 2026-12-23).}
+On 2026-12-14 we searched arXiv (earlier API queries plus \id{site:arxiv.org} web queries after \id{export.arxiv.org} returned HTTP~429), all 162 citers of Granville~\cite{Granville1998} (paginated to completion via Semantic Scholar Graph API, supplementing OpenAlex \id{cites:} HTTP~429), DataCite/Zenodo, GitHub (REST API repository/tree/PR queries plus web-indexed \id{site:github.com} code queries for \texttt{\small Belyi} and \texttt{\small Granville} in \id{.lean} files, as unauthenticated GitHub code-search API returns HTTP~401), local \id{openai/math} indices, and the web (full log in \id{PRIOR_WORK_SWEEP_2026-12-14.md}). On 2026-12-23 we repeated the search (arXiv, OpenAlex, TheoremSearch, Zenodo, GitHub repositories, pull requests and issues, and a local index of public Lean repositories; zbMATH Open was unreachable that day, and OpenAlex rate-limited one query and the citation listing, for which the 162 citers found on 2026-12-14 stand) and read every relevant hit. Related Lean~4 works found and distinguished are:
+\begin{itemize}
+  \item \emph{OpenAI (\id{openai/math}, commit \id{0a7d702ba75d}, \id{PowerFreeValues.lean} and \emph{The abc conjecture}):} proves unconditional density for irreducible $f \in \Z[X]$ of degree $d \ge 4$ at $k = d - 2$, without covering squarefree ($k = 2$) values for $d \ge 5$, general $k \ge 2$ independent of $d$, or reducible squarefree polynomials. Separately, its moving binary-forms result (label \id{thm:binary}) appears to cover our intermediate Theorem~\ref{thm:radical} relative to its $abc$ proof.
+  \item \emph{Sigurd H\o{}ystad (\id{saasom/effective-granville-ridout-roth} and \id{saasom/effective-granville-non-squarefree}, Dec.\ 2026):} formalizes effective Granville--Langevin radical lower bounds $(r - 2 - \varepsilon)H < N + C$, exact $\liminf$, and Ridout/Roth inequalities for binary forms; further Lean formalizations of the effective Granville--Langevin bound for binary forms appeared on GitHub by 2026-12-23 (for example \id{michielkosters/lean}). Applied to the homogenized binary form $y F(x, y)$, this binary-form bound appears to imply our intermediate Theorem~\ref{thm:radical} (which we present as a self-contained re-formalization of a known intermediate step). Those repositories do not formalize the polynomial squarefree/$k$-free value density theorem, Hensel root counts, Euler product convergence, or infinitude equivalence.
+  \item \emph{OpenAI's polynomial Bely\u{\i} lemma:} in \id{openai/math} at commit \id{0a7d702ba75d}, the theorem \id{exists_belyi} (file \id{lean/OAI/NumberTheory/Vojta/Unbounded/BelyiPolynomial.lean}, line 268) states that for every finite set $S$ of algebraic numbers there are $R, E \in \Q[X]$ with $\deg R \ge 1$, $\deg E = \deg R + 1$, $R(R - 1) = R' E$, $R(R - 1) \mid E^{2\deg R}$, and $E$ vanishing on $S$. This is already the content of our Theorem~\ref{thm:belyi}, with their $R$ in the role of our Bely\u{\i} polynomial $P$ and their $E$ in the role of our radical $R$: the identity $R(R-1) = R'E$ together with $E = 0$ on $S$ sends $S$ and every critical point into $\{0, 1\}$. Our statement differs only in form. It splits the result into the existence of $P$ (\id{exists_belyi_poly}) and a decomposition (\id{belyi_radical_decomp}) for any $P$ with critical values in $\{0,1\}$ and any squarefree $F$ whose roots $P$ sends into $\{0, 1\}$, giving $R = F H$ in $\Q[X]$. Our Theorem~\ref{thm:belyi} is therefore a re-formalization of a result already in Lean.
+  \item \emph{\id{lana-agents/belyi}~\cite{LanaBelyi2026} (GitHub repository created July 2026):} formalizes the scheme-theoretic Bely\u{\i}'s theorem for smooth projective curves over $\mathbb{C}$ on top of Mathlib and \id{lana-agents/oka} (Riemann existence theorem). It also contains the polynomial reduction itself. Its theorem \id{exists_aeval_mem_and_critVal_mem_zeroOne} (\id{Belyi/Polynomial/ReductionCombined.lean}, line 39, at commit \id{8f87414de69a}; the file dates from July 2026) gives, for every finite set $S$ in a field $K$ algebraic over $\Q$, a nonconstant $g \in \Q[X]$ sending $S$ into $\{0, 1\}$ with all critical values in $K$ in $\{0, 1\}$; for $K = \Qbar$ this is the existence part of our Theorem~\ref{thm:belyi} (\id{exists_belyi_poly}). Its \id{exists_eval_mem_and_critVal_mem} (\id{Belyi/Polynomial/ReductionZeroOne.lean}, line 206) is the step from rational points to $\{0, 1\}$. The radical decomposition (the decomposition part of Theorem~\ref{thm:belyi}) and Granville's density theorem are not in that repository's polynomial files. The same existence statement is also \id{exists_polynomial_aeval_mem_criticalValues_subset} in \id{TauCetiProject/TauCeti} (\id{TauCeti/Algebra/Polynomial/Belyi.lean}, line 323 at commit \id{c7c4564a2d2b}; the theorem dates from October 2026).
+  \item \emph{Mark Vladimir Prizmic~\cite{Prizmic2026a,Prizmic2026b} and \id{markprizmic1-source/*} (Dec.\ 8--14, 2026):} formalizes consequences of $abc$ and ERH for Fermat--Catalan, Pillai, weak Hall, Brocard, non-Wieferich primes, Artin's conjecture, and Erd\H{o}s Problems \#137, \#367, \#373, \#935, and \#977 in~\cite{Prizmic2026a,Prizmic2026b} (plus \#364, \#366, \#393, and \#824 in \id{markprizmic1-source/*}), without Granville's polynomial density theorem.
+  \item \emph{\id{google-deepmind/formal-conjectures} PR \#9921 (open on 2026-12-14):} its initial commit \id{85c5dc9} (Dec.\ 9, 2026) added \id{FormalConjectures/Wikipedia/ABCConsequences.lean} containing a \id{sorry}-stubbed positive-density corollary \id{abc_implies_squarefree_values} for $f(n)/B'$; commit \id{f3819d1} (Dec.\ 11, 2026) deleted \id{ABCConsequences.lean}, leaving only Brocard (\#398) and Fermat--Catalan, with no Lean proof of Granville's theorem.
+\end{itemize}
+We found no prior Lean~4 formalization of the conditional exact squarefree or $k$-free polynomial value density theorem or infinitude equivalence across arXiv, all 162 Semantic Scholar citers of~\cite{Granville1998}, DataCite/Zenodo, GitHub, \id{google-deepmind/formal-conjectures}, \id{openai/math}, and web searches on 2026-12-14, nor in the repeated search on 2026-12-23; this is not a claim of priority.
+
+\section{Formal Interface and Main Results}
+
+Our Lean~4 library \id{GranvilleSquarefree} imports only \id{Mathlib} (pinned to Lean \id{v4.34.1} and Mathlib commit \id{d13f23b723b8a846827a245b89c10fc7d3f11612}, matching \id{openai/math}). All definitions in \id{GranvilleSquarefree/Defs.lean} match verbatim inline copies of the comparator definitions in \id{lean/ComparatorChallenges/ClassicalABC.lean} and \id{lean/ComparatorChallenges/PowerFreeValues.lean}:
+\begin{align*}
+  \texttt{radical}(n) &:= \prod_{p \in n.\texttt{primeFactors}} p,\\
+  \texttt{ClassicalABCStatement} &:= \forall \varepsilon > 0,\ \bigl\{(a,b,c) \in \N^3 : 0 < a,b,c,\ \{a,b,c\}\text{ pairwise coprime},\\
+    &\qquad\qquad\qquad a + b = c,\ \rad(abc)^{1+\varepsilon} < c\bigr\}\text{ is finite},\\
+  \texttt{PowerFree}\ k\ a &:= \forall p \in \N,\ p\text{ prime} \to \neg\,(p : \Z)^k \mid a,\\
+  \texttt{rho}\ f\ q &:= \#\{a \in \{0, \dots, q-1\} : q \mid f(a)\},\\
+  \texttt{countNat}\ f\ k\ N &:= \#\{n \in \{1, \dots, N\} : \texttt{PowerFree}\ k\ (f(n))\},\\
+  \texttt{count}\ f\ k\ X &:= \texttt{countNat}\ f\ k\ \lfloor X \rfloor_+,\\
+  \texttt{LocallyAdmissible}\ f\ k &:= \forall p \in \N,\ p\text{ prime} \to \rho_f(p^k) < p^k,\\
+  \texttt{localFactor}\ f\ k\ p &:= 1 - \rho_f(p^k) / p^k,\\
+  \texttt{densityConstant}\ f\ k &:= \prod'_{p\text{ prime}} \texttt{localFactor}\ f\ k\ p.
+\end{align*}
+Because this package is standalone (does not import \id{openai/math}), \id{lean/AxiomCheck.lean} verifies by \id{rfl} that all 8 comparator definitions above (every definition except the auxiliary \id{countNat}) are definitionally equal to verbatim inline copies of the defining bodies in \id{OAI.NumberTheory.ABC} and \id{OAI.QuarticPowerFree} (commit \id{0a7d702ba75d}). Accordingly, the formal interface is designed to match \id{OAI.NumberTheory.ABC.abc} without wrapper definitions (no combined Lean file importing \id{openai/math} is included in this standalone archive; OpenAI's proof of $abc$ has not been peer reviewed by human mathematicians). Figure~\ref{fig:arch} maps the logical dependencies among the Lean~4 modules proving Theorems~\ref{thm:belyi}--\ref{thm:sharpness}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=stealth]
+\input{figures/fig1.tex}
+\end{tikzpicture}
+\caption{Logical dependencies between the modules of the \texttt{GranvilleSquarefree} Lean~4 library (generated by \texttt{paper/figures/make\_fig1.py}). An arrow from module $A$ to module $B$ means that proofs in $B$ use results proved in $A$; some edges implied by transitivity (for example \texttt{Defs} $\to$ \texttt{Density}) are omitted, and one unconditional denominator-clearing lemma that \texttt{LocalDensity.lean} takes from \texttt{RadicalBound.lean} is not drawn. This is not the Lean \texttt{import} graph, which is the linear chain \texttt{Defs} $\to$ \texttt{Belyi} $\to$ \texttt{RadicalBound} $\to$ \texttt{LocalDensity} $\to$ \texttt{Density} $\to$ \texttt{Sharpness}, with \texttt{GranvilleSquarefree.lean} importing all six modules and \texttt{AxiomCheck.lean} importing \texttt{GranvilleSquarefree}. Solid boxes denote unconditional modules over Mathlib alone; dashed shaded boxes denote modules whose main theorems take \texttt{ClassicalABCStatement} as an explicit hypothesis. All 15 exported declarations are audited in \texttt{AxiomCheck.lean}, which also holds the 8 \texttt{rfl} checks against OpenAI's comparator definitions.}
+\label{fig:arch}
+\end{figure}
+
+\begin{theorem}[Polynomial Bely\u{\i} Map and Riemann--Hurwitz Decomposition]\label{thm:belyi}
+\emph{Lean:} \id{exists_belyi_poly}, \id{belyi_radical_decomp}.
+Unconditionally, for every finite subset $S \subset \Qbar$, there exists a polynomial $P \in \Q[X]$ with $M := \deg P \ge 1$ such that $P(\alpha) \in \{0, 1\}$ for all $\alpha \in S$ and $P(\gamma) \in \{0, 1\}$ for every root $\gamma \in \Qbar$ of $P'$. Moreover, if $P \in \Q[X]$ satisfies $\deg P = M \ge 1$ and $P(\gamma) \in \{0, 1\}$ for all roots $\gamma \in \Qbar$ of $P'$, and if $F \in \Q[X]$ is nonzero and squarefree with all its roots in $\Qbar$ satisfying $P(\alpha) \in \{0, 1\}$, then there exist $R, H, S_{\mathrm{poly}} \in \Q[X]$ (constructed in the proof as $R = Q / \gcd(Q, Q')$ for $Q := P(1 - P)$) such that:
+\begin{enumerate}
+  \item $R \neq 0$ and $\deg R = M + 1$;
+  \item $R = F \cdot H$ (and hence $\deg H = M + 1 - \deg F$, derived in \id{RadicalBound.lean});
+  \item $P(1 - P) S_{\mathrm{poly}} = R^{2M}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Elkies--Langevin--Granville Radical Lower Bound (Re-formalized Intermediate Step)]\label{thm:radical}
+\emph{Lean:} \id{granville_radical_lower_bound}.
+Assume \id{ClassicalABCStatement}. Let $F \in \Z[X]$ be nonzero and squarefree over $\Q$, and let $\varepsilon > 0$. Then there exists $c > 0$ such that for all sufficiently large $n \in \N$,
+\[
+  c \cdot n^{\deg F - 1 - \varepsilon} \le \rad(|F(n)|).
+\]
+\end{theorem}
+
+\begin{theorem}[Euler Product Convergence and Positivity Equivalence]\label{thm:euler}
+Unconditionally, let $f \in \Z[X]$ be squarefree over $\Q$ (in particular $f \neq 0$), and let $k \ge 2$. Then:
+\begin{enumerate}
+  \item There exists $D \in \N_{>0}$ such that for every prime $p \nmid D$ and every $m \ge 1$, $\rho_f(p^m) = \rho_f(p) \le \deg f$.
+  \item The infinite product $\prod_p (1 - \rho_f(p^k)/p^k)$ is \id{Multipliable} in $\R$.
+  \item $0 < c_{f,k} \iff \texttt{LocallyAdmissible}\ f\ k$ (and $\neg\,\texttt{LocallyAdmissible}\ f\ k \implies c_{f,k} = 0$, unconditionally for all $f \in \Z[X]$ and $k \in \N$).
+\end{enumerate}
+(\emph{Lean:} \id{rho_prime_pow_le_of_squarefree}, \id{multipliable_localFactor}, \id{densityConstant_eq_zero_of_not_admissible}, and \id{densityConstant_pos_iff}.)
+\end{theorem}
+
+\begin{theorem}[Squarefree and $k$-Free Polynomial Value Density via Granville's Method]\label{thm:density}
+Assume \id{ClassicalABCStatement}. Let $f \in \Z[X]$ be nonzero and squarefree over $\Q$ (of any degree $d \ge 0$, reducible or irreducible), and let $k \ge 2$. Then
+\[
+  \lim_{N \to \infty} \frac{\texttt{countNat}\ f\ k\ N}{N} = c_{f,k} = \prod_{p\text{ prime}} \left(1 - \frac{\rho_f(p^k)}{p^k}\right),
+\]
+and, in real-variable little-$o$ form as $X \to \infty$ in $\R$,
+\[
+  \texttt{count}\ f\ k\ X - c_{f,k} X = o(X).
+\]
+In particular, at $k = 2$,
+\[
+  \lim_{N \to \infty} \frac{1}{N}\,\#\{1 \le n \le N : \texttt{Squarefree}(f(n))\} = \prod_{p\text{ prime}} \left(1 - \frac{\rho_f(p^2)}{p^2}\right).
+\]
+(\emph{Lean:} \id{granville_kfree_density_tendsto}, \id{granville_kfree_density_isLittleO}, and \id{granville_squarefree_density_tendsto}.)
+\end{theorem}
+
+\begin{theorem}[Exact Infinitude Equivalence via Granville's Method]\label{thm:infinitude}
+\emph{Lean:} \id{granville_kfree_infinite_iff}, \id{granville_squarefree_infinite_iff}.
+Assume \id{ClassicalABCStatement}. Let $f \in \Z[X]$ be nonzero and squarefree over $\Q$, and let $k \ge 2$. Then
+\[
+  \{n \in \N : \texttt{PowerFree}\ k\ (f(n))\}\text{ is infinite} \iff \forall p\text{ prime},\ \rho_f(p^k) < p^k.
+\]
+At $k = 2$,
+\[
+  \{n \in \N : \texttt{Squarefree}(f(n))\}\text{ is infinite} \iff \forall p\text{ prime},\ \rho_f(p^2) < p^2.
+\]
+\end{theorem}
+
+\begin{theorem}[Unconditional Sharpness and Local Obstruction]\label{thm:sharpness}
+\emph{Lean:} \id{sharpness_non_squarefree_X_sq}, \id{sharpness_k_eq_one_X}, \id{locally_obstructed_quartic_example}.
+Unconditionally (without assuming \id{ClassicalABCStatement}):
+\begin{enumerate}
+  \item For $f(X) = X^2$, $\texttt{LocallyAdmissible}\ (X^2)\ 2$ holds, yet $\{n \in \N : \texttt{Squarefree}(n^2)\} = \{1\}$.
+  \item For $f(X) = X$ and $k = 1$, $\texttt{LocallyAdmissible}\ X\ 1$ holds, yet $\{n \in \N : \texttt{PowerFree}\ 1\ n\} = \{1\}$.
+  \item For $f_{\mathrm{obs}}(X) = X^4 + 3X^2 + 8$, $f_{\mathrm{obs}}$ is nonzero and squarefree over $\Q$, satisfies $\rho_{f_{\mathrm{obs}}}(4) = 4$, fails \id{LocallyAdmissible} at $k = 2$, has $c_{f_{\mathrm{obs}}, 2} = 0$, and satisfies $\{n \in \N : \texttt{Squarefree}(f_{\mathrm{obs}}(n))\} = \emptyset$.
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[htbp]
+\centering
+\caption{Audited Lean~4 declarations in \texttt{GranvilleSquarefree}: all 15 declarations are verified in \texttt{lean/AxiomCheck.lean} to depend only on the three standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.}
+\label{tab:lean-map}
+\vspace{4pt}
+\small
+\begin{tabular}{lll}
+\toprule
+Module (lines) & Audited Lean declaration & Theorem \\
+\midrule
+\texttt{Belyi.lean} (1,005) & \texttt{exists\_belyi\_poly} & Theorem~\ref{thm:belyi} \\
+  & \texttt{belyi\_radical\_decomp} & Theorem~\ref{thm:belyi} \\
+\texttt{RadicalBound.lean} (388) & \texttt{granville\_radical\_lower\_bound} & Theorem~\ref{thm:radical} \\
+\texttt{LocalDensity.lean} (745) & \texttt{rho\_prime\_pow\_le\_of\_squarefree} & Theorem~\ref{thm:euler} \\
+  & \texttt{multipliable\_localFactor} & Theorem~\ref{thm:euler} \\
+  & \texttt{densityConstant\_eq\_zero\_of\_not\_admissible} & Theorem~\ref{thm:euler} \\
+  & \texttt{densityConstant\_pos\_iff} & Theorem~\ref{thm:euler} \\
+\texttt{Density.lean} (1,050) & \texttt{granville\_kfree\_density\_tendsto} & Theorem~\ref{thm:density} \\
+  & \texttt{granville\_kfree\_density\_isLittleO} & Theorem~\ref{thm:density} \\
+  & \texttt{granville\_squarefree\_density\_tendsto} & Theorem~\ref{thm:density} \\
+  & \texttt{granville\_kfree\_infinite\_iff} & Theorem~\ref{thm:infinitude} \\
+  & \texttt{granville\_squarefree\_infinite\_iff} & Theorem~\ref{thm:infinitude} \\
+\texttt{Sharpness.lean} (173) & \texttt{sharpness\_non\_squarefree\_X\_sq} & Theorem~\ref{thm:sharpness} \\
+  & \texttt{sharpness\_k\_eq\_one\_X} & Theorem~\ref{thm:sharpness} \\
+  & \texttt{locally\_obstructed\_quartic\_example} & Theorem~\ref{thm:sharpness} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Proof Architecture}
+
+Every proof below is machine-checked in Lean~4 (\id{lean/GranvilleSquarefree/}). We summarize the mathematical structure of each module so readers can navigate the formalization.
+
+\subsection{Polynomial Bely\u{\i}'s Theorem and Riemann--Hurwitz (\texttt{Belyi.lean})}
+Rather than importing algebraic curves or schemes, we formalize Bely\u{\i}'s~\cite{Belyi1980} reduction directly as polynomial composition over $\Q$ acting on finite subsets of $\Qbar = \texttt{AlgebraicClosure}\ \Q$:
+\begin{enumerate}
+  \item \emph{Algebraic-to-rational reduction (\id{belyi_step1}).} Given $S \subset \Qbar$ finite, define the lexicographic measure $(m(S), k(S)) \in \N \times_{\mathrm{lex}} \N$, where $m(S) = \max_{x \in S} \deg(\mathrm{minpoly}_\Q(x))$ and $k(S)$ counts elements attaining $m(S)$. If $m(S) \le 1$, then $S \subset \Q$ and $\varphi(X) = X$ suffices. If $m(S) \ge 2$, choose $\alpha \in S$ of degree $m(S)$, set $P = \mathrm{minpoly}_\Q(\alpha)$, and form $S' = P(S) \cup \{P(\gamma) : P'(\gamma) = 0\}$. Since $\Q(P(x)) \subseteq \Q(x)$, $P(\alpha) = 0$ drops to degree $1$, and every root $\gamma$ of $P'$ has degree $\le \deg(P') = m(S) - 1$, we have $(m(S'), k(S')) <_{\mathrm{lex}} (m(S), k(S))$. By well-founded induction and the chain rule $(\psi \circ P)' = P' \cdot (\psi' \circ P)$, $\varphi = \psi \circ P$ sends $S$ and all critical points of $\varphi$ into $\Q$.
+  \item \emph{Rational-to-$\{0, 1\}$ reduction (\id{belyi_step2}).} Given $T \subset \Q$ finite: if $|T| \le 2$, a linear polynomial maps $T \subseteq \{0, 1\}$ with no critical points. If $|T| \ge 3$, let $a = \min T$, $b = \max T$, and pick $c \in T$ with $a < c < b$. The affine map $L(X) = (X - a)/(b - a)$ sends $\{a, c, b\} \mapsto \{0, r, 1\}$ with $r = p/(p+q) \in (0, 1) \cap \Q$ ($p, q \ge 1$). The polynomial
+  \[
+    B_{p,q}(X) = \frac{(p+q)^{p+q}}{p^p q^q}\,X^p (1 - X)^q
+  \]
+  satisfies $B_{p,q}(0) = B_{p,q}(1) = 0$, $B_{p,q}(r) = 1$, and $B'_{p,q}(X) = c_{p,q} X^{p-1}(1 - X)^{q-1}(p - (p+q)X)$, so every critical point of $B_{p,q}$ maps into $\{0, 1\}$. Setting $g = B_{p,q} \circ L$ gives $|g(T)| \le |T| - 1$ (as $g(a) = g(b) = 0$) with $0, 1 \in g(T)$; strong induction on $|T|$ produces $\Psi$ and $P = \Psi \circ \varphi$.
+  \item \emph{Riemann--Hurwitz radical degree (\id{belyi_radical_decomp}).} For $Q = P(1 - P)$ and $G = \gcd(Q, Q')$ in $\Q[X]$, define $R = Q / G \in \Q[X]$. Passing to $\Qbar$ and using B\'ezout's identity for $G$, each root $\alpha$ of $Q$ has multiplicity $1$ in $R$, so $\deg R = |Z_0| + |Z_1|$ where $Z_0, Z_1$ are the disjoint root sets of $P$ and $1 - P$. Since every root of $P'$ lies in $Z_0 \cup Z_1$ and has multiplicity $e_\alpha - 1$ in $P'$, summing multiplicities gives $M - 1 = \deg(P') = (M - |Z_0|) + (M - |Z_1|)$, hence $\deg R = |Z_0| + |Z_1| = M + 1$. Since $F$ is squarefree with roots in $Z_0 \cup Z_1$, comparing root multiplicities over $\Qbar$ and dividing in $\Q[X]$ yields $F \mid R$ and $Q \mid R^{2M}$ in $\Q[X]$.
+\end{enumerate}
+
+\subsection{Elkies--Langevin--Granville Radical Lower Bound (\texttt{RadicalBound.lean})}
+To keep the library self-contained over Mathlib alone, \id{RadicalBound.lean} re-formalizes the known radical lower bound step (Granville's Corollary~1~\cite{Granville1998}; see Section~1 regarding H\o{}ystad's binary-form formalization and OpenAI's moving binary-forms Theorem~2, label \id{thm:binary}). Apply Theorem~\ref{thm:belyi} to the root set $S$ of $F \in \Z[X]$ to obtain $P, R, H, S_{\mathrm{poly}} \in \Q[X]$ with $\deg P = M \ge 1$, $R = F H$, $\deg H = M + 1 - \deg F$, and $P(1 - P) S_{\mathrm{poly}} = R^{2M}$. Clearing denominators gives positive integers $L, d_H, d_S$ and polynomials $A, H_\Z, S_\Z \in \Z[X]$ with $B := L - A \in \Z[X]$, $A + B = L$, $\deg A = M$, and
+\[
+  d_H^{2M}\,A(n) B(n) S_\Z(n) = L^2 d_S\,(F(n) H_\Z(n))^{2M}.
+\]
+For sufficiently large $n$, $|A(n)| \ge \frac{1}{2} n^M > L$ and $F(n) H_\Z(n) \neq 0$, so $A(n)$ and $B(n)$ have opposite signs with $\gcd(|A(n)|, |B(n)|) \mid L$. Applying \id{abc_int_add_eq_const} (derived from \id{ClassicalABCStatement} at $\delta := \varepsilon / M > 0$) to $(L, A(n), B(n))$ yields
+\[
+  \tfrac{1}{2} n^M \le \max(|A(n)|, |B(n)|) \le L K_\delta\,\rad\bigl(L |A(n) B(n)|\bigr)^{1+\delta}.
+\]
+Since $L |A(n) B(n)| \mid L^3 d_S (|F(n) H_\Z(n)|)^{2M}$, we obtain
+\[
+  \rad(L |A(n) B(n)|) \le L^3 d_S\,\rad(|F(n)|)\,|H_\Z(n)| \le C_1\,\rad(|F(n)|)\,n^{M + 1 - \deg F}.
+\]
+Raising both sides to $(1+\delta)^{-1}$ yields $\rad(|F(n)|) \ge c\,n^{M/(1+\delta) - (M + 1 - \deg F)} \ge c\,n^{\deg F - 1 - \varepsilon}$ because $M - M/(1+\delta) = \varepsilon/(1+\delta) \le \varepsilon$.
+
+\subsection{Hensel Lifting, CRT, and Shifted-Product Tail Bound (\texttt{LocalDensity.lean}, \texttt{Density.lean})}
+Because $f \in \Z[X]$ is squarefree over $\Q$, $\gcd(f, f') = 1$ in $\Q[X]$, giving $U f + V f' = D \in \N_{>0}$ in $\Z[X]$. For every prime $p \nmid D$, the reduction $\bar{f} \in \mathbb{F}_p[X]$ is nonzero (so $\rho_f(p) \le \deg f$) and simple at every root, so the Taylor expansion $p^{m+1} \mid f(a + t p^m) - f(a) - t p^m f'(a)$ lifts each root modulo $p^m$ ($m \ge 1$) uniquely to a root modulo $p^{m+1}$, proving $\rho_f(p^k) = \rho_f(p) \le \deg f$ for all $k \ge 1$. For $k \ge 2$, comparison with $\sum_p p^{-2} < \infty$ establishes \id{Multipliable} for the Euler product and the positivity equivalence $c_{f,k} > 0 \iff \texttt{LocallyAdmissible}\ f\ k$ (via \id{Real.exp} of $\sum' \log(1 - \rho_f(p^k)/p^k)$ when all factors are positive, and \id{hasProd_zero_of_exists_eq_zero} when a factor vanishes).
+
+To prove Theorem~\ref{thm:density} for $\deg f = d \ge 1$ (degree $0$ is handled directly in \id{granville_kfree_density_tendsto}), fix $\varepsilon > 0$ and a prime cutoff $M \ge \max(2, D)$ such that $|\prod_{p \le M} (1 - \rho_f(p^k)/p^k) - c_{f,k}| < \varepsilon/5$ and $d / M < \varepsilon/5$. By Chinese Remainder Theorem induction and periodic block counting, the truncated count $S_M(N) = \#\{1 \le n \le N : \forall p \le M,\ p^k \nmid f(n)\}$ satisfies $S_M(N)/N \to \prod_{p \le M} (1 - \rho_f(p^k)/p^k)$. Since $2 \le M$, every $n \in S_M(N)$ has $f(n) \neq 0$. Setting $\delta := \varepsilon / (5d)$, any $n \in S_M(N) \setminus S(N)$ has a prime $p > M$ with $p^k \mid f(n)$:
+\begin{itemize}
+  \item \emph{Medium primes $M < p \le \delta N$:} By the single-modulus bound and $\rho_f(p^k) \le d$, the union contributes at most $\sum_{M < p \le \delta N} d(N/p^2 + 1) \le d N / M + d \delta N < (2\varepsilon/5) N$. No Prime Number Theorem or Chebyshev estimate is needed.
+  \item \emph{Large primes $p > \delta N$:} Since $k \ge 2$, $p^2 \mid f(n)$. Suppose for contradiction that the set $A \subseteq [1, N]$ of such $n$ has $|A| \ge (\varepsilon/5) N$. Choose $h_0 \ge 1$ exceeding all integer differences of roots of $f$ in $\Qbar$, so that $f(X)$ and $f(X + h)$ are coprime in $\Q[X]$ for every $h \ge h_0$. Removing $n < (\varepsilon/20) N$ and pigeonholing into residue classes modulo $h_0$ yields an integer $h \in [h_0, H]$ (with $H$ depending only on $f, \varepsilon$) and $n \in A$ with $n \ge (\varepsilon/20) N$ such that $n + h \in A$. For $N$ large enough that $\delta N$ exceeds the B\'ezout resultant $R_h$ of $f(X)$ and $f(X + h)$, the primes $p_1, p_2 > \delta N$ with $p_1^2 \mid f(n)$ and $p_2^2 \mid f(n + h)$ must be distinct. Therefore $p_1^2 p_2^2 \mid F_h(n) := f(n) f(n + h)$, so
+  \[
+    \rad(|F_h(n)|) \le \frac{|F_h(n)|}{p_1 p_2} \le \frac{C_h}{\delta^2}\,N^{2d - 2},
+  \]
+  contradicting Theorem~\ref{thm:radical} applied at $\varepsilon_{\mathrm{rad}} = 1/2$ to the squarefree degree-$2d$ polynomial $F_h(X) = f(X) f(X + h)$, which gives $\rad(|F_h(n)|) \ge c_h ((\varepsilon/20) N)^{2d - 3/2}$.
+\end{itemize}
+Combining the five $\varepsilon/5$ budgets yields $\lim_{N \to \infty} \texttt{countNat}\ f\ k\ N / N = c_{f,k}$. Theorem~\ref{thm:infinitude} follows immediately: if \id{LocallyAdmissible}\,$f$\,$k$ fails at $p$, every value $f(n)$ is divisible by $p^k$ so no value is $k$-free; if it holds, $c_{f,k} > 0$, whereas a finite set of $k$-free values would force density $0$.
+
+\section{Computational Verification and Concrete Examples}
+
+All asymptotic theorems (Theorems~\ref{thm:belyi}--\ref{thm:sharpness}) are proved in Lean~4. As an independent witness and sanity check on concrete polynomials, the pure-stdlib Python scripts \id{verify/verify.py} and \id{verify/stress.py} evaluate exact $\Q[X]$ polynomial Bely\u{\i} decompositions, exact Sylvester resultants, exact Hensel local root counts, and exact finite-range empirical $k$-free counts.
+
+\begin{claim}[Exact Polynomial Bely\u{\i}, Hensel, and Empirical Verification]\label{comp:python}
+Implemented in \id{verify/verify.py} and \id{verify/stress.py} (Python standard library only; exact integer and rational arithmetic in every algebraic and counting check, refusing \texttt{\small python3 -O}):
+\begin{enumerate}
+  \item Verifies 6 exact $\Q[X]$ polynomial Bely\u{\i} certificates (Table~\ref{tab:belyi}) by two independent exact routes: polynomial GCD/division in \id{verify/verify.py} (asserting $\deg R = \deg P + 1$, $F \mid R$, $\deg H = \deg P + 1 - \deg F$, $P(1 - P) \mid R^{2 \deg P}$, and $\rad(P') \mid R$) and, in \id{verify/stress.py} with zero calls to \id{verify.py}'s polynomial division/GCD routines, exact fraction-free Bareiss--Sylvester determinants, exact Lagrange interpolation of the critical-value resultant $\operatorname{Res}_X(P'(X), P(X) - y)$ and root-value resultant $\operatorname{Res}_X(F(X), P(X) - y)$, and exact Sylvester matrix rank confirming $|Z_0| + |Z_1| = \deg P + 1$.
+  \item Verifies 5 exact Sylvester resultant conductors $\operatorname{Res}(f, f') \neq 0$, 73 exact brute-force Hensel identities $\rho_f(p^k) = \rho_f(p) \le \deg f$, and 68 independent Newton--Hensel recomputations.
+  \item Verifies the local obstruction of $X^4 + 3X^2 + 8$ ($\rho(4) = 4$, zero squarefree values on $1 \le n \le 10{,}000$, positive cubefree count $6{,}938$), 6 exact empirical $k$-free counts compared against truncated Euler products (Table~\ref{tab:empirical}), 5 independent full-factorization count recomputations, 4 boundary/excluded cases, 11/11 rejected live mutations, and a full 8-file (3{,}746-line) Lean source token scan.
+\end{enumerate}
+\end{claim}
+
+\begin{table}[htbp]
+\centering
+\caption{Exact $\Q[X]$ Polynomial Bely\u{\i} certificates verified independently by \id{verify/verify.py} (exact GCD/division) and \id{verify/stress.py} (exact Bareiss--Sylvester resultants and rank), confirming $\deg R = |Z_0| + |Z_1| = \deg P + 1$, $F \mid R$, $P(1-P) \mid R^{2 \deg P}$, and all critical values of $P$ in $\{0, 1\}$.}
+\label{tab:belyi}
+\vspace{4pt}
+\begin{tabular}{lcccc}
+\toprule
+Polynomial $F(X)$ & $\deg F$ & $M = \deg P$ & $\deg R = M + 1$ & $\deg H = M + 1 - \deg F$ \\
+\midrule
+$X^2 + 1$ & 2 & 2 & 3 & 1 \\
+$X^4 + 1$ & 4 & 4 & 5 & 1 \\
+$X^4 + 2$ & 4 & 4 & 5 & 1 \\
+$X(X-1)(X-3)$ & 3 & 3 & 4 & 1 \\
+$X^3 - 3X + 1$ & 3 & 12 & 13 & 10 \\
+$32X^5 - 40X^3 + 10X - 1$ & 5 & 20 & 21 & 16 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Computational observation (not a proof of the limit): exact empirical $k$-free counts up to $N$ versus floating-point truncated Euler products $\prod_{p \le 1000} (1 - \rho_f(p^k)/p^k)$ computed by \id{verify/verify.py}. Both $X^5 - X - 1$ ($k=2$) and reducible $X^6 + 1$ ($k=2$) lie outside unconditional $k = d - 2$ irreducible results.}
+\label{tab:empirical}
+\vspace{4pt}
+\begin{tabular}{lcccccc}
+\toprule
+Polynomial $f(X)$ & $k$ & $N$ & Exact count & Empirical density & $\prod_{p \le 1000}$ & $|\text{diff}|$ \\
+\midrule
+$X^4 + 1$ & 2 & 10{,}000 & 9{,}803 & 0.980300 & 0.980939 & 0.000639 \\
+$X^4 + 2$ & 2 & 10{,}000 & 7{,}564 & 0.756400 & 0.756785 & 0.000385 \\
+$X^5 - X - 1$ & 2 & 2{,}000 & 1{,}967 & 0.983500 & 0.982737 & 0.000763 \\
+$X^6 + 1$ & 2 & 1{,}000 & 868 & 0.868000 & 0.867879 & 0.000121 \\
+$X^4 + 3X^2 + 8$ & 2 & 10{,}000 & 0 & 0.000000 & 0.000000 & 0.000000 \\
+$X^4 + 3X^2 + 8$ & 3 & 10{,}000 & 6{,}938 & 0.693800 & 0.693707 & 0.000093 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Verification}
+
+\paragraph{Hardware and software.}
+All fresh-unzip replays were run on an Apple M5 Max (128 GB unified memory) using Lean \id{4.34.1} (\id{leanprover/lean4:v4.34.1}), Python \id{3.12.13}, macOS system Python \id{3.9.6}, and Mathlib commit \id{d13f23b723b8a846827a245b89c10fc7d3f11612}.
+
+\paragraph{Lean 4 build, kernel check, axioms, and mutations.}
+From a fresh unzip of the clean source archive (no \id{.lake/} build caches included):
+\begin{verbatim}
+cd lean
+lake build
+lake env leanchecker GranvilleSquarefree
+lake env lean AxiomCheck.lean
+\end{verbatim}
+\begin{itemize}
+  \item \texttt{\small lake build}: completes all 8{,}931 jobs with exit code 0, zero errors, and zero warnings across all six library modules (runtime 110.46 s; \id{logs/lean_replay.log}).
+  \item \texttt{\small lake env leanchecker GranvilleSquarefree}: independently checks the compiled kernel environment with exit code 0 (runtime 23.48 s; \id{logs/lean_replay.log}).
+  \item \texttt{\small lake env lean AxiomCheck.lean}: verifies by \id{rfl} all 8 definitions against verbatim inline copies of the comparator definitions from \id{OAI.NumberTheory.ABC} and \id{OAI.QuarticPowerFree}, and prints only \texttt{\small propext}, \texttt{\small Classical.choice}, and \texttt{\small Quot.sound} for all 15 audited theorems (runtime 8.87 s; \id{logs/axioms.log}). Zero \id{sorry}, \id{admit}, \id{native_decide}, \id{ofReduceBool}, \id{unsafe}, \id{implemented_by}, \id{extern}, or custom axioms appear anywhere in the 8 Lean source files.
+  \item \emph{Lean mutation tests:} 3/3 tampered inputs were rejected by \texttt{\small lake env lean} (\id{logs/lean_replay.log}): replacing exponent $1+\varepsilon$ by $2+\varepsilon$ in \id{ClassicalABCStatement}; calling \id{granville_kfree_density_tendsto} with $k = 1$; and calling \id{granville_squarefree_infinite_iff} on $f(X) = X^2$.
+\end{itemize}
+
+\paragraph{Python verifier and stress suite.}
+From a fresh unzip (or via \texttt{\small bash reproduce.sh --python}):
+\begin{verbatim}
+python3 -B -I verify/verify.py
+python3 -B -I verify/stress.py
+python3 -B -I -O verify/verify.py   # expected: RuntimeError (refuses -O)
+python3 -B -I -O verify/stress.py   # expected: RuntimeError (refuses -O)
+\end{verbatim}
+\begin{itemize}
+  \item \id{verify/verify.py} runs in 52.21 s on Python \id{3.12.13} (\id{logs/verify.log}) and 158.20 s on isolated \id{/usr/bin/python3} \id{3.9.6} (\id{logs/python39_isolated.log}), matching outputs digit for digit. It checks exact algebraic certificates, resultant conductors, Hensel identities, and finite-range counts; it does not check the Lean~4 proof.
+  \item \id{verify/stress.py} runs in 0.85 s on Python \id{3.12.13} (\id{logs/stress.log}) and 0.73 s on Python \id{3.9.6} (\id{logs/python39_isolated.log}), independently re-verifying all 6 Bely\u{\i} certificates via exact Bareiss--Sylvester resultants and matrix rank, rejecting 11/11 live mutations (9 Bely\u{\i} corruptions rejected by both verifiers, including $P(X) = X^2$ for $F(X) = X^2 + 1$, plus 1 incomplete resultant conductor and 1 ramified Newton--Hensel invocation), and confirming \texttt{\small -O} refusal on both scripts (\id{logs/optimized_refused.log}).
+\end{itemize}
+
+\section{Scope and Limits}
+
+\begin{enumerate}
+  \item \emph{Conditional status and comparator interface.} Theorems~\ref{thm:radical}, \ref{thm:density}, and \ref{thm:infinitude} are proved in Lean~4 as explicit implications \id{ClassicalABCStatement} $\to \dots$ without importing \id{openai/math}; \id{AxiomCheck.lean} checks \id{rfl} against verbatim inline copies of OpenAI's comparator definitions (commit \id{0a7d702ba75d}), not by importing OpenAI's compiled declarations. OpenAI's proof of $abc$ has not undergone human peer review.
+  \item \emph{Re-formalization status of intermediate steps.} Theorem~\ref{thm:belyi} re-formalizes the classical elementary polynomial Bely\u{\i} lemma over $\Q[X]$, whose content is already formalized in Lean as \id{exists_belyi} in \id{openai/math} (commit \id{0a7d702ba75d}) and whose existence part is \id{exists_aeval_mem_and_critVal_mem_zeroOne} in \id{lana-agents/belyi}~\cite{LanaBelyi2026} and \id{exists_polynomial_aeval_mem_criticalValues_subset} in \id{TauCetiProject/TauCeti}. Theorem~\ref{thm:radical} is a self-contained re-formalization of the known Elkies--Langevin--Granville radical lower bound (Granville's Corollary~1~\cite{Granville1998}; it appears to follow from H\o{}ystad's binary-form Lean formalization and from OpenAI's moving binary-forms Theorem~2, label \id{thm:binary}). The main contribution of the package is the complete standalone Lean~4 formalization of Theorems~\ref{thm:euler}--\ref{thm:sharpness} (exact density and infinitude equivalence for squarefree and $k$-free polynomial values).
+  \item \emph{Scope of polynomial domain.} Our formalization treats univariate polynomials $f \in \Z[X]$ evaluated at positive integers $n \in \N_{>0}$ (and $n \in \N$ in Theorem~\ref{thm:infinitude}). Multivariable polynomials as in Poonen~\cite{Poonen2003}, homogeneous binary forms $F(x, y)$, and quantitative error terms beyond $o(X)$ are not formalized here.
+  \item \emph{Audited interface versus internal lemmas.} Table~\ref{tab:lean-map} lists all 15 audited headline Lean declarations (all checked by \id{AxiomCheck.lean}). Internal helper lemmas in \id{GranvilleSquarefree/} are machine-checked by Lean~4 and \id{leanchecker} without separate prose-to-Lean audits. All 8 Lean files, Python scripts, and texts are original (code MIT, text and logs CC~BY~4.0), importing only Mathlib (\id{d13f23b723b8}, Apache-2.0).
+  \item \emph{Sources read and channel limits.} The Lean proofs are self-contained from Mathlib. Granville~\cite{Granville1998} was read in the author's copy linked in the bibliography: the introduction, Theorems~1--6, Corollary~1 and the bibliography. The other historical papers~\cite{Belyi1980,Erdos1953,Hooley1967,Elkies1991,Langevin1993,Poonen2003,Browning2011} were consulted via bibliographic metadata and abstracts rather than full-text copies; no internal theorem or page numbers from them are asserted, and the results of Erd\H{o}s and Hooley are stated as Granville summarizes them. The $k$-free extension ($k \ge 2$) and the exact infinitude equivalence are attributed to Granville's method, since his theorems are stated for squarefree values. OpenAI's two comparator files, their documentation, the LaTeX source of \emph{The abc conjecture}, and \id{BelyiPolynomial.lean} (commit \id{0a7d702ba75d}; paths in Section~1) were read directly, as were the two \id{lana-agents/belyi} files named there. Direct \id{export.arxiv.org} and OpenAlex \id{cites:} API endpoints hit HTTP~429 on 2026-12-14, and unauthenticated GitHub code-search API returns HTTP~401; these channels were covered via \id{site:arxiv.org} web queries, full 162-citer pagination on Semantic Scholar Graph API for~\cite{Granville1998}, DataCite/Zenodo, GitHub REST API repository/tree/PR queries, and \id{site:github.com} web-indexed code searches.
+  \item \emph{Role of floating-point output in Table~\ref{tab:empirical}.} The truncated Euler product values in Table~\ref{tab:empirical} use floating-point multiplication solely as finite-range numerical checks; no floating-point calculation enters any Lean proof or exact algebraic certificate assertion.
+  \item \emph{Review status.} This preprint and its accompanying formalization have not undergone human peer review.
+\end{enumerate}
+
+\section{AI Disclosure}
+
+Text and code were produced with substantial help from AI systems; the author directed the work.
+
+\begin{thebibliography}{10}
+
+\bibitem{Belyi1980}
+G.~V.~Bely\u{\i},
+\emph{On Galois extensions of a maximal cyclotomic field},
+Mathematics of the USSR-Izvestiya \textbf{14} (1980), no.~2, 247--256
+(Russian original, Izv.\ Akad.\ Nauk SSSR Ser.\ Mat.\ 1979).
+DOI: \href{https://doi.org/10.1070/IM1980v014n02ABEH001096}{10.1070/IM1980v014n02ABEH001096}.
+
+\bibitem{Browning2011}
+T.~D.~Browning,
+\emph{Power-free values of polynomials},
+Archiv der Mathematik \textbf{96} (2011), no.~2, 139--150.
+DOI: \href{https://doi.org/10.1007/s00013-011-0224-7}{10.1007/s00013-011-0224-7}.
+
+\bibitem{Elkies1991}
+N.~D.~Elkies,
+\emph{ABC implies Mordell},
+International Mathematics Research Notices \textbf{1991} (1991), no.~7, 99--109.
+DOI: \href{https://doi.org/10.1155/S1073792891000144}{10.1155/S1073792891000144}.
+
+\bibitem{Erdos1953}
+P.~Erd\H{o}s,
+\emph{Arithmetical properties of polynomials},
+Journal of the London Mathematical Society \textbf{s1-28} (1953), no.~4, 416--425.
+DOI: \href{https://doi.org/10.1112/jlms/s1-28.4.416}{10.1112/jlms/s1-28.4.416}.
+
+\bibitem{Granville1998}
+A.~Granville,
+\emph{ABC allows us to count squarefrees},
+International Mathematics Research Notices \textbf{1998} (1998), no.~19, 991--1009.
+DOI: \href{https://doi.org/10.1155/S1073792898000592}{10.1155/S1073792898000592}.
+Author's copy: \url{https://dms.umontreal.ca/~andrew/PDF/polysq3.pdf}.
+
+\bibitem{Hooley1967}
+C.~Hooley,
+\emph{On the power free values of polynomials},
+Mathematika \textbf{14} (1967), no.~1, 21--26.
+DOI: \href{https://doi.org/10.1112/S002557930000797X}{10.1112/S002557930000797X}.
+
+\bibitem{LanaBelyi2026}
+Lana Agents,
+\emph{Belyi's theorem in Lean~4},
+GitHub repository \texttt{lana-agents/belyi} (created 2026; README read on 2026-12-23), \url{https://github.com/lana-agents/belyi}.
+
+\bibitem{Langevin1993}
+M.~Langevin,
+\emph{Cas d'\'egalit\'e pour le Th\'eor\`eme de Mason et applications de la conjecture (abc)},
+Comptes rendus de l'Acad\'emie des sciences. S\'erie I -- Math\'ematique \textbf{317} (1993), no.~5, 441--444.
+DOI: \href{https://doi.org/10.3406/cras.1993.57389}{10.3406/cras.1993.57389}.
+
+\bibitem{Poonen2003}
+B.~Poonen,
+\emph{Squarefree values of multivariable polynomials},
+Duke Mathematical Journal \textbf{118} (2003), no.~2, 353--373.
+DOI: \href{https://doi.org/10.1215/S0012-7094-03-11826-8}{10.1215/S0012-7094-03-11826-8}.
+
+\bibitem{Prizmic2026a}
+M.~V.~Prizmic,
+\emph{Consequences of Alp\"oge's announced statements, with Lean derivations: from Fermat--Catalan and Pillai to Artin's primitive root conjecture and Serre's uniformity question},
+Zenodo (2026).
+DOI: \href{https://doi.org/10.5281/zenodo.24985078}{10.5281/zenodo.24985078}.
+
+\bibitem{Prizmic2026b}
+M.~V.~Prizmic,
+\emph{Erd\H{o}s Problem \#373 and other abc consequences proved unconditionally in Lean via OpenAI's abc theorem, with OEIS conjecture proofs (snapshot of 13 December 2026, b)},
+Zenodo (2026).
+DOI: \href{https://doi.org/10.5281/zenodo.25135074}{10.5281/zenodo.25135074}.
+
+\end{thebibliography}
+
+\end{document}

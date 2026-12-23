@@ -1,0 +1,327 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage[utf8]{inputenc}\usepackage[T1]{fontenc}\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,enumitem,microtype,caption}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\usepackage{tikz}\usetikzlibrary{positioning}
+\hypersetup{pdftitle={New bounds and exact values in extremal graph theory, Ramsey theory and combinatorial design},pdfauthor={Aditya Reddy Pullagurla}}
+\newtheorem{theorem}{Theorem}\newtheorem{proposition}[theorem]{Proposition}\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}\newtheorem{caselemma}{Lemma}\renewcommand{\thecaselemma}{\Alph{caselemma}}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}
+\newcommand{\ex}{\mathrm{ex}}\newcommand{\pen}{\mathrm{pen}}\newcommand{\capp}{\mathrm{cap}}\newcommand{\rcr}{\overline{\mathrm{cr}}}
+\newcommand{\Ktf}{K_{2,5}}\newcommand{\Kte}{K_{2,8}}
+\newcommand{\file}[1]{\texttt{\small #1}}
+\input{tables/counts.tex}
+\setlength{\tabcolsep}{4.5pt}\captionsetup{font=small}\emergencystretch=1.5em
+\title{New bounds and exact values in extremal graph theory,\\ Ramsey theory and combinatorial design\\[4pt]\large \NA{} improved table entries, \Nexact{} new exact values, and a second proof of $R(\Ktf,\Kte)=22$\\ (computer-assisted)}
+\author{Aditya Reddy Pullagurla\\ \small ORCID \href{https://orcid.org/0009-0005-2870-4637}{0009-0005-2870-4637}}
+\date{23 December 2026}
+\begin{document}\maketitle
+\begin{abstract}\noindent
+We report \NA{} explicit constructions improving the best bounds we could find for graphs of girth at least 5, 6, 7 and 8, symmetric Zarankiewicz numbers, bi-regular cages of girth 7, 8, 10 and 12, the rectilinear crossing number of $K_{67}$, sets without three-term progressions, and intercalates in Latin squares. We give a second, independent proof that $R(\Ktf,\Kte)=22$, a value first announced in the computation records \emph{ramsey-cells} in October 2026; ours combines written counting lemmas with 2874 unsatisfiability proofs checked by the formally verified checker \textsf{cake\_lpr}. We determine \Nunc{} bipartite extremal numbers with prescribed part sizes, \NrectunI{} of $\ex(m,n;\{C_4,C_6\})$ and \NrectunBA{} of $\ex(m,n;\{C_4,C_6,C_8\})$, by unsatisfiability proofs checked in the same way, and \Ncond{} more under the assumption that the published but unrefereed lists of extremal graphs of Afzaly and McKay are complete. A point-and-line splitting of a projective plane of order $q$ explains several of the bounds and gives $z(q^2+q+1+k;2)\ge(q+1)(q^2+q+1)+(k+1)^2$ in a stated range. We also give an independent witness for $R(C_4,K_{1,102})=113$, a value stated earlier by others. Every construction comes with a certificate and a checker. We separate unconditional, conditional and rediscovered results throughout.
+\end{abstract}
+
+\section{Introduction}
+Many tables in extremal combinatorics have entries that a single explicit object can improve and that anyone can check. This paper collects the outcome of a systematic computer search over several such tables, together with exact Ramsey and bipartite extremal numbers. Its results fall into groups that should not be confused.
+\begin{description}[leftmargin=1.2em,itemsep=2pt]
+\item[Exact, unconditional (Sections~\ref{sec:exact} and~\ref{sec:sat}).] \Nunc{} bipartite extremal numbers with prescribed part sizes. A second proof of $R(\Ktf,\Kte)=22$ and an independent witness for $R(C_4,K_{1,102})=113$; both values are due to others.
+\item[Exact, conditional (Section~\ref{sec:lists}).] \Ncond{} bipartite extremal numbers, valid if certain published lists are complete.
+\item[A construction (Section~\ref{sec:split}).] A general lower bound for $z(n;2)$ just above the order of a projective plane.
+\item[Bounds (Section~\ref{sec:bounds}).] \NA{} improved entries in nine families. None is claimed to be optimal.
+\end{description}
+Table~\ref{tab:summary} compares the main results with the best earlier values, and Figure~\ref{fig:split} shows the construction of Section~\ref{sec:split}. Section~\ref{sec:known} lists values that we recomputed but which others found first, and Section~\ref{sec:neg} lists negative results. Section~\ref{sec:verif} describes verification and its limits. All comparisons with earlier work are as of 23~December 2026.
+
+\begin{table}[t]\centering\small
+\begin{tabular}{@{}p{5.3cm}p{4.4cm}p{3.6cm}l@{}}\toprule
+quantity & best earlier value & this paper & Sec.\\\midrule
+$R(C_4,K_{1,102})$ & $=113$~\cite{lnv}; $\le113$~\cite{Boz} & $=113$, independent witness & \ref{sec:exact}\\
+$R(\Ktf,\Kte)$ & $22$--$23$~\cite{LoM3,DS1}; $22$ announced in~\cite{RC} & $=22$, second proof & \ref{sec:exact}\\
+$\ex(m,n;\{C_4,C_6\})$, $\ex(m,n;\{C_4,C_6,C_8\})$ & no table found & \Nunc{} exact values & \ref{sec:sat}\\
+the same and $z(m,n;2,2)$ & no table found; for $z$, lower bounds in~\cite{Bor} & \Ncond{} exact values if the lists of~\cite{AM} are complete & \ref{sec:lists}\\
+$z(93;2)$, $z(96;2)$ & $\ge918$, $\ge940$~\cite{Jac} & $\ge919$, $\ge944$ & \ref{sec:bounds}\\
+$\rcr(K_{67})$ & $\le283234$~\cite{CLKJ} & $\le283224$ & \ref{sec:bounds}\\
+girth 5--8, bi-regular cages, $a(m)$, intercalates, $z(n;2)$, $\rcr$ & tables of~\cite{Mar,GJJV,Jac,Loop,GJV,Wro,OEIS,CLKJ} & \NA{} improved entries (class~A, all families) & \ref{sec:bounds}\\\bottomrule
+\end{tabular}
+\caption{Main results. ``No table found'' means that our search for earlier work (Section~\ref{sec:verif}) found no table of exact values; general upper bounds are cited in Section~\ref{sec:cond}.}\label{tab:summary}
+\end{table}
+
+\begin{figure}[t]\centering
+\begin{tikzpicture}[x=1.15cm,y=1.05cm,every node/.style={font=\footnotesize},
+  pt/.style={circle,draw,fill=white,inner sep=1.6pt},ln/.style={rectangle,draw,fill=white,inner sep=2.2pt},
+  newpt/.style={circle,draw=red!70!black,fill=red!15,inner sep=1.8pt},newln/.style={rectangle,draw=blue!70!black,fill=blue!15,inner sep=2.4pt}]
+\def\cols{1/1,2/2,3/3,4/4,5/5,6/6,7/7,9/q{+}1}
+\foreach \c/\t in \cols {\node[ln] (L\c) at (\c,2) {}; \node[pt] (P\c) at (\c,1) {}; \draw[gray] (L\c)--(P\c);
+  \node[above=1pt of L\c,xshift=-7pt,gray] {\scriptsize$\t$};}
+\node at (8,2) {$\cdots$}; \node at (8,1) {$\cdots$};
+\foreach \i/\x in {1/2.5,2/4.5,3/6.5} {\node[newpt,label=above:{$p_\i$}] (p\i) at (\x,3.6) {}; \node[newln,label=below:{$l_\i$}] (l\i) at (\x,-0.6) {};}
+\foreach \i/\c in {1/1,2/1,1/2,3/2,2/3,3/3,3/4,2/5,1/6,1/7,1/9} \draw[red!70!black] (p\i)--(L\c);
+\foreach \j/\c in {3/1,2/2,1/3,1/4,2/4,1/5,3/5,2/6,3/6,2/7,2/9} \draw[blue!70!black] (l\j)--(P\c);
+\foreach \i in {1,2,3} \draw[dashed,violet,thick] (p\i)--(l\i);
+\node[left] at (0.4,2) {lines $x$ through $z$}; \node[left] at (0.4,1) {points $x$ of $L$};
+\node[left] at (0.4,3.6) {new points}; \node[left] at (0.4,-0.6) {new lines};
+\end{tikzpicture}
+\caption{Schematic of Theorem~\ref{thm:split} in the incidence graph (points as circles, lines as squares), with the choice used for $k=2$ in Corollary~\ref{cor:split}: $a=b=f=3$, $R_x$ for $x=1,\dots,6$ equal to $\{1,2\},\{1,3\},\{2,3\},\{3\},\{2\},\{1\}$, $T_x$ equal to $\{3\},\{2\},\{1\},\{1,2\},\{1,3\},\{2,3\}$, and $R_x=\{1\}$, $T_x=\{2\}$ for $x\ge7$. Grey: line $x$ meets $L$ in point $x$. Red: $p_i$ on line $x$ ($i\in R_x$). Blue: point $x$ on $l_j$ ($j\in T_x$). Dashed: $p_i$ on $l_i$. The rest of the plane, without $z$ and $L$, is not drawn. Two new points share at most one line, two new lines share at most one point, and no dashed edge closes a 4-cycle, as conditions (1)--(3) require.}\label{fig:split}
+\end{figure}
+
+
+\paragraph{Classes of improvement.} An entry is in \emph{class~A} if it beats every published or publicly posted value we found \emph{and} every value we could derive from published objects by simple steps (deleting vertices, adding vertices greedily, products). It is in \emph{class~B} if it beats the published table but follows from known objects by such a step, or, for girth~5, if it improves the table by a single edge. Class~B entries are corrections of tables rather than discoveries; they are listed in the data package and are not counted in the abstract. The derivation searches are heuristic, so an entry with margin one in class~A may still turn out to be class~B.
+
+\section{Two Ramsey numbers found earlier by others}\label{sec:exact}
+\subsection{$R(C_4,K_{1,102})=113$}
+\begin{theorem}\label{thm:c4star} $R(C_4,K_{1,102})=113$.\end{theorem}
+\paragraph{Priority.} The quantity $R(C_4,K_{1,n})$ is the subject of Erd\H{o}s Problem~552~\cite{E552}. The value 113 was stated first in the public repository~\cite{lnv} (8 December 2026), with a 10-regular $C_4$-free witness on 112 vertices and the parity argument below, and the upper bound $R(C_4,K_{1,102})\le113$ is Proposition~12 of the first version of~\cite{Boz}. As noted in~\cite{lnv}, $113$ is the value of the formula $q^2-t$ of Zhang, Chen and Cheng~\cite{ZCC} for $R(C_4,K_{1,q(q-1)-t})$ at $q=11$, $t=8$, outside the range of $t$ for which they prove it. We found the value independently; our witness is not regular. We claim no priority.
+\begin{proof} \emph{Lower bound.} The Erd\H{o}s--R\'enyi polarity graph of $PG(2,11)$ has 133 vertices. Deleting a suitable set of 21 vertices, found with a SAT solver, leaves a $C_4$-free graph on 112 vertices with 585 edges and minimum degree 10. In its complement every degree is at most $111-10=101$, so there is no $K_{1,102}$. The graph is included as an edge list, together with its embedding in the polarity graph, which a second program checks.
+
+\emph{Upper bound} (Boza~\cite[Proposition~12]{Boz}; the parity argument also appears in~\cite{lnv} and, for a family with $d\ge14$, in~\cite{Yu552}, and~\cite{Kaw} covers this case by another argument). Suppose a $C_4$-free graph on 113 vertices has minimum degree at least 11, and let $v$ have degree $D$. The vertices at distance two reached from different neighbours of $v$ are distinct, and each neighbour of $v$ has at most one neighbour inside $N(v)$. Hence $113\ge 1+D+10D-2\lfloor D/2\rfloor$. For $D\ge12$ the right side is at least 121, so the graph is 11-regular on 113 vertices, which is impossible because $11\cdot113$ is odd. So in every colouring of $K_{113}$ without a $C_4$ in the first colour, some vertex has degree at most 10 in that colour and therefore at least 102 in the other.\end{proof}
+
+\subsection{A second proof that $R(K_{2,5},K_{2,8})=22$}
+\begin{theorem}\label{thm:main} $R(\Ktf,\Kte)=22$.\end{theorem}
+\paragraph{Priority.} The value 22 was first announced in the archive \emph{ramsey-cells}~\cite{RC} (versions of 6 and 8 October 2026), which refutes 23\,886 cases by computer; the version of 8 October adds a Lean theorem that takes certain \textsf{cake\_lpr} verdicts as axioms. Its authors describe it as an unreviewed computation record and invite independent verification and readable proofs. We found it only after completing the proof below. The two proofs differ in their case division: theirs classifies degree sequences and the neighbourhood of a root, ours uses the lemmas of Appendix~\ref{app:lemmas} and has 2804 case groups. We claim the proof, not the value.
+
+Before that, the bounds $22\le R(\Ktf,\Kte)\le 23$ were due to Lortz and Mengersen~\cite{LoM3}, and the value is still listed as $22$--$23$ in revision~18 of Radziszowski's survey~\cite[Table~IVc]{DS1}. Recent work on nearby pairs~\cite{DV,SS} and on the asymptotics of $R(K_{m,\alpha n},K_{m,n})$~\cite{LiuDu} does not treat this one. We need a colouring of $K_{21}$ and a proof that $K_{22}$ has none.
+
+\paragraph{Convention.} A colour class contains $K_{2,m}$ exactly when some two vertices have $m$ common neighbours in that colour; the colour of the edge between them is irrelevant. So a colouring of $K_n$ has no blue $\Ktf$ and no red $\Kte$ if and only if every pair $u\ne v$ satisfies
+\[ b(u,v):=|N_B(u)\cap N_B(v)|\le 4,\qquad r(u,v):=|N_R(u)\cap N_R(v)|\le 7 .\]
+
+\paragraph{Lower bound.} Colour the edge $ij$ of $K_{21}$ red if and only if \[(j-i)\bmod 21\in\{1,3,4,5,6,9,12,15,16,17,18,20\}.\] This is a circulant colouring with red degree 12 and blue degree 8. Its largest red codegree is 7 and its largest blue codegree is 4, so $R(\Ktf,\Kte)\ge22$.
+
+\paragraph{Upper bound: structure of the proof.} Suppose $K_{22}$ has such a colouring. Write $d_v$ for the blue degree of $v$ and let $\Delta$ and $\delta$ be the largest and smallest blue degree. The lemmas of Appendix~\ref{app:lemmas} show that $7\le d_v\le 11$ for all $v$, that $186\le\sum_v d_v\le212$, and hence that $\Delta\in\{9,10,11\}$. We fix a vertex $0$, let $N=N_B(0)$ and $M=N_R(0)$, and split into the cases of Table~\ref{tab:cases}. In each case the lemmas restrict the blue graph $G_B[N]$ to a finite list of graphs up to isomorphism, produced by \texttt{geng} from the \textsf{nauty} package~\cite{nauty,nautyweb}. For each listed graph, the existence of a colouring extending it is a propositional formula, which was shown to be unsatisfiable.
+
+\begin{table}[ht]\centering\small
+\footnotesize\begin{tabular}{@{}lp{4.1cm}p{5.9cm}r@{}}\toprule
+case & vertex 0 & graphs allowed for $G_B[N]$ & groups\\\midrule
+$\Delta=11$ & degree 11 & 4-regular on 11 vertices & 266\\
+$\Delta=9$, (9-1) & degree 9, all neighbours of degree 9 & max.\ degree $\le3$, 12--13 edges, 9 vertices & 123\\
+$\Delta=9$, (9-2) & degree 9 (or 8, see caption) & max.\ degree $\le3$, 9 vertices, $\sum_x\max(0,2-\lambda_x)\le3$ & 790\\
+$\Delta=10$, $\delta=7$ & degree 7 & max.\ degree $\le2$, 7 vertices & 29\\
+$\Delta=10$, $\delta=8$, (ii-1) & degree 9, all neighbours of degree 9 & max.\ degree $\le3$, 12--13 edges, 9 vertices & 123\\
+$\Delta=10$, $\delta=8$, rest & degree 8 & max.\ degree $\le3$, $\le4$ isolated, 8 vertices & 420\\
+$\Delta=10$, $\delta\ge9$, (iii-1) & degree 9, all neighbours of degree 9 & max.\ degree $\le3$, 12--13 edges, 9 vertices & 123\\
+$\Delta=10$, $\delta\ge9$, (iii-A) & degree 10 with a degree-10 neighbour & max.\ degree $\le4$, $\ge19$ edges, 10 vertices & 906\\
+$\Delta=10$, $\delta\ge9$, (iii-B) & degree 10, no such neighbour & by degree sequence & 24\\\bottomrule
+\end{tabular}
+\caption{The case tree; the groups sum to 2804. A group is closed by a refutation of its own formula or by a further split. The 790 groups of (9-2) are also closed all at once by taking a degree-8 vertex as vertex~0, which leaves only 46 graphs on 8 vertices of maximum degree at most 2. In the row ``rest'', a group may be split into colourings in which some degree-8 vertex has no blue neighbour of degree 10 (46 graphs) and the remaining ones.}\label{tab:cases}
+\end{table}
+
+\paragraph{Symmetry breaking.} After fixing vertex 0, $N$ and $G_B[N]$, the group $\mathrm{Sym}(M)$ (or a product of symmetric groups on blocks, when $G_B[N]$ is not fixed) still acts. In the orbit of a colouring we take the lexicographically largest edge vector and impose only the inequalities coming from transpositions of adjacent labels in one block. The largest vector satisfies all of them, and all case conditions are invariant under the group, so no colouring is lost.
+
+\paragraph{Certification.} Five hard formulas were split further according to the colours of four or five edges, and it was checked by enumeration that the branches cover every assignment. The solver CaDiCaL~\cite{cadical} produced an LRAT proof for each formula. Each of 2874 proofs was then checked against a freshly regenerated formula by \textsf{cake\_lpr}~\cite{cakelpr}, whose correctness is itself formally verified; all were accepted. A separate program confirms that these 2874 formulas cover all 2804 case groups. This proves Theorem~\ref{thm:main}.\qed
+
+\paragraph{Second run.} On 23 December 2026 all 2874 formulas were regenerated on a second machine from the archived generators, and each had its recorded SHA-256. New LRAT proofs produced by CaDiCaL were again all accepted by \textsf{cake\_lpr}, and the coverage check, run on these new verdicts alone, again covers all 2804 case groups (\file{results/exact-k25-k28/AUDIT/REGEN\_README.md}).
+
+\paragraph{What has to be trusted.} (i) The written lemmas of Appendix~\ref{app:lemmas} and the case split. (ii) The program that writes the formulas, including the cardinality encodings of the \textsf{PySAT} library. (iii) The completeness of the lists of small graphs: for 7, 8, 9 and 10 vertices they were compared with an exhaustive scan; for the 266 four-regular graphs on 11 vertices we rely on \textsf{nauty} and the known count. (iv) \textsf{cake\_lpr}. The solver is not trusted. As tests of (ii), the generators give the known values on smaller pairs up to $R(K_{2,5},K_{2,6})=20$, and they are satisfiable on 21 vertices, where colourings exist. The proofs with their formulas occupy about 24\,GB and are not part of the data package. The package contains the generators, the SHA-256 hash of every formula and of every original proof, and the checker logs. A rerun regenerates each formula and checks it against its recorded hash; new proofs need not match the recorded proof hashes, because solver proofs depend on the build, and are checked by \textsf{cake\_lpr} again.
+
+\section{Exact values with prescribed part sizes}\label{sec:cond}
+Let $\ex(m,n;\mathcal F)$ be the largest number of edges in a bipartite graph with parts of sizes $m$ and $n$ containing no member of $\mathcal F$. We consider girth at least 8, $\mathcal F=\{C_4,C_6\}$, girth at least 10, $\mathcal F=\{C_4,C_6,C_8\}$, and the Zarankiewicz numbers $z(m,n;2,2)=\ex(m,n;\{C_4\})$. We write $(m,n){:}\,e$ for the value $e$. Every lower bound below is a graph in the data package. The upper bounds are of three kinds, which we keep apart: a short classical argument, a checked unsatisfiability proof, and an argument that relies on published lists.
+
+\subsection{Values with elementary proofs}\label{sec:elem}
+\begin{proposition}\label{prop:elem} Let $k\ge3$ and let $f_k(m)$ be the largest number of edges in a graph on $m$ vertices without cycles of length at most $k$. Then $\ex(m,n;\{C_4,C_6,\dots,C_{2k}\})\le n+f_k(m)$, with equality if $n\ge f_k(m)$.\end{proposition}
+\begin{proof} Let $G$ be such a bipartite graph with parts $A$, $|A|=m$, and $B$, $|B|=n$. For each $b\in B$ with at least one neighbour choose a star on its neighbourhood, with $\deg b-1$ edges, and let $H$ be the union of these stars on the vertex set $A$. The stars are edge-disjoint because $G$ has no $C_4$, so $e(G)\le n+e(H)$. Suppose $H$ has a cycle $C$ of length $\ell\le k$, with edges from the stars of $c$ vertices of $B$. A star contributes a path with one or two edges to $C$, so $c\ge2$, and if the star of $b$ contributes $s$ edges, then $b$ is adjacent to at least $s+1$ vertices of $C$. The $\ell$ vertices of $C$ and these $c$ vertices of $B$ therefore span at least $\ell+c$ edges of $G$, hence a cycle, whose length is at most $2\ell\le2k$, a contradiction. For equality subdivide every edge of an extremal graph on $m$ vertices and add $n-f_k(m)$ pendant vertices.\end{proof}
+For $k=3$ Mantel's theorem gives $f_3(m)=\lfloor m^2/4\rfloor$; for $n\ge\lfloor m^2/4\rfloor$ the proposition is due to Neuwirth~\cite[Theorem 1(ii) and the construction after Proposition 17]{Neu}. For $k=4$ the numbers $f_4(m)$ are tabulated in~\cite{GKL}. More generally we combined five tools: this proposition; the general inequalities of Neuwirth~\cite[Theorem 1(i)]{Neu} and Hoory~\cite{Hoo}; deleting a vertex of minimum degree; counting pairs of vertices joined by paths with two, three or four edges (for two edges this is Reiman's inequality in integers); and counting the vertices near a vertex of large degree. They determine \Nelem{} of the cells that our searches treated separately. \textbf{We do not claim these values as new.}\\
+Girth at least 8: \input{tables/rect8_el.tex} All but $(8,14)$ follow from the proposition alone.\\
+Girth at least 10, all from the proposition: {\small\input{tables/rect10_el.tex}}\\
+$z(m,n;2,2)$: \input{tables/rectz_el.tex} The lower bounds for these three are due to Borsik~\cite{Bor}.\\
+The script \file{paper/elementary.py} computes these bounds. For the \NrectelI{} and \NrectelBA{} cells of girth 8 and 10 the unsatisfiability proofs described next were also run and gave the same values.
+
+\subsection{Unconditional values from unsatisfiability proofs}\label{sec:sat}
+\begin{theorem}[computer-assisted]\label{thm:sat} The following \Nunc{} values hold.\\
+Girth at least 8, $\ex(m,n;\{C_4,C_6\})$, \NrectunI{} values: {\small\input{tables/rect8_un.tex}}\\
+Girth at least 10, $\ex(m,n;\{C_4,C_6,C_8\})$, \NrectunBA{} values: {\small\input{tables/rect10_un.tex}}\end{theorem}
+For each cell a propositional formula states that a bipartite graph with parts $m$ and $n$, the required girth and one more edge exists. CaDiCaL~\cite{cadical} refuted it, and \textsf{cake\_lpr}~\cite{cakelpr} accepted the LRAT proof. The formulas order rows and columns lexicographically. Most also contain degree conditions of the following kind. If $T$ is a tree with $s$ vertices in the first part and $t$ in the second, contained in a graph with exactly $E$ edges and girth larger than $|T|$, then deleting $T$ gives
+\[\sum_{v\in T}\deg v\ \ge\ E+(|T|-1)-\ex(m-s,n-t;\mathcal F).\]
+We use this for single vertices and, for girth 10, for trees with up to five vertices and for pairs of vertices in one part. The numbers on the right are always values that were certified earlier in the same way, or follow from one by deleting a vertex of minimum degree; no value taken from~\cite{AM} is used. The chain comprises 423 certified cells for girth 8 and $C_4$ and 104 for girth 10. The script \file{check\_certified.py} re-checks every link of it. The proofs were checked when produced and are recorded by hash; they are too large to archive. On 23 December 2026 all 527 proofs of the chain were regenerated on a second machine from the archived encoders and checked again by \textsf{cake\_lpr}, and every regenerated formula had its recorded SHA-256 (\file{results/sat-certification/REGEN\_README.md}; the script \file{regen\_check.py} repeats this). The trusted parts are the encoders, which were tested on small cases and compared on a sample of cells with separately written encoders, and \textsf{cake\_lpr}.
+
+\subsection{Values conditional on published lists}\label{sec:lists}
+Afzaly and McKay~\cite{AM} computed, for many orders $N$, the largest size $E(N)$ of a bipartite $\mathcal F$-free graph on $N$ vertices, and for the orders used here they list all extremal graphs. Their page states that these lists are complete; the accompanying papers are announced as in preparation.
+\begin{proposition}\label{prop:list} Let $N=m+n$ and suppose that the list for $N$ is complete and that no listed graph has a bipartition with parts of sizes $m$ and $n$. Then $\ex(m,n;\mathcal F)\le E(N)-1$.\end{proposition}
+\begin{proof} An $(m,n)$-graph with $E(N)$ edges would be extremal for order $N$ and would be in the list.\end{proof}
+In each case below we found a graph with $E(N)-1$ edges, so equality holds. \textbf{All \Ncond{} values in this subsection are conditional on the lists.}
+
+\paragraph{Girth at least 8: $\ex(m,n;\{C_4,C_6\})$, \NrectcoI{} values.}
+{\small\input{tables/rect8_co.tex}}
+\paragraph{Girth at least 10: $\ex(m,n;\{C_4,C_6,C_8\})$, \NrectcoBA{} values.}
+{\small\input{tables/rect10_co.tex}}
+\paragraph{Zarankiewicz numbers $z(m,n;2,2)$, \Nrectzco{} values.}
+\input{tables/rectz_co.tex} For both the lower bounds were already public (Borsik~\cite{Bor}); only the upper bounds are new; they improve the bounds $125$ for $(23,25)$ in~\cite[Table 1]{DHS} and~\cite[Table 2]{Tan}, and $133$ for $(24,26)$ in~\cite[Table 2]{Tan}.
+
+\medskip Eight further girth-8 values need only the totals $E(N)$ published in~\cite{AM}, by deleting vertices of minimum degree, and not the completeness of the lists. We regard them as consequences of~\cite{AM} and do not count them: \input{tables/rect8_to.tex}
+
+The balanced cases $\ex(18,18)=54$, $\ex(20,20)=62$ and $\ex(27,27)=91$ for $\{C_4,C_6\}$ are attained by deleting vertices from the generalized quadrangle $W(3)$. The data package also contains the values that can be read directly from the lists, giving \NrectallI{}, \NrectallBA{} and \Nrectzall{} exact values in the three families. We found no earlier tables for the first two; general upper bounds are in~\cite{Neu,Hoo}, and the values for equal parts of sizes $2t$ and $2t+1$ and cycles up to $C_{2t}$ are in~\cite{GBMV}. Each of the values counted in Sections~\ref{sec:sat} and~\ref{sec:lists} is one less than the best upper bound that we could derive from the totals $E(N)$ and the tools of Section~\ref{sec:elem}.
+
+\section{Splitting elements of a projective plane}\label{sec:split}
+Two elementary constructions explain several of the improvements of Section~\ref{sec:bounds}.
+\begin{lemma}[Splitting a vertex]\label{lem:split} Let $G$ have girth at least $g$ and let $z$ be a vertex of degree $d$. Delete $z$, add $m$ new vertices, and join them to the $d$ former neighbours of $z$ by a bipartite graph $H$ of girth at least $g$. The result has girth at least $g$.\end{lemma}
+\begin{proof} A cycle inside $H$ or inside $G-z$ has length at least $g$. Any other cycle contains a path in $G-z$ between two different former neighbours of $z$, which has length at least $g-2$ since it closes to a cycle through $z$ in $G$. It also contains a path in $H$ between former neighbours, of length at least 2.\end{proof}
+We assume that this lemma is known. The next construction splits a point and a line together. Write $z(n;2)$ for the largest number of ones in an $n\times n$ $0/1$ matrix without a $2\times2$ all-one submatrix, that is, $\ex(n,n;C_4)$.
+\begin{theorem}[Splitting a point and a line]\label{thm:split} Let $\Pi$ be a projective plane of order $q$, let $z$ be a point and $L$ a line not through $z$. Index the lines through $z$ and the points of $L$ by $x=1,\dots,q+1$ so that line $x$ meets $L$ in point $x$. Delete $z$ and $L$. Add new points $p_1,\dots,p_a$ and new lines $l_1,\dots,l_b$, and make $p_i$ incident with $l_i$ for $i\le f$, where $f\le\min(a,b)$. For each $x$ choose sets $R_x\subseteq\{1,\dots,a\}$ and $T_x\subseteq\{1,\dots,b\}$; put $p_i$ on line $x$ for $i\in R_x$ and point $x$ on $l_j$ for $j\in T_x$. The result has no 4-cycle if and only if
+\textup{(1)} two different new points lie in at most one common $R_x$,
+\textup{(2)} two different new lines lie in at most one common $T_x$, and
+\textup{(3)} no $i\le f$ lies in $R_x\cap T_x$ for any $x$.
+\end{theorem}
+\begin{proof} In a 4-cycle each of two points is incident with each of two lines. Suppose first that the cycle contains no new element; then it is a 4-cycle of $\Pi$, which is impossible. Suppose it contains a new point but no new line. Its two lines are old lines through $z$, whose only common old point was $z$. So both points are new and lie on two common lines, which is excluded by (1). If it contains a new line but no new point, the dual argument applies with (2). If it contains a new point and a new line, these are incident, so they are $p_i$ and $l_i$ for some $i\le f$. Neither is incident with another new element, so the other line is an old line $x$ through $z$ with $i\in R_x$, and the other point is a point $y$ of $L$ with $i\in T_y$. Line $x$ contains point $y$ only if $x=y$, which is excluded by (3). Conversely, a violation of any condition gives a 4-cycle.\end{proof}
+\begin{corollary}\label{cor:split} Let $k\ge2$ and let a projective plane of order $q$ exist with $q+1\ge\max\bigl(6,\binom{k+1}2\bigr)$. Then
+\[ z(q^2+q+1+k;2)\ \ge\ (q+1)(q^2+q+1)+(k+1)^2 .\]
+\end{corollary}
+\begin{proof} Take $a=b=f=k+1$. Deleting $z$ and $L$ removes $2(q+1)$ incidences, so the change is $\sum_x(|R_x|+|T_x|)-2(q+1)+f$. Let $k\ge3$. The graph on the pairs of $\{1,\dots,k+1\}$ in which disjoint pairs are adjacent is regular of positive degree, so there is a permutation $\pi$ of the pairs with $\pi(P)\cap P=\emptyset$ for all $P$. Use $\binom{k+1}2$ indices with $R_x=P$, $T_x=\pi(P)$, and give every remaining index one new point $p_i$ and one new line $l_j$ with $j\ne i$. Conditions (1)--(3) hold, and the change is $2\binom{k+1}2+(k+1)=(k+1)^2$. For $k=2$ use three indices with $R_x$ a pair and $T_x$ the remaining element, three with the roles exchanged, and single elements $i\neq j$ for the rest. The change is $6+3=9$.\end{proof}
+\begin{remark} The bound is not sharp in general. A symmetric configuration $(q^2+q+1+k)_{q+1}$ gives $(q+1)(q^2+q+1+k)$, which is larger for $2\le k\le q-2$; for example a configuration $98_{10}$ gives $z(98;2)\ge980$, while the right-hand side of the corollary at $q=9$, $k=7$ is $974$ (and the corollary does not apply there, since $q+1<\binom82$). For known configurations see~\cite{Dav}. Special cases are known. For $k=1$ an extra point and an extra line give gain 3, and Yan~\cite{Yan1} proved this optimal for $q=7,8,9$. For $q=5$ and $k=2$ the construction is Construction~3.1 of Yan~\cite{Yan2}, who proved $z(33;2)=195$, so the corollary is sharp there. We did not find the general statement in the literature, including Dam\'asdi, H\'eger and Sz\H{o}nyi~\cite{DHS}, whose results just above $q^2+q+1$ concern unbalanced parameters. It is an elementary extension of these constructions, and we make no claim of priority.\end{remark}
+With $q=9$ the corollary gives $z(93;2)\ge919$, $z(94;2)\ge926$ and $z(95;2)\ge935$.
+
+\section{Improved bounds}\label{sec:bounds}
+In the tables, ``prev.'' is the best earlier value we found. Sources are Ma~=~Marshall's thesis~\cite{Mar}, J~=~the self-published repositories of the GitHub user Jacklinge12~\cite{Jac}, G~=~Goedgebeur, Jooken, Joret and Van den Eede~\cite{GJJV}, and L~=~the archive of Loop~\cite{Loop}. Only class~A entries are shown.
+
+\subsection{Graphs of given girth}
+Let $\ex(n;\{C_3,\dots,C_{g-1}\})$ be the largest number of edges in a graph on $n$ vertices of girth at least $g$. Exhaustive values are known only for small $n$~\cite{AM}; beyond that all entries are lower bounds.
+
+\begin{table}[ht]\centering\small\input{tables/girth5.tex}\caption{Girth at least 5: \NgirthF{} new lower bounds. Some previous values are from Marshall as quoted in~\cite{GJJV}. A further \NgirthBF{} entries improve by one edge (class~B).}\end{table}
+\begin{table}[ht]\centering\small\input{tables/girth6.tex}\caption{Girth at least 6: \NgirthG{} new lower bounds. Entries marked $\dagger$ also follow from Theorem~\ref{thm:split} without search.}\end{table}
+\begin{table}[ht]\centering\small\input{tables/girth7.tex}\caption{Girth at least 7: \NgirthH{} new lower bounds. For $n=69,70,71,73,74$ the margin is one edge, also over the best graphs we could derive from the published 4-regular graphs of girth 7 on 67, 68, 70 and 72 vertices~\cite{EJJZ,HoG}. For $n\ge109$ it is also one edge over the published values and over the best graphs we derived from those of~\cite{Loop}.}\end{table}
+\begin{table}[ht]\centering\small\input{tables/girth8.tex}\caption{Girth at least 8: \NgirthI{} new lower bounds.}\end{table}
+
+\subsection{Symmetric Zarankiewicz numbers and balanced bipartite graphs of girth 8}
+We obtain $z(93;2)\ge919$ (previously 918), $z(95;2)\ge935$ (no earlier value found) and $z(96;2)\ge944$ (previously 940), the earlier values being those of bipartite graphs in~\cite{Jac}. The first two follow from Corollary~\ref{cor:split}.
+
+For $\ex(n,n;\{C_4,C_6\})$ we found no published table in the ranges $42\le n\le53$ and $87\le n\le105$. Table~\ref{tab:b8} therefore compares with the best value we could derive from the generalized quadrangles $W(q)$ by deleting vertices and adding pairs. These \NbI{} values are not counted among the \NA{} improvements, and many of them imply one another by deleting or adding a pair of vertices.
+\begin{table}[ht]\centering\small\input{tables/b8.tex}\caption{Lower bounds for $\ex(n,n;\{C_4,C_6\})$. ``Base'' is the best value derived from $W(q)$.}\label{tab:b8}\end{table}
+
+\subsection{Bi-regular cages}
+An $(\{r,m\};g)$-graph has girth $g$ and degree set exactly $\{r,m\}$; $n(\{r,m\};g)$ is the smallest order. Compared with~\cite{GJV,Loop,Jac} we improve \Ncages{} upper bounds. The main search fixes the tree formed by a ball around a vertex of degree $m$ and anneals the remaining edges.
+\begin{table}[ht]\centering\small\input{tables/cages.tex}\caption{Bi-regular graphs of girth 7, 8, 10 and 12: \Ncages{} new upper bounds. Lower bounds are those known for these parameters.}\end{table}
+
+\subsection{Rectilinear crossing number}
+We found 67 points in general position with integer coordinates and 283224 convex quadrilaterals, so
+\[\rcr(K_{67})\le 283224,\]
+improving 283234 from Choi, Lidick\'y, Kim and Joo~\cite{CLKJ}. The set was found by simulated annealing starting from published point sets. The count was made in exact integer arithmetic by two methods.
+
+\subsection{Sets without three-term progressions}
+Let $a(m)$ be the least $N$ such that $\{1,\dots,N\}$ contains $m$ elements with no three in arithmetic progression. Table~\ref{tab:na} improves entries of Wr\'oblewski's table~\cite{Wro}; see also the survey~\cite{GGK}. The \Nnonavg{} values are not independent: they come from new sets for $m=97,99,109,110$ and composition. Composition alone also lowers 381 other entries of that table (class~B).
+\begin{table}[ht]\centering\small\input{tables/nonavg.tex}\caption{Upper bounds for $a(m)$.}\label{tab:na}\end{table}
+
+\subsection{Intercalates in Latin squares}
+An intercalate is a $2\times2$ Latin subsquare. Table~\ref{tab:lat} gives Latin squares with more intercalates than those known for sequence A092237~\cite{OEIS}. The upper bounds are those of Heinrich and Wallis~\cite{HW}. For $n=26$, $27$ and $n\ge29$ the previous values come from a draft table attached by E.~I.~Vatutin to an OEIS edit that is not yet approved (the published entry has $2197$ and $648$ for $n=26,27$), or, for $n=45$, from Bean's constructions~\cite{Bean}. For $n=55,57,59$ the earlier values are weak, so the large margins there say little. The squares of orders 22, 26 and 27 can be rearranged into diagonal Latin squares, which gives A307164 at least 1615, 2545 and 3113 (previously 887, 1525 and 1372).
+\begin{table}[ht]\centering\small\input{tables/latin.tex}\caption{Largest known number of intercalates in a Latin square of order $n$.}\label{tab:lat}\end{table}
+
+\subsection{Corrections of tables (class B)}
+The data package also contains the following class~B entries, which beat the tables we compared with but follow from known objects or are otherwise minor: \NgirthBF{}, \NgirthBG{}, \NgirthBH{} and \NgirthBI{} entries for girth at least 5, 6, 7 and 8; \NbBI{} balanced bipartite graphs of girth 8; \NdiagB{} diagonal Latin squares; 381 values of $a(m)$; the bi-regular graph giving $n(\{4,13\};7)\le192$; and a binary covering code giving $K(30,10)\le112$, where the table of K\'eri lists the trivial bound 128.
+
+\section{Values found earlier by others}\label{sec:known}
+In the course of this work we independently obtained the following, and claim no priority. Our certificates are additional confirmations.
+\begin{itemize}[itemsep=1pt]
+\item $R(C_4,K_{2,19})=29$, claimed by Basmac\i~\cite{Bas}; the lower bound is also in~\cite{RC}.
+\item $R(C_4,B_{17})=28$ for books $B_n$, due to El-Shafie~\cite{ElS} and confirmed independently by Hamilton~\cite{Ham}, and $R(C_4,B_{19})=30$ and $R(C_4,B_{20})=31$, due to Hamilton~\cite{Ham}; we have colourings for the lower bounds only.
+\item $R(C_4,K_{1,39})=46$ and $R(C_4,K_{1,51})=59$, claimed earlier in a public repository~\cite{Zach}. The first is also proved in~\cite{Jain}, and a proof of the second is given in~\cite{Kaw}.
+\item $z(9,16;3,4)=86$, $z(10,16;3,4)=94$ and $z(12,16;3,4)=112$, implicit in the data of Ye~\cite{Ye}: the lower bounds come from submatrices of its witnesses, the upper bounds for the first two are stated there, and the third follows from the second by averaging over rows.
+\item A family of $C_4$-free graphs obtained from a polarity graph by deleting two Baer subplanes, due to Yu~\cite{Yu85}.
+\item $\rcr(K_{46})\le59457$, $\rcr(K_{48})\le71007$ and $\rcr(K_{50})\le84215$, equal to~\cite{CLKJ}. We provide the point sets.
+\end{itemize}
+
+\section{Negative results}\label{sec:neg}
+The graph used for $R(C_4,K_{1,102})$ is the polarity graph $ER_{11}$ of $PG(2,11)$ minus 21 vertices, so one may ask for the analogous deletion in $ER_q$ for larger~$q$. The following statements were obtained with constraint solvers that do not produce proof files. We regard them as computational evidence, not as theorems.
+\begin{itemize}[itemsep=1pt]
+\item For $q=13$, no set of 25 vertices of $ER_{13}$ leaves an induced graph of minimum degree at least 12. This would close one natural route to $R(C_4,K_{1,146})$, whose value remains open.
+\item For $q=17$, no set of 33 vertices of $ER_{17}$ that is invariant under a non-trivial automorphism leaves minimum degree at least 16. (It suffices to test automorphisms of prime order, and the orders are 2, 3 and 17.) Sets without symmetry were not excluded.
+\end{itemize}
+
+\section{Verification, provenance and limits}\label{sec:verif}
+\paragraph{Certificates.} Every construction in Sections~\ref{sec:exact}--\ref{sec:bounds} is an explicit object in the data package, with a checker that uses exact arithmetic. The checkers share no code with the searches and most use only the Python standard library. The script \file{verify\_all.sh} runs them all in under a minute on a laptop.
+\paragraph{Use of AI.} The searches, programs, proofs and first drafts were produced by AI coding agents working under the author's direction. Where the data package speaks of a ``referee'', it means a separate AI agent that re-derived the lemmas, wrote its own checker, or searched for earlier work without using the original code. \textbf{This paper has not been peer reviewed by humans.}
+\paragraph{Limits.}
+\begin{itemize}[itemsep=1pt]
+\item The search for earlier work covered the cited surveys and tables, arXiv, Zenodo, OEIS, House of Graphs and GitHub. Some sources could not be read, among them the full text of papers of Zhang, Chen and Cheng on $R(C_4,K_{1,n})$ such as~\cite{ZCC}, whose ranges we took from later descriptions. Very recent or unindexed work may have been missed.
+\item Several earlier values in Section~\ref{sec:bounds} are self-published and not refereed.
+\item The searches are heuristic. No bound in Section~\ref{sec:bounds} is claimed to be best possible.
+\item Section~\ref{sec:lists} depends on the completeness of the lists of Afzaly and McKay.
+\item We found Neuwirth's theorem and the arguments of Section~\ref{sec:elem} only after our computations were finished. Other values in Sections~\ref{sec:sat} and~\ref{sec:lists} may also have short proofs or earlier sources that we missed.
+\end{itemize}
+
+\section*{Data availability}
+The accompanying archive contains the certificates, checkers, generators, case lists, hashes and logs, and the source of this paper. The LRAT proofs for Theorems~\ref{thm:main} and~\ref{thm:sat} are identified by hash and can be regenerated with the included programs; all of them were regenerated and checked again on 23 December 2026, with the logs in the archive.
+
+\appendix
+\section{Lemmas for the proof of Theorem~\ref{thm:main}}\label{app:lemmas}
+Fix a colouring of $K_{22}$ with $b\le4$ and $r\le7$ for all pairs. Let $a(u,v)=1$ if $uv$ is blue and $0$ otherwise. Counting the 20 vertices other than $u,v$ gives
+\begin{equation}\label{eq:id} r(u,v)=20-(d_u-a)-(d_v-a)+b(u,v).\end{equation}
+For $S\subseteq V$ let $\beta_S(z)$ and $\rho_S(z)$ be the numbers of blue and red neighbours of $z$ in $S\setminus\{z\}$. For the fixed vertex $0$ put $N=N_B(0)$, $M=N_R(0)$ and $\lambda_x=\beta_N(x)=b(0,x)$ for $x\in N$; for $y\in M$ we have $\beta_N(y)=b(0,y)$. (Lemmas H, I, J and K below are called M, J, L and K in the notes of the data package.)
+
+\begin{caselemma}[pair cap] $b(u,v)\le\capp(u,v):=\min(4,\,d_u+d_v-13-2a(u,v))$.\end{caselemma}
+\begin{proof} Combine $r\le7$ with \eqref{eq:id}.\end{proof}
+\begin{caselemma}[vertex penalty]\label{l:B} For every $v$, with $s(u,v)=\capp(u,v)-b(u,v)\ge0$,
+\[\pen(v)+\sum_{u\ne v}s(u,v)=d_v^2-18d_v+84,\]\[\pen(v):=\!\!\sum_{u\in N_B(v)}\!\!\max(0,d_u+d_v-19)+\!\!\sum_{u\in N_R(v)}\!\!\max(0,17-d_u-d_v).\]
+The right side is $7,4,3,4,7$ for $d_v=7,8,9,10,11$.\end{caselemma}
+\begin{proof} Counting blue paths $v\,w\,u$ gives $\sum_{u\ne v}b(u,v)=\sum_{w\in N_B(v)}(d_w-1)$. For $u\in N_B(v)$ we have $(d_u-1)-\capp(u,v)=(14-d_v)+\max(0,d_u+d_v-19)$, and for $u\in N_R(v)$ we have $\capp(u,v)=4-\max(0,17-d_u-d_v)$. Hence $\sum_u s(u,v)=4(21-d_v)-d_v(14-d_v)-\pen(v)$.\end{proof}
+\begin{caselemma}[degree range] $7\le d_v\le11$ for every $v$.\end{caselemma}
+\begin{proof} Let $d=d_v$, $N=N_B(v)$, $M=N_R(v)$. Each $x\in N$ has at most 4 blue neighbours in $N$, hence at least $d-5$ red ones; each $y\in M$ has at least $d-4$ red neighbours in $N$. Counting red common neighbours of pairs in $N$ gives $d\binom{d-5}2+(21-d)\binom{d-4}2\le7\binom d2$, which fails for $12\le d\le21$. Let $r=21-d$. Each $y\in M$ has at least $r-8$ and each $x\in N$ at least $r-7$ blue neighbours in $M$, so $r\binom{r-8}2+d\binom{r-7}2\le4\binom r2$, which fails for $15\le r\le21$.\end{proof}
+\begin{caselemma}[second moments]\label{l:D} With $D=d_0$ and sums over $z\ne0$,
+\begin{align*}\textstyle\sum\binom{\rho_N(z)}2&\le7\tbinom D2, & \textstyle\binom D2+\sum\binom{\beta_N(z)}2&\le4\tbinom D2,\\ \textstyle\sum\binom{\beta_M(z)}2&\le4\tbinom{21-D}2, & \textstyle\binom{21-D}2+\sum\binom{\rho_M(z)}2&\le7\tbinom{21-D}2.\end{align*}\end{caselemma}
+\begin{proof} Count common neighbours of pairs inside $N$ or $M$; vertex $0$ is blue to $N$ and red to $M$.\end{proof}
+Some formulas use the sharper form in which each pair is bounded by Lemma~A and its red analogue instead of by 4 and 7.
+\begin{caselemma}[edge count] $186\le S:=\sum_vd_v\le212$. Hence $\Delta\in\{9,10,11\}$.\end{caselemma}
+\begin{proof} Summing over all 231 pairs, $\sum_v\binom{d_v}2\le924$ and $\sum_v\binom{21-d_v}2\le1617$; the second reads $\sum_v\binom{d_v}2\le20S-3003$. By convexity $\sum_v\binom{d_v}2$ is smallest for nearly equal degrees. For $S=184$ this minimum is $680>677$, and smaller $S$ is worse; for $S\ge213$ it is at least $927>924$. As $S$ is even, the claim follows, and $186>22\cdot8$ gives $\Delta\ge9$.\end{proof}
+\begin{caselemma}[$\Delta=11$] If $d_0=11$, then $G_B[N]$ is 4-regular and every $y\in M$ has 3 or 4 blue neighbours in $N$, with at most one having 3.\end{caselemma}
+\begin{proof} Here $\rho_N(x)=10-\lambda_x\ge6$ and $\rho_N(y)=11-\beta_N(y)\ge7$. By Lemma~\ref{l:D}, $\sum\binom{\rho_N(z)}2\le385$, while the minimum is $11\cdot15+10\cdot21=375$. One unit increase costs at least 6 and two cost at least 12, so at most one value exceeds its minimum, by one. If it belonged to $N$, then $\sum_x\lambda_x=43$ would be odd.\end{proof}
+\begin{caselemma}[$\Delta=9$]\label{l:G} If $\Delta=9$, all degrees are 8 or 9.\end{caselemma}
+\begin{proof} A vertex of degree 7 has 14 red neighbours, each contributing at least $17-7-9=1$ to $\pen(v)\le7$.\end{proof}
+Case (9-1): some degree-9 vertex has only degree-9 blue neighbours. Case (9-2): every degree-9 vertex has a blue neighbour of degree 8; in particular a degree-8 vertex exists, and we may take it as vertex~0. Then $\lambda_x\le d_x-7\le2$, so $G_B[N]$ has maximum degree at most 2.
+\begin{caselemma}[degree 9 with all blue neighbours of degree 9]\label{l:M} Let $d_0=9$, $d_x=9$ for $x\in N$, and all degrees at least 8. Then $G_B[N]$ has maximum degree at most 3 and 12 or 13 edges, and $\sum_{y\in M}\beta_N(y)\ge45$.\end{caselemma}
+\begin{proof} Here $\pen(0)=0$, so the $s(u,0)$ sum to 3 by Lemma~\ref{l:B}. For $x\in N$ the cap is 3, so $\lambda_x\le3$ and $\sum_x(3-\lambda_x)=27-2e(G_B[N])\le3$ is odd. For $y\in M$ the cap is 4, so $\sum_y(4-\beta_N(y))\le3$.\end{proof}
+This lemma serves the cases (9-1), (ii-1) and (iii-1).
+\begin{caselemma}[$\Delta=10$, $\delta=7$] Let $d_0=7$ and all degrees be at most 10. Then $G_B[N]$ has maximum degree at most 2, $G_B[M]$ is 6-regular, and each $x\in N$ has 7 or 8 blue neighbours in $M$, with at most one having 8.\end{caselemma}
+\begin{proof} $\lambda_x\le d_x-8\le2$. As $r(0,\cdot)\le7$, we have $\beta_M(y)\ge6$ for $y\in M$ and $\beta_M(x)\ge7$ for $x\in N$. Lemma~\ref{l:D} gives $\sum\binom{\beta_M(z)}2\le364$, and the minimum is $14\cdot15+7\cdot21=357$. An increase costs at least 6 and two cost at least 12. An increase in $M$ would make $\sum_{y\in M}\beta_M(y)=85$ odd.\end{proof}
+\begin{caselemma}[$\Delta=10$, $\delta=8$] Let $d_0=8$ and all degrees be in $[8,10]$. Then $G_B[N]$ has maximum degree at most 3 and at most 4 isolated vertices.\end{caselemma}
+\begin{proof} $\capp(x,0)=d_x-7\le3$, and by Lemma~\ref{l:B} $\sum_{x\in N}(d_x-7-\lambda_x)\le4$; an isolated $x$ contributes at least 1.\end{proof}
+Case (ii-1) is that of Lemma~\ref{l:M}. Otherwise every degree-9 vertex has a blue neighbour of degree 8 or 10. This is split further according to whether some degree-8 vertex has no blue neighbour of degree 10; for such a vertex $0$ we have $\lambda_x\le d_x-7\le2$.
+\begin{caselemma}[$\Delta=10$, $\delta\ge9$]\label{l:K} Let all degrees be 9 or 10, $d_0=10$, and let $t$ be the number of degree-10 blue neighbours of $0$. Then
+$\sum_{x\in N}(4-\lambda_x)+\sum_{y\in M}(4-\beta_N(y))=4-t.$\end{caselemma}
+\begin{proof} $\pen(0)=t$ and all caps are 4; apply Lemma~\ref{l:B}.\end{proof}
+(iii-A): if some degree-10 vertex has a degree-10 blue neighbour, take it as $0$. Then $t\ge1$, and $\sum_x(4-\lambda_x)=40-2e(G_B[N])\le3$ is even, so $G_B[N]$ has maximum degree at most 4 and at least 19 edges. (iii-B): otherwise the degree-10 vertices form a red clique $K$. For $u,v\in K$ identity \eqref{eq:id} gives $r(u,v)=b(u,v)\le4$, while $r(u,v)\ge|K|-2$, so $|K|\le6$; since $S=198+|K|$ is even, $|K|\in\{2,4,6\}$. Now $t=0$ and $\sum_x(4-\lambda_x)\in\{0,2,4\}$. The deficits $4-\lambda_x$ form one of the 8 partitions of 0, 2 or 4 into parts of size at most 4, giving $3\cdot8=24$ cases.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{1pt}
+\bibitem{AM} N. Afzaly and B. D. McKay, \emph{Extremal graphs and Tur\'an numbers} (data page), \url{https://users.cecs.anu.edu.au/~bdm/data/extremal.html}.
+\bibitem{Bas} K. Basmac\i, \emph{Exact evaluation of the Ramsey number $R(K_{2,2},K_{2,19})=29$ with formal verification in Lean 4}, Zenodo (2026), \href{https://doi.org/10.5281/zenodo.25023491}{doi:10.5281/zenodo.25023491}.
+\bibitem{Bean} R. W. Bean, \emph{Critical sets in Latin squares and associated structures}, \href{https://arxiv.org/abs/2606.12996}{arXiv:2606.12996} (thesis, 2001).
+\bibitem{Boz} L. Boza, \emph{Exact values and bounds for Ramsey numbers of $C_4$ versus a star graph}, \href{https://arxiv.org/abs/2409.12770v1}{arXiv:2409.12770v1} (2024); Proposition~12 is in version~1 only.
+\bibitem{cadical} A. Biere, T. Faller, K. Fazekas, M. Fleury, N. Froleyks and F. Pollitt, \emph{CaDiCaL 2.0}, in: Computer Aided Verification (2024), 133--152.
+\bibitem{Bor} B. Borsik, \emph{Zarankiewicz-sz\'amok als\'o becsl\'ese szemi random algoritmusokkal}, BSc thesis, Budapest University of Technology and Economics (2025), Table 10; data in the GitHub repository balazsborsik/Zarankiewicz.
+\bibitem{CLKJ} I. Choi, B. Lidick\'y, J. H. Kim and W. Joo, \emph{New computational bounds for convex $k$-gons: AI-assisted search and flag algebras}, \href{https://arxiv.org/abs/2612.20719}{arXiv:2612.20719}.
+\bibitem{DHS} G. Dam\'asdi, T. H\'eger and T. Sz\H{o}nyi, \emph{The Zarankiewicz problem, cages, and geometries}, Ann. Univ. Sci. Budapest. E\"otv\"os Sect. Math. 56 (2013), 3--37.
+\bibitem{DV} I. D'Ambrosio and T. Vergeres, \emph{Five exact Ramsey numbers for pairs of complete bipartite graphs}, Zenodo (2026), \href{https://doi.org/10.5281/zenodo.21878986}{doi:10.5281/zenodo.21878986}.
+\bibitem{Dav} A. A. Davydov, G. Faina, M. Giulietti, S. Marcugini and F. Pambianco, \emph{Tables of parameters of symmetric configurations $v_k$}, \href{https://arxiv.org/abs/1312.3837}{arXiv:1312.3837}.
+\bibitem{E552} T. F. Bloom, \emph{Erd\H{o}s Problem \#552}, \url{https://www.erdosproblems.com/552}.
+\bibitem{ElS} A. M. H. A. I. El-Shafie, \emph{Exact determination of six open cycle-versus-book Ramsey numbers: $R(C_4,B_{17})=28$ and five non-prime-power $q=6$ values ($k\in\{23,24,25,27,28\}$)}, Zenodo (2026), \href{https://doi.org/10.5281/zenodo.25169889}{doi:10.5281/zenodo.25169889}.
+\bibitem{EJJZ} L. C. Eze, R. Jajcay, T. Jajcayov\'a and D. Z\'avack\'a, \emph{Theoretical and computational approaches to determining sets of orders for $(k,g)$-graphs}, \href{https://arxiv.org/abs/2503.06466}{arXiv:2503.06466}.
+\bibitem{GBMV} P. Garc\'ia-V\'azquez, C. Balbuena, X. Marcote and J. C. Valenzuela, \emph{On extremal bipartite graphs with high girth}, Electron. Notes Discrete Math. 26 (2006), 67--73.
+\bibitem{GKL} D. K. Garnick, Y. H. H. Kwong and F. Lazebnik, \emph{Extremal graphs without three-cycles or four-cycles}, J. Graph Theory 17 (1993), 633--645.
+\bibitem{GGK} W. Gasarch, J. Glenn and C. Kruskal, \emph{Finding large sets without arithmetic progressions of length three: an empirical view and survey II}, \href{https://arxiv.org/abs/2501.01634}{arXiv:2501.01634}.
+\bibitem{GJJV} J. Goedgebeur, J. Jooken, G. Joret and T. Van den Eede, \emph{Improved lower bounds on the maximum size of graphs with girth 5}, \href{https://arxiv.org/abs/2508.05562}{arXiv:2508.05562}.
+\bibitem{GJV} J. Goedgebeur, J. Jooken and T. Van den Eede, \emph{Computational methods for finding bi-regular cages}, \href{https://arxiv.org/abs/2411.17351}{arXiv:2411.17351}.
+\bibitem{Ham} C. Hamilton, \emph{Exact quadrilateral-book and even-gap book Ramsey values with pure-kernel Lean 4 proofs}, Zenodo (v1.0.0, 21 December 2026; v1.1.0, 22 December 2026), \href{https://doi.org/10.5281/zenodo.25543193}{doi:10.5281/zenodo.25543193}.
+\bibitem{HW} K. Heinrich and W. D. Wallis, \emph{The maximum number of intercalates in a Latin square}, in: Combinatorial Mathematics VIII, Lecture Notes in Math., Springer (1981), 221--233, \href{https://doi.org/10.1007/BFb0091822}{doi:10.1007/BFb0091822}.
+\bibitem{Hoo} S. Hoory, \emph{The size of bipartite graphs with a given girth}, J. Combin. Theory Ser. B 86 (2002), 215--220.
+\bibitem{HoG} \emph{House of Graphs}, \url{https://houseofgraphs.org}, graphs 51036, 57796, 57797 and 57798.
+\bibitem{Jac} Jacklinge12, \emph{girth5-records}, \emph{girth7-records}, \emph{high-girth-records} and \emph{bireg-cages-records}, GitHub repositories, \url{https://github.com/Jacklinge12} (December 2026).
+\bibitem{Jain} B. Jain, \emph{The Ramsey numbers $R(C_4,K_{1,39})=46$ and $R(C_4,K_{1,42})=49$}, Zenodo (2026), \href{https://doi.org/10.5281/zenodo.24768979}{doi:10.5281/zenodo.24768979}.
+\bibitem{Kaw} R. Kawane, \emph{Closed-form spectral integrality barriers, Jensen pair-counting collapse, and infinite families of star-quadrilateral Ramsey bounds for Erd\H{o}s Problem 552}, Zenodo (2026), \href{https://doi.org/10.5281/zenodo.24944412}{doi:10.5281/zenodo.24944412}.
+\bibitem{lnv} lnv-louis, \emph{math}, GitHub repository, file \texttt{programs/erdos552/values/STAR\_VALUES.md}, commit 7252a73 (8 December 2026).
+\bibitem{LiuDu} M. Liu and B. Du, \emph{Ramsey numbers of complete bipartite graphs}, Graphs Combin. 41 (2025), Paper No.~30, \href{https://doi.org/10.1007/s00373-025-02892-y}{doi:10.1007/s00373-025-02892-y}.
+\bibitem{Loop} Loop, \emph{New records in combinatorics and discrete geometry (November 2026)}, Zenodo (2026), \href{https://doi.org/10.5281/zenodo.24641243}{doi:10.5281/zenodo.24641243}.
+\bibitem{LoM3} R. Lortz and I. Mengersen, \emph{Off-diagonal and asymptotic results on the Ramsey number $r(K_{2,m},K_{2,n})$}, J. Graph Theory 43 (2003), 252--268.
+\bibitem{Mar} K. Marshall, \emph{Extremal networks and connectivity}, PhD thesis, University of Newcastle (2011), Table 4.3 and Appendix B.
+\bibitem{nauty} B. D. McKay and A. Piperno, \emph{Practical graph isomorphism, II}, J. Symbolic Comput. 60 (2014), 94--112.
+\bibitem{nautyweb} B. D. McKay and A. Piperno, \emph{nauty and Traces} (software), \url{https://pallini.di.uniroma1.it}.
+\bibitem{Neu} S. Neuwirth, \emph{The size of bipartite graphs with girth eight}, \href{https://arxiv.org/abs/math/0102210}{arXiv:math/0102210} (2001).
+\bibitem{OEIS} OEIS Foundation, \emph{The On-Line Encyclopedia of Integer Sequences}, \url{https://oeis.org}, sequences A006856, A092237 and A307164.
+\bibitem{DS1} S. P. Radziszowski, \emph{Small Ramsey numbers}, Electron. J. Combin., Dynamic Survey DS1, revision 18 (24 April 2026), \href{https://doi.org/10.37236/21}{doi:10.37236/21}.
+\bibitem{RC} alejandrozarco, \emph{ramsey-cells: computation records and Lean/Comparator certificates for small two-colour graph Ramsey numbers (unreviewed)}, Zenodo (v1.0, 6 October 2026; v1.1, 8 October 2026), \href{https://doi.org/10.5281/zenodo.23196590}{doi:10.5281/zenodo.23196590}.
+\bibitem{SS} D. Stevanovi\'c and I. Stankovi\'c, \emph{Witness colourings for 10 new lower bounds on small Ramsey numbers}, Zenodo (2026), \href{https://doi.org/10.5281/zenodo.25480691}{doi:10.5281/zenodo.25480691}.
+\bibitem{Tan} J. Tan, \emph{An attack on Zarankiewicz's problem through SAT solving}, \href{https://arxiv.org/abs/2203.02283}{arXiv:2203.02283}.
+\bibitem{cakelpr} Y. K. Tan, M. J. H. Heule and M. O. Myreen, \emph{Verified propagation redundancy and compositional UNSAT checking in CakeML}, Int. J. Softw. Tools Technol. Transf. 25 (2023), 167--184.
+\bibitem{Wro} J. Wr\'oblewski, \emph{Nonaveraging sets search} (table), \url{http://www.math.uni.wroc.pl/~jwr/non-ave/}.
+\bibitem{Yan1} Y. Yan, \emph{Exact Zarankiewicz numbers one above three plane orders}, Zenodo (2026), \href{https://doi.org/10.5281/zenodo.23292090}{doi:10.5281/zenodo.23292090}.
+\bibitem{Yan2} Y. Yan, \emph{The Zarankiewicz number $z(33;2)$ equals 195}, Zenodo (2026), \href{https://doi.org/10.5281/zenodo.23334626}{doi:10.5281/zenodo.23334626}.
+\bibitem{Ye} F. Ye, \emph{Improved lower bounds for Zarankiewicz numbers $z(n,n;3,4)$, $n=16,18$--$23$ (OEIS A006615)}, Zenodo (2026), \href{https://doi.org/10.5281/zenodo.24671075}{doi:10.5281/zenodo.24671075}.
+\bibitem{Yu85} Y. Yu, \emph{Erd\H{o}s Problem \#85: Monotonicity holds at two deletion orders and throughout a known interval: Erd\H{o}s Problem \#85: Two exact values from deleting two subplanes}, Zenodo (2026), \href{https://doi.org/10.5281/zenodo.24738808}{doi:10.5281/zenodo.24738808}.
+\bibitem{Yu552} Y. Yu, \emph{Erd\H{o}s Problem \#552: $R(C_4,S_n)\le n+d$ for $n=(d-1)^2+2$ and $d\ge14$ excluding even squares: An even-square obstruction in the $C_4$--star Ramsey problem (Erd\H{o}s Problem \#552)}, Zenodo (2026), \href{https://doi.org/10.5281/zenodo.24722916}{doi:10.5281/zenodo.24722916}.
+\bibitem{Zach} Z. Waddle, \emph{Two Ramsey numbers: $R(C_4,K_{1,39})=46$ and $R(C_4,K_{1,51})=59$ (candidate results, seeking review)}, GitHub repository zach7036/c4-star-ramsey, version 0.1-review (31 July 2026), \url{https://github.com/zach7036/c4-star-ramsey}.
+\bibitem{ZCC} X. Zhang, Y. Chen and T. C. E. Cheng, \emph{Some values of Ramsey numbers for $C_4$ versus stars}, Finite Fields Appl. 45 (2017), 73--85.
+\end{thebibliography}
+\end{document}

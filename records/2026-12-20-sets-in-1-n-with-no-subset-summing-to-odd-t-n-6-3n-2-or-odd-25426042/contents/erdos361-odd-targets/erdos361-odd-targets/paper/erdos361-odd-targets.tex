@@ -1,0 +1,666 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amssymb,amsthm,mathtools,booktabs,array,tikz,xurl,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Sig}{\Sigma}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+
+\title[No subset summing to an odd target]{Sets in $\{1,\dots,N\}$ with no subset summing to odd $t\in[N+6,\,3N/2]$, or odd $t\in(N,2N)$ for even $N\ge10$, have at most $\fl{N/2}$ elements (Lean-verified)}
+\author{Aditya Reddy Pullagurla}
+\address{decomposition.ai}
+\date{2026-12-20. Version 2 (version 1: \href{https://doi.org/10.5281/zenodo.25423405}{10.5281/zenodo.25423405}). Preprint, not peer reviewed. DOI: reserved when the Zenodo version is created}
+
+\raggedbottom
+\emergencystretch=3em
+\begin{document}
+
+\begin{abstract}
+For positive integers $N$ and $t$ let $F(N,t)$ be the largest size of a set $A\subseteq\{1,\dots,N\}$ such that $t$ is not a sum of distinct elements of $A$. We prove that $F(N,t)=N/2$ for every even $N$ and every odd $t$ with $N<t\le 3N/2$, and that $F(N,t)=(N-1)/2$ for every odd $N$ and every odd $t$ with $N+6\le t\le(3N-1)/2$; in both cases the even numbers attain the value. For even $N\ge10$ we extend the first result to every odd $t$ with $N<t<2N$: again $F(N,t)=N/2$; an exhaustive computation gives the same for $N=8$, and the statement fails for $N=4$ and $N=6$. For odd $N$ the condition $t\ge N+6$ cannot be weakened: at $t=N+2$ and $t=N+4$ there are avoiding sets with $(N+1)/2$ elements. As a consequence, Conjecture~9.4 of Matijasevick (arXiv:2611.17205v1), that $f_c(n)=F(\fl{cn},n)$ equals $\fl{\fl{cn}/2}$ for all large odd $n$, holds for every $2/3<c<1$, with the explicit threshold $n>4/(1-c)$, $n\ge 2/(3c-2)$; the case $c=1$ is Theorem~1.1 of that paper. For $1/2<c<1$ the extension gives $f_c(n)=\fl{cn}/2$ for every odd $n\ge\max(1/(2c-1),\,8/c)$ with $\fl{cn}$ even; for $1/2<c\le2/3$ this covers only the odd $n$ with $\fl{cn}$ even, so the conjecture is not proved for any $c\le2/3$. These consequences are proofs on paper that rest on the formalised theorems (and, for $N=8$, on the computation). Two public repository manuscripts (C.~Davis's project, and Plasma~AI, the latter formalised in Lean) state this conjecture for every $0<c\le1$ for all sufficiently large odd $n$, with no explicit threshold; neither is refereed. What this paper adds is an exact statement for every $N$ in the ranges, an explicit threshold, and a short elementary proof. The proof pairs $y$ with $t-y$, removes one element to pass from a large target to a smaller one, handles the target $2M+1$ for an odd largest element $M$ by a rigidity argument, and, for odd $N$, shows that a hypothetical avoiding set would have a rigid structure whose lower half is closed under addition and then contains a representation of $t$. The upper and lower bounds of the three theorems are formalised in Lean~4 with Mathlib, using only the standard axioms; the case $N=8$ and the floor arithmetic of the consequences for the conjecture are not formalised. Conjecture~9.4 remains open here for $0<c\le2/3$. Version~2 adds the extension to $N<t<2N$ and its consequence; nothing in version~1 was changed. Exhaustive computer checks and an independent recomputation agree with every statement in its tested range.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+For a finite set $A$ of positive integers let $\Sig(A)$ be the set of its subset sums $\sum_{a\in S}a$, $S\subseteq A$, with the empty sum $0$ included. For integers $N,t\ge1$ put $[1,N]=\{1,\dots,N\}$ and
+\[
+F(N,t)=\max\bigl\{\,|A| : A\subseteq[1,N],\ t\notin\Sig(A)\,\bigr\}.
+\]
+Erd\H{o}s and Graham asked how $f_c(n)=F(\fl{cn},n)$ behaves for fixed $c>0$ and large $n$, and whether it depends on $n$ in an irregular way (\cite[p.~59]{EG80}, as cited on the problem page~\cite{Bloom}; this is Problem~\#361 there). Matijasevick~\cite[Theorem~1.1]{Mat26} proved $F(N,t)=N-\lceil t/2\rceil$ for $1\le t\le N$, so $f_c(n)$ is known exactly for $c\ge1$, and showed~\cite[Theorem~1.4(i)]{Mat26} that $f_c(n)/n\to c/2$ along odd $n$ for $0<c\le1$. The even numbers of $[1,N]$ have only even subset sums, so $F(N,t)\ge\fl{N/2}$ for every odd $t$. From exact values computed for $528$ odd $n$ (twelve values of $c$, $40\le n\le127$) Matijasevick stated~\cite[\S9, Conjecture~9.4]{Mat26}:
+
+\medskip
+\noindent\emph{For every $0<c\le1$ there is $n_0(c)$ such that $f_c(n)=\fl{\fl{cn}/2}$ for all odd $n\ge n_0(c)$.}
+\medskip
+
+The classical results on $F(N,t)$ for $t$ much larger than $N$ (Alon, Alon--Freiman, Lipkin, Tran--Vu--Wood, Conlon--Fox--Pham, as surveyed in~\cite[\S1.3]{Mat26}) need $t\ge CN\log N$ or more, and, as~\cite[\S1.3]{Mat26} notes, none applies when $t$ is of order $N$; we have not read them and cite them as in~\cite{Mat26}. The nearest earlier bound in our range is the assertion $f_c(n)\le cn/2+2$ for $1/2<c<1$, with a one-line sketch, in the discussion of the problem~\cite{Forum} (9 October 2025), also recalled in~\cite[\S9]{Mat26}; Theorems~\ref{thm:E} and~\ref{thm:O} sharpen it to $\fl{\fl{cn}/2}$ where they apply.
+
+Our results determine $F(N,t)$ exactly when $t$ is odd and lies between $N$ and $3N/2$, and, for even $N\ge8$, between $N$ and $2N$.
+
+\begin{theorem}[E: even cutoff]\label{thm:E}
+Let $N$ be even and $t$ odd with $N<t\le3N/2$. Every $A\subseteq[1,N]$ with $|A|\ge N/2+1$ has $t\in\Sig(A)$. Hence $F(N,t)=N/2$.
+\end{theorem}
+
+\begin{theorem}[O: odd cutoff]\label{thm:O}
+Let $N$ and $t$ be odd with $N+6\le t\le(3N-1)/2$. Every $A\subseteq[1,N]$ with $|A|\ge(N+1)/2$ has $t\in\Sig(A)$. Hence $F(N,t)=(N-1)/2$.
+\end{theorem}
+
+Together: \emph{for every $N\ge1$ and every odd $t$ with $N+6\le t\le 3N/2$, $F(N,t)=\fl{N/2}$}, and for even $N$ the lower end is $t=N+1$. The range of Theorem~\ref{thm:O} is not empty only for $N\ge13$. The condition $t\ge N+6$ is needed:
+
+\begin{proposition}[The two excluded targets]\label{prop:sharp}
+Let $N\ge5$ be odd. The sets
+\[
+A_2=\{1\}\cup\{\tfrac{N+1}2\}\cup\bigl[\tfrac{N+5}2,N\bigr],\qquad
+A_4=\{1,2\}\cup\{\tfrac{N+3}2\}\cup\bigl[\tfrac{N+7}2,N\bigr]
+\]
+have $(N+1)/2$ elements, $N+2\notin\Sig(A_2)$ and $N+4\notin\Sig(A_4)$. Hence $F(N,N+2)\ge(N+1)/2$ and $F(N,N+4)\ge(N+1)/2$.
+\end{proposition}
+
+\begin{corollary}[Conjecture~9.4 of~\cite{Mat26} for $2/3<c\le1$]\label{cor:conj}
+Let $2/3<c<1$. Then $f_c(n)=\fl{\fl{cn}/2}$ for every odd $n$ with $n>4/(1-c)$ and $n\ge2/(3c-2)$. For $c=1$ it holds for every odd $n$, by~\cite[Theorem~1.1]{Mat26}. So Conjecture~9.4 of~\cite{Mat26} holds for every $c\in(2/3,1]$, with $n_0(c)=\max\bigl(\fl{4/(1-c)}+1,\ \lceil2/(3c-2)\rceil\bigr)$ for $c<1$.
+\end{corollary}
+
+For even $N$ the range of Theorem~\ref{thm:E} extends up to $t=2N-1$:
+
+\begin{theorem}[E2: even cutoff, targets below $2N$]\label{thm:E2}
+Let $N\ge10$ be even and $t$ odd with $N<t<2N$. Every $A\subseteq[1,N]$ with $|A|\ge N/2+1$ has $t\in\Sig(A)$. Hence $F(N,t)=N/2$.
+\end{theorem}
+
+\begin{proposition}[Computational result: the cutoffs $N\le8$]\label{prop:N8}
+For $N=8$ and every odd $t$ with $8<t<16$, $F(8,t)=4$. For $N=4$, $t=7$ and for $N=6$, $t=11$, $F(N,t)=N/2+1$; these are the only pairs with $N\le8$ even, $t$ odd and $N<t<2N$ where $F(N,t)\ne N/2$.
+\end{proposition}
+
+\begin{corollary}[The case $\fl{cn}$ even of Conjecture~9.4 for $1/2<c<1$]\label{cor:E2}
+Let $1/2<c<1$, and let $n$ be odd with $n\ge1/(2c-1)$, $n\ge8/c$ and $\fl{cn}$ even. Then $f_c(n)=\fl{cn}/2=\fl{\fl{cn}/2}$. So for every $1/2<c\le2/3$ the formula of Conjecture~9.4 holds for the odd $n\ge\max(1/(2c-1),8/c)$ with $\fl{cn}$ even. It is not proved here for the odd $n$ with $\fl{cn}$ odd, so Conjecture~9.4 is not proved for any $c\le2/3$.
+\end{corollary}
+
+Figure~\ref{fig:grid} shows the three ranges against exact values of $F(N,t)$ for $N\le30$, Table~\ref{tab:prior} places the results among earlier ones, and Table~\ref{tab:map} is the map of the proofs.
+
+\begin{figure}[t]
+\centering
+% Figure 1: TikZ generated by figures/make_fig1.py (copy of figures/fig1.tex)
+% generated by make_fig1.py from exact searches; do not edit
+\begin{tikzpicture}[x=0.420cm,y=0.105cm,font=\footnotesize]
+\draw[->] (2,0) -- (33,0) node[right] {cutoff $N$};
+\draw[->] (2,0) -- (2,62) node[above] {target $t$};
+\draw (5,0) -- (5,-0.8) node[below] {5};
+\draw (10,0) -- (10,-0.8) node[below] {10};
+\draw (15,0) -- (15,-0.8) node[below] {15};
+\draw (20,0) -- (20,-0.8) node[below] {20};
+\draw (25,0) -- (25,-0.8) node[below] {25};
+\draw (30,0) -- (30,-0.8) node[below] {30};
+\draw (2,10) -- (1.7,10) node[left] {10};
+\draw (2,20) -- (1.7,20) node[left] {20};
+\draw (2,30) -- (1.7,30) node[left] {30};
+\draw (2,40) -- (1.7,40) node[left] {40};
+\draw (2,50) -- (1.7,50) node[left] {50};
+\draw (2,60) -- (1.7,60) node[left] {60};
+\draw[dashed] (3,3) -- (31,31) node[right] {$t=N$};
+\draw[dotted, thick] (3,4.5) -- (31,46.5) node[right] {$t=3N/2$};
+\draw[dashdotted] (3,6) -- (31,62) node[right] {$t=2N$};
+\draw[thick] (3,5) +(-0.35,-1.4) -- +(0.35,1.4) +(-0.35,1.4) -- +(0.35,-1.4);
+\fill (4,5) circle (2.2pt);
+\draw[thick] (4,7) +(-0.35,-1.4) -- +(0.35,1.4) +(-0.35,1.4) -- +(0.35,-1.4);
+\draw[thick] (5,7) +(-0.35,-1.4) -- +(0.35,1.4) +(-0.35,1.4) -- +(0.35,-1.4);
+\draw[thick] (5,9) +(-0.35,-1.4) -- +(0.35,1.4) +(-0.35,1.4) -- +(0.35,-1.4);
+\fill (6,7) circle (2.2pt);
+\fill (6,9) circle (2.2pt);
+\draw[thick] (6,11) +(-0.35,-1.4) -- +(0.35,1.4) +(-0.35,1.4) -- +(0.35,-1.4);
+\draw[thick] (7,9) +(-0.35,-1.4) -- +(0.35,1.4) +(-0.35,1.4) -- +(0.35,-1.4);
+\draw[thick] (7,11) +(-0.35,-1.4) -- +(0.35,1.4) +(-0.35,1.4) -- +(0.35,-1.4);
+\draw[thick] (7,13) +(-0.35,-1.4) -- +(0.35,1.4) +(-0.35,1.4) -- +(0.35,-1.4);
+\fill (8,9) circle (2.2pt);
+\fill (8,11) circle (2.2pt);
+\draw (8,13) circle (2.2pt);
+\draw (8,15) circle (2.2pt);
+\draw[thick] (9,11) +(-0.35,-1.4) -- +(0.35,1.4) +(-0.35,1.4) -- +(0.35,-1.4);
+\draw[thick] (9,13) +(-0.35,-1.4) -- +(0.35,1.4) +(-0.35,1.4) -- +(0.35,-1.4);
+\draw (9,15) circle (2.2pt);
+\draw[thick] (9,17) +(-0.35,-1.4) -- +(0.35,1.4) +(-0.35,1.4) -- +(0.35,-1.4);
+\fill (10,11) circle (2.2pt);
+\fill (10,13) circle (2.2pt);
+\fill (10,15) circle (2.2pt);
+\fill (10,17) circle (2.2pt);
+\fill (10,19) circle (2.2pt);
+\draw[thick] (11,13) +(-0.35,-1.4) -- +(0.35,1.4) +(-0.35,1.4) -- +(0.35,-1.4);
+\draw[thick] (11,15) +(-0.35,-1.4) -- +(0.35,1.4) +(-0.35,1.4) -- +(0.35,-1.4);
+\draw[thick] (11,17) +(-0.35,-1.4) -- +(0.35,1.4) +(-0.35,1.4) -- +(0.35,-1.4);
+\draw[thick] (11,19) +(-0.35,-1.4) -- +(0.35,1.4) +(-0.35,1.4) -- +(0.35,-1.4);
+\draw[thick] (11,21) +(-0.35,-1.4) -- +(0.35,1.4) +(-0.35,1.4) -- +(0.35,-1.4);
+\fill (12,13) circle (2.2pt);
+\fill (12,15) circle (2.2pt);
+\fill (12,17) circle (2.2pt);
+\fill (12,19) circle (2.2pt);
+\fill (12,21) circle (2.2pt);
+\fill (12,23) circle (2.2pt);
+\draw[thick] (13,15) +(-0.35,-1.4) -- +(0.35,1.4) +(-0.35,1.4) -- +(0.35,-1.4);
+\draw[thick] (13,17) +(-0.35,-1.4) -- +(0.35,1.4) +(-0.35,1.4) -- +(0.35,-1.4);
+\fill (13,19) circle (2.2pt);
+\draw (13,21) circle (2.2pt);
+\draw (13,23) circle (2.2pt);
+\draw (13,25) circle (2.2pt);
+\fill (14,15) circle (2.2pt);
+\fill (14,17) circle (2.2pt);
+\fill (14,19) circle (2.2pt);
+\fill (14,21) circle (2.2pt);
+\fill (14,23) circle (2.2pt);
+\fill (14,25) circle (2.2pt);
+\fill (14,27) circle (2.2pt);
+\draw[thick] (15,17) +(-0.35,-1.4) -- +(0.35,1.4) +(-0.35,1.4) -- +(0.35,-1.4);
+\draw[thick] (15,19) +(-0.35,-1.4) -- +(0.35,1.4) +(-0.35,1.4) -- +(0.35,-1.4);
+\fill (15,21) circle (2.2pt);
+\draw (15,23) circle (2.2pt);
+\draw (15,25) circle (2.2pt);
+\draw (15,27) circle (2.2pt);
+\draw (15,29) circle (2.2pt);
+\fill (16,17) circle (2.2pt);
+\fill (16,19) circle (2.2pt);
+\fill (16,21) circle (2.2pt);
+\fill (16,23) circle (2.2pt);
+\fill (16,25) circle (2.2pt);
+\fill (16,27) circle (2.2pt);
+\fill (16,29) circle (2.2pt);
+\fill (16,31) circle (2.2pt);
+\draw[thick] (17,19) +(-0.35,-1.4) -- +(0.35,1.4) +(-0.35,1.4) -- +(0.35,-1.4);
+\draw[thick] (17,21) +(-0.35,-1.4) -- +(0.35,1.4) +(-0.35,1.4) -- +(0.35,-1.4);
+\fill (17,23) circle (2.2pt);
+\fill (17,25) circle (2.2pt);
+\draw (17,27) circle (2.2pt);
+\draw (17,29) circle (2.2pt);
+\draw (17,31) circle (2.2pt);
+\draw (17,33) circle (2.2pt);
+\fill (18,19) circle (2.2pt);
+\fill (18,21) circle (2.2pt);
+\fill (18,23) circle (2.2pt);
+\fill (18,25) circle (2.2pt);
+\fill (18,27) circle (2.2pt);
+\fill (18,29) circle (2.2pt);
+\fill (18,31) circle (2.2pt);
+\fill (18,33) circle (2.2pt);
+\fill (18,35) circle (2.2pt);
+\draw[thick] (19,21) +(-0.35,-1.4) -- +(0.35,1.4) +(-0.35,1.4) -- +(0.35,-1.4);
+\draw[thick] (19,23) +(-0.35,-1.4) -- +(0.35,1.4) +(-0.35,1.4) -- +(0.35,-1.4);
+\fill (19,25) circle (2.2pt);
+\fill (19,27) circle (2.2pt);
+\draw (19,29) circle (2.2pt);
+\draw (19,31) circle (2.2pt);
+\draw (19,33) circle (2.2pt);
+\draw (19,35) circle (2.2pt);
+\draw (19,37) circle (2.2pt);
+\fill (20,21) circle (2.2pt);
+\fill (20,23) circle (2.2pt);
+\fill (20,25) circle (2.2pt);
+\fill (20,27) circle (2.2pt);
+\fill (20,29) circle (2.2pt);
+\fill (20,31) circle (2.2pt);
+\fill (20,33) circle (2.2pt);
+\fill (20,35) circle (2.2pt);
+\fill (20,37) circle (2.2pt);
+\fill (20,39) circle (2.2pt);
+\draw[thick] (21,23) +(-0.35,-1.4) -- +(0.35,1.4) +(-0.35,1.4) -- +(0.35,-1.4);
+\draw[thick] (21,25) +(-0.35,-1.4) -- +(0.35,1.4) +(-0.35,1.4) -- +(0.35,-1.4);
+\fill (21,27) circle (2.2pt);
+\fill (21,29) circle (2.2pt);
+\fill (21,31) circle (2.2pt);
+\draw (21,33) circle (2.2pt);
+\draw (21,35) circle (2.2pt);
+\draw (21,37) circle (2.2pt);
+\draw (21,39) circle (2.2pt);
+\draw (21,41) circle (2.2pt);
+\fill (22,23) circle (2.2pt);
+\fill (22,25) circle (2.2pt);
+\fill (22,27) circle (2.2pt);
+\fill (22,29) circle (2.2pt);
+\fill (22,31) circle (2.2pt);
+\fill (22,33) circle (2.2pt);
+\fill (22,35) circle (2.2pt);
+\fill (22,37) circle (2.2pt);
+\fill (22,39) circle (2.2pt);
+\fill (22,41) circle (2.2pt);
+\fill (22,43) circle (2.2pt);
+\draw[thick] (23,25) +(-0.35,-1.4) -- +(0.35,1.4) +(-0.35,1.4) -- +(0.35,-1.4);
+\draw[thick] (23,27) +(-0.35,-1.4) -- +(0.35,1.4) +(-0.35,1.4) -- +(0.35,-1.4);
+\fill (23,29) circle (2.2pt);
+\fill (23,31) circle (2.2pt);
+\fill (23,33) circle (2.2pt);
+\draw (23,35) circle (2.2pt);
+\draw (23,37) circle (2.2pt);
+\draw (23,39) circle (2.2pt);
+\draw (23,41) circle (2.2pt);
+\draw (23,43) circle (2.2pt);
+\draw (23,45) circle (2.2pt);
+\fill (24,25) circle (2.2pt);
+\fill (24,27) circle (2.2pt);
+\fill (24,29) circle (2.2pt);
+\fill (24,31) circle (2.2pt);
+\fill (24,33) circle (2.2pt);
+\fill (24,35) circle (2.2pt);
+\fill (24,37) circle (2.2pt);
+\fill (24,39) circle (2.2pt);
+\fill (24,41) circle (2.2pt);
+\fill (24,43) circle (2.2pt);
+\fill (24,45) circle (2.2pt);
+\fill (24,47) circle (2.2pt);
+\draw[thick] (25,27) +(-0.35,-1.4) -- +(0.35,1.4) +(-0.35,1.4) -- +(0.35,-1.4);
+\draw[thick] (25,29) +(-0.35,-1.4) -- +(0.35,1.4) +(-0.35,1.4) -- +(0.35,-1.4);
+\fill (25,31) circle (2.2pt);
+\fill (25,33) circle (2.2pt);
+\fill (25,35) circle (2.2pt);
+\fill (25,37) circle (2.2pt);
+\draw (25,39) circle (2.2pt);
+\draw (25,41) circle (2.2pt);
+\draw (25,43) circle (2.2pt);
+\draw (25,45) circle (2.2pt);
+\draw (25,47) circle (2.2pt);
+\draw (25,49) circle (2.2pt);
+\fill (26,27) circle (2.2pt);
+\fill (26,29) circle (2.2pt);
+\fill (26,31) circle (2.2pt);
+\fill (26,33) circle (2.2pt);
+\fill (26,35) circle (2.2pt);
+\fill (26,37) circle (2.2pt);
+\fill (26,39) circle (2.2pt);
+\fill (26,41) circle (2.2pt);
+\fill (26,43) circle (2.2pt);
+\fill (26,45) circle (2.2pt);
+\fill (26,47) circle (2.2pt);
+\fill (26,49) circle (2.2pt);
+\fill (26,51) circle (2.2pt);
+\draw[thick] (27,29) +(-0.35,-1.4) -- +(0.35,1.4) +(-0.35,1.4) -- +(0.35,-1.4);
+\draw[thick] (27,31) +(-0.35,-1.4) -- +(0.35,1.4) +(-0.35,1.4) -- +(0.35,-1.4);
+\fill (27,33) circle (2.2pt);
+\fill (27,35) circle (2.2pt);
+\fill (27,37) circle (2.2pt);
+\fill (27,39) circle (2.2pt);
+\draw (27,41) circle (2.2pt);
+\draw (27,43) circle (2.2pt);
+\draw (27,45) circle (2.2pt);
+\draw (27,47) circle (2.2pt);
+\draw (27,49) circle (2.2pt);
+\draw (27,51) circle (2.2pt);
+\draw (27,53) circle (2.2pt);
+\fill (28,29) circle (2.2pt);
+\fill (28,31) circle (2.2pt);
+\fill (28,33) circle (2.2pt);
+\fill (28,35) circle (2.2pt);
+\fill (28,37) circle (2.2pt);
+\fill (28,39) circle (2.2pt);
+\fill (28,41) circle (2.2pt);
+\fill (28,43) circle (2.2pt);
+\fill (28,45) circle (2.2pt);
+\fill (28,47) circle (2.2pt);
+\fill (28,49) circle (2.2pt);
+\fill (28,51) circle (2.2pt);
+\fill (28,53) circle (2.2pt);
+\fill (28,55) circle (2.2pt);
+\draw[thick] (29,31) +(-0.35,-1.4) -- +(0.35,1.4) +(-0.35,1.4) -- +(0.35,-1.4);
+\draw[thick] (29,33) +(-0.35,-1.4) -- +(0.35,1.4) +(-0.35,1.4) -- +(0.35,-1.4);
+\fill (29,35) circle (2.2pt);
+\fill (29,37) circle (2.2pt);
+\fill (29,39) circle (2.2pt);
+\fill (29,41) circle (2.2pt);
+\fill (29,43) circle (2.2pt);
+\draw (29,45) circle (2.2pt);
+\draw (29,47) circle (2.2pt);
+\draw (29,49) circle (2.2pt);
+\draw (29,51) circle (2.2pt);
+\draw (29,53) circle (2.2pt);
+\draw (29,55) circle (2.2pt);
+\draw (29,57) circle (2.2pt);
+\fill (30,31) circle (2.2pt);
+\fill (30,33) circle (2.2pt);
+\fill (30,35) circle (2.2pt);
+\fill (30,37) circle (2.2pt);
+\fill (30,39) circle (2.2pt);
+\fill (30,41) circle (2.2pt);
+\fill (30,43) circle (2.2pt);
+\fill (30,45) circle (2.2pt);
+\fill (30,47) circle (2.2pt);
+\fill (30,49) circle (2.2pt);
+\fill (30,51) circle (2.2pt);
+\fill (30,53) circle (2.2pt);
+\fill (30,55) circle (2.2pt);
+\fill (30,57) circle (2.2pt);
+\fill (30,59) circle (2.2pt);
+\fill (4,58) circle (2.2pt) node[right=3pt] {proved: $F(N,t)=\lfloor N/2\rfloor$ (Theorem~\ref{thm:E}, \ref{thm:O} or \ref{thm:E2})};
+\draw (4,53) circle (2.2pt) node[right=3pt] {computed: $F(N,t)=\lfloor N/2\rfloor$, outside the three theorems};
+\draw[thick] (4,48) +(-0.35,-1.4) -- +(0.35,1.4) +(-0.35,1.4) -- +(0.35,-1.4);
+\node[right=3pt] at (4,48) {computed: $F(N,t)>\lfloor N/2\rfloor$};
+\end{tikzpicture}
+
+\caption{Exact data for $3\le N\le30$ and every odd $t$ with $N<t<2N$ (224 points). Filled discs: $(N,t)$ in the range of Theorem~\ref{thm:E}, \ref{thm:O} or~\ref{thm:E2} (140 points). Open circles: outside these ranges, but an exhaustive search finds $F(N,t)=\fl{N/2}$ (among them $N=8$, $t=13,15$, Proposition~\ref{prop:N8}). Crosses: an exhaustive search finds $F(N,t)>\fl{N/2}$; among them are the points $t=N+2$, $N+4$ for odd $N$ (Proposition~\ref{prop:sharp}). Drawn by \texttt{paper/figures/make\_fig1.py}; \texttt{verify/stress.py} recomputes every point by a separate program.}\label{fig:grid}
+\end{figure}
+
+\begin{table}[t]
+\caption{Results on $F(N,t)$ for odd $t$ in the linear range, and this paper. The first four rows are from arXiv preprints; the two repository manuscripts state their results without independent review. Theorem numbers were read in the versions cited.}\label{tab:prior}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{5.6cm}@{}}
+\toprule
+Source & Setting & Statement \\ \midrule
+Matijasevick~\cite{Mat26}, Thm.~1.1 & $1\le t\le N$ (that is, $c\ge1$) & $F(N,t)=N-\lceil t/2\rceil$, every $N$ \\
+\addlinespace[2pt]
+Matijasevick~\cite{Mat26}, Thm.~1.4(i) & $0<c\le1$, odd $n$ & $f_c(n)/n\to c/2$; $f_c(n)\ge cn/2-1$ \\
+\addlinespace[2pt]
+Matijasevick~\cite{Mat26}, \S7 and Conj.~9.4 & 12 values of $c$, odd $n\in[41,127]$ & computed values; $f_c(n)=\fl{\fl{cn}/2}$ for all odd $n\ge n_0(c)$ conjectured \\
+\addlinespace[2pt]
+Zhuang, Li, Cai, Yang~\cite{ZLCY}, Thm.~1.1 & every $c>0$ & $f_c(n)=n\Gamma_n(c)+o(n)$ with an explicit coefficient $\Gamma_n(c)$; Lean~4 \\
+\addlinespace[2pt]
+Davis~\cite{Davis}, Thm.~1 and Cor.~2 (repository, unrefereed) & $q=2$: odd $t$, $(1+\eta)N\le t\le N(\log N)^2$, $N$ sufficiently large & $F(N,t)=\fl{N/2}$; hence Conj.~9.4 for every $0<c\le1$ for sufficiently large odd $n$; no explicit threshold \\
+\addlinespace[2pt]
+Plasma AI~\cite{Plasma} (repository, unrefereed) & every $c>0$, sufficiently large $n$ & an exact formula for $f_c(n)$, in Lean~4; no numerical threshold for $0<c<1$ \\
+\midrule
+This paper, Thms.~\ref{thm:E}, \ref{thm:O} & odd $t$, $N+6\le t\le3N/2$ ($N<t$ for even $N$), every $N$ & $F(N,t)=\fl{N/2}$; Lean~4 \\
+\addlinespace[2pt]
+This paper, Cor.~\ref{cor:conj} & $2/3<c<1$, odd $n\ge n_0(c)$ & Conj.~9.4 with explicit $n_0(c)$; proved on paper from the Lean theorems \\
+\addlinespace[2pt]
+This paper, Thm.~\ref{thm:E2}, Prop.~\ref{prop:N8} & odd $t$, $N<t<2N$, every even $N\ge8$ & $F(N,t)=N/2$; Lean~4 for $N\ge10$, computation for $N=8$ \\
+\addlinespace[2pt]
+This paper, Cor.~\ref{cor:E2} & $1/2<c<1$, odd $n\ge\max(\frac1{2c-1},\frac8c)$ with $\fl{cn}$ even & the formula of Conj.~9.4 on these $n$ only; proved on paper \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{Relation to earlier work}
+Davis's repository manuscript~\cite{Davis} (merged into the repository on 12 December 2026) proves, by a different method, a theorem whose case $q=2$ gives $F(N,t)=\fl{N/2}$ for odd $t$ with $(1+\eta)N\le t\le N(\log N)^2$ and $N$ sufficiently large, where $\eta=\exp(-a(\log N)^{1/9})$ for an absolute $a>0$, and states Conjecture~9.4 of~\cite{Mat26} for every $0<c\le1$ for all sufficiently large odd $n$, with the even numbers as the unique maximiser for $c<1$. Its threshold is not explicit, and the manuscript describes itself as having no independent review or Lean verification. The Plasma~AI repository~\cite{Plasma} states a Lean~4 proof of an exact formula for $f_c(n)$ for every fixed $c>0$ and all sufficiently large $n$, with no numerical threshold for $0<c<1$; read at odd $n$, its arithmetic table gives $\fl{\fl{cn}/2}$. We have not checked either proof. If they are correct, the conclusions of Corollaries~\ref{cor:conj} and~\ref{cor:E2} for each fixed $c$ and all sufficiently large odd $n$ were stated before this paper (Davis's Corollary~2 covers every $0<c\le1$, so also $1/2<c\le2/3$), Corollary~\ref{cor:conj} is not a first proof of Conjecture~9.4 in the range $2/3<c\le1$, and Corollary~\ref{cor:E2} is not a first proof of the eventual formula on the odd $n$ with $\fl{cn}$ even. For large $N$, Davis's range $(1+\eta)N\le t$ also contains the targets of Theorem~\ref{thm:E2} with $t\ge(1+\eta)N$. The contribution here is: the exact value of $F(N,t)$ for every $N$ in the stated ranges, including targets $t=N+u$ with $u$ fixed, which a range $(1+\eta)N\le t$ with $\eta N\to\infty$ does not contain; an explicit $n_0(c)$; and a short proof that uses only pairing and counting. The pairing of $y$ with $t-y$ is the argument behind~\cite[Theorem~1.1]{Mat26}. The extremal sets are not unique in general: for $N=16$ and $t=23$ the set $\{1,2,3,11,13,14,15,16\}$ also has $8$ elements and avoids $23$ (checked in \texttt{verify/stress.py}); this is consistent with the uniqueness stated in~\cite{Davis}, which is for large $N$.
+
+We found no earlier statement of Theorem~\ref{thm:E}, \ref{thm:O} or~\ref{thm:E2}, or of an explicit threshold in Conjecture~9.4 (arXiv; OpenAlex, including the works citing~\cite{Mat26} and~\cite{ZLCY} and their first authors' later works; zbMATH Open; Zenodo through DataCite; GitHub repositories, code, and the pull requests of google-deepmind/formal-conjectures for Problem~361; the problem page~\cite{Bloom} and its discussion thread~\cite{Forum}; searched 19 and 20 December 2026). The thread, read on 20 December 2026, holds four comments from October 2025 (constructions, and the bound $f_c(n)\le cn/2+2$ for $1/2<c<1$ recalled above) and one proof claim, by Principia Math, that $f_c(n)/n$ does not converge for $0<c<1$; for odd $n$ that claim uses only the lower bound given by the even numbers. The search logs are in the archive. This is not a claim of priority.
+
+\section{Two lemmas}
+
+\begin{lemma}[P1: a large maximum]\label{lem:P1}
+Let $t$ be odd and let $A$ be a finite set of positive integers with largest element $M$. Suppose $1\le t-M\le M$ and $|A|\ge M/2+1$. Then $t$ is a sum of at most three distinct elements of $A$.
+\end{lemma}
+
+\begin{proof}
+Put $u=t-M$. For $y\in[u,M]$ the number $\bar y=t-y$ also lies in $[u,M]$, and $\bar y\ne y$ because $t$ is odd. So $y\mapsto\bar y$ splits $[u,M]$ into $(M-u+1)/2$ pairs. If $A$ contains a whole pair, $t=y+\bar y$. Otherwise $|A\cap[u,M]|\le(M-u+1)/2$, and
+\[
+a:=|A\cap[1,u-1]|\ \ge\ \frac M2+1-\frac{M-u+1}2=\frac{u+1}2 .
+\]
+The classes $\{x,u-x\}$ with $1\le x<u/2$, together with $\{u/2\}$ when $u$ is even, partition $[1,u-1]$ into $\fl{u/2}$ classes. As $a>\fl{u/2}$, some class $\{x,u-x\}$ with $x\ne u-x$ lies in $A$. (For $u\le2$ this case cannot occur, since then $a\ge(u+1)/2>u-1$.) Since $x,u-x<u\le M$, the elements $M$, $x$, $u-x$ are distinct and $M+x+(u-x)=t$.
+\end{proof}
+
+The lemma holds for both parities of $M$; for odd $M$ its size condition reads $|A|\ge(M+3)/2$. It is sharp in that sense: $\{1,3\}$ has $2=(3+1)/2$ elements and avoids $5$, and so does the set $\{1,2,31\}\cup[33,59]$ of $30=(59+1)/2$ elements for $t=63$ (both checked in \texttt{verify/stress.py}).
+
+\begin{lemma}[L2: a small maximum]\label{lem:L2}
+Let $t$ be odd and let $A$ be a finite set of positive integers with largest element $M$, where $2M+1\le t$. Suppose $|A|\ge M/2+2$, and, if $t\ge2M+3$, also $|A|>(t-M+1)/2$. Then $t\in\Sig(A)$.
+\end{lemma}
+
+\begin{proof}
+We find an even $z\in A$ with $z\ne M$ and $t-2M\le z\le t-M-3$. Given such $z$, the set $A'=A\setminus\{z\}$ has largest element $M$ and $|A'|\ge M/2+1$, and $t'=t-z$ is odd with $3\le t'-M\le M$. By Lemma~\ref{lem:P1}, $t'\in\Sig(A')$, and $t=z+t'$ with $z\notin A'$.
+
+Call the integers of $[1,M]$ outside $A$ holes; there are $M-|A|$ of them.
+
+If $t=2M+1$, the condition on $z$ is $1\le z\le M-2$. The interval $[1,M-2]$ contains $\fl{(M-2)/2}$ even integers, and $\fl{(M-2)/2}>M-|A|$ is equivalent to $|A|>\lceil M/2\rceil+1$, which follows from $|A|\ge M/2+2$. So some even integer of $[1,M-2]$ is not a hole.
+
+If $t\ge2M+3$, then $t-M-3\ge M$; as $z\in A\subseteq[1,M]$ and $z\ne M$, the condition on $z$ is $t-2M\le z\le M-1$. Since $t-2M$ is odd, this interval contains exactly $\fl{(3M-t)/2}$ even integers when $t\le3M-1$, and $\fl{(3M-t)/2}>M-|A|$ is equivalent to $|A|>\lceil(t-M)/2\rceil$, which follows from $|A|>(t-M+1)/2$. When $t\ge3M$ the hypothesis $|A|>(t-M+1)/2>M$ cannot hold, so there is nothing to prove.
+\end{proof}
+
+The second size condition cannot be dropped: $A=\{1,3,4,5,6\}$ has $M=6$, $|A|=5=M/2+2$, and $17\notin\Sig(A)$.
+
+\section{Proof of Theorem~\ref{thm:E}}
+
+The even integers of $[1,N]$ are $N/2$ numbers whose subset sums are even, so $F(N,t)\ge N/2$. For the upper bound let $A\subseteq[1,N]$ with $|A|\ge N/2+1$, let $M=\max A$ and $u=t-N$; then $u$ is odd and $1\le u\le N/2$, and $|A|\le M\le N$.
+
+\emph{Case $M\ge(t+1)/2$.} Then $1\le u\le t-M\le M$ and $|A|\ge N/2+1\ge M/2+1$, so Lemma~\ref{lem:P1} gives $t\in\Sig(A)$.
+
+\emph{Case $M\le(t-1)/2$.} If $u=1$, then $M\le(t-1)/2=N/2<N/2+1\le|A|\le M$, a contradiction; so $u\ge3$ and $N\ge2u\ge6$. Then $M\le(N+u-1)/2\le(3N-2)/4\le N-2$, so $|A|\ge N/2+1\ge M/2+2$. If $t\ge2M+3$, the condition $|A|>(t-M+1)/2$ follows from $N/2+1>(N+u-M+1)/2$, that is $M\ge u$, which holds because $M\ge|A|>N/2\ge u$. Lemma~\ref{lem:L2} gives $t\in\Sig(A)$. \qed
+
+\section{Proof of Theorem~\ref{thm:O}}
+
+The $(N-1)/2$ even integers of $[1,N]$ avoid $t$. For the upper bound it suffices to treat sets of size exactly $(N+1)/2$, since a subset of an avoiding set avoids $t$. So let $A\subseteq[1,N]$ with $|A|=(N+1)/2$ and suppose $t\notin\Sig(A)$. Put $u=t-N$, $h=u/2$ and $m=(t-1)/2$. The hypotheses say that $u$ is even with $6\le u\le(N-1)/2$, so $h\ge3$, $N\ge2u+1\ge13$, and
+\[
+m=\tfrac{N+u-1}2\ \ge\ 3h,\qquad m\le N-1 .
+\]
+
+\subsection*{Step 1: \texorpdfstring{$N\in A$}{N is in A}}
+Let $M=\max A$ and suppose $M\le N-1$. If $M\ge(t+1)/2$, then $1\le t-M\le M$ and $|A|=(N+1)/2\ge M/2+1$, and Lemma~\ref{lem:P1} gives $t\in\Sig(A)$. If $M\le m$, then $2M+1\le t$ and $M\le(N+(N-1)/2-1)/2=(3N-3)/4\le N-3$, which uses $N\ge9$ and holds because $N\ge13$; so $|A|\ge M/2+2$; if moreover $t\ge2M+3$, the condition $|A|>(t-M+1)/2$ is equivalent to $M>u$, which holds as $M\ge|A|=(N+1)/2>u$. Lemma~\ref{lem:L2} gives $t\in\Sig(A)$. Both contradict $t\notin\Sig(A)$, so $N\in A$. (The conclusion $N\in A$ can fail for small $N$: for $N=5$, $t=7$ the set $\{1,2,3\}$ avoids $7$ and omits $5$.)
+
+\subsection*{Step 2: a rigid structure}
+The map $y\mapsto t-y$ is a fixed-point-free involution of $[u,N]$, which splits it into $P=(N-u+1)/2$ pairs. If $A$ contained a whole pair, $t\in\Sig(A)$; so $|A\cap[u,N]|\le P$ and $L:=A\cap[1,u-1]$ has $|L|\ge(N+1)/2-P=h$. The classes $\{x,2h-x\}$ ($1\le x\le h-1$) and $\{h\}$ partition $[1,u-1]$ into $h$ classes. If $L$ contained both elements of a class $\{x,2h-x\}$, then $t=N+x+(2h-x)$ with three distinct elements of $A$. Hence:
+\begin{itemize}
+\item[(S1)] $|L|=h$, $h\in L$, and $L$ contains exactly one element of each class $\{x,2h-x\}$, $1\le x\le h-1$;
+\item[(S2)] $A$ contains exactly one element of each pair $\{y,t-y\}\subseteq[u,N]$; as $N\in A$, $u\notin A$;
+\item[(S3)] $u=2h\notin\Sig(L)$, since otherwise $t=N+u\in\Sig(A)$.
+\end{itemize}
+
+\subsection*{Step 3: the lower half is closed}
+Put $B=A\cap[u,m]$ and $A'=A\cap[1,m]=L\cup B$.
+
+\emph{Claim: $\Sig(A')\cap[u,m]=B$.} Every element of $B$ is a one-element sum, so $B\subseteq\Sig(A')$. Conversely let $s=\sum_{a\in S}a\in[u,m]$ with $S\subseteq A'$, and suppose $s\notin A$. By (S2) its partner $t-s\in[m+1,N]$ lies in $A$. As $t-s>m$, it is not in $S$, and $t=s+(t-s)\in\Sig(A)$, a contradiction. So $s\in A\cap[u,m]=B$.
+
+Consequences:
+\begin{itemize}
+\item[(C1)] $\Sig(L)\cap[u,m]\subseteq B$;
+\item[(C2)] if $b\in B$, $\ell\in L$ and $b+\ell\le m$, then $b+\ell\in B$ (as $b\ge u>\ell$, the two are distinct);
+\item[(C3)] $u\notin B$ by (S2), so $B\subseteq[u+1,m]$.
+\end{itemize}
+
+\subsection*{Step 4: many small sums}
+
+\begin{lemma}[U: consecutive sums above $2h$]\label{lem:U}
+Let $h\ge3$ and let $L\subseteq[1,2h-1]$ satisfy (S1) and (S3). Let $d=\min L$. Then $[2h+1,2h+d]\subseteq\Sig(L)$, except when $h=4$ and $L=\{2,4,5,7\}$.
+\end{lemma}
+
+\begin{proof}
+Since $h\in L$, $d\le h$. For $1\le x\le d-1$ we have $x\notin L$, so $2h-x\in L$ by (S1): $[2h-d+1,2h-1]\subseteq L$.
+
+(i) For $1\le j\le d-1$: $2h+j=d+(2h-d+j)$ with $2h-d+j\in[2h-d+1,2h-1]\subseteq L$ and $2h-d+j>d$.
+
+(ii) The sum $2h+d$.
+\emph{If $d=1$:} the class $\{h-1,h+1\}$ meets $L$. If $h-1\in L$, then $1+(h-1)+h=2h$ with three distinct elements ($h-1\ge2$), against (S3). So $h+1\in L$ and $2h+1=h+(h+1)$.
+\emph{If $d=h$:} then $L\subseteq[h,2h-1]$ and $|L|=h$, so $L=[h,2h-1]$ and $3h=(h+1)+(2h-1)$, two distinct elements as $h\ge3$.
+\emph{If $2\le d\le h-1$:} if $h+d\in L$ then $2h+d=h+(h+d)$. Otherwise $h-d\in L$ by (S1), so $h-d\ge d$. If $h-d>d$, the distinct elements $d$, $h-d$, $h$ sum to $2h$, against (S3). So $h=2d$, the target is $5d$, and $[3d+1,4d-1]\subseteq L$. If some $y\in L$ lies in $[d+1,2d-1]$, then $5d-y\in[3d+1,4d-1]\subseteq L$ and $5d=y+(5d-y)$. Otherwise each $y\in[d+1,2d-1]$ is outside $L$, so $4d-y\in L$ by (S1), that is $[2d+1,3d-1]\subseteq L$; for $d\ge3$, $5d=(2d+1)+(3d-1)$ with $2d+1<3d-1$. The remaining case is $d=2$, $h=4$ and $L\supseteq\{2,4,5,7\}$, so $L=\{2,4,5,7\}$.
+\end{proof}
+
+The exception is real: $\Sig(\{2,4,5,7\})=\{0,2,4,5,6,7,9,11,12,13,14,16,18\}$ misses $8$ and $10$.
+
+\subsection*{Step 5: the contradiction}
+\emph{General case.} By Lemma~\ref{lem:U}, $[u+1,u+d]\subseteq\Sig(L)$, and $u+d\le3h\le m$, so (C1) gives $[u+1,u+d]\subseteq B$. For $x\in[u+d+1,m]$, induction on $x$ gives $x-d\in B$, and (C2) with $\ell=d$ gives $x\in B$. With (C3), $B=[u+1,m]=[2h+1,m]$. Since $m\ge3h$, the numbers $m$ and $m+1-h$ are distinct elements of $[2h+1,m]$, and $h\in L$ is smaller than both. Hence
+\[
+t=2m+1=m+(m+1-h)+h\in\Sig(A),
+\]
+a contradiction.
+
+\emph{The exception $h=4$, $L=\{2,4,5,7\}$} (so $u=8$ and $m\ge12$). By (C1), $9,11,12\in B$; by (C2) with $\ell=2$ and induction, $[11,m]\subseteq B$. If $m\ge14$, then $t=m+(m-3)+4$ with $m-3\ge11$; if $m=13$, then $t=27=13+9+5$; if $m=12$, then $t=25=12+9+4$. Each puts $t$ in $\Sig(A)$, a contradiction. This proves Theorem~\ref{thm:O}. \qed
+
+\begin{table}[t]
+\caption{Map of the proofs. The first ten rows are proved in Sections~2--5, the last six in Section~\ref{sec:E2}; the last column names the Lean declaration (Section~\ref{sec:lean}) and the exhaustive checks (Section~\ref{sec:verify}).}\label{tab:map}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{6.3cm}@{}}
+\toprule
+Statement & Uses & Lean declaration; exhaustive check \\ \midrule
+Lemma~\ref{lem:P1} & pairing $y\leftrightarrow t-y$ & \texttt{lemmaP1}; all sets in $[1,22]$ \\
+Lemma~\ref{lem:L2} & Lemma~\ref{lem:P1}, counting holes & \texttt{lemmaL2}; all sets in $[1,22]$ \\
+Theorem~\ref{thm:E} & Lemmas~\ref{lem:P1}, \ref{lem:L2} & \texttt{theoremE}, \texttt{evens\_avoid}; all sets in $[1,22]$ \\
+Theorem~\ref{thm:O}, Step 1 & Lemmas~\ref{lem:P1}, \ref{lem:L2} & inside \texttt{theoremO} \\
+Steps 2--3 & pairing, closure claim & inside \texttt{mainCase} \\
+Lemma~\ref{lem:U} & (S1), (S3) & \texttt{lemmaU}; $3\le h\le18$ \\
+Step 5 & Lemma~\ref{lem:U}, (C1)--(C3) & \texttt{mainCase}; main case for odd $N\le341$ \\
+Theorem~\ref{thm:O} & Steps 1--5 & \texttt{theoremO}, \texttt{evens\_avoid}; odd $N\le61$ \\
+Proposition~\ref{prop:sharp} & direct & not in Lean; odd $N\le301$ \\
+Corollary~\ref{cor:conj} & Theorems~\ref{thm:E}, \ref{thm:O}, \cite[Thm.~1.1]{Mat26} & not in Lean; 40 values of $c$ \\
+Lemma~\ref{lem:T} & classes $\{x,2h-x\}$, downward induction & \texttt{lemmaT}; odd $M\le17$ and $M\le20$ \\
+Lemma~\ref{lem:R6} & Lemmas~\ref{lem:P1}, \ref{lem:T}, removing one element & \texttt{lemmaR6}; $M\le16$ and $M\le20$ \\
+Lemma~\ref{lem:R} & Lemmas~\ref{lem:P1}, \ref{lem:T}, \ref{lem:R6} & \texttt{lemmaR}; $6\le M\le34$ \\
+Theorem~\ref{thm:E2} & Lemmas~\ref{lem:P1}, \ref{lem:R} & \texttt{theoremE2}, \texttt{evens\_avoid}; even $N\le28$ and $N\le30$ \\
+Proposition~\ref{prop:N8} & computation & not in Lean; three programs \\
+Corollary~\ref{cor:E2} & Theorem~\ref{thm:E2}, Proposition~\ref{prop:N8} & not in Lean; 40 values of $c$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{The excluded targets and the conjecture}
+
+\begin{proof}[Proof of Proposition~\ref{prop:sharp}]
+Let $t=N+2$. The set $A_2$ has $1+1+(N-3)/2=(N+1)/2$ elements. Two of its elements that are at least $(t-1)/2=(N+1)/2$ sum to at least $(t-1)/2+(t+3)/2=t+1$, and one of them plus $1$ equals $t$ only if that element is $t-1=N+1>N$. A single element is at most $N<t$. So $t\notin\Sig(A_2)$. For $t=N+4$, $A_4$ has $2+1+(N-5)/2=(N+1)/2$ elements (for $N=5$ it is $\{1,2,4\}$). Two of its elements that are at least $(t-1)/2$ sum to at least $t+1$. One of them plus a nonempty subset of $\{1,2\}$ equals $t$ only if that element is $t-1$, $t-2$ or $t-3$, all larger than $N$. Subsets of $\{1,2\}$ and single elements sum to less than $t$. So $t\notin\Sig(A_4)$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:conj}]
+For $c=1$, $f_1(n)=F(n,n)=n-\lceil n/2\rceil=(n-1)/2$ for odd $n$ by~\cite[Theorem~1.1]{Mat26}. Let $2/3<c<1$, let $n$ be odd with $n>4/(1-c)$ and $n\ge2/(3c-2)$, and put $N=\fl{cn}$, so that $cn-1<N\le cn<n$.
+
+First, $n\le3N/2$. Otherwise, if $N$ is odd then $n\ge(3N+1)/2$, so $cn-1<N\le(2n-1)/3$, that is $n(3c-2)<2$; if $N$ is even then $n\ge3N/2+1$, so $cn-1<N\le(2n-2)/3$, that is $n(3c-2)<1$. Both contradict $n\ge2/(3c-2)$.
+
+If $N$ is even, then $N<n\le3N/2$ and Theorem~\ref{thm:E} gives $f_c(n)=N/2$.
+
+If $N$ is odd, then $n-N$ is even and $n-N\ge n-cn=(1-c)n>4$, so $n-N\ge6$; and $n\le(3N-1)/2$ because $n$ is an integer and $3N/2$ is not. Theorem~\ref{thm:O} gives $f_c(n)=(N-1)/2$.
+
+In both cases $f_c(n)=\fl{N/2}$. Every odd $n\ge n_0(c)$ satisfies the two conditions.
+\end{proof}
+
+
+
+\section{Proof of Theorem~\ref{thm:E2}}\label{sec:E2}
+
+Here $M$ is the largest element of $A$, and the targets satisfy $t\ge2M+1$, where Lemma~\ref{lem:P1} does not apply. The first lemma handles the smallest such target when $M$ is odd.
+
+\begin{lemma}[T: the target $2M+1$]\label{lem:T}
+Let $M\ge7$ be odd and let $A\subseteq[1,M]$ with $M\in A$ and $|A|\ge(M+3)/2$. Then $2M+1\in\Sig(A)$.
+\end{lemma}
+
+\begin{proof}
+Put $h=(M+1)/2\ge4$, so $M=2h-1$ and $2M+1=M+2h$. Let $B=A\setminus\{M\}\subseteq[1,2h-2]$; then $|B|\ge h$. If $2h\in\Sig(B)$ then $2M+1=M+2h\in\Sig(A)$. Suppose $2h\notin\Sig(B)$.
+
+The $h$ classes $\{1\}$, $\{h\}$ and $\{x,2h-x\}$ for $2\le x\le h-1$ partition $[1,2h-2]$ (as $x$ runs over $[2,h-1]$, $2h-x$ runs over $[h+1,2h-2]$). $B$ contains no class $\{x,2h-x\}$, since its two elements sum to $2h$; as $|B|\ge h$, $B$ meets every class in exactly one element. So $1\in B$, $h\in B$, and for each $2\le x\le h-1$ exactly one of $x$, $2h-x$ lies in $B$.
+
+We show by downward induction on $x$ that no $x\in[2,h-1]$ lies in $B$. If $h-1\in B$, then $2h=(h-1)+1+h$ with three distinct elements of $B$ (as $h-1\ge3$). If $2\le x\le h-2$, $x\in B$ and (by induction) $x+1\notin B$, then $2h-x-1\in B$ and $2h=x+1+(2h-x-1)$ with three distinct elements of $B$ ($x\ge2$ and $2h-x-1\ge h+1$). Either case contradicts $2h\notin\Sig(B)$.
+
+Hence $B=\{1,h\}\cup[h+1,2h-2]$, and $2M+1=4h-1=h+(h+1)+(2h-2)$ with three distinct elements of $B$, since $h+1<2h-2$ for $h\ge4$. So $2M+1\in\Sig(A)$.
+\end{proof}
+
+The condition $M\ge7$ is needed: $A=\{1,3,4,5\}$ has $M=5$, $|A|=4=(M+3)/2$, and $11\notin\Sig(A)$.
+
+\begin{lemma}[R6: a small maximum]\label{lem:R6}
+Let $t$ be odd and let $A\subseteq[1,M]$ with $M\in A$, $2M+1\le t$ and $t+6\le4|A|$. Then $t\in\Sig(A)$.
+\end{lemma}
+
+\begin{lemma}[R: a small maximum, sharper size]\label{lem:R}
+Let $t$ be odd, $M\ge6$, and let $A\subseteq[1,M]$ with $M\in A$, $2M+1\le t$ and $t+5\le4|A|$. Then $t\in\Sig(A)$.
+\end{lemma}
+
+Lemma~\ref{lem:R} fails for $M=3,4,5$: $\{1,2,3\}$ avoids $7$, $\{1,2,3,4\}$ avoids $11$, and $\{1,3,4,5\}$ avoids $11$. The two lemmas differ only when $4|A|=t+5$.
+
+\begin{proof}[Proof of Lemma~\ref{lem:R6}]
+Strong induction on $t$. Since $|A|\le M$, $2M+7\le t+6\le4M$, so $M\ge4$, and $M\ge5$ if $M$ is odd. Also $|A|\ge4$.
+
+\emph{$M$ even.} Let $A'=A\setminus\{M\}$, $M'=\max A'<M$ and $t'=t-M$; $t'$ is odd and $t'\ge M+1\ge M'+2$. From $4|A|\ge2M+7$ and $M$ even, $2|A|\ge M+4$, so $2|A'|\ge M+2\ge M'+2$. If $t'\le2M'$, Lemma~\ref{lem:P1} gives $t'\in\Sig(A')$. Otherwise $t'\ge2M'+1$ and $t'+6=t+6-M\le4|A|-M\le4|A|-4=4|A'|$, and the induction hypothesis (applied to $A'\subseteq[1,M']$ and $t'<t$) gives $t'\in\Sig(A')$. As $M\notin A'$, $t=M+t'\in\Sig(A)$.
+
+\emph{$M$ odd, $t=2M+1$.} From $4|A|\ge2M+7$, $2|A|\ge M+7/2$, and as $M+5$ is the least even integer that is at least $M+7/2$, $2|A|\ge M+5$. If $M\ge7$, Lemma~\ref{lem:T} applies. If $M=5$, then $|A|\ge5$ forces $A=[1,5]$ and $11=2+4+5$.
+
+\emph{$M$ odd, $t\ge2M+3$.} From $4|A|\ge2M+9$, $2|A|\ge M+5$. $A$ has at most $(M+1)/2$ odd elements, hence at least $|A|-(M+1)/2\ge2$ even elements, and one of them, $e$, is at least $4$; $e\ne M$. Let $A''=A\setminus\{e\}$, with largest element $M$ and $2|A''|\ge M+3$, and $t''=t-e$, odd, with $t''\ge t-(M-1)\ge M+4$. If $t''\le2M$, Lemma~\ref{lem:P1} gives $t''\in\Sig(A'')$. Otherwise $t''\ge2M+1$ and $t''+6=t+6-e\le4|A|-4=4|A''|$, and the induction hypothesis gives $t''\in\Sig(A'')$. So $t=e+t''\in\Sig(A)$.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:R}]
+Strong induction on $t$, with $M\ge6$.
+
+\emph{$M$ even.} As in Lemma~\ref{lem:R6}: from $4|A|\ge t+5\ge2M+6$ and $M$ even, $2|A|\ge M+4$, so $2|A'|\ge M'+2$, and Lemma~\ref{lem:P1} applies when $t'\le2M'$. Otherwise Lemma~\ref{lem:R6} (not Lemma~\ref{lem:R}, since $M'$ may be less than $6$) applies to $A'$ and $t'$, because $t'+6=t-M+6\le4|A|+1-M\le4|A|-4=4|A'|$ for $M\ge5$.
+
+\emph{$M$ odd}, so $M\ge7$. If $t=2M+1$: $4|A|\ge2M+6$ gives $2|A|\ge M+3$, and Lemma~\ref{lem:T} applies. If $t\ge2M+3$: $4|A|\ge2M+8$ gives $2|A|\ge M+4$, hence $2|A|\ge M+5$ as $M$ is odd, and the step of Lemma~\ref{lem:R6} with an even $e\ge4$ goes through with $t''+5\le4|A|-e\le4|A''|$; when $t''\ge2M+1$ the induction hypothesis is Lemma~\ref{lem:R} itself, as $A''$ still has largest element $M\ge6$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:E2}]
+The $N/2$ even integers of $[1,N]$ avoid $t$. Let $A\subseteq[1,N]$ with $|A|\ge N/2+1$ and $M=\max A\le N$. If $t\le2M$, then $1\le t-M\le M$ (as $t\ge N+1\ge M+1$) and $|A|\ge N/2+1\ge M/2+1$, so Lemma~\ref{lem:P1} gives $t\in\Sig(A)$. Otherwise $2M+1\le t$, $M\ge|A|\ge N/2+1\ge6$ (here $N\ge10$ is used), and $4|A|\ge2N+4\ge t+5$ because $t\le2N-1$; Lemma~\ref{lem:R} gives $t\in\Sig(A)$.
+\end{proof}
+
+For $N\ge10$, Theorem~\ref{thm:E2} contains Theorem~\ref{thm:E}.
+
+\begin{proof}[Proof of Proposition~\ref{prop:N8}]
+By exhaustive computation, not by a proof on paper: \texttt{checkE2.c} lists all $\binom{N}{N/2+1}$ sets of size $N/2+1$ in $[1,N]$ for even $N\in[4,28]$ and finds sets avoiding an odd $t\in(N,2N)$ only for $N=4$, $t=7$ (the set $\{1,2,3\}$) and $N=6$, $t=11$ (two sets, among them $\{1,2,3,4\}$). \texttt{verify/stress.py} and \texttt{verify/independent\_check\_E2.py} recompute these values by two other searches (Section~\ref{sec:verify}). The even numbers give $F(N,t)\ge N/2$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:E2}]
+Put $N=\fl{cn}$. Since $n(2c-1)\ge1$, $cn\ge(n+1)/2$, so $N>cn-1\ge(n+1)/2-1$; as $N$ and $(n+1)/2$ are integers, $N\ge(n+1)/2$, that is $n\le2N-1$. Since $c<1$, $N\le cn<n$. Since $n\ge8/c$, $N\ge8$. So $N$ is even, $N\ge8$ and $N<n<2N$. Theorem~\ref{thm:E2} (for $N\ge10$) and Proposition~\ref{prop:N8} (for $N=8$) give $f_c(n)=F(N,n)=N/2$.
+\end{proof}
+
+The threshold $n\ge1/(2c-1)$ is what makes $n<2N$; for $c\le1/2$ the targets satisfy $n\ge2N$ and Lemma~\ref{lem:R} no longer applies, since $|A|$ near $N/2$ falls short of $(t+5)/4$.
+
+\begin{remark}[The range above $3N/2$]\label{rem:twothirds}
+Theorem~\ref{thm:E} does not extend to $t=3N/2+1$ for all even $N$: for $N=4$, $t=7$, the set $\{1,2,3\}$ avoids $7$, so $F(4,7)=3$. For even $N\ge8$, Theorem~\ref{thm:E2} and Proposition~\ref{prop:N8} cover every odd $t$ with $N<t<2N$. For odd $N$ we prove nothing above $(3N-1)/2$, although Figure~\ref{fig:grid} shows pairs there with $F(N,t)=\fl{N/2}$. At $c=2/3$, Corollary~\ref{cor:E2} covers the odd $n\ge13$ with $\fl{2n/3}$ even; nothing is said when $\fl{2n/3}$ is odd. Conjecture~9.4 remains open here for $0<c\le2/3$.
+\end{remark}
+
+\section{Lean formalisation}\label{sec:lean}
+
+Two files are checked by Lean~4.37.0 with Mathlib at revision \texttt{d9b52be3}. They are \path{lean/Erdos361OddN.lean} (597 lines, unchanged from version~1) and \path{lean/Erdos361E2.lean} (449 lines, new in version~2). The full pins are in \path{lean/lakefile.toml} and \path{lean/lake-manifest.json}. The first defines \texttt{SS A t} as $\exists S\subseteq A,\ \sum_{x\in S}x=t$ for a finite set \texttt{A} of natural numbers, that is $t\in\Sig(A)$, and proves, with hypotheses read literally:
+\begin{itemize}
+\item \texttt{theoremE}: $N$ even, $t$ odd, $N+1\le t$, $2t\le3N$, every element of $A$ in $[1,N]$, $N+2\le2|A|$ $\Rightarrow$ \texttt{SS A t};
+\item \texttt{theoremO}: $N$ odd, $t$ odd, $N+6\le t$, $2t+1\le3N$, every element of $A$ in $[1,N]$, $N+1\le2|A|$ $\Rightarrow$ \texttt{SS A t};
+\item \texttt{evens\_avoid}: for odd $t$, the set $\{2k:1\le k\le\fl{N/2}\}$ has $\fl{N/2}$ elements, lies in $[1,N]$ and does not satisfy \texttt{SS \_ t};
+\item \texttt{lemmaP1}, \texttt{lemmaL2}: Lemmas~\ref{lem:P1} and~\ref{lem:L2} (\texttt{lemmaP1} concludes only $t\in\Sig(A)$, not that at most three elements suffice; the three-element form is checked by \texttt{check\_thmE.c} for sets in $[1,22]$), with $A\subseteq[1,M]$, $M\in A$ and the size conditions doubled ($M+2\le2|A|$; $M+4\le2|A|$ and $t-M+1<2|A|$);
+\item \texttt{lemmaU}: Lemma~\ref{lem:U} under weaker hypotheses (every class $\{x,2h-x\}$ meets $L$, no upper bound on $L$), with the exception stated as $h=4$ and $2,5,7\in L$;
+\item \texttt{mainCase}: Steps 2--5, from the hypotheses $N\in A$, $h\in A$, $2h\notin A$, every class of $[1,2h-1]$ and every pair $\{y,N+2h-y\}\subseteq[2h,N]$ meets $A$, $4h+1\le N$ odd, $t=N+2h\notin\Sig(A)$, to a contradiction.
+\end{itemize}
+The second file repeats the definition of \texttt{SS}, \texttt{lemmaP1} and \texttt{evens\_avoid} with their proofs in its own namespace \texttt{Erdos361E2}, and proves, with hypotheses read literally:
+\begin{itemize}
+\item \texttt{theoremE2}: $N$ even, $10\le N$, $t$ odd, $N+1\le t$, $t+1\le2N$, every element of $A$ in $[1,N]$, $N+2\le2|A|$ $\Rightarrow$ \texttt{SS A t};
+\item \texttt{lemmaT}: $M$ odd, $7\le M$, every element of $A$ in $[1,M]$, $M\in A$, $M+3\le2|A|$ $\Rightarrow$ \texttt{SS A (2M+1)};
+\item \texttt{lemmaR6}: $t$ odd, every element of $A$ in $[1,M]$, $M\in A$, $2M+1\le t$, $t+6\le4|A|$ $\Rightarrow$ \texttt{SS A t};
+\item \texttt{lemmaR}: the same with $6\le M$ and $t+5\le4|A|$.
+\end{itemize}
+The Lean proof of \texttt{lemmaT} reaches the structure of $B$ through a covering lemma and then follows the downward induction of Lemma~\ref{lem:T}. The upper bounds in Theorems~\ref{thm:E}, \ref{thm:O} and~\ref{thm:E2} are \texttt{theoremE}, \texttt{theoremO} and \texttt{theoremE2}; with \texttt{evens\_avoid} they give $F(N,t)=\fl{N/2}$, since $|A|\ge\fl{N/2}+1$ means $2|A|\ge N+2$ for even $N$ and $2|A|\ge N+1$ for odd $N$. The maximum $F$ itself is not defined in the file. Propositions~\ref{prop:sharp} and~\ref{prop:N8} and Corollaries~\ref{cor:conj} and~\ref{cor:E2} are not formalised: Proposition~\ref{prop:sharp} is proved on paper, Proposition~\ref{prop:N8} by computation, and the corollaries are paper proofs that apply \texttt{theoremE}, \texttt{theoremO}, \texttt{theoremE2} (and, for $N=8$, the computation) after floor arithmetic in $c$; the arithmetic is checked by the programs of Section~\ref{sec:verify}. The files end with \texttt{\#print axioms} for seven and five declarations; each of the twelve depends only on \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} (\texttt{logs/axioms.log}). A scan of the sources finds no \texttt{sorry}, \texttt{admit}, \texttt{native\_decide} or \texttt{axiom}. There is no separate challenge file: the statements above are the ones to audit, and we compared them with the paper by reading. The Lean proofs follow the paper's proofs; the programs below do not depend on either.
+
+\section{Verification}\label{sec:verify}
+
+From the archive root, with a C compiler and Python~3 (standard library only):
+\begin{verbatim}
+shasum -a 256 -c SHA256SUMS
+cd verify
+python3 check.py
+python3 stress.py
+python3 independent_check.py
+python3 independent_check_E2.py
+\end{verbatim}
+On an Apple M5 Max laptop (18 CPU cores, arm64), \texttt{check.py} takes under one and a half minutes, \texttt{stress.py} under half a minute, \texttt{independent\_check.py} under one minute and \texttt{independent\_check\_E2.py} under ten seconds. They end, only after all their assertions pass, with
+\begin{verbatim}
+all checks passed: P1, L2, E, O, main case, U, Cor. 4, E2, R, Cor. 7
+stress passed: N <= 30 recomputed, boundary cases, 21 mutations
+independent check passed: odd N <= 31, Lemma U, sharpness, Cor. 4
+independent E2 check passed: even N <= 30, M <= 20, Cor. 7
+\end{verbatim}
+\texttt{check.py} compiles and runs:
+\begin{itemize}
+\item \texttt{check\_thmE.c}, which runs over all 4,194,303 nonempty subsets of $[1,22]$ and tests Lemma~\ref{lem:P1} (20,460,930 instances), Lemma~\ref{lem:L2} (2,828,110) and Theorem~\ref{thm:E} (4,999,391; every even $N\le22$);
+\item \texttt{brute\_thmO.c}, a plain depth-first search over the sets of size $(N+1)/2$, for every odd $N\in[13,61]$ and every even $u=t-N\in[2,(N-1)/2]$: none avoids $t$ for the 169 pairs with $u\ge6$, and avoiding sets exist for all $50$ pairs with $u\in\{2,4\}$;
+\item \texttt{mainenum.c}, a search with unit propagation over the sets with the structure (S1)--(S2), for every odd $N\in[13,341]$ and even $u\in[6,(N-1)/2]$ (6,889 pairs): none avoids $t$;
+\item \texttt{lemmaU\_check.py}: Lemma~\ref{lem:U} for all 1,814 sets $L$ satisfying (S1) and (S3) with $3\le h\le18$, with exactly the one exception;
+\item the arithmetic of Corollary~\ref{cor:conj} for 40 rational $c\in(2/3,1)$ and the $2001$ odd $n$ from $n_0(c)$ upward for each (80,040 pairs): $(\fl{cn},n)$ always lies in the range of Theorem~\ref{thm:E} or~\ref{thm:O};
+\item \texttt{checkE2.c}, which lists, without pruning, all sets of size $N/2+1$ in $[1,N]$ for every even $N\in[4,28]$ (50,469,888 sets) and tests every odd $t\in(N,2N)$: Theorem~\ref{thm:E2} and Proposition~\ref{prop:N8}, with avoiding sets exactly at $N=4$, $t=7$ and $N=6$, $t=11$;
+\item \texttt{testR.c}, a depth-first search over the sets with largest element $M$: Lemma~\ref{lem:R} for $6\le M\le34$ and every odd $t\in[2M+1,4M]$ (522 pairs $(M,t)$; \texttt{check.py} recounts the pairs for each $M$ and asserts the size of each search tree), and its failures for $M\le5$ exactly at $(M,t)=(3,7),(4,11),(5,11)$;
+\item the arithmetic of Corollary~\ref{cor:E2} for 40 rational $c\in(1/2,1)$ and the $2001$ odd $n$ from $\max(1/(2c-1),8/c)$ upward for each (80,040 pairs, 40,393 of them with $\fl{cn}$ even): for $\fl{cn}$ even, $N=\fl{cn}$ is even, $N\ge8$ and $N<n<2N$.
+\end{itemize}
+\texttt{independent\_check\_E2.py}, written by an AI referee agent (not by a human referee) independently of \texttt{checkE2.c} and \texttt{testR.c}, computes $F(N,t)$ exactly by branch and bound for every even $N\le30$ and odd $t\in(N,2N)$ (witnesses rechecked by a separate subset-sum routine), tests Lemmas~\ref{lem:T}, \ref{lem:R6} and~\ref{lem:R} on every set $A\subseteq[1,M]$ with $M\in A$ for $M\le20$, and the arithmetic of Corollary~\ref{cor:E2} with exact fractions; the author added only the \texttt{-O} guard, the assertions and the final line.
+\texttt{independent\_check.py}, written by an AI referee agent (not by a human referee) with a different method (exact branch and bound for the maximum, in decreasing order, cross-checked against brute force for $N\le15$), computes $F(N,t)$ exactly for every odd $N\le31$ and odd $t\in(N,(3N-1)/2]$, checks Lemma~\ref{lem:U} for $h\le16$, the sets of Proposition~\ref{prop:sharp} for odd $N\le201$, the arithmetic of Corollary~\ref{cor:conj} for 335 values of $c$, and $f_c(n)=\fl{\fl{cn}/2}$ directly for odd $n\le45$ and seven values of $c$; it ends with \texttt{independent check passed} after its assertion. \texttt{stress.py} (i) recomputes, with a separate Python search in a different order, whether $F(N,t)>\fl{N/2}$ for all 224 pairs with $3\le N\le30$ and odd $t\in(N,2N)$, asserts $F(N,t)=\fl{N/2}$ throughout the three ranges and for $N=8$, asserts that the only even $N$ with $F(N,t)>N/2$ are $N=4$, $t=7$ and $N=6$, $t=11$, asserts that Figure~\ref{fig:grid} draws exactly this data, and tests Lemma~\ref{lem:T} for odd $M\in[7,17]$, Lemma~\ref{lem:R6} for $M\le16$ and Lemma~\ref{lem:R} for $6\le M\le16$ by a search over sets with a prescribed maximum; (ii) checks the boundary cases: the sets of Proposition~\ref{prop:sharp} for every odd $N\in[5,301]$ (298 sets), $F(4,7)=3$, Step 1 for odd $N\in[7,21]$ and its failure at $N=5$, the examples after Lemmas~\ref{lem:P1}, \ref{lem:L2}, \ref{lem:U}, \ref{lem:T} and~\ref{lem:R}, a positive control for \texttt{mainenum.c} (it finds the structured avoiding sets at $u=2$ and $u=4$), and the second extremal set for $N=16$, $t=23$; (iii) rejects 21 mutations: four weakened statements (Theorem~\ref{thm:E} with size $N/2$ or with $t=3N/2+1$, Lemmas~\ref{lem:P1}, \ref{lem:L2} without their size conditions), Theorem~\ref{thm:O} with $u=4$, Corollary~\ref{cor:conj} with either threshold weakened, Theorem~\ref{thm:E2} with $N=6$, Lemma~\ref{lem:R} without $M\ge6$, Lemma~\ref{lem:T} with $M=5$, Lemma~\ref{lem:R6} with $t+5\le4|A|$, Corollary~\ref{cor:E2} without the parity condition or without $n\ge8/c$, and eight corrupted checkers (a smaller size in \texttt{check\_thmE.c}, a subset-sum table that drops the largest element, a widened range in \texttt{brute\_thmO.c}, \texttt{lemmaU\_check.py} without its exception, a smaller size in \texttt{checkE2.c}, a weaker size condition in \texttt{testR.c}, and two versions of \texttt{testR.c} that silently skip $M\ge6$), each of which must report a failure. All four scripts refuse to run under \texttt{python3 -O}. They check finite cases and the logic of the checkers; they do not check the proofs on paper.
+
+The Lean check is \texttt{bash lean/replay.sh}, run after \texttt{lake exe cache get} and \texttt{lake build} inside \texttt{lean/}; the variable \texttt{LEAN\_PROJECT} may instead name another built project with the same pins. The script scans both sources, compiles both files in under one minute on the hardware above, and asserts the axioms output for the twelve declarations. The logs of a replay from a fresh unzip of the archive are in \texttt{logs/}.
+
+\section{Scope and limits}
+
+\begin{itemize}\raggedright
+\item The proofs of Theorems~\ref{thm:E}, \ref{thm:O}, \ref{thm:E2} and Lemmas~\ref{lem:P1}, \ref{lem:L2}, \ref{lem:U}, \ref{lem:T}, \ref{lem:R6}, \ref{lem:R} are on paper and in Lean. Proposition~\ref{prop:sharp} and Corollaries~\ref{cor:conj} and~\ref{cor:E2} are proved on paper only; the corollaries use floor arithmetic in a real parameter $c$, which the Lean files do not cover. Proposition~\ref{prop:N8} (the case $N=8$, used by Corollary~\ref{cor:E2}) rests on computation only. The paper proofs were read by AI referees, not by a human expert, and the paper is not peer reviewed.
+\item For odd $N$, odd $t>(3N-1)/2$ is not covered; for even $N$, $t\ge2N$ is not covered. Conjecture~9.4 is not proved for any $0<c\le2/3$: for $1/2<c\le2/3$ only the odd $n$ with $\fl{cn}$ even are covered, and $c\le1/2$ is not covered. For even $t$ nothing is claimed.
+\item We read Matijasevick~\cite{Mat26} (version~1, source), Zhuang, Li, Cai and Yang~\cite{ZLCY} (version~1, source), the Davis manuscript~\cite{Davis} at commit \texttt{d169ea9}, the Plasma~AI repository README and table of counts~\cite{Plasma} at commit \texttt{06781f7}, the problem page~\cite{Bloom}, and its discussion thread~\cite{Forum} with its proof-claims page (20 December 2026). We did not check the proofs in~\cite{Davis,Plasma,ZLCY}. We did not read the monograph~\cite{EG80}; it is cited as in~\cite{Bloom}. The classical results on large targets are cited as in~\cite{Mat26} and were not read.
+\item The search for earlier work is dated and logged in the archive; a public proof of Theorem~\ref{thm:E}, \ref{thm:O} or~\ref{thm:E2} that it missed is possible.
+\end{itemize}
+
+\section*{Changes in version 2}
+Version~1~\cite{V1} (19 December 2026) contained Theorems~\ref{thm:E} and~\ref{thm:O}, Proposition~\ref{prop:sharp}, Corollary~\ref{cor:conj} and Lemmas~\ref{lem:P1}, \ref{lem:L2}, \ref{lem:U}. Version~2 adds Theorem~\ref{thm:E2}, Proposition~\ref{prop:N8}, Corollary~\ref{cor:E2} and Lemmas~\ref{lem:T}, \ref{lem:R6}, \ref{lem:R} (Section~\ref{sec:E2}); the Lean file \texttt{lean/Erdos361E2.lean}; the checkers \texttt{checkE2.c}, \texttt{testR.c} and \texttt{independent\_check\_E2.py}, three new steps of \texttt{check.py} and ten new mutations in \texttt{stress.py}; new rows in Tables~\ref{tab:prior} and~\ref{tab:map}; Figure~\ref{fig:grid} with the range of Theorem~\ref{thm:E2}; a second dated search for earlier work, including the discussion thread of the problem; and the corresponding changes to the title, abstract, Remark~\ref{rem:twothirds}, the Lean and verification sections and the scope. The statements, proofs and Lean file of version~1 are unchanged. The statements numbered 1--4 keep their numbers; Lemmas~5--7 and Remark~8 of version~1 are now Lemmas~\ref{lem:P1}--\ref{lem:U} and Remark~\ref{rem:twothirds}.
+
+\section*{AI disclosure}
+Text and code were produced with substantial help from AI systems; the author directed the work.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{Bloom} T.~F. Bloom, \emph{Erd\H{o}s Problem \#361}, \url{https://www.erdosproblems.com/361}, accessed 19 December 2026.
+\bibitem{Davis} C.~Davis, \emph{Exact forbidden subset sums at the least nondivisor}, project manuscript, file \texttt{results/erdos-361/PROOF.md} in \url{https://github.com/1337isnot1337/solved-conjectures}, commit \texttt{d169ea9ce6420e28ffe3ad8ca42cd1f5d04a047f} (12 December 2026).
+\bibitem{Forum} Erd\H{o}s Problems forum, \emph{361 Discussion Thread} and its proof-claims page, \url{https://www.erdosproblems.com/forum/thread/361}, accessed 20 December 2026.
+\bibitem{EG80} P.~Erd\H{o}s and R.~L. Graham, \emph{Old and New Problems and Results in Combinatorial Number Theory}, Monographies de L'Enseignement Math\'ematique~28, Universit\'e de Gen\`eve, 1980.
+\bibitem{Mat26} M.~Matijasevick, \emph{Forbidden subset sums in a linear range: an inverse theorem and the Erd\H{o}s--Graham irregularity problem}, arXiv:2611.17205v1, 12 November 2026.
+\bibitem{Plasma} Plasma AI, \emph{Erd\H{o}s Problem 361: exact values for forbidden subset sums}, Lean~4 project, \url{https://github.com/plasma-ai/erdos-361}, commit \texttt{06781f734276fed49052469755174ecc6a60f82b} (19 December 2026).
+\bibitem{V1} A.~R.~Pullagurla, \emph{Sets in $\{1,\dots,N\}$ with no subset summing to an odd $t\in[N+6,3N/2]$ have at most $\fl{N/2}$ elements (Lean~4 verified)}, version~1 of this record, Zenodo, 2026, \href{https://doi.org/10.5281/zenodo.25423405}{doi:10.5281/zenodo.25423405}.
+\bibitem{ZLCY} Z.~Zhuang, S.~Li, H.~Cai and X.~Yang, \emph{An asymptotic formula for subset sums avoiding a prescribed value, with an extremal theorem on finite abelian groups}, arXiv:2612.28414v1, 17 December 2026.
+\end{thebibliography}
+
+\end{document}

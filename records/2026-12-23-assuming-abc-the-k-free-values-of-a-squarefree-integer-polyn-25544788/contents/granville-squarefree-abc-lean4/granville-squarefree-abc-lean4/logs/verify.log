@@ -1,0 +1,21 @@
+# cd ../verify && python3 -B -I verify.py  (fresh unzip, 2026-12-23T08:21Z, arm64, Python 3.12.13)
+Belyi certificates verified (exact Q[X]): 6
+  x^2 + 1                  deg F=2, deg P= 2, deg R= 3 (=M+1), deg H= 1
+  x^4 + 1                  deg F=4, deg P= 4, deg R= 5 (=M+1), deg H= 1
+  x^4 + 2                  deg F=4, deg P= 4, deg R= 5 (=M+1), deg H= 1
+  x(x-1)(x-3)              deg F=3, deg P= 3, deg R= 4 (=M+1), deg H= 1
+  x^3 - 3x + 1             deg F=3, deg P=12, deg R=13 (=M+1), deg H=10
+  32x^5 - 40x^3 + 10x - 1  deg F=5, deg P=20, deg R=21 (=M+1), deg H=16
+Sylvester resultant conductor checks: 5
+Hensel lifting exact checks (rho(p^k)=rho(p)<=deg): 73
+Empirical vs truncated Euler product (p <= 1000):
+  x^4 + 1            k=2 N=10000 count= 9803 emp=0.980300 euler=0.980939 diff=0.000639
+  x^4 + 2            k=2 N=10000 count= 7564 emp=0.756400 euler=0.756785 diff=0.000385
+  x^5 - x - 1        k=2 N= 2000 count= 1967 emp=0.983500 euler=0.982737 diff=0.000763
+  x^6 + 1            k=2 N= 1000 count=  868 emp=0.868000 euler=0.867879 diff=0.000121
+  x^4 + 3x^2 + 8     k=2 N=10000 count=    0 emp=0.000000 euler=0.000000 diff=0.000000
+  x^4 + 3x^2 + 8     k=3 N=10000 count= 6938 emp=0.693800 euler=0.693707 diff=0.000093
+[VERIFIED] ALL ASSERTIONS (6 Belyi certs, 5 resultant checks, 73 Hensel checks, 6 empirical checks) in 52.21s
+real 52.25
+user 38.23
+sys 0.19

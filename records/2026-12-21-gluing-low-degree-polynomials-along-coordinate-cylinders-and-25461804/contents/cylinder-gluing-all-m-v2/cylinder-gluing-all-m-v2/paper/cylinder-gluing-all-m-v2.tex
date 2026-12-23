@@ -1,0 +1,453 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amssymb,amsthm,mathtools,booktabs,array,tikz,xurl,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem*{definition}{Definition}
+\newtheorem*{remark}{Remark}
+\newcommand{\F}{F}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\RS}{\mathrm{RS}}
+\newcommand{\res}[2]{#1|_{#2}}
+\newcommand{\totdeg}{\operatorname{totdeg}}
+\newcommand{\Fb}{\overline{\mathbb{F}}_p}
+
+\title[Gluing polynomials along cylinders and flats]{Gluing low-degree polynomials along coordinate cylinders and disjoint affine flats: a sharp bound for cylinders, an explicit bound for flats}
+\author{Aditya Reddy Pullagurla}
+\address{decomposition.ai}
+\date{21 December 2026. Version 2. Preprint, not peer reviewed. DOI: 10.5281/zenodo.25461804}
+
+\raggedbottom
+\begin{document}
+
+\begin{abstract}
+Let $S_1,\dots,S_m$ be finite nonempty subsets of a field $\F$. A cylinder in the grid $S_1\times\dots\times S_m$ fixes the coordinates in a nonempty set $I\subseteq[m]$ to a point of a base $W\subseteq\prod_{i\in I}S_i$. We prove: if each base $W_\alpha$ admits interpolation by polynomials of degree less than $w_\alpha$ in each variable, then polynomials prescribed on finitely many cylinders, of degree less than $h_j$ in each free variable and agreeing on the overlaps, are the restrictions of one polynomial of degree less than $h_j$ in each $X_j$, as soon as $h_i\ge\max\{1,\sum_{\alpha:\,i\in I_\alpha}w_\alpha\}$; the threshold cannot be lowered by one at any coordinate (Theorems~1 and~2). In dual form this contains the cylinder-gluing theorem of Chen, Huang, Liu and Tang (arXiv:2609.28028v1, Theorem~B.6), proved there by sheaf cohomology in characteristic two under stronger hypotheses. Our proof is an induction with Lagrange interpolants. In the framework of an unrefereed manuscript of Tan and Zhu on uniform product expansion of Reed--Solomon codes on coprime-degree subfield grids (November 2026, not on arXiv), we prove its derivative-isolation lemma in every prime characteristic $p$ and shorten one step of its induction. If that manuscript is correct outside its Lemma~4.1 and Theorem~4.9, its Theorem~1.4 holds for every prime $p$, without its cylinder-gluing hypothesis, with constant $\kappa_r(P)$; $\kappa_3(2)=20$, against $23{,}472$ in the manuscript and $84$ in version~1 of this paper (Corollary~3). Version~2 also proves an explicit total-degree bound $t+\sum_\alpha w_\alpha-1$ for gluing data of degree at most $t$ on pairwise disjoint affine flats grouped into parallel families, over every field, attained for $t=0$ (Theorem~9, Proposition~10). On two arrangements of $d=12$ and $d=18$ skew lines over $\mathbb{F}_{101}$ it gives degrees $5$ and $8$ for constant data, which exact computation shows to be the least possible; the elementary construction with one separator for each pair of flats gives $t+d-1=11$ and $17$. Proofs are on paper; exact computations test them on finite cases. Preprint, not peer reviewed.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and prior work}
+
+\textbf{Product expansion and cylinder gluing.} A tuple of linear codes $C_i\subseteq\F^{S_i}$ is \emph{product expanding} if every sum of line codewords on the grid $\prod_iS_i$ has a decomposition whose number of nonzero lines, weighted by their lengths, is at most a constant times its weight; see \cite[\S1]{TZ} and \cite[\S1.1]{UPE} for the precise definition. Chen, Huang, Liu and Tang \cite{CHLT} prove product expansion in every fixed number of directions for Reed--Solomon codes on norm-one sets, through the \emph{inner generation} of zero sets of low-degree polynomials. One ingredient is a statement about unions of coordinate cylinders, \cite[Theorem~B.6]{CHLT}: if each base $W_I\subseteq\prod_{i\in I}S_i$ admits interpolation with bound $w_I$, $R=\max\{2,\sum_Iw_I\}$ and $H=\min_ih_i\ge 2mR$, then every codeword of the tensor code $\cB_h$ (Section~\ref{sec:results}) supported on the union of the cylinders is a sum of line codewords on lines inside the cylinders. Its proof uses the Taylor resolution, vanishing of line-bundle cohomology on $(\mathbb{P}^1)^m$ and a Koszul complex, over an algebraically closed field of characteristic two.
+
+Tan and Zhu \cite{UPE} transport the argument of \cite{CHLT} to Reed--Solomon codes on arbitrary subsets of subfields $\mathbb{F}_{P^{m_i}}$ with pairwise coprime $m_i$, the local hypothesis of the quantum LDPC construction of \cite{TZ}. Their Theorem~1.4 gives $r$-fold product expansion for $P=2^f$ and every fixed $r\ge2$ with an explicit constant, assuming the cylinder-gluing theorem, restated as \cite[Theorem~4.9]{UPE} and denoted $(\mathrm{CG}_m)$, for $3\le m\le r$. They prove it for $m\le2$ and for hyperplane cylinders in every dimension \cite[Proposition~4.11(a)]{UPE}, and write in their \S5.2 that they could not find an elementary proof of the three-dimensional case. The only step of their argument that uses characteristic two is the derivative-isolation lemma \cite[Lemma~4.1]{UPE}.
+
+\textbf{This paper.} Theorem~\ref{thm:glue} proves the cylinder-gluing statement for every $m\ge1$, every field and every finite family of cylinders, under the coordinate-wise threshold $h_i\ge\max\{1,\sigma_i\}$ with $\sigma_i=\sum_{\alpha:\,i\in I_\alpha}w_\alpha$; Theorem~\ref{thm:sharp} shows that this threshold cannot be lowered at any coordinate whenever $|S_i|\ge\sigma_i$. The proof is a recursion (Lemma~\ref{lem:lift}) that fixes one coordinate block at a time and corrects with factors $(X_j-a_j)$. Corollary~\ref{cor:constants} records what this gives in the framework of \cite{UPE}, now in every prime characteristic: Lemma~\ref{lem:isolate} proves \cite[Lemma~4.1]{UPE} for every prime $p$, and Lemma~\ref{lem:union} with Pascal's identity shortens step (I$'$) of \cite[Proposition~4.13]{UPE}, so that the constants drop to $\kappa_r(P)$ (Table~\ref{tab:constants}). Section~\ref{sec:flats} turns to flats in general position with respect to the coordinates: Theorem~\ref{thm:flats} glues data of degree at most $t$ on pairwise disjoint affine flats grouped into $s$ parallel families with an explicit polynomial of total degree at most $t+\sum_\alpha w_\alpha-1$, over every field, and Proposition~\ref{prop:flats} shows where this bound is attained. Figure~\ref{fig:main} shows the configuration behind Theorem~\ref{thm:sharp} and the constants, and Table~\ref{tab:known} compares the statements. Section~\ref{sec:changes} lists the changes from version~1 \cite{V1}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\footnotesize]
+\input{figures/fig1.tex}
+\end{tikzpicture}
+\caption{(a) The configuration in the proof of Theorem~\ref{thm:sharp} for $m=3$, $i=1$, $|S_j|=4$: a plane $\{x_1=a_1\}$, a line $\{x_1=a_2,x_2=b_2\}$ and a point $(a_3,b_2,b_3)$, each with interpolation bound $w=1$, so $\sigma_1=3$. They meet the dashed test line $\{x_2=b_2,x_3=b_3\}$ in the three points with $x_1=a_1,a_2,a_3$ (black dots, labelled $a_t$ below), where independent values $c_1,c_2,c_3$ (labelled above) are prescribed; a polynomial of degree less than $2$ in $X_1$ cannot take three arbitrary values, so $h_1=2$ fails, while Theorem~\ref{thm:glue} applies at $h_1=3$. All $64$ grid points are drawn (exact). (b) $\log_{10}$ of the constants for $P=2$, $r=2,\dots,6$: $K'_r$ of \cite[Theorem~1.4]{UPE} (dots, solid), $K''_r$ of version~1 (squares, dashed) and $\kappa_r$ of Corollary~\ref{cor:constants} (triangles, dotted); exact values from \texttt{verify/check.py}, listed in Table~\ref{tab:constants}.}
+\label{fig:main}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Statements about gluing polynomials on unions of cylinders and flats. $w_I$ or $w_\alpha$ is an interpolation bound of a base, $H=\min_ih_i$, $\sigma_i=\sum_{\alpha:\,i\in I_\alpha}w_\alpha$, $d$ the number of flats, $t$ the degree of the data. Theorem and corollary numbers were read in the sources (\cite{CHLT} and \cite{DS02,Sid,MST} in their arXiv TeX sources, \cite{UPE} in the PDF of the commit cited).}
+\label{tab:known}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{3.6cm}@{}}
+\toprule
+Source & Objects & Field & Bound \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Coordinate cylinders in a grid (degree in each variable)}}\\
+\cite[Theorem~B.6]{CHLT} & all $\emptyset\ne I\subseteq[m]$, one base per $I$; $S_i$ in norm-one sets & algebraically closed, char.\ 2 & $H\ge 2m\max\{2,\sum_Iw_I\}$ \\
+\cite[Theorem~4.9]{UPE} & as above, arbitrary finite $S_i$ (proof: that of \cite{CHLT}) & as above & as above \\
+\cite[Proposition~4.11(a)]{UPE} & hyperplanes, any $m$; points added for $m\le2$ & as above & $h_i\ge w_i$; $h_i\ge w_i+w_{[m]}$ \\
+Theorems~\ref{thm:glue}, \ref{thm:sharp} (here) & any finite indexed family, every $m\ge1$ & every field & $h_i\ge\max\{1,\sigma_i\}$; $\sigma_i-1$ fails \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Affine flats and linear subspaces (total degree)}}\\
+\cite[Theorem~2.1]{DS02} & any $d$ linear subspaces of $\mathbb{P}^n$ & infinite & ideal $d$-regular \\
+\cite[Corollary~1.6]{Sid} & pairwise disjoint schemes in $\mathbb{P}^n$ & every field & regularity $\le$ sum \\
+\cite[Theorem~2.3]{MST} & pairwise disjoint varieties in $\mathbb{C}^d$ & $\mathbb{C}$ & existence, no degree bound \\
+Theorem~\ref{thm:flats} (here) & pairwise disjoint flats in $s$ parallel families & every field & $t+\sum_\alpha w_\alpha-1$, explicit \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Prior-work search.} We found no earlier proof of Theorem~\ref{thm:glue} for $m\ge3$ without cohomology, no earlier statement of the coordinate-wise threshold or of its sharpness, no earlier proof of \cite[Lemma~4.1]{UPE} or \cite[Theorem~1.4]{UPE} in odd characteristic, and no earlier statement of Theorem~\ref{thm:flats}. We searched arXiv, OpenAlex (including works citing \cite{CHLT}, \cite{TZ} and \cite{DS02}, and later works of their first authors), TheoremSearch, zbMATH Open, Zenodo and GitHub (pull requests, issues and code, including the repositories lefttosolve2/open-math-agents and google-deepmind/formal-conjectures) on 21 December 2026, by the names of the statements and by the objects in words (polynomial extension from unions of coordinate cylinders; interpolation on pairwise disjoint affine subspaces with a total-degree bound; uniform product expansion in odd characteristic); the logs are in the archive. The companion repository of \cite{UPE} had no commits after the one cited, no forks and no issues on that date. This is not a claim of priority. For cylinders, the closest antecedent we know is the theorem of Derksen and Sidman that the ideal of an arrangement of $d$ linear subspaces of projective space is $d$-regular \cite[Theorem~2.1]{DS02}; the proof of \cite[Theorem~B.6]{CHLT} follows their method of regularity by approximation \cite{DS04}. Theorem~\ref{thm:glue} is a different statement (multigraded, on a finite grid, with bases weighted by interpolation bounds, an extension statement), and we did not derive it from \cite{DS02,DS04}. For flats, Section~\ref{sec:flats-prior} compares Theorem~\ref{thm:flats} with \cite{DS02,Sid,MST} and with recent regularity bounds for generic arrangements.
+
+\section{Setting and results}\label{sec:results}
+
+\textbf{Notation.} Let $\F$ be a field, $m\ge1$, and $S_1,\dots,S_m\subseteq\F$ finite and nonempty, $n_i=|S_i|$, $G=S_1\times\dots\times S_m$. For $I\subseteq[m]$ write $I^c=[m]\setminus I$, $S_I=\prod_{i\in I}S_i$, $X_I=(X_i)_{i\in I}$, and for $p\in\F^I$ write $\res{g}{X_I=p}$ for the polynomial in $X_{I^c}$ obtained by substituting $X_i=p_i$ ($i\in I$). For $T\subseteq I$, $p_T$ is the restriction of $p$ to $T$. $\deg_j$ is the degree in $X_j$, with $\deg_j0=-\infty$; empty sums are $0$.
+
+Two standard facts are used throughout. (U) \emph{If $\deg_if<n_i$ for all $i$ and $f$ vanishes on $G$, then $f=0$}: write $f=\sum_kf_k(X_{[m-1]})X_m^k$; for fixed $y\in S_{[m-1]}$ the polynomial $f(y,X_m)$ of degree $<n_m$ has $n_m$ roots, so $f_k(y)=0$ for all $k$, and induction on $m$ gives $f_k=0$. (T) \emph{For subspaces $V_i\subseteq\F^{S_i}$, $\bigcap_i\bigl(V_i\otimes\bigotimes_{j\ne i}\F^{S_j}\bigr)=\bigotimes_iV_i$}: extend bases of the $V_i$ to bases of $\F^{S_i}$; an element of $\F^G$ lies in $V_i\otimes\bigotimes_{j\ne i}\F^{S_j}$ iff its coefficients vanish on the product basis vectors whose $i$-th factor is not in the basis of $V_i$.
+
+\begin{definition}[Interpolation with a bound; \cite{CHLT}, Definition~B.2]
+A nonempty set $W\subseteq S_I$ \emph{admits interpolation with bound} $w\ge1$ if there are polynomials $L_p\in\F[X_I]$ ($p\in W$), the \emph{delta interpolants}, with $\deg_jL_p<w$ for $j\in I$ and $L_p(q)=\mathbf 1_{p=q}$ for $p,q\in W$.
+\end{definition}
+
+A \emph{cylinder family} is a finite indexed family $\cF=(I_\alpha,W_\alpha,w_\alpha)_{\alpha=1}^s$, repetitions allowed, with $\emptyset\ne I_\alpha\subseteq[m]$ and $W_\alpha\subseteq S_{I_\alpha}$ nonempty admitting interpolation with bound $w_\alpha\ge1$. Put $\sigma_i=\sum_{\alpha:\,i\in I_\alpha}w_\alpha$. The cylinder of $(\alpha,p)$, $p\in W_\alpha$, is $\{x\in G:x_{I_\alpha}=p\}$, and $Z=\bigcup_{\alpha,p}\{x\in G:x_{I_\alpha}=p\}$. For integers $h_1,\dots,h_m$, a \emph{cylinder datum} is a family of polynomials $g_{\alpha,p}\in\F[X_{I_\alpha^c}]$ ($\alpha\in[s]$, $p\in W_\alpha$) with $\deg_jg_{\alpha,p}<h_j$ for $j\in I_\alpha^c$; it is \emph{compatible} if
+\[
+\res{g_{\alpha,p}}{X_{I_\beta\setminus I_\alpha}=q_{I_\beta\setminus I_\alpha}}=\res{g_{\beta,q}}{X_{I_\alpha\setminus I_\beta}=p_{I_\alpha\setminus I_\beta}}\quad\text{in }\F[X_{(I_\alpha\cup I_\beta)^c}]\qquad\text{whenever }p_{I_\alpha\cap I_\beta}=q_{I_\alpha\cap I_\beta}.
+\]
+Compatibility is necessary for a common extension $g$ with $\res{g}{X_{I_\alpha}=p}=g_{\alpha,p}$.
+
+\textbf{Codes.} For $0\le k\le n_i$ let $\RS(S_i,k)=\{(f(c))_{c\in S_i}:\deg f<k\}$. For $1\le h_i\le n_i$ let $C_i=D_i\RS(S_i,n_i-h_i)$ with $D_i=\mathrm{diag}(d_i)$ invertible. A \emph{direction-$i$ line} is a set $\{x\in G:x_{[m]\setminus\{i\}}=y\}$, $y\in S_{[m]\setminus\{i\}}$; a \emph{line codeword} is an array supported on a direction-$i$ line whose restriction, indexed by $x_i$, lies in $C_i$. Let $\cB_h=\sum_iC_i\otimes\bigotimes_{j\ne i}\F^{S_j}\subseteq\F^G$, the span of all line codewords; $\F^Z\subseteq\F^G$ the arrays supported in $Z$; and $L\subseteq\cB_h\cap\F^Z$ the span of the line codewords on \emph{free-direction lines} of the cylinders, the direction-$j$ lines with $j\notin I_\alpha$ contained in $\{x:x_{I_\alpha}=p\}$ for some $\alpha$ and $p\in W_\alpha$.
+
+\begin{theorem}[Cylinder gluing]\label{thm:glue}
+Let $\cF$ be a cylinder family and let $h_1,\dots,h_m$ be integers with
+\[
+h_i\ \ge\ \max\Bigl\{1,\ \sum_{\alpha:\,i\in I_\alpha}w_\alpha\Bigr\}\qquad(i\in[m]).
+\]
+\begin{enumerate}
+\item Every compatible cylinder datum $(g_{\alpha,p})$ has an extension: a polynomial $g\in\F[X_1,\dots,X_m]$ with $\deg_jg<h_j$ for all $j$ and $\res{g}{X_{I_\alpha}=p}=g_{\alpha,p}$ for all $\alpha$ and $p\in W_\alpha$.
+\item If moreover $h_i\le n_i$ for all $i$, then $\cB_h\cap\F^Z=L$: every element of $\cB_h$ supported on $Z$ is a sum of line codewords on free-direction lines of the cylinders.
+\end{enumerate}
+\end{theorem}
+
+Theorem~\ref{thm:glue}(2) contains \cite[Theorem~B.6]{CHLT}: under its hypothesis $\min_ih_i\ge2m\max\{2,\sum_Iw_I\}$ one has $\sigma_i\le\sum_Iw_I<\min_ih_i\le h_i$, and the proof here uses no property of the field or of the sets $S_i$. Point cylinders ($I_\alpha=[m]$) have no free lines; part (2) then says that elements of $\cB_h$ supported on $Z$ vanish at the points not covered by free lines. For hyperplane cylinders the threshold is $h_i\ge w_i$, as in \cite[Proposition~4.11(a)]{UPE}, whose proof uses the Boolean sum of interpolation projectors, the construction of the blending-function methods of Gordon \cite{G71} (classical antecedent of the hyperplane case); and for $m\le2$ with points it is $h_i\ge w_i+w_{[m]}$, as there.
+
+\begin{theorem}[Sharpness]\label{thm:sharp}
+Let $m\ge1$, $i\in[m]$, let $I_1,\dots,I_s$ ($s\ge1$) be subsets of $[m]$ containing $i$, repetitions allowed, let $w_1,\dots,w_s\ge1$ be integers, $K=\sum_\alpha w_\alpha$, and suppose $n_i\ge K$. Then there are bases $W_\alpha\subseteq S_{I_\alpha}$ admitting interpolation with bound $w_\alpha$ (and not with bound $w_\alpha-1$) such that, for $h_i=K-1$ and $h_j=n_j$ ($j\ne i$):
+\begin{enumerate}
+\item some compatible cylinder datum has no extension $g$ with $\deg_jg<h_j$ for all $j$;
+\item if $K\ge2$, then $\cB_h\cap\F^Z\ne L$.
+\end{enumerate}
+\end{theorem}
+
+For this family $\sigma_i=K$, and the threshold $h_i=K$ cannot be lowered, for every pattern of index sets through $i$ and every choice of bounds. At $h_i=K$ (with $h_j=n_j$ for $j\ne i$) every compatible datum does extend: the $K$ cylinders are pairwise disjoint, and with the Lagrange polynomials $L_{a_t}(X_i)$ of $\{a_1,\dots,a_K\}$, of degree $K-1$, the polynomial $\sum_tL_{a_t}(X_i)\,g_t$, $g_t$ the datum on the cylinder through $a_t$, has the required restrictions and degrees. (When also $n_j\ge\sigma_j$ for $j\ne i$, this is an instance of Theorem~\ref{thm:glue}.) (For $K=1$, $h_i=0$ lies outside Theorem~\ref{thm:glue}, which asks $h_i\ge1$.)
+
+\textbf{Product expansion constants.} Let $p$ be a prime and $P=p^f$. The setting of \cite[\S4.5]{UPE} is: pairwise coprime $m_1,\dots,m_r$, $S_i\subseteq\mathbb{F}_{P^{m_i}}$, codes over an algebraically closed field of characteristic $p$ (characteristic two, $P=2^f$, in \cite{UPE}), and the sequence $K'_1=2$, $K'_m=m^22^{m+1}(K'_{m-1}+P+1)$ ($m\ge2$), which gives $K'_2=32(P+3)$ and $K'_3=144(33P+97)$ (both stated in the proof of Theorem~1.4 and Corollary~1.5 in \cite[\S4.6]{UPE}). Its Proposition~4.13 uses, for $H\ge K'_md$, the inequalities \cite[(6)]{UPE}
+\[
+\text{(A) } H-2(m-1)d\ge2^mK'_{m-1}d,\quad\text{(B) } H-(m-1)d\ge m(P+m-1)d,\quad\text{(C) } H\ge 2m\,2^mK'_{m-1}d.
+\]
+For every integer $P\ge2$ define $\kappa_1=2$, $\kappa_2(P)=2P+3$ and, for $m\ge3$,
+\[
+\kappa_m(P)=S_m(P)+2(m-1),\qquad S_m(P)=\sum_{k=1}^{m-1}\binom{m-1}{k-1}\kappa_k(P)\quad(m\ge2),
+\]
+and let (A$^*$) and (C$^*$) be the inequalities $H-2(m-1)d\ge S_m(P)\,d$ and $H\ge S_m(P)\,d$.
+
+\begin{corollary}[Constants in every characteristic]\label{cor:constants}
+\begin{enumerate}
+\item For every integer $P\ge2$ and every $m\ge2$: $\kappa_m\ge S_m+2(m-1)$, $\kappa_m\ge m(P+m-1)+(m-1)$, $\kappa_m\ge S_m$, and $\kappa_m>\kappa_{m-1}\ge2$. So $H\ge\kappa_md$ implies (A$^*$), (B) and (C$^*$).
+\item Let $p$ be a prime and $P=p^f$. Read \S\S4.4--4.6 of \cite{UPE} over an algebraically closed field of characteristic $p$, with Lemma~\ref{lem:isolate} in place of Lemma~4.1 there, with $\kappa_m(P)$ in place of $K'_m$, with (A$^*$), (B) and (C$^*$) in place of the inequalities (6), and with the steps of Section~\ref{sec:pf-cor} in place of steps (I), (I$'$) and (III) of the proof of Proposition~4.13 there; these steps use Lemma~\ref{lem:union} and Theorem~\ref{thm:glue}(2). Then every requirement that the proof checks holds. Consequently, if the statements and proofs of \cite{UPE} outside its Lemma~4.1 and Theorem~4.9 are correct over an algebraically closed field of characteristic $p$, then the conclusion of \cite[Theorem~1.4]{UPE} holds with $p=2$ replaced by $p$, without the hypothesis $(\mathrm{CG}_m)$, and with $K_r(P)=\kappa_r(P)$: every nonempty subtuple of $(C_i)_{i\le r}$ is $\varrho$-product expanding with $\varrho=\frac1r\bigl(\beta/(\kappa_r(P)R_0)\bigr)^r$.
+\end{enumerate}
+\end{corollary}
+
+The manuscript \cite{UPE} is unrefereed, is not on arXiv, and states its \S4.4 over an algebraically closed field of characteristic two; we read the proofs of the statements that Corollary~\ref{cor:constants}(2) uses (Section~\ref{sec:pf-cor}) and found that they use the characteristic only through \cite[Lemma~4.1]{UPE}. Table~\ref{tab:constants} lists the constants and $\varrho$ at $\beta=\nu=1/8$, $R_0=1$, as in \cite[Corollary~1.5]{UPE}; the ratio of two values of $\varrho$ is $(K/\kappa_r)^r$, whatever $\beta$ and $R_0$. Theorem~1.4 of \cite{UPE} and Corollary~3 of version~1 cover characteristic two only, so their columns are empty for odd $P$.
+
+\begin{table}[htbp]
+\centering
+\caption{The constants of \cite[Theorem~1.4]{UPE} ($K'_r$, assuming $(\mathrm{CG}_m)$ for $3\le m\le r$; $P=2^f$), of Corollary~3 of version~1 \cite{V1} ($K''_r$; $P=2^f$) and of Corollary~\ref{cor:constants} ($\kappa_r$; every prime power $P$), the constant $\varrho=\frac1r(\nu/\kappa_r)^r$ at $\nu=1/8$, $R_0=1$, and the factors by which it exceeds the earlier constants. Exact integers and fractions from \texttt{verify/check.py}, decimals rounded.}
+\label{tab:constants}
+\small
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+$P$ & $r$ & $K'_r$ & $K''_r$ & $\kappa_r$ & $\varrho$ (Cor.~\ref{cor:constants}) & ratio to \cite{UPE} & ratio to \cite{V1} \\
+\midrule
+2 & 2 & $160$ & $10$ & $7$ & $1.5944\cdot10^{-4}$ & $5.224\cdot10^{2}$ & $2.04$ \\
+2 & 3 & $23{,}472$ & $84$ & $20$ & $8.1380\cdot10^{-8}$ & $1.616\cdot10^{9}$ & $74.09$ \\
+2 & 4 & $12{,}019{,}200$ & $1{,}350$ & $89$ & $9.7279\cdot10^{-13}$ & $3.326\cdot10^{20}$ & $5.294\cdot10^{4}$ \\
+2 & 5 & $19{,}230{,}724{,}800$ & $43{,}208$ & $514$ & $1.7012\cdot10^{-19}$ & $7.331\cdot10^{37}$ & $4.198\cdot10^{9}$ \\
+2 & 6 & $88{,}615{,}179{,}892{,}224$ & $2{,}765{,}322$ & $3{,}707$ & $2.4500\cdot10^{-28}$ & $1.866\cdot10^{62}$ & $1.723\cdot10^{17}$ \\
+4 & 2 & $224$ & $11$ & $11$ & $6.4566\cdot10^{-5}$ & $4.147\cdot10^{2}$ & $1.00$ \\
+4 & 3 & $32{,}976$ & $92$ & $28$ & $2.9658\cdot10^{-8}$ & $1.634\cdot10^{9}$ & $35.47$ \\
+4 & 4 & $16{,}886{,}272$ & $1{,}478$ & $125$ & $2.5000\cdot10^{-13}$ & $3.330\cdot10^{20}$ & $1.955\cdot10^{4}$ \\
+3 & 2 & --- & --- & $9$ & $9.6451\cdot10^{-5}$ & --- & --- \\
+3 & 3 & --- & --- & $24$ & $4.7095\cdot10^{-8}$ & --- & --- \\
+3 & 4 & --- & --- & $107$ & $4.6563\cdot10^{-13}$ & --- & --- \\
+5 & 2 & --- & --- & $13$ & $4.6228\cdot10^{-5}$ & --- & --- \\
+5 & 3 & --- & --- & $32$ & $1.9868\cdot10^{-8}$ & --- & --- \\
+5 & 4 & --- & --- & $143$ & $1.4596\cdot10^{-13}$ & --- & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}
+For $r=2$ the argument needs no cylinder gluing beyond hyperplanes, and $\kappa_2(P)=2P+3$ gives $\varrho=\nu^2/(2(2P+3)^2)$ at $R_0=1$, which exceeds the constant $\nu^2/(8(P+5)^2)$ of \cite[Theorem~1.3]{UPE} for every $P\ge2$, since $2P+3<2(P+5)$: at $\nu=1/8$, $1/6272$ against $1/25088$ for $P=2$ (ratio $4.000$; $3.160$ at $P=3$, $2.367$ at $P=5$). Theorem~1.3 of \cite{UPE} is proved there by a separate two-direction argument for every prime power $P$; the constant for $r=2$ here is subject to the same condition as Corollary~\ref{cor:constants}(2).
+\end{remark}
+
+\section{Proofs of Theorems~\ref{thm:glue} and~\ref{thm:sharp}}\label{sec:proofs}
+
+Table~\ref{tab:map} shows how the statements of the paper depend on each other.
+
+\begin{table}[htbp]
+\centering
+\caption{Proof map. Facts (U) and (T) are in Section~\ref{sec:results}.}
+\label{tab:map}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Statement & uses & proved in \\
+\midrule
+Lemma~\ref{lem:lift} (recursive lift) & delta interpolants only & \S\ref{sec:pf-lift} \\
+Theorem~\ref{thm:glue}(1) & Lemma~\ref{lem:lift} & \S\ref{sec:pf-glue} \\
+Lemma~\ref{lem:parity} (parity test) & (U), (T), Lagrange interpolation & \S\ref{sec:pf-dual} \\
+Lemma~\ref{lem:dual} (extension form) & Lemma~\ref{lem:parity}, (U), (T) & \S\ref{sec:pf-dual} \\
+Theorem~\ref{thm:glue}(2) & Theorem~\ref{thm:glue}(1), Lemma~\ref{lem:dual} & \S\ref{sec:pf-dual} \\
+Theorem~\ref{thm:sharp} & dimension count; Lemma~\ref{lem:dual} for (2) & \S\ref{sec:pf-sharp} \\
+Lemma~\ref{lem:isolate} (derivative isolation, char.\ $p$) & Frobenius, Chinese remainder theorem & \S\ref{sec:lemmas} \\
+Lemma~\ref{lem:union} (coordinate-wise unions) & delta interpolants only & \S\ref{sec:lemmas} \\
+Corollary~\ref{cor:constants} & Theorem~\ref{thm:glue}(2), Lemmas~\ref{lem:isolate}, \ref{lem:union}; \cite[\S\S4.4--4.6]{UPE} & \S\ref{sec:pf-cor} \\
+Theorem~\ref{thm:flats} (disjoint flats) & affine separators, delta interpolants & \S\ref{sec:flats} \\
+Proposition~\ref{prop:flats} & univariate root counts & \S\ref{sec:flats} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The recursive lift}\label{sec:pf-lift}
+
+\begin{lemma}[Recursive lift]\label{lem:lift}
+Let $\mathcal R$ be a finite indexed family of triples $(I_\alpha,W_\alpha,w_\alpha)$ as in a cylinder family, with delta interpolants $L^{(\alpha)}_p$. Let $K\subseteq[m]$ (possibly empty or all of $[m]$), $a\in S_K$, and $h\in\F[X_{K^c}]$, and let $(D_j)_{j\in K^c}$ be integers such that
+\begin{itemize}
+\item $\deg_jh<D_j$ and $D_j\ge\sum_{\alpha\in\mathcal R:\,j\in I_\alpha}w_\alpha$ for every $j\in K^c$;
+\item for every $\alpha\in\mathcal R$ and $p\in W_\alpha$ with $p_{K\cap I_\alpha}=a_{K\cap I_\alpha}$: $\res{h}{X_{I_\alpha\setminus K}=p_{I_\alpha\setminus K}}=0$ in $\F[X_{(K\cup I_\alpha)^c}]$.
+\end{itemize}
+Then there is $F_{\mathrm{out}}\in\F[X_1,\dots,X_m]$ with
+\begin{enumerate}
+\item $\res{F_{\mathrm{out}}}{X_K=a}=h$;
+\item $\res{F_{\mathrm{out}}}{X_{I_\alpha}=p}=0$ for every $\alpha\in\mathcal R$ and $p\in W_\alpha$;
+\item $\deg_jF_{\mathrm{out}}<D_j$ for $j\in K^c$, and $\deg_jF_{\mathrm{out}}\le\sum_{\alpha\in\mathcal R:\,j\in I_\alpha}w_\alpha$ for $j\in K$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Induction on $\mu(\mathcal R,K)=\bigl(|\mathcal R|,\ |\{\alpha\in\mathcal R:I_\alpha\cap K\ne\emptyset\}|\bigr)$ in the lexicographic order on $\mathbb{Z}_{\ge0}^2$, which is a well-order.
+
+\emph{Base case: $I_\alpha\cap K=\emptyset$ for all $\alpha\in\mathcal R$} (this includes $\mathcal R=\emptyset$ and $K=\emptyset$). The second hypothesis, whose condition on $p$ is then empty, says $\res{h}{X_{I_\alpha}=p}=0$ for all $\alpha,p$. Take $F_{\mathrm{out}}=h$, viewed as a polynomial in all variables: (1) and (2) hold, $\deg_jF_{\mathrm{out}}<D_j$ for $j\in K^c$, and $\deg_jF_{\mathrm{out}}\le0$ for $j\in K$.
+
+\emph{Inductive step.} Choose $\alpha_0=(I_0,W_0,w_0)\in\mathcal R$ with $A:=K\cap I_0\ne\emptyset$, write $L_p=L^{(\alpha_0)}_p$, and put
+\[
+\mathcal R'=\mathcal R\setminus\{\alpha_0\},\quad B=K\setminus I_0,\quad C=I_0\setminus K,\quad E=[m]\setminus(K\cup I_0),\quad s_j=\sum_{\alpha\in\mathcal R':\,j\in I_\alpha}w_\alpha .
+\]
+So $[m]=A\sqcup B\sqcup C\sqcup E$, $K=A\sqcup B$, $I_0=A\sqcup C$, and $\sum_{\alpha\in\mathcal R:\,j\in I_\alpha}w_\alpha=s_j+w_0\mathbf 1_{j\in I_0}$.
+
+\emph{Case 1: $C=\emptyset$ and $a_{I_0}\in W_0$.} Then $I_0\subseteq K$, and the second hypothesis for $p=a_{I_0}$ reads $h=0$. Take $F_{\mathrm{out}}=0$.
+
+\emph{Case 2: otherwise.} First we build a polynomial $F_1$ that already vanishes on the cylinders of $\alpha_0$ through $X_A=a_A$. If $C=\emptyset$ (so $a_{I_0}\notin W_0$) put $\mathcal R_{\mathrm{sub}}=\mathcal R'$. If $C\ne\emptyset$ let $W^*=\{q\in S_C:(a_A,q)\in W_0\}$. For $q\in W^*$ the polynomial $\tilde L_q(X_C)=L_{(a_A,q)}(a_A,X_C)$ has $\deg_j\tilde L_q<w_0$ ($j\in C$) and $\tilde L_q(q')=\mathbf 1_{q=q'}$ for $q'\in W^*$, so $(C,W^*,w_0)$ is a valid triple if $W^*\ne\emptyset$; put $\mathcal R_{\mathrm{sub}}=\mathcal R'$ plus this triple as a new entry if $W^*\ne\emptyset$, and $\mathcal R_{\mathrm{sub}}=\mathcal R'$ otherwise. The hypotheses hold for $(\mathcal R_{\mathrm{sub}},K,a,h,D)$: for $j\in K^c$ the sum of the bounds over $\mathcal R_{\mathrm{sub}}$ is at most that over $\mathcal R$, because $C\subseteq I_0$; the vanishing hypothesis for the new triple at $q\in W^*$ is the hypothesis for $\alpha_0$ at $p=(a_A,q)$, since $I_0\setminus K=C$. And $\mu$ decreases: if $C=\emptyset$ or $W^*=\emptyset$, $|\mathcal R_{\mathrm{sub}}|=|\mathcal R|-1$; otherwise $|\mathcal R_{\mathrm{sub}}|=|\mathcal R|$ while $\alpha_0$, which meets $K$, is replaced by a triple with $C\cap K=\emptyset$. By induction there is $F_1$ with $\res{F_1}{X_K=a}=h$, $\res{F_1}{X_{I_\alpha}=q}=0$ for $\alpha\in\mathcal R'$ and $q\in W_\alpha$, and $\deg_jF_1<D_j$ ($j\in K^c$), $\deg_jF_1\le s_j$ ($j\in K$; here $j\notin C$, so the new triple does not count). Moreover $\res{F_1}{X_{I_0}=p}=0$ for every $p\in W_0$ with $p_A=a_A$: if $C=\emptyset$ there is no such $p$; if $C\ne\emptyset$ then $p_C\in W^*$, so $\res{F_1}{X_C=p_C}=0$, and substituting $X_A=a_A$ gives the claim.
+
+Next we remove the values of $F_1$ on the remaining cylinders of $\alpha_0$. For each $p\in W_0$ with $p_A\ne a_A$ choose $j(p)\in A$ with $p_{j(p)}\ne a_{j(p)}$, let $h_p=\res{F_1}{X_{I_0}=p}\in\F[X_{B\cup E}]$, and set $D_{p,j}=D_j$ for $j\in E$, $D_{p,j}=s_j+1$ for $j\in B$. The hypotheses hold for $(\mathcal R',I_0,p,h_p,D_{p,\cdot})$: $\mu$ decreases since $|\mathcal R'|<|\mathcal R|$; for $j\in E\subseteq K^c$, $\deg_jh_p\le\deg_jF_1<D_j$ and $D_j\ge s_j$; for $j\in B\subseteq K$, $\deg_jh_p\le s_j<D_{p,j}$; and for $\alpha\in\mathcal R'$, $q\in W_\alpha$ with $q_{I_0\cap I_\alpha}=p_{I_0\cap I_\alpha}$, substituting $X_{I_0\setminus I_\alpha}=p_{I_0\setminus I_\alpha}$ into $\res{F_1}{X_{I_\alpha}=q}=0$ gives $\res{h_p}{X_{I_\alpha\setminus I_0}=q_{I_\alpha\setminus I_0}}=0$. By induction there is $H_p$ with $\res{H_p}{X_{I_0}=p}=h_p$, $\res{H_p}{X_{I_\alpha}=q}=0$ for $\alpha\in\mathcal R'$, $q\in W_\alpha$, $\deg_jH_p<D_j$ ($j\in E$), $\deg_jH_p\le s_j$ ($j\in B$), and $\deg_jH_p\le s_j$ ($j\in I_0=A\sqcup C$). Put
+\[
+F_{\mathrm{out}}=F_1-\sum_{p\in W_0,\ p_A\ne a_A}\frac{X_{j(p)}-a_{j(p)}}{p_{j(p)}-a_{j(p)}}\,L_p(X_{I_0})\,H_p .
+\]
+(1) Each factor $X_{j(p)}-a_{j(p)}$ vanishes at $X_K=a$ because $j(p)\in K$; so $\res{F_{\mathrm{out}}}{X_K=a}=\res{F_1}{X_K=a}=h$.
+(2) For $\alpha\in\mathcal R'$ and $q\in W_\alpha$, $F_1$ and every $H_p$ vanish at $X_{I_\alpha}=q$. For $p_0\in W_0$ with $(p_0)_A=a_A$, $F_1$ vanishes at $X_{I_0}=p_0$ and $L_p(p_0)=0$ for every $p$ in the sum (as $p\ne p_0$). For $p_0\in W_0$ with $(p_0)_A\ne a_A$, at $X_{I_0}=p_0$ only the term $p=p_0$ survives, its first two factors equal $1$, and $\res{F_{\mathrm{out}}}{X_{I_0}=p_0}=h_{p_0}-h_{p_0}=0$.
+(3) Let $T_p$ be the summand of index $p$. For $j\in E$: $\deg_jT_p=\deg_jH_p<D_j$. For $j\in B$: $\deg_jT_p\le s_j$, and $s_j$ is the bound for $j\in K\setminus I_0$. For $j\in A$: $\deg_j\bigl((X_{j(p)}-a_{j(p)})L_p\bigr)\le1+(w_0-1)$, so $\deg_jT_p\le s_j+w_0$, the bound for $j\in K\cap I_0$. For $j\in C$: $j\ne j(p)$, so $\deg_jT_p\le(w_0-1)+s_j<s_j+w_0\le D_j$. The same bounds hold for $F_1$. No division by zero occurs, and no property of $\F$ was used.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:glue}(1)}\label{sec:pf-glue}
+Order the family as $\alpha=1,\dots,s$ and let $L^{(t)}_p$ be the delta interpolants of $W_t$. Put $g^{(0)}=0$. Suppose $\deg_jg^{(t-1)}<h_j$ for all $j$ and $\res{g^{(t-1)}}{X_{I_\alpha}=q}=g_{\alpha,q}$ for all $\alpha<t$, $q\in W_\alpha$. For $p\in W_t$ let $r_p=g_{t,p}-\res{g^{(t-1)}}{X_{I_t}=p}\in\F[X_{I_t^c}]$, so $\deg_jr_p<h_j$ for $j\in I_t^c$. For $\alpha<t$ and $q\in W_\alpha$ with $q_{I_t\cap I_\alpha}=p_{I_t\cap I_\alpha}$, compatibility of the datum and the induction hypothesis give
+\[
+\res{r_p}{X_{I_\alpha\setminus I_t}=q_{I_\alpha\setminus I_t}}=\res{g_{\alpha,q}}{X_{I_t\setminus I_\alpha}=p_{I_t\setminus I_\alpha}}-\res{\bigl(\res{g^{(t-1)}}{X_{I_\alpha}=q}\bigr)}{X_{I_t\setminus I_\alpha}=p_{I_t\setminus I_\alpha}}=0 .
+\]
+Lemma~\ref{lem:lift} with $\mathcal R=(\alpha)_{\alpha<t}$, $K=I_t$, $a=p$, $h=r_p$ and $D_j=h_j$ (valid since $h_j\ge\sigma_j\ge\sum_{\alpha<t,\,j\in I_\alpha}w_\alpha$) gives $F_p$ with $\res{F_p}{X_{I_t}=p}=r_p$, $\res{F_p}{X_{I_\alpha}=q}=0$ for $\alpha<t$, $\deg_jF_p<h_j$ ($j\in I_t^c$) and $\deg_jF_p\le\sum_{\alpha<t,\,j\in I_\alpha}w_\alpha$ ($j\in I_t$). Put $g^{(t)}=g^{(t-1)}+\sum_{p\in W_t}L^{(t)}_p(X_{I_t})F_p$. At $X_{I_t}=p'$ only the term $p=p'$ survives and gives $\res{g^{(t)}}{X_{I_t}=p'}=\res{g^{(t-1)}}{X_{I_t}=p'}+r_{p'}=g_{t,p'}$; at $X_{I_\alpha}=q$ with $\alpha<t$ every $F_p$ vanishes. For $j\notin I_t$, $\deg_j(L^{(t)}_pF_p)=\deg_jF_p<h_j$; for $j\in I_t$, $\deg_j(L^{(t)}_pF_p)\le(w_t-1)+\sum_{\alpha<t,\,j\in I_\alpha}w_\alpha\le\sigma_j-1<h_j$. Then $g=g^{(s)}$ is the required extension. (If $s=0$ take $g=0$.) \qed
+
+\subsection{Duality, and Theorem~\ref{thm:glue}(2)}\label{sec:pf-dual}
+Pair $\F^G$ with itself by $\langle M,N\rangle=\sum_{x\in G}M(x)N(x)$, and write $V^\perp$ for the orthogonal complement in $\F^G$. Let $v_i(c)=\prod_{b\in S_i\setminus\{c\}}(c-b)^{-1}$ and $u(x)=\prod_iv_i(x_i)/d_i(x_i)$, a nowhere-zero function on $G$.
+
+\begin{lemma}[Parity test; \cite{CHLT}, \S B.1, and \cite{UPE}, Lemma~4.4]\label{lem:parity}
+If $1\le h_i\le n_i$ for all $i$, then $C_i^\perp=\mathrm{diag}(v_i/d_i)\RS(S_i,h_i)$ in $\F^{S_i}$, and $\cB_h^\perp=\{\res{(u\,g)}{G}:\deg_ig<h_i\ \forall i\}$, the map $g\mapsto\res{(ug)}{G}$ being injective on $\{g:\deg_ig<h_i\}$.
+\end{lemma}
+
+\begin{proof}
+For $\deg f\le n_i-2$, Lagrange interpolation $f=\sum_{c\in S_i}f(c)\prod_{b\ne c}(X-b)/(c-b)$ and comparison of the coefficients of $X^{n_i-1}$ give $\sum_cv_i(c)f(c)=0$. Hence for $\deg f<n_i-h_i$ and $\deg g<h_i$, $\sum_c\bigl(d_i(c)f(c)\bigr)\bigl(v_i(c)g(c)/d_i(c)\bigr)=0$, so $\mathrm{diag}(v_i/d_i)\RS(S_i,h_i)\subseteq C_i^\perp$; both have dimension $h_i$ (evaluation of polynomials of degree $<n_i$ on $S_i$ is injective), so they are equal. An array is orthogonal to $C_i\otimes\bigotimes_{j\ne i}\F^{S_j}$ iff its restriction to every direction-$i$ line lies in $C_i^\perp$, i.e.\ iff it lies in $C_i^\perp\otimes\bigotimes_{j\ne i}\F^{S_j}$. So $\cB_h^\perp=\bigcap_i\bigl(C_i^\perp\otimes\bigotimes_{j\ne i}\F^{S_j}\bigr)=\bigotimes_iC_i^\perp$ by (T), which is spanned by the products $\prod_i(v_i/d_i)(x_i)x_i^{e_i}$ with $e_i<h_i$, i.e.\ equals $\{\res{(ug)}{G}:\deg_ig<h_i\}$. Injectivity follows from (U) since $u$ has no zeros and $h_i\le n_i$.
+\end{proof}
+
+\begin{lemma}[Extension form; the argument of \cite{UPE}, Lemma~4.10]\label{lem:dual}
+Let $1\le h_i\le n_i$ for all $i$, and let $(I_\alpha,W_\alpha)_\alpha$ be any finite family with $\emptyset\ne I_\alpha\subseteq[m]$ and $W_\alpha\subseteq S_{I_\alpha}$ (no interpolation bounds needed), with $Z$, $L$ as above. Then $\cB_h\cap\F^Z=L$ if and only if every compatible cylinder datum has an extension $g$ with $\deg_jg<h_j$ for all $j$.
+\end{lemma}
+
+\begin{proof}
+For a subspace $V\subseteq\F^Z$ let $V^\circ=\{\varphi\in\F^Z:\sum_{z\in Z}\varphi(z)M(z)=0\ \forall M\in V\}$; since the pairing on $\F^Z$ is nondegenerate, $V\mapsto V^\circ$ is injective and reverses inclusion. As $L\subseteq\cB_h\cap\F^Z$, we get $L=\cB_h\cap\F^Z$ iff $L^\circ\subseteq(\cB_h\cap\F^Z)^\circ$.
+
+\emph{Step 1: $(\cB_h\cap\F^Z)^\circ=\{\res{N}{Z}:N\in\cB_h^\perp\}$.} The inclusion $\supseteq$ is clear. The restriction map $\cB_h^\perp\to\F^Z$ has kernel $\cB_h^\perp\cap\F^{G\setminus Z}=(\cB_h+\F^Z)^\perp$, so its image has dimension $(|G|-\dim\cB_h)-(|G|-\dim(\cB_h+\F^Z))=|Z|-\dim(\cB_h\cap\F^Z)=\dim(\cB_h\cap\F^Z)^\circ$.
+
+\emph{Step 2: $L^\circ$.} $\varphi\in\F^Z$ lies in $L^\circ$ iff for every free-direction line $\ell$ of a cylinder, of direction $j$, the restriction $\res{\varphi}{\ell}$, indexed by $x_j$, lies in $C_j^\perp$. On $\ell$ the function $u$ equals a nonzero constant times $(v_j/d_j)(x_j)$, so by Lemma~\ref{lem:parity} this says that $\psi=\varphi/u$ restricted to $\ell$ is the evaluation of a polynomial in $x_j$ of degree $<h_j$. On the cylinder $\{x:x_{I_\alpha}=p\}\cong S_{I_\alpha^c}$ this holds for every free direction iff $\psi$ restricted to the cylinder lies in $\bigcap_{j\in I_\alpha^c}\bigl(\RS(S_j,h_j)\otimes\bigotimes_{k\in I_\alpha^c\setminus\{j\}}\F^{S_k}\bigr)=\bigotimes_{j\in I_\alpha^c}\RS(S_j,h_j)$ by (T), i.e.\ iff it is the evaluation of a polynomial $g_{\alpha,p}\in\F[X_{I_\alpha^c}]$ with $\deg_jg_{\alpha,p}<h_j$, unique by (U). (For $I_\alpha=[m]$ there is no condition and $g_{\alpha,p}=\psi(p)$.) These polynomials form a compatible datum: for $p_{I_\alpha\cap I_\beta}=q_{I_\alpha\cap I_\beta}$ the two sides of the compatibility identity have $\deg_j<h_j\le n_j$ and both equal $\psi$ on the grid $S_{(I_\alpha\cup I_\beta)^c}$ of common points, so they are equal by (U). Conversely a compatible datum defines a function $\psi$ on $Z$ (at a point in two cylinders, evaluate the compatibility identity there), and $u\psi\in L^\circ$. So $L^\circ=\{u\psi:\psi\text{ comes from a compatible datum}\}$.
+
+\emph{Step 3.} By Steps 1--2 and Lemma~\ref{lem:parity}, $L=\cB_h\cap\F^Z$ iff for every compatible datum there is $g$ with $\deg_ig<h_i$ and $\res{g}{Z}=\psi$. Finally $\res{g}{Z}=\psi$ iff $\res{g}{X_{I_\alpha}=p}=g_{\alpha,p}$ for all $\alpha,p$: both sides are polynomials in $X_{I_\alpha^c}$ with $\deg_j<h_j\le n_j$, so agreement on $S_{I_\alpha^c}$ is equality, by (U).
+\end{proof}
+
+\emph{Proof of Theorem~\ref{thm:glue}(2).} By Theorem~\ref{thm:glue}(1) every compatible datum extends; apply Lemma~\ref{lem:dual}. Repeated index sets need no grouping: Lemma~\ref{lem:dual} allows any indexed family. \qed
+
+\subsection{Proof of Theorem~\ref{thm:sharp}}\label{sec:pf-sharp}
+Choose distinct $a_1,\dots,a_K\in S_i$ and base points $b_j\in S_j$ ($j\ne i$). Split $\{a_1,\dots,a_K\}$ into blocks $A_\alpha$ of sizes $w_\alpha$ and let $W_\alpha=\{p\in S_{I_\alpha}:p_i\in A_\alpha,\ p_j=b_j\text{ for }j\in I_\alpha\setminus\{i\}\}$. The univariate Lagrange polynomials of $A_\alpha$ in $X_i$ have degree $w_\alpha-1$, so $W_\alpha$ admits interpolation with bound $w_\alpha$; it does not admit bound $w_\alpha-1$, since polynomials with all $\deg_j<w_\alpha-1$ restrict on $W_\alpha$ to univariate polynomials in $X_i$ of degree $<w_\alpha-1$, a space of dimension $w_\alpha-1<|W_\alpha|$. Two distinct points of $\bigcup_\alpha W_\alpha$ have different $i$-th coordinates, and $i\in I_\alpha$ for all $\alpha$, so the $K$ cylinders are pairwise disjoint and every datum is compatible.
+
+(1) The evaluation map from univariate polynomials of degree $<K-1$ to $\F^K$, $f\mapsto(f(a_t))_t$, is not onto; choose $(c_t)$ outside its image and give the cylinder through $a_t$ the constant datum $c_t$ (constants have $\deg_j=0<h_j=n_j$ for $j\ne i$, and $X_i$ is not a free variable of any cylinder). If $g$ extended it with $\deg_ig<K-1$, then $f(X_i)=g(b_1,\dots,X_i,\dots,b_m)$ would satisfy $f(a_t)=c_t$ for all $t$, because the point with $x_i=a_t$ and $x_j=b_j$ ($j\ne i$) lies in the cylinder through $a_t$. Contradiction. For $K=1$, $\deg_ig<0$ forces $g=0$, while $c_1\ne0$.
+
+(2) If $K\ge2$ then $1\le h_i=K-1\le n_i$ and $1\le h_j=n_j$, so Lemma~\ref{lem:dual} applies, and by (1) $\cB_h\cap\F^Z\ne L$. \qed
+
+\section{Product expansion in every characteristic: proof of Corollary~\ref{cor:constants}}\label{sec:charp}
+
+\subsection{Two lemmas}\label{sec:lemmas}
+Let $p$ be a prime, $f\ge1$, $P=p^f$, $\Fb$ an algebraic closure of $\mathbb{F}_p$ and $K_n=\mathbb{F}_{P^n}\subseteq\Fb$. Lemma~\ref{lem:isolate} is \cite[Lemma~4.1]{UPE} with $2$ replaced by $p$; the proof is the one given there, with ``odd'' replaced by ``not divisible by $p$''.
+
+\begin{lemma}[Isolating a derivative in characteristic $p$]\label{lem:isolate}
+Let $m_i$ ($i\in J$, $J$ finite) be pairwise coprime positive integers, and let $0\ne F\in\Fb[X_i:i\in J]$ depend on $X_j$. For each $i$ let $u_i\ge0$ be maximal such that $p^{u_i}$ divides every exponent of $X_i$ occurring in $F$ ($u_i=0$ if $X_i$ does not occur), define $G$ by $F=G\bigl((X_i^{p^{u_i}})_i\bigr)$ and put $b_j=(\partial_jG)\bigl((X_i^{p^{u_i}})_i\bigr)$. Then $b_j\ne0$, $b_j$ has smaller total degree than $F$ and no larger degree in any variable, and there are $0\ne R_j\in\Fb[X_i:i\in J]$ and an automorphism $\sigma$ of $\Fb$ with
+\begin{enumerate}
+\item[(a)] $R_j(x)=\sigma(F(x))$ for every $x\in\prod_iK_{m_i}$; in particular $R_j$ and $F$ have the same zeros on $\prod_iS_i$ for any $S_i\subseteq K_{m_i}$;
+\item[(b)] $\partial_iR_j=0$ for every $i\ne j$;
+\item[(c)] $\partial_jR_j(x)=\sigma(b_j(x))$ for every $x\in\prod_iK_{m_i}$;
+\item[(d)] $\deg_iR_j\le P\deg_iF$ for $i\ne j$, and $\deg_jR_j\le\deg_jF$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since $F$ depends on $X_j$, some exponent of $X_j$ in $F$ is positive, so $u_j$ is finite. If every exponent $\gamma_j$ of $X_j$ in the monomials $X^\gamma$ of $G$ were divisible by $p$, every exponent of $X_j$ in $F$ would be divisible by $p^{u_j+1}$; so some monomial $c_\gamma X^\gamma$ of $G$ has $p\nmid\gamma_j$. Then $\partial_jG$ contains $\gamma_jc_\gamma X^{\gamma-e_j}$ with $\gamma_jc_\gamma\ne0$ (distinct $\gamma$ give distinct $\gamma-e_j$), so $\partial_jG\ne0$, and $b_j\ne0$ because $X_i\mapsto X_i^{p^{u_i}}$ is injective on monomials. A monomial of $b_j$ comes from a monomial $X^\gamma$ of $G$ with $\gamma_j\ge1$; it has exponent $p^{u_j}(\gamma_j-1)$ in $X_j$ and $p^{u_i}\gamma_i$ in $X_i$ ($i\ne j$), so its total degree is that of the monomial $X^{(p^{u_i}\gamma_i)_i}$ of $F$ minus $p^{u_j}$, and no degree in a single variable increases.
+
+Put $v_j=0$ and, for $i\ne j$, let $v_i\in\{1,\dots,f\}$ with $v_i\equiv u_i-u_j\pmod f$. Then $u_i-v_i\equiv u_j\pmod f$ for all $i$; write $u_i-v_i=r_0+fq_i$ with $r_0\in\{0,\dots,f-1\}$ the residue of $u_j$ and $q_i\in\mathbb{Z}$. By the Chinese remainder theorem for the pairwise coprime $m_i$ there is an integer $s\ge0$ with $s\equiv q_i\pmod{m_i}$ for all $i$ (add a multiple of $\prod_im_i$ to make it nonnegative). Then $e=r_0+fs\ge0$ satisfies $e\equiv u_i-v_i\pmod{fm_i}$ for all $i$. Let $\sigma$ be the inverse of the $e$-th power of the Frobenius $c\mapsto c^p$ of $\Fb$, so $\sigma^{-1}(c)=c^{p^e}$, and let $R_j=G^\sigma\bigl((X_i^{p^{v_i}})_i\bigr)$, where $G^\sigma$ applies $\sigma$ to the coefficients of $G$. Then $R_j\ne0$, since $G\ne0$, $\sigma$ is injective and $X_i\mapsto X_i^{p^{v_i}}$ is injective on monomials.
+
+(a) For $x_i\in K_{m_i}=\mathbb{F}_{p^{fm_i}}$ we have $x_i^{p^{fm_i}}=x_i$, so $x_i^{p^a}$ depends only on $a\bmod fm_i$ for $a\ge0$; as $v_i+e\equiv u_i\pmod{fm_i}$, $x_i^{p^{v_i+e}}=x_i^{p^{u_i}}$. Since $\sigma$ is a field automorphism, for $x\in\prod_iK_{m_i}$
+\[
+R_j(x)=\sigma\Bigl(G\bigl((\sigma^{-1}(x_i^{p^{v_i}}))_i\bigr)\Bigr)=\sigma\Bigl(G\bigl((x_i^{p^{v_i+e}})_i\bigr)\Bigr)=\sigma\Bigl(G\bigl((x_i^{p^{u_i}})_i\bigr)\Bigr)=\sigma(F(x)),
+\]
+and $\sigma(c)=0$ iff $c=0$. (b) For $i\ne j$ every exponent of $X_i$ in $R_j$ is a multiple of $p^{v_i}$ with $v_i\ge1$, hence of $p$, so $\partial_iR_j=0$. (c) As $v_j=0$, $\partial_jR_j=(\partial_j(G^\sigma))\bigl((X_i^{p^{v_i}})_i\bigr)$; differentiation multiplies coefficients by integers, whose images lie in $\mathbb{F}_p$ and are fixed by $\sigma$, so $\partial_j(G^\sigma)=(\partial_jG)^\sigma$, and the computation of (a) applied to $\partial_jG$ gives (c). (d) For $i\ne j$, $\deg_iR_j=p^{v_i}\deg_iG\le p^f\deg_iG\le P\,p^{u_i}\deg_iG=P\deg_iF$; and $\deg_jR_j=\deg_jG\le\deg_jF$.
+\end{proof}
+
+The next lemma is the coordinate-wise form of \cite[Lemma~4.7]{UPE}, with the same proof. For a finite grid $\prod_{j\in J}S_j$ and integers $w_j\ge1$, a nonempty set $W$ in the grid \emph{admits interpolation with degree vector} $(w_j)_{j\in J}$ if there are $L_a$ ($a\in W$) with $\deg_jL_a<w_j$ for all $j$ and $L_a(b)=\mathbf 1_{a=b}$ for $a,b\in W$.
+
+\begin{lemma}[Coordinate-wise unions]\label{lem:union}
+Over any field: (a) if $W$ admits interpolation with degree vector $(w_j)$ and $z\notin W$ is a grid point, there is $D$ with $\deg_jD\le w_j$ for all $j$, $D=0$ on $W$ and $D(z)\ne0$; (b) if nonempty $W_1,\dots,W_s$ admit interpolation with degree vectors $(w_{\nu,j})_j$, then $\bigcup_\nu W_\nu$ admits interpolation with degree vector $\bigl(\sum_\nu w_{\nu,j}\bigr)_j$.
+\end{lemma}
+
+\begin{proof}
+(a) The polynomials $1-\sum_{a\in W}L_a$ and $(X_i-a_i)L_a$ ($a\in W$, $i\in J$) have degree at most $w_j$ in each $X_j$ and vanish on $W$. If all vanished at $z$, some $L_a(z)\ne0$ (as $\sum_aL_a(z)=1$), and $(z_i-a_i)L_a(z)=0$ for all $i$ would give $z=a\in W$. (b) For $a$ in the union let $\Lambda_a=\prod_{\nu:\,a\in W_\nu}L^{(\nu)}_a\cdot\prod_{\nu:\,a\notin W_\nu}D^{(\nu)}_a/D^{(\nu)}_a(a)$, with $D^{(\nu)}_a$ from (a) for $W_\nu$ and $a$. Then $\Lambda_a(a)=1$, and for $b\ne a$ in the union, with $b\in W_\nu$, the factor of index $\nu$ vanishes at $b$. And $\deg_j\Lambda_a\le\sum_{\nu:\,a\in W_\nu}(w_{\nu,j}-1)+\sum_{\nu:\,a\notin W_\nu}w_{\nu,j}<\sum_\nu w_{\nu,j}$, since $a$ lies in at least one $W_\nu$.
+\end{proof}
+
+\subsection{Proof of Corollary~\ref{cor:constants}}\label{sec:pf-cor}
+(1) Keeping only the term $k=m-1$ of $S_m$ gives $\kappa_m\ge(m-1)\kappa_{m-1}+2(m-1)$ for $m\ge3$; with $\kappa_2=2P+3>2=\kappa_1$ this gives $\kappa_m>\kappa_{m-1}\ge2$ for all $m\ge2$. For $m\ge3$, $\kappa_m=S_m+2(m-1)$ by definition; for $m=2$, $S_2=\kappa_1=2$ and $\kappa_2=2P+3\ge4=S_2+2$. In both cases $\kappa_m\ge S_m$. For (B) put $B_m=m(P+m-1)+(m-1)$; then $\kappa_2=2P+3=B_2$, and for $m\ge3$, by induction, $\kappa_m\ge2\kappa_{m-1}+4\ge2B_{m-1}+4$ (as $m-1\ge2$) and
+\[
+2B_{m-1}+4-B_m=(m-2)P+(m-1)(m-4)+m+1,
+\]
+which is $P+2>0$ for $m=3$ and positive for $m\ge4$. So $\kappa_m\ge B_m$. If $H\ge\kappa_md$ then $H-2(m-1)d\ge S_md$, $H-(m-1)d\ge m(P+m-1)d$ and $H\ge S_md$.
+
+(2) We go through the proof of \cite[Proposition~4.13]{UPE} as listed in its own requirement table after step (III), over $\Fb$, with $\kappa$ in place of $K'$. The notions are those of \cite[\S4.5]{UPE}: for $I\subseteq J$ and a polynomial $F$ in $X_J$, a \emph{flat} with fixed set $I$ is $\{a\}\times S_{J\setminus I}$, $Z_F$ is the zero set of $F$ on $S_J$, $W_I(F)\subseteq S_I$ is the set of bases of the maximal flats in $Z_F$ with fixed set $I$, and $U_F$ is the union of the coordinate lines of $S_J$ contained in $Z_F$. The statement proved by induction on $m=|J|$ is: for all $1\le h_i\le n_i$ ($i\in J$) with $H=\min_ih_i\ge\kappa_md$ and every nonzero $E\in\Fb[X_J]$ of degree at most $d\ge1$ in each variable, every $M\in\cB_h$ on $S_J$ with $\operatorname{supp}M\subseteq Z_E$ is a sum of line codewords on coordinate lines contained in $Z_E$; the induction hypothesis may be applied on sub-grids $S_I$, $I\subsetneq J$, with redundancies of our choosing. Throughout, $n_i\ge h_i\ge H\ge\kappa_md>d$ since $\kappa_m\ge2$, and $\kappa_kd\le\kappa_md\le n_i$ for $k<m$ by (1).
+\begin{itemize}
+\item \emph{Base case $m=1$} and the first part of step (I) (the identities $W_I(F)=Z_{F_I}\setminus U_{F_I}$ on $S_I$ and $Z_F=\bigcup_{\emptyset\ne I\subseteq J}W_I(F)\times S_{J\setminus I}$, for a suitable combination $F_I$ of the coefficients of $F$; it uses that $\Fb$ is infinite) are unchanged.
+\item \emph{Step (I), bound for $W_I(F)$.} For $\emptyset\ne I\subsetneq J$ apply the induction hypothesis to $F_I$ on $S_I$ with all redundancies equal to $\kappa_{|I|}d$ (legitimate: $1\le\kappa_{|I|}d\le n_i$). By \cite[Lemma~4.6(iii)]{UPE}, $W_I(F)$ admits interpolation with bound $\kappa_{|I|}d$. (The manuscript uses the redundancy $K'_{m-1}d$ for every $I$ here.)
+\item \emph{Step (I$'$).} Let $F\ne0$ have degree at most $d$ in each variable and depend on fewer than $m$ variables, and let $T\subseteq Z_E\setminus U_E$ with $F=0$ on $T$; we show that $T$ admits interpolation with bound $S_md$. If $T=\emptyset$ there is nothing to show; otherwise $F$ is not constant, and let $\emptyset\ne I_0\subsetneq J$ be its set of variables. As in \cite{UPE}, $W_I(F)=\emptyset$ unless $I\subseteq I_0$, so $T=\bigcup_{\emptyset\ne I\subseteq I_0}P_I$ with $P_I=T\cap(W_I(F)\times S_{J\setminus I})$. For $a\in W_I(F)$ let $T_a=\{y:(a,y)\in T\}$; as in \cite{UPE}, either $T_a=\emptyset$ or $T_a\subseteq Z_{E_a}\setminus U_{E_a}$ for the nonzero polynomial $E_a=E(a,X_{J\setminus I})$ in $m-|I|$ variables, so by the induction hypothesis at redundancy $\kappa_{m-|I|}d$ and \cite[Lemma~4.6(iii),(i)]{UPE}, $T_a$ has delta interpolants $L'_{a,b}$ of degree $<\kappa_{m-|I|}d$ in each variable of $X_{J\setminus I}$. With the delta interpolants $L_a$ of $W_I(F)$ from step (I), the products $L_a(X_I)L'_{a,b}(X_{J\setminus I})$ are delta interpolants on $P_I$ with degree vector $w_{I,j}=\kappa_{|I|}d$ for $j\in I$ and $w_{I,j}=\kappa_{m-|I|}d$ for $j\in J\setminus I$. By Lemma~\ref{lem:union}(b), $T$ admits interpolation with degree vector $\bigl(\sum_{\emptyset\ne I\subseteq I_0}w_{I,j}\bigr)_j$. Choose $I_1\supseteq I_0$ with $|I_1|=m-1$; the sum only grows when $I_0$ is replaced by $I_1$. If $j\notin I_1$, every $I\subseteq I_1$ omits $j$, and with $k=m-|I|$ the sum is $\sum_{\ell=1}^{m-1}\binom{m-1}{\ell}\kappa_{m-\ell}d=\sum_{k=1}^{m-1}\binom{m-1}{k-1}\kappa_kd=S_md$. If $j\in I_1$, split the sets $I$ into those containing $j$ ($\binom{m-2}{k-1}$ of size $k$, contributing $\kappa_k$) and those inside $I_1\setminus\{j\}$ ($\binom{m-2}{\ell}$ of size $\ell\le m-2$, contributing $\kappa_{m-\ell}$; put $k=m-\ell$); by Pascal's identity the sum is $\kappa_1d+\sum_{k=2}^{m-1}\bigl[\binom{m-2}{k-1}+\binom{m-2}{k-2}\bigr]\kappa_kd=S_md$ (for $m=2$ only the term $\kappa_1d=S_2d$). So $T$ admits interpolation with bound $S_md$ in every variable. (The manuscript covers $T$ by fewer than $2^m$ pieces of bound $K'_{m-1}d$ each and uses \cite[Lemma~4.7(b)]{UPE}, giving $2^mK'_{m-1}d$.)
+\item \emph{Step (II).} As in \cite{UPE}: $N=P_0M\in\cB_{H-(m-1)d}$ and $Q_tN\in\cB_{H-(m-1+t)d}\subseteq\cB_{S_md}$ for $t\le m-1$, by \cite[Lemma~4.4]{UPE} and (A$^*$); $S_md\le H\le n_i$ by (C$^*$), so step (I$'$) and \cite[Lemma~4.6(ii)]{UPE} show that $F_t$ uses all $m$ variables. Lemma~\ref{lem:isolate} replaces \cite[Lemma~4.1]{UPE} and gives $R_{t+1}\ne0$ with degrees at most $Pd$, $b_{t+1}\ne0$ with degrees at most $d$ and smaller total degree than $F_t$, and (a)--(c), exactly as used there (the grid lies in $\prod_iK_{m_i}$). The final contradiction with \cite[Lemma~4.8]{UPE} needs $H-(m-1)d\ge m(P+m-1)d$, which is (B).
+\item \emph{Step (III).} By (II), $\operatorname{supp}M\subseteq U_E=\bigcup_{\emptyset\ne I\subsetneq J}W_I(E)\times S_{J\setminus I}$, and each nonempty $W_I(E)$ admits interpolation with bound $\kappa_{|I|}d$ by step (I). Apply Theorem~\ref{thm:glue}(2) over $\Fb$, with $D_i=\mathrm{id}$, to the family $(I,W_I(E),\kappa_{|I|}d)$, $\emptyset\ne I\subsetneq J$, $W_I(E)\ne\emptyset$: a coordinate $j$ lies in $\binom{m-1}{k-1}$ of these sets $I$ of size $k$, so $\sigma_j\le\sum_{k=1}^{m-1}\binom{m-1}{k-1}\kappa_kd=S_md\le H\le h_j$ by (C$^*$), and $1\le h_j\le n_j$. The conclusion writes $M$ as a sum of line codewords on free-direction lines of these cylinders, which are coordinate lines inside $U_E\subseteq Z_E$; this is the conclusion of step (III), for every $m\ge2$ (no appeal to $(\mathrm{CG}_m)$ or to \cite[Proposition~4.11(a)]{UPE}).
+\end{itemize}
+Every requirement of the table is met: the base case and step (I) need $n_j>d$; the bound of step (I) needs $\kappa_{|I|}d\le n_i$; step (I$'$) needs $\kappa_{m-|I|}d\le n_i$; step (II) needs (A$^*$), (B) and $S_md\le n_i$; step (III) needs (C$^*$). Theorem~4.3 of \cite{UPE} follows since $\kappa_r\ge\kappa_{|J|}$ for $J\subseteq[r]$. The proof of \cite[Theorem~1.4]{UPE} from \cite[Theorem~4.3]{UPE} (\S4.6 there, with \cite[Lemmas~4.14--4.16]{UPE}) uses only $K_r(P)\ge K_{|J|}$, $K_r(P)\ge2$ (so that $d=\lfloor H/K_r(P)\rfloor\le H/2$) and $n_i/(d+1)<K_r(P)n_i/H$, and an infinite algebraically closed field over which the hull is computed; all hold for $\kappa_r$ over $\Fb$. \qed
+
+\section{Gluing along disjoint affine flats}\label{sec:flats}
+
+In this section $\F$ is any field and degrees are total degrees. An \emph{affine flat} is a set $A=x_0+U\subseteq\F^m$ with $U$ a linear subspace. For a basis $u_1,\dots,u_k$ of $U$ and $G\in\F[X_1,\dots,X_m]$ put $\res{G}{A}=G(x_0+\sum_lT_lu_l)\in\F[T_1,\dots,T_k]$; a different choice of $x_0$ and basis changes $\res{G}{A}$ by an invertible affine substitution of the $T_l$, so equalities $\res{G}{A}=\res{G'}{A}$ do not depend on the choice, and $G\mapsto\res{G}{A}$ is a ring homomorphism. Every polynomial of degree at most $t$ in $T_1,\dots,T_k$ is $\res{g}{A}$ for some $g$ of degree at most $t$: substitute $T_l=\lambda_l(X-x_0)$ with linear forms $\lambda_l$ satisfying $\lambda_l(u_{l'})=\mathbf 1_{l=l'}$.
+
+A \emph{parallel family} $(U,\pi,W,w)$ consists of a linear subspace $U\subsetneq\F^m$ of codimension $c\ge1$, a linear surjection $\pi:\F^m\to\F^c$ with kernel $U$, and a finite nonempty $W\subseteq\F^c$ that admits interpolation with total-degree bound $w\ge1$: there are $L_q\in\F[Y_1,\dots,Y_c]$ ($q\in W$) of total degree $<w$ with $L_q(q')=\mathbf 1_{q=q'}$. Its flats are $A_q=\pi^{-1}(q)$, $q\in W$. (Another choice of $\pi$ differs by a linear change of the $Y$, which preserves total degree.)
+
+\begin{theorem}[Gluing along disjoint flats]\label{thm:flats}
+Let $(U_\alpha,\pi_\alpha,W_\alpha,w_\alpha)$, $\alpha=1,\dots,s$, be parallel families whose flats $A_{\alpha,q}$ ($\alpha\in[s]$, $q\in W_\alpha$) are pairwise disjoint, and put $W_{\mathrm{tot}}=\sum_\alpha w_\alpha$.
+\begin{enumerate}
+\item For $\alpha\ne\beta$, $p\in W_\alpha$, $q\in W_\beta$ there is a polynomial $\ell_{\alpha,p;\beta,q}$ of degree $1$ with $\res{\ell_{\alpha,p;\beta,q}}{A_{\alpha,p}}=0$ and $\res{\ell_{\alpha,p;\beta,q}}{A_{\beta,q}}=1$.
+\item Put
+\[
+S_{\alpha,p;\beta}=1-\sum_{q\in W_\beta}\ell_{\alpha,p;\beta,q}\,L^{(\beta)}_q(\pi_\beta(X)),\qquad E_{\alpha,p}=L^{(\alpha)}_p(\pi_\alpha(X))\prod_{\beta\ne\alpha}S_{\alpha,p;\beta}.
+\]
+Then $\totdeg E_{\alpha,p}\le W_{\mathrm{tot}}-1$, $\res{E_{\alpha,p}}{A_{\alpha,p}}=1$, and $\res{E_{\alpha,p}}{A_{\beta,q}}=0$ for every $(\beta,q)\ne(\alpha,p)$.
+\item Consequently, for every $t\ge0$ and all $g_{\alpha,p}\in\F[X_1,\dots,X_m]$ of degree at most $t$, the polynomial $G=\sum_{\alpha,p}g_{\alpha,p}E_{\alpha,p}$ has degree at most $t+W_{\mathrm{tot}}-1$, and for all $\alpha$ and $p\in W_\alpha$ its restriction to $A_{\alpha,p}$ equals that of $g_{\alpha,p}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Write $A_{\alpha,p}=x_1+U_\alpha$ and $A_{\beta,q}=x_2+U_\beta$. They are disjoint iff $x_2-x_1\notin U_\alpha+U_\beta$, so there is a linear form $\lambda$ vanishing on $U_\alpha+U_\beta$ with $\lambda(x_2-x_1)\ne0$; take $\ell_{\alpha,p;\beta,q}=(\lambda(X)-\lambda(x_1))/\lambda(x_2-x_1)$. Its restriction to $x_1+U_\alpha$ is the constant $0$ and to $x_2+U_\beta$ the constant $1$, because $\lambda$ vanishes on $U_\alpha$ and on $U_\beta$.
+
+(2) As $\pi_\beta$ is linear, $L^{(\beta)}_q(\pi_\beta(X))$ has degree $<w_\beta$, so $\totdeg S_{\alpha,p;\beta}\le w_\beta$ and $\totdeg E_{\alpha,p}\le(w_\alpha-1)+\sum_{\beta\ne\alpha}w_\beta=W_{\mathrm{tot}}-1$. Restriction to a flat is a ring homomorphism, and $\pi_\gamma$ is constant, equal to $q$, on $A_{\gamma,q}$. On $A_{\alpha,p}$: $L^{(\alpha)}_p(\pi_\alpha(X))$ restricts to $L^{(\alpha)}_p(p)=1$ and each $\ell_{\alpha,p;\beta,q}$ to $0$, so each $S_{\alpha,p;\beta}$ restricts to $1$ and $E_{\alpha,p}$ to $1$. On $A_{\alpha,p'}$ with $p'\ne p$: $L^{(\alpha)}_p(\pi_\alpha(X))$ restricts to $L^{(\alpha)}_p(p')=0$. On $A_{\beta,q_0}$ with $\beta\ne\alpha$: $L^{(\beta)}_q(\pi_\beta(X))$ restricts to $\mathbf 1_{q=q_0}$ and $\ell_{\alpha,p;\beta,q_0}$ to $1$, so $S_{\alpha,p;\beta}$ restricts to $1-1=0$.
+
+(3) follows from (2) by linearity of restriction. No property of $\F$ was used.
+\end{proof}
+
+Taking every flat as its own family ($|W_\alpha|=1$, $w_\alpha=1$) gives the bound $t+d-1$, $d$ the number of flats, of the construction with one separator for each pair of flats; grouping parallel flats lowers the bound whenever $|W_\alpha|>w_\alpha$. Two families may have the same direction space $U_\alpha=U_\beta$ (a family may be split), and the direction spaces may meet: for instance, in $\F^4$ the families of $2$-planes with $U_1=\mathrm{span}(e_1,e_2)$ and $U_2=\mathrm{span}(e_1,e_3)$ are allowed as long as their flats are disjoint, although their projective closures meet at the point at infinity of $e_1$.
+
+\begin{proposition}[Where the bound is attained]\label{prop:flats}
+\begin{enumerate}
+\item Let $m\ge2$, $s\ge1$, $w_1,\dots,w_s\ge1$ and $|\F|\ge W_{\mathrm{tot}}$. Choose distinct $z_1,\dots,z_{W_{\mathrm{tot}}}\in\F$, split them into blocks $B_\alpha$ of sizes $w_\alpha$, choose nonzero $v_\alpha\in\F^m$ with last coordinate $0$, and let family $\alpha$ consist of the lines $z e_m+\F v_\alpha$, $z\in B_\alpha$. These are parallel families with bounds $w_\alpha$ whose lines are pairwise disjoint, and for the datum $1$ on the line through $z_{W_{\mathrm{tot}}}e_m$ and $0$ on all other lines ($t=0$) every polynomial $G$ with these restrictions has degree at least $W_{\mathrm{tot}}-1$.
+\item Let $m\ge2$, $w\ge1$, $t\ge0$, $|\F|\ge w$, and let $z_1,\dots,z_w\in\F$ be distinct. For the single family of hyperplanes $\{X_2=z_k\}$ (bound $w$) and the datum $0$ on $\{X_2=z_k\}$, $k<w$, and $X_1^t$ on $\{X_2=z_w\}$, every polynomial with these restrictions has degree at least $t+w-1$.
+\item The bound of Theorem~\ref{thm:flats} is not attained in general for $t\ge1$, $s\ge2$: over $\mathbb{F}_{11}$, with the family of lines $\{(x,0,z):x\in\F\}$, $z\in\{0,1,3\}$ (bound $3$) and the single line $\{(0,y,2)\}$ (bound $1$), the datum $0$ on $\{(x,0,0)\}$, $\{(x,0,1)\}$ and $\{(0,y,2)\}$, and $x$ on $\{(x,0,3)\}$ ($t=1$), is the restriction of $xz(z-1)/6$, of degree $3<t+W_{\mathrm{tot}}-1=4$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Since $v_\alpha$ has last coordinate $0$, the coordinate $X_m$ is constant on each line; it is a linear form vanishing on $U_\alpha=\F v_\alpha$, hence a linear function of $\pi_\alpha$, and the Lagrange polynomials of $B_\alpha$ in it have degree $w_\alpha-1$; so family $\alpha$ admits interpolation with bound $w_\alpha$. Lines with different values $z$ of $X_m$ are disjoint. If $G$ has the stated restrictions, $g(X_m)=G(0,\dots,0,X_m)$ satisfies $g(z_k)=0$ for $k<W_{\mathrm{tot}}$ and $g(z_{W_{\mathrm{tot}}})=1$, because $z_ke_m$ lies on the line through it; so $g\ne0$ has $W_{\mathrm{tot}}-1$ roots and $\totdeg G\ge\deg g\ge W_{\mathrm{tot}}-1$. (2) The univariate Lagrange polynomials of $z_1,\dots,z_w$ in $X_2$ give the bound $w$. If $G$ restricts to $0$ on $\{X_2=z_k\}$ for $k<w$, then $X_2-z_k$ divides $G$, so $G=\prod_{k<w}(X_2-z_k)\,Q$, and on $\{X_2=z_w\}$ we get $c\,Q(X_1,z_w,X_3,\dots)=X_1^t$ with $c=\prod_{k<w}(z_w-z_k)\ne0$; hence $\totdeg Q\ge t$ and $\totdeg G=(w-1)+\totdeg Q\ge t+w-1$. (3) $xz(z-1)/6$ vanishes for $z\in\{0,1\}$ and for $x=0$, and equals $x\cdot3\cdot2/6=x$ for $z=3$; the four lines are pairwise disjoint (distinct values of $z$).
+\end{proof}
+
+So for $t=0$ the bound $W_{\mathrm{tot}}-1$ of Theorem~\ref{thm:flats} cannot be improved as a function of $(w_\alpha)$ alone, and for $s=1$ the bound $t+w-1$ cannot be improved for any $t$.
+
+\begin{remark}[Why the flats are disjoint and grouped]
+Disjointness cannot be replaced by agreement at the common points. For the lines $\{y=0\}$, $\{x=0\}$ and $\{x=y\}$ in $\F^2$ and the data $0$, $0$ and $T$ (in the parametrisation $(T,T)$ of the third line), which agree at the origin, no polynomial has these restrictions: vanishing on the first two lines forces $xy\mid G$, so $G(T,T)$ has no term of degree one. And for $d$ concurrent lines $\{y=c_kx\}$, $k=1,\dots,d$ ($c_k$ distinct), the data $0$ on the first $d-1$ lines and $x^{d-1}$ on the last (compatible at the origin) force $\prod_{k<d}(y-c_kx)\mid G$, so every extension has degree at least $d-1$; in such arrangements the number of lines, not a sum of interpolation bounds, governs the degree.
+\end{remark}
+
+\subsection{Comparison}\label{sec:flats-prior}
+Table~\ref{tab:flats} lists four arrangements on which \texttt{verify/flats.py} runs the construction of Theorem~\ref{thm:flats}. In $\F_{101}^3$, \emph{skew12} consists of the six lines in direction $(1,0,0)$ through the points $(0,a,2a+3b)$ and the six lines in direction $(1,1,1)$ through $(a,10+3a+4b,0)$, for $a,b\ge0$, $a+b\le2$; \emph{skew18} adds the six lines in direction $(0,1,0)$ through $(a,0,20+a+3b)$ and replaces the second family by the lines in direction $(1,1,1)$ through $(50+a,10+3a+4b,0)$. Each family is the image of the triangle $\{a,b\ge0,\ a+b\le2\}$ under an invertible affine map of the quotient plane, so it admits interpolation with total-degree bound $3$. The other two arrangements, \emph{lines8} and \emph{planes6} in $\F_{11}^4$, are defined in \texttt{flats.py}; in planes6 the direction spaces of the two families meet, as in the example after Theorem~\ref{thm:flats}. For skew12 and skew18 the script also computes, by exact linear algebra, the least $k$ such that every datum of degree at most $t$ on the lines is the restriction of a polynomial of degree at most $k$; \texttt{stress.py} recomputes it by a second method. At $t=0$ it equals the bound of Theorem~\ref{thm:flats}; the last column is the bound $t+d-1$ of the construction with one separator for each pair of flats (Theorem~\ref{thm:flats} with every flat its own family).
+
+\begin{table}[htbp]
+\centering
+\caption{Theorem~\ref{thm:flats} on four arrangements of pairwise disjoint flats: number of flats $d$, sum $W_{\mathrm{tot}}$ of the interpolation bounds, the degree bound $t+W_{\mathrm{tot}}-1$, the least degree that extends every datum of degree at most $t$ (computed exactly; skew12 and skew18 only), and the baseline $t+d-1$ at $t=0$ of the elementary construction with one separator for each pair of flats.}
+\label{tab:flats}
+\small
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+arrangement & field & $d$ & $W_{\mathrm{tot}}$ & bound, $t=0$ & bound, $t=2$ & least, $t=0$ & least, $t=2$ & $t+d-1$, $t=0$ \\
+\midrule
+skew12 & $\F_{101}$ & 12 & 6 & 5 & 7 & 5 & 5 & 11 \\
+skew18 & $\F_{101}$ & 18 & 9 & 8 & 10 & 8 & 8 & 17 \\
+lines8 & $\F_{11}$ & 8 & 4 & 3 & 5 & --- & --- & 7 \\
+planes6 & $\F_{11}$ & 6 & 4 & 3 & 5 & --- & --- & 5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Regularity of subspace arrangements.} Derksen and Sidman prove that the ideal of an arrangement $X$ of $d$ linear subspaces of $\mathbb{P}^n$ over an infinite field is $d$-regular \cite[Theorem~2.1]{DS02}, and remark after it that $d$ is optimal. By the equivalence they quote as \cite[Theorem~1.2]{DS02}, $d$-regularity gives $H^1(\mathbb{P}^n,\widetilde{I}(k))=0$ for $k\ge d-1$, hence every section of $\mathcal{O}_X(k)$, $k\ge d-1$, is the restriction of a form of degree $k$. This concerns sections on the projective closure, where the lines of one parallel family meet at a point at infinity, so it is a different statement from Theorem~\ref{thm:flats}, and we do not compare the two; the baseline in Table~\ref{tab:flats} is the elementary bound $t+d-1$ of the construction with one separator for each pair of flats. For arrangements whose projective closures are pairwise disjoint, Sidman \cite[Corollary~1.6]{Sid} bounds the regularity of the union by the sum of the regularities, over every field; applied to the families of Theorem~\ref{thm:flats} when their closures are disjoint, this is a natural route to an existence statement of the same kind, and we did not work out the degree it gives. Theorem~\ref{thm:flats} needs no disjointness at infinity and gives an explicit polynomial. For generic arrangements, Conca and Tsakiris \cite{CT} improve the bound of \cite{DS02}, and Hong, Huang and Tsakiris \cite{HHT} show that the regularity of $k$ general linear spaces of codimension $c$ grows like $k^{1/c}$ (we read only the abstracts of \cite{CT,HHT}); the flats of one parallel family are not in general position, since their closures share the points at infinity of the direction space. McKinley, Shekhtman and Tuesink \cite[Theorem~2.3]{MST} prove, by the Nullstellensatz, that data on pairwise disjoint complex varieties can always be interpolated, without a degree bound.
+
+\section{Verification}\label{sec:verify}
+
+The theorems are proved on paper above; the programs test the constructions and statements on finite cases and recompute the constants. All four scripts use Python~3 with the standard library only and exact arithmetic (prime fields, $\mathrm{GF}(4)$, $\mathrm{GF}(8)$, $\mathrm{GF}(16)$, $\mathrm{GF}(p^D)$ with $p^D\le5^6$, and $\mathbb{Q}$), and refuse to run under \texttt{python3 -O}.
+\begin{verbatim}
+cd verify
+python3 check.py
+python3 charp.py
+python3 flats.py
+python3 stress.py
+\end{verbatim}
+On an Apple M5 Max (macOS, Python 3, one thread) they take 2.4~s, 4.7~s, 1.0~s and 10.4~s. Their last lines, printed only after every assertion holds, are quoted in the archive README.
+
+\texttt{check.py} implements the recursion of Lemma~\ref{lem:lift} and the construction of Theorem~\ref{thm:glue}(1) literally, and asserts conclusions (1)--(3) of Lemma~\ref{lem:lift} at each of the 74{,}081 recursive calls in 9 structural cases ($m=3,\dots,6$, with hyperplanes, flats of every dimension, lines, points, a repeated index set and an empty base), on every vector of a basis of the space of compatible data computed by linear algebra (1{,}023 vectors; since a sum of extensions extends the sum of the data, this covers all compatible data of these cases); then 120 random cases, again on every basis vector (713 vectors), over $\mathrm{GF}(2)$, $\mathrm{GF}(3)$, $\mathrm{GF}(4)$, $\mathrm{GF}(5)$, $\mathrm{GF}(7)$, $\mathrm{GF}(8)$, $\mathrm{GF}(16)$, $\mathrm{GF}(17)$ at the threshold $h_i=\max\{1,\sigma_i\}$. It checks Theorem~\ref{thm:glue}(2) in 7 cases by computing $\dim(\cB_h\cap\F^Z)$ from parity checks; Theorem~\ref{thm:sharp} on 6 hand-picked and 8 generated configurations; and for Corollary~\ref{cor:constants} computes $K'_r$, $K''_r$ and $\kappa_r$, asserts the inequalities of part (1) for $P=2,\dots,1024$ and $m\le20$, checks the Pascal identity of step (I$'$) and the count of step (III) by enumerating all subsets for $m\le10$ (54{,}972 cases), and computes the fractions in Table~\ref{tab:constants}.
+
+\texttt{charp.py} runs the construction of Lemma~\ref{lem:isolate} in 41 cases ($p=2,3,5,7$; $f=1,2,3$; two and three directions; exponents divisible by $p$; coefficients outside every $K_{m_i}$), asserting (b) and (d) as identities and (a) and (c) at every point of $\prod_iK_{m_i}$ (181{,}475 points in total); and the construction of Lemma~\ref{lem:union} on 60 random families of subsets of grids over $\mathrm{GF}(5)$ and $\mathrm{GF}(7)$.
+
+\texttt{flats.py} builds the polynomials $E_{\alpha,p}$ of Theorem~\ref{thm:flats} on 8 arrangements (57 flats, over $\mathrm{GF}(2)$, $\mathrm{GF}(5)$, $\mathrm{GF}(7)$, $\mathrm{GF}(11)$, $\mathrm{GF}(101)$, including the four of Table~\ref{tab:flats}, points in dimension one, a family split in two, and flats over $\mathrm{GF}(2)$) and asserts, as identities of polynomials after substituting a parametrisation of every flat, that $E_{\alpha,p}$ restricts to $1$ on its own flat and to $0$ on every other, and that its degree is at most $W_{\mathrm{tot}}-1$; by linearity this proves part (3) for all data on these arrangements. It computes the least degrees in Table~\ref{tab:flats}, checks Proposition~\ref{prop:flats} on 18 configurations, and the two examples of the remark after it.
+
+\texttt{stress.py} uses its own arithmetic and linear algebra. It recomputes Theorem~\ref{thm:glue}(1) without the recursion (rank of the restriction map against the dimension of the compatible data, 186 configurations) and Theorem~\ref{thm:glue}(2) by spanning $\cB_h$ with all line codewords (92 configurations); checks 36 configurations of Theorem~\ref{thm:sharp} at $h_i=K-1$ and $h_i=K$, including $K=1$, $m=1$ and $|S_i|=1$; recomputes $\kappa_r$ by enumerating subsets, $K''_r$ and $K'_r$ by closed forms, and the rows of Table~\ref{tab:constants}; evaluates the formula of Theorem~\ref{thm:flats} pointwise on skew12 and skew18 (3 runs; restrictions at every point of every line, and the degree bound on random lines by finite differences); recomputes the least degrees of Table~\ref{tab:flats} from the coefficients of the restrictions; runs Lemma~\ref{lem:isolate} on 78 random polynomials with separate field arithmetic; and rejects 13 mutations, each by an assertion: four in the recursion of Lemma~\ref{lem:lift} (the factor $X_j-a_j$ dropped, the delta interpolant dropped, the correction terms $H_p$ skipped, a wrong base point), one in the parity test (weights without the rescaling $D_i$), the weaker threshold $\max_\alpha w_\alpha$ on a configuration of Theorem~\ref{thm:sharp}, two in $\kappa_m$ ($\kappa_2=2P+2$; the term $2(m-1)$ dropped), three in Theorem~\ref{thm:flats} (one factor $S_{\alpha,p;\beta}$ dropped; $L_q(\pi_\beta X)$ replaced by $1$; the bound $W_{\mathrm{tot}}-2$) and two in Lemma~\ref{lem:isolate} ($v_i=0$ for all $i$; $\sigma$ the identity).
+
+The programs do not check the proofs for all fields and all $m$, nor anything in \cite{UPE}.
+
+\section{Scope and limits}\label{sec:scope}
+\begin{itemize}
+\item Theorems~\ref{thm:glue}, \ref{thm:sharp} and~\ref{thm:flats}, Proposition~\ref{prop:flats}, Corollary~\ref{cor:constants}(1) and Lemmas~\ref{lem:lift}--\ref{lem:union} are proved on paper here and were read by AI referees, not by specialists; the paper is not peer reviewed.
+\item Corollary~\ref{cor:constants}(2) and the constant for $r=2$ in the remark after Table~\ref{tab:constants} are conditional: they depend on the unrefereed manuscript \cite{UPE} (November 2026, not on arXiv) outside its Lemma~4.1 and Theorem~4.9, and on the correctness of its \S\S4.4--4.6 over an algebraically closed field of characteristic $p$. We read the proofs that this uses at the commit cited and checked the uses of the inequalities (6) and of $(\mathrm{CG}_m)$ in \cite[Proposition~4.13 and the proof of Theorem~1.4]{UPE}; we did not referee the manuscript as a whole, nor the downstream use of product expansion in \cite{TZ}. According to \cite{TZ}, the proof in \cite{UPE} was generated using AI.
+\item We did not recompute the constants inside \cite{CHLT} itself, where Theorem~\ref{thm:glue}(2) could also replace \cite[Theorem~B.6]{CHLT}. The constants $\kappa_r$ are not claimed optimal.
+\item \cite{G71} is closed access and was not read; it is cited from its bibliographic record for the hyperplane case only. Of \cite{DS04} we read the abstract and its use in \cite{CHLT}; of \cite{CT,HHT} the abstracts only. We did not work out what degree the regularity results of \cite{DS02,Sid,CT,HHT} give for the data of Theorem~\ref{thm:flats}, and claim no improvement over them; the baseline in Table~\ref{tab:flats} is the elementary bound $t+d-1$. The least degrees in Table~\ref{tab:flats} are computed for the two arrangements named, over $\F_{101}$.
+\item No part of this paper is formalised in a proof assistant.
+\end{itemize}
+
+\section{Changes from version 1}\label{sec:changes}
+Version~1 \cite{V1} contained Theorems~\ref{thm:glue} and~\ref{thm:sharp}, Lemmas~\ref{lem:lift}--\ref{lem:dual} (unchanged here) and a Corollary~3 for $P=2^f$ only, with constants $K''_1=2$, $K''_2=\max\{10,2P+3\}$, $K''_m=2^mK''_{m-1}+2(m-1)$: $K''_2(2)=10$, $K''_3(2)=84$, $K''_6(2)=2{,}765{,}322$. Those constants kept the manuscript's step (I$'$), which covers $T$ by fewer than $2^m$ pieces, each with bound $K''_{m-1}d$. Version~2 replaces Corollary~3: step (I) now uses the redundancy $\kappa_{|I|}d$ for each $I$ (the induction hypothesis allows it), step (I$'$) uses degree vectors (Lemma~\ref{lem:union}) and Pascal's identity, and Lemma~\ref{lem:isolate} removes the restriction to characteristic two. The constants become $\kappa_2(2)=7$, $\kappa_3(2)=20$ and $\kappa_6(2)=3{,}707$. The constants of version~1 still satisfy what its Corollary~3 asserted; they are superseded, not withdrawn. Section~\ref{sec:flats} (Theorem~\ref{thm:flats}, Proposition~\ref{prop:flats}) is new, as are \texttt{charp.py} and \texttt{flats.py} and the corresponding parts of \texttt{check.py} and \texttt{stress.py}. The title and abstract were extended accordingly. Two sentences of version~1 are corrected: the dual form of Theorem~\ref{thm:glue} contains, rather than is, \cite[Theorem~B.6]{CHLT}; and the remark after Theorem~\ref{thm:sharp} said that Theorem~\ref{thm:glue} applies at $h_i=K$, which needs $n_j\ge\sigma_j$ for $j\ne i$; the extension at $h_i=K$ is now given directly.
+
+\section{AI disclosure}
+Text and code were produced with substantial help from AI systems; the author directed the work.
+
+\begingroup\raggedright
+\begin{thebibliography}{99}
+\bibitem{CHLT} Y.~Chen, M.~M.-Y.~Huang, Y.~Liu and E.-C.~Tang, Cubical sheaf complexes with constant expansion with applications to asymptotically good qLTCs, preprint (2026). arXiv:2609.28028v1.
+\bibitem{CT} A.~Conca and M.~C.~Tsakiris, On the Castelnuovo--Mumford regularity of subspace arrangements, \emph{J. Eur. Math. Soc.} (2026). doi:10.4171/JEMS/1806, arXiv:2402.02305v2.
+\bibitem{DS02} H.~Derksen and J.~Sidman, A sharp bound for the Castelnuovo--Mumford regularity of subspace arrangements, \emph{Adv. Math.} 172 (2002), 151--157. doi:10.1016/S0001-8708(02)00019-1, arXiv:math/0109035v1.
+\bibitem{DS04} H.~Derksen and J.~Sidman, Castelnuovo--Mumford regularity by approximation, \emph{Adv. Math.} 188 (2004), 104--123. doi:10.1016/j.aim.2003.10.001, arXiv:math/0211279v2.
+\bibitem{G71} W.~J.~Gordon, Blending-function methods of bivariate and multivariate interpolation and approximation, \emph{SIAM J. Numer. Anal.} 8 (1971), 158--177. doi:10.1137/0708019. Not read; cited from its bibliographic record.
+\bibitem{HHT} X.~Hong, Y.-S.~Huang and M.~C.~Tsakiris, Order-tight bounds for the Castelnuovo--Mumford regularity of subspace arrangements, preprint (2026). arXiv:2612.24661v1.
+\bibitem{MST} T.~McKinley, B.~Shekhtman and B.~Tuesink, On polynomial interpolation on arbitrary varieties, preprint (2022). arXiv:2208.12406v1.
+\bibitem{V1} A.~R.~Pullagurla, Gluing low-degree polynomials along unions of coordinate cylinders: a sharp degree bound in every dimension and over every field, version~1, Zenodo (2026). doi:10.5281/zenodo.25454467.
+\bibitem{Sid} J.~Sidman, On the Castelnuovo--Mumford regularity of products of ideal sheaves, \emph{Adv. Geom.} 2 (2002), 219--229. doi:10.1515/advg.2002.010, arXiv:math/0110184v2.
+\bibitem{TZ} S.~J.~S.~Tan and G.~Zhu, Addressable transversal CCZ gates on almost good quantum LDPC codes and nearly optimal magic state protocols, preprint (2026). arXiv:2611.23762v1.
+\bibitem{UPE} S.~J.~S.~Tan and G.~Zhu, Uniform product expansion of Reed--Solomon codes on coprime-degree subfield grids, manuscript, November 2026. File \texttt{Uniform\_product\_expansion.pdf} in the GitHub repository \url{https://github.com/guanyuzhu2014/Uniform-product-expansion---theory-and-Lean-certification}, commit 5e07f3a (16 November 2026), SHA-256 of the file \texttt{3c8574171222a6f30c50bd5f40b662c6}\allowbreak\texttt{16021cad213ef4a72f858e578c068fcb}. Cited in \cite{TZ} as a manuscript in preparation; not on arXiv on 21 December 2026.
+\end{thebibliography}
+\endgroup
+
+\end{document}

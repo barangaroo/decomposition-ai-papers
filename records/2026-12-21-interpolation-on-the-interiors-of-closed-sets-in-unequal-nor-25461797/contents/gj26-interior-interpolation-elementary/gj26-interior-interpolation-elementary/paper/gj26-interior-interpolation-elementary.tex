@@ -1,0 +1,444 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amssymb,amsthm,mathtools,booktabs,array,tikz,xurl,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem*{definition}{Definition}
+\newtheorem*{remark}{Remark}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\K}{\mathbb{K}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\RS}{\mathrm{RS}}
+\newcommand{\cl}{\mathrm{cl}}
+\newcommand{\Cnew}{C_{\mathrm{new}}}
+\newcommand{\Cpas}{C_{\mathrm{Pas}}}
+\newcommand{\Cgj}{C_{\mathrm{GJ}}}
+
+\title[Interior interpolation on norm-one grids in every characteristic]{Interpolation on the interiors of closed sets in unequal norm-one grids, in every characteristic, by an elementary induction}
+\author{Aditya Reddy Pullagurla}
+\address{decomposition.ai}
+\date{21 December 2026. Preprint, not peer reviewed. DOI: 10.5281/zenodo.25461797}
+
+\raggedbottom
+\begin{document}
+
+\begin{abstract}
+Let $q_i=p^{a_i}$ ($1\le a_1<\dots<a_r$) be powers of a prime $p$ with $q_r\le\tau q_1$, let $\Omega_i$ be the group of $(q_i+1)$-st roots of unity, and let $T\subseteq\Omega=\prod_i\Omega_i$ be the common zero set in $\Omega$ of polynomials of degree at most $\ell$ in each variable. Gay and Jeronimo (arXiv:2609.20780v2, Theorem~12.2) prove, for $p=2$ over an algebraically closed field, that every function on the interior of $T$ (the points of $T$ on no coordinate line inside $T$) is the restriction of a polynomial of total degree at most $C(t,\tau)\ell$, $r\le t$; their proof uses results adapted from textbooks of Hartshorne and Eisenbud, and Bézoutians, and their constant at their parameters $\tau=2^{t-1}$ is $7.601\cdot10^{22}$ for $t=4$ and $4.027\cdot10^{38541}$ for $t=8$. We prove the statement for every prime $p$ and every field containing the $\Omega_i$, with $C=\lceil t\tau\rceil\kappa_t(p^{D_p(\tau)})$, $D_p(\tau)=\mathrm{lcm}(1,\dots,\lfloor\log_p\tau\rfloor)$, for two explicit integer sequences $\kappa$; at $p=2$, $\tau=2^{t-1}$ this is $538{,}816$ (or $38{,}560$ with the second sequence) for $t=4$ and $4.763\cdot10^{139}$ (or $1.818\cdot10^{134}$) for $t=8$. The route is the induction of Tan and Zhu for inner generation (an unrefereed manuscript, November 2026), with two inputs replaced: a derivative-isolation lemma for norm-one grids in every characteristic, proved here, and the elementary cylinder-gluing theorem of our record doi:10.5281/zenodo.25454467 in place of the cylinder-gluing theorem of Chen, Huang, Liu and Tang, which is proved by sheaf cohomology. The five linear-algebra lemmas of the Tan--Zhu manuscript that the induction uses are stated there in characteristic two; we prove them in every characteristic in an appendix. The only outside input to Theorem 2 is therefore that published record of ours, which is not peer reviewed; Theorem 6 also uses a general lemma of Gay and Jeronimo on product expansion over field extensions. The same route gives the product-expansion constant $\rho=\frac1t(\epsilon/(\kappa_t\tau))^t$ for Reed--Solomon codes on these grids ($10^{-23.53}$ instead of $10^{-102.96}$ at $t=4$, $\tau=8$, $\epsilon=1/4$). For two directions the constant is $O(\tau^2)$, and no constant below $\sqrt\tau$ is possible. For fixed $t$ and large $\tau$ our constants grow faster than any power of $\tau$, while those of Gay and Jeronimo are polynomial in $\tau$; a constant polynomial in both $t$ and $\tau$ by an elementary proof remains open. Exact computations test the statements on small cases. This is a preprint, not peer reviewed.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and prior work}
+
+\textbf{The theorem of Gay and Jeronimo.} Gay and Jeronimo \cite{GJ26} construct asymptotically good quantum locally testable codes. One local input is the product expansion of Reed--Solomon codes on unequal norm-one grids \cite[Theorem~13.1]{GJ26}, and its proof rests on an interpolation theorem \cite[Theorem~12.2]{GJ26}. Their setting \cite[\S12]{GJ26}: $\Bbbk$ is algebraically closed of characteristic two, $t\ge4$ an integer, $\tau\ge1$ real, $1\le r\le t$, and $2\le q_1<\dots<q_r$ powers of two with $q_r\le\tau q_1$; $\Omega_i=\{z\in\Bbbk:z^{q_i+1}=1\}$, $n_i=q_i+1$, $\Omega=\prod_{i=1}^r\Omega_i$; for $0\le\ell<n_1$, $\cP_\ell$ is the space of polynomials of degree at most $\ell$ in each variable, $\cl_\ell(W)$ is the set of points of $\Omega$ where every $P\in\cP_\ell$ vanishing on $W$ vanishes, $T$ is $\ell$-closed if $\cl_\ell(T)=T$, and the interior $T^\circ$ is the set of $z\in T$ such that no coordinate line of $\Omega$ through $z$ lies in $T$. \cite[Theorem~12.2]{GJ26} states that there is an integer $C=C(t,\tau)\ge1$ such that for every such $r,\{q_i\},\ell$ and every $\ell$-closed $T\subseteq\Omega$ the evaluation map $\Bbbk[X]_{\le C\ell}\to\Bbbk^{T^\circ}$ is surjective. Its proof \cite[\S12.5]{GJ26} takes $m=t-2$, $c=t2^t$, $a=\lceil t\tau\rceil$, $p_0=0$, $p_d=dp_{d-1}+1$, $B=2ta+4c\sum_{d=1}^md!(2a)^dt^{d-1}$ and
+\[
+\Cgj(t,\tau)=t\,a\,B^{p_m},
+\]
+and uses results adapted from the textbooks of Hartshorne and Eisenbud (its Theorems 12.3--12.5) and Bézoutians \cite[\S12]{GJ26}. \cite[Theorem~12.2]{GJ26} is used once, through \cite[Lemma~13.2]{GJ26}, to prove \cite[Theorem~13.1]{GJ26} with $\theta=\epsilon/(2^t\Cgj)$ and $\rho=\frac1t(\theta/\tau)^t$ \cite[(13.1)]{GJ26}; the codes of the construction use $\tau=2^{t-1}$ \cite[\S14.6]{GJ26}.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[font=\footnotesize]
+\input{figures/fig1.tex}
+\end{tikzpicture}
+\caption{(a) The configuration of Theorem~\ref{thm:r2}(b) for $p=2$, $a=1$: the grid $\Omega_1\times\Omega_2$ with $|\Omega_1|=3$, $|\Omega_2|=9$ (all $27$ points; columns are the powers $g^k$ of a generator $g$ of $\Omega_2$, and $\Omega_1=\{1,g^3,g^6\}$). The $1$-closed set $T=\{x_1=x_2\}$ (circled) meets every coordinate line in at most one point, so $T^\circ=T$; on $T$ a polynomial is a polynomial in one variable at three points, so interpolation needs degree $2=\sqrt\tau$. Incidences exact. (b) $\log_{10}\log_{10}$ of the constants of \cite[Theorem~12.2]{GJ26} (dots, solid), Theorem~\ref{thm:interior}(a) (squares, dashed) and Theorem~\ref{thm:interior}(b) (triangles, dotted) at $p=2$, $\tau=2^{t-1}$, $t=4,\dots,8$; values computed exactly by \texttt{verify/check.py}, listed in Table~\ref{tab:constants}.}
+\label{fig:main}
+\end{figure}
+
+\textbf{Inner generation.} Chen, Huang, Liu and Tang \cite{CHLT} prove product expansion of Reed--Solomon codes on norm-one sets through inner generation of zero sets of low-degree polynomials \cite[Appendix~B]{CHLT}; two inputs are a derivative-isolation lemma \cite[Lemma~B.4]{CHLT}, for $p=2$ and exponents $a_i=2(A+i)$, and a cylinder-gluing theorem \cite[Theorem~B.6]{CHLT} proved by sheaf cohomology over an algebraically closed field of characteristic two. Tan and Zhu \cite{UPE} write the induction out in full \cite[\S4.5, Proposition~4.13]{UPE} for subfield grids, with their own isolation lemma \cite[Lemma~4.1]{UPE}, and assume the cylinder-gluing theorem \cite[Theorem~4.9]{UPE} in dimensions three and higher. Our record \cite{Pul26} proves the cylinder-gluing statement over every field by an induction with Lagrange interpolants \cite[Theorem~1]{Pul26}.
+
+\textbf{This paper.} Theorem~\ref{thm:crt} is a derivative-isolation lemma on norm-one grids for every prime $p$ and every choice of exponents, with factor $p^{D(\mathbf a)}$, $D(\mathbf a)=\mathrm{lcm}_{i<k}\gcd(a_i,a_k)$. Proposition~\ref{prop:inner} carries the induction of \cite[Proposition~4.13]{UPE} over to norm-one grids in characteristic $p$, with Theorem~\ref{thm:crt} for the isolation step, \cite[Theorem~1]{Pul26} for the gluing step, and a coordinate-wise union bound (Lemma~\ref{lem:union}) that makes the bookkeeping collapse by Pascal's identity. Theorem~\ref{thm:interior} deduces \cite[Theorem~12.2]{GJ26} in every characteristic with the constants $\Cnew$ and $\Cpas$, and Theorem~\ref{thm:pe} deduces product expansion directly, without \cite[Lemma~13.2]{GJ26}. Theorem~\ref{thm:r2} treats two directions, and Proposition~\ref{prop:shift} shows that no choice of shifts in the construction of Theorem~\ref{thm:crt} makes its factor polynomial in $\tau$. Figure~\ref{fig:main} shows the lower-bound configuration and the constants; Table~\ref{tab:known} compares the statements and Table~\ref{tab:constants} the constants.
+
+\textbf{Dependencies.} The induction of Section~\ref{sec:inner} uses five lemmas that \cite{UPE} states and proves in characteristic two over an algebraically closed field (its Lemmas 4.4, 4.6, 4.8, 4.15 and 4.16). Their proofs do not use the characteristic; Appendix~\ref{sec:app} proves them over every field (Lemmas~\ref{lem:parity}--\ref{lem:descent}), so nothing from \cite{UPE} is assumed. The one outside input is \cite[Theorem~1(2)]{Pul26}, a published record of ours, proved on paper there over every field and not peer reviewed; we also cite \cite[Lemma~6.2]{GJ26}, a general statement about product expansion over field extensions.
+
+\begin{table}[htbp]
+\centering
+\caption{Statements compared. Here $D(\mathbf a)=\mathrm{lcm}_{i<k}\gcd(a_i,a_k)$ and $D_p(\tau)=\mathrm{lcm}(1,\dots,\lfloor\log_p\tau\rfloor)$. Theorem and lemma numbers were read in the sources: \cite{GJ26} in its v2 PDF, \cite{CHLT} in its v1 source, and \cite{UPE} in the PDF of the commit cited.}
+\label{tab:known}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{4.1cm}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{4.0cm}@{}}
+\toprule
+Source & Statement & Field & Constant \\
+\midrule
+\cite[Lemma~B.4]{CHLT} & derivative isolation on norm-one grids, $a_i=2(A+i)$ & char.\ 2 & factor $2^{2\,\mathrm{lcm}(1,\dots,r-1)}$ \\
+\cite[Lemma~4.1]{UPE} & derivative isolation on subfield grids $S_i\subseteq\F_{P^{m_i}}$, $m_i$ coprime & char.\ 2 & factor $P$ \\
+Theorem~\ref{thm:crt} (here) & derivative isolation on norm-one grids, any $a_1<\dots<a_r$ & char.\ $p$, perfect & factor $p^{D(\mathbf a)}$ \\
+\cite[Theorem~12.2]{GJ26} & interior interpolation, $t\ge4$ & algebraically closed, char.\ 2 & $\Cgj=taB^{p_{t-2}}$ \\
+Theorem~\ref{thm:interior} (here) & interior interpolation, $t\ge1$ & any field $\supseteq\Omega_i$, char.\ $p$ & $\lceil t\tau\rceil\kappa_t(p^{D_p(\tau)})$, $\kappa\in\{\kappa^U,\kappa^P\}$ \\
+Theorem~\ref{thm:r2} (here) & $r\le2$: upper and lower bound & char.\ $p$ & $\lceil2\tau\rceil\max\{10,2\tau+3\}$; $\ge\sqrt\tau$ \\
+\cite[Theorem~13.1]{GJ26} & universal RS product expansion & finite, char.\ 2 & $\frac1t\bigl(\epsilon/(2^t\Cgj\tau)\bigr)^t$ \\
+Theorem~\ref{thm:pe} (here) & universal RS product expansion & finite, char.\ $p$ & $\frac1t\bigl(\epsilon/(\kappa_t(p^{D_p(\tau)})\tau)\bigr)^t$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{A related conjecture.} Bafna, Li and Nguyen \cite{BLN} construct quantum locally testable codes assuming a product-expansion conjecture \cite[Conjecture~5.6]{BLN} for Reed--Solomon codes $\RS_{d_i}(S_i;\mathbb E)$ (polynomials of degree at most $d_i$) on the norm-one sets $S_i=\{x:x^{s_i+1}=1\}$, $s_i=2^{m_i}$, of a field $\mathbb E=\F_{2^e}$, with $s_1+1,\dots,s_r+1$ pairwise coprime, $\max_i(s_i+1)\le\beta\min_i(s_i+1)$, and only an upper bound $d_i+1\le(1-\eta)(s_i+1)$ on the dimensions. Their construction uses it through \cite[Lemma~5.7]{BLN}, under the two-sided window $\eta\le(d_i+1)/(s_i+1)\le1-\eta$. With $u_i=d_i+1$, $\epsilon=\eta$ and $\tau=\max_is_i/\min_is_i$, \cite[Theorem~13.1]{GJ26} and Theorem~\ref{thm:pe} (with $p=2$) give product expansion in that two-sided case, with a constant depending on $r$, $\eta$ and $\tau$; Theorem~\ref{thm:pe} gives an explicit $\rho$. We do not address the case of small dimension $d_i+1<\eta(s_i+1)$ in \cite[Conjecture~5.6]{BLN}.
+
+\textbf{Prior-work search.} We found no earlier proof of \cite[Theorem~12.2]{GJ26} in odd characteristic or without the algebraic geometry of \cite[\S12]{GJ26}, and no earlier statement of Theorem~\ref{thm:crt} for arbitrary exponents or odd $p$. We searched arXiv, OpenAlex (including works citing \cite{GJ26} and \cite{CHLT}, and later works of their first authors), TheoremSearch, zbMATH Open, Zenodo and GitHub (pull requests and issues of google-deepmind/formal-conjectures and lefttosolve2/open-math-agents, repositories and code) on 21 December 2026, by the names of the statements and by the objects in words (interpolation on the interior of a polynomially closed subset of a grid; derivative isolation by Frobenius on norm-one grids; uniform product expansion of Reed--Solomon codes on unequal grids); the log is in the archive. \cite{GJ26} was at version v2 and the repository of \cite{UPE} had no commit after the one cited on that date. This is not a claim of priority. Theorem~\ref{thm:crt} follows the proofs of \cite[Lemma~B.4]{CHLT} and \cite[Lemma~4.1]{UPE}; Proposition~\ref{prop:inner} follows the proof of \cite[Proposition~4.13]{UPE}, which transports \cite[\S B.4]{CHLT}.
+
+\section{Setting and results}\label{sec:results}
+
+\textbf{Norm-one grids.} Throughout, $p$ is a prime, $r\ge1$, $\mathbf a=(a_1<\dots<a_r)$ are positive integers, $q_i=p^{a_i}$, $n_i=q_i+1$, and $\F$ is a field of characteristic $p$ with algebraic closure $\overline\F$. Put $\Omega_i=\{z\in\overline\F:z^{n_i}=1\}$; since $p\nmid n_i$, the polynomial $Z^{n_i}-1$ is separable and $|\Omega_i|=n_i$. We assume $\Omega_i\subseteq\F$ for all $i$. (For a finite field $\F$ this holds iff $2a_i$ divides $[\F:\F_p]$ for all $i$: $p^{2a_i}\equiv1\pmod{n_i}$ because $p^{a_i}\equiv-1$; for $1\le d\le a_i$, $0<p^d-1<n_i$; and for $a_i<d<2a_i$, $p^d-1\equiv-(p^{d-a_i}+1)\not\equiv0\pmod{n_i}$; so $p$ has order $2a_i$ modulo $n_i$.) Put $\Omega=\prod_i\Omega_i$, and for $J\subseteq[r]$, $\Omega_J=\prod_{i\in J}\Omega_i$. For $\tau\ge1$ real, $\mathbf a$ is \emph{$\tau$-bounded} if $q_r\le\tau q_1$. Define
+\[
+D(\mathbf a)=\begin{cases}0,&r=1,\\ \mathrm{lcm}_{1\le i<k\le r}\gcd(a_i,a_k),&r\ge2,\end{cases}\qquad K''(\mathbf a)=p^{D(\mathbf a)},
+\]
+\[
+D_p(\tau)=\begin{cases}0,&\tau<p,\\ \mathrm{lcm}(1,\dots,\lfloor\log_p\tau\rfloor),&\tau\ge p.\end{cases}
+\]
+If $\mathbf a$ is $\tau$-bounded then $1\le a_k-a_i\le\lfloor\log_p\tau\rfloor$ for $i<k$, and $\gcd(a_i,a_k)$ divides $a_k-a_i$, so $D(\mathbf a)$ divides $D_p(\tau)$ (if $\tau<p$ then $r=1$); hence $K''(\mathbf a)\le p^{D_p(\tau)}$, and $K''(\mathbf a|_J)\le K''(\mathbf a)$ for $J\subseteq[r]$. For $r=2$, $D(\mathbf a)=\gcd(a_1,a_2)\le a_2-a_1$, so $K''(\mathbf a)\le\tau$.
+
+Closure, $\ell$-closed sets and interiors are defined over $\F$ exactly as in \cite[Definition~12.1]{GJ26} (recalled above), with $\cP_\ell=\cP_\ell(\F)$; we allow every integer $\ell\ge0$. $\F[X]_{\le D}$ is the space of polynomials of total degree at most $D$ in $X=(X_1,\dots,X_r)$.
+
+\textbf{Two sequences.} For a real $K\ge1$ define $\kappa^U=\kappa^U(K)$ and $\kappa^P=\kappa^P(K)$ by $\kappa^U_1=\kappa^P_1=2$, $\kappa^U_2=\max\{10,2K+3\}$, $\kappa^P_2=2K+3$, and for $m\ge3$
+\[
+\kappa^U_m=2^m\kappa^U_{m-1}+2(m-1),\qquad \kappa^P_m=S_{\kappa^P}(m)+2(m-1),\qquad\text{where } S_\kappa(m)=\sum_{k=1}^{m-1}\binom{m-1}{k-1}\kappa_k .
+\]
+The sequence $\kappa^U$ is the sequence $K''_m(P)$ of \cite[Corollary~3]{Pul26} with $P=K$. Put
+\[
+\Cnew(t,\tau;p)=\lceil t\tau\rceil\,\kappa^U_t\bigl(p^{D_p(\tau)}\bigr),\qquad \Cpas(t,\tau;p)=\lceil t\tau\rceil\,\kappa^P_t\bigl(p^{D_p(\tau)}\bigr).
+\]
+
+\begin{theorem}[Derivative isolation on norm-one grids]\label{thm:crt}
+Assume moreover that every element of $\F$ has a $p$-th root in $\F$. Let $0\ne F\in\F[X_1,\dots,X_r]$ depend on $X_j$. For each $i$ let $u_i\ge0$ be maximal such that $p^{u_i}$ divides every exponent of $X_i$ occurring in $F$ ($u_i=0$ if $X_i$ does not occur), write $F=P\bigl((X_i^{p^{u_i}})_i\bigr)$ and put $b_j=(\partial_jP)\bigl((X_i^{p^{u_i}})_i\bigr)$. Then $b_j\ne0$, $b_j$ has smaller total degree than $F$ and $\deg_ib_j\le\deg_iF$ for all $i$, and there are $0\ne R_j\in\F[X]$, a monomial $m_j$, a sign $\epsilon_j\in\{1,-1\}$ and a field automorphism $\sigma$ of $\F$ such that:
+\begin{enumerate}
+\item $R_j(x)=m_j(x)\,\sigma(F(x))$ and $m_j(x)\ne0$ for every $x\in\Omega$; so $R_j$ and $F$ have the same zeros in $\Omega$;
+\item $\partial_iR_j=0$ in $\F[X]$ for every $i\ne j$;
+\item $\partial_jR_j(x)=\epsilon_j\,m_j(x)\,x_j^{\epsilon_j-1}\,\sigma(b_j(x))$ for every $x\in\Omega$ with $F(x)=0$; in particular $\partial_jR_j(x)\ne0$ iff $b_j(x)\ne0$;
+\item $\deg_jR_j\le\deg_jF$, and $\deg_iR_j\le K''(\mathbf a)\deg_iF$ for $i\ne j$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Interior interpolation in characteristic $p$]\label{thm:interior}
+Let $t\ge1$, $\tau\ge1$ real, $1\le r\le t$, $\mathbf a$ $\tau$-bounded, and $\Omega_i\subseteq\F$. Let $K\ge K''(\mathbf a)$ be an integer, $\kappa\in\{\kappa^U(K),\kappa^P(K)\}$, and $C=\lceil r\tau\rceil\kappa_r$. Then for every integer $\ell\ge0$ and every $\ell$-closed $T\subseteq\Omega$ the evaluation map $\F[X]_{\le C\ell}\to\F^{T^\circ}$, $P\mapsto P|_{T^\circ}$, is surjective. In particular it is surjective
+\begin{enumerate}
+\item[(a)] in degree $\Cnew(t,\tau;p)\,\ell$, and
+\item[(b)] in degree $\Cpas(t,\tau;p)\,\ell$.
+\end{enumerate}
+\end{theorem}
+
+Theorem~\ref{thm:interior}(a) and (b) give \cite[Theorem~12.2]{GJ26} for $p=2$, with $C(t,\tau)$ equal to $\Cnew(t,\tau;2)$ or to $\Cpas(t,\tau;2)$; both depend only on $t$ and $\tau$. Table~\ref{tab:constants} lists the constants at $p=2$, $\tau=2^{t-1}$.
+
+\begin{table}[htbp]
+\centering
+\caption{Constants at $p=2$ and $\tau=2^{t-1}$, the parameters of \cite[\S14.6]{GJ26}: $D=D_2(2^{t-1})=\mathrm{lcm}(1,\dots,t-1)$, $\Cgj$ from \cite[\S12.5]{GJ26}, $\Cnew$, $\Cpas$ from Theorem~\ref{thm:interior}. Exact integers from \texttt{verify/check.py}; mantissas correctly rounded to four digits; the last two columns are $\log_{10}$ of the ratios, rounded to one decimal.}
+\label{tab:constants}
+\small
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+$t$ & $\tau$ & $D$ & $\Cgj$ & $\Cnew$ & $\Cpas$ & $\log_{10}\frac{\Cgj}{\Cnew}$ & $\log_{10}\frac{\Cgj}{\Cpas}$ \\
+\midrule
+4 & 8 & 6 & $7.601\cdot10^{22}$ & $538{,}816$ & $38{,}560$ & 17.1 & 18.3 \\
+5 & 16 & 12 & $3.550\cdot10^{118}$ & $2.686\cdot10^{9}$ & $3.410\cdot10^{7}$ & 109.1 & 111.0 \\
+6 & 32 & 60 & $6.871\cdot10^{709}$ & $1.161\cdot10^{26}$ & $1.660\cdot10^{23}$ & 683.8 & 686.6 \\
+7 & 64 & 60 & $1.772\cdot10^{4901}$ & $3.466\cdot10^{28}$ & $3.353\cdot10^{24}$ & 4872.7 & 4876.7 \\
+8 & 128 & 420 & $4.027\cdot10^{38541}$ & $4.763\cdot10^{139}$ & $1.818\cdot10^{134}$ & 38401.9 & 38407.3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Growth in $\tau$]
+For fixed $t$ the comparison reverses for large $\tau$. Each term of $B$ is a polynomial in $a=\lceil t\tau\rceil\le2t\tau$ of degree at most $m=t-2$, so $\Cgj(t,\tau)\le c_t\,\tau^{1+(t-2)p_{t-2}}$ for $\tau\ge1$ and a constant $c_t$; the exponent $1+(t-2)p_{t-2}$ equals $7,31,165,1031,7423$ for $t=4,\dots,8$. On the other hand $\Cnew,\Cpas\ge2p^{D_p(\tau)}+3>p^{D_p(\tau)}$ for $t\ge2$, and with $L=\lfloor\log_p\tau\rfloor\ge2$, $D_p(\tau)\ge L(L-1)$ (as $L$ and $L-1$ are coprime and both divide $D_p(\tau)$), so $p^{D_p(\tau)}\ge p^{L(L-1)}>(\tau/p)^{L-1}$ grows faster than any power of $\tau$. Hence for every fixed $t\ge4$, $\Cnew(t,\tau;2)>\Cgj(t,\tau)$ for all sufficiently large $\tau$. Proposition~\ref{prop:shift} shows that the factor $p^{D(\mathbf a)}$ cannot be made polynomial in $\tau$ by choosing the shifts in the proof of Theorem~\ref{thm:crt} differently. We do not know an elementary proof of \cite[Theorem~12.2]{GJ26} with a constant polynomial in both $t$ and $\tau$.
+\end{remark}
+
+\textbf{Ingredients.} Lemmas~\ref{lem:union} and~\ref{lem:seq} and Proposition~\ref{prop:inner} are the steps of the proof of Theorem~\ref{thm:interior}.
+
+\begin{lemma}[Coordinate-wise unions]\label{lem:union}
+Let $\K$ be a field, $G=\prod_{j\in J}S_j$ a finite grid in $\K^J$. Say $W\subseteq G$ admits interpolation with degree vector $(w_j)_{j\in J}$ if for each $c\in W$ there is $L_c\in\K[X_J]$ with $\deg_jL_c<w_j$ for all $j$ and $L_c(b)=\mathbf 1_{b=c}$ for $b\in W$.
+\begin{enumerate}
+\item If $\emptyset\ne W$ admits interpolation with $(w_j)$ and $z\in G\setminus W$, some polynomial with $\deg_j\le w_j$ for all $j$ vanishes on $W$ and not at $z$.
+\item If $W_1,\dots,W_s\subseteq G$ admit interpolation with degree vectors $(w_{\nu,j})_j$ (empty sets allowed, with any vector), then $\bigcup_\nu W_\nu$ admits interpolation with degree vector $\bigl(\sum_{\nu:W_\nu\ne\emptyset}w_{\nu,j}\bigr)_j$.
+\end{enumerate}
+\end{lemma}
+
+\begin{lemma}[The two sequences]\label{lem:seq}
+Let $K\ge1$ be real and $\kappa\in\{\kappa^U(K),\kappa^P(K)\}$. Then $\kappa_1=2$, $\kappa_m>\kappa_{m-1}$ for $m\ge2$, $\kappa_m$ is nondecreasing in $K$, and for every $m\ge2$
+\[
+\text{(A)}\ \ \kappa_m\ge S_\kappa(m)+2(m-1),\qquad\text{(B)}\ \ \kappa_m\ge m(K+m-1)+(m-1).
+\]
+\end{lemma}
+
+For a finite set $S\subseteq\K$ and $0\le k\le|S|$ let $\RS(S,k)=\{(f(c))_{c\in S}:\deg f<k\}$. For $J\subseteq[r]$ and integers $1\le h_i\le n_i$ ($i\in J$) let $C_i=\RS(\Omega_i,n_i-h_i)$ and $\cB_h=\sum_{i\in J}C_i\otimes\bigotimes_{k\in J\setminus\{i\}}\K^{\Omega_k}\subseteq\K^{\Omega_J}$, the span of the \emph{line codewords}: arrays supported on a coordinate line of direction $i$ whose restriction lies in $C_i$. For a polynomial $E$ in $X_J$, $Z_E$ is its zero set in $\Omega_J$ and $U_E$ the union of the coordinate lines of $\Omega_J$ contained in $Z_E$. A set $Z\subseteq\Omega_J$ is \emph{inner-generated} for $\cB_h$ if every $M\in\cB_h$ supported in $Z$ is a sum of line codewords on lines contained in $Z$.
+
+\begin{proposition}[Inner generation on norm-one grids]\label{prop:inner}
+Let $\K$ be an algebraically closed field of characteristic $p$ (so $\Omega_i\subseteq\K$), $K\ge K''(\mathbf a)$ an integer, and $\kappa=(\kappa_m)_{m\ge1}$ a nondecreasing sequence of positive integers satisfying (A) and (B) of Lemma~\ref{lem:seq} for every $m\ge2$. Let $\emptyset\ne J\subseteq[r]$, $m=|J|$, $d\ge1$, and let $h_i$ ($i\in J$) be integers with $h_i\le n_i$ and $H=\min_ih_i\ge\kappa_md$. Then for every $0\ne E\in\K[X_J]$ with $\deg_iE\le d$ for all $i$, $Z_E$ is inner-generated for $\cB_h$.
+\end{proposition}
+
+
+\textbf{Product expansion.} We use the definitions of \cite[\S4.2, Definition~4.6]{GJ26}: for linear codes $C_i\subseteq\F^{\Omega_i}$ ($i\in I$), $A_i(C_i)=C_i\otimes\bigotimes_{j\ne i}\F^{\Omega_j}$, $A=\sum_iA_i(C_i)$, $\ell_i(x_i)$ is the number of $i$-lines on which $x_i$ is not zero, and $\{C_i\}$ is $\rho$-product-expanding if every $x\in A$ has $x=\sum_ix_i$ with $x_i\in A_i(C_i)$ and $\rho\sum_in_i\ell_i(x_i)\le|x|$; it is universally $\rho$-product-expanding if this holds for $\{C_i\otimes_\F\mathbb E\}$ over every field extension $\mathbb E/\F$; collective product expansion is defined there for $R$-valued arrays. A monomial change of coordinates permutes the coordinates and multiplies each by a nonzero scalar.
+
+\begin{theorem}[Product expansion]\label{thm:pe}
+Let $t,\tau,r,\mathbf a$ be as in Theorem~\ref{thm:interior}, $\F$ a finite field of characteristic $p$ containing every $\Omega_i$, $0<\epsilon\le1/2$, $\kappa\in\{\kappa^U,\kappa^P\}$ taken at $K=p^{D_p(\tau)}$, and integers $u_i$ with $\epsilon\le u_i/n_i\le1-\epsilon$. Then $\{\RS_\F(\Omega_i,u_i)\}_{i\in[r]}$ is universally $\rho$-product-expanding with
+\[
+\rho=\rho(t,\tau,\epsilon;p)=\frac1t\Bigl(\frac{\epsilon}{\kappa_t\,\tau}\Bigr)^t .
+\]
+The same $\rho$ works for every nonempty subfamily, for every independent choice of a code or its dual in each direction, and after arbitrary monomial changes of coordinates in the factors; all these families have collective $\rho$-product expansion over every extension of $\F$.
+\end{theorem}
+
+At $t=4$, $\tau=8$, $\epsilon=1/4$, $p=2$: \cite[(13.1)]{GJ26} gives $\log_{10}\rho=-102.96$; Theorem~\ref{thm:pe} gives $-23.53$ with $\kappa^U$ and $-18.95$ with $\kappa^P$, larger by the factors $10^{79.4}$ and $10^{84.0}$ (exact fractions in \texttt{verify/check.py}).
+
+\begin{theorem}[Two directions]\label{thm:r2}
+\begin{enumerate}
+\item[(a)] If $r\le2$, $\mathbf a$ is $\tau$-bounded and $\Omega_i\subseteq\F$, then for every $\ell\ge0$ and every $\ell$-closed $T\subseteq\Omega$ the evaluation map $\F[X]_{\le C_2\ell}\to\F^{T^\circ}$ is surjective, where $C_2(\tau;p)=\lceil2\tau\rceil\max\{10,2\tau+3\}=O(\tau^2)$.
+\item[(b)] For every prime $p$ and integer $a\ge1$ let $\mathbf a=(a,3a)$, so $\tau=q_2/q_1=p^{2a}$, and let $\Omega_1,\Omega_2\subseteq\F$. Then $\Omega_1\subseteq\Omega_2$, $T=\{(z,z):z\in\Omega_1\}$ is $1$-closed with $T^\circ=T$, and $\F[X]_{\le D}\to\F^{T^\circ}$ is surjective iff $D\ge p^a=\sqrt\tau$. Consequently every integer $C(t,\tau)$ as in \cite[Theorem~12.2]{GJ26} satisfies $C(t,4^a)\ge2^a$ for all $t\ge4$ and $a\ge1$.
+\end{enumerate}
+\end{theorem}
+
+The gap between $\sqrt\tau$ and $C_2(\tau;p)=O(\tau^2)$ is open. In (b), Theorem~\ref{thm:crt}'s factor is $K''(a,3a)=p^{\gcd(a,3a)}=p^a=\sqrt\tau$.
+
+\begin{proposition}[Shifts in Theorem~\ref{thm:crt}]\label{prop:shift}
+In the proof of Theorem~\ref{thm:crt} the exponents $v_i$ may be any integers with $v_j=0$, $v_i\ge1$ ($i\ne j$) for which the system $e\equiv u_i-v_i\pmod{a_i}$ ($i\in[r]$) has an integer solution; the construction then gives $\deg_iR_j\le p^{v_i-u_i}\deg_iF$. For every integer $k\ge2$ there are $\mathbf a=(a_0,a_1,a_2)$ with $a_2-a_0=s=4k$ (so $\tau=p^s$ suffices) and a polynomial $F$ with $(u_0,u_1,u_2)=(u_0,0,0)$, $j=0$, for which every admissible choice has
+\[
+\max(v_1-u_1,\,v_2-u_2)=\max(v_1,v_2)\ \ge\ 2k^2+k=\tfrac18s^2+\tfrac14s,
+\]
+with equality for some admissible choice. So the factor of this construction can be $p^{s^2/8}=\tau^{s/8}$, not bounded by a power of $\tau$.
+\end{proposition}
+
+\section{Proofs}\label{sec:proofs}
+
+Table~\ref{tab:map} shows how the statements depend on each other.
+
+\begin{table}[htbp]
+\centering
+\caption{Proof map. Lemmas~\ref{lem:parity}--\ref{lem:descent} are in Appendix~\ref{sec:app}; \cite{Pul26} and \cite{GJ26} are cited by theorem number.}
+\label{tab:map}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Statement & uses & proved in \\
+\midrule
+Theorem~\ref{thm:crt} (isolation) & CRT, Frobenius, $x^{q_i}=x^{-1}$ on $\Omega_i$ & \S\ref{sec:pf-crt} \\
+Lemma~\ref{lem:union} (unions) & Lagrange-type products & \S\ref{sec:pf-union} \\
+Lemma~\ref{lem:seq} (sequences) & induction on $m$ & \S\ref{sec:pf-seq} \\
+Proposition~\ref{prop:inner} (inner gen.) & Theorem~\ref{thm:crt}, Lemmas~\ref{lem:union}, \ref{lem:seq}, \ref{lem:parity}--\ref{lem:jac}, \cite[Thm.~1(2)]{Pul26} & \S\ref{sec:inner} \\
+Theorem~\ref{thm:interior} & Proposition~\ref{prop:inner}, Lemmas~\ref{lem:interp}, \ref{lem:closure} & \S\ref{sec:pf-interior} \\
+Lemma~\ref{lem:dual} (dual codes) & character sums on $\Omega_i$ & \S\ref{sec:pf-pe} \\
+Theorem~\ref{thm:pe} & Proposition~\ref{prop:inner}, Lemmas~\ref{lem:dual}, \ref{lem:closure}, \ref{lem:descent}, \cite[L.~6.2]{GJ26} & \S\ref{sec:pf-pe} \\
+Theorem~\ref{thm:r2} & (a) Theorem~\ref{thm:interior}; (b) dimension count & \S\ref{sec:pf-r2} \\
+Proposition~\ref{prop:shift} & generalized CRT & \S\ref{sec:pf-shift} \\
+Lemmas~\ref{lem:parity}--\ref{lem:descent} & linear algebra & Appendix~\ref{sec:app} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Proof of Theorem~\ref{thm:crt}}\label{sec:pf-crt}
+By maximality of $u_j$ some monomial $X^\gamma$ of $P$ has $p\nmid\gamma_j$, so $\partial_jP\ne0$. The substitution $X_i\mapsto X_i^{p^{u_i}}$ is injective on monomials, so $b_j\ne0$; a monomial $X^{\gamma-e_j}$ of $\partial_jP$ becomes a monomial of total degree $\sum_ip^{u_i}\gamma_i-p^{u_j}$, smaller than that of the image of $X^\gamma$ in $F$, and of no larger degree in any $X_i$.
+
+\emph{Choice of shifts.} Put $v_j=0$. If $r=1$, put $e=u_1$. If $r\ge2$, then $D=D(\mathbf a)\ge1$; for $i\ne j$ let $v_i\in\{1,\dots,D\}$ with $v_i\equiv u_i-u_j\pmod D$. Then $u_i-v_i\equiv u_j\pmod D$ for every $i$ (including $i=j$), so for all $i,k$, $u_i-v_i\equiv u_k-v_k$ modulo $\gcd(a_i,a_k)$, which divides $D$. By the generalized Chinese remainder theorem (a system $e\equiv c_i\pmod{a_i}$ is solvable iff $c_i\equiv c_k\pmod{\gcd(a_i,a_k)}$ for all $i,k$) there is an integer $e\ge0$ with $e\equiv u_i-v_i\pmod{a_i}$ for all $i$. Put $k_i=(u_i-v_i-e)/a_i\in\mathbb Z$ and $\epsilon_i=(-1)^{k_i}$. Since $\F$ is perfect, $c\mapsto c^{p^e}$ is an automorphism of $\F$; let $\sigma$ be its inverse. Define
+\[
+m_j(X)=\prod_{i:\,\epsilon_i=-1}X_i^{p^{v_i}\deg_iP},\qquad R_j=m_j\cdot P^\sigma\bigl((X_i^{\epsilon_ip^{v_i}})_i\bigr),
+\]
+where $P^\sigma$ applies $\sigma$ to the coefficients of $P$, and the product is taken in $\F[X_1^{\pm1},\dots,X_r^{\pm1}]$. A monomial $X^\gamma$ of $P$ ($0\le\gamma_i\le\deg_iP$) goes to the monomial with $X_i$-exponent $p^{v_i}(\deg_iP-\gamma_i)$ if $\epsilon_i=-1$ and $p^{v_i}\gamma_i$ if $\epsilon_i=1$, both in $[0,p^{v_i}\deg_iP]$, and distinct monomials go to distinct monomials. So $R_j$ is a nonzero polynomial with $\deg_iR_j\le p^{v_i}\deg_iP=p^{v_i-u_i}\deg_iF$. For $i=j$ this is $\le\deg_jF$; for $i\ne j$, $v_i\le D$ gives $\le p^D\deg_iF$. This is (4). For $r=1$: $k_1=0$, $\epsilon_1=1$, $m_1=1$, and (4) reads $\deg_1R_1\le\deg_1F$.
+
+\emph{(1).} Let $x\in\Omega$. In $(\mathbb Z/n_i\mathbb Z)^\times$, $p^{a_i}\equiv-1$, so $p^{\mu a_i}\equiv(-1)^\mu$ for every $\mu\in\mathbb Z$, and $p^{v_i+e}=p^{u_i-k_ia_i}\equiv(-1)^{k_i}p^{u_i}=\epsilon_ip^{u_i}$. As $x_i^{n_i}=1$, exponents of $x_i$ may be read modulo $n_i$, so $(x_i^{\epsilon_ip^{v_i}})^{p^e}=x_i^{\epsilon_ip^{v_i+e}}=x_i^{\epsilon_i^2p^{u_i}}=x_i^{p^{u_i}}$, that is $\sigma^{-1}(x_i^{\epsilon_ip^{v_i}})=x_i^{p^{u_i}}$. Since $P^\sigma(y)=\sigma\bigl(P(\sigma^{-1}(y))\bigr)$ for $y\in\F^r$ ($\sigma$ is a field automorphism),
+\[
+R_j(x)=m_j(x)\,\sigma\bigl(P((x_i^{p^{u_i}})_i)\bigr)=m_j(x)\,\sigma(F(x)),
+\]
+and $m_j(x)\ne0$ as $0\notin\Omega_i$.
+
+\emph{(2).} For $i\ne j$ every $X_i$-exponent of $R_j$ is a multiple of $p^{v_i}$ with $v_i\ge1$, so $\partial_iR_j=0$ in characteristic $p$.
+
+\emph{(3).} Differentiating in the Laurent ring, where $\partial_j$ extends the derivation of $\F[X]$, and using $v_j=0$,
+\[
+\partial_jR_j=(\partial_jm_j)\,P^\sigma\bigl((X_i^{\epsilon_ip^{v_i}})_i\bigr)+m_j\cdot\epsilon_jX_j^{\epsilon_j-1}\,(\partial_jP)^\sigma\bigl((X_i^{\epsilon_ip^{v_i}})_i\bigr);
+\]
+here $\partial_j(P^\sigma)=(\partial_jP)^\sigma$ because differentiation multiplies coefficients by integers and $\sigma$ fixes $\F_p$. At $x\in\Omega$ with $F(x)=0$ the first term is $(\partial_jm_j)(x)\sigma(F(x))=0$ by the computation in (1), and the same computation applied to $\partial_jP$ turns the second into $\epsilon_jm_j(x)x_j^{\epsilon_j-1}\sigma(b_j(x))$. As $\epsilon_j=\pm1\ne0$ in $\F$, $m_j(x)\ne0$, $x_j\ne0$ and $\sigma$ is injective, $\partial_jR_j(x)\ne0$ iff $b_j(x)\ne0$. \qed
+
+\emph{Shifts.} The proof uses only $v_j=0$, $v_i\ge1$ for $i\ne j$ (for (2)), and the solvability of $e\equiv u_i-v_i\pmod{a_i}$ (for (1) and (3)); (4) holds with $p^{v_i-u_i}$ in place of $K''(\mathbf a)$. This is the first claim of Proposition~\ref{prop:shift}.
+
+\subsection{Proof of Lemma~\ref{lem:union}}\label{sec:pf-union}
+(1) The polynomials $1-\sum_{c\in W}L_c$ (degree $<w_j$ in $X_j$) and $(X_i-c_i)L_c$ ($c\in W$, $i\in J$; degree $\le w_i$ in $X_i$ and $<w_j$ in $X_j$, $j\ne i$) vanish on $W$. If all vanished at $z$, then $\sum_cL_c(z)=1$ would give some $L_c(z)\ne0$, and $(z_i-c_i)L_c(z)=0$ for all $i$ would give $z=c\in W$.
+
+(2) Discard the empty $W_\nu$; if none is left there is nothing to prove. For $c\in W=\bigcup_\nu W_\nu$ let $\Lambda_c=\prod_{\nu:\,c\in W_\nu}L^{(\nu)}_c\cdot\prod_{\nu:\,c\notin W_\nu}D^{(\nu)}_c/D^{(\nu)}_c(c)$, where $D^{(\nu)}_c$ separates $W_\nu$ from $c$ by (1). Then $\Lambda_c(c)=1$, and for $b\in W\setminus\{c\}$, choosing $\nu$ with $b\in W_\nu$, the factor $L^{(\nu)}_c$ (if $c\in W_\nu$) or $D^{(\nu)}_c$ (if not) vanishes at $b$. For each $j$, $\deg_j\Lambda_c\le\sum_{\nu:\,c\in W_\nu}(w_{\nu,j}-1)+\sum_{\nu:\,c\notin W_\nu}w_{\nu,j}<\sum_\nu w_{\nu,j}$, since $c$ lies in at least one $W_\nu$. \qed
+
+This is \cite[Lemma~4.7]{UPE} (and \cite[Lemma~B.3]{CHLT}) with a separate bound in each coordinate; the proof is the same.
+
+\subsection{Proof of Lemma~\ref{lem:seq}}\label{sec:pf-seq}
+Monotonicity in $K$ holds because every $\kappa_m$ is built from $K$ by sums, products with positive integers and maxima. Write $\kappa=\kappa^P$ first. (A) at $m=2$: $S(2)+2=\kappa_1+2=4<5\le2K+3=\kappa_2$; for $m\ge3$ it holds with equality. Monotonicity: $\kappa_2\ge5>2$, and for $m\ge3$ keeping only the term $k=m-1$ of $S(m)$ gives $\kappa_m\ge(m-1)\kappa_{m-1}+2(m-1)>\kappa_{m-1}$. (B): $\kappa_2=2(K+1)+1$; $\kappa_3=\kappa_1+2\kappa_2+4=4K+12>3K+8=3(K+2)+2$; for $m\ge4$ assume (B) at $m-1$; then $\kappa_{m-1}\ge(m-1)(K+m-2)+(m-2)\ge3(K+m-2)+2\ge2(K+m-1)$ (the last step is $K+m\ge2$), so
+\[
+\begin{aligned}
+\kappa_m&\ge(m-1)\kappa_{m-1}+2(m-1)\ge2(m-1)(K+m-1)\\
+&=m(K+m-1)+(m-2)(K+m-1)>m(K+m-1)+(m-1),
+\end{aligned}
+\]
+since $m-2\ge2$ and $K+m-1\ge m$ give $(m-2)(K+m-1)\ge2m>m-1$.
+
+Now $\kappa=\kappa^U$. Monotonicity: $\kappa_2\ge10>2$ and $\kappa_m>2^m\kappa_{m-1}>\kappa_{m-1}$. (A): at $m=2$, $\kappa_2\ge10>4=S(2)+2$; for $m\ge3$, monotonicity gives $S(m)\le\sum_{k=1}^{m-1}\binom{m-1}{k-1}\kappa_{m-1}=(2^{m-1}-1)\kappa_{m-1}$, so $S(m)+2(m-1)<2^m\kappa_{m-1}+2(m-1)=\kappa_m$. (B): $\kappa_2\ge2(K+1)+1$; for $m\ge3$, $\kappa_m\ge2^m\kappa_{m-1}\ge2^m(2K+3)=2^{m+1}K+3\cdot2^m\ge mK+m^2-1=m(K+m-1)+(m-1)$, as $2^{m+1}\ge m$ and $3\cdot2^m\ge m^2-1$. \qed
+
+\subsection{Proof of Proposition~\ref{prop:inner}}\label{sec:inner}
+We follow the proof of \cite[Proposition~4.13]{UPE} step by step; the changes are in steps (I), (I$'$), (II) and (III) and are marked. All grids are sub-grids $\Omega_I$, $I\subseteq J$, with the same sets $\Omega_i$. We use the parity test (Lemma~\ref{lem:parity}), in particular \emph{if $M\in\cB_h$ and $\deg_ig\le e_i<h_i$ for all $i$ then $gM\in\cB_{h-e}$}; Lemma~\ref{lem:interp} (interpolation with a bound and inner generation); and the Jacobian lemma (Lemma~\ref{lem:jac}). Interpolation with bound $w$ means degree vector $(w,\dots,w)$ in Lemma~\ref{lem:union}.
+
+Induction on $m=|J|$, simultaneously for all $J$ of size $m$, all $h$ and all $E$, with $K$ and $\kappa$ fixed. Throughout, $n_i\ge h_i\ge H\ge\kappa_md\ge\kappa_kd$ for $k\le m$, and $\kappa_m\ge2$ ($\kappa_1=2$ or (A)), so $n_i>d$.
+
+\emph{Base case $m=1$.} $Z_E$ is the set of roots of $E$ in $\Omega_i$, so $|Z_E|\le d\le h_i$, while a nonzero word of $C_i=\RS(\Omega_i,n_i-h_i)$ has weight $\ge h_i+1$. So $M=0$.
+
+\emph{Inductive step.} Let $m\ge2$ and fix $J,h,E,M$. For $I\subseteq J$, a flat with fixed set $I$ is $\{c\}\times\Omega_{J\setminus I}$, $c\in\Omega_I$; it is maximal in $Z_F$ if it lies in $Z_F$ and no flat with fixed set $I\setminus\{i\}$, $i\in I$, containing it does; $W_I(F)\subseteq\Omega_I$ is the set of bases of maximal flats with fixed set $I$.
+
+\emph{(I) Bases.} Let $0\ne F$ have coordinate degrees $\le d$ and $\emptyset\ne I\subseteq J$. Write $F=\sum_\beta f_\beta(X_I)X_{J\setminus I}^\beta$. Since $n_j>d$, the flat $\{c\}\times\Omega_{J\setminus I}$ lies in $Z_F$ iff $f_\beta(c)=0$ for all $\beta$. As $\K$ is infinite, some $F_I=\sum_\beta\lambda_\beta f_\beta$ has zero set in $\Omega_I$ equal to the common zero set of the $f_\beta$ (avoid finitely many hyperplanes in $\lambda$-space); $F_I\ne0$ because $F$ does not vanish on $\Omega_J$. A point $c\in Z_{F_I}$ is a non-maximal base iff for some $i\in I$ the direction-$i$ line of $\Omega_I$ through $c$ lies in $Z_{F_I}$; hence $W_I(F)=Z_{F_I}\setminus U_{F_I}$, and $Z_F=\bigcup_{\emptyset\ne I\subseteq J}W_I(F)\times\Omega_{J\setminus I}$ (free coordinates one at a time while staying in $Z_F$; $I=\emptyset$ cannot occur as $Z_F\ne\Omega_J$). \emph{Change:} if $|I|<m$, apply the induction hypothesis to $F_I$ on $\Omega_I$ with all redundancies $w=\kappa_{|I|}d$ (legitimate: $1\le w\le n_i$, and $K\ge K''(\mathbf a)\ge K''(\mathbf a|_I)$); so $Z_{F_I}$ is inner-generated for $\cB_w$, and by Lemma~\ref{lem:interp}(iii)
+\begin{equation}\label{eq:bases}
+W_I(F)\text{ admits interpolation with bound }\kappa_{|I|}d\qquad(\emptyset\ne I\subsetneq J).
+\end{equation}
+
+\emph{(I$'$) Few variables force interpolation (changed).} Let $0\ne F$ have coordinate degrees $\le d$ and depend on fewer than $m$ variables, and let $\emptyset\ne T\subseteq Z_E\setminus U_E$ with $F|_T=0$. We show: \emph{$T$ admits interpolation with bound $S_\kappa(m)d$.} $F$ is not constant; let $\emptyset\ne I_0\subsetneq J$ be the set of variables of $F$. A maximal flat of $Z_F$ cannot have a fixed coordinate outside $I_0$ (freeing it stays in $Z_F$), so $W_I(F)=\emptyset$ unless $I\subseteq I_0$, and $T\subseteq Z_F=\bigcup_{\emptyset\ne I\subseteq I_0}W_I(F)\times\Omega_{J\setminus I}$. Fix $I$ with $|I|=k$ and $c\in W_I(F)$, let $L_c(X_I)$ be delta interpolants of $W_I(F)$ from \eqref{eq:bases}, with $\deg_jL_c<\kappa_kd$, and let $T_c=\{y\in\Omega_{J\setminus I}:(c,y)\in T\}$. If $E(c,X_{J\setminus I})=0$, the positive-dimensional flat $\{c\}\times\Omega_{J\setminus I}$ lies in $Z_E$, hence in $U_E$, so $T_c=\emptyset$. Otherwise $E_c=E(c,X_{J\setminus I})\ne0$ has coordinate degrees $\le d$ in $m-k<m$ variables and $T_c\subseteq Z_{E_c}\setminus U_{E_c}$ (a line of $\Omega_{J\setminus I}$ in $Z_{E_c}$ through $y$ gives a line of $\Omega_J$ in $Z_E$ through $(c,y)\in T$). The induction hypothesis at redundancy $\kappa_{m-k}d\le n_j$ and Lemma~\ref{lem:interp}(iii),(i) give delta interpolants $L'_{c,b}(X_{J\setminus I})$ ($b\in T_c$) with $\deg_jL'_{c,b}<\kappa_{m-k}d$. The products $L_c(X_I)L'_{c,b}(X_{J\setminus I})$ are delta interpolants on $P_I=T\cap(W_I(F)\times\Omega_{J\setminus I})$, with degree vector $w_{I,j}=\kappa_{|I|}d$ for $j\in I$ and $w_{I,j}=\kappa_{m-|I|}d$ for $j\in J\setminus I$. The sets $P_I$ cover $T$, so by Lemma~\ref{lem:union}(2) $T$ admits interpolation with degree vector $\bigl(\sum_{\emptyset\ne I\subseteq I_0}w_{I,j}\bigr)_j$. Choose $I_1\supseteq I_0$ with $|I_1|=m-1$; since $w_{I,j}>0$ the sums only grow when $I_0$ is replaced by $I_1$. If $j\notin I_1$, the subsets $I\subseteq I_1$ of size $\lambda$ contribute $\binom{m-1}{\lambda}\kappa_{m-\lambda}d$, and with $k=m-\lambda$, $\sum_{\lambda=1}^{m-1}\binom{m-1}{\lambda}\kappa_{m-\lambda}d=\sum_{k=1}^{m-1}\binom{m-1}{k-1}\kappa_kd=S_\kappa(m)d$. If $j\in I_1$, the subsets containing $j$ of size $k$ contribute $\binom{m-2}{k-1}\kappa_kd$ ($1\le k\le m-1$) and the nonempty subsets of $I_1\setminus\{j\}$ of size $\lambda$ contribute $\binom{m-2}{\lambda}\kappa_{m-\lambda}d$ ($1\le\lambda\le m-2$), that is $\binom{m-2}{k-2}\kappa_kd$ with $k=m-\lambda\in\{2,\dots,m-1\}$; by Pascal's identity the coefficient of $\kappa_kd$ is $\binom{m-2}{k-1}+\binom{m-2}{k-2}=\binom{m-1}{k-1}$ for $k\ge2$, and $\binom{m-2}{0}=\binom{m-1}{0}$ for $k=1$. So every coordinate sum is at most $S_\kappa(m)d$, and $T$ admits interpolation with bound $S_\kappa(m)d$.
+
+\emph{(II) The support lies in $U_E$.} For $i\in J$ write $E=\sum_\beta e_{i,\beta}(X_{J\setminus\{i\}})X_i^\beta$ and choose, as in (I), a combination $p_i$ of the $e_{i,\beta}$ whose zero set in $\Omega_{J\setminus\{i\}}$ is exactly the set of bases of direction-$i$ lines in $Z_E$ ($p_i\ne0$, as $Z_E\ne\Omega_J$). Then $P_0=\prod_ip_i$ has coordinate degrees $\le(m-1)d$ and zero set $U_E$. Put $N=P_0M$. By (A), $H-2(m-1)d\ge S_\kappa(m)d>0$, so $(m-1)d<h_i$ and the parity test gives $N\in\cB_{H-(m-1)d}$; and $\operatorname{supp}N\subseteq Z_E\setminus U_E$. Suppose $N\ne0$. We construct, for $t=0,\dots,m-1$, polynomials $Q_t$ with coordinate degrees $\le td$ and $\operatorname{supp}(Q_tN)\ne\emptyset$, starting with $Q_0=1$. Given $Q_t$, let $F_t$ have minimal total degree among the nonzero polynomials $G$ with $\deg_iG\le d$ for all $i$ and $G|_{\operatorname{supp}(Q_tN)}=0$ (a set containing $E$). $F_t$ depends on all $m$ variables: otherwise, by (I$'$) with $T=\operatorname{supp}(Q_tN)$, $T$ admits interpolation with bound $S_\kappa(m)d$, and $1\le S_\kappa(m)d\le H\le\min_in_i$, so $\cB_{S_\kappa(m)d}\cap\K^T=0$ by Lemma~\ref{lem:interp}(ii); but $Q_tN\in\cB_{H-(m-1+t)d}\subseteq\cB_{S_\kappa(m)d}$ by the parity test and (A) ($t\le m-1$), and $Q_tN$ is a nonzero array supported in $T$. \emph{Change:} apply Theorem~\ref{thm:crt} over $\K$ to $F_t$, the tuple $\mathbf a|_J$ and the direction $j=j_{t+1}$, where $J=\{j_1,\dots,j_m\}$; let $R_{t+1}=R_j$, $b_{t+1}=b_j$. Then $R_{t+1}\ne0$ has coordinate degrees $\le K''(\mathbf a|_J)d\le Kd$ and vanishes on $\operatorname{supp}(Q_tN)\subseteq Z_{F_t}$ by (1); $b_{t+1}\ne0$ has coordinate degrees $\le d$ and total degree less than $F_t$; and for $x\in\operatorname{supp}(Q_tN)$ (where $F_t(x)=0$), $\partial_iR_{t+1}(x)=0$ for $i\ne j_{t+1}$ by (2), and $\partial_{j_{t+1}}R_{t+1}(x)\ne0$ iff $b_{t+1}(x)\ne0$ by (3). Put $Q_{t+1}=Q_tb_{t+1}$. By minimality of $F_t$, $b_{t+1}$ does not vanish on all of $\operatorname{supp}(Q_tN)$, so $\operatorname{supp}(Q_{t+1}N)=\operatorname{supp}(Q_tN)\setminus Z_{b_{t+1}}\ne\emptyset$. Put $A_{t+1}=Q_tR_{t+1}$: its coordinate degrees are $\le(K+t)d\le(K+m-1)d$; it vanishes on $\operatorname{supp}N$ (on $\operatorname{supp}(Q_tN)$ as $R_{t+1}$ does, elsewhere as $Q_t$ does); and at $x\in\operatorname{supp}(Q_{t+1}N)$, $\nabla A_{t+1}(x)=Q_t(x)\nabla R_{t+1}(x)$ is a nonzero multiple of $e_{j_{t+1}}$. After $m$ steps $A_1,\dots,A_m$ vanish on $\operatorname{supp}N$, have coordinate degrees $\le B=(K+m-1)d$, and at $z\in\operatorname{supp}(Q_mN)\subseteq\operatorname{supp}N$ have linearly independent gradients. By (B), $H-(m-1)d\ge(\kappa_m-(m-1))d\ge mB$, contradicting Lemma~\ref{lem:jac}. So $N=0$ and $\operatorname{supp}M\subseteq U_E$.
+
+\emph{(III) Gluing (changed).} Every coordinate line in $Z_E$ lies in a maximal flat with fixed set $I$, $\emptyset\ne I\subsetneq J$, and such a flat is a union of lines in $Z_E$; so $U_E=\bigcup_{\emptyset\ne I\subsetneq J}W_I(E)\times\Omega_{J\setminus I}$. By \eqref{eq:bases}, each nonempty $W_I(E)$ admits interpolation with bound $\kappa_{|I|}d$. Apply \cite[Theorem~1(2)]{Pul26} over $\K$, with the sets $S_i=\Omega_i$, $D_i$ the identity, and the cylinder family $(I,W_I(E),\kappa_{|I|}d)$ over the $I$ with $\emptyset\ne I\subsetneq J$ and $W_I(E)\ne\emptyset$; its union of cylinders is $U_E$. A coordinate $j\in J$ lies in $\binom{m-1}{k-1}$ sets $I\subsetneq J$ of size $k$, so $\sigma_j=\sum_{I\ni j}\kappa_{|I|}d\le S_\kappa(m)d\le H\le h_j$ by (A), and $1\le h_j\le n_j$. That theorem gives $\cB_h\cap\K^{U_E}=L$: $M$ is a sum of line codewords on free-direction lines of the cylinders, which are coordinate lines contained in $U_E\subseteq Z_E$. \qed
+
+\subsection{Proof of Theorem~\ref{thm:interior}}\label{sec:pf-interior}
+If $\ell=0$, then $\cP_0$ consists of the constants, the only $0$-closed sets are $\emptyset$ and $\Omega$, and both have empty interior. If $T=\Omega$, $T^\circ=\emptyset$. So let $\ell\ge1$ and $T\ne\Omega$. Put $\kappa=\kappa(K)$, $C=\lceil r\tau\rceil\kappa_r$.
+
+\emph{Case $\kappa_r\ell>n_1$.} Every function on $\Omega$ is the restriction of a polynomial with $\deg_{X_i}\le n_i-1=q_i$ (tensor Lagrange interpolation), of total degree $\le\sum_iq_i\le rq_r\le r\tau q_1<r\tau n_1<r\tau\kappa_r\ell\le C\ell$.
+
+\emph{Case $\kappa_r\ell\le n_1$.} Surjectivity of $\F[X]_{\le C\ell}\to\F^{T^\circ}$ is a rank condition on a matrix with entries in $\F$, so it may be checked over $\K=\overline\F$. By Lemma~\ref{lem:closure}(i), $T$ is $\ell$-closed also for $\cP_\ell(\K)$, and by Lemma~\ref{lem:closure}(iii) there is $0\ne E\in\cP_\ell(\K)$ with $Z_E=T$. Put $H=\kappa_r\ell$, so $1\le H\le n_1\le n_i$. Proposition~\ref{prop:inner} with $J=[r]$, $d=\ell$, all $h_i=H$ and the sequence $\kappa$ (which satisfies its hypotheses by Lemma~\ref{lem:seq}) shows that $T=Z_E$ is inner-generated for $\cB_H$. By Lemma~\ref{lem:interp}(iii), $Z_E\setminus U_E$ admits interpolation with bound $H$; and $Z_E\setminus U_E=T^\circ$ by the definition of the interior. So every $f:T^\circ\to\K$ is $\sum_{c\in T^\circ}f(c)L_c$ with $\deg_{X_i}L_c<H$, of total degree $\le r(H-1)<r\kappa_r\ell\le C\ell$.
+
+For (a) and (b) take $K=p^{D_p(\tau)}\ge K''(\mathbf a)$: as $\kappa_m$ increases with $m$ and $r\le t$, $\lceil r\tau\rceil\kappa_r\le\lceil t\tau\rceil\kappa_t$. \qed
+
+\subsection{Proof of Theorem~\ref{thm:pe}}\label{sec:pf-pe}
+
+\begin{lemma}[Duals in characteristic $p$]\label{lem:dual}
+As in \cite[Lemma~13.3]{GJ26} (characteristic two), for $0\le u\le n_i$, $\RS_\F(\Omega_i,u)^\perp=\mathrm{diag}(z)_{z\in\Omega_i}\RS_\F(\Omega_i,n_i-u)$.
+\end{lemma}
+\begin{proof}
+For $1\le e<n_i$ some $c\in\Omega_i$ has $c^e\ne1$ ($Z^e-1$ has fewer than $n_i$ roots), and multiplication by $c$ permutes $\Omega_i$, so $\sum_{z}z^e=c^e\sum_zz^e$ and $\sum_{z\in\Omega_i}z^e=0$. Pairing $z^\alpha$ ($0\le\alpha<u$) with $z\cdot z^\beta$ ($0\le\beta<n_i-u$) gives such a sum with $1\le\alpha+\beta+1\le n_i-1$. So the right side lies in the dual; both sides have dimension $n_i-u$, because evaluation on $\Omega_i$ is injective on polynomials of degree $<n_i$. The cases $u=0,n_i$ are immediate.
+\end{proof}
+
+\emph{Proof of Theorem~\ref{thm:pe}.} Let $\mathbb E/\F$ be an extension, $\emptyset\ne J\subseteq[r]$, $C_i=\RS_{\mathbb E}(\Omega_i,u_i)=\RS(\Omega_i,n_i-h_i)$ with $h_i=n_i-u_i$, so $\epsilon n_i\le h_i\le(1-\epsilon)n_i$ and $1\le h_i\le n_i$; then $A(\{C_i\}_{i\in J})=\cB_h$. Let $0\ne x\in\cB_h$, $U=\operatorname{supp}x$, $H=\min_{i\in J}h_i\ge\epsilon\min_{i\in J}n_i$, $\kappa=\kappa_t(p^{D_p(\tau)})$, $d=\lfloor H/\kappa\rfloor$ and $Z=\cl_d(U)\subseteq\Omega_J$, computed with $\cP_d(\mathbb E)$. Since $\kappa\ge2$, $d\le n_i/2$ and $d+1\le n_i$, so Lemma~\ref{lem:closure}(ii) gives $|Z|\le|U|\prod_{i\in J}n_i/(d+1)$; and $d+1>H/\kappa$ gives $n_i/(d+1)<\kappa n_i/H\le\kappa\tau/\epsilon$, because $n_i/n_k\le n_r/n_1=(q_r+1)/(q_1+1)\le q_r/q_1\le\tau$. So $|Z|\le(\kappa\tau/\epsilon)^{|J|}|U|$.
+
+$Z$ is inner-generated for $\cB_h$ over $\mathbb E$: if $Z=\Omega_J$ (which includes $d=0$, since only $0$ among the constants vanishes on $U\ne\emptyset$) every element of $\cB_h$ is by definition a sum of line codewords. Otherwise $d\ge1$; over $\K=\overline{\mathbb E}$, $Z$ is still the closure (Lemma~\ref{lem:closure}(i)) and equals $Z_{E'}$ for some $0\ne E'\in\cP_d(\K)$ (Lemma~\ref{lem:closure}(iii)); Proposition~\ref{prop:inner} applies, since $h_i\ge H\ge\kappa d\ge\kappa_{|J|}d$ and $K=p^{D_p(\tau)}\ge K''(\mathbf a)$; and Lemma~\ref{lem:descent} descends inner generation to $\mathbb E$, which contains every $\Omega_i$.
+
+So $x=\sum_{\lambda}y_\lambda$ with each $y_\lambda$ a line codeword on a line $\lambda\subseteq Z$; group the lines by direction to get $x=\sum_{i\in J}x_i$, $x_i\in A_i(C_i)$. Parallel lines are disjoint and have $n_i$ points, so $n_i\ell_i(x_i)\le|Z|$ and $\sum_in_i\ell_i(x_i)\le|J||Z|\le|J|(\kappa\tau/\epsilon)^{|J|}|x|$. Since $|J|\le t$ and $\epsilon/(\kappa\tau)\le1$, $\frac1{|J|}(\epsilon/(\kappa\tau))^{|J|}\ge\rho$, which is the claim for the subfamily $J$ over $\mathbb E$ (for $x=0$ take $x_i=0$). This holds for every extension and every $J$.
+
+Duals and monomial changes: by Lemma~\ref{lem:dual} the dual of $\RS_\F(\Omega_i,u_i)$ is a monomial change of $\RS_\F(\Omega_i,n_i-u_i)$, and $\epsilon\le(n_i-u_i)/n_i\le1-\epsilon$. A monomial change $\Phi_i$ in each factor induces $\Phi=\bigotimes_i\Phi_i$ on $\F^{\Omega_J}$ (and on $\mathbb E^{\Omega_J}$), which maps $A_i(C_i)$ onto $A_i(\Phi_iC_i)$, $i$-lines onto $i$-lines, and preserves support sizes and the numbers $\ell_i$; so product expansion with constant $\rho$ passes to the changed family. Collective product expansion over every extension follows from universal product expansion by \cite[Lemma~6.2]{GJ26}. \qed
+
+\subsection{Proof of Theorem~\ref{thm:r2}}\label{sec:pf-r2}
+(a) Apply Theorem~\ref{thm:interior} with $K=K''(\mathbf a)$ and $\kappa=\kappa^U$:
+\[
+C=\lceil r\tau\rceil\kappa^U_r(K''(\mathbf a))\le\lceil2\tau\rceil\max\{10,2K''(\mathbf a)+3\}\le\lceil2\tau\rceil\max\{10,2\tau+3\},
+\]
+using $\kappa^U_1=2$, $r\le2$ and $K''(\mathbf a)\le\tau$ (Section~\ref{sec:results}).
+
+(b) $n_1=p^a+1$ divides $n_2=p^{3a}+1=(p^a+1)(p^{2a}-p^a+1)$, so $\Omega_1\subseteq\Omega_2$ and $T=\{(z,z):z\in\Omega_1\}=Z(X_1-X_2)\cap\Omega$. As $X_1-X_2\in\cP_1$ vanishes on $T$, $\cl_1(T)\subseteq Z(X_1-X_2)\cap\Omega=T$, so $T$ is $1$-closed. $T$ meets each coordinate line in at most one point, and lines have $n_1\ge3$ or $n_2\ge3$ points, so $T^\circ=T$, $|T^\circ|=p^a+1$. On $T$ every polynomial in $X_1,X_2$ of total degree $\le D$ agrees with the polynomial in $X_1$ obtained by substituting $X_2=X_1$, of degree $\le D$, and conversely; so the image of $\F[X]_{\le D}$ in $\F^{T^\circ}$ is the image of $\F[X_1]_{\le D}$ in $\F^{\Omega_1}$, of dimension $\min\{D+1,p^a+1\}$. It is all of $\F^{T^\circ}$ iff $D\ge p^a$. For the last claim take $p=2$, $r=2\le t$, $\ell=1<n_1$, $q_1=2^a\ge2$, $q_2=2^{3a}$, $\tau=4^a$, over $\Bbbk$; \cite[Theorem~12.2]{GJ26} for this $T$ needs $C(t,4^a)\cdot1\ge2^a$. \qed
+
+\subsection{Proof of Proposition~\ref{prop:shift}}\label{sec:pf-shift}
+The first claim was shown after the proof of Theorem~\ref{thm:crt}. By the generalized Chinese remainder theorem, with $v_0=0$ and $u=(u_0,0,0)$, the system $e\equiv u_i-v_i\pmod{a_i}$ is solvable iff
+\[
+v_1\equiv-u_0\ (\mathrm{mod}\ \gcd(a_0,a_1)),\quad v_2\equiv-u_0\ (\mathrm{mod}\ \gcd(a_0,a_2)),\quad v_1\equiv v_2\ (\mathrm{mod}\ \gcd(a_1,a_2)).
+\]
+Let $k\ge2$, $p_1=2k+1$, $q=2k-1$, $p_2=p_1+q=4k$. Then $\gcd(p_1,q)=\gcd(2k+1,2)=1$, $\gcd(p_1,p_2)=\gcd(2k+1,4k)=1$ and $\gcd(p_2,q)=\gcd(2,2k-1)=1$, so there is $a_0>0$ with $a_0\equiv0\pmod{p_1p_2}$ and $a_0\equiv-p_1\pmod q$. Put $\mathbf a=(a_0,a_0+p_1,a_0+p_2)$, so $s=a_2-a_0=4k$. Then $\gcd(a_0,a_1)=\gcd(a_0,p_1)=p_1$, $\gcd(a_0,a_2)=\gcd(a_0,p_2)=p_2$, and, since $a_2-a_1=p_2-p_1=q$ and $a_1=a_0+p_1\equiv0\pmod q$, $\gcd(a_1,a_2)=q$. Choose $u_0\ge0$ with $-u_0\equiv0\pmod{p_1}$ and $-u_0\equiv2k\pmod{p_2}$, and $F=X_0^{p^{u_0}}+X_1+X_2$, which has $(u_0,u_1,u_2)=(u_0,0,0)$ and depends on $X_0$. Admissible $v_1,v_2\ge1$ are $v_1=\mu p_1$ ($\mu\ge1$) and $v_2=\nu p_2+2k$ ($\nu\ge0$) with $v_1\equiv v_2\pmod q$. Modulo $q$, $p_1\equiv p_2\equiv2$ and $2k\equiv1$, so the condition is $2(\mu-\nu)\equiv1\equiv2k$, i.e.\ $\mu-\nu\equiv k\pmod{2k-1}$ ($q$ is odd). If $\mu\le k-1$ and $\nu\le k-2$ then $3-k\le\mu-\nu\le k-1$, an interval containing neither $k$ nor $1-k$, the residues of $k$ nearest to it; contradiction. So $\mu\ge k$, giving $v_1\ge k(2k+1)=2k^2+k$, or $\nu\ge k-1$, giving $v_2\ge4k(k-1)+2k=4k^2-2k\ge2k^2+k$ (as $k\ge2$). The choice $\mu=k$, $\nu=0$ is admissible ($\mu-\nu=k$) and has $\max(v_1,v_2)=\max(2k^2+k,2k)=2k^2+k$. Finally $2k^2+k=s^2/8+s/4$, and $\deg_1R_0\le p^{v_1}\deg_1F$ with $v_1-u_1=v_1$. \qed
+
+\section{Verification}\label{sec:verify}
+
+The statements are proved on paper above; the programs test them on finite cases and recompute the constants. Both scripts use Python~3 with the standard library only, exact arithmetic in $\mathrm{GF}(p^s)$ and in $\mathbb Q$ (\texttt{fractions}), and refuse to run under \texttt{python3 -O}.
+\begin{verbatim}
+cd verify
+python3 check.py
+python3 stress.py
+\end{verbatim}
+On an Apple M5 Max (macOS, Python 3, one thread), \texttt{check.py} takes 5.1~s and \texttt{stress.py} 1.4~s. Their last lines, printed only after every assertion holds, are quoted in the archive README.
+
+\texttt{check.py} asserts (A), (B) and monotonicity of $\kappa^U$ and $\kappa^P$ (Lemma~\ref{lem:seq}) for $K=1,\dots,40$, $2^6$, $2^{12}$, $2^{60}$, $2^{420}$ and $m\le20$ (6{,}688 inequalities); computes the constants of Table~\ref{tab:constants}, the exponents of the Remark and the values of $\rho$ as exact integers and fractions; runs the construction of Theorem~\ref{thm:crt} in 50 cases ($p=2,3,5$; $r=1,\dots,4$; exponent tuples with common factors such as $(2,4,6)$; coefficients outside $\F_p$, so that $\sigma$ acts nontrivially; $r=1$, $X_i\mid F$, $u_i>a_i$), asserting (1) and (4) and the claims on $b_j$ at sampled points of $\Omega$, (2) exactly, and (3) at 500 planted zeros; checks Lemma~\ref{lem:dual} (3{,}275 pairings), Lemma~\ref{lem:union} on 30 unions of boxes by ranks, and the conclusion of Proposition~\ref{prop:inner} at $H=\kappa^P_2d$, $d=1$, in 44 cases ($p=2$, $\mathbf a=(3,4)$, $H=7$; $p=3$, $\mathbf a=(2,3)$, $H=9$; $\dim(\cB_h\cap\K^{Z_E})$ from parity checks equals the dimension of the span of line codewords in $Z_E$), together with its failure at $h=(1,1)$. On these cases the conclusion already holds for all redundancies $\ge3$, so the test confirms the proposition at $\kappa^P_2d$ but does not show that this bound is needed; it also checks Lemma~\ref{lem:parity} on 97 codes and Lemma~\ref{lem:closure}(ii) on 16 closures; Theorem~\ref{thm:r2}(b) for $(p,a)=(2,1),(2,2),(3,1)$ (minimal degree exactly $p^a$); and Proposition~\ref{prop:shift} for $k=2,\dots,7$ (exact minimum of $\max(v_1,v_2)$ equal to $2k^2+k$).
+
+\texttt{stress.py} uses its own field arithmetic. It recomputes the constants of Table~\ref{tab:constants} by separate code and compares them with the output of \texttt{check.py}; reruns Theorem~\ref{thm:crt} at every point of $\Omega$ (not samples) in 10 cases; recomputes the conclusion of Proposition~\ref{prop:inner} at $H=\kappa^P_2d$ in 3 cases by a second method (spanning $\cB_h$ by all line codewords and computing $\dim(\cB_h\cap\K^{Z_E})$ as $\dim\cB_h$ minus the rank of the restriction to the complement of $Z_E$); rechecks Theorem~\ref{thm:r2}(b) (threshold degree exactly $p^a$) and Proposition~\ref{prop:shift} by separate searches; and rejects 7 mutations, each an altered copy of \texttt{check.py} rejected by its own assertions: the sign $\epsilon_i$ dropped, a shift $v_i=0$, the factor $D(\mathbf a)$ replaced by $1$, $\kappa^P_2=2K+2$, the diagonal of Lemma~\ref{lem:dual} removed, the lower bound of Theorem~\ref{thm:r2}(b) lowered by one, and the bound of Proposition~\ref{prop:shift} raised by one.
+
+The programs do not check the proofs for all fields, grids and parameters, and they do not check \cite[Theorem~1(2)]{Pul26}.
+
+\section{Scope and limits}\label{sec:scope}
+\begin{itemize}
+\item Every statement is proved here, except that step (III) of Proposition~\ref{prop:inner}, and hence Theorems~\ref{thm:interior}, \ref{thm:pe} and~\ref{thm:r2}(a), uses \cite[Theorem~1(2)]{Pul26}, a published record of ours, proved on paper there and read by AI referees, not peer reviewed; and the collective part of Theorem~\ref{thm:pe} uses \cite[Lemma~6.2]{GJ26}. Theorem~\ref{thm:crt}, Lemmas~\ref{lem:union}, \ref{lem:seq}, \ref{lem:dual} and~\ref{lem:parity}--\ref{lem:descent}, Theorem~\ref{thm:r2}(b) and Proposition~\ref{prop:shift} use no outside result. The structure of the induction in Proposition~\ref{prop:inner} and the statements of Lemmas~\ref{lem:parity}--\ref{lem:descent} come from the unrefereed manuscript \cite{UPE}, whose proofs were generated using AI according to \cite{TZ}; the proofs given here do not rely on that manuscript.
+\item The proofs here were read by AI referees, not by specialists; the paper is not peer reviewed.
+\item The comparison with \cite{GJ26} in Table~\ref{tab:constants} is at $p=2$, $\tau=2^{t-1}$, $t=4,\dots,8$ only. For fixed $t$ and large $\tau$ the constants of \cite{GJ26} are smaller (Remark after Theorem~\ref{thm:interior}). We do not know an elementary proof with a constant polynomial in $t$ and $\tau$.
+\item For two directions the upper bound $O(\tau^2)$ and the lower bound $\sqrt\tau$ (Theorem~\ref{thm:r2}) leave a gap.
+\item We did not check the remaining parts of \cite{GJ26}, or whether the change of constants affects its other parameters.
+\item No part of this paper is formalised in a proof assistant.
+\end{itemize}
+
+\section{AI disclosure}
+Text and code were produced with substantial help from AI systems; the author directed the work.
+
+\appendix
+\section{Five linear-algebra lemmas in every characteristic}\label{sec:app}
+
+The lemmas below are \cite[Lemmas~4.4, 4.6, 4.8, 4.15 and 4.16]{UPE}, which \cite{UPE} states and proves in characteristic two over an algebraically closed field. We prove them over an arbitrary field; the proofs follow those of \cite{UPE}.
+
+\textbf{Setting.} $\K$ is a field, $J$ a finite index set, $S_i\subseteq\K$ ($i\in J$) finite and nonempty, $n_i=|S_i|$, $G=\prod_{i\in J}S_i$. For integers $1\le h_i\le n_i$, $C_i=\RS(S_i,n_i-h_i)$ and $\cB_h=\sum_iC_i\otimes\bigotimes_{k\ne i}\K^{S_k}$ as in Section~\ref{sec:results}; $\cB_w$ means all $h_i=w$. Pair $\K^G$ with itself by $\langle M,N\rangle=\sum_{x\in G}M(x)N(x)$; $V^\perp$ is the orthogonal complement. Let $v_i(c)=\prod_{b\in S_i\setminus\{c\}}(c-b)^{-1}$ and $v(x)=\prod_iv_i(x_i)$, a nowhere-zero function on $G$. A set $W\subseteq G$ admits interpolation with bound $w$ if it admits interpolation with degree vector $(w,\dots,w)$ in the sense of Lemma~\ref{lem:union}; the empty set admits every bound. One fact is used. (T) \emph{For subspaces $V_i\subseteq\K^{S_i}$, $\bigcap_i\bigl(V_i\otimes\bigotimes_{k\ne i}\K^{S_k}\bigr)=\bigotimes_iV_i$}: extend bases of the $V_i$ to bases of the $\K^{S_i}$; an array lies in $V_i\otimes\bigotimes_{k\ne i}\K^{S_k}$ iff its coefficients on the product basis vanish whenever the $i$-th factor is not in the basis of $V_i$.
+
+\begin{lemma}[Parity test]\label{lem:parity}
+$C_i^\perp=\mathrm{diag}(v_i)\RS(S_i,h_i)$, and $M\in\cB_h$ iff $\sum_{x\in G}M(x)f(x)v(x)=0$ for every polynomial $f$ with $\deg_if<h_i$ for all $i$. Consequently, if $M\in\cB_h$ and $g$ is a polynomial with $\deg_ig\le e_i<h_i$ for all $i$, then $gM\in\cB_{h-e}$.
+\end{lemma}
+
+\begin{proof}
+For a polynomial $f$ of degree $<n_i$ in one variable, Lagrange interpolation
+\[
+f=\sum_{c\in S_i}f(c)\prod_{b\ne c}\frac{X-b}{c-b}
+\]
+shows that the coefficient of $X^{n_i-1}$ in $f$ is $\sum_cf(c)v_i(c)$; so $\sum_cf(c)v_i(c)=0$ if $\deg f\le n_i-2$. For $\deg f<n_i-h_i$ and $\deg g<h_i$ this gives $\sum_cf(c)\,v_i(c)g(c)=0$, so $\mathrm{diag}(v_i)\RS(S_i,h_i)\subseteq C_i^\perp$. Both have dimension $h_i$ (evaluation on $S_i$ is injective on polynomials of degree $<n_i$, and $v_i$ has no zeros), so they are equal. An array is orthogonal to $C_i\otimes\bigotimes_{k\ne i}\K^{S_k}$ iff its restriction to every direction-$i$ line lies in $C_i^\perp$, i.e.\ iff it lies in $C_i^\perp\otimes\bigotimes_{k\ne i}\K^{S_k}$. Hence, by (T), $\cB_h^\perp=\bigotimes_iC_i^\perp$, which is spanned by the arrays $x\mapsto\prod_iv_i(x_i)x_i^{e_i}$ with $e_i<h_i$, that is $\cB_h^\perp=\{(vf)|_G:\deg_if<h_i\}$. Since the pairing is nondegenerate and $\K^G$ is finite-dimensional, $\cB_h=(\cB_h^\perp)^\perp$, which is the stated criterion. For the consequence, $1\le h_i-e_i\le n_i$; if $\deg_if<h_i-e_i$ for all $i$ then $\deg_i(fg)<h_i$, so $\sum_x(gM)(x)f(x)v(x)=\sum_xM(x)(fg)(x)v(x)=0$, and the criterion for $h-e$ gives $gM\in\cB_{h-e}$.
+\end{proof}
+
+\begin{lemma}[Interpolation and inner generation]\label{lem:interp}
+Let $W\subseteq G$ and $1\le w\le\min_in_i$.
+\begin{enumerate}
+\item[(i)] If $W$ admits interpolation with bound $w$, so does every subset of $W$.
+\item[(ii)] $W$ admits interpolation with bound $w$ iff $\cB_w\cap\K^W=0$, where $\K^W$ is the set of arrays supported in $W$.
+\item[(iii)] If $Z\subseteq G$ is inner-generated for $\cB_w$ and $U$ is the union of the coordinate lines of $G$ contained in $Z$, then $Z\setminus U$ admits interpolation with bound $w$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Restrict the delta interpolants. (ii) Let $V_w=\{f:\deg_if<w\ \forall i\}$. $W$ admits interpolation with bound $w$ iff the restriction map $V_w\to\K^W$ is onto, iff no nonzero $\varphi\in\K^W$ satisfies $\sum_{x\in W}\varphi(x)f(x)=0$ for all $f\in V_w$. Write $\varphi=vM$ with $M\in\K^W$ ($v$ has no zeros, so $M\ne0$ iff $\varphi\ne0$). By Lemma~\ref{lem:parity}, $\sum_xM(x)f(x)v(x)=0$ for all $f\in V_w$ iff $M\in\cB_w$. So the map is onto iff $\cB_w\cap\K^W=0$. (iii) Let $M\in\cB_w$ be supported in $Z\setminus U$. By inner generation $M$ is a sum of line codewords on lines contained in $Z$; these lines lie in $U$, so $\operatorname{supp}M\subseteq U\cap(Z\setminus U)=\emptyset$ and $M=0$. Apply (ii).
+\end{proof}
+
+\begin{lemma}[Jacobian]\label{lem:jac}
+Let $m=|J|$, $M\in\cB_h$, $S=\operatorname{supp}M$, $B\ge1$, and $\min_ih_i\ge mB$. Then no $m$ polynomials $F_1,\dots,F_m$ with all coordinate degrees $\le B$ that vanish on $S$ have linearly independent gradients at a point of $S$.
+\end{lemma}
+
+\begin{proof}
+Identify $J$ with $\{1,\dots,m\}$ and suppose $F_1,\dots,F_m$ are such, with $\det(\partial_iF_j(z))\ne0$ at $z\in S$. Put $z_{<i}=(z_1,\dots,z_{i-1})$, $X_{>i}=(X_{i+1},\dots,X_m)$ and
+\[
+A_{ji}=\frac{F_j(z_{<i},X_i,X_{>i})-F_j(z_{<i},z_i,X_{>i})}{X_i-z_i},
+\]
+a polynomial (the numerator vanishes at $X_i=z_i$) in $X_i,\dots,X_m$ of degree $\le B-1$ in $X_i$ and $\le B$ in each $X_k$, $k>i$. Telescoping gives $F_j(X)-F_j(z)=\sum_i(X_i-z_i)A_{ji}(X)$. For a univariate $g$, $\bigl((g(X)-g(c))/(X-c)\bigr)(c)=g'(c)$ in every characteristic (for $g=X^n$ the quotient is $\sum_{k<n}X^kc^{n-1-k}$, whose value at $c$ is $nc^{n-1}$); hence $A_{ji}(z)=\partial_iF_j(z)$. Let $D=\det(A_{ji})$. In each term of the expansion of $D$, the factor from column $i$ has degree $\le B-1$ in $X_i$, the factors from columns $k<i$ have degree $\le B$ in $X_i$, and those from columns $k>i$ do not involve $X_i$; so $\deg_iD\le(B-1)+(m-1)B=mB-1<h_i$. Also $D(z)\ne0$, and for $x\in S\setminus\{z\}$ the matrix $(A_{ji}(x))$ annihilates the nonzero vector $x-z$, because $\sum_i(x_i-z_i)A_{ji}(x)=F_j(x)-F_j(z)=0$; so $D(x)=0$. The criterion of Lemma~\ref{lem:parity} with $f=D$ gives $0=\sum_xM(x)D(x)v(x)=M(z)D(z)v(z)\ne0$, a contradiction.
+\end{proof}
+
+For $d\ge0$ and a subfield $\mathbb L\subseteq\K$ containing every $S_i$, let $\cP_d(\mathbb L)$ be the polynomials over $\mathbb L$ of degree $\le d$ in each variable and, for $U\subseteq G$, let $\cl^{\mathbb L}_d(U)$ be the set of $z\in G$ at which every $f\in\cP_d(\mathbb L)$ vanishing on $U$ vanishes. For $z\in G$ let $\mathrm{ev}_z\in\cP_d(\mathbb L)^*$ be evaluation at $z$.
+
+\begin{lemma}[Closures]\label{lem:closure}
+\begin{enumerate}
+\item[(i)] $z\in\cl^{\mathbb L}_d(U)$ iff $\mathrm{ev}_z$ lies in the span of $\{\mathrm{ev}_u:u\in U\}$, and $\cl^{\mathbb L}_d(U)=\cl^{\K}_d(U)$.
+\item[(ii)] If $d+1\le n_i$ for all $i$, then $|\cl^{\mathbb L}_d(U)|\le|U|\prod_in_i/(d+1)$.
+\item[(iii)] If $\K$ is infinite and $Z=\cl^{\K}_d(U)\ne G$, there is $0\ne E\in\cP_d(\K)$ whose zero set in $G$ is $Z$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) In the finite-dimensional space $\cP_d(\mathbb L)$, a functional vanishes on the common kernel of the $\mathrm{ev}_u$ iff it lies in their span; this is the first claim. In the monomial basis it says that adding the row of $z$ to the evaluation matrix of $U$ does not increase its rank. These matrices have entries in $\mathbb L$, and rank does not change under field extension; so the condition is the same over $\K$.
+
+(ii) Let $Z=\cl^{\mathbb L}_d(U)$ and $W$ the span of $\{\mathrm{ev}_u:u\in U\}$, of dimension $\le|U|$. For subsets $T_i\subseteq S_i$ of size $d+1$ and $T=\prod_iT_i$, the products of univariate Lagrange polynomials of the $T_i$ form a basis of $\cP_d(\mathbb L)$ dual to $\{\mathrm{ev}_x:x\in T\}$, so these evaluations are linearly independent; by (i) those with $x\in T\cap Z$ lie in $W$, so $|T\cap Z|\le|U|$. Sum over all $\prod_i\binom{n_i}{d+1}$ choices of $T$: each $z\in G$ lies in $\prod_i\binom{n_i-1}{d}$ of them, so $|Z|\prod_i\binom{n_i-1}{d}\le|U|\prod_i\binom{n_i}{d+1}$, and $\binom{n_i}{d+1}/\binom{n_i-1}{d}=n_i/(d+1)$.
+
+(iii) Let $V=\{f\in\cP_d(\K):f|_U=0\}$; every $f\in V$ vanishes on $Z$. For $z\in G\setminus Z$, $V_z=\{f\in V:f(z)=0\}$ is a proper subspace of $V$; choose a linear form $\lambda_z$ on $V$ with kernel containing $V_z$ and $\lambda_z\ne0$. In coordinates for $V$, $\prod_{z\notin Z}\lambda_z$ is a nonzero polynomial, so over the infinite field $\K$ it is nonzero at some $E\in V$. Then $E(z)\ne0$ for every $z\in G\setminus Z$ and $E$ vanishes on $Z$; $E\ne0$ because $G\setminus Z\ne\emptyset$.
+\end{proof}
+
+\begin{lemma}[Descent]\label{lem:descent}
+Let $\mathbb L\subseteq\K$ be a subfield containing every $S_i$, let $1\le h_i\le n_i$, and let $Z\subseteq G$. If $Z$ is inner-generated for $\cB_h$ over $\K$, it is inner-generated for $\cB_h$ over $\mathbb L$.
+\end{lemma}
+
+\begin{proof}
+Over either field let $L$ be the span of the line codewords on lines contained in $Z$ and $V=\{y\in\cB_h:\operatorname{supp}y\subseteq Z\}$; so $L\subseteq V$, and inner generation means $L=V$. $L$ is spanned by the arrays $x\mapsto x_i^k$ on such lines ($k<n_i-h_i$), which have entries in $\mathbb L$; by Lemma~\ref{lem:parity}, $V$ is the kernel of the matrix formed by the arrays $(vx^e)|_G$, $e_i<h_i$, and the coordinate functionals at the points outside $Z$, which has entries in $\mathbb L$. Ranks do not change under field extension, so $\dim_{\mathbb L}L_{\mathbb L}=\dim_\K L_\K=\dim_\K V_\K=\dim_{\mathbb L}V_{\mathbb L}$, and $L_{\mathbb L}=V_{\mathbb L}$.
+\end{proof}
+
+\begingroup\raggedright
+\begin{thebibliography}{9}
+\bibitem{CHLT} Y.~Chen, M.~M.-Y.~Huang, Y.~Liu and E.-C.~Tang, Cubical sheaf complexes with constant expansion with applications to asymptotically good qLTCs, preprint (2026). arXiv:2609.28028v1.
+\bibitem{BLN} M.~Bafna, A.~Li and Q.~T.~Nguyen, Good quantum locally testable codes from product expansion, preprint (2026). arXiv:2609.26735v1.
+\bibitem{GJ26} W.~Gay and F.~G.~Jeronimo, Asymptotically good quantum locally testable codes, preprint (2026). arXiv:2609.20780v2.
+\bibitem{Pul26} A.~R.~Pullagurla, Gluing low-degree polynomials along unions of coordinate cylinders: a sharp degree bound in every dimension and over every field, Zenodo (2026). doi:10.5281/zenodo.25454467.
+\bibitem{TZ} S.~J.~S.~Tan and G.~Zhu, Addressable transversal CCZ gates on almost good quantum LDPC codes and nearly optimal magic state protocols, preprint (2026). arXiv:2611.23762v1.
+\bibitem{UPE} S.~J.~S.~Tan and G.~Zhu, Uniform product expansion of Reed--Solomon codes on coprime-degree subfield grids, manuscript, November 2026. File \texttt{Uniform\_product\_expansion.pdf} in the GitHub repository \url{https://github.com/guanyuzhu2014/Uniform-product-expansion---theory-and-Lean-certification}, commit 5e07f3a (16 November 2026), SHA-256 of the file \texttt{3c8574171222a6f30c50bd5f40b662c6}\allowbreak\texttt{16021cad213ef4a72f858e578c068fcb}. Cited in \cite{TZ} as a manuscript in preparation; not on arXiv on 21 December 2026.
+\end{thebibliography}
+\endgroup
+
+\end{document}

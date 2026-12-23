@@ -1,0 +1,15 @@
+# python3 -B stress.py  (fresh unzip, 2026-12-21T23:35+0800, Python 3.15.3, Apple M5 Max)
+altered copy rejected: seed_bounds.py ["x_j0": Fraction(239, 100)] -> AssertionError: B1: J_0 not negative
+altered copy rejected: seed_bounds.py ["V_core": 30] -> AssertionError: C1: boundary term not negative
+altered copy rejected: seed_bounds.py [assert Fraction(512, 577) ** 2 > Fraction(790, 1000)] -> AssertionError: R1a
+altered copy rejected: seed_bounds.py [for k in range(150):
+        fine += 1] -> AssertionError: B2: cells do not reach 19/5
+altered copy rejected: shell_bounds.py ["Kmax": 3] -> AssertionError: S4: only K <= 3 checked
+altered copy rejected: seed_bounds.py [coarse_end, n_coarse = Fraction(17, 5), 170] -> AssertionError: B2: coarse cells must cover [0, 18/5]
+altered copy rejected: shell_bounds.py [for j in range(1, 2):] -> AssertionError: S4: only 300 (K, j) pairs checked
+altered copy rejected: shell_bounds.py ["rho": F(1, 12)] -> AssertionError: S3: trial bound does not certify binding below 0
+altered copy rejected: shell_bounds.py [F(1, K ** 2)] -> AssertionError: S4: K=3 j=1
+stress: all assertions held: 32 checks, 9 altered copies rejected
+real 1.34
+user 0.88
+sys 0.15

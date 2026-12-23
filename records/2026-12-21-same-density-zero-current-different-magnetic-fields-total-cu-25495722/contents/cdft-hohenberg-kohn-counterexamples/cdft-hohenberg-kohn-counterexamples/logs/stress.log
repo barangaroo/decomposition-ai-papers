@@ -1,0 +1,19 @@
+# python3 -B stress.py  (fresh unzip, 2026-12-21T23:04+0800, Python 3.15.3, Apple M5 Max)
+S1/S2 N_0=2: estimated |u*-u_0|=1.93e-08 (r=1/100); (I1) margin 0.385, (I2) margin 0.387
+S1/S2 N_0=3: estimated |u*-u_0|=1.57e-07 (r=1/100); (I1) margin 0.445, (I2) margin 1.011
+S1/S2 N_0=5: estimated |u*-u_0|=9.63e-08 (r=1/100); (I1) margin 0.491, (I2) margin 0.900
+S1/S2 N_0=7: estimated |u*-u_0|=7.09e-08 (r=1/200); (I1) margin 0.513, (I2) margin 0.923
+S3 N_0=2: one discretised level within 0.02 of 2k in each sector m=-k (0<=k<2), none elsewhere below 2+0.2 (m=-4..3)
+S3 N_0=3: one discretised level within 0.02 of 2k in each sector m=-k (0<=k<3), none elsewhere below 4+0.2 (m=-5..3)
+S3 N_0=5: one discretised level within 0.02 of 2k in each sector m=-k (0<=k<5), none elsewhere below 8+0.2 (m=-7..3)
+S4 factorisation identities of Lemma 4.2: 72 random draws of a rational polynomial and point, degrees 1-6, exact
+S5 M-well Poeschl-Teller (c=5): M discretised levels below 12.5 for L=2, M=1..4; 2 levels for M=3, L=0.05 (illustration)
+S6 planar pair of Theorem 3.2 (algebra check): L_0 f_t = 0, L_-1(q_t f_t) = 20 q_t f_t, U_t' + a_t/r > 0 (5 radii x 3 values of t)
+  altered copy rejected: certify_N(3, ["2.500703", "2.628612"] -> certify_N(3, ["2.400703", "2.628612"]: AssertionError: N=3: grad 9.774e-03 >= rhs 2.936e-04
+  altered copy rejected: Fraction(1, 200), S_max=20 -> Fraction(1, 100), S_max=20: AssertionError: N=7: Sturm roots r1=0, r2=2
+  altered copy rejected: certify_N(5, ["4.476798", "8.779505", "9.890050", "7.161662"] -> certify_N(5, ["4.476798", "8.779505", "9.890050", "7.461662"]: AssertionError: N=5: grad 5.646e-03 >= rhs 8.796e-05
+S8: 4 negative controls refuted; 3 altered copies rejected, each by the expected assertion
+stress: all assertions held: 1050 checks, 4 negative controls, 3 mutations rejected
+real 4.60
+user 4.04
+sys 0.07

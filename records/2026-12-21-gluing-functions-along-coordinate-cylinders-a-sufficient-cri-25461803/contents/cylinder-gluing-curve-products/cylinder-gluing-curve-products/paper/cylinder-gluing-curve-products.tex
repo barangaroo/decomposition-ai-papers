@@ -1,0 +1,342 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amssymb,amsthm,mathtools,booktabs,array,tikz,xurl,hyperref}
+\usetikzlibrary{patterns}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{compres}{Computational result}
+\theoremstyle{definition}
+\newtheorem*{definition}{Definition}
+\newtheorem*{remark}{Remark}
+\newcommand{\F}{F}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\res}[2]{#1|_{#2}}
+\newcommand{\Sym}{\mathrm{Sym}}
+\newcommand{\Alt}{\mathrm{Alt}}
+\DeclareMathOperator{\pole}{pole}
+
+\title[Gluing along unions of coordinate cylinders]{Gluing functions along coordinate cylinders: a sufficient criterion for linear codes, with degree bounds for curve products and symmetric polynomials}
+\author{Aditya Reddy Pullagurla}
+\address{decomposition.ai}
+\date{21 December 2026. Preprint, not peer reviewed. DOI: 10.5281/zenodo.25461803}
+
+\raggedbottom
+\begin{document}
+
+\begin{abstract}
+A cylinder in a finite grid $S_1\times\dots\times S_m$ fixes the coordinates in a nonempty set $I\subseteq[m]$ and leaves the others free. Given a space $V_i$ of functions on each $S_i$, we ask when functions prescribed on finitely many cylinders, lying in the tensor product of the free factors and agreeing on overlaps, are restrictions of one element of $V_1\otimes\dots\otimes V_m$. Theorem~1: this holds for every field and every $m$ as soon as, for each $i$, restriction from $V_i$ to the set $T_i$ of $i$-th coordinates of the cylinders through $i$ is onto; the condition is necessary for hyperplane cylinders, and dually it describes the codewords of $\sum_iV_i^\perp\otimes\bigotimes_{j\ne i}F^{S_j}$ supported on the union. The proof is a short Lagrange-interpolation argument; for $m=2$ and hyperplane cylinders it is a lemma of Kalachev and Panteleev, and for hyperplane cylinders with polynomial spaces a proposition of Tan and Zhu. For Riemann--Roch spaces $L(D_i)$ on smooth projective curves over a finite field this gives gluing when $\deg D_i\ge|T_i|+2g_i-1$ (Corollary~2), and the bound cannot be lowered by one when $D_i\sim K+T_i$; for one-point divisors this happens when $T_i$ is a union of fibres of $x$ on hyperelliptic curves at a rational ramification point of the degree-two map $x$, and on Hermitian curves (Theorem~3). Theorem~4 extends the recursive lift of our earlier record on $(\mathbb{P}^1)^m$ (doi:10.5281/zenodo.25454467) to one-point spaces $L(d_iP_i)$ on products of curves, with a cost $\sigma_i\le2g_i+1$ per cylinder, the least pole order separating points of $S_i$; on $H_9^3$ it applies where Corollary~2 does not. Theorem~5, over every field, glues symmetric polynomials of degree less than $h$ in each variable along the hyperplanes $X_i=a$, $a\in A$, without dividing by $m!$, using the Boolean sum of interpolation projectors of Gordon's blending-function methods (for hyperplane data the argument of Tan and Zhu), reduces the alternating case to the symmetric one, and shows that for total degree the needed degree can rise from $4$ to $5$. All proofs are self-contained and on paper; exact finite-field computations test them on small cases. This is a preprint, not peer reviewed.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and prior work}
+
+\textbf{Gluing along cylinders.} Questions of the following kind arise in the analysis of product codes and their product expansion \cite{KP,DH,CG}. Let $S_1,\dots,S_m$ be finite sets, $V_i$ a space of $F$-valued functions on $S_i$, and suppose that on each of finitely many coordinate cylinders of the grid $\prod_iS_i$ we are given a function in the tensor product of the free factors, and that these functions agree where the cylinders meet. When are they the restrictions of one element of $\bigotimes_iV_i$? By linear duality this is the same as asking which codewords of the sum code $\cB=\sum_i\cC_i\otimes\bigotimes_{j\ne i}F^{S_j}$, $\cC_i=V_i^\perp$, supported on the union of the cylinders, are sums of line codewords on lines inside the cylinders (Lemma~\ref{lem:dual}). Our earlier record \cite{CG} answers this for polynomials of degree less than $h_i$ in each variable on arbitrary finite grids, under $h_i\ge\max\{1,\sum_{\alpha:\,i\in I_\alpha}w_\alpha\}$, where $w_\alpha$ is an interpolation bound of the base of cylinder $\alpha$, and shows that this cannot be lowered.
+
+\textbf{This paper.} Theorem~\ref{thm:lin} gives a second, independent criterion for arbitrary subspaces $V_i$: if restriction $V_i\to F^{T_i}$ is onto, where $T_i$ is the set of $i$-th coordinates of all points of bases through coordinate $i$, then gluing holds, over every field and for every $m$; for hyperplane cylinders the condition is necessary. The proof is a few lines of Lagrange interpolation, and the statement is close to known arguments: for $m=2$ and cylinders that are rows and columns it is the lemma on zero rectangles of Kalachev and Panteleev \cite[Lemma~7]{KP}, and for hyperplane cylinders and polynomial spaces $V_i$ it is \cite[Proposition~4.11(a)]{UPE}. We include it because it applies to every linear code and because the curve results below rest on it. The companion note \cite{RM}, by the same author and released at the same time, uses the same statement as Theorem~\ref{thm:lin}.
+
+For Riemann--Roch spaces on products of smooth projective curves over a finite field, Theorem~\ref{thm:lin} gives gluing when $\deg D_i\ge|T_i|+2g_i-1$ (Corollary~\ref{cor:curves}); the genus enters once per coordinate, whatever the number of cylinders. For any divisor of degree $|T_i|+2g_i-2$ the restriction to $T_i$ fails to be onto exactly when $D_i\sim K+T_i$ (Remark after Theorem~\ref{thm:sharp}). Theorem~\ref{thm:sharp} treats one-point divisors and shows that $\deg D_i=|T_i|+2g_i-2$ fails on hyperelliptic curves (including $\mathbb{P}^1$ and elliptic curves) when $D_i$ is supported at a rational ramification point of the degree-two map $x$ and $T_i$ consists of fibres of $x$ with two rational points, and on Hermitian curves when $T_i$ consists of fibres of $x$. Both follow from the Riemann--Roch theorem; they are a sharpness benchmark, not a deep new theorem.
+
+When a base has many points but admits interpolation by functions of small pole order, $|T_i|$ is large and Corollary~\ref{cor:curves} is weak. Theorem~\ref{thm:ag} carries the recursive lift of \cite[Lemma~4 and Theorem~1]{CG} from polynomials to one-point Riemann--Roch spaces $L(d_iP_i)$, replacing the factor $X_j-a_j$ by a function of pole order $\sigma_i$ that vanishes at one point of $S_i$ and not at another; $\sigma_i\le2g_i+1$. The two criteria can be used on different coordinates. On $H_9^3$, the third power of the Hermitian curve over $\mathbb{F}_9$, with three $9$-point bases of interpolation pole order $4$ through coordinate~$0$, Corollary~\ref{cor:curves} asks $\deg D_0\ge32>|S_0|=27$, while Theorem~\ref{thm:ag} applies at $d_0=20$ (Computational result~\ref{cr:h9}, Figure~\ref{fig:main}(a)).
+
+Theorem~\ref{thm:sym} turns to symmetric and alternating polynomials of degree less than $h$ in each variable, glued along the hyperplanes $X_i=a$, $a\in A$, over every field. The lift is the Boolean sum $\mathrm{id}-\prod_j(\mathrm{id}-P_j)$ of the univariate interpolation projectors $P_j$, the construction of Gordon's blending-function methods \cite{G71}, and the proof that it restricts correctly on the hyperplanes is the argument of Tan and Zhu \cite[Proposition~4.11(a)]{UPE}. We record that, applied to compatible symmetric data, it is symmetric with coefficients $\pm1$, so no division by $m!$ occurs; add a reduction for $h<|A|$; and reduce the alternating case to the symmetric one by the classical Vandermonde factorization, in every characteristic. For total degree the analogous statement fails: data of total degree $4$ may need an extension of total degree $5$.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\footnotesize]
+\input{figures/fig1.tex}
+\end{tikzpicture}
+\caption{(a) Degree needed in coordinate $0$ on $H_9^3$ ($g=3$, $|S_0|=27$, $\sigma=4$) for $s$ pairwise disjoint $9$-point bases through coordinate $0$ that admit interpolation in pole order $4$: Corollary~\ref{cor:curves} asks $|T_0|+2g-1=9s+5$ (grey), Theorem~\ref{thm:ag} asks $s(4+4)-4$ (hatched); the dashed line is $|S_0|$. Values from the two formulas (exact); \texttt{verify/check.py} runs Theorem~\ref{thm:ag}'s construction for $s=2,3$. (b) Rank of evaluation at $T$ on $L(dP_\infty)$ on $H_9$ for $T$ two fibres of $x$ ($|T|=6$, black dots) and $\dim L(dP_\infty)$ (circles), $d=0,\dots,14$, computed exactly by \texttt{verify/check.py}: the rank is $|T|-1$ at $d=|T|+2g-2=10$ (Theorem~\ref{thm:sharp}) and $|T|$ from $d=|T|+2g-1=11$ on (Corollary~\ref{cor:curves}).}
+\label{fig:main}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Statements of this kind. ``Hyperplanes'' are cylinders with $|I|=1$; $T_i$, $\sigma_i$, $w_\alpha$ as in Section~\ref{sec:results}. Theorem numbers were read in the sources at the versions cited.}
+\label{tab:known}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{3.7cm}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{4.0cm}@{}}
+\toprule
+Source & Spaces $V_i$, cylinders & Field & Condition \\
+\midrule
+\cite[Lemma~7]{KP} & any linear codes, $m=2$, hyperplanes & finite field & $|T_i|<d(\cC_i)$ \\
+\cite[Prop.~4.11(a)]{UPE} & polynomials, $\deg_i<h_i$; hyperplanes, any $m$ & algebraically closed, char.\ 2 (argument field-free) & $h_i\ge w_i$ \\
+\cite[Theorem~1]{CG} & polynomials, $\deg_i<h_i$; any cylinders, any $m$ & every field & $h_i\ge\max\{1,\sum_{\alpha\ni i}w_\alpha\}$, sharp \\
+\cite[Theorem~8.5]{DH} & $L(MP_\infty)$ on curves, $m=3$, three non-axis pair divisors & finite field & $M>2g-2$, $n_{\min}>3M+4a$ \\
+Theorem~\ref{thm:lin} & any subspaces, any cylinders, any $m$ & every field & $V_i\to F^{T_i}$ onto \\
+Cor.~\ref{cor:curves}, Thm.~\ref{thm:sharp} & $L(D_i)$ on curves & finite field & $\deg D_i\ge|T_i|+2g_i-1$; $-2$ fails \\
+Theorem~\ref{thm:ag} & $L(d_iP_i)$ on curves & finite field & $d_i\ge\sum_{\alpha\ni i}(w_\alpha+\sigma_i)-\sigma_i$ \\
+Theorem~\ref{thm:sym} & $\Sym_h$, $\Alt_h$; hyperplanes $X_i=a$ & every field & none ($h\ge m$ for $\Alt_h$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Relation to Ding and Hsieh.} Ding and Hsieh \cite[Theorem~8.5]{DH} prove exact generation of the sum code on the footprint of a carrier made of three pair divisors on a product of three curves, which are not unions of coordinate cylinders; their argument includes a support-localization step. Theorems~\ref{thm:lin} and~\ref{thm:ag} concern unions of coordinate cylinders only and do not replace \cite[Theorem~8.5]{DH}: on such a carrier the projections $T_i$ meet almost every point and the pieces do not admit interpolation of small pole order.
+
+\textbf{Prior-work search.} On 21 December 2026 we searched arXiv, OpenAlex (including works citing \cite{DH} and \cite{CG}), TheoremSearch, zbMATH Open, Zenodo and GitHub (pull requests, issues and code, including the repositories \url{google-deepmind/formal-conjectures} and \url{lefttosolve2/open-math-agents}), by name and by the objects in words (tensor products of algebraic-geometry codes on unions of coordinate cylinders; interpolation on unions of lines in products of curves; symmetric polynomial interpolation on hyperplanes; Boolean-sum interpolation of symmetric polynomials in positive characteristic; Vandermonde divisibility of alternating polynomials in characteristic two). The sweep returned 618 hits with 0 channel errors; the log is in the archive. We found no earlier statement of Theorem~\ref{thm:ag} or of the separation-cost bound, and no earlier source for the reduction for $h<|A|$ in Theorem~\ref{thm:sym}(1). This is not a claim of priority. The Boolean-sum restriction argument for hyperplane data is \cite[Proposition~4.11(a)]{UPE}; that the Boolean sum of compatible symmetric data is symmetric is a one-line observation, and the factorization of alternating polynomials as $\Delta_m$ times a symmetric polynomial is classical. Theorem~\ref{thm:lin} is an elementary lemma of the kind used in the product-code literature; its case $m=2$ with hyperplanes is \cite[Lemma~7]{KP}. Corollary~\ref{cor:curves} and Theorem~\ref{thm:sharp} are consequences of the Riemann--Roch theorem.
+
+\section{Setting and results}\label{sec:results}
+
+\textbf{Notation.} $F$ is a field, $m\ge1$, $S_1,\dots,S_m$ are finite nonempty sets, $G=\prod_iS_i$, and for $J\subseteq[m]$ we write $J^c=[m]\setminus J$, $S_J=\prod_{j\in J}S_j$, $F^{S_J}$ for the functions $S_J\to F$ (so $F^{S_\emptyset}=F$), and $p_K$ for the restriction of $p\in S_J$ to $K\subseteq J$. For $f\in F^{S_J}$, $K\subseteq J$ and $q\in S_K$, $\res{f}{x_K=q}\in F^{S_{J\setminus K}}$ is obtained by fixing $x_K=q$. For subspaces $V_i\subseteq F^{S_i}$ let $V_J=\bigotimes_{j\in J}V_j\subseteq F^{S_J}$, the span of the functions $x\mapsto\prod_{j\in J}v_j(x_j)$, $v_j\in V_j$ ($V_\emptyset=F$). Restriction maps $V_J$ into $V_{J\setminus K}$. We use the standard fact
+\begin{itemize}
+\item[(T)] For vector spaces $U_i$ over $F$ (of any dimension) and subspaces $V_i\subseteq U_i$, $\bigcap_{i\in J}\bigl(V_i\otimes\bigotimes_{j\in J\setminus\{i\}}U_j\bigr)=\bigotimes_{i\in J}V_i$ in $\bigotimes_{i\in J}U_i$: extend bases of the $V_i$ to bases of $U_i$; an element lies in $V_i\otimes\bigotimes_{j\ne i}U_j$ iff its coefficients vanish on the product basis vectors whose $i$-th factor is not in the basis of $V_i$. We use it with $U_i=F^{S_i}$ (so $\bigotimes_{i\in J}V_i=V_J\subseteq F^{S_J}$) and in Section~\ref{sec:pf-ag}.
+\end{itemize}
+
+A \emph{cylinder family} is a finite indexed family $\cF=(I_\alpha,W_\alpha)_{\alpha=1}^s$, repetitions allowed, with $\emptyset\ne I_\alpha\subseteq[m]$ and $\emptyset\ne W_\alpha\subseteq S_{I_\alpha}$. The cylinder of $(\alpha,p)$, $p\in W_\alpha$, is $\{x\in G:x_{I_\alpha}=p\}$; $Z$ is the union of all cylinders, and
+\[
+T_i=\{p_i:\ \alpha\text{ with }i\in I_\alpha,\ p\in W_\alpha\}\subseteq S_i .
+\]
+A \emph{datum} is a family $g_{\alpha,p}\in V_{I_\alpha^c}$ ($\alpha\in[s]$, $p\in W_\alpha$). It is \emph{compatible} if $\res{g_{\alpha,p}}{x_{I_\beta\setminus I_\alpha}=q_{I_\beta\setminus I_\alpha}}=\res{g_{\beta,q}}{x_{I_\alpha\setminus I_\beta}=p_{I_\alpha\setminus I_\beta}}$ in $F^{S_{(I_\alpha\cup I_\beta)^c}}$ whenever $p_{I_\alpha\cap I_\beta}=q_{I_\alpha\cap I_\beta}$, and an \emph{extension} is $g\in V_{[m]}$ with $\res{g}{x_{I_\alpha}=p}=g_{\alpha,p}$ for all $\alpha,p$. Compatibility is necessary for an extension to exist.
+
+\textbf{Codes.} Pair $F^{S_i}$ with itself by $\sum_{c}u(c)v(c)$ and let $\cC_i=V_i^\perp$. A \emph{direction-$j$ line} is a set $\{x\in G:x_{j^c}=y\}$; a \emph{line codeword} is an array on $G$ supported on a direction-$j$ line whose restriction, indexed by $x_j$, lies in $\cC_j$. Let $\cB=\sum_i\cC_i\otimes F^{S_{\{i\}^c}}$ (the span of all line codewords), $F^Z\subseteq F^G$ the arrays supported in $Z$, and $L\subseteq\cB\cap F^Z$ the span of the line codewords on \emph{free-direction lines}: direction-$j$ lines with $j\notin I_\alpha$ contained in the cylinder of some $(\alpha,p)$.
+
+\begin{theorem}[Linear codes]\label{thm:lin}
+Let $V_i\subseteq F^{S_i}$ be subspaces and $\cF$ a cylinder family.
+\begin{enumerate}
+\item If for every $i$ the restriction map $V_i\to F^{T_i}$ is onto (no condition when $T_i=\emptyset$), then every compatible datum has an extension.
+\item Under the same hypothesis, $\cB\cap F^Z=L$.
+\item The hypothesis holds whenever $|T_i|<d(\cC_i)$ for every $i$ (with $d(\{0\})=\infty$).
+\item Conversely, let $i\in[m]$ and $T\subseteq S_i$ be such that $V_i\to F^T$ is not onto, and let $V_j\ne\{0\}$ for $j\ne i$. Then the family of hyperplane cylinders $(\{i\},\{x\})$, $x\in T$, has $T_i=T$, a compatible datum without extension, and $\cB\cap F^Z\ne L$.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}
+(a) For $m=2$, with the rows and columns outside $A_1\times A_2$ as cylinders, (2)--(3) is \cite[Lemma~7]{KP}: a codeword of $\cC_1\otimes F^{S_2}+F^{S_1}\otimes\cC_2$ vanishing on $A_1\times A_2$ with $|S_i\setminus A_i|<d(\cC_i)$ is a sum of rows and columns outside $A_1\times A_2$.
+(b) For $V_i$ the evaluations of polynomials of degree less than $h_i$ on $S_i\subseteq F$, the hypothesis reads $h_i\ge|T_i|$. This and the condition $h_i\ge\max\{1,\sum_{\alpha\ni i}w_\alpha\}$ of \cite[Theorem~1]{CG} do not imply each other. If $W_1=\{(0,0),(1,0)\}$ on $I_1=\{1,2\}$ and $W_2=\{(0,1),(1,1)\}$ on $I_2=\{1,3\}$ in $\mathbb{F}_5^3$, then $T_1=\{0,1\}$ and the hypothesis of Theorem~\ref{thm:lin} is $h_1\ge2$, while each base has least interpolation bound $2$ and \cite[Theorem~1]{CG} asks $h_1\ge4$. Conversely, the four points $(0,0),(1,1),(2,0),(3,1)$ of $\mathbb{F}_5^2$ admit interpolation with bound $2$ (the evaluation matrix of $1,X_1,X_2,X_1X_2$ at them has determinant $1$ in $\mathbb{F}_5$), so for this one base \cite[Theorem~1]{CG} asks $h_1\ge2$ while the hypothesis of Theorem~\ref{thm:lin} is $h_1\ge|T_1|=4$.
+(c) For hyperplane cylinders and polynomial spaces, Theorem~\ref{thm:lin}(1) is \cite[Proposition~4.11(a)]{UPE} (stated there over $\overline{\mathbb F}_2$; its Boolean-sum proof uses no property of the field).\\ (d) The companion note \cite{RM} on rank-metric codes uses the same statement as Theorem~\ref{thm:lin}.
+\end{remark}
+
+\textbf{Curves.} From here to Theorem~\ref{thm:ag}, $F$ is a finite field and a \emph{curve} is a smooth projective geometrically irreducible curve over $F$, as in \cite[\S2.1]{DH} and \cite[\S4.1]{MO}. For a divisor $D$, $L(D)=\{f:(f)+D\ge0\}\cup\{0\}$ and $\ell(D)=\dim L(D)$. For finite $S\subseteq C(F)\setminus\operatorname{Supp}D$, $\mathrm{ev}_S:L(D)\to F^S$ is evaluation.
+
+\begin{corollary}[Products of curves]\label{cor:curves}
+Let $C_1,\dots,C_m$ be curves of genera $g_i$, $D_i$ divisors on $C_i$, $S_i\subseteq C_i(F)\setminus\operatorname{Supp}D_i$ finite nonempty, $V_i=\mathrm{ev}_{S_i}(L(D_i))$, and $\cF$ a cylinder family. Suppose $\deg D_i\ge|T_i|+2g_i-1$ for every $i$ with $T_i\ne\emptyset$.
+\begin{enumerate}
+\item $V_i\to F^{T_i}$ is onto for every $i$, so (1) and (2) of Theorem~\ref{thm:lin} hold; here $\cC_i=V_i^\perp$ is the residue code $C_\Omega(S_i,D_i)$ \cite[Proposition~2.8]{DH}.
+\item If moreover $\deg D_i<|S_i|$ for every $i$, then every family $g_{\alpha,p}\in\bigotimes_{j\notin I_\alpha}L(D_j)$ that is compatible (restrictions taken by evaluating factors at points) is the family of restrictions of some $g\in\bigotimes_iL(D_i)$.
+\end{enumerate}
+\end{corollary}
+
+\begin{theorem}[Sharpness]\label{thm:sharp}
+Let $C$ be a curve of genus $g$ over $F$, $P_\infty\in C(F)$, $k\ge1$, and suppose one of the following.
+\begin{enumerate}
+\item[(a)] There is a function $x$ on $C$ whose divisor of poles is $2P_\infty$, and $x_1,\dots,x_k\in F$ are distinct values such that $x-x_t$ has two distinct rational zeros $Q_t,Q'_t$ for each $t$; $T=\{Q_t,Q'_t:t\le k\}$, $|T|=2k$. (This covers $\mathbb{P}^1$ with $x$ of degree two, elliptic curves, and hyperelliptic curves, with $P_\infty$ a rational ramification point of $x$.)
+\item[(b)] $C$ is the Hermitian curve $y^q+y=x^{q+1}$ over $F=\mathbb{F}_{q^2}$, $q\ge2$ a prime power, $P_\infty$ its point at infinity, $1\le k\le q^2$, and $T$ is the union of the fibres $\{x=x_t\}$, $t\le k$, of $k$ distinct $x_t\in\mathbb{F}_{q^2}$; $|T|=qk$.
+\end{enumerate}
+Let $D=(|T|+2g-2)P_\infty$. Then evaluation $L(D)\to F^T$ has rank $|T|-1$, while for $D'=(|T|+2g-1)P_\infty$ it is onto. Consequently, in the setting of Corollary~\ref{cor:curves} with $C_i=C$, $D_i=D$, $T\subseteq S_i$, and $\mathrm{ev}_{S_j}(L(D_j))\ne\{0\}$ for $j\ne i$ (for instance $D_j=0$), the hyperplane cylinders $(\{i\},\{x\})$, $x\in T$, carry a compatible datum without extension in $\bigotimes_jV_j$, and $\cB\cap F^Z\ne L$; if moreover $\deg D_j<|S_j|$ for all $j$ (in case (b): $qk+q^2-q-2<|S_i|\le q^3$), the section form of Corollary~\ref{cor:curves}(2) fails as well.
+\end{theorem}
+
+\begin{remark}
+For any divisor $D$ on a curve $C$ with $\deg D=|T|+2g-2$, $T\ne\emptyset$ and $T\cap\operatorname{Supp}D=\emptyset$, evaluation $L(D)\to F^T$ has rank $|T|-1$ if $D\sim K+T$ and is onto otherwise. Indeed, by (R1) and (R3) below, $\ell(D)=|T|+g-1$ (as $\deg(K-D)<0$) and $\ell(D-T)=g-1+\ell(K+T-D)$, where $\ell(K+T-D)\le1$ since $\deg(K+T-D)=0$, with equality iff $K+T-D$ is principal. So Corollary~\ref{cor:curves} cannot be improved on any curve, whenever a divisor $D\sim K+T$ with support disjoint from $S_i$ is available. Theorem~\ref{thm:sharp} is the case of one-point divisors $D=(|T|+2g-2)P_\infty$, where the condition says that $(2g-2)P_\infty+|T|P_\infty-T$ is canonical; in the cases of Theorem~\ref{thm:sharp}, $T\sim|T|P_\infty$ (proof of Theorem~\ref{thm:sharp}), so this is the statement that $(2g-2)P_\infty$ is canonical.
+\end{remark}
+
+\textbf{One-point spaces.} For a curve $C$, $P\in C(F)$ and finite $S\subseteq C(F)\setminus\{P\}$ with $|S|\ge2$, let
+\[
+\sigma(C,S)=\min\bigl\{d\ge1:\ \text{for all }a\ne p\text{ in }S\text{ there is }s\in L(dP)\text{ with }s(a)=0\ne s(p)\bigr\},
+\]
+and $\sigma(C,S)=1$ if $|S|=1$. By Riemann--Roch $\sigma(C,S)\le2g+1$ (Section~\ref{sec:pf-ag}). On $\mathbb{P}^1$ with $P=\infty$, $\sigma=1$ ($s=X-a$); on the Hermitian curve, $\sigma\le q+1$ ($x-x(a)$ or $y-y(a)$, of pole orders $q$ and $q+1$). A \emph{weighted cylinder family} is $(I_\alpha,W_\alpha,w_\alpha)_\alpha$ with $(I_\alpha,W_\alpha)$ a cylinder family, integers $w_\alpha\ge0$ and \emph{delta interpolants} $L^{(\alpha)}_p\in\bigotimes_{j\in I_\alpha}L(w_\alpha P_j)$, $p\in W_\alpha$, with $L^{(\alpha)}_p(q)=\mathbf 1_{p=q}$ for $p,q\in W_\alpha$.
+
+\begin{theorem}[Pole-order bound on products of curves]\label{thm:ag}
+Let $C_1,\dots,C_m$ be curves, $P_i\in C_i(F)$, $S_i\subseteq C_i(F)\setminus\{P_i\}$ finite nonempty, $\sigma_i=\sigma(C_i,S_i)$, and $(I_\alpha,W_\alpha,w_\alpha)_\alpha$ a weighted cylinder family. Let $U\subseteq[m]$, and let $D_1,\dots,D_m$ be divisors such that
+\begin{itemize}
+\item for $i\in U$: $\operatorname{Supp}D_i\cap S_i=\emptyset$ and $L(D_i)\to F^{T_i}$ is onto (for instance $\deg D_i\ge|T_i|+2g_i-1$);
+\item for $i\notin U$: $D_i=d_iP_i$ with $d_i\ge\max\bigl\{0,\ \sum_{\alpha:\,i\in I_\alpha}(w_\alpha+\sigma_i)-\sigma_i\bigr\}$.
+\end{itemize}
+\begin{enumerate}
+\item Every compatible family $g_{\alpha,p}\in\bigotimes_{j\notin I_\alpha}L(D_j)$ is the family of restrictions of some $g\in\bigotimes_iL(D_i)$.
+\item If moreover $\deg D_i<|S_i|$ for every $i$, then $\cB\cap F^Z=L$ for $V_i=\mathrm{ev}_{S_i}(L(D_i))$.
+\end{enumerate}
+\end{theorem}
+
+For $C_i=\mathbb{P}^1$, $P_i=\infty$, $U=\emptyset$, $w_\alpha=w'_\alpha-1$ and $d_i=h_i-1$, the bound reads $h_i\ge\sum_{\alpha\ni i}w'_\alpha$ (or $h_i\ge1$): this is \cite[Theorem~1]{CG}, whose proof Theorem~\ref{thm:ag}'s follows. With $U=[m]$ it is the section form of Corollary~\ref{cor:curves} without the condition $\deg D_i<|S_i|$.
+
+\begin{compres}[Products of Hermitian curves]\label{cr:h9}
+On $H_9^3$ ($H_9$: $y^3+y=x^4$ over $\mathbb{F}_9$, $g=3$, $|S_i|=27$ affine points, $\sigma_i=4$), let $W_1,W_2,W_3$ be $9$-point bases on $I=\{0,1\}$, $\{0,2\}$, $\{0,1\}$, whose first coordinates are distinct ($|T_0|=27$), each admitting delta interpolants in $L(4P)\otimes L(4P)$ (found by a seeded search and checked by rank). Theorem~\ref{thm:ag} applies with $(d_0,d_1,d_2)=(20,12,4)$, where Corollary~\ref{cor:curves} asks $d_0\ge32>27$; with $W_1,W_2$ only, it applies at $(12,4,4)$ where Corollary~\ref{cor:curves} asks $d_0\ge23$, and the dual form was checked directly: $\dim(\cB\cap F^Z)=\dim L=432$, $|Z|=486$. For five single points ($w=0$) on $I=\{0,1\}$ or $\{0,2\}$, the mixed bound with $U=\{0\}$ applies at $(10,8,4)$, where the pole-order bound alone asks $d_0\ge16$.
+\end{compres}
+
+\textbf{Symmetric and alternating polynomials.} Now $F$ is any field, $m\ge2$, $h\ge1$,
+\[
+\Sym_h(m)=\{f\in F[X_1,\dots,X_m]:f\text{ symmetric},\ \deg_if<h\ \forall i\},
+\]
+and $\Alt_h(m)$ is the set of $f$ with $\deg_if<h$, $f(X_{\pi(1)},\dots,X_{\pi(m)})=\operatorname{sgn}(\pi)f(X)$ for all $\pi\in S_m$, and $\res{f}{X_i=X_j}=0$ for $i<j$ (automatic from the sign rule when $\operatorname{char}F\ne2$: swapping $X_i,X_j$ fixes $\res{f}{X_i=X_j}$ and changes its sign). For $m=2$, $\Sym_h(1)=\Alt_h(1)=F[X]_{<h}$. Let $A\subseteq F$ be finite nonempty, $k=|A|$.
+
+\begin{theorem}[Symmetric and alternating polynomials]\label{thm:sym}
+\begin{enumerate}
+\item Let $g_a\in\Sym_h(m-1)$, $a\in A$, satisfy $g_a(b,X_3,\dots,X_m)=g_b(a,X_3,\dots,X_m)$ for all $a,b\in A$ (for $m=2$: $g_a(b)=g_b(a)$). Then there is $f\in\Sym_h(m)$ with
+\[\res{f}{X_i=a}=g_a(X_1,\dots,\widehat{X_i},\dots,X_m)\quad\text{for all }i\in[m],\ a\in A;\] it is unique if $h\le k$. For $h\ge k$ one such $f$ is
+\begin{equation}\label{eq:boolean}
+f=\sum_{\emptyset\ne J\subseteq[m]}(-1)^{|J|-1}\sum_{a_J\in A^J}\Bigl(\prod_{j\in J}P_{a_j}(X_j)\Bigr)\,g_{a_J}(X_{J^c}),
+\end{equation}
+where $P_a(X)=\prod_{b\in A\setminus\{a\}}(X-b)/(a-b)$ and $g_{a_J}$ is $g_{a_{j_0}}$ with $|J|-1$ arguments set to $(a_j)_{j\in J\setminus\{j_0\}}$ and the others equal to $X_{J^c}$ (well defined, see the proof).
+\item Let $h\ge m$, and let $g_a\in\Alt_h(m-1)$ in the variables $X_2,\dots,X_m$ satisfy $g_a(b,X_3,\dots,X_m)=-g_b(a,X_3,\dots,X_m)$ for all $a,b\in A$ and $\res{g_a}{X_j=a}=0$ for $2\le j\le m$. Then there is $f\in\Alt_h(m)$ with $f(a,X_2,\dots,X_m)=g_a$ and $f(X_1,\dots,X_{i-1},a,X_{i+1},\dots,X_m)=(-1)^{i-1}g_a(X_1,\dots,\widehat{X_i},\dots,X_m)$ for all $i$ and $a\in A$. Moreover $q\mapsto\Delta_mq$, $\Delta_m=\prod_{i<j}(X_i-X_j)$, is a bijection $\Sym_{h-m+1}(m)\to\Alt_h(m)$.
+\item For total degree the analogue fails: with $m=3$, $A=\{0,1\}$, $g_0=0$ and $g_1=Y^2Z^2$ (compatible, symmetric, total degree $4$), no symmetric $f$ of total degree at most $4$ has $f(0,Y,Z)=0$ and $f(1,Y,Z)=Y^2Z^2$, while $f=XYZ(XY+XZ+YZ-X-Y-Z+1)$, of total degree $5$, does, over every field.
+\end{enumerate}
+\end{theorem}
+
+The conditions on the data in (1) and (2) are necessary. For hyperplane data without symmetry, the gluing in (1) with $h\ge k$ is \cite[Proposition~4.11(a)]{UPE} (and the case of hyperplane cylinders of Theorem~\ref{thm:lin}). Formula~\eqref{eq:boolean} is the Boolean sum $\mathrm{id}-\prod_{j=1}^m(\mathrm{id}-\mathcal P_j)=\sum_{\emptyset\ne J}(-1)^{|J|-1}\prod_{j\in J}\mathcal P_j$ of the projectors $(\mathcal P_jf)(X)=\sum_{a\in A}P_a(X_j)\,\res{f}{X_j=a}$, written in terms of the data, as in the blending-function methods of Gordon \cite{G71}; for the Boolean sum $P\oplus Q=P+Q-PQ$ of two projectors see for example \cite[\S5]{K16}.
+
+\section{Proofs}\label{sec:proofs}
+
+Table~\ref{tab:map} shows how the statements depend on each other and on cited facts.
+
+\begin{table}[htbp]
+\centering
+\caption{Proof map. (T) is in Section~\ref{sec:results}; (R1)--(R4) are in Section~\ref{sec:pf-curves}.}
+\label{tab:map}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Statement & uses & proved in \\
+\midrule
+Lemma~\ref{lem:dual} (duality) & (T), dimension count & \S\ref{sec:pf-lin} \\
+Theorem~\ref{thm:lin} & Lagrange vectors; Lemma~\ref{lem:dual} for (2), (4) & \S\ref{sec:pf-lin} \\
+Corollary~\ref{cor:curves} & Theorem~\ref{thm:lin}, (R1)--(R3) & \S\ref{sec:pf-curves} \\
+Theorem~\ref{thm:sharp} & (R1)--(R4), Theorem~\ref{thm:lin}(4) & \S\ref{sec:pf-curves} \\
+Lemma~\ref{lem:lift} (recursive lift) & delta interpolants, separating functions & \S\ref{sec:pf-ag} \\
+Theorem~\ref{thm:ag} & Lemma~\ref{lem:lift}, induction on $|U|$; Lemma~\ref{lem:dual} for (2) & \S\ref{sec:pf-ag} \\
+Theorem~\ref{thm:sym} & Lagrange interpolation, unique factorization in $F[X]$ & \S\ref{sec:pf-sym} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Duality, and Theorem~\ref{thm:lin}}\label{sec:pf-lin}
+
+\begin{lemma}[Duality]\label{lem:dual}
+For any subspaces $V_i\subseteq F^{S_i}$ and any cylinder family, $\cB\cap F^Z=L$ if and only if every compatible datum has an extension.
+\end{lemma}
+
+\begin{proof}
+For a subspace $X\subseteq F^Z$ let $X^\circ\subseteq F^Z$ be its annihilator for $\sum_{z\in Z}\varphi(z)M(z)$; $X\mapsto X^\circ$ is injective and reverses inclusion, so, as $L\subseteq\cB\cap F^Z$, $L=\cB\cap F^Z$ iff $L^\circ\subseteq(\cB\cap F^Z)^\circ$.
+\emph{Step 1.} $\cB^\perp=\bigcap_i\bigl(\cC_i^\perp\otimes F^{S_{\{i\}^c}}\bigr)=\bigcap_i\bigl(V_i\otimes F^{S_{\{i\}^c}}\bigr)=V_{[m]}$ by (T), since an array is orthogonal to $\cC_i\otimes F^{S_{\{i\}^c}}$ iff its restriction to every direction-$i$ line lies in $\cC_i^\perp=V_i$. The restriction map $V_{[m]}\to F^Z$ has kernel $\cB^\perp\cap F^{G\setminus Z}=(\cB+F^Z)^\perp$, so its image has dimension $(|G|-\dim\cB)-(|G|-\dim(\cB+F^Z))=|Z|-\dim(\cB\cap F^Z)$; it is contained in $(\cB\cap F^Z)^\circ$, which has that dimension. So $(\cB\cap F^Z)^\circ=\{\res{g}{Z}:g\in V_{[m]}\}$.
+\emph{Step 2.} $\varphi\in L^\circ$ iff for every free-direction line $\ell$, of direction $j$, $\res{\varphi}{\ell}\in\cC_j^\perp=V_j$. On the cylinder of $(\alpha,p)$, identified with $S_{I_\alpha^c}$, this holds for all free directions iff $\res{\varphi}{\text{cylinder}}\in\bigcap_{j\in I_\alpha^c}\bigl(V_j\otimes F^{S_{I_\alpha^c\setminus\{j\}}}\bigr)=V_{I_\alpha^c}$, by (T) (no condition if $I_\alpha=[m]$). So $L^\circ$ is the set of functions on $Z$ whose restrictions $g_{\alpha,p}$ to the cylinders lie in $V_{I_\alpha^c}$; such restrictions are a compatible datum, and every compatible datum arises from exactly one function on $Z$ (compatibility says the values agree at points of two cylinders).
+\emph{Step 3.} By Steps 1--2, $L=\cB\cap F^Z$ iff every compatible datum is the restriction of some $g\in V_{[m]}$.
+\end{proof}
+
+\emph{Proof of Theorem~\ref{thm:lin}.} (1) For $i$ with $T_i\ne\emptyset$ choose $\lambda^{(i)}_y\in V_i$ ($y\in T_i$) with $\lambda^{(i)}_y(y')=\mathbf 1_{y=y'}$ for $y'\in T_i$, by surjectivity. Put $g^{(0)}=0$. For $t=1,\dots,s$ assume $\res{g^{(t-1)}}{x_{I_\alpha}=q}=g_{\alpha,q}$ for $\alpha<t$, $q\in W_\alpha$; for $p\in W_t$ let $r_p=g_{t,p}-\res{g^{(t-1)}}{x_{I_t}=p}\in V_{I_t^c}$ and
+\[
+g^{(t)}(x)=g^{(t-1)}(x)+\sum_{p\in W_t}\Bigl(\prod_{i\in I_t}\lambda^{(i)}_{p_i}(x_i)\Bigr)r_p(x_{I_t^c})\ \in V_{[m]} .
+\]
+At $x_{I_t}=p'\in W_t$ only $p=p'$ survives, since $p_i,p'_i\in T_i$; so $\res{g^{(t)}}{x_{I_t}=p'}=g_{t,p'}$. For $\alpha<t$, $q\in W_\alpha$ and $p\in W_t$: if $p_i\ne q_i$ for some $i\in I_t\cap I_\alpha$, the factor $\lambda^{(i)}_{p_i}(q_i)=0$ kills the $p$-term at $x_{I_\alpha}=q$; otherwise, by compatibility and the induction hypothesis, $\res{r_p}{x_{I_\alpha\setminus I_t}=q_{I_\alpha\setminus I_t}}=\res{g_{\alpha,q}}{x_{I_t\setminus I_\alpha}=p_{I_t\setminus I_\alpha}}-\res{g_{\alpha,q}}{x_{I_t\setminus I_\alpha}=p_{I_t\setminus I_\alpha}}=0$, so the $p$-term, whose factor $r_p$ is evaluated at $x_{I_\alpha\setminus I_t}=q_{I_\alpha\setminus I_t}$, again vanishes at $x_{I_\alpha}=q$. Thus $g=g^{(s)}$ extends the datum.
+(2) follows from (1) and Lemma~\ref{lem:dual}.
+(3) If $V_i\to F^{T_i}$ is not onto, some nonzero $c\in F^{T_i}$ is orthogonal to its image; extended by zero, $c\in V_i^\perp=\cC_i$ has weight at most $|T_i|$, so $d(\cC_i)\le|T_i|$.
+(4) Choose $c\in F^T$ outside the image of $V_i$, $v_j\in V_j$ and $b_j\in S_j$ with $v_j(b_j)\ne0$ ($j\ne i$), scaled so that $\prod_{j\ne i}v_j(b_j)=1$, and give the cylinder of $x\in T$ the datum $c_x\prod_{j\ne i}v_j\in V_{\{i\}^c}$. The cylinders are disjoint, so the datum is compatible. If $g\in V_{[m]}$ extended it, then $u=\res{g}{x_{\{i\}^c}=b}\in V_i$ would satisfy $u(x)=c_x$ for $x\in T$, which is impossible. By Lemma~\ref{lem:dual}, $\cB\cap F^Z\ne L$. \qed
+
+\subsection{Curves: Corollary~\ref{cor:curves} and Theorem~\ref{thm:sharp}}\label{sec:pf-curves}
+We use the following facts for a curve $C$ of genus $g$ over a finite field.
+\begin{itemize}
+\item[(R1)] (Riemann--Roch, as stated in \cite[Theorem~2.2]{DH} and \cite[\S4.1]{MO}, both citing Stichtenoth's book.) For a canonical divisor $K$, $\deg K=2g-2$ and $\ell(E)-\ell(K-E)=\deg E+1-g$ for every divisor $E$. A nonzero function has as many zeros as poles, so $L(E)=0$ if $\deg E<0$, and $\ell(E)=\deg E+1-g$ if $\deg E>2g-2$ \cite[\S2.2]{DH}; $\ell(E)\le\deg E+1$ if $\deg E\ge0$ \cite[\S4.1]{MO}.
+\item[(R2)] If $E-E'=(\phi)$, multiplication by $\phi$ is an isomorphism $L(E)\to L(E')$ \cite[\S2.2]{DH}.
+\item[(R3)] For distinct rational points $P_1,\dots,P_n$ outside $\operatorname{Supp}E$, the kernel of evaluation $L(E)\to F^n$ is $L(E-\sum_tP_t)$; it is injective if $\deg E<n$ \cite[Proposition~2.5]{DH}.
+\item[(R4)] Nonzero functions with pairwise distinct orders at a point are linearly independent (the order of a sum of terms with distinct orders is the least of them).
+\end{itemize}
+
+\emph{Proof of Corollary~\ref{cor:curves}.} (1) Let $T_i\ne\emptyset$, $E=D_i$, $T=\sum_{y\in T_i}y$. By (R3), the rank of $L(E)\to F^{T_i}$ is $\ell(E)-\ell(E-T)$. As $\deg(E-T)\ge2g_i-1$ and $\deg E>2g_i-2$, (R1) gives $\ell(E)-\ell(E-T)=|T_i|$. Theorem~\ref{thm:lin} applies to $V_i=\mathrm{ev}_{S_i}L(D_i)$, since restriction from $V_i$ to $T_i$ is evaluation on $L(D_i)$.
+(2) By (R3), $\mathrm{ev}_{S_j}:L(D_j)\to V_j$ is bijective, hence so is its tensor product $\bigotimes_{j\in J}L(D_j)\to V_J$, and it commutes with restrictions (both are evaluation). Map the section data to $V$, extend by (1), and pull the extension back. \qed
+
+\emph{Proof of Theorem~\ref{thm:sharp}.} In both cases $\ell((2g-2)P_\infty)=g$. For $g=0$ the degree is negative and (R1) gives $0$. For $g\ge1$: by (R1) with $E=(2g-2)P_\infty$, $\ell(E)=g-1+\ell(K-E)$ and $\ell(K-E)\le1$ as $\deg(K-E)=0$; so $\ell(E)\le g$. Conversely, in case (a) the functions $1,x,\dots,x^{g-1}$ lie in $L((2g-2)P_\infty)$ and have orders $0,-2,\dots,-(2g-2)$ at $P_\infty$, so they are independent by (R4). In case (b), the Hermitian curve has genus $g=q(q-1)/2$, its only point at infinity is the common pole $P_\infty$ of $x$ and $y$, and $(x-\alpha)=\sum_{\beta^q+\beta=\alpha^{q+1}}P_{\alpha,\beta}-qP_\infty$ with $q$ distinct rational points $P_{\alpha,\beta}$, and, for $\beta^q+\beta\ne0$, $(y-\beta)$ has pole divisor $(q+1)P_\infty$ \cite[Example~4.7]{MO}. So $x$ and $y$ have orders $-q$ and $-(q+1)$ at $P_\infty$, and $x^iy^j$ has order $-(iq+j(q+1))$; for $0\le j\le q-1$ these orders are distinct, since $iq+j(q+1)=(i+j)q+j$ determines $j$ and then $i$. The pairs with $j\le q-2$, $i\le q-2-j$ satisfy $iq+j(q+1)\le q^2-q-2=2g-2$, and there are $\sum_{j=0}^{q-2}(q-1-j)=q(q-1)/2=g$ of them; by (R4) they give $g$ independent elements of $L((2g-2)P_\infty)$.
+
+Now $T$ as a divisor satisfies $T-|T|\,P_\infty=\bigl(\prod_t(x-x_t)\bigr)$: in case (a) $(x-x_t)=Q_t+Q'_t-2P_\infty$, since the zero divisor has degree $2$ by (R1) and contains the two distinct points; in case (b) by the divisor of $x-x_t$ above. Hence $D-T\sim(2g-2)P_\infty$ and $\ell(D-T)=g$ by (R2). As $\deg D=|T|+2g-2>2g-2$, $\ell(D)=|T|+g-1$, and by (R3) the rank of $L(D)\to F^T$ is $\ell(D)-\ell(D-T)=|T|-1$. For $D'$ the rank is $|T|$ by the proof of Corollary~\ref{cor:curves}(1). The consequences follow from Theorem~\ref{thm:lin}(4), and, for sections, because under $\deg D_j<|S_j|$ evaluation identifies sections with vectors as in the proof of Corollary~\ref{cor:curves}(2). \qed
+
+\subsection{Products of curves with one-point spaces: Theorem~\ref{thm:ag}}\label{sec:pf-ag}
+\emph{The bound $\sigma\le2g+1$.} For $a\ne p$ in $S$, $\ell((2g+1)P-a)=g+1$ and $\ell((2g+1)P-a-p)=g$ by (R1), so some $s\in L((2g+1)P)$ vanishes at $a$ and not at $p$.
+
+\emph{Functions on the product.} Let $A_j=\bigcup_{d\ge0}L(dP_j)$, the ring of functions regular outside $P_j$, and $\mathcal A=\bigotimes_jA_j$. For $f\in\mathcal A$ let $\pole_j(f)$ be the least $d$ with $f\in L(dP_j)\otimes\bigotimes_{k\ne j}A_k$ ($-\infty$ for $f=0$). Since $L(uP_j)L(vP_j)\subseteq L((u+v)P_j)$, $\pole_j(fg)\le\pole_j(f)+\pole_j(g)$. For $K\subseteq[m]$ and $a\in S_K$, $\res{f}{X_K=a}\in\bigotimes_{j\notin K}A_j$ is obtained by evaluating the factors $j\in K$ at $a_j$; it is a ring homomorphism and does not raise $\pole_j$. A delta interpolant $L^{(\alpha)}_p$ is viewed in $\mathcal A$.
+
+\begin{lemma}[Recursive lift]\label{lem:lift}
+Let $\mathcal R$ be a finite indexed family of weighted cylinders $(I_\alpha,W_\alpha,w_\alpha)$ with delta interpolants, $K\subseteq[m]$, $a\in S_K$, integers $d_j\ge0$ ($j\notin K$) and $h\in\bigotimes_{j\notin K}L(d_jP_j)$ such that
+\begin{itemize}
+\item $d_j\ge\sum_{\alpha\in\mathcal R:\,j\in I_\alpha}(w_\alpha+\sigma_j)-\sigma_j$ for $j\notin K$;
+\item $\res{h}{X_{I_\alpha\setminus K}=p_{I_\alpha\setminus K}}=0$ for every $\alpha\in\mathcal R$ and $p\in W_\alpha$ with $p_{K\cap I_\alpha}=a_{K\cap I_\alpha}$.
+\end{itemize}
+Then there is $F_{\mathrm{out}}\in\mathcal A$ with (1) $\res{F_{\mathrm{out}}}{X_K=a}=h$; (2) $\res{F_{\mathrm{out}}}{X_{I_\alpha}=p}=0$ for all $\alpha\in\mathcal R$, $p\in W_\alpha$; (3) $\pole_jF_{\mathrm{out}}\le d_j$ for $j\notin K$ and $\pole_jF_{\mathrm{out}}\le b_j:=\sum_{\alpha\in\mathcal R:\,j\in I_\alpha}(w_\alpha+\sigma_j)$ for $j\in K$.
+\end{lemma}
+
+\begin{proof}
+This is the proof of \cite[Lemma~4]{CG} with the factor $X_j-a_j$ replaced by a separating function. Induction on $\mu=(|\mathcal R|,|\{\alpha\in\mathcal R:I_\alpha\cap K\ne\emptyset\}|)$ in lexicographic order.
+
+\emph{Base case: $I_\alpha\cap K=\emptyset$ for all $\alpha$} (including $\mathcal R=\emptyset$, $K=\emptyset$). The hypothesis says $\res{h}{X_{I_\alpha}=p}=0$ for all $\alpha,p$; take $F_{\mathrm{out}}=h$ (constant in the coordinates $K$), with $\pole_j=0\le b_j$ for $j\in K$.
+
+\emph{Inductive step.} Choose $\alpha_0=(I_0,W_0,w_0)\in\mathcal R$ with $A:=K\cap I_0\ne\emptyset$, write $L_p=L^{(\alpha_0)}_p$, and put $\mathcal R'=\mathcal R\setminus\{\alpha_0\}$, $B=K\setminus I_0$, $C=I_0\setminus K$, $E=[m]\setminus(K\cup I_0)$, $s_j=\sum_{\alpha\in\mathcal R':\,j\in I_\alpha}(w_\alpha+\sigma_j)$. So $b_j=s_j+(w_0+\sigma_j)\mathbf 1_{j\in I_0}$.
+
+\emph{Case 1: $C=\emptyset$ and $a_{I_0}\in W_0$.} The hypothesis at $p=a_{I_0}$ says $h=0$; take $F_{\mathrm{out}}=0$.
+
+\emph{Case 2: otherwise.} If $C=\emptyset$ put $\mathcal R_{\mathrm{sub}}=\mathcal R'$. If $C\ne\emptyset$ let $W^*=\{q\in S_C:(a_A,q)\in W_0\}$; the functions $\tilde L_q=\res{L_{(a_A,q)}}{X_A=a_A}$ lie in $\bigotimes_{j\in C}L(w_0P_j)$ and are delta interpolants of $W^*$, so put $\mathcal R_{\mathrm{sub}}=\mathcal R'$ plus $(C,W^*,w_0)$ if $W^*\ne\emptyset$. The hypotheses hold for $(\mathcal R_{\mathrm{sub}},K,a,h,d)$: for $j\notin K$ the sum over $\mathcal R_{\mathrm{sub}}$ is at most that over $\mathcal R$ since $C\subseteq I_0$, and the vanishing for the new entry at $q$ is the hypothesis for $\alpha_0$ at $(a_A,q)$. And $\mu$ decreases (the new entry does not meet $K$). By induction there is $F_1$ with $\res{F_1}{X_K=a}=h$, $\res{F_1}{X_{I_\alpha}=q}=0$ for $\alpha\in\mathcal R'$, $\pole_jF_1\le d_j$ ($j\notin K$) and $\pole_jF_1\le s_j$ ($j\in K$, as $j\notin C$). Moreover $\res{F_1}{X_{I_0}=p}=0$ for $p\in W_0$ with $p_A=a_A$ (if $C\ne\emptyset$, $p_C\in W^*$).
+
+For $p\in W_0$ with $p_A\ne a_A$ choose $j(p)\in A$ with $p_{j(p)}\ne a_{j(p)}$ and $s_p\in L(\sigma_{j(p)}P_{j(p)})$ with $s_p(a_{j(p)})=0\ne s_p(p_{j(p)})$ (definition of $\sigma$; $a_{j(p)},p_{j(p)}\in S_{j(p)}$). Let $h_p=\res{F_1}{X_{I_0}=p}$ and $d'_j=d_j$ ($j\in E$), $d'_j=s_j$ ($j\in B$). The hypotheses hold for $(\mathcal R',I_0,p,h_p,d')$: $|\mathcal R'|<|\mathcal R|$; $\pole_jh_p\le d'_j$; $d'_j\ge s_j-\sigma_j$ (for $j\in E$ because $d_j\ge b_j-\sigma_j=s_j-\sigma_j$); and for $\alpha\in\mathcal R'$, $q\in W_\alpha$ with $q_{I_0\cap I_\alpha}=p_{I_0\cap I_\alpha}$, substituting $X_{I_0\setminus I_\alpha}=p_{I_0\setminus I_\alpha}$ in $\res{F_1}{X_{I_\alpha}=q}=0$ gives $\res{h_p}{X_{I_\alpha\setminus I_0}=q_{I_\alpha\setminus I_0}}=0$. By induction there is $H_p$ with $\res{H_p}{X_{I_0}=p}=h_p$, $\res{H_p}{X_{I_\alpha}=q}=0$ for $\alpha\in\mathcal R'$, $\pole_jH_p\le d'_j$ ($j\in B\cup E$) and $\pole_jH_p\le s_j$ ($j\in I_0$). Put
+\[
+F_{\mathrm{out}}=F_1-\sum_{p\in W_0,\ p_A\ne a_A}\frac{s_p(X_{j(p)})}{s_p(p_{j(p)})}\,L_p(X_{I_0})\,H_p .
+\]
+(1) $s_p(a_{j(p)})=0$ and $j(p)\in K$, so the sum vanishes at $X_K=a$. (2) Restriction is a ring homomorphism. For $\alpha\in\mathcal R'$, $F_1$ and all $H_p$ vanish at $X_{I_\alpha}=q$. For $p_0\in W_0$ with $(p_0)_A=a_A$, $F_1$ vanishes at $X_{I_0}=p_0$ and $L_p(p_0)=0$ for every $p$ in the sum. For $(p_0)_A\ne a_A$, only $p=p_0$ survives at $X_{I_0}=p_0$, with first two factors $1$, and gives $h_{p_0}-h_{p_0}=0$. (3) Let $T_p$ be the summand. For $j\in E$: $\pole_jT_p\le d_j$. For $j\in B$: $\le s_j=b_j$. For $j\in A$: $\le\sigma_j\mathbf 1_{j=j(p)}+w_0+s_j\le b_j$. For $j\in C$ ($j\ne j(p)$): $\le w_0+s_j=b_j-\sigma_j\le d_j$ by the first hypothesis. $F_1$ satisfies the same bounds.
+\end{proof}
+
+\emph{Proof of Theorem~\ref{thm:ag}(1).} Induction on $|U|$, for all $m$ at once.
+
+\emph{$U=\emptyset$.} Order the family $\alpha=1,\dots,s$ and put $g^{(0)}=0$. Given $g^{(t-1)}\in\bigotimes_iL(d_iP_i)$ restricting to $g_{\alpha,q}$ for $\alpha<t$, let $r_p=g_{t,p}-\res{g^{(t-1)}}{X_{I_t}=p}\in\bigotimes_{j\notin I_t}L(d_jP_j)$ for $p\in W_t$. As in the proof of Theorem~\ref{thm:lin}(1), compatibility gives $\res{r_p}{X_{I_\alpha\setminus I_t}=q_{I_\alpha\setminus I_t}}=0$ for $\alpha<t$, $q\in W_\alpha$, $q_{I_\alpha\cap I_t}=p_{I_\alpha\cap I_t}$. For $j\notin I_t$, $d_j\ge\sum_{\alpha\ni j}(w_\alpha+\sigma_j)-\sigma_j\ge\sum_{\alpha<t,\,\alpha\ni j}(w_\alpha+\sigma_j)-\sigma_j$, so Lemma~\ref{lem:lift} with $\mathcal R=(\alpha)_{\alpha<t}$, $K=I_t$, $a=p$, $h=r_p$ gives $F_p$ with $\res{F_p}{X_{I_t}=p}=r_p$, vanishing on the cylinders of $\alpha<t$, $\pole_jF_p\le d_j$ ($j\notin I_t$) and $\pole_jF_p\le\sum_{\alpha<t,\,\alpha\ni j}(w_\alpha+\sigma_j)$ ($j\in I_t$). Put $g^{(t)}=g^{(t-1)}+\sum_{p\in W_t}L^{(t)}_pF_p$. It restricts correctly on the cylinders of $t$ (only $p=p'$ survives) and of $\alpha<t$. For $j\in I_t$, $\pole_j(L^{(t)}_pF_p)\le w_t+\sum_{\alpha<t,\,\alpha\ni j}(w_\alpha+\sigma_j)\le\sum_{\alpha\ni j}(w_\alpha+\sigma_j)-\sigma_j\le d_j$. Hence $\pole_jg^{(t)}\le d_j$ for every $j$, and by (T) with $U_j=A_j$, $V_j=L(d_jP_j)$, an element of $\mathcal A$ with $\pole_j\le d_j$ for all $j$ lies in $\bigotimes_jL(d_jP_j)$; so $g^{(t)}\in\bigotimes_iL(d_iP_i)$, and $g=g^{(s)}$.
+
+\emph{$U\ne\emptyset$.} Pick $u\in U$, $U'=U\setminus\{u\}$, and a basis $e_1,\dots,e_r$ of $L(D_u)$ ($r\ge0$). Split the family into $\cF_{\neg u}$ ($u\notin I_\alpha$) and $\cF_u$ ($u\in I_\alpha$).
+\emph{Step 1.} Data on $\cF_{\neg u}$ lie in $\bigotimes_{j\notin I_\alpha}L(D_j)$, which contains the factor $L(D_u)$; write $g_{\alpha,p}=\sum_\ell e_\ell\otimes g^{(\ell)}_{\alpha,p}$. Restrictions act on the other factors, so each $(g^{(\ell)}_{\alpha,p})$ is a compatible family for $\cF_{\neg u}$ on the coordinates $[m]\setminus\{u\}$, where the hypotheses hold with $U'$ (the sets $T_j$ and the sums can only shrink). By induction it extends to $H^{(\ell)}\in\bigotimes_{j\ne u}L(D_j)$, and $g_0=\sum_\ell e_\ell\otimes H^{(\ell)}\in\bigotimes_iL(D_i)$ restricts to $g_{\alpha,p}$ on $\cF_{\neg u}$, for every value of $X_u$. (If $m=1$ then $\cF_{\neg u}=\emptyset$ and $g_0=0$.) If $T_u=\emptyset$, then $\cF=\cF_{\neg u}$ and $g=g_0$.
+\emph{Step 2.} Let $T_u\ne\emptyset$ and choose $\lambda_x\in L(D_u)$ ($x\in T_u$) with $\lambda_x(x')=\mathbf 1_{x=x'}$ on $T_u$. Fix $x\in T_u$. If some $\alpha$ has $I_\alpha=\{u\}$ and $(x)\in W_\alpha$, put $g_x=g_{\alpha,(x)}-\res{g_0}{X_u=x}$ (independent of the choice of $\alpha$, by compatibility). Otherwise form, on the coordinates $[m]\setminus\{u\}$, the family consisting of $\cF_{\neg u}$ with data $0$ and, for $\alpha\in\cF_u$, the bases $W_\alpha^x=\{p_{I_\alpha\setminus\{u\}}:p\in W_\alpha,\ p_u=x\}$ (when nonempty) on $I_\alpha\setminus\{u\}$, with delta interpolants $\res{L^{(\alpha)}_p}{X_u=x}$, weight $w_\alpha$, and data $g_{\alpha,p}-\res{g_0}{X_{I_\alpha}=p}$. These data are compatible: between two members of $\cF_{\neg u}$ trivially; between $\beta\in\cF_{\neg u}$ and $\alpha\in\cF_u$ both sides of the compatibility relation of $g_{\alpha,p}$ and $g_{\beta,q}$ are matched by $g_0$, since $g_0$ restricts to $g_{\beta,q}$; between two members of $\cF_u$ by compatibility of the original data. The hypotheses hold with $U'$, so by induction there is $g_x\in\bigotimes_{j\ne u}L(D_j)$ extending them. In both cases $g_x$ vanishes on $\cF_{\neg u}$ and $g_0+g_x$ restricts to $g_{\alpha,p}$ for $\alpha\in\cF_u$, $p_u=x$ (in the first case by compatibility of $g_{\alpha,(x)}$ with the other data). Put $g=g_0+\sum_{x\in T_u}\lambda_x(X_u)\,g_x\in\bigotimes_iL(D_i)$. On $\cF_{\neg u}$, $g$ restricts like $g_0$; on the cylinder of $(\alpha,p)\in\cF_u$ with $p_u=x$, $\lambda_{x'}(x)=\mathbf 1_{x=x'}$ leaves $g_0+g_x$. \qed
+
+\emph{Proof of Theorem~\ref{thm:ag}(2).} Under $\deg D_i<|S_i|$, evaluation identifies $\bigotimes_{j\in J}L(D_j)$ with $V_J$, compatibly with restrictions (proof of Corollary~\ref{cor:curves}(2)). So every compatible datum in the sense of Section~\ref{sec:results} extends by (1), and Lemma~\ref{lem:dual} applies. \qed
+
+\subsection{Symmetric and alternating polynomials: Theorem~\ref{thm:sym}}\label{sec:pf-sym}
+(1) \emph{Case $h\ge k$.} $P_a$ has degree $k-1<h$ and $P_a(b)=\mathbf 1_{a=b}$ for $b\in A$. By symmetry of each $g_a$ the order of arguments in $g_{a_J}$ does not matter, and for $j_0,j_1\in J$ the compatibility relation, applied after substituting the other values, gives $g_{a_{j_0}}(a_{j_1},\dots)=g_{a_{j_1}}(a_{j_0},\dots)$; so $g_{a_J}$ does not depend on $j_0$, is invariant under permutations of $a_J$, and is symmetric in $X_{J^c}$. A permutation of the variables maps the pairs $(J,a_J)$ bijectively to pairs of the same size and maps each term of \eqref{eq:boolean} to the term of the image pair, so $f$ is symmetric; its coefficients are $\pm1$ times products of values, and no division by $m!$ occurs. For $i\in J$, $\deg_iP_{a_i}=k-1<h$; for $i\notin J$, $\deg_ig_{a_J}<h$; so $f\in\Sym_h(m)$. At $X_1=b\in A$ pair each $J'\subseteq\{2,\dots,m\}$ with $J'\cup\{1\}$: since $P_{a_1}(b)=\mathbf 1_{a_1=b}$, the term of $J'\cup\{1\}$ becomes $(-1)^{|J'|}\sum_{a_{J'}}\prod_{j\in J'}P_{a_j}(X_j)\,g_{(b,a_{J'})}$, which for $J'\ne\emptyset$ is minus the term of $J'$ at $X_1=b$ (there $g_{a_{J'}}$ with $X_1=b$ is $g_{(b,a_{J'})}$); for $J'=\emptyset$ it is $g_b(X_2,\dots,X_m)$. So $f(b,X_2,\dots,X_m)=g_b$, and by symmetry $f$ restricts to $g_b$ on every hyperplane $X_i=b$. (This pairing of $J'$ with $J'\cup\{1\}$ is the argument of \cite[Proposition~4.11(a)]{UPE}, given there for hyperplane data of polynomials with $\deg_j<h_j$; the symmetry of $f$ is the only addition.)
+Expanding $\mathrm{id}-\prod_j(\mathrm{id}-\mathcal P_j)$ and applying it to a polynomial $f_0$ with $\res{f_0}{X_i=a}=g_a$ gives \eqref{eq:boolean}, since $\prod_{j\in J}\mathcal P_j f_0=\sum_{a_J}\prod_{j\in J}P_{a_j}(X_j)\,\res{f_0}{X_J=a_J}$.
+\emph{Case $h<k$.} Choose $A_0\subseteq A$ with $|A_0|=h$ and let $f\in\Sym_h(m)$ glue $(g_a)_{a\in A_0}$. For $a\in A\setminus A_0$, $f(a,X_2,\dots,X_m)$ and $g_a$ have degree $<h$ in $X_2$, with coefficients in the domain $F[X_3,\dots,X_m]$, and agree at the $h$ points $X_2=b\in A_0$: $f(a,b,\dots)=f(b,a,\dots)=g_b(a,\dots)=g_a(b,\dots)$. So they are equal (for $m=2$ the same argument in $F[X_2]$).
+\emph{Uniqueness for $h\le k$.} The difference of two solutions has $\deg_1<h\le k$ and is divisible by $\prod_{a\in A}(X_1-a)$, so it is $0$.
+
+(2) In the unique factorization domain $F[X_1,\dots,X_m]$ the polynomials $X_i-X_j$ ($i<j$) are pairwise non-associate primes, so $f\in\Alt_h(m)$ factors as $f=\Delta_mq$; $\Delta_m$ satisfies the sign rule and is nonzero, so $q$ is symmetric, and $\deg_iq=\deg_if-(m-1)<h-m+1$ since $\deg_i\Delta_m=m-1$. Conversely $\Delta_mq\in\Alt_h(m)$ for $q\in\Sym_{h-m+1}(m)$; this proves the bijection. Likewise $g_a=\prod_{j=2}^m(a-X_j)\,\Delta_{m-1}(X_2,\dots,X_m)\,q_a$ with $q_a\in\Sym_{h-m+1}(m-1)$, as $X_j-a$ and $X_i-X_j$ are pairwise non-associate primes ($\Delta_1=1$). Substituting $X_2=b$,
+\[
+g_a(b,X_3,\dots)=(a-b)\prod_{j\ge3}(a-X_j)(b-X_j)\,\Delta_{m-2}(X_3,\dots)\,q_a(b,X_3,\dots),
+\]
+and the same with $a,b$ exchanged has the factor $(b-a)$. So the hypothesis $g_a(b,\cdot)=-g_b(a,\cdot)$ gives, for $a\ne b$, $q_a(b,\cdot)=q_b(a,\cdot)$ after cancelling a nonzero factor in a domain. By (1) there is $q\in\Sym_{h-m+1}(m)$ with $q(a,X_2,\dots)=q_a$, and $f=\Delta_mq\in\Alt_h(m)$ has $f(a,X_2,\dots,X_m)=\prod_{j\ge2}(a-X_j)\Delta_{m-1}(X_2,\dots)\,q_a=g_a$. Moving $X_i$ to the first position is a cycle of sign $(-1)^{i-1}$, which gives the other restrictions.
+
+(3) If $f$ is symmetric with $f(0,Y,Z)=0$, then $X\mid f$, and by symmetry $Y\mid f$, $Z\mid f$; so $f=XYZ\,r$ with $r$ symmetric of total degree $\le1$ if $\deg f\le4$, i.e.\ $r=c_0+c_1(X+Y+Z)$. Then $f(1,Y,Z)=YZ(c_0+c_1(1+Y+Z))$ has total degree at most $3$ and is not $Y^2Z^2$. The given polynomial of degree $5$ is symmetric, vanishes at $X=0$, and $f(1,Y,Z)=YZ(Y+Z+YZ-1-Y-Z+1)=Y^2Z^2$. The data are compatible: $g_0(1,Z)=0=g_1(0,Z)$. \qed
+
+\section{Verification}\label{sec:verify}
+
+The theorems are proved on paper above; the programs test them on finite cases. Both scripts use Python~3 with the standard library only and exact finite-field arithmetic, and refuse to run under \texttt{python3 -O}.
+\begin{verbatim}
+cd verify
+python3 check.py
+python3 stress.py
+\end{verbatim}
+On an Apple M5 Max (macOS, Python 3, one thread), \texttt{check.py} takes 0.9~s and \texttt{stress.py} 3.5~s; their last lines, printed only after every assertion holds, are quoted in the archive README.
+
+\texttt{check.py} works over $\mathbb{F}_2,\mathbb{F}_3,\mathbb{F}_4,\mathbb{F}_5,\mathbb{F}_7,\mathbb{F}_9,\mathbb{F}_{11},\mathbb{F}_{13}$ with the curves $E_{13}:y^2=x^3+x+1$ over $\mathbb{F}_{13}$ and the Hermitian curves $H_4$, $H_9$, whose spaces $L(dP_\infty)$ it represents by the monomials $x^iy^j$ of pole order at most $d$ ($j<2$, resp.\ $j<q$). It checks Theorem~\ref{thm:lin}(2) by dimension counts on Reed--Solomon, binary and curve codes (including the example of Remark (b)); the rank statements of Theorem~\ref{thm:sharp} on $E_{13}$ ($k=1,2,3$), $H_4$ ($k=1,2$), $H_9$ ($k=1,2,3$) and the dual form on $E_{13}^3$, $H_4^3$; Figure~\ref{fig:main}(b); the minimal $\sigma$ of $E_{13}$, $H_4$, $H_9$; Computational result~\ref{cr:h9}; and 30 random configurations on $E_{13}^m$, $H_4^m$, $H_9^m$, $m=2,3,4$, with the mixed bound. It implements the recursion of Lemma~\ref{lem:lift} and the constructions of Theorem~\ref{thm:ag}, and asserts at each of the 2{,}351 recursive calls the hypothesis of Lemma~\ref{lem:lift} and its conclusions (1)--(3). For Theorem~\ref{thm:sym} it checks surjectivity onto compatible data in 19 cases, formula~\eqref{eq:boolean} as an identity of polynomials (including $h<k$ and $m=2$), the alternating lift in characteristics $2$, $3$ and $5$, and part (3).
+
+\texttt{stress.py} shares no code with \texttt{check.py}. It checks the rank statements of Theorem~\ref{thm:sharp} and Corollary~\ref{cor:curves} in 42 cases on $\mathbb{P}^1$, $E_{13}$, the genus-$2$ curve $y^2=x^5+2x+1$ over $\mathbb{F}_{11}$ and the Hermitian curves over $\mathbb{F}_4,\mathbb{F}_9,\mathbb{F}_{16}$; recomputes extension, without any recursion, as the equality between the rank of the restriction map and the dimension of the space of compatible data obtained from the compatibility equations, for random general linear codes over $\mathbb{F}_3,\mathbb{F}_4$ and for curve products at the bounds of Corollary~\ref{cor:curves} and Theorem~\ref{thm:ag} (36 configurations), and asserts failure in 14 configurations violating the hypothesis of Theorem~\ref{thm:lin} (as in part (4) and Theorem~\ref{thm:sharp}); checks Theorem~\ref{thm:sym}(1)--(2) in coefficient space (121 symmetric and 55 alternating cases over $\mathbb{F}_2,\mathbb{F}_3,\mathbb{F}_4,\mathbb{F}_5$, including $h$ larger than the field, with $\Alt_h$ computed from its defining linear conditions) and part (3) over $\mathbb{F}_2,\mathbb{F}_3,\mathbb{F}_7$; and rejects 8 altered copies of \texttt{check.py}: the separating factor or the delta interpolant dropped from the lift, the hypothesis of Lemma~\ref{lem:lift} without the term $-\sigma_j$, Corollary~\ref{cor:curves} at $|T|+2g-2$, $\sigma(H_9)=3$, the Boolean sum without signs, the alternating restriction without the sign $(-1)^{i-1}$, and total degree $4$ in Theorem~\ref{thm:sym}(3).
+
+The programs do not check the proofs for all fields, all curves and all $m$.
+
+\section{Scope and limits}\label{sec:scope}
+\begin{itemize}
+\item All statements are proved on paper here and were read by AI referees, not by specialists; the paper is not peer reviewed. Nothing is formalised in a proof assistant.
+\item Corollary~\ref{cor:curves}, Theorem~\ref{thm:sharp} and Theorem~\ref{thm:ag} are stated over finite fields, the setting of the sources \cite{DH,MO} from which we take the Riemann--Roch theorem and the facts (R1)--(R3); we did not read Stichtenoth's book, which both cite. Theorems~\ref{thm:lin} and~\ref{thm:sym} hold over every field.
+\item Theorem~\ref{thm:sharp}(a) needs $P_\infty$ to be a pole of order two of $x$ and the fibres to consist of two rational points; we do not claim sharpness at other base points.
+\item We do not know whether the cost $\sigma_i$ per cylinder in Theorem~\ref{thm:ag} can be replaced by a cost paid once per coordinate, nor whether Theorem~\ref{thm:ag} is sharp.
+\item We could not obtain the text of Gordon's paper \cite{G71}; we cite it for the blending-function (Boolean-sum) construction from its bibliographic record and give no theorem number. Our proof of Theorem~\ref{thm:sym}(1) does not use it.
+\item Theorems~\ref{thm:lin} and~\ref{thm:ag} do not replace \cite[Theorem~8.5]{DH} for carriers that are not unions of coordinate cylinders.
+\end{itemize}
+
+\section{AI disclosure}
+Text and code were produced with substantial help from AI systems; the author directed the work.
+
+\begingroup\raggedright
+\begin{thebibliography}{9}
+\bibitem{DH} C.~Ding and M.-H.~Hsieh, Uniform three-fold product expansion of algebraic-geometry codes over a fixed field, preprint (2026). arXiv:2611.08172v1.
+\bibitem{G71} W.~J.~Gordon, Blending-function methods of bivariate and multivariate interpolation and approximation, \emph{SIAM J. Numer. Anal.} 8 (1971), 158--177. doi:10.1137/0708019. Not read; cited from its bibliographic record.
+\bibitem{KP} G.~Kalachev and P.~Panteleev, Two-sided robustly testable codes, preprint (2022, v3 2023). arXiv:2206.09973v3.
+\bibitem{K16} S.~N.~Kersey, Discrete polynomial blending, preprint (2016). arXiv:1602.08365v1.
+\bibitem{MO} C.~Munuera and W.~Olaya-Le\'on, An introduction to algebraic geometry codes, preprint (2015). arXiv:1505.03020v1.
+\bibitem{CG} A.~R.~Pullagurla, Gluing low-degree polynomials along unions of coordinate cylinders: a sharp degree bound in every dimension and over every field, Zenodo (2026). doi:10.5281/zenodo.25454467.
+\bibitem{RM} A.~R.~Pullagurla, Gluing linearized polynomials along coordinate cylinders: no constant multiple of the Reed--Solomon degree bound suffices, preprint, Zenodo (2026), released at the same time as this note. doi:10.5281/zenodo.25461799.
+\bibitem{UPE} S.~J.~S.~Tan and G.~Zhu, Uniform product expansion of Reed--Solomon codes on coprime-degree subfield grids, manuscript, November 2026. File \texttt{Uniform\_product\_expansion.pdf} in the GitHub repository \url{https://github.com/guanyuzhu2014/Uniform-product-expansion---theory-and-Lean-certification}, commit 5e07f3a (16 November 2026), SHA-256 of the file \texttt{3c8574171222a6f30c50bd5f40b662c6}\allowbreak\texttt{16021cad213ef4a72f858e578c068fcb}. Not on arXiv on 21 December 2026.
+\end{thebibliography}
+\endgroup
+
+\end{document}

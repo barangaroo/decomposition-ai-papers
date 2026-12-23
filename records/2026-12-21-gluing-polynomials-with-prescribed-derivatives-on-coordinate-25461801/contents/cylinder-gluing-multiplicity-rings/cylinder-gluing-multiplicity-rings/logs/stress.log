@@ -1,0 +1,45 @@
+# python3 -B stress.py  (fresh unzip, 2026-12-21T04:13+0800, Python 3.15.3, Apple M5 Max)
+A GF(5), m=1, two lines of multiplicity 2: h = [6], rank = dim(compatible) = 6
+A GF(3), m=2, hyperplanes: h = [4, 4], rank = dim(compatible) = 16
+A GF(5), m=2, per-point multiplicities and a point: h = [6, 2], rank = dim(compatible) = 6
+A GF(3), m=2, points inside a line: h = [6, 4], rank = dim(compatible) = 11
+A GF(2), m=3, plane, line and point: h = [3, 3, 3], rank = dim(compatible) = 22
+A GF(4), m=3, three lines: h = [3, 5, 6], rank = dim(compatible) = 32
+A GF(3), m=2, repeated index set, different multiplicities: h = [5, 2], rank = dim(compatible) = 10
+A Theorem 2(1) GF(5), m=1: h = [3]: 3 < 4; h = [4]: 4 = 4
+A Theorem 2(1) GF(5), m=2: h = [4, 2]: 8 < 9; h = [5, 2]: 9 = 9
+A Theorem 2(1) GF(3), m=3: h = [3, 2, 2]: 11 < 12; h = [4, 2, 2]: 12 = 12
+A Theorem 2(1) GF(2), m=2, K = 1: h = [0, 1]: 0 < 1; h = [1, 1]: 1 = 1
+B GF(3), hyperplanes: h = [2, 2], dim(B_h cap F^Z) = 16, dim L = 16, dim L_Z = 16
+B GF(3), point in line: h = [4, 2], dim(B_h cap F^Z) = 8, dim L = 8, dim L_Z = 8
+B GF(5), two-point base: h = [4, 2], dim(B_h cap F^Z) = 20, dim L = 20, dim L_Z = 20
+B GF(2), m=3 lines at h = r|S|: h = [4, 4, 4], dim(B_h cap F^Z) = 0, dim L = 0, dim L_Z = 0
+B GF(5), per-point multiplicities: h = [4, 1], dim(B_h cap F^Z) = 5, dim L = 5, dim L_Z = 5
+B GF(4), plane, line, point: h = [4, 3, 3], dim(B_h cap F^Z) = 16, dim L = 16, dim L_Z = 16
+B Theorem 2(2) GF(5), K=4 < r|S|=8, h_i = K-1: h = [3, 2], dim(B_h cap F^Z) = 2, dim L = 0, dim L_Z = 0
+B Theorem 2(2) GF(5), K=4, h_i = K: h = [4, 2], dim(B_h cap F^Z) = 0, dim L = 0, dim L_Z = 0
+B Theorem 2(2) GF(3), m=3, K=4 < 6, h_i = K-1: h = [3, 4, 4], dim(B_h cap F^Z) = 1, dim L = 0, dim L_Z = 0
+B Theorem 2(2) GF(3), m=3, h_i = K: h = [4, 4, 4], dim(B_h cap F^Z) = 0, dim L = 0, dim L_Z = 0
+B Theorem 2(2) mixed r: GF(5), K=3 < 6: h = [2, 2], dim(B_h cap F^Z) = 2, dim L = 0, dim L_Z = 0
+B Theorem 2(2) K=1, h_i = 0: h = [0, 1], dim(B_h cap F^Z) = 2, dim L = 1, dim L_Z = 1
+B Theorem 2(2) at the boundary K = r|S| = 4 (GF(5), S_1 = {0,1}), h_i = K-1: h = [3, 2], dim(B_h cap F^Z) = 2, dim L = 0, dim L_Z = 2
+B Theorem 2(2) at the boundary K = r|S| = 2 (GF(3), m=1, r=1): h = [1], dim(B_h cap F^Z) = 1, dim L = 0, dim L_Z = 1
+C Theorem 3 extension over Z/4Z: 256 compatible data, all extend; fails below the threshold
+C Theorem 3 extension over GR(4,2), m=1: restriction onto all 65536 jets; Z/4Z with residues 0, 2: not onto
+C Theorem 3 dual over Z/4Z: |B_h| = 4096, |B_h cap R^Z| = |L| = 256
+C Theorem 4 Z/4Z, W = {0,2}^2, h = (2,2): all 65536 data, 128 extendable, criterion exact
+C Theorem 4 Z/4Z, W = {0,1,2} x {0,2}, h = (3,2): 3000 sampled data, 1097 extendable, criterion exact
+C Theorem 4 Z/4Z, m=3, W = {0,2}^3, h = (2,2,2): 1500 sampled data, 500 extendable, criterion exact
+C Theorem 4 Z/9Z, W = {0,3} x {0}, h = (2,1): all 6561 data, 81 extendable, criterion exact
+C Theorem 5: alternating sum zero on all 729 monomials of degree <= 8 per variable; datum needs 2
+D mutations:
+  mutant rejected: power of L_p in Lemma 7 lowered from r_max to rho(p)
+  mutant rejected: power of L_p in Theorem 1(1) lowered from r_max to rho(p)
+  mutant rejected: factor (X_j - a_j)^r replaced by (X_j - a_j)
+  mutant rejected: Hasse derivatives replaced by derivatives without binomial factor in the parity checks
+  mutant rejected: Theorem 4 coefficient taken from the lift with the smallest exponent
+  mutant rejected: degree bound D_p on B lowered by one
+all stress checks held: 7 extension and 14 dual recomputations, 4 Theorem 2(1) configurations, 8 brute-force ring checks, 6 mutations rejected
+real 4.01
+user 3.89
+sys 0.07

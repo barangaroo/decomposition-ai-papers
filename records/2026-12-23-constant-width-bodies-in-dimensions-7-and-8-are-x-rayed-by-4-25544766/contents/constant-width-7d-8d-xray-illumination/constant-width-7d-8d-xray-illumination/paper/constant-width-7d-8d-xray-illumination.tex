@@ -1,0 +1,274 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amssymb,amsthm,mathtools,booktabs,array,tikz,xurl,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{claim}[theorem]{Computational result}
+\theoremstyle{definition}
+\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\sph}{\mathbb{S}}
+\newcommand{\st}{\tilde\sigma}
+\DeclareMathOperator{\SO}{SO}
+
+\title[Constant width: X-ray and illumination in dimensions 7 and 8]{Constant-width bodies in dimensions 7 and 8 are X-rayed by 45 and 106 lines and illuminated by 90 and 212 directions (computer-assisted)}
+\author{Aditya Reddy Pullagurla}
+\address{decomposition.ai}
+\date{23 December 2026. Preprint, not peer reviewed. DOI: 10.5281/zenodo.25544766}
+
+\raggedbottom
+\begin{document}
+
+\begin{abstract}
+We prove that every convex body $W$ of constant width satisfies $X(W)\le 45$ and $I(W)\le 90$ in $\R^7$, and $X(W)\le 106$ and $I(W)\le 212$ in $\R^8$, where $X$ is the X-ray number and $I$ the illumination number; by Boltyanski's theorem the covering number by smaller homothets satisfies $c(W)\le90$ in $\R^7$ and $c(W)\le212$ in $\R^8$. The strongest bounds we found were $X(W)\le 56$, $I(W)\le 112$ in $\R^7$ and $X(W)\le 120$, $I(W)\le 240$ in $\R^8$, which follow from the spherical coverings $w_7\le 112$ and $w_8\le 240$ of Bondarenko, Prymak and Radchenko (arXiv:2011.06398v3, Theorem~1) by the reduction of Bezdek and Kiss. The method is the averaging argument of our earlier record for $\R^5$ (doi:10.5281/zenodo.24834848), used here with $d=7,8$: an explicit set $L$ of lines is rotated by a Haar-random $Q\in\SO(d)$, normal cones of measure zero are handled by a covering condition with the weaker threshold $\frac{d-2}{2(d-1)}$, and normal cones of positive measure by a lower bound for their volume proved in that record for every $d\ge4$. We give a general-$d$ reduction (Proposition~\ref{prop:red}) of the theorem to two inequalities about $L$: a hole-free sphere at one squared radius $s_a>\frac{d-2}{2(d-1)}$, and a bound on the hole probability at $\frac{d-1}{2d}$. Two programs that share no code check these inequalities for the explicit sets of $45$ lines in $\R^7$ and $106$ lines in $\R^8$: one in integer arithmetic with outward rounding throughout, the other (a separately written program, by another AI instance) with every pruning decision an exact integer inequality, the charged measures summed in double precision with a relative inflation of $10^{-6}$, and an exact rational final comparison. The reduction is proved on paper; the computer checks only the two inequalities. This is a preprint, not peer reviewed.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and prior work}
+
+Let $K\subset\R^d$ be a convex body (compact, convex, with nonempty interior). A direction $v\ne0$ \emph{illuminates} a boundary point $x$ if the ray $\{x+tv:t>0\}$ meets the interior of $K$, and the line $\R v$ \emph{X-rays} $x$ if the line $\{x+tv:t\in\R\}$ meets the interior. The illumination number $I(K)$ and the X-ray number $X(K)$ are the least numbers of directions, respectively lines, that do this for every boundary point. One has $X(K)\le I(K)\le 2X(K)$ \cite[\S1]{BPR}. Boltyanski proved that $I(K)$ equals the least number $c(K)$ of smaller positive homothets of $K$ that cover $K$ (\cite{Bol}, cited as in \cite[\S1]{BKh}). A body $W$ has \emph{constant width} if its projection to every line has the same length.
+
+Bezdek and Kiss \cite[Lemma~3.1]{BK} showed that an origin-symmetric set of $2m$ points on $\sph^{d-1}$ with covering radius at most $\arccos\sqrt{\frac{d-1}{2d}}$ gives $X(W)\le m$ for every body $W\subset\R^d$ of constant width; with $w_d$ the least size of such a set, $X(W)\le w_d/2$ (\cite[Lemma~1]{BPR}). Bondarenko, Prymak and Radchenko \cite[Theorem~1]{BPR} proved $w_7\le112$ and $w_8\le240$, among others, which gives $X(W)\le56$, $I(W)\le112$ in $\R^7$ and $X(W)\le120$, $I(W)\le240$ in $\R^8$. Schramm's explicit bound for $I(W)$ (\cite{Sch}, as cited in \cite[eq.~(1)]{BPR}) is larger than these in dimensions $7$ and $8$. Lower bounds that grow exponentially with $d$ are known for some bodies of constant width \cite{Gla,ABP}; for $d=7,8$ we know of no lower bound for $X(W)$ above the bound $X(W)\ge d$, which holds for every convex body in $\R^d$. For Borsuk's partition problem, Tolmachev \cite[Theorem~2]{Tol} proved $b(7)\le45$ and $b(8)\le89$ for every bounded set; since every set of diameter $1$ lies in a body of constant width $1$, and a covering by smaller homothets is a partition into sets of smaller diameter, our bounds $c(W)\le90$ and $c(W)\le212$ give only $b(7)\le90$ and $b(8)\le212$, weaker than his. In dimensions $3$, $4$ and $5$ our earlier records \cite{P3,P4,P5} gave computer-assisted bounds by an averaging argument; for $\R^3$ see also Wu and Zhang \cite{WZ}. This paper applies the method of \cite{P5} in dimensions $7$ and $8$. Table~\ref{tab:known} lists the bounds.
+
+\begin{table}[htbp]
+\centering
+\caption{Upper bounds for bodies $W$ of constant width in $\R^7$ and $\R^8$. The first two rows follow from the spherical coverings of \cite[Theorem~1]{BPR} through \cite[Lemma~3.1]{BK} and $I\le2X$; ``ratio'' is the largest value of (hole-probability bound)/(volume lower bound) in the certificates of Section~\ref{sec:cert}, which must be below $1$.}
+\label{tab:known}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{5.2cm}ccl@{}}
+\toprule
+Source & Method & $d$ & $X\le$ / $I\le$ & Status \\
+\midrule
+\cite[Theorem~1]{BPR}, $w_7\le112$ & fixed covering, radius $\arccos\sqrt{3/7}$ & 7 & 56 / 112 & published \\
+\cite[Theorem~1]{BPR}, $w_8\le240$ & fixed covering, radius $\arccos\sqrt{7/16}$ & 8 & 120 / 240 & published \\
+This paper, $L_7$ ($45$ lines) & averaging over $\SO(7)$, ratio $\le 0.1687$ & 7 & 45 / 90 & preprint \\
+This paper, $L_8$ ($106$ lines) & averaging over $\SO(8)$, ratio $\le 0.0569$ & 8 & 106 / 212 & preprint \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Prior-work search.} We found no upper bound below $X(W)\le56$ in $\R^7$ or below $X(W)\le120$ in $\R^8$ for bodies of constant width. We searched arXiv, OpenAlex (including all works citing \cite{BPR} and \cite{BK}, and the later works of Bondarenko and of Bezdek), zbMATH Open, Zenodo, GitHub and TheoremSearch on 20 December 2026, with the object described in words as well as by name; the log is in the archive. This is not a claim of priority.
+
+\section{Results}
+
+Throughout, $d\ge4$, $\sigma$ is surface measure on $\sph^{d-1}$, $\st=\sigma/\sigma(\sph^{d-1})$, and $\mu$ is the Haar probability measure on $\SO(d)$. Put
+\[
+s_*=\frac{d-2}{2(d-1)},\qquad s_{\max}=\frac{d-1}{2d},
+\]
+so $(s_*,s_{\max})=(5/12,3/7)$ for $d=7$ and $(3/7,7/16)$ for $d=8$. For a finite set $L$ of lines through the origin, spanned by unit vectors $n_\ell$, let
+\[
+P_L(s)=\st\Bigl\{u\in\sph^{d-1}:\max_{\ell\in L}\langle u,n_\ell\rangle^2\le s\Bigr\},\qquad s_0(L)=\min_{u\in\sph^{d-1}}\max_{\ell\in L}\langle u,n_\ell\rangle^2 .
+\]
+$P_L$ is nondecreasing; $P_L(s)$ is the probability that a uniformly random point of the sphere lies in a ``hole'' of squared sine radius $s$ left by the great spheres $n_\ell^\perp$. Following \cite[Theorem~2]{P5} let
+\[
+2V^{(d)}(s)=\frac{2\,d^{d/2}\sqrt{1-s}\,(1-2s)^{(d-2)/2}\sqrt{2(d-1)s-(d-2)}}{(d-1)!\,2^{(d-1)/2}\,\sigma(\sph^{d-1})}\qquad(s_*\le s\le s_{\max}).
+\]
+
+\textbf{The line sets.} Each line is given by an integer vector; the files \texttt{data/d7\_k45.txt} and \texttt{data/d8\_k106.txt} list them (SHA-256 in Section~\ref{sec:cert}).
+\begin{itemize}
+\item $L_7\subset\R^7$, $45$ lines: the pole $e_7$; the $32$ lines $(5h,\pm3)$, where $h$ runs over the $16$ lines $\pm h$ with $h\in\{\pm1\}^6$ having an even number of entries $-1$; and the $12$ lines $(10e_i,\pm3)$, $1\le i\le6$. So $L_7$ lifts the $22$ lines of the $6$ axes and the half-cube of $\R^6$ to two tilted copies each, and adds the pole. It is invariant under the group $W(D_6)$ acting on the first six coordinates and under $x_7\mapsto-x_7$.
+\item $L_8\subset\R^8$, $106$ lines; write $e_1,\dots,e_5$ and $f_1,f_2,f_3$ for the standard basis of $\R^5\oplus\R^3$: the $20$ lines $e_i\pm e_j$ ($i<j$); the $16$ lines of $(\pm1,\dots,\pm1)\in\R^5$; the $30$ lines $4e_i\pm5f_j$; and the $40$ lines $6e_i+5(\pm f_1\pm f_2\pm f_3)$. It is invariant under $G=W(B_5)\times W(B_3)$, the signed permutations of each block, of order $2^5\,5!\cdot2^3\,3!=184320$.
+\end{itemize}
+
+\begin{theorem}\label{thm:main}
+Let $W$ be a convex body of constant width.
+\begin{enumerate}
+\item If $W\subset\R^7$, the set of $Q\in\SO(7)$ for which the $45$ lines $QL_7$ X-ray $W$ has positive Haar measure. Hence $7\le X(W)\le45$, $I(W)\le90$ and $c(W)\le90$.
+\item If $W\subset\R^8$, the set of $Q\in\SO(8)$ for which the $106$ lines $QL_8$ X-ray $W$ has positive Haar measure. Hence $8\le X(W)\le106$, $I(W)\le212$ and $c(W)\le212$.
+\end{enumerate}
+\end{theorem}
+
+The theorem follows from Proposition~\ref{prop:red} and the two computational results below. Proposition~\ref{prop:red} rests on Theorem~\ref{thm:vol}, which is \cite[Theorem~2]{P5}; we restate it.
+
+\begin{theorem}\label{thm:vol}
+(\cite[Theorem~2]{P5}.) Let $d\ge4$ and let $C\subset\sph^{d-1}$ be nonempty, compact and spherically convex, with $\langle u,v\rangle\ge1/2$ for all $u,v\in C$. Let $s=\sin^2r$, where $r$ is the radius of a smallest spherical cap containing $C$. (1) If $C$ lies in a hyperplane through the origin, then $s\le s_*$. (2) In all cases $s\le s_{\max}$, and if $s_*<s\le s_{\max}$ then $2\st(C)\ge 2V^{(d)}(s)$.
+\end{theorem}
+
+\begin{remark}
+Two details of the proof of Theorem~\ref{thm:vol} in \cite[Section~3.2, Step~2]{P5} are worth stating for $d=7,8$; both were checked again by another AI instance reading the proof separately. (i) The tilting argument that puts $0$ in the convex hull of the contact directions uses compactness: points $u\in C$ with $\langle c,u\rangle\le m+\eta$ have tangent directions close to the contact set for small $\eta$, so a direction strictly separating the contact directions from $0$ still increases $\min_{u\in C}\langle\cdot,u\rangle$. (ii) Carath\'eodory's theorem in $c^\perp$ may give fewer than $d$ contact directions; then $k\le d-1$ unit vectors with $\sum w_it_i=0$ and $\langle t_i,t_j\rangle\ge-\alpha$, $\alpha=\frac1{2s}-1$, give $(1+\alpha)/(d-1)\le\alpha$, that is $s\le s_*$, so for $s>s_*$ there are exactly $d$. In \cite{P5} the main theorem is formalised in Lean only for $\R^5$ and $12$ lines; for $d=7,8$ the reduction (Proposition~\ref{prop:red} below) is on paper.
+\end{remark}
+
+\begin{lemma}\label{lem:mono}
+For every $d\ge4$, $2V^{(d)}$ is increasing on $[s_*,s_{\max}]$.
+\end{lemma}
+
+\begin{proposition}\label{prop:red}
+Let $d\ge4$ and let $L$ be a set of $k$ lines in $\R^d$. Suppose there is $s_a$ with $s_*<s_a<s_{\max}$ such that
+\[
+\text{(a) } P_L(s_a)=0\qquad\text{and}\qquad \text{(b) } P_L(s_{\max})<2V^{(d)}(s_a).
+\]
+Then for every convex body $W\subset\R^d$ of constant width the set of $Q\in\SO(d)$ for which the lines $QL$ X-ray $W$ has positive Haar measure. Hence $X(W)\le k$, $I(W)\le 2k$ and $c(W)\le 2k$.
+\end{proposition}
+
+\begin{claim}\label{comp:d7}
+For $L_7$ and $s_a=0.4167$ one has $P_{L_7}(s_a)=0$ and
+\[P_{L_7}(3/7)\le 2.780125\cdot10^{-7}<1.6486\cdot10^{-6}\le 2V^{(7)}(s_a).\]
+Moreover $s_0(L_7)\in[0.417089147,\,0.419269401]$.
+\end{claim}
+
+\begin{claim}\label{comp:d8}
+For $L_8$ and $s_a=0.4288$ one has $P_{L_8}(s_a)=0$ and
+\[P_{L_8}(7/16)\le 3.105569\cdot10^{-8}<5.4622\cdot10^{-7}\le 2V^{(8)}(s_a).\]
+Moreover $s_0(L_8)\in[0.428578218,\,0.432743518]$.
+\end{claim}
+
+The bounds for $P_L$ in Computational results~\ref{comp:d7} and~\ref{comp:d8} are those of program B (Section~\ref{sec:cert}); program A checks (a) and (b) in a stronger, banded form and gives the intervals for $s_0$ (their lower ends come from program A only; program B gives the weaker $s_0>s_a$). Explicit rational points $u$, checked exactly by the stress file, give $s_0(L_7)\le0.419262043$ and $s_0(L_8)\le0.430457076$ and show that $s_0(L)<s_{\max}$ for both sets: the fixed-covering condition of \cite{BK} fails for $L_7$ and $L_8$, and the averaging over rotations is what makes these sets usable. Figure~\ref{fig:bands} shows conditions (a) and (b).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\input{figures/fig1.tex}
+\end{tikzpicture}
+\caption{Conditions (a) and (b) of Proposition~\ref{prop:red} for $L_7$ (left) and $L_8$ (right), drawn from the certified values. The horizontal axis is $s\in[s_*,s_{\max}]$, the vertical axis is logarithmic. Solid curve: the volume lower bound $2V^{(d)}(s)$ of Theorem~\ref{thm:vol}. The hole probability $P_L(s)$ is $0$ for $s\le s_a$ (left of the dotted line $s=s_a$, which lies just above $s_*$: by $0.00003$ for $d=7$ and $0.00023$ for $d=8$, so the region is too thin to see; condition (a)) and at most the certified bound for $P_L$ at $s_{\max}$ (dashed segment) on $[s_a,s_{\max}]$; condition (b) is that this segment lies below the curve at $s_a$ (marker). The curve is evaluated in floating point for drawing only.}
+\label{fig:bands}
+\end{figure}
+
+\section{Proofs}
+
+Table~\ref{tab:map} shows how the statements depend on each other.
+
+\begin{table}[htbp]
+\centering
+\caption{Proof map.}
+\label{tab:map}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{5.4cm}@{}}
+\toprule
+Statement & Uses & Where proved \\
+\midrule
+Theorem~\ref{thm:vol} & --- & \cite[Section~3.2]{P5}, on paper, parts formalised in Lean there \\
+Lemma~\ref{lem:mono} & --- & Section~\ref{sec:pf-mono}, on paper \\
+Proposition~\ref{prop:red} & Theorem~\ref{thm:vol}, Lemma~\ref{lem:mono} & Section~\ref{sec:pf-red}, on paper \\
+Computational results~\ref{comp:d7}, \ref{comp:d8} & --- & Section~\ref{sec:cert}, two programs \\
+Theorem~\ref{thm:main} & Proposition~\ref{prop:red}, Computational results~\ref{comp:d7}, \ref{comp:d8} & Section~\ref{sec:pf-main} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Proof of Lemma~\ref{lem:mono}}\label{sec:pf-mono}
+On $(s_*,s_{\max}]$ the three factors $1-s$, $1-2s$ and $2(d-1)s-(d-2)$ are positive, and $2V^{(d)}(s)$ is a positive constant times $\exp(\frac12 g(s))$ with
+\[
+g(s)=\log(1-s)+(d-2)\log(1-2s)+\log\bigl(2(d-1)s-(d-2)\bigr).
+\]
+Each term is the logarithm of a positive affine function, so $g$ is concave and $g'$ is decreasing. At $s_{\max}$ we have $1-s=\frac{d+1}{2d}$, $1-2s=\frac1d$ and $2(d-1)s-(d-2)=\frac1d$, so
+\[
+g'(s_{\max})=-\frac{2d}{d+1}-2d(d-2)+2d(d-1)=\frac{2d^2}{d+1}>0 .
+\]
+Hence $g'>0$ on $(s_*,s_{\max}]$, and $2V^{(d)}$, which vanishes at $s_*$, is increasing on $[s_*,s_{\max}]$. $\square$
+
+\subsection{Proof of Proposition~\ref{prop:red}}\label{sec:pf-red}
+This is the argument of \cite[Sections~3.1 and~3.3, Step~1]{P5}, written there for $d=5$, with $d$ general and with conditions (a) and (b) in place of the certified inequalities for $d=5$. Scale $W$ to width $2$. For $x\in\partial W$ let $N(x)\subset\sph^{d-1}$ be its set of outer unit normals, a nonempty compact spherically convex set.
+
+\emph{Step 1 (facts about constant width).} (i) $W$ has diameter $2$, and if $u\in N(x)$ then $x-2u\in W$: take $y\in W$ minimising $\langle\cdot,u\rangle$; then $\langle x-y,u\rangle=2$ and $|x-y|\le2$, so $x-y=2u$. (ii) Distinct boundary points have disjoint normal cones: if $u\in N(x)\cap N(x')$ with $x\ne x'$, then $\langle x-x',u\rangle=0$ and $x'-2u\in W$ by (i), so $|x-(x'-2u)|^2=|x-x'|^2+4>4$, contradicting diameter $2$. (iii) If $u_1,u_2\in N(x)$ then $x-2u_1,x-2u_2\in W$, so $2|u_1-u_2|\le2$ and $\langle u_1,u_2\rangle\ge1/2$. (iv) If $u$ is an interior point of $N(x)$ (relative to $\sph^{d-1}$), then $N(x-2u)=\{-u\}$ (this argument was supplied by another AI instance that read the reduction separately). For $w\in-\operatorname{int}N(x)$ we have $-w/|w|\in N(x)$, so by width $2$ the support function is $h_W(w)=\langle x,w\rangle+2|w|$, which is the support function of the ball $B(x,2)$ on this open cone; it is differentiable at $w$ with gradient $x+2w/|w|$, so the face of $W$ in direction $w$ is the single point $x+2w/|w|$. If $N(x-2u)$ contained some $v\ne-u$, it would contain the arc from $-u$ towards $v$, whose first part lies in $-\operatorname{int}N(x)$; for $w$ on that part, $x-2u$ lies in the face of $W$ in direction $w$, so $x-2u=x+2w/|w|$ and $w/|w|=-u$, a contradiction.
+
+\emph{Step 2 (X-raying a point).} The line $\R v$ X-rays $x\in\partial W$ if and only if $\langle v,u\rangle\ne0$ for all $u\in N(x)$. If $\langle v,u\rangle=0$ for some $u\in N(x)$ the line lies in a supporting hyperplane. Otherwise, $N(x)$ being connected and compact, $\langle v,\cdot\rangle$ has one sign on $N(x)$, say $\langle v,u\rangle\le-\varepsilon<0$; then $v$ lies in the interior of the tangent cone of $W$ at $x$ (the polar of the cone spanned by $N(x)$), and $x+tv$ is interior for small $t>0$. In that case the direction $v$ illuminates $x$; in general one of $\pm v$ does.
+
+For $Q\in\SO(d)$ and compact $C\subset\sph^{d-1}$ say that $Q$ \emph{fails for $C$} if for every $\ell\in L$ there is $u\in C$ with $\langle Qn_\ell,u\rangle=0$, and let $p(C)=\mu\{Q:Q\text{ fails for }C\}$; this set is closed, since $C$ is compact. By Step 2, $QL$ X-rays $W$ unless $Q$ fails for $N(x)$ for some $x\in\partial W$.
+
+\emph{Step 3 (caps).} If $C$ lies in the cap $\{u:\langle u,c\rangle\ge\cos r\}$ with $r<\pi/2$, and the hyperplane $q^\perp$ ($|q|=1$) meets $C$ at $u$, then $|\langle q,c\rangle|=|\langle q,c-\langle c,u\rangle u\rangle|\le\sqrt{1-\langle c,u\rangle^2}\le\sin r$. So if $Q$ fails for $C$ then $\max_\ell\langle Qn_\ell,c\rangle^2\le\sin^2r$, that is $\max_\ell\langle n_\ell,Q^{-1}c\rangle^2\le\sin^2 r$. As $Q^{-1}c$ is uniformly distributed on $\sph^{d-1}$ when $Q$ is Haar-distributed, $p(C)\le P_L(\sin^2r)$; and if $\sin^2 r<s_0(L)$, no $Q$ fails for $C$.
+
+\emph{Step 4 (cones of measure zero).} Condition (a) gives $s_0(L)\ge s_a>s_*$: if $s_0(L)<s_a$, the open set $\{u:\max_\ell\langle u,n_\ell\rangle^2<s_a\}$ would be nonempty and $P_L(s_a)>0$. If $\sigma(N(x))=0$, the convex cone spanned by $N(x)$ has empty interior and lies in a hyperplane through $0$. By (iii) and Theorem~\ref{thm:vol}(1) its smallest enclosing cap has $\sin^2r\le s_*<s_0(L)$, so by Step 3 no $Q$ fails for $N(x)$.
+
+\emph{Step 5 (cones of positive measure).} Let $x_1,x_2,\dots$ be the boundary points with $\sigma(N(x_j))>0$; there are countably many, since by (ii) their cones have disjoint interiors and each interior has positive measure. The $2\times$ countably many sets $\operatorname{int}N(x_j)$ and $-\operatorname{int}N(x_j)$ are pairwise disjoint: $\operatorname{int}N(x_j)\cap-\operatorname{int}N(x_j)=\emptyset$ by (iii); and if $w\in\operatorname{int}N(x_i)\cap-\operatorname{int}N(x_j)$, then by (iv) $N(x_i-2w)=\{-w\}$, while $-w\in\operatorname{int}N(x_j)$, so $x_j=x_i-2w$ by (ii), and $N(x_j)$ would be a single point. Boundaries of spherically convex sets have measure zero, so
+\[
+\sum_j 2\st(N(x_j))\le1. \tag{1}
+\]
+Fix $j$, let $C=N(x_j)$ and $s=\sin^2 r$ for its smallest enclosing cap; $s\le s_{\max}$ by (iii) and Theorem~\ref{thm:vol}(2). If $s\le s_a$, then $p(C)\le P_L(s)\le P_L(s_a)=0<2\st(C)$. If $s_a<s\le s_{\max}$, then by Step 3, monotonicity of $P_L$, condition (b), Lemma~\ref{lem:mono} and Theorem~\ref{thm:vol}(2),
+\[
+p(C)\le P_L(s)\le P_L(s_{\max})<2V^{(d)}(s_a)\le 2V^{(d)}(s)\le 2\st(C).
+\]
+
+\emph{Step 6 (conclusion).} By Steps 2 and 4 the set of $Q$ for which $QL$ does not X-ray $W$ is $\bigcup_j\{Q:Q\text{ fails for }N(x_j)\}$, a countable union of closed sets. If there is no $j$ it is empty. Otherwise its measure is at most $\sum_j p(N(x_j))<\sum_j2\st(N(x_j))\le1$ by Step 5 and (1); the strict inequality holds because every term satisfies $p<2\st$ and the sums are finite. So the set of good $Q$ has positive measure. For a good $Q$ the $k$ lines $QL$ X-ray $W$, and by Step 2 the $2k$ directions $\pm Qn_\ell$ illuminate $W$; so $X(W)\le k$, $I(W)\le2k$, and $c(W)=I(W)\le 2k$ by Boltyanski's theorem. $\square$
+
+\subsection{Proof of Theorem~\ref{thm:main}}\label{sec:pf-main}
+For $d=7$, $s_a=0.4167$ lies in $(5/12,3/7)$, and Computational result~\ref{comp:d7} gives (a) and (b) for $L_7$; for $d=8$, $s_a=0.4288$ lies in $(3/7,7/16)$, and Computational result~\ref{comp:d8} gives them for $L_8$. Proposition~\ref{prop:red} gives the upper bounds. The lower bounds $X(W)\ge d$ hold for every convex body in $\R^d$: $d-1$ lines are orthogonal to a common unit vector $v$, and at a point of $W$ maximising $\langle v,\cdot\rangle$ they lie in a supporting hyperplane. $\square$
+
+\section{The certificates and how they are checked}\label{sec:cert}
+
+Both programs bound $P_L$ by covering the sphere with boxes. The sphere is the radial image of the $2d$ faces of the cube $[-1,1]^d$; on the face $x_i=1$ the chart $y\in[-1,1]^{d-1}$ has surface density $(1+|y|^2)^{-d/2}$. A box is discarded when a rigorous lower bound for $\max_\ell|\langle x,n_\ell\rangle|/|x|$ on it exceeds $\sqrt s$; the boxes that remain are charged their full measure. If no box remains, $P_L(s)=0$. The two programs share no code.
+
+\textbf{Program A} (\texttt{verify/cw\_haar\_verify.c} with its header \texttt{zf\_arith.h}, from the author's earlier code) works in 64-, 128- and 256-bit integer arithmetic with outward rounding; it uses no floating-point type and no \texttt{libm}. It checks exactly that the line set is invariant under the declared symmetry group (for $L_7$ the group $W(D_6)$ acting on the first six coordinates, for $L_8$ the group $G$), restricts the search to a fundamental chamber, and checks that the boxes it charges cover the chamber with exact conservation of the weighted volume. It certifies a lower bound for $s_0(L)$, splits $[s_0^{\rm lo},s_{\max}]$ into $16$ bands $[s_L,s_U]$, and asserts $P_L(s_U)<2V^{(d)}(s_L)$ on each band, with $2V^{(d)}$ bounded below in integer arithmetic. With Lemma~\ref{lem:mono} and the monotonicity of $P_L$ this is a stronger form of (a) and (b).
+
+\textbf{Program B} (\texttt{verify/refbb.c}) is a separately written program, by another AI instance that had no access to the author's conclusions; it shares no code with program A. It walks the faces $x_i=+1$ (and doubles the measure by antipodal symmetry) with dyadic boxes whose corners are integers at scale $2^{20}$. A box is discarded only if one vector $v$ satisfies an exact \texttt{\_\_int128} inequality $q\langle x,v\rangle^2>p\,|v|^2|x|^2$ for every $x$ in the box, where $s=p/q$ is the exact rational: either through the linear range of $\langle x,v\rangle$ over the box and the largest $|x|^2$, or at all $2^{d-1}$ vertices when $\langle x,v\rangle$ has one sign on the box (the set $\{x:\langle x,v\rangle>\sqrt{s}\,|v|\,|x|\}$ is a convex cone). Here $v$ is a line $n_\ell$ or one of the extra vectors $W/D$ in \texttt{data/w7\_cert.txt} ($3552$ vectors) and \texttt{data/w8\_cert.txt} ($4$ vectors), rounded normals of facets of $Z=\operatorname{conv}(\pm n_\ell)$. Each file gives, for every vector, integer coefficients $c_i\ge0$ with $W=\sum_i c_i\sigma_iz_i$ and $\sum_ic_i\,\overline{|z_i|}\le D$, where $\overline{|z|}\ge|z|$ is rational; \texttt{check.py} verifies this exactly, so $W/D\in Z$ and $|\langle u,W/D\rangle|\le\max_\ell|\langle u,n_\ell\rangle|$. For $L_8$ the program walks only the chamber $x_1\ge\dots\ge x_5\ge0$, $x_6\ge x_7\ge x_8\ge0$ of $G$ (faces $x_1=1$ and $x_6=1$) and multiplies by $|G|=184320$. Surviving boxes at half-width $2^{-7}$ ($d=7$) or $2^{-8}$ ($d=8$) are charged $\mathrm{vol}\cdot(1+\min|y|^2)^{-d/2}$; this final sum and the normalisation by $\sigma(\sph^{d-1})$ are computed in double precision with a relative inflation of $10^{-6}$, far above the accumulated rounding. Both $s_a$ and $s_{\max}$ are passed as exact fractions. The Python driver adds one unit in the last printed digit of the bound and checks (b) exactly in rational arithmetic, using $\pi<355/113$ in the closed form of $2V^{(d)}$.
+
+The same AI instance also computed $s_0$ without branch and bound: a triangulated boundary of $Z$, with exact integer determinants and an exact check that it is an oriented cycle, gives $s_0(L_7)\ge0.419262041$ and $s_0(L_8)\ge0.430457075$, the values of the nearest facets of $Z$. That program needs \texttt{python-flint} and \texttt{scipy} and is not part of the replay; it is described in Section~\ref{sec:scope}.
+
+\begin{table}[htbp]
+\centering
+\caption{Certificates. Rows marked A and B, $2V^{(d)}(s_a)$ and the ratio are copied from \texttt{logs/check.log}; the exact points $u$ from \texttt{logs/stress.log} (part 1a); the degree certificate from \texttt{separate\_checks/runs.log}. For program B: the squared radius $s_a$ with no surviving box, the bound for $P_L(s_{\max})$, and the ratio to $2V^{(d)}(s_a)$. For program A: the certified interval for $s_0$ and the worst of $16$ band ratios.}
+\label{tab:cert}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+ & $L_7$, $d=7$ & $L_8$, $d=8$ \\
+\midrule
+$s_*$, $s_{\max}$ & $5/12$, $3/7$ & $3/7$, $7/16$ \\
+B: $P_L(s_a)=0$ at $s_a=$ & $0.4167$ & $0.4288$ \\
+B: $P_L(s_{\max})\le$ & $2.780125\cdot10^{-7}$ & $3.105569\cdot10^{-8}$ \\
+$2V^{(d)}(s_a)\ge$ & $1.6486\cdot10^{-6}$ & $5.4622\cdot10^{-7}$ \\
+B: ratio $\le$ & $0.1687$ & $0.0569$ \\
+A: $s_0\in$ & $[0.417089147, 0.419269401]$ & $[0.428578218, 0.432743518]$ \\
+A: worst band ratio $\le$ & $0.0008$ & $0.0104$ \\
+exact point $u$: $s_0\le$ & $0.419262043$ & $0.430457076$ \\
+degree certificate (Section~\ref{sec:cert}): $s_0\ge$ & $0.419262041$ & $0.430457075$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{SHA-256 of the line files.}
+\label{tab:sha}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+\texttt{data/d7\_k45.txt} & \texttt{c5465767f5986814fa2babd011fe20d60ccfd54d0c44c99000bc28ca946ae003} \\
+\texttt{data/d8\_k106.txt} & \texttt{b0d39e1847dc1c3eb1d9c2c106ddca3aeb09a40388510ab9adf0c6edca326bb6} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{How to verify.} Unpack the archive and run, in \texttt{verify/},
+\begin{verbatim}
+python3 check.py      # the main verifier
+python3 stress.py     # tries to break the result
+\end{verbatim}
+They need Python~3 (standard library only) and a C99 compiler \texttt{cc} with POSIX threads. \texttt{check.py} rebuilds both line sets from the definitions in Section~2 and compares them with the data files and their SHA-256 (Table~\ref{tab:sha}), checks the invariance of $L_8$ under generators of $G$ in exact integers, checks the exact values used in Lemma~\ref{lem:mono}, compiles and runs both programs, and asserts every conclusion; its last line is printed only after all assertions hold. On an Apple M5 Max (18 cores, macOS, Apple clang, Python 3) with 8 threads, \texttt{check.py} took 147 s and \texttt{stress.py} 119 s of wall-clock time from a fresh unpacking (logs in \texttt{logs/}).
+
+\textbf{Stress tests.} \texttt{stress.py} (i) checks exact rational points $u$ that give the upper ends of the $s_0$ intervals in Table~\ref{tab:cert}, all above the certified $s_a$; (ii) as a floating-point sanity check, samples $10^5$ random points for each set and finds none below $s_a$, and checks program B's chamber mode against its full-sphere mode and a Monte Carlo estimate on the four axes of $\R^4$ under two different splittings; (iii) recomputes $2V^{(d)}$ with the Gamma function; (iv) estimates $P_L(s_{\max})$ for $L_7$ and $L_8$ by an independent floating-point Monte Carlo program (\texttt{verify/capmc.c}) that samples only the caps $\{u:\langle u,\hat a_F\rangle\ge\sqrt{s_F/s}\}$ around the facet normals $\hat a_F$ of $Z$ with $s_F\le s$, which contain every hole point (a hole point $u$ has $u/\sqrt{s}\in Z^\circ=\operatorname{conv}\{a_F\}$); the estimates, about $1.5\cdot10^{-9}$ and $3.0\cdot10^{-10}$, lie below program B's bounds; (v) requires program B to keep boxes just above the exact holes of (i), so that it does not report $P_L=0$ where $P_L>0$; (vi) audits program B's pruning rule exactly: \texttt{verify/prunecheck.c} compiles the box test of \texttt{refbb.c}, applies it to $200{,}000$ random dyadic boxes for each of four values of $s$ and both line sets, and checks in \texttt{\_\_int128} that no vertex or random interior point of a discarded box is a hole point (none is); and (vii) applies 14 mutations, all rejected: a changed entry of a line file, a pruning vector pushed outside $Z$, a perturbed line of $L_8$ (invariance), the $P$ bounds multiplied by $10$ ($d=7$) and $20$ ($d=8$), values of $s$ outside $(s_*,s_{\max}]$ (four cases), $s_a=0.41<5/12$, program A on $L_7$ without its pole, program A with a symmetry the input does not have, and two code mutants of program B (the box radius dropped from the linear test; the vertex test reduced to one vertex), which the audit of (vi) catches. Another AI instance, reading an earlier version of this archive, had shown that the first mutant passed the stress tests of that version. Both scripts refuse to run under \texttt{python3 -O}.
+
+\textbf{What the code does not check.} No program checks Theorem~\ref{thm:vol}, Lemma~\ref{lem:mono} or Proposition~\ref{prop:red}; the link from the printed inequalities to conditions (a) and (b) is by hand, as described above.
+
+\section{Scope and limits}\label{sec:scope}
+\begin{itemize}
+\item Theorem~\ref{thm:vol} is taken from our earlier record \cite{P5}, a preprint read by other AI instances and not peer reviewed. Its part~(2) is proved there on paper for every $d\ge4$; some steps (the contact simplex, the passage from the spectral lemmas to the determinant bound, and the gnomonic volume bound) are not formalised. Its use here for $d=7,8$ adds no new step to that proof.
+\item Proposition~\ref{prop:red} and Lemma~\ref{lem:mono} are proved on paper only and were read by other AI instances, not by specialists.
+\item Program A works entirely in integers. Program B makes every pruning decision in exact integer arithmetic but adds the charged measures in double precision with a relative inflation of $10^{-6}$. The result rests on either program being correct; both give valid bounds and agree on conditions (a) and (b); program A's bound for $P_L$ near $s_{\max}$ is the tighter one (Table~\ref{tab:cert} and \texttt{logs/check.log}). Program B and the degree certificate of Section~\ref{sec:cert} were written separately by another AI instance; the degree certificate (\texttt{separate\_checks/degree\_cert.py}, with its output in \texttt{separate\_checks/runs.log}) is shipped for reference but needs \texttt{python-flint} and \texttt{scipy} and is not run by the replay.
+\item The bounds are not known to be sharp. We do not treat $d=6$: a set of $21$ lines with $s_0>2/5$ would be needed for $X(W)\le21$ in $\R^6$, and we know of none. Dimensions $9$ and above are not treated.
+\item Boltyanski \cite{Bol} and Schramm \cite{Sch} were not read; they are cited as in \cite{BKh} and \cite{BPR}. Of \cite{Gla,ABP} we read the statements of the main results only.
+\item Program A is the author's earlier code, shipped under the archive's MIT licence with two internal labels removed (a comment and a message of a mode not used here); program B and the degree certificate were written for this work by another AI instance, separately from the author; the rest was written by the author with AI help.
+\end{itemize}
+
+\section{AI disclosure}
+Text and code were produced with substantial help from AI systems; the author directed the work.
+
+{\raggedright
+\begin{thebibliography}{99}
+\bibitem{ABP} A.~Arman, A.~Bondarenko and A.~Prymak, Convex bodies of constant width with exponential illumination number, \emph{Discrete Comput. Geom.} (2024). doi:10.1007/s00454-024-00647-9, arXiv:2304.10418v3.
+\bibitem{BK} K.~Bezdek and Gy.~Kiss, On the X-ray number of almost smooth convex bodies and of convex bodies of constant width, \emph{Canad. Math. Bull.} 52(3) (2009), 342--348. doi:10.4153/CMB-2009-037-0, arXiv:0903.4830v1.
+\bibitem{BKh} K.~Bezdek and M.~A.~Khan, The geometry of homothetic covering and illumination, in \emph{Discrete Geometry and Symmetry}, Springer Proc. Math. Stat. 234 (2018), 1--30. doi:10.1007/978-3-319-78434-2\_1, arXiv:1602.06040v2.
+\bibitem{Bol} V.~G.~Boltyanski, The problem of illuminating the boundary of a convex body (in Russian), \emph{Izv. Mold. Fil. AN SSSR} 76 (1960), 77--84. Cited as in \cite{BKh}.
+\bibitem{BPR} A.~Bondarenko, A.~Prymak and D.~Radchenko, Spherical coverings and X-raying convex bodies of constant width, \emph{Canad. Math. Bull.} 65(4) (2022), 860--866. doi:10.4153/S0008439521001016, arXiv:2011.06398v3.
+\bibitem{Gla} A.~Glazyrin, Note on illuminating constant width bodies, preprint (2023). arXiv:2305.04485v1.
+\bibitem{P3} A.~R.~Pullagurla, Bodies of constant width in $\R^3$ can be illuminated by four directions, Zenodo (2026). doi:10.5281/zenodo.24763919.
+\bibitem{P4} A.~R.~Pullagurla, Bodies of constant width in $\R^4$ have X-ray number 4 and illumination number at most 8 (computer-assisted), Zenodo (2026). doi:10.5281/zenodo.24805997.
+\bibitem{P5} A.~R.~Pullagurla, Bodies of constant width in $\R^5$ have X-ray number at most 12 and illumination number at most 24 (computer-assisted), Zenodo (2026). doi:10.5281/zenodo.24834848.
+\bibitem{Sch} O.~Schramm, Illuminating sets of constant width, \emph{Mathematika} 35(2) (1988), 180--189. doi:10.1112/S0025579300015175. Cited as in \cite{BPR}.
+\bibitem{Tol} A.~Tolmachev, Novel upper bounds for Borsuk numbers from contact points and spherical partitions, preprint (2026). arXiv:2611.16775v1.
+\bibitem{WZ} S.~Wu and L.~Zhang, Illumination of three-dimensional bodies of constant width by four directions, preprint (2026). arXiv:2612.18165.
+\end{thebibliography}
+}
+
+\end{document}

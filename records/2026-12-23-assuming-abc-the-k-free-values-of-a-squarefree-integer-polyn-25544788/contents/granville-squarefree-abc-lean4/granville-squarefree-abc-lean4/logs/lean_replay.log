@@ -1,0 +1,71 @@
+# Fresh-unzip Lean 4 replay (2026-12-14T11:35Z, arm64, Lean (version 4.34.1, arm64-apple-darwin24.6.0, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release))
+# Prebuilt Mathlib .lake/packages cloned into fresh unzip; GranvilleSquarefree built from scratch.
+
+=== 1. lake build ===
+✔ [8924/8931] Built GranvilleSquarefree.Defs (28s)
+✔ [8925/8931] Built GranvilleSquarefree.Belyi (12s)
+✔ [8926/8931] Built GranvilleSquarefree.RadicalBound (17s)
+✔ [8927/8931] Built GranvilleSquarefree.LocalDensity (10s)
+✔ [8928/8931] Built GranvilleSquarefree.Density (15s)
+✔ [8929/8931] Built GranvilleSquarefree.Sharpness (8.7s)
+✔ [8930/8931] Built GranvilleSquarefree (6.9s)
+Build completed successfully (8931 jobs).
+real 110.46
+user 76.96
+sys 37.89
+
+=== 2. lake env leanchecker GranvilleSquarefree ===
+real 23.48
+user 25.25
+sys 41.69
+leanchecker_exit=0
+
+=== 3. lake env lean AxiomCheck.lean ===
+'GranvilleSquarefree.exists_belyi_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GranvilleSquarefree.belyi_radical_decomp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GranvilleSquarefree.granville_radical_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GranvilleSquarefree.rho_prime_pow_le_of_squarefree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GranvilleSquarefree.multipliable_localFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GranvilleSquarefree.densityConstant_eq_zero_of_not_admissible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GranvilleSquarefree.densityConstant_pos_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GranvilleSquarefree.granville_kfree_density_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GranvilleSquarefree.granville_kfree_density_isLittleO' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GranvilleSquarefree.granville_squarefree_density_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GranvilleSquarefree.granville_kfree_infinite_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GranvilleSquarefree.granville_squarefree_infinite_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GranvilleSquarefree.sharpness_non_squarefree_X_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GranvilleSquarefree.sharpness_k_eq_one_X' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GranvilleSquarefree.locally_obstructed_quartic_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 8.87
+user 3.50
+sys 4.49
+
+=== 4. Lean mutation tests (3/3 expected rejected) ===
+--- mut1: exponent 2+eps in ClassicalABCStatement ---
+_mut1.lean:7:2: error: Type mismatch
+  rfl
+has type
+  ?m.79 = ?m.79
+but is expected to have type
+  GranvilleSquarefree.ClassicalABCStatement =
+    ∀ (ε : ℝ),
+      0 < ε →
+        {(a, b, c) |
+            0 < a ∧
+              0 < b ∧
+                0 < c ∧
+                  {a, b, c}.Pairwise Nat.Coprime ∧
+                    a + b = c ∧ ↑(GranvilleSquarefree.radical (a * b * c)) ^ (2 + ε) < ↑c}.Finite
+MUT1_REJECTED=1
+--- mut2: invoking granville_kfree_density_tendsto at k = 1 ---
+_mut2.lean:6:66: error: omega could not prove the goal:
+No usable constraints found. You may need to unfold definitions so `omega` can see linear arithmetic facts about `Nat` and `Int`, which may also involve multiplication, division, and modular remainder by constants.
+MUT2_REJECTED=1
+--- mut3: invoking granville_squarefree_infinite_iff on X^2 ---
+_mut3.lean:7:5: error: unsolved goals
+h : GranvilleSquarefree.ClassicalABCStatement
+⊢ Squarefree (Polynomial.X ^ 2)
+MUT3_REJECTED=1
+LEAN_MUTATIONS_REJECTED=3/3

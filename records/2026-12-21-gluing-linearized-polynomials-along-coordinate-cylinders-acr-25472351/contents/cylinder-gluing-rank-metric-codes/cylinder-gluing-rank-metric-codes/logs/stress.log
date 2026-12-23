@@ -1,0 +1,18 @@
+# python3 -B stress.py  (fresh unzip, 2026-12-21T13:16+0800, Python 3.15.3, Apple M5 Max)
+ok duals 1: Gabidulin over GF(2^5), GF(2^6) (q = 2, 4), GF(3^4), GF(5^3), other moduli; h = n gives {0}
+ok duals 2: linearized Reed-Solomon, blocks 4+3 over GF(3^4) and 2+3+2 over GF(5^3), every h
+ok duals 3: skew Reed-Solomon = LRS diag(a^-1) and its dual LRS' diag(a), GF(2^6), sigma = Frob_2 (one class) and Frob_4 (two classes)
+ok thm6 a: m = 2, w = 2, GF(2^6), V = <3, 5>: Gabidulin gap 1 (9 vs 8), RS gap 0
+ok thm6 b: m = 2, w = 3, GF(2^12): Gabidulin gap 3 (39 vs 36) >= 3, RS gap 0
+ok thm6 c: m = 2, w = 2, q = 3, GF(3^6): Gabidulin gap 1 (9 vs 8), RS gap 0
+ok thm6 d: same sets inside two-block LRS codes over GF(3^6): gap 1 (13 vs 12)
+ok thm6 e: m = 3, w = 2, GF(2^10): Gabidulin gap 4 (436 vs 432) >= 4, RS gap 0
+ok cor8: line family m = 3, q = 3, GF(3^6), h = (4, 4, h_3) for h_3 = 1, 4, 6: Gabidulin gap >= 1, RS gap 0
+ok thm6 boundary: w = 1 gives gap 0; h = |T_i| = 6 gives gap 0 (Proposition 2)
+ok prop9: right-division remainders equal the closed formula; bound attained on the norm-one class of GF(2^6) (6 pairs); bound holds for other S_2 over GF(3^4)
+ok edges: empty T_i needs nothing; a zero code fails on a point cylinder (gap 1)
+ok mutations: 7 altered copies of check.py stop with an assertion or construction error; the 4 false statements of check.py --mutate are rejected
+stress: all assertions held: 34 dual-code identities, 17 gap computations, 12 skew slice ranks, 9 boundary cases, 11 mutations rejected
+real 17.14
+user 16.99
+sys 0.09

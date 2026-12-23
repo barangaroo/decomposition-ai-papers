@@ -1,0 +1,28 @@
+# python3 -B check.py  (fresh unzip, 2026-12-21T04:04+0800, Python 3.15.3, Apple M5 Max)
+[1] Theorem 1 (linear codes), Corollary 2 (curve products) and Theorem 3 (sharpness):
+  RS GF(5) overlapping projections |T|=(2,1,1): h=(1,2,2) FAIL(15!=12), h=(2,2,2) OK(12==12) [Theorem 1 of doi:10.5281/zenodo.25454467 asks h=(4,2,2)]
+  F_5^2 points (0,0),(1,1),(2,0),(3,1): evaluation matrix of 1, X1, X2, X1X2 has determinant 1
+  GF(2) d=2 code: |T|=(1,1,1) OK(6==6), |T|=(2,1,1) FAIL(7!=6)
+  E13 (g=1) sharpness for k=1,2,3 involution pairs: D=|T|+2g-2 gives rank=|T|-1, D=|T|+2g-1 gives |T| OK
+  H4  (q=2, g=1) sharpness for k=1,2 x-fibers: D=|T|+2g-2 gives rank=|T|-1, D=|T|+2g-1 gives |T| OK
+  H9  (q=3, g=3) sharpness for k=1,2,3 x-fibers: D=|T|+2g-2 gives rank=|T|-1, D=|T|+2g-1 gives |T| OK
+  E13^3 dual code (inv_pair): D=(2,4,4) FAIL(27!=26), D=(3,4,4) OK(26==26)
+  H4^3  dual code (x=0 fiber): D=(2,4,4) FAIL(9!=8), D=(3,4,4) OK(8==8)
+
+[2] Lemma 7 (recursive lift) and Theorem 4 (pole-order bound, mixed bound with U) on curve products:
+  H9^3 s=2 (two 9-pt d=4 sets, |T_0|=18): Theorem 4 at D=[12, 4, 4]: extension OK + dual form (432==432, |Z|=486) [Corollary 2 asks D_0 >= 23]
+  H9^3 s=3 (three 9-pt d=4 sets, |T_0|=27): Theorem 4 at D=[20, 12, 4]: extension OK (restricted global data + arbitrary data) [Corollary 2 asks D_0 >= 32 > 27]
+  H9^3 hybrid U={0}, U^c={1,2} (|T_0|=5, s_0=5): D=[10, 8, 4]: extension OK [pole-order bound alone asks D_0 >= 16]
+  Randomized stress test (E13, H4, H9; m=2,3,4; hybrid U): 30 cases OK (2351 recursive calls)
+
+[3] Theorem 5 (Sym_h and Alt_h glued along hyperplanes, every characteristic):
+  Sym_h individual-degree hyperplane gluing (GF(2), GF(3), GF(4), GF(11)): 19 cases, restriction onto compatible data
+  Boolean-sum lift of Sym_h data as polynomials (GF(2), GF(3), GF(4), GF(5), incl. h<k and m=2,h=2) OK
+  Polynomial Alt_h Vandermonde lift (char 2: GF(2),GF(4); char 3: GF(3),GF(9); GF(5), m=2,3) OK
+  Alt_h pointwise rank check (GF(5), GF(7), GF(11), h=3,4,5) OK
+  Total-degree Sym failure witness (m=3, A={0,1}, g_0=0, g_1=y^2 z^2): D=4 FAIL, D=5 OK (exact poly in GF(2), GF(11))
+SUMMARY {"H9_s2_dual": [486, 432, 432], "calls": 2351, "fig_rank_H9_T6": [[0, 1, 1], [1, 1, 1], [2, 1, 1], [3, 2, 2], [4, 3, 3], [5, 3, 3], [6, 4, 3], [7, 5, 4], [8, 6, 5], [9, 7, 5], [10, 8, 5], [11, 9, 6], [12, 10, 6], [13, 11, 6], [14, 12, 6]], "hyp_checks": 2351, "n_random": 30, "n_sym_rank": 19}
+all assertions held: Theorem 1, Corollary 2, Theorem 3, Lemma 7 (recursive lift), Theorem 4 and Theorem 5 on every tested case
+real 0.93
+user 0.91
+sys 0.01

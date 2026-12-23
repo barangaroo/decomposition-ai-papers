@@ -1,0 +1,51 @@
+# python3 -B stress.py  (fresh unzip, 2026-12-23T05:43+0800, Python 3.9.6, Apple clang version 21.0.0 (clang-2100.5.3.3), Apple M5 Max)
+1. line sets: d=7 k=45, d=8 k=106, equal to the definitions, SHA-256 as published
+1a. exact upper bounds for s_0 from rational points
+    d=7: s_0 <= 0.419262043  (exact value 8332833087108547712/19875000005086460085 rounded up; certified s_0 > 0.4167; s_max = 3/7)
+    d=8: s_0 <= 0.430457076  (exact value 1960971118259836225/4555555551086338538 rounded up; certified s_0 > 0.4288; s_max = 7/16)
+1b. Monte Carlo on the sphere (floating point, sanity check only)
+    d=7: smallest max_l <u,l>^2 over 100000 random u is 0.44798 > s_a = 4167/10000
+    d=8: smallest max_l <u,l>^2 over 100000 random u is 0.46469 > s_a = 268/625
+    four axes in R^4, s = 0.3: full sphere 0.002512, chamber W(B2)xW(B2) 0.002731, chamber W(B3)xW(B1) 0.002850, Monte Carlo 0.002150 +- 0.000073
+1c. 2V^(d) by the Gamma function (floating point) against the exact rational lower bound
+    d=7, s=4167/10000: 2V = 1.648678e-06 (floating point), exact lower bound 1.648677e-06 (rounded down)
+    d=7, s=3/7: 2V = 2.099709e-05 (floating point), exact lower bound 2.099708e-05 (rounded down)
+    d=8, s=268/625: 2V = 5.462296e-07 (floating point), exact lower bound 5.462294e-07 (rounded down)
+    d=8, s=7/16: 2V = 2.291514e-06 (floating point), exact lower bound 2.291513e-06 (rounded down)
+1d. facet-cap Monte Carlo estimate of P_L(s_max) (floating point, sanity check only)
+    d=7: 3552 facets, estimate=1.502349e-09 hits=92 caps=1056; program B: P(s_max) <= 2.780124e-07
+    d=8: 10392 facets, estimate=3.005394e-10 hits=87 caps=9624; program B: P(s_max) <= 3.105568e-08
+2. boundary cases
+    d=7: at s = 0.4198 (above the exact hole value <= 0.419263) certifier B keeps 43392 boxes, P <= 1.447180e-09
+    d=8: at s = 0.431 (above the exact hole value <= 0.430458) certifier B keeps 2475 boxes, P <= 3.781010e-10
+   mutation rejected: 2V lower bound requested at s = 5/12 outside (s*, s_max], d=7
+   mutation rejected: 2V lower bound requested at s = 3000007/7000000 outside (s*, s_max], d=7
+   mutation rejected: 2V lower bound requested at s = 3/7 outside (s*, s_max], d=8
+   mutation rejected: 2V lower bound requested at s = 437501/1000000 outside (s*, s_max], d=8
+    s_0 < s_max for both sets: the fixed-covering threshold (d-1)/(2d) is not met; the averaging step is needed
+2b. exact audit of program B's pruning rule (prunecheck.c)
+    d7_k45.txt s=3/7: boxes=200000 pruned=189608 points=18202368 unsound=0
+    d7_k45.txt s=7/16: boxes=200000 pruned=187141 points=17965536 unsound=0
+    d7_k45.txt s=45/100: boxes=200000 pruned=183599 points=17625504 unsound=0
+    d7_k45.txt s=55/100: boxes=200000 pruned=129923 points=12472608 unsound=0
+    d8_k106.txt s=3/7: boxes=200000 pruned=185834 points=29733440 unsound=0
+    d8_k106.txt s=7/16: boxes=200000 pruned=182327 points=29172320 unsound=0
+    d8_k106.txt s=45/100: boxes=200000 pruned=175420 points=28067200 unsound=0
+    d8_k106.txt s=55/100: boxes=200000 pruned=97909 points=15665440 unsound=0
+   mutation rejected: program B with linear test without the box radius (lo = am - r -> lo = am)
+   mutation rejected: program B with vertex test checking only one vertex of the box
+3. mutations
+   mutation rejected: d7 line file with one entry changed
+   mutation rejected: pruning vector pushed outside conv(+-n_l)
+   mutation rejected: d8 set with one line perturbed: invariance
+   mutation rejected: d=7: P upper bound multiplied by 10
+   mutation rejected: d=8: P upper bound multiplied by 20
+   mutation rejected: d=7: s_a = 0.41 < s* = 5/12
+   mutation rejected: certifier A on the 45-line set without its pole e7
+    Certified s_0 in [0.082568807, 0.082568808], P_cap_hi(s_max) = 0.182199849 | STATUS: OBSTRUCTED_ZERO_VOL
+   mutation rejected: certifier A with a declared symmetry the set does not have
+4. python -O check.py refused
+stress checks done: 14 mutations rejected
+real 105.58
+user 212.73
+sys 2.52

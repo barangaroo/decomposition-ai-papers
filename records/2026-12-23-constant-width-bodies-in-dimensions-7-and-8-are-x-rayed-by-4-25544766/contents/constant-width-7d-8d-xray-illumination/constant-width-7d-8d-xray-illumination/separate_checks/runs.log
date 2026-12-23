@@ -1,0 +1,53 @@
+# Runs of the separately written checks, 2026-12-20, Apple M-series, 18 cores (load ~58 from other jobs). Outputs copied verbatim.
+$ shasum -a 256 lines/d7_k45.txt lines/d8_k106.txt   (also regenerated from the author's earlier constructors: identical)
+c5465767f5986814fa2babd011fe20d60ccfd54d0c44c99000bc28ca946ae003  lines/d7_k45.txt
+b0d39e1847dc1c3eb1d9c2c106ddca3aeb09a40388510ab9adf0c6edca326bb6  lines/d8_k106.txt
+
+$ degree_cert.py d7_k45 (seeds 1,2,3 of the joggled triangulation)
+joggled hull simplices 13712
+simplices 13712 negative true det 0 exactly degenerate (integer det 0) 4240
+ridges 47992 non-cancelling ridges 0
+min dist^2 lower end [0.41926204180704023758708185769943527196356945024369167700461 +/- 3.57e-60]
+CYCLE+ORIENTATION OK
+(seed 2: 13920 simplices, same min; seed 3: 14410 simplices, same min)
+
+$ degree_cert.py d8_k106
+joggled hull simplices 238568
+simplices 238568 negative true det 0 exactly degenerate (integer det 0) 78964
+ridges 954272 non-cancelling ridges 0
+min dist^2 lower end [0.43045707509081576240548036763802729527454851913832315749417 +/- 4.80e-60]
+CYCLE+ORIENTATION OK
+(the minimising simplex spans a supporting facet: at u = a/|a|, max_l <u,n_l>^2 = 0.430457075 in floating point, so s0(d8) = 0.4304571, not 0.43106)
+
+$ mkw.py: d7 3552 vectors (facets with s_F <= 0.45), d8 4 canonical vectors; exact check sum nu_i |z_i| <= 1 passed.
+
+$ refbb d7_k45 4167/10000 HB=7 (+w7)
+d=7 k=45 vectors=3597 s=4167/10000 HB=7 leaves=0 nodes=7125376 P_upper=0.000000e+00
+$ refbb d7_k45 3/7 HB=7 (+w7)
+d=7 k=45 vectors=3597 s=3/7 HB=7 leaves=5951552 nodes=65077952 P_upper=2.780124e-07
+$ refbb d8_k106 4288/10000 HB=8 (+w8) chamber 5,3
+d=8 k=106 vectors=110 s=4288/10000 HB=8 leaves=0 nodes=231816 P_upper=0.000000e+00
+$ refbb d8_k106 7/16 HB=8 (+w8) chamber 5,3
+d=8 k=106 vectors=110 s=7/16 HB=8 leaves=925785 nodes=4938864 P_upper=3.105568e-08
+
+# controls
+$ refbb d7_k45 4193/10000 HB=7 (s above the true s0 = 0.419262): survivors, as it must
+d=7 k=45 vectors=3597 s=4193/10000 HB=7 leaves=42016 nodes=9688704 P_upper=1.385844e-09
+$ refbb d7 without the pole line, 4167/10000, HB=5: survivors
+d=7 k=44 vectors=44 s=4167/10000 HB=5 leaves=22964800 nodes=69348416 P_upper=2.415124e-02
+$ refbb d7_k45 1/1 HB=2, HB=3 (everything survives; total must be >= 1)
+P_upper=5.043633e+00 ; P_upper=2.321685e+00
+$ toy5 (45 lines in R^5, invariant under W(B3)xW(B2), |G| = 384), s = 0.6
+MC P(0.6) = 1.560e-03  (hits 15598 of 10000000)
+d=5 k=45 vectors=45 s=60/100 HB=9 leaves=2017974320 nodes=4362300896 P_upper=1.845754e-03   (full sphere)
+d=5 k=45 vectors=45 s=60/100 HB=9 leaves=12086070 nodes=27780320 P_upper=2.160271e-03       (chamber x 384)
+$ d8 Monte Carlo P(0.45) = 2.250e-07 (9 of 4e7) vs chamber bound HB=8: P_upper=2.261503e-06
+
+$ twoV.py (arb, 200 bits)
+d=7 s_a=4167/10000 2V(s_a) in [1.6486777890185300164313363225969825414991022497704535468e-6 +/- 3.46e-62]
+   P_upper(3/7) = 2.780124e-07  ratio <= 0.16862749158857948914...
+d=7 s_a=262/625 2V(s_a) in [1.329002498334085312725054282704165865036984241186930862303e-5 +/- 5.07e-63]
+   P_upper(3/7) = 2.780124e-07  ratio <= 0.02091887715399261076...
+d=8 s_a=268/625 2V(s_a) in [5.4622961513979768769828942298841238978223436979961244819e-7 +/- 1.64e-63]
+   (P_upper(7/16) = 3.105568e-08, ratio <= 0.0569)
+d=5 check at 2/5 against P-064's closed form: identical balls (0.00137104248399645...)

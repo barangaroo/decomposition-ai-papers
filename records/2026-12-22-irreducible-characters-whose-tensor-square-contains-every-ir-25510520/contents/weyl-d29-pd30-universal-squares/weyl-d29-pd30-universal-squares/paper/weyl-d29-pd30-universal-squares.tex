@@ -1,0 +1,314 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amssymb,amsthm,mathtools,booktabs,array,tikz,xurl,hyperref}
+\usetikzlibrary{patterns}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Ind}{Ind}
+\DeclareMathOperator{\Irr}{Irr}
+
+\title[Universal tensor squares for $D_{29}$ and $PD_{30}$]{Irreducible characters whose tensor square contains every irreducible character, for the Weyl group $D_{29}$ and for $D_{30}/\{\pm I\}$ (computer-assisted)}
+\author{Aditya Reddy Pullagurla}
+\address{decomposition.ai}
+\date{2026-12-22. Preprint, not peer reviewed. DOI: 10.5281/zenodo.25510520}
+
+\raggedbottom
+\begin{document}
+
+\begin{abstract}
+Call an irreducible complex character $\psi$ of a finite group $G$ \emph{universal} if every irreducible character of $G$ is a constituent of $\psi^2$. Let $D_n$ be the Weyl group of type $D_n$ and $PD_{2m}=D_{2m}/\{\pm I\}$. An earlier paper (Pullagurla, doi:10.5281/zenodo.25162507) proved that a universal character of the centreless group $D_{2m+1}$ must be the restriction of $\chi^{(\alpha,\beta)}$ with $\alpha$ self-conjugate of size $m$ and $\beta$ equal to $\alpha$ plus one box on the diagonal, verified that $D_{2m+1}$ has a universal character for $7\le2m+1\le27$, $2m+1\notin\{9,13\}$ (for $D_9$, $D_{13}$ there is none), and $PD_{4k+2}$ for $10\le4k+2\le26$, and left both families open beyond. We treat the next case of each. For $D_{29}$ the condition leaves two pairs, $((6,3,2,1,1,1),(6,3,3,1,1,1))$ and $((5,4,2,2,1),(5,4,3,2,1))$; we show that both restrictions are universal, so $D_{29}$ has exactly two universal characters. For $PD_{30}$ we show that the restriction of $\chi^{((5,4,2,2,1),(6,4,2,2,1,1))}$ is a universal character, and that two further pairs also give one. The proof reduces each statement, through the coupled Mackey formula of the earlier paper, to the positivity of multiplicities in $B_{29}$ and $B_{30}$, 219,595 for each $D_{29}$ pair (equal to the multiplicities in $D_{29}$) and 151,753 for each $PD_{30}$ pair (lower bounds for those in $PD_{30}$), all computed exactly with big integers. A program written independently of the author's, by an AI model (not a human), recomputes every multiplicity; the formula is checked against brute force on $B_4$, $B_5$, $B_6$, and a second route through Littlewood--Richardson and Kronecker coefficients agrees on 209 sampled witness--target comparisons (127 distinct targets). These are single cases: whether $D_{2m+1}$ for every $m\ge14$ and $PD_{4k+2}$ for every $k\ge7$ have universal characters remains open.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+For a finite group $G$, an irreducible character $\psi\in\Irr(G)$ is \emph{universal} if $\langle\psi^2,\theta\rangle_G\ge1$ for every $\theta\in\Irr(G)$. The question which finite groups have such a character goes back to Heide, Saxl, Tiep and Zalesski~\cite{HSTZ13}, and for the symmetric groups to the tensor square conjecture of Pak, Panova and Vallejo~\cite{PPV16} (both as surveyed in \cite[\S1]{Pul26}). A preprint of OpenAI~\cite{OAI26a}, with a Lean formalisation, gives a universal character of $S_n$ for every $n\notin\{2,4,9\}$ (as stated in \cite[Theorem~13]{Pul26}; we did not read it for this paper). A group with nontrivial centre has no universal character in this sense, because $\psi^2$ is trivial on the centre whenever $\psi^2$ contains the trivial character; the natural question then concerns the quotient by the centre.
+
+For the Weyl groups of types $B$ and $D$ the author's earlier paper~\cite{Pul26} (``the earlier paper'' below) classified several even-rank cases (among them every $PD_{4k}$, partly conditionally on unrefereed external results) and proved partial results for the others. Write $B_n=C_2\wr S_n$, $D_n$ for its index-two subgroup of elements whose signs multiply to $1$ (the Weyl group of type $D_n$), $-I\in B_n$ for the element with all signs $-1$, and $PD_{2m}=D_{2m}/\{\pm I\}$. For odd $n=2m+1$, $-I\notin D_n$, so $D_{2m+1}$ is centreless and $B_{2m+1}=D_{2m+1}\times\{\pm I\}$. The irreducible characters $\chi^{(\alpha,\beta)}$ of $B_n$ are indexed by pairs of partitions with $|\alpha|+|\beta|=n$. The earlier paper proved:
+\begin{itemize}
+\item \cite[Theorem~4]{Pul26}: if $\psi\in\Irr(D_{2m+1})$ is universal, then $\psi=\Res_{D_{2m+1}}\chi^{(\alpha,\beta)}$ with $\alpha=\alpha^t\vdash m$, $\beta=\beta^t\vdash m+1$ and $\beta$ equal to $\alpha$ plus one box on the main diagonal. The diagonal hook lengths of a self-conjugate $\alpha\vdash m$ are distinct odd numbers with sum $m$, and such a box can be added (keeping $\beta$ a partition) exactly when all of them are $\ge3$.
+\item By exact computation, $D_{2m+1}$ has a universal character for $2m+1=7$, $11$, $15$, $17$, $19$, $21$, $23$, $25$, $27$, and $PD_{4k+2}$ has one for $4k+2=10$, $14$, $18$, $22$, $26$ \cite[Table in \S2]{Pul26}.
+\item \cite[\S2, Open Problems 1 and 2]{Pul26}: whether $PD_{4k+2}$ has a central-trivial universal character for every $k\ge7$ (Open Problem~1), and whether $D_{2m+1}$ has a universal character for every $m\ge14$ (Open Problem~2).
+\end{itemize}
+Here we treat the first open case of each family, $D_{29}$ ($m=14$) and $PD_{30}$ ($k=7$). Both families remain open.
+
+\begin{figure}[t]
+\centering
+% Figure 1: TikZ generated by figures/make_fig1.py (copy of figures/fig1.tex)
+\begin{tikzpicture}[x=0.32cm,y=0.32cm]
+\path[draw] (0,0) rectangle (1,-1);
+\fill (0.5,-0.5) circle (0.09);
+\path[draw] (1,0) rectangle (2,-1);
+\path[draw] (2,0) rectangle (3,-1);
+\path[draw] (3,0) rectangle (4,-1);
+\path[draw] (4,0) rectangle (5,-1);
+\path[draw] (5,0) rectangle (6,-1);
+\path[draw] (0,-1) rectangle (1,-2);
+\path[draw] (1,-1) rectangle (2,-2);
+\fill (1.5,-1.5) circle (0.09);
+\path[draw] (2,-1) rectangle (3,-2);
+\path[draw] (0,-2) rectangle (1,-3);
+\path[draw] (1,-2) rectangle (2,-3);
+\path[draw, pattern=north east lines] (2,-2) rectangle (3,-3);
+\fill (2.5,-2.5) circle (0.09);
+\path[draw] (0,-3) rectangle (1,-4);
+\path[draw] (0,-4) rectangle (1,-5);
+\path[draw] (0,-5) rectangle (1,-6);
+\node[anchor=north, align=center, font=\footnotesize] at (3.0,-6.4) {$D_{29}$ (a)\\$|\alpha|=14$, $|\beta|=15$};
+\path[draw] (10,0) rectangle (11,-1);
+\fill (10.5,-0.5) circle (0.09);
+\path[draw] (11,0) rectangle (12,-1);
+\path[draw] (12,0) rectangle (13,-1);
+\path[draw] (13,0) rectangle (14,-1);
+\path[draw] (14,0) rectangle (15,-1);
+\path[draw] (10,-1) rectangle (11,-2);
+\path[draw] (11,-1) rectangle (12,-2);
+\fill (11.5,-1.5) circle (0.09);
+\path[draw] (12,-1) rectangle (13,-2);
+\path[draw] (13,-1) rectangle (14,-2);
+\path[draw] (10,-2) rectangle (11,-3);
+\path[draw] (11,-2) rectangle (12,-3);
+\path[draw, pattern=north east lines] (12,-2) rectangle (13,-3);
+\fill (12.5,-2.5) circle (0.09);
+\path[draw] (10,-3) rectangle (11,-4);
+\path[draw] (11,-3) rectangle (12,-4);
+\path[draw] (10,-4) rectangle (11,-5);
+\node[anchor=north, align=center, font=\footnotesize] at (12.5,-6.4) {$D_{29}$ (b)\\$|\alpha|=14$, $|\beta|=15$};
+\path[draw] (19,0) rectangle (20,-1);
+\fill (19.5,-0.5) circle (0.09);
+\path[draw] (20,0) rectangle (21,-1);
+\path[draw] (21,0) rectangle (22,-1);
+\path[draw] (22,0) rectangle (23,-1);
+\path[draw] (23,0) rectangle (24,-1);
+\path[draw, pattern=north east lines] (24,0) rectangle (25,-1);
+\path[draw] (19,-1) rectangle (20,-2);
+\path[draw] (20,-1) rectangle (21,-2);
+\fill (20.5,-1.5) circle (0.09);
+\path[draw] (21,-1) rectangle (22,-2);
+\path[draw] (22,-1) rectangle (23,-2);
+\path[draw] (19,-2) rectangle (20,-3);
+\path[draw] (20,-2) rectangle (21,-3);
+\path[draw] (19,-3) rectangle (20,-4);
+\path[draw] (20,-3) rectangle (21,-4);
+\path[draw] (19,-4) rectangle (20,-5);
+\path[draw, pattern=north east lines] (19,-5) rectangle (20,-6);
+\node[anchor=north, align=center, font=\footnotesize] at (22.0,-6.4) {$PD_{30}$ (a)\\$|\alpha|=14$, $|\beta|=16$};
+\path[draw] (29,0) rectangle (30,-1);
+\fill (29.5,-0.5) circle (0.09);
+\path[draw] (30,0) rectangle (31,-1);
+\path[draw] (31,0) rectangle (32,-1);
+\path[draw] (32,0) rectangle (33,-1);
+\path[draw] (33,0) rectangle (34,-1);
+\path[draw] (29,-1) rectangle (30,-2);
+\path[draw] (30,-1) rectangle (31,-2);
+\fill (30.5,-1.5) circle (0.09);
+\path[draw] (31,-1) rectangle (32,-2);
+\path[draw] (32,-1) rectangle (33,-2);
+\path[draw, pattern=north east lines] (33,-1) rectangle (34,-2);
+\path[draw] (29,-2) rectangle (30,-3);
+\path[draw] (30,-2) rectangle (31,-3);
+\path[draw] (29,-3) rectangle (30,-4);
+\path[draw] (30,-3) rectangle (31,-4);
+\path[draw] (29,-4) rectangle (30,-5);
+\path[draw, pattern=north east lines] (30,-4) rectangle (31,-5);
+\node[anchor=north, align=center, font=\footnotesize] at (31.5,-6.4) {$PD_{30}$ (b)\\$|\alpha|=14$, $|\beta|=16$};
+\path[draw] (38,0) rectangle (39,-1);
+\fill (38.5,-0.5) circle (0.09);
+\path[draw] (39,0) rectangle (40,-1);
+\path[draw] (40,0) rectangle (41,-1);
+\path[draw] (41,0) rectangle (42,-1);
+\path[draw] (42,0) rectangle (43,-1);
+\path[draw] (43,0) rectangle (44,-1);
+\path[draw] (38,-1) rectangle (39,-2);
+\path[draw] (39,-1) rectangle (40,-2);
+\fill (39.5,-1.5) circle (0.09);
+\path[draw] (40,-1) rectangle (41,-2);
+\path[draw, pattern=north east lines] (41,-1) rectangle (42,-2);
+\path[draw] (38,-2) rectangle (39,-3);
+\path[draw] (39,-2) rectangle (40,-3);
+\path[draw] (38,-3) rectangle (39,-4);
+\path[draw, pattern=north east lines] (39,-3) rectangle (40,-4);
+\path[draw] (38,-4) rectangle (39,-5);
+\path[draw] (38,-5) rectangle (39,-6);
+\node[anchor=north, align=center, font=\footnotesize] at (41.0,-6.4) {$PD_{30}$ (c)\\$|\alpha|=14$, $|\beta|=16$};
+\end{tikzpicture}
+
+\caption{The five witness pairs $(\alpha,\beta)$, drawn exactly from their definitions by \texttt{paper/figures/make\_fig1.py}. Each diagram is $\beta$; white cells form $\alpha$, hatched cells form $\beta\setminus\alpha$, and dots mark the main diagonal. For $D_{29}$ (Theorem~\ref{thm:D29}) $\beta$ is $\alpha$ plus one diagonal box, as \cite[Theorem~4]{Pul26} requires. For $PD_{30}$ (Theorem~\ref{thm:PD30}) $|\alpha|=14$, $|\beta|=16$; in all three pairs both partitions happen to be self-conjugate and $\beta$ is $\alpha$ plus two boxes placed symmetrically.}
+\label{fig:witnesses}
+\end{figure}
+
+\section{Results}
+
+Restriction from $B_n$ to $D_n$ identifies $\chi^{(\alpha,\beta)}$ with $\chi^{(\beta,\alpha)}$, and $\Res_{D_n}\chi^{(\alpha,\beta)}$ is irreducible when $\alpha\ne\beta$. The element $-I$ acts in $\chi^{(\gamma,\delta)}$ by the scalar $(-1)^{|\delta|}$ \cite[\S3.1]{Pul26}.
+
+\begin{theorem}[computer-assisted]\label{thm:D29}
+Let
+\[
+(\alpha_1,\beta_1)=\bigl((6,3,2,1,1,1),(6,3,3,1,1,1)\bigr),\qquad(\alpha_2,\beta_2)=\bigl((5,4,2,2,1),(5,4,3,2,1)\bigr).
+\]
+For $i=1,2$ the restriction $\psi_i$ of $\chi^{(\alpha_i,\beta_i)}$ from $B_{29}$ to $D_{29}$ is an irreducible character of $D_{29}$ whose square contains every irreducible character of $D_{29}$ with multiplicity at least $1$.
+\end{theorem}
+
+\begin{corollary}\label{cor:exact}
+$D_{29}\cong B_{29}/\{\pm I\}$ has exactly two universal irreducible characters, $\psi_1$ and $\psi_2$.
+\end{corollary}
+
+\begin{proof}
+By \cite[Theorem~4]{Pul26} any universal character is $\Res_{D_{29}}\chi^{(\alpha,\beta)}$ with $\alpha=\alpha^t\vdash14$ whose diagonal hook lengths are distinct odd numbers $\ge3$, and $\beta$ is $\alpha$ plus the next diagonal box. The sets of distinct odd numbers $\ge3$ with sum $14$ are $\{11,3\}$ and $\{9,5\}$ (three such numbers sum to at least $3+5+7=15$, and one number is odd). A self-conjugate partition is determined by its diagonal hook lengths $h_i=2(\alpha_i-i)+1$: $\{11,3\}$ gives $\alpha_1$ and $\{9,5\}$ gives $\alpha_2$, and adding the diagonal box $(3,3)$ gives $\beta_1$ and $\beta_2$. So $\psi_1,\psi_2$ are the only candidates; they are distinct (their restrictions to $D_{29}$ come from different unordered pairs), and Theorem~\ref{thm:D29} shows both are universal.
+\end{proof}
+
+\begin{theorem}[computer-assisted]\label{thm:PD30}
+Let $(\alpha,\beta)$ be one of
+\[
+\bigl((5,4,2,2,1),(6,4,2,2,1,1)\bigr),\quad \bigl((5,4,2,2,1),(5,5,2,2,2)\bigr),\quad \bigl((6,3,2,1,1,1),(6,4,2,2,1,1)\bigr).
+\]
+Then $\psi=\Res^{B_{30}}_{D_{30}}\chi^{(\alpha,\beta)}$ is an irreducible character of $D_{30}$ trivial on $-I$, and as a character of $PD_{30}$ its square contains every irreducible character of $PD_{30}$.
+\end{theorem}
+
+Before this paper the big-integer program of Section~\ref{sec:verify} had been run on the first of the three pairs of Theorem~\ref{thm:PD30} only (the author's modular program had already found every multiplicity of all five pairs positive; Section~\ref{sec:verify}); for this paper it was run on all three.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}p{5.6cm}@{}}
+\toprule
+Source & Setting & Statement \\
+\midrule
+Chen--Gu--Osborne \cite[Lemma~6.1]{CGO24} & $B_n$, $n=k(k+1)$, e.g.\ $n=30$; assumes Saxl's conjecture & $\chi^{(\lambda,\lambda)}$, $\lambda$ the staircase of size $n/2$: its square contains every $\chi^{(\nu,\varnothing)}$ and $\chi^{(\varnothing,\nu)}$ \\
+Chen--Gu--Osborne \cite[Lemma~6.3]{CGO24} & $D_n$, $n=k^2$; assumes Saxl's conjecture & $\Res_{D_n}\chi^{(\lambda,\xi)}$, $\lambda=(k,\dots,1)$, $\xi=(k-1,\dots,1)$: its square contains every $(\nu,\varnothing)$, $(\varnothing,\nu)$ \\
+Earlier paper \cite[Thm.~4]{Pul26} & $D_{2m+1}$, every $m\ge1$ & a universal character, if one exists, is $\Res\chi^{(\alpha,\beta)}$ with $\alpha=\alpha^t\vdash m$ and $\beta$ equal to $\alpha$ plus one box on the main diagonal; for $m=14$ these are $D_{29}$ (a), (b) \\
+Earlier paper \cite[\S2]{Pul26} & $D_{2m+1}$, $7\le2m+1\le27$, $2m+1\notin\{9,13\}$ & a universal character exists (exact computation; $D_3$, $D_5$, $D_9$, $D_{13}$ have none) \\
+Earlier paper \cite[\S2]{Pul26} & $PD_{4k+2}$, $10\le4k+2\le26$; $PD_{4k}$ for all $k\ge1$ & a universal character exists (for large $PD_{4k}$ conditional on unrefereed external results) \\
+\midrule
+This paper, Thm.~\ref{thm:D29}, Cor.~\ref{cor:exact} & $D_{29}$ & exactly two universal characters \\
+This paper, Thm.~\ref{thm:PD30} & $PD_{30}$ & three universal characters found \\
+\bottomrule
+\end{tabular}
+\caption{Results on single characters whose square contains every irreducible character, for Weyl groups of types $B$ and $D$ and their quotients by $\{\pm I\}$. Lemma~6.1 of \cite{CGO24} applies at $n=30$, but to $B_{30}$ rather than $PD_{30}$, to the characters $(\nu,\varnothing)$ and $(\varnothing,\nu)$ only, and under Saxl's conjecture; it does not give Theorem~\ref{thm:PD30}. Neither $29$ nor $30$ is a square.}
+\label{tab:prior}
+\end{table}
+
+\section{Reduction to finitely many multiplicities}
+
+For $|\alpha|=a$, $|\beta|=b$, a partition $\delta\vdash 2j$ with $0\le j\le\min(a,b)$ and $\gamma\vdash a+b-2j$, let
+\[
+M_j(\alpha,\beta;\gamma,\delta)=\bigl\langle(\chi^{(\alpha,\beta)})^2,\chi^{(\gamma,\delta)}\bigr\rangle_{B_{a+b}}.
+\]
+For the remaining bipartitions $(\gamma,\delta)$ of $a+b$, those with $|\delta|$ odd or $|\delta|>2\min(a,b)$, the multiplicity $\langle(\chi^{(\alpha,\beta)})^2,\chi^{(\gamma,\delta)}\rangle_{B_{a+b}}$ is $0$ \cite[Proposition~10]{Pul26}.
+
+\begin{lemma}[class-sum form]\label{lem:classsum}
+Let $L=(a-j)!\,(j!)^2\,(b-j)!$. Then
+\begin{multline*}
+L\cdot M_j(\alpha,\beta;\gamma,\delta)=\sum_{\rho_1,\rho_2,\rho_3,\rho_4}\Bigl(\prod_{i=1}^4|C_{\rho_i}|\Bigr)\,\chi^\alpha(\rho_1\cup\rho_2)\,\chi^\alpha(\rho_1\cup\rho_3)\,\chi^\beta(\rho_3\cup\rho_4)\\
+\times\chi^\beta(\rho_2\cup\rho_4)\,\chi^\gamma(\rho_1\cup\rho_4)\,\chi^\delta(\rho_2\cup\rho_3),
+\end{multline*}
+where $\rho_1\vdash a-j$, $\rho_2,\rho_3\vdash j$, $\rho_4\vdash b-j$ run over cycle types, $|C_\rho|$ is the size of the conjugacy class of cycle type $\rho$ in $S_{|\rho|}$, $\rho\cup\rho'$ is the cycle type obtained by joining the parts, and $\chi^\lambda$ are the characters of the symmetric groups.
+\end{lemma}
+
+\begin{proof}
+By \cite[Proposition~10]{Pul26} with $r=2$, the only double coset that contributes has intersection matrix $\bigl(\begin{smallmatrix}a-j&j\\ j&b-j\end{smallmatrix}\bigr)$, and $M_j$ is the inner product over $H=S_{B_{00}}\times S_{B_{01}}\times S_{B_{10}}\times S_{B_{11}}$ ($|B_{00}|=a-j$, $|B_{01}|=|B_{10}|=j$, $|B_{11}|=b-j$) of
+\[
+\bigl(\Res\chi^\alpha|_{B_{00}\sqcup B_{01}}\boxtimes\Res\chi^\beta|_{B_{10}\sqcup B_{11}}\bigr)\otimes\bigl(\Res\chi^\alpha|_{B_{00}\sqcup B_{10}}\boxtimes\Res\chi^\beta|_{B_{01}\sqcup B_{11}}\bigr)
+\]
+with $\Res\chi^\gamma|_{B_{00}\sqcup B_{11}}\boxtimes\Res\chi^\delta|_{B_{01}\sqcup B_{10}}$ (rows, columns, and the two anti-diagonals $i+j\equiv0,1\pmod 2$). An element of $H$ with cycle types $\rho_1,\rho_2,\rho_3,\rho_4$ on the four blocks has cycle type $\rho_1\cup\rho_2$ in $S_{B_{00}\sqcup B_{01}}$, and so on; all characters are real. Summing over $H$ class by class and dividing by $|H|=L$ gives the formula.
+\end{proof}
+
+\begin{lemma}[which multiplicities are needed]\label{lem:reduce}
+\textup{(i)} Let $(\alpha,\beta)$ satisfy $|\alpha|=14$, $|\beta|=15$, $\alpha\ne\beta$, and $\psi=\Res_{D_{29}}\chi^{(\alpha,\beta)}$. Every $\theta\in\Irr(D_{29})$ is $\Res_{D_{29}}\chi^{(\gamma,\delta)}$ for exactly one $(\gamma,\delta)$ with $|\delta|=2j$ even, $0\le j\le14$, and then $\langle\psi^2,\theta\rangle_{D_{29}}=M_j(\alpha,\beta;\gamma,\delta)$. There are 219,595 such $(\gamma,\delta)$.
+
+\textup{(ii)} Let $|\alpha|=14$, $|\beta|=16$, $\alpha\ne\beta$, and $\psi=\Res_{D_{30}}\chi^{(\alpha,\beta)}$. Then $\psi$ is irreducible and trivial on $-I$. Every irreducible character $\theta$ of $PD_{30}$, viewed as a character of $D_{30}$, is $\Res_{D_{30}}\chi^{(\gamma,\delta)}$ for exactly one $(\gamma,\delta)$ with $|\delta|=2j\le14$ even and $|\gamma|=30-2j$, and then $\langle\psi^2,\theta\rangle\ge M_j(\alpha,\beta;\gamma,\delta)$. There are 151,753 such $(\gamma,\delta)$.
+\end{lemma}
+
+\begin{proof}
+(i) This is the argument of \cite[\S3.7]{Pul26}. Since $B_{29}=D_{29}\times\{\pm I\}$, each $\theta\in\Irr(D_{29})$ has exactly two extensions to $B_{29}$, $\chi^{(\gamma,\delta)}$ and $\chi^{(\gamma,\delta)}\otimes\varepsilon=\chi^{(\delta,\gamma)}$, where $\varepsilon$ is the sign character with kernel $D_{29}$; as $|\gamma|+|\delta|=29$ is odd, exactly one of them has $|\delta|$ even. By Frobenius reciprocity,
+$\langle\psi^2,\theta\rangle_{D_{29}}=\langle(\chi^{(\alpha,\beta)})^2,\chi^{(\gamma,\delta)}+\chi^{(\delta,\gamma)}\rangle_{B_{29}}$. The square $(\chi^{(\alpha,\beta)})^2$ is trivial on $-I$, while $\chi^{(\delta,\gamma)}$ acts on $-I$ by $(-1)^{|\gamma|}=-1$; so the second term is $0$ and the first is $M_j$ with $j=|\delta|/2\le14=\min(a,b)$. The number of such $(\gamma,\delta)$ is $\sum_{j=0}^{14}p(29-2j)\,p(2j)$, half the number of pairs of partitions of total size $29$.
+
+(ii) $\psi$ is irreducible because $\alpha\ne\beta$ and acts on $-I\in D_{30}$ by $(-1)^{|\beta|}=1$. The irreducible characters of $D_{30}$ are the $\Res\chi^{(\gamma,\delta)}$ with $\gamma\ne\delta$ (one for each unordered pair) and two constituents of $\Res\chi^{(\gamma,\gamma)}$, $\gamma\vdash15$, for each $\gamma$; the latter act on $-I$ by $(-1)^{15}=-1$, so they are not characters of $PD_{30}$. A character $\Res\chi^{(\gamma,\delta)}$ is trivial on $-I$ exactly when $|\delta|$ is even, and then $|\gamma|$ is even too; of $|\gamma|,|\delta|$, which are even and sum to $30$, exactly one is at most $14$, and we write the pair with $|\delta|=2j\le14$. Frobenius reciprocity gives $\langle\psi^2,\theta\rangle_{D_{30}}=M_j(\alpha,\beta;\gamma,\delta)+\langle(\chi^{(\alpha,\beta)})^2,\chi^{(\delta,\gamma)}\rangle_{B_{30}}\ge M_j$ \cite[\S3.6, Remark]{Pul26}, and inner products over $PD_{30}$ and over $D_{30}$ agree for characters trivial on $-I$. The count is $\sum_{j=0}^{7}p(30-2j)\,p(2j)$.
+\end{proof}
+
+So Theorems~\ref{thm:D29} and~\ref{thm:PD30} are equivalent to (for $D_{29}$) and implied by (for $PD_{30}$) the statement that the numbers $M_j$ of Lemma~\ref{lem:reduce}, computed by Lemma~\ref{lem:classsum}, are all at least $1$. That is what the computation checks.
+
+\begin{proof}[Proof of Theorems~\ref{thm:D29} and~\ref{thm:PD30}]
+For each of the five pairs, \texttt{verify/check.py} computes every $M_j$ needed by Lemma~\ref{lem:reduce} with the formula of Lemma~\ref{lem:classsum} in exact integer arithmetic and asserts that each is $\ge1$. Table~\ref{tab:runs} lists the results.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\begin{tabular}{@{}llrrl@{}}
+\toprule
+Group & $(\alpha,\beta)$ & Targets & Min.\ $M_j$ & Minimum over each $j=0,1,\dots$ \\
+\midrule
+$D_{29}$ (a) & $((6,3,2,1^3),(6,3,3,1^3))$ & 219,595 & $1$ & 1, 12, 106, 667, 2938, 8772, 17416, 23002, \\
+ & & & & 20344, 11938, 4546, 1117, 178, 18, 1 \\
+$D_{29}$ (b) & $((5,4,2,2,1),(5,4,3,2,1))$ & 219,595 & $1$ & 1, 20, 260, 2156, 11406, 38449, 82706, \\
+ & & & & 113704, 99670, 55207, 18996, 3958, 482, 32, 1 \\
+$PD_{30}$ (a) & $((5,4,2,2,1),(6,4,2,2,1,1))$ & 151,753 & $1$ & 1, 16, 184, 1460, 7950, 28787, \\ & & & & 67380, 100456 \\
+$PD_{30}$ (b) & $((5,4,2,2,1),(5,5,2,2,2))$ & 151,753 & $1$ & 1, 8, 54, 274, 1072, 3120, 6502, 9350 \\
+$PD_{30}$ (c) & $((6,3,2,1^3),(6,4,2,2,1,1))$ & 151,753 & $1$ & 1, 16, 184, 1452, 7670, 26480, \\ & & & & 59314, 86516 \\
+\bottomrule
+\end{tabular}
+\caption{Exact multiplicities $M_j(\alpha,\beta;\gamma,\delta)$ over all targets of Lemma~\ref{lem:reduce}, copied from the log of \texttt{check.py}. No target has multiplicity $0$. For $D_{29}$ the value $1$ at $j=14$ is attained at the targets $((1),(28))$ and $((1),(1^{28}))$; for $((1),(28))$ $M_{14}$ is the square of the multiplicity of $\chi^\alpha$ in the restriction of $\chi^\beta$ to $S_{14}$ \cite[\S3.7, step 3]{Pul26}, which is $1$ by the branching rule because $\alpha\subset\beta$; in every row the value $1$ at $j=0$ is attained by the trivial and the sign character.}
+\label{tab:runs}
+\end{table}
+
+\section{Verification}\label{sec:verify}
+
+The archive contains the programs, the exact values, and logs of a run from a fresh unzip. Commands (inside \texttt{verify/}; a C++17 compiler and GMP are needed; do not pass \texttt{-O} to Python):
+\begin{itemize}
+\item \texttt{python3 check.py} (about three to eight minutes on an Apple M5 Max laptop (18 CPU cores, arm64)). It checks the shape conditions of each pair, compiles \texttt{ref\_classsum.cpp}, computes all multiplicities of Lemma~\ref{lem:reduce}, and asserts: exit code $0$; the set of targets printed equals the set built in Python from a separate partition generator; its size equals the number of irreducible characters (219,595 and 151,753, counted from pairs of partitions); every multiplicity is $\ge1$; for $D_{29}$ the target $((1),(28))$ has multiplicity $1$ as predicted by the branching rule; the values equal the shipped files \texttt{values/*.val.gz} and their SHA-256 sums. Its last line is (1) below.
+\item \texttt{python3 formula1\_sample.py} (two to five minutes). The second route: it evaluates equation~(1) of \cite[Proposition~10]{Pul26}, a sum, weighted by Littlewood--Richardson coefficients, of traces of products of matrices of Kronecker coefficients and matrices of multiplicities in tensor products of skew characters, with Littlewood--Richardson coefficients from tableau enumeration (no characters). It compares with the shipped exact values (which \texttt{check.py} recomputes and asserts equal to the files) on 209 witness--target comparisons, covering 127 distinct targets $(j,\gamma,\delta)$ (a target can occur for several pairs of the same group): for every $j$ and every pair, the two targets of smallest multiplicity and random ones. Its last line is (2) below.
+\item \texttt{python3 stress.py} (under three minutes). It recomputes $\langle(\chi^{(\alpha,\beta)})^2,\chi^{(\gamma,\delta)}\rangle$ for $B_4$, $B_5$ and $B_6$ by enumerating the group and building every irreducible character from scratch, and compares with the program for all pairs with $\alpha,\beta$ nonempty and all targets ($1{,}748$ values compared; the $2{,}039$ targets with $|\delta|$ odd or $|\delta|>2\min(|\alpha|,|\beta|)$, which the program does not print, are checked to have multiplicity $0$); it checks the tableau enumeration against characters for all shapes of sizes $1$ to $9$; for both $D_{29}$ pairs it checks the degree identity $\sum M_j(\alpha,\beta;\gamma,\delta)\,\chi^{(\gamma,\delta)}(1)=\chi^{(\alpha,\beta)}(1)^2$ over all shipped values, with degrees from the hook length formula (the targets with $|\delta|$ odd have multiplicity $0$); it runs boundary cases ($D_7$ passes on $55$ targets; the pair $((3,2,1),(4,1,1,1))$ for $D_{13}$ fails at exactly $4$ targets, as in the control run recorded in the earlier paper's archive, \texttt{logs/mackey\_cpp.log}; for $D_{11}$ the witness of the earlier paper passes and the same $\alpha$ with an off-diagonal box added fails); it checks that the author's earlier C++ program (\texttt{author\_programs/mackey\_next.cpp}, not relied on) exits with an error on a case that should fail and on an unknown case; and it rejects 21 mutations: five changes to the source of the exact program (a dropped sign, a dropped class-size factor, a wrong denominator, two misplaced block arguments), each rejected: four by the brute-force comparison, and the dropped class-size factor, which agrees with the brute force on $B_4$ and $B_5$ (where $j\le2$), by a failed divisibility assertion on $D_7$ (a mutant that does not compile stops the script rather than counting); five corruptions of a small program output (rejected by a validator in \texttt{stress.py} with the target-set, count, sum and positivity assertions of that of \texttt{check.py}, not its branching assertion), two corrupted outputs rejected by the validator of \texttt{check.py} itself, corrupted shapes, corrupted value files, an empty and a one-row value file (which \texttt{formula1\_sample.py} must refuse), a changed value against the degree identity; and corrupted Littlewood--Richardson coefficients. All Python verifiers refuse \texttt{python3 -O}. Its last line is (3) below.
+\end{itemize}
+Each script prints its last line only after all its assertions pass:
+{\footnotesize
+\begin{verbatim}
+(1) check passed: D29a, D29b, PD30a, PD30b, PD30c
+(2) formula (1) sample passed: 209 comparisons, 127 targets, 0 mismatches
+(3) stress passed: brute force B4-B6, LR <= 9, boundary cases, 21 mutations, -O refused
+\end{verbatim}}
+
+\emph{Provenance and independence.} \texttt{ref\_classsum.cpp} was written from scratch, independently of the author's programs, by an AI model (not a human) while reviewing the author's computation; it builds the symmetric-group character tables by a border-strip dynamic programme, asserts that every column of every table has squared norm $n!$ divided by the class size, and asserts that each $L\cdot M_j$ is divisible by $L$ and that $M_j\ge0$. The brute-force check (\texttt{brute\_bn.py}) and the equation-(1) route (\texttt{lr\_route.py}) were written by the same AI model. Before this, the author's own two programs (\texttt{verify/author\_programs/}) had found every multiplicity positive: a C++ program working modulo $10^9+7$ and $10^9+9$ (all five pairs) and an exact Python program (pairs $D_{29}$ (a) and $PD_{30}$ (a)), with logs. These two share one algorithm, the class-sum formula implemented in the same way, so they count as one check; we do not rely on them. The same AI model also compared every value of the author's Python with its own for $D_{29}$ (a) at $j=8,\dots,12$ ($89{,}756$ values) and $PD_{30}$ (a) at $j=7$ ($31{,}185$ values) and found no difference; that comparison is not rerun here because it needs the earlier archive and about ten minutes.
+
+\emph{What is not checked by code.} The programs check finitely many multiplicities, and the formula of Lemma~\ref{lem:classsum} against the group itself for $B_4$, $B_5$ and $B_6$ with $\alpha,\beta$ nonempty. They do not check Proposition~10 of \cite{Pul26} in general, Theorem~4 of \cite{Pul26}, or Lemmas~\ref{lem:classsum} and~\ref{lem:reduce}, which are proofs on paper.
+
+\section{Scope and limits}
+
+\begin{itemize}
+\item Theorems~\ref{thm:D29} and~\ref{thm:PD30} are statements about two groups. Whether $D_{2m+1}$ has a universal character for every $m\ge14$ and $PD_{4k+2}$ for every $k\ge7$ (\cite[Open Problems 2 and 1]{Pul26}, respectively) remains open; the next cases are $D_{31}$ and $PD_{34}$. For $PD_{30}$ we do not classify all universal characters.
+\item The reduction uses Proposition~10, Theorem~4 and the Remark in \S3.6 and the argument of \S3.7 of the earlier paper, a preprint checked by AI-model reviewers, not peer reviewed. Corollary~\ref{cor:exact} depends on Theorem~4 there.
+\item The proofs of Lemmas~\ref{lem:classsum} and~\ref{lem:reduce} and of Corollary~\ref{cor:exact} were checked by AI-model reviewers, not by a human expert.
+\item Prior work. We searched arXiv, OpenAlex (including the works citing \cite{CGO24} and \cite{Pul26} and the later works of their first authors), TheoremSearch (statements of theorems), zbMATH Open (through its API by hand, because the search tool's connection failed), Zenodo, GitHub, and the web on 2026-12-20, for the objects in words (``tensor square'', ``hyperoctahedral group'', ``Weyl group of type D'', ``irreducible character whose square contains every irreducible'', ``Saxl conjecture type B''). We found no earlier statement of Theorems~\ref{thm:D29} or~\ref{thm:PD30}; this is not a claim of priority. The dated log is in the archive.
+\end{itemize}
+
+\section{AI disclosure}
+
+Text and code were produced with substantial help from AI systems; the author directed the work.
+
+\begin{thebibliography}{OAI26}
+
+\bibitem[CGO24]{CGO24}
+Y.~Chen, F.~Gu and W.~Osborne, \emph{Spin representations of finite Coxeter groups and generalisations of Saxl's conjecture}, preprint, 2024, arXiv:2409.17540v1. Lemmas~6.1 and~6.3 read in v1.
+
+\bibitem[HSTZ13]{HSTZ13}
+G.~Heide, J.~Saxl, P.~H.~Tiep and A.~E.~Zalesski, \emph{Conjugacy action, induced representations and the Steinberg square for simple groups of Lie type}, Proc.\ London Math.\ Soc.\ (3) \textbf{106} (2013), 908--930. doi:10.1112/plms/pds062.
+
+\bibitem[OAI26]{OAI26a}
+OpenAI, \emph{Universal tensor squares for symmetric groups}, manuscript dated September 24, 2026, in the GitHub repository \texttt{openai/math}, commit \nolinkurl{0a7d702ba75db81ba09de7600adeefcd637588c1}, with the Lean declaration \texttt{OAI.UniversalTensorSquares.universal\_tensor\_square}. \url{https://github.com/openai/math}
+
+\bibitem[PPV16]{PPV16}
+I.~Pak, G.~Panova and E.~Vallejo, \emph{Kronecker products, characters, partitions, and the tensor square conjectures}, Adv.\ Math.\ \textbf{288} (2016), 702--731. doi:10.1016/j.aim.2015.11.002.
+
+\bibitem[Pul26]{Pul26}
+A.~R.~Pullagurla, \emph{Universal tensor squares for projective Weyl groups and wreath quotients: exact classifications for $PB_{2m}$, $PB_{2m}^+$, $PD_{4k}$, and infinite families of $C_r\wr S_{rm}\to(C_r\wr S_{rm})/Z$ (computer-assisted)}, Zenodo preprint, December 14, 2026, not peer reviewed. doi:10.5281/zenodo.25162507.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,30 @@
+== Lemma C (degree range [7,11])
+   ok
+== Lemma E (186 <= S <= 212) and Delta in {9,10,11}
+   S range 185 212 ok
+== Lemma B right sides d^2-18d+84: {7: 7, 8: 4, 9: 3, 10: 4, 11: 7}
+== Lemma G: degree 7 impossible when Delta = 9: 14 non-nbrs each penalty >= 17-7-9 = 1 > 7? True
+== top-level case split: Delta in {9,10,11}; Delta = 10 split by delta in {7,8,9}; (iii) split (iii-1)/(iii-2)
+   (iii-2) split (A)/(B); (B): k=#deg-10 vertices even (S = 198 + k) and 1 <= k <= 6 -> k in {2,4,6}
+   (iii-B) deficit multisets [(), (1, 1), (1, 1, 1, 1), (2,), (2, 1, 1), (2, 2), (3, 1), (4,)] match DEFS ok
+== cube families (nauty geng; lemma condition re-checked; exhaustive enumeration for n <= 9)
+   c11 ok
+   c9 exhaustive-ok (274668 graphs on 9 vertices scanned)
+   c92 exhaustive-ok (274668 graphs on 9 vertices scanned)
+   c91 exhaustive-ok (274668 graphs on 9 vertices scanned)
+   ci exhaustive-ok (1044 graphs on 7 vertices scanned)
+   cii exhaustive-ok (12346 graphs on 8 vertices scanned)
+   cii2 exhaustive-ok (12346 graphs on 8 vertices scanned)
+   cii1 exhaustive-ok (274668 graphs on 9 vertices scanned)
+   ciii1 exhaustive-ok (274668 graphs on 9 vertices scanned)
+   ciiiA exhaustive-ok (1889887 graphs on 10 vertices with 19-20 edges scanned)
+   c98 exhaustive-ok (12346 graphs on 8 vertices scanned)
+   ciia exhaustive-ok (12346 graphs on 8 vertices scanned)
+   ciib exhaustive-ok (12346 graphs on 8 vertices scanned)
+== local splits (notes/splits.json): every assignment covered
+   c98_0042 16 branches ok
+   c98_0042_s15 32 branches ok
+   ciia_0042 16 branches ok
+   ciib_0338 16 branches ok
+   ciib_0096 16 branches ok
+   ciib_0169 16 branches ok
