@@ -1,0 +1,19 @@
+# python3 -B check.py  (fresh unzip, 2026-12-21T23:04+0800, Python 3.15.3, Apple M5 Max)
+[Base] N=2 exact Laestadius-Csirik (2610.27294v1 Thm 3.1(i)) benchmark:
+  N=2: ||grad||<=1.05e-04 < 7.34e-04 (lmin>=0.1498, r=1/100); Sturm P1:0 (deg 3), P2:0 (deg 4) OK
+BASE CASE OK.
+
+[OddN] Exact rational strong-convexity enclosures & Sturm certificates (N=3, 5, 7):
+  N=3: ||grad||<=4.43e-05 < 2.93e-04 (lmin>=0.0599, r=1/100); Sturm P1:0 (deg 5), P2:0 (deg 6) OK
+  N=5: ||grad||<=1.18e-05 < 8.79e-05 (lmin>=0.0179, r=1/100); Sturm P1:0 (deg 9), P2:0 (deg 10) OK
+  N=7: ||grad||<=4.18e-06 < 1.97e-05 (lmin>=0.0079, r=1/200); Sturm P1:0 (deg 13), P2:0 (deg 14) OK
+
+[Algebra] Exact operator identities, curl positivity, and M-well parameters:
+  Sturm controls, D_k^*D_k / D_kD_k^* identities, B_z>0, j^p+rho A=0, and M-well thresholds OK
+
+gaussian_family: all assertions held (N_0 = 2, 3, 5, 7)
+COUNTS {"gauss": {"2": {"deg1": "3", "deg2": "4", "grad": "1.05e-04", "lmin": "0.1498", "r": "1/100", "rhs": "7.34e-04"}, "3": {"deg1": "5", "deg2": "6", "grad": "4.43e-05", "lmin": "0.0599", "r": "1/100", "rhs": "2.93e-04"}, "5": {"deg1": "9", "deg2": "10", "grad": "1.18e-05", "lmin": "0.0179", "r": "1/100", "rhs": "8.79e-05"}, "7": {"deg1": "13", "deg2": "14", "grad": "4.18e-06", "lmin": "0.0079", "r": "1/200", "rhs": "1.97e-05"}}}
+check: all assertions held: Theorem 4.4 (N_0 = 2, 3, 5, 7)
+real 1.71
+user 1.50
+sys 0.02

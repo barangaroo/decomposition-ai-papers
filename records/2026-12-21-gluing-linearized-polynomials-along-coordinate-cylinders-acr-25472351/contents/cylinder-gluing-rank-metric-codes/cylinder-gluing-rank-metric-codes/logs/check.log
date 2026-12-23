@@ -1,0 +1,22 @@
+# python3 -B check.py  (fresh unzip, 2026-12-21T13:16+0800, Python 3.15.3, Apple M5 Max)
+ok 0. base cases: m = 1 Gabidulin, m = 2 Gabidulin, m = 1 linearized Reed-Solomon (3 cases)
+ok 1. Gabidulin duals over GF(2^4), GF(2^6) (q = 2, 4), GF(3^4), every 1 <= h < n
+ok 2. linearized Reed-Solomon duals over GF(3^4), length 8, two classes, h = 1..7
+ok 3. Proposition 2: explicit lift on a basis of the compatible data and dim(B cap F^Z) = dim L (Gabidulin q = 2, 4; skew RS; LRS; non-MDS; control with gap 1)
+ok 4. Corollary 3 sharpness (gaps 1 and 3 at |T_i| - 1, 0 at |T_i|) and the remark (gap 0 at h = (1, 2))
+ok 5a. r = 1, w = 2, GF(2^6): Gabidulin gap 1 (dim B cap F^Z = 5, dim L = 4), RS gap 0; vanishing polynomial nonzero at 12 of 25 grid points
+ok 5b. r = 1, w = 2, GF(3^6): Gabidulin gap 1, RS gap 0
+ok 5c. common subspace r = w = 2, GF(2^6): dim B cap F^Z = 9 vs dim L = 8 at h = (4, 4), 6 vs 6 at (5, 4), RS 8 vs 8; line family m = 3: 9 vs 8 at (4, 4, 4), gap 1 at (4, 4, 2), RS 8 vs 8
+ok 5d. m = 2, w = 2, GF(2^6): linearized and ordinary delta ranks 4/4, gap 1 at c = 0; direct dim(B cap F^Z) - dim L agrees
+ok 5d. m = 2, w = 3, GF(2^12): linearized and ordinary delta ranks 9/9, gap 3 at c = 0; direct dim(B cap F^Z) - dim L agrees
+ok 5d. m = 2, w = 4, GF(2^20): linearized and ordinary delta ranks 16/16, gap 6 at c = 0, gap 1 at c = 1; direct dim(B cap F^Z) - dim L agrees
+ok 5d. m = 3, w = 2, GF(2^10): linearized and ordinary delta ranks 8/8, gap 4 at c = 0; direct dim(B cap F^Z) - dim L agrees
+ok 5d. m = 4, w = 2, GF(2^18): linearized and ordinary delta ranks 16/16, gap 11 at c = 0, gap 4 at c = 1; gap = w^m - rank of the restriction of E_0 (proof of Theorem 6)
+ok 5e. inclusion-exclusion identity of the proof of Theorem 6 over GF(2^6) and GF(3^4)
+ok 6. Proposition 9 slice ranks: upper bound attained for 4 pairs over GF(2^6), upper bound holds over GF(3^4)
+explicit lift run on 145 basis vectors of compatible data in 12 cases
+SUMMARY {"below_2w": [[1, 4], [2, 4], [3, 3]], "gab_dual_fields": 4, "lift_cases": 12, "lift_vectors": 145, "scaling": [{"bound0": 1, "bound1": null, "delta": 4, "direct0": 1, "field": "GF(2^6)", "gap0": 1, "gap1": null, "m": 2, "n": 6, "q": 2, "rs_delta": 4, "w": 2}, {"bound0": 3, "bound1": null, "delta": 9, "direct0": 3, "field": "GF(2^12)", "gap0": 3, "gap1": null, "m": 2, "n": 12, "q": 2, "rs_delta": 9, "w": 3}, {"bound0": 6, "bound1": 1, "delta": 16, "direct0": 6, "field": "GF(2^20)", "gap0": 6, "gap1": 1, "m": 2, "n": 20, "q": 2, "rs_delta": 16, "w": 4}, {"bound0": 4, "bound1": null, "delta": 8, "direct0": 4, "field": "GF(2^10)", "gap0": 4, "gap1": null, "m": 3, "n": 10, "q": 2, "rs_delta": 8, "w": 2}, {"bound0": 11, "bound1": 1, "delta": 16, "direct0": null, "field": "GF(2^18)", "gap0": 11, "gap1": 4, "m": 4, "n": 18, "q": 2, "rs_delta": 16, "w": 2}], "w_gf64_commonV": {"dB": 9, "dL": 8, "field": "GF(2^6)", "gab_gap": 1, "h": [4, 4], "h54_gap": 0, "m": 2, "q": 2, "rs_direct": true, "rs_gap": 0, "w": 2}, "w_gf64_lines": {"dB": 9, "dL": 8, "field": "GF(2^6)", "gab_gap": 1, "h": [4, 4, 4], "h442_gap": 1, "m": 3, "q": 2, "rs_direct": true, "rs_gap": 0, "w": 2}, "w_gf64_r1": {"dB": 5, "dL": 4, "field": "GF(2^6)", "gab_gap": 1, "h": [3, 3], "m": 2, "nz": 12, "q": 2, "rs_direct": true, "rs_gap": 0, "w": 2}, "w_gf729_r1": {"field": "GF(3^6)", "gab_gap": 1, "h": [3, 3], "m": 2, "q": 3, "rs_direct": true, "rs_gap": 0, "w": 2}}
+all assertions held: Propositions 2, 4, 9, Corollaries 3, 8 and Theorem 6 on every tested case
+real 4.34
+user 4.32
+sys 0.01

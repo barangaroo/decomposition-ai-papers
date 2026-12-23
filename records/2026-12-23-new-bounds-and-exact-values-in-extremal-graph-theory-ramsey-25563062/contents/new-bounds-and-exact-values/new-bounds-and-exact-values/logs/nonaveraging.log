@@ -1,0 +1,21 @@
+check.py: nonaveraging (3-AP-free) set certificates
+reference/BEST.TXT snapshot: 1024 entries (m=1..1024)
+(a) a_m_improved_sets.txt: 389 lines, 389 distinct m, each a valid 3-AP-free m-subset of {1..N} with N < BEST.TXT (pairwise and convolution tests)
+    total gain over BEST.TXT: 60516; m range 59..1021
+    a_m_new_records.txt: 8 lines, all present verbatim in the certified file:
+      a(97)<=735 (BEST.TXT 736)
+      a(98)<=741 (BEST.TXT 742)
+      a(99)<=758 (BEST.TXT 760)
+      a(109)<=830 (BEST.TXT 833)
+      a(110)<=835 (BEST.TXT 841)
+      a(111)<=841 (BEST.TXT 853)
+      a(413)<=6920 (BEST.TXT 6923)
+      a(414)<=6926 (BEST.TXT 6928)
+    a_m_table_1_1024.txt consistent with certificates and snapshot; classes: CORRECTION=372, CORRECTION+NEW=9, NEW=8, same=635
+(b) A304884 witnesses: 23 values of n (80..102), every witness valid => lower bounds certified:
+    a(80)>=15 a(81)>=16 a(82)>=16 a(83)>=16 a(84)>=16 a(85)>=17 a(86)>=16 a(87)>=16 a(88)>=16 a(89)>=16 a(90)>=16 a(91)>=17 a(92)>=16 a(93)>=17 a(94)>=16 a(95)>=17 a(96)>=17 a(97)>=17 a(98)>=16 a(99)>=17 a(100)>=17 a(101)>=17 a(102)>=17
+    upper bounds (a(n)+1 impossible) are NOT checked by this script: computed, not yet certified.
+(c) convention check: exhaustive A304884(n), n=1..50, vs OEIS: mismatches [(2, 1, 2)]
+    n=2: OEIS lists 2, but {0,1} in Z_2 contains 0,1,0 (d=1), the same kind of progression the OEIS example uses for n=10 (4,9,4); with that convention the value is 1.  Edge case, affects n=2 only.
+elapsed 12.8 s
+RESULT: ALL CHECKS PASSED

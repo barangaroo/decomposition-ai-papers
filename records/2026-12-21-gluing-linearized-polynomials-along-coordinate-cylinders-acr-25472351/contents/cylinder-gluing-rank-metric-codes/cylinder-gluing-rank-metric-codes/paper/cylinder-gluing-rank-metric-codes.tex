@@ -1,0 +1,367 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amssymb,amsthm,mathtools,booktabs,array,tikz,xurl,needspace,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem*{definition}{Definition}
+\newtheorem*{remark}{Remark}
+\newtheorem*{example}{Example (computational)}
+\newcommand{\F}{F}
+\newcommand{\Fq}{\mathbb{F}_q}
+\newcommand{\Fqn}{\mathbb{F}_{q^n}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\Gab}{\mathrm{Gab}}
+\newcommand{\LRS}{\mathrm{LRS}}
+\newcommand{\SRS}{\mathrm{SkewRS}}
+\newcommand{\RS}{\mathrm{RS}}
+\newcommand{\Compat}{\mathrm{Compat}}
+\newcommand{\res}[2]{#1|_{#2}}
+\newcommand{\gap}{\mathrm{gap}}
+
+\title[Gluing linearized polynomials along coordinate cylinders]{Gluing linearized polynomials along coordinate cylinders: across dimensions, no constant multiple of the Reed--Solomon degree bound suffices}
+\author{Aditya Reddy Pullagurla}
+\address{decomposition.ai}
+\date{21 December 2026. Preprint, not peer reviewed. DOI: 10.5281/zenodo.25472351}
+
+\raggedbottom
+\begin{document}
+
+\begin{abstract}
+A cylinder in a grid $S_1\times\dots\times S_m$ fixes the coordinates in a set $I\subseteq[m]$ to a point of a base $W\subseteq\prod_{i\in I}S_i$. For Reed--Solomon codes, compatible data of degree less than $h_j$ on finitely many cylinders extend to one polynomial of degree less than $h_j$ in each variable as soon as $h_i\ge\max\{1,\sigma_i\}$, where $\sigma_i=\sum_{\alpha:\,i\in I_\alpha}w_\alpha$ and $w_\alpha$ is an interpolation bound of the base of cylinder $\alpha$ (doi:10.5281/zenodo.25454467, Theorem~1, a preprint by the same author, not peer reviewed). We show that the analogue fails for multivariate linearized polynomials, that is for tensor products of Gabidulin codes, with interpolation bounds measured by $q$-degree. For every prime power $q$, every $m\ge2$ and $w\ge1$, there are $\Fq$-linearly independent sets $S_i\subseteq\mathbb{F}_{q^n}$ ($n\ge w+w^m$), a common $w$-element base $A$ for the $m$ hyperplane cylinders $\{X_i\in A\}$ and a $w^m$-point cylinder $W$ with linearized interpolation bound $w$, so $\sigma_i=2w$, such that at $h_i=2w+c$ the space of compatible data exceeds the image of the tensor code by at least $w^m-\binom{w+c+m-1}{m}$ dimensions. Hence the bound $\sigma_i$ fails for all $m,w\ge2$; at $m=2$ no fixed additive offset suffices; and for every $m$ and every factor $\alpha<(1+(m!)^{1/m})/2$ the bound $\lfloor\alpha\sigma_i\rfloor$ fails for large $w$, so no constant multiple of $\sigma_i$ suffices across all $m$. Families made only of lines fail for every $m\ge3$, and the same holds for tensor products of linearized Reed--Solomon (sum-rank) codes, which contain the Gabidulin codes. The mechanism is that vanishing on a subspace factors through its subspace polynomial $\tau_V$, which sends all coordinates of a point of $W$ to the same value. On each computed witness the same bases also admit ordinary interpolation with bound $w$, so there the Reed--Solomon gap is $0$. Along the way we give self-contained proofs of the elementary support bound $|T_i|\le h_i$ for arbitrary linear codes (also stated in a companion preprint by the same author, doi:10.5281/zenodo.25461803) and of the known duals of Gabidulin, linearized Reed--Solomon and skew Reed--Solomon codes, and record a slice-rank bound for free skew polynomials. The proofs are on paper; exact finite-field computations test every statement on small cases. This is a preprint, not peer reviewed.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and prior work}
+
+\textbf{Cylinder gluing.} Let $S_1,\dots,S_m$ be finite sets, $G=S_1\times\dots\times S_m$, and let $A_i\subseteq\F^{S_i}$ be linear codes. A family of cylinders $\{x\in G:x_{I_\alpha}\in W_\alpha\}$ and data on them that agree on overlaps and lie, slice by slice, in the tensor product of the codes of the free coordinates are called compatible. \emph{Cylinder gluing} asks when all compatible data are restrictions of one codeword of $A_1\otimes\dots\otimes A_m$; by linear duality (Lemma~\ref{lem:dual}) this is the statement that every codeword of the dual tensor code supported on the union of the cylinders is a sum of line codewords on lines inside the cylinders. For Reed--Solomon codes the threshold $h_i\ge\max\{1,\sigma_i\}$ in the abstract holds over every field and is sharp \cite[Theorems~1 and~2]{CG}; that preprint also describes where the Reed--Solomon question comes from.
+
+\textbf{This paper.} Gabidulin codes are the rank-metric analogue of Reed--Solomon codes: one evaluates linearized polynomials $\sum_ec_eX^{q^e}$ on $\Fq$-linearly independent points. Their tensor products are evaluations of multivariate linearized polynomials, and the natural analogue of an interpolation bound is a bound on $q$-degrees. Theorem~\ref{thm:main} shows that the Reed--Solomon threshold, read in this way, fails, and Corollary~\ref{cor:quant} that it fails by more than any constant factor once $m$ is allowed to grow. Figure~\ref{fig:main}(a) shows the family for $m=w=2$. For Reed--Solomon codes, imposing vanishing on a hyperplane $\{X_j=a\}$ multiplies by $X_j-a$, a diagonal rescaling of the remaining evaluation points; for linearized polynomials, vanishing on a subspace $V$ composes with the subspace polynomial $\tau_V$ (Lemma~\ref{lem:annih}), which can send all coordinates of a point to the same value $u_k$, and symmetric exponents then collapse the rank on $W$. Corollary~\ref{cor:lines} shows that families of lines suffice for the failure when $m\ge3$. Table~\ref{tab:known} places these statements among the known ones, and Table~\ref{tab:map} shows how the proofs depend on each other.
+
+We also prove three supporting statements that are not new in substance. Proposition~\ref{prop:support} says that surjectivity of each $A_i$ onto the coordinates $T_i$ used by the family suffices for gluing, for arbitrary linear codes over any field; the same statement, with proof, appears in the companion preprint \cite{CN} by the same author, released at the same time, and we make no separate claim for it. Proposition~\ref{prop:duals} gives self-contained proofs of the duals of Gabidulin, linearized Reed--Solomon and skew Reed--Solomon codes; these duals are known (Gabidulin 1985, as cited in \cite{MPK19b}; \cite[Theorem~4]{MPK19b}; \cite[Theorem~5.6]{CD23} in a trace-pairing formulation). Proposition~\ref{prop:ore} is a direct consequence of the evaluation formula of Mart\'inez-Pe\~nas and Kschischang \cite[Theorem~2]{MPK19a} for free skew polynomials.
+
+\textbf{Relation to linearized multivariate skew polynomials.} Mart\'inez-Pe\~nas \cite{MP22} introduced linearized multivariate skew polynomials \cite[Definition~5]{MP22}: left combinations of operators $\mathcal D_{\mathbf a}^{\mathfrak m}$ obtained by composing twisted maps, with several variables acting on one argument $\beta\in\F$ \cite[Definition~6]{MP22}. His Theorem~1 relates their evaluation to the remainder evaluation of free skew polynomials at conjugates $\mathcal D_{\mathbf a}(\beta)\beta^{-1}$ (for $\mathbf a=1$ and $\sigma=\mathrm{Frob}_q$ these are the norm-one elements $\beta^{q-1}$ used in Proposition~\ref{prop:ore}), and his Theorem~10 gives the ranks of linearized Vandermonde matrices, which contain the Moore matrices of Lemma~\ref{lem:annih}(a). The multivariate linearized polynomials of this paper are different objects: $\prod_iX_i^{q^{e_i}}$ takes $m$ arguments, one per coordinate, and is additive in each separately, so their evaluation codes on grids are tensor products of Gabidulin codes. We use no result of \cite{MP22}; we found no statement there about extension from coordinate cylinders.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\footnotesize]
+\input{figures/fig1.tex}
+\end{tikzpicture}
+\caption{(a) The family of Theorem~\ref{thm:main} for $m=2$, $w=2$: $S_i=A\cup\{x_{i,1},\dots,x_{i,4}\}$, the four hyperplane cylinders $\{X_1=a\}$, $\{X_2=a\}$ ($a\in A$, shaded) and the point cylinder $W=\{(x_{1,k},x_{2,k})\}$ (ringed), with $\tau_V(x_{1,k})=\tau_V(x_{2,k})=u_k$. Membership in the cylinders is exact; positions are labels, not field values. At $h=(4,4)$ the computed gap on such a witness over $\mathrm{GF}(2^6)$ is 1 (Table~\ref{tab:witness}). (b) The lower bound $(1+(m!)^{1/m})/2$ of Corollary~\ref{cor:quant}(c) on the factor $h_i/\sigma_i$ that a degree bound for linearized polynomials must allow, for $m=2,\dots,10$ (dots, solid; values computed in floating point for the plot), against the factor $1$ that suffices for Reed--Solomon codes \cite[Theorem~1]{CG} (dashed).}
+\label{fig:main}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Statements about gluing along coordinate cylinders. $\sigma_i=\sum_{\alpha:\,i\in I_\alpha}w_\alpha$; $T_i=\bigcup_{\alpha:\,i\in I_\alpha}\pi_i(W_\alpha)$. Theorem numbers were read in the sources (\cite{CG} in its published TeX source, \cite{MPK19a,MPK19b,CD23} in their arXiv TeX sources at the versions cited).}
+\label{tab:known}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{4.3cm}@{}}
+\toprule
+Source & Codes & Bases & Statement \\
+\midrule
+\cite[Thms.~1, 2]{CG} & Reed--Solomon, any field & ordinary interpolation bound $w_\alpha$ & $h_i\ge\max\{1,\sigma_i\}$ suffices; $\sigma_i-1$ fails \\
+Prop.~\ref{prop:support} (also in \cite{CN}), Cor.~\ref{cor:supportsharp} & any linear codes, any field & arbitrary & $A_i\to\F^{T_i}$ onto suffices; for MDS codes $h_i\ge|T_i|$, and $|T_i|-1$ fails \\
+Thm.~\ref{thm:main}, Cor.~\ref{cor:quant} (here) & Gabidulin tensor codes, every $q$ & linearized bound $w_\alpha$ & $h_i=\lfloor\alpha\sigma_i\rfloor$ fails for every $\alpha<\frac{1+(m!)^{1/m}}2$ and large $w$ \\
+Cor.~\ref{cor:lines} (here) & Gabidulin, $m\ge3$ & lines only & $h_i\ge\sigma_i$ fails \\
+Cor.~\ref{cor:quant}(d) (here) & linearized Reed--Solomon & linearized bound & as for Gabidulin \\
+\cite[Thm.~4]{MPK19b}; \cite[Thm.~5.6]{CD23}; Prop.~\ref{prop:duals} & Gabidulin, LRS, skew RS & --- & duals are codes of the same kind \\
+\cite[Thm.~2]{MPK19a}; Prop.~\ref{prop:ore} & free skew polynomials & --- & evaluation formula; slice ranks $\min(|S_1|,h_1)$ and $\le1+h_1(h_2-1)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Prior-work search.} We found no earlier statement of Theorem~\ref{thm:main}, Corollary~\ref{cor:quant} or Corollary~\ref{cor:lines}, and no earlier study of cylinder gluing for Gabidulin, linearized Reed--Solomon or skew polynomial codes. We searched arXiv, OpenAlex (including works citing \cite{CD23}, \cite{MPK19a} and \cite{CG}, and later works of their first authors), TheoremSearch, zbMATH Open, Zenodo and GitHub (repositories, pull requests and issues, including google-deepmind/formal-conjectures and lefttosolve2/open-math-agents) on 21 December 2026, by name and by the objects in words (tensor products of Gabidulin codes; multivariate linearized polynomials vanishing on unions of coordinate cylinders; extension of compatible data for rank-metric codes; duals of linearized Reed--Solomon codes); the log is in the archive. This is not a claim of priority. The duals in Proposition~\ref{prop:duals} are known (see above and the remarks after it).
+
+\section{Setting and results}\label{sec:results}
+
+\textbf{Codes on a grid.} Let $\F$ be a field, $m\ge1$, and $S_1,\dots,S_m$ finite nonempty sets, $n_i=|S_i|$, $G=S_1\times\dots\times S_m$. For $I\subseteq[m]$ write $I^c=[m]\setminus I$, $S_I=\prod_{i\in I}S_i$, and $\pi_i$ for the $i$-th coordinate projection. For each $i$ let $A_i\subseteq\F^{S_i}$ be a linear code and $B_i=A_i^\perp$ under $\langle u,v\rangle=\sum_su(s)v(s)$. For $J\subseteq[m]$, $\bigotimes_{i\in J}A_i\subseteq\F^{S_J}$ (with $\bigotimes_{i\in\emptyset}A_i=\F$). A \emph{direction-$i$ line} is $\{x\in G:x_{[m]\setminus\{i\}}=y\}$. We use one standard fact.
+
+(T) \emph{For subspaces $V_i\subseteq U_i$ of finite-dimensional vector spaces, $\bigcap_i\bigl(V_i\otimes\bigotimes_{j\ne i}U_j\bigr)=\bigotimes_iV_i$.} Extend bases of the $V_i$ to bases of the $U_i$; an element of $\bigotimes U_j$ lies in $V_i\otimes\bigotimes_{j\ne i}U_j$ iff its coefficients vanish on the product basis vectors whose $i$-th factor is not in the basis of $V_i$. With $U_i=\F^{S_i}$ this says: $f\in\F^{S_J}$ lies in $\bigotimes_{i\in J}A_i$ iff every restriction of $f$ to a direction-$i$ line ($i\in J$) lies in $A_i$.
+
+\textbf{Cylinder families.} A \emph{cylinder family} is a finite indexed family $\cF=(I_\alpha,W_\alpha)_{\alpha=1}^s$, repetitions allowed, with $\emptyset\ne I_\alpha\subseteq[m]$ and $\emptyset\ne W_\alpha\subseteq S_{I_\alpha}$. Its cylinders are $\mathrm{Cyl}_\alpha=\{x\in G:x_{I_\alpha}\in W_\alpha\}$, $Z=\bigcup_\alpha\mathrm{Cyl}_\alpha$, and $T_i=\bigcup_{\alpha:\,i\in I_\alpha}\pi_i(W_\alpha)\subseteq S_i$. Let
+\begin{itemize}
+\item $\Compat(\cF;A)$ be the space of $g\in\F^Z$ such that for every $\alpha$ with $I_\alpha\ne[m]$ and every $p\in W_\alpha$ the slice $x_{I_\alpha^c}\mapsto g(p,x_{I_\alpha^c})$ lies in $\bigotimes_{j\in I_\alpha^c}A_j$ (compatible data);
+\item $\mathrm{res}_Z:\bigotimes_iA_i\to\F^Z$ be restriction; its image lies in $\Compat(\cF;A)$;
+\item $\cB=\sum_iB_i\otimes\bigotimes_{j\ne i}\F^{S_j}=(\bigotimes_iA_i)^\perp$, $\F^Z=\{f\in\F^G:\operatorname{supp}f\subseteq Z\}$, and $L\subseteq\cB\cap\F^Z$ the span of the line codewords (arrays supported on a direction-$j$ line, with restriction in $B_j$) on direction-$j$ lines contained in some $\mathrm{Cyl}_\alpha$ with $j\notin I_\alpha$;
+\item $\gap(\cF;A)=\dim\Compat(\cF;A)-\dim\operatorname{im}\mathrm{res}_Z$.
+\end{itemize}
+Gluing holds for $(\cF,A)$ when $\gap(\cF;A)=0$.
+
+\begin{lemma}[Duality]\label{lem:dual}
+$\gap(\cF;A)=\dim(\cB\cap\F^Z)-\dim L$. In particular every compatible datum extends to a codeword of $\bigotimes_iA_i$ if and only if $\cB\cap\F^Z=L$.
+\end{lemma}
+
+\begin{proposition}[Support bound for linear codes]\label{prop:support}
+If for every $i\in[m]$ the restriction $A_i\to\F^{T_i}$ is surjective, then $\gap(\cF;A)=0$. In particular this holds if each $A_i$ is MDS of dimension $h_i\ge|T_i|$.
+\end{proposition}
+
+\begin{remark}
+The same statement, with proof, appears in the companion preprint \cite{CN} by the same author on cylinder gluing for general linear codes, products of curves and symmetric polynomials, released at the same time. We include our proof so that this paper is self-contained and make no separate claim for Proposition~\ref{prop:support}.
+\end{remark}
+
+\begin{corollary}[The support bound cannot be lowered in general]\label{cor:supportsharp}
+Let $i\in[m]$, let $\ell=\{x:x_{[m]\setminus\{i\}}=b\}$ be a direction-$i$ line, and let $\cF$ be a family of $K$ pairwise disjoint cylinders with $i\in I_\alpha$ for all $\alpha$, each meeting $\ell$ in exactly one point, the $i$-coordinates of these points being $a_1,\dots,a_K$. If for every $j\ne i$ some codeword of $A_j$ is nonzero at $b_j$, then $\gap(\cF;A)\ge K-\dim\bigl(\res{A_i}{\{a_1,\dots,a_K\}}\bigr)$. In particular, for MDS $A_i$ of dimension $h_i<K$, $\gap\ge K-h_i>0$.
+\end{corollary}
+
+\textbf{Gabidulin and related codes.} From now on $\F=\Fqn$ for a prime power $q$, $\sigma(x)=x^q$, and for $e\ge0$, $b\in\Fqn$ put $N_e(b)=\prod_{u=0}^{e-1}\sigma^u(b)$. For $h\ge0$ let $\cL_{<h}$ be the $h$-dimensional space of linearized polynomials $\sum_{e<h}c_eX^{q^e}$ over $\Fqn$, and $\cL_{<(h_1,\dots,h_m)}=\bigotimes_i\cL_{<h_i}$, spanned by the monomials $\prod_iX_i^{q^{e_i}}$, $e_i<h_i$. For an $\Fq$-linearly independent tuple $S=(s_1,\dots,s_N)$ in $\Fqn$ (so $N\le n$), $\Gab(S,h)=\{(P(s_r))_r:P\in\cL_{<h}\}$. Let $\mathbf a=(a_1,\dots,a_N)$ be partitioned into blocks, let $\mathbf b=(b_1,\dots,b_N)\in(\Fqn^\times)^N$ be constant on each block, with the values on different blocks pairwise non-conjugate ($b'\ne\sigma(c)c^{-1}b$ for all $c\ne0$; by Hilbert's Theorem~90 this means $N_n(b)\ne N_n(b')$), and assume the $a_r$ in each block are $\Fq$-linearly independent. The linearized Reed--Solomon code $\LRS(\mathbf a,\mathbf b,h)\subseteq\Fqn^N$ is spanned by the rows $(N_e(b_r)\sigma^e(a_r))_{r}$, $0\le e<h$ \cite[Definition~31]{MP18}. With one block and $\mathbf b=\mathbf 1$ it is $\Gab(\mathbf a,h)$. By \cite[Theorem~4]{MP18} it has minimum sum-rank distance $N-h+1$ for $h\le N$; since the sum-rank weight of a vector is at most its Hamming weight, $\LRS(\mathbf a,\mathbf b,h)$ is MDS: every $h$ columns of its generator matrix are linearly independent. For $s_r=b_r\sigma(a_r)a_r^{-1}$ the skew Reed--Solomon code is $\SRS(\mathbf s,h)=\{(f(s_r))_r\}$, where $f(s)=\sum_ec_eN_e(s)$ is the remainder evaluation of the skew polynomial $\sum_ec_eX^e$, $e<h$, in $\Fqn[X;\sigma]$.
+
+\begin{proposition}[Duals; known, self-contained proofs]\label{prop:duals}
+Let $1\le h<N$.
+\begin{enumerate}
+\item Let $v$ span $\Gab(S,N-1)^\perp$. Then $v$ is $\Fq$-linearly independent and $\Gab(S,h)^\perp=\Gab(u,N-h)$ with $u_r=\sigma^{-(N-h-1)}(v_r)$.
+\item Let $v$ span $\LRS(\mathbf a,\mathbf b,N-1)^\perp$ and $s=N-h-1$. Then $\LRS(\mathbf a,\mathbf b,h)^\perp=\LRS(\mathbf a',\mathbf b^{-1},N-h)$ with $a'_r=\sigma^{-s}(v_rN_s(b_r))$ and $\mathbf b^{-1}=(b_r^{-1})_r$; the tuple $\mathbf a'$ is $\Fq$-linearly independent on each block and the blocks of $\mathbf b^{-1}$ are pairwise non-conjugate.
+\item $\SRS(\mathbf s,h)=\LRS(\mathbf a,\mathbf b,h)\cdot\mathrm{diag}(a_r^{-1})$ and $\SRS(\mathbf s,h)^\perp=\LRS(\mathbf a',\mathbf b^{-1},N-h)\cdot\mathrm{diag}(a_r)$.
+\end{enumerate}
+For $h=N$ the codes are $\Fqn^N$ and their duals are $\{0\}$. Every such code $A_i$ is MDS, so Proposition~\ref{prop:support} applies to tensor products of them whenever $|T_i|\le h_i$.
+\end{proposition}
+
+Proposition~\ref{prop:duals} is known: the Gabidulin dual is \cite[Th.~7]{Gab85} as cited in \cite{MPK19b} (we did not read \cite{Gab85}); the LRS dual is \cite[Theorem~4]{MPK19b}, stated there as a linearized Reed--Solomon code for the automorphism $\sigma^{-1}$ (we use $\sigma$ and $\mathbf b^{-1}$); \cite[Theorem~5.6]{CD23} describes the duals of linearized Reed--Solomon codes, under a trace pairing, as linearized Goppa codes, and \cite[Theorem~5.4]{CD23} identifies those with linearized Reed--Solomon codes. We include the short proofs because the explicit formulas are used in the verification.
+
+\textbf{Linearized interpolation bounds.} Let $S_1,\dots,S_m\subseteq\Fqn$ be $\Fq$-linearly independent. A nonempty $W\subseteq S_I$ \emph{admits linearized interpolation with bound} $w\ge1$ if there are $L_p\in\bigotimes_{j\in I}\cL_{<w}$ ($p\in W$) with $L_p(p')=\mathbf 1_{p=p'}$ for $p,p'\in W$. For a family $\cF$ whose bases admit linearized interpolation with bounds $w_\alpha$, put $\sigma_i=\sum_{\alpha:\,i\in I_\alpha}w_\alpha$, and write $\Gab(h)=(\Gab(S_1,h_1),\dots,\Gab(S_m,h_m))$ for $1\le h_i\le n_i$. The Reed--Solomon theorem \cite[Theorem~1]{CG}, read in these terms, would say $\gap(\cF;\Gab(h))=0$ whenever $h_i\ge\max\{1,\sigma_i\}$.
+
+The proofs use Moore matrices and subspace polynomials.
+
+\begin{lemma}[Moore matrices and subspace polynomials]\label{lem:annih}
+\begin{enumerate}
+\item[(a)] Let $s_1,\dots,s_k\in\Fqn$ be linearly independent over $\Fq$. Then the Moore matrix $M=(s_r^{q^e})_{e,r}$, with $0\le e<k$ and $1\le r\le k$, is invertible. Consequently, for $\Fq$-independent $S$ of size $N$, $\dim\Gab(S,h)=\min(h,N)$, and evaluation $\cL_{<h}\to\Gab(S,h)$ is injective for $h\le N$.
+\item[(b)] Let $V\subseteq\Fqn$ be a $w$-dimensional $\Fq$-subspace with basis $A$, and let $\tau_V(X)=\prod_{v\in V}(X-v)$. Then $\tau_V$ is a monic linearized polynomial of $q$-degree $w$, and the map $x\mapsto\tau_V(x)$ on $\Fqn$ is $\Fq$-linear with kernel $V$.
+\item[(c)] For $h\ge w$, $\{P\in\cL_{<h}:P|_A=0\}=\{Q\circ\tau_V:Q\in\cL_{<h-w}\}$, and for $h_1,\dots,h_m\ge w$,
+\begin{align*}
+E_0&:=\{F\in\cL_{<(h_1,\dots,h_m)}:F|_{X_i=a}=0\ \forall i\in[m],\,a\in A\}\\
+&\phantom{:}=\{G(\tau_V(X_1),\dots,\tau_V(X_m)):G\in\cL_{<(h_1-w,\dots,h_m-w)}\},
+\end{align*}
+where $F|_{X_i=a}$ is the polynomial obtained by substituting $X_i=a$.
+\end{enumerate}
+\end{lemma}
+
+\begin{theorem}[Gabidulin codes need more than the Reed--Solomon bound]\label{thm:main}
+Let $q$ be a prime power, $m\ge2$, $w\ge1$, $n\ge w+w^m$, and let $A=\{a_1,\dots,a_w\}$ be an $\Fq$-basis of a $w$-dimensional $\Fq$-subspace $V\subseteq\Fqn$. There are $\Fq$-linearly independent sets $S_1,\dots,S_m\subseteq\Fqn$ of size $w+w^m$ containing $A$ and a set $W\subseteq\prod_i(S_i\setminus A)$ of size $w^m$ such that, for the family $\cF=\{(\{i\},A)\}_{i=1}^m\cup\{([m],W)\}$:
+\begin{enumerate}
+\item $A$ admits linearized interpolation with bound $w$, and evaluation $\cL_{<(w,\dots,w)}\to\Fqn^W$ is bijective, so $W$ admits linearized interpolation with bound $w$; for $w\ge2$ neither admits bound $w-1$; and $\sigma_i=2w$ for every $i$;
+\item for every integer $h$ with $1\le h\le w+w^m$, writing $h^+=\max\{h-w,0\}$ and $\Gab(h)$ for $\Gab(h,\dots,h)$,
+\[
+\gap(\cF;\Gab(h))=\dim(\cB\cap\Fqn^Z)-\dim L\ \ge\ w^m-\binom{h^++m-1}{m};
+\]
+in particular, for $h=2w+c$ with $c\ge0$ the bound is $w^m-\binom{w+c+m-1}{m}$ (here $\binom{m-1}{m}=0$).
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}[Quantitative failure]\label{cor:quant}
+In the setting of Theorem~\ref{thm:main}:
+\begin{enumerate}
+\item[(a)] for all $m\ge2$, $w\ge1$ and every $1\le h_i<2w=\sigma_i$, $\gap>0$; for $w\ge2$ also $\gap>0$ at $h_i=\sigma_i=2w$;
+\item[(b)] for $m=2$ and every fixed $c\ge0$, $\gap>0$ at $h_i=\sigma_i+c$ for all $w\ge(c+1)/(\sqrt2-1)$;
+\item[(c)] for every $m\ge2$ and every real $\alpha$ with $1\le\alpha<\bigl(1+(m!)^{1/m}\bigr)/2$ there is $w_0$ such that $\gap>0$ at $h_i=\lfloor\alpha\sigma_i\rfloor$ for all $w\ge w_0$; since $(m!)^{1/m}\ge m/e$, for every constant $\alpha$ there are $m$ and $w$ for which the bound $\lfloor\alpha\sigma_i\rfloor$ fails;
+\item[(d)] since $\Gab(S,h)=\LRS(S,\mathbf 1,h)$, (a)--(c) hold verbatim for tensor products of linearized Reed--Solomon codes.
+\end{enumerate}
+\end{corollary}
+
+The factors $(1+(m!)^{1/m})/2$ are 1.2071, 1.4086, 1.6067, 1.8026, 1.9969 for $m=2,\dots,6$ (Figure~\ref{fig:main}(b)). For $0<\alpha<1$ the bound $h_i=\lfloor\alpha\sigma_i\rfloor<\sigma_i$ fails by (a) whenever it is at least $1$. On the other side, for the family of Theorem~\ref{thm:main} one has $T_i=S_i$, so Proposition~\ref{prop:support} gives $\gap=0$ at $h_i=w+w^m$; we do not know the exact threshold for this family (see Section~\ref{sec:scope}).
+
+\begin{corollary}[Families of lines, $m\ge3$]\label{cor:lines}
+Let $m\ge3$, $w\ge2$, $c\ge0$ with $\binom{w+c+1}{2}<w^2$, and $n\ge w+w^2$. Take $S_1,S_2,A,W$ from Theorem~\ref{thm:main} for $m=2$, and for $3\le k\le m$ any $\Fq$-linearly independent $S_k\subseteq\Fqn$ and $b_k\in S_k$. Let $I_1=[m]\setminus\{2\}$, $I_2=[m]\setminus\{1\}$, $I_3=[m]\setminus\{m\}$,
+\begin{gather*}
+W_1=\{p:p_1\in A,\ p_k=b_k\ (3\le k\le m)\},\qquad W_2=\{p:p_2\in A,\ p_k=b_k\ (3\le k\le m)\},\\
+W_3=\{p:(p_1,p_2)\in W,\ p_k=b_k\ (3\le k\le m-1)\}.
+\end{gather*}
+These are families of lines with linearized interpolation bound $w$ each, $\sigma_i=2w$ for $i\in\{1,2,m\}$ and $\sigma_i=3w$ for $3\le i\le m-1$, and for $h_1=h_2=2w+c$ and any $1\le h_k\le|S_k|$ ($k\ge3$), $\gap\ge w^2-\binom{w+c+1}{2}>0$. Taking $|S_k|\ge3w$ and $h_k\ge\sigma_k$ shows that $h_i\ge\sigma_i$ for all $i$ does not suffice.
+\end{corollary}
+
+\begin{proposition}[Slices of free skew polynomials; after \cite{MPK19a}]\label{prop:ore}
+Let $R=\Fqn\langle X_1,X_2;\sigma\rangle$ be the free skew polynomial ring with $X_ic=\sigma(c)X_i$ and evaluation by remainder of right division by $X_1-a_1,X_2-a_2$ \cite[Definition~9]{MPK19a}. Then $X_1^{e_1}X_2^{e_2}$ evaluates at $(a_1,a_2)$ to $N_{e_1}(a_1)\,\sigma^{e_1}\!\bigl(N_{e_2}(a_2)\bigr)$. Let $h_1,h_2\ge1$, $V=\mathrm{span}\{X_1^{e_1}X_2^{e_2}:e_1<h_1,\,e_2<h_2\}$, let $S_1=\{\beta^{q-1}:\beta\in B_1\}$ for an $\Fq$-linearly independent set $B_1$, and let $S_2\subseteq\Fqn$ be finite.
+\begin{enumerate}
+\item For $a_2\in\Fqn^\times$, the functions $a_1\mapsto f(a_1,a_2)$ on $S_1$, $f\in V$, form a space of dimension $\min(|S_1|,h_1)$.
+\item For any $a_1$, the functions $a_2\mapsto f(a_1,a_2)$ on $S_2$, $f\in V$, form a space of dimension at most $\min(|S_2|,1+h_1(h_2-1))$.
+\end{enumerate}
+\end{proposition}
+
+For commuting tensor products $A_1\otimes A_2$ with $\dim A_2=h_2$ the second space would have dimension at most $h_2$. On the norm-one sets $S_1=S_2$ of size $5$ and $6$ over $\mathrm{GF}(2^6)$ the bound in (2) is attained in every pair $(h_1,h_2)$ we computed (Section~\ref{sec:verify}), so for those parameters $V$ restricted to $S_1\times S_2$ is not contained in any $A_1\otimes A_2$ with $\dim A_2=h_2$ (computational observation). Tensor products of univariate skew Reed--Solomon codes are commuting tensor products and are covered by Propositions~\ref{prop:support} and~\ref{prop:duals}.
+
+\begin{table}[htbp]
+\centering
+\caption{How the statements depend on each other. Every proof is in Section~\ref{sec:proofs}.}
+\label{tab:map}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Statement & uses & proved in \\
+\midrule
+Lemma~\ref{lem:dual} (duality) & fact (T) & \S\ref{sec:pf-dual} \\
+Proposition~\ref{prop:support} (support bound) & (T), Lemma~\ref{lem:dual} & \S\ref{sec:pf-support} \\
+Corollary~\ref{cor:supportsharp} & (T) & \S\ref{sec:pf-support} \\
+Proposition~\ref{prop:duals} (duals) & Moore matrices (Lemma~\ref{lem:annih}(a)), \cite[Thm.~4]{MP18} & \S\ref{sec:pf-duals} \\
+Lemma~\ref{lem:annih} (subspace polynomials) & (T) & \S\ref{sec:pf-annih} \\
+Theorem~\ref{thm:main} & Lemmas~\ref{lem:dual}, \ref{lem:annih}, Proposition~\ref{prop:support} & \S\ref{sec:pf-main} \\
+Corollaries~\ref{cor:quant}, \ref{cor:lines} & Theorem~\ref{thm:main}, Lemma~\ref{lem:annih} & \S\ref{sec:pf-cors} \\
+Proposition~\ref{prop:ore} & \cite[Thm.~2]{MPK19a}, Lemma~\ref{lem:annih}(a) & \S\ref{sec:pf-ore} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\needspace{10\baselineskip}
+\section{Proofs}\label{sec:proofs}
+
+\subsection{Duality}\label{sec:pf-dual}
+\begin{proof}[Proof of Lemma~\ref{lem:dual}]
+For $U\subseteq\F^Z$ write $U^{\perp_Z}$ for its orthogonal complement in $\F^Z$ under the dot product, which is nondegenerate on $\F^Z$. An element $g\in\F^Z$ is orthogonal to $L$ iff for every $\alpha$ with $I_\alpha\ne[m]$, $p\in W_\alpha$, $j\in I_\alpha^c$ and every direction-$j$ line in $\{x_{I_\alpha}=p\}$, the restriction of $g$ to that line is orthogonal to $B_j$, i.e.\ lies in $B_j^\perp=A_j$. By (T) applied to $J=I_\alpha^c$, this says that every slice $g(p,\cdot)$ lies in $\bigotimes_{j\in I_\alpha^c}A_j$. So $L^{\perp_Z}=\Compat(\cF;A)$. Next, $(\cB\cap\F^Z)^{\perp_G}=\cB^{\perp_G}+(\F^Z)^{\perp_G}=\bigotimes_iA_i+\F^{G\setminus Z}$, and for a subspace $U\subseteq\F^Z$, $U^{\perp_Z}$ is the restriction to $Z$ of $U^{\perp_G}$; hence $(\cB\cap\F^Z)^{\perp_Z}=\operatorname{im}\mathrm{res}_Z$. Taking dimensions, $\dim(\cB\cap\F^Z)-\dim L=(|Z|-\dim\operatorname{im}\mathrm{res}_Z)-(|Z|-\dim\Compat(\cF;A))$. Since $L\subseteq\cB\cap\F^Z$, the second statement follows.
+\end{proof}
+
+\subsection{The support bound}\label{sec:pf-support}
+\begin{proof}[Proof of Proposition~\ref{prop:support}]
+If $s=0$ there is nothing to prove. For each $i$ choose $e_{i,t}\in A_i$ ($t\in T_i$) with $e_{i,t}(t')=\mathbf 1_{t=t'}$ for $t'\in T_i$, and define linear maps $\rho_i,\pi'_i:A_i\to A_i$ by $\rho_i(u)=\sum_{t\in T_i}u(t)e_{i,t}$ and $\pi'_i=\mathrm{id}-\rho_i$; then $\pi'_i(u)$ vanishes on $T_i$. (If $T_i=\emptyset$, $\rho_i=0$.) Let $g\in\Compat(\cF;A)$. For $K\subseteq[m]$ and $t_K\in T_K=\prod_{i\in K}T_i$ call $t_K$ \emph{covered} if $I_\alpha\subseteq K$ and $t_{I_\alpha}\in W_\alpha$ for some $\alpha$. Then $\{x:x_K=t_K\}\subseteq\mathrm{Cyl}_\alpha\subseteq Z$, and the slice $g(t_K,\cdot)$ is the restriction of the slice $g(t_{I_\alpha},\cdot)\in\bigotimes_{j\in I_\alpha^c}A_j$ to $x_{K\setminus I_\alpha}=t_{K\setminus I_\alpha}$, hence lies in $\bigotimes_{j\in K^c}A_j$ by (T). Put $F_K(t_K)=(\bigotimes_{j\in K^c}\pi'_j)\bigl(g(t_K,\cdot)\bigr)$ if $t_K$ is covered and $F_K(t_K)=0$ otherwise (for $K=[m]$, $F_{[m]}(t)=g(t)$ for covered $t$), and
+\[
+F_{\mathrm{out}}=\sum_{K\subseteq[m]}\sum_{t_K\in T_K}\Bigl(\bigotimes_{i\in K}e_{i,t_i}\Bigr)\otimes F_K(t_K)\ \in\ \bigotimes_iA_i .
+\]
+Fix $\beta$ and $p\in W_\beta$; we show $F_{\mathrm{out}}(p,\cdot)=g(p,\cdot)$. If $I_\beta\not\subseteq K$, pick $i_0\in I_\beta\setminus K$; then $p_{i_0}\in\pi_{i_0}(W_\beta)\subseteq T_{i_0}$ and every direction-$i_0$ line of $F_K(t_K)$ lies in $\pi'_{i_0}(A_{i_0})$, so vanishes at $p_{i_0}$, and the $K$-summand vanishes on $\{x_{I_\beta}=p\}$. If $I_\beta\subseteq K$, write $J=K\setminus I_\beta$; since $p_i\in T_i$ for $i\in I_\beta$, $\prod_{i\in I_\beta}e_{i,t_i}(p_i)=\mathbf 1_{t_{I_\beta}=p}$, and for $t_K=(p,t_J)$ the tuple is covered by $\beta$. Summing over $t_J$ and checking on pure tensors,
+\[
+\sum_{t_J\in T_J}\Bigl(\bigotimes_{i\in J}e_{i,t_i}\Bigr)\otimes\Bigl(\bigotimes_{j\in I_\beta^c\setminus J}\pi'_j\Bigr)\bigl(g(p,t_J,\cdot)\bigr)=\Bigl(\bigotimes_{i\in J}\rho_i\otimes\bigotimes_{j\in I_\beta^c\setminus J}\pi'_j\Bigr)\bigl(g(p,\cdot)\bigr).
+\]
+Summing over $J\subseteq I_\beta^c$ gives $\bigl(\bigotimes_{j\in I_\beta^c}(\rho_j+\pi'_j)\bigr)(g(p,\cdot))=g(p,\cdot)$. So $\mathrm{res}_Z(F_{\mathrm{out}})=g$ (every point of $Z$ lies in some $\mathrm{Cyl}_\beta$). For MDS $A_i$ of dimension $h_i\ge|T_i|$, any $|T_i|$ columns of a generator matrix are independent, so $A_i\to\F^{T_i}$ is onto.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:supportsharp}]
+Let $\mathrm{Cyl}_t$ meet $\ell$ at the point with $x_i=a_t$ ($t=1,\dots,K$), and let $p_t\in W_t$ be the point whose slice $\{x_{I_t}=p_t\}$ contains it. The free coordinates $I_t^c$ do not contain $i$, so there is $\varphi_t\in\bigotimes_{j\in I_t^c}A_j$ with $\varphi_t(b_{I_t^c})=1$ (a scaled tensor product of codewords nonzero at the $b_j$; $\varphi_t=1$ if $I_t=[m]$). For $c\in\F^K$ let $g_c$ be $c_t\varphi_t$ on the slice $\{x_{I_t}=p_t\}$ and $0$ on the other slices of $\mathrm{Cyl}_t$. The cylinders are disjoint, so $g_c\in\Compat(\cF;A)$, and $c\mapsto g_c$ is injective. If $F\in\bigotimes_jA_j$ restricts to $g_c$, then $F|_\ell\in A_i$ by (T) and $F|_\ell(a_t)=c_t$, so $c\in\res{A_i}{\{a_1,\dots,a_K\}}$. Hence $\dim(\operatorname{im}\mathrm{res}_Z\cap\{g_c\})\le\dim\res{A_i}{\{a_t\}}$ and $\gap\ge K-\dim\res{A_i}{\{a_t\}}$.
+\end{proof}
+
+\subsection{Subspace polynomials and Moore matrices}\label{sec:pf-annih}
+
+
+
+\begin{proof}[Proof of Lemma~\ref{lem:annih}]
+(a) If $M$ were singular, a nonzero vector $(c_e)$ with $\sum_ec_eM_{e,r}=0$ for all $r$ would give $P=\sum_{e<k}c_eX^{q^e}$ with $P(s_r)=0$ for all $r$; $P$ is $\Fq$-linear, so it vanishes on the $q^k$ elements of $\mathrm{span}_{\Fq}\{s_r\}$, while $\deg P\le q^{k-1}<q^k$ and $P\ne0$. For the consequence, use the first $\min(h,N)$ rows and columns.
+
+(b) Induction on $w$; $\tau_{\{0\}}=X$. If $V=V'\oplus\Fq a$ with $\tau'=\tau_{V'}$, then, using $\prod_{\lambda\in\Fq}(Y-\lambda z)=Y^q-z^{q-1}Y$ and the $\Fq$-linearity of $\tau'$,
+\[
+\tau'(X)^q-\tau'(a)^{q-1}\tau'(X)=\prod_{\lambda\in\Fq}\bigl(\tau'(X)-\tau'(\lambda a)\bigr)=\prod_{\lambda\in\Fq}\tau'(X-\lambda a)=\prod_{\lambda\in\Fq}\prod_{v\in V'}(X-\lambda a-v)=\tau_V(X).
+\]
+The left side is monic linearized of $q$-degree $w$ if $\tau'$ is of $q$-degree $w-1$. Its roots are the $q^w$ distinct elements of $V$, so the kernel is $V$.
+
+(c) $\tau_V^{q^t}$ ($t<h-w$) is linearized of exact $q$-degree $w+t<h$ and vanishes on $V$; these $h-w$ polynomials are independent, so $Q\mapsto Q\circ\tau_V$ embeds $\cL_{<h-w}$ into $\{P\in\cL_{<h}:P|_A=0\}$. This space has dimension $h-w$: by (a), the $w$ conditions $P(a)=0$, $a\in A$, are independent on the span of $X,\dots,X^{q^{w-1}}$. For the $m$-variate statement, write $F=\sum_{e}P_e(X_i)M_e$ where $M_e$ runs over the monomials in the other variables; $F|_{X_i=a}=0$ for all $a\in A$ iff every $P_e$ vanishes on $A$. Thus $E_0=\bigcap_i\bigl(K_i\otimes\bigotimes_{j\ne i}\cL_{<h_j}\bigr)$ with $K_i=\{P\in\cL_{<h_i}:P|_A=0\}$, which equals $\bigotimes_iK_i$ by (T), and $\bigotimes_iK_i$ is spanned by $\prod_i\tau_V(X_i)^{q^{t_i}}$, $t_i<h_i-w$.
+\end{proof}
+
+\subsection{Duals}\label{sec:pf-duals}
+\begin{proof}[Proof of Proposition~\ref{prop:duals}]
+(1) is (2) with one block and $\mathbf b=\mathbf 1$, where $N_e(1)=1$; we prove (2). Entries of $\LRS(\mathbf a,\mathbf b,k)$ are $\Fq$-linear in each $a_r$ for fixed $b_r$. Hence for an invertible $\Fq$-matrix $M$ acting on the coordinates of one block (identity elsewhere), $\LRS(\mathbf a,\mathbf b,k)M=\LRS(\mathbf aM,\mathbf b,k)$, and therefore $\LRS(\mathbf aM,\mathbf b,k)^\perp=\LRS(\mathbf a,\mathbf b,k)^\perp M^{-\top}$. \emph{Independence.} By the MDS property $\dim\LRS(\mathbf a,\mathbf b,N-1)=N-1$, so $v$ is unique up to scaling. Suppose $\sum_{r}c_rv_r=0$ with $0\ne c\in\Fq^N$ supported on one block. Choose $M$ on that block with $M^{-\top}$ having first column $c$ (relative to that block); then $v'=vM^{-\top}$ spans $\LRS(\mathbf aM,\mathbf b,N-1)^\perp$ and has a zero entry $v'_{r_0}=0$. So $v'$ restricted to the other $N-1$ coordinates is orthogonal to the $N-1$ rows of $\LRS(\mathbf aM,\mathbf b,N-1)$ restricted to them; those $N-1$ columns are independent by the MDS property ($\mathbf aM$ is again independent on the block), so $v'=0$, a contradiction. \emph{Orthogonality.} Let $0\le t<h$ and $0\le j<N-h$, so $s-j\ge0$ and $e:=t+s-j\in[0,N-2]$. From $N_{x+y}(b)=N_x(b)\sigma^x(N_y(b))$ we get $N_e(b)=N_{s-j}(b)\sigma^{s-j}(N_t(b))$ and $N_s(b)=N_{s-j}(b)\sigma^{s-j}(N_j(b))$, and $N_j(b)^{-1}=N_j(b^{-1})$. Hence
+\begin{align*}
+N_j(b_r^{-1})\,\sigma^j(a'_r)\,N_t(b_r)\,\sigma^t(a_r)&=\sigma^{j-s}\Bigl(\sigma^{s-j}(N_j(b_r^{-1}))\,v_rN_s(b_r)\,\sigma^{s-j}(N_t(b_r))\,\sigma^{e}(a_r)\Bigr)\\
+&=\sigma^{j-s}\bigl(v_r\,N_e(b_r)\,\sigma^e(a_r)\bigr),
+\end{align*}
+and summing over $r$ gives $\sigma^{j-s}$ of the inner product of $v$ with row $e$ of $\LRS(\mathbf a,\mathbf b,N-1)$, which is $0$. The tuple $\mathbf a'$ is independent on each block since $v$ is and $N_s(b_r)$ is constant and nonzero on each block and $\sigma$ is $\Fq$-linear and bijective; non-conjugacy is preserved by $b\mapsto b^{-1}$. So $\LRS(\mathbf a',\mathbf b^{-1},N-h)$ has dimension $N-h$ and is orthogonal to $\LRS(\mathbf a,\mathbf b,h)$, of dimension $h$; it is the dual.
+
+(3) For $s_r=b_r\sigma(a_r)a_r^{-1}$, $N_e(s_r)=\prod_{u<e}\sigma^u(b_r)\,\sigma^{u+1}(a_r)\sigma^u(a_r)^{-1}=N_e(b_r)\sigma^e(a_r)a_r^{-1}$, so $\SRS(\mathbf s,h)=\LRS(\mathbf a,\mathbf b,h)D$ with $D=\mathrm{diag}(a_r^{-1})$, and $(CD)^\perp=C^\perp D^{-1}$ for diagonal $D$. The last sentence: $\Gab$, $\LRS$ and $\SRS$ codes are MDS (the last two by the MDS property of $\LRS$ and diagonal scaling), so $A_i\to\F^{T_i}$ is onto when $|T_i|\le h_i$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:main}}\label{sec:pf-main}
+Write $\tau=\tau_V$ and $k_0=w^m$. By Lemma~\ref{lem:annih}(b), $\dim_{\Fq}\tau(\Fqn)=n-w\ge k_0$; choose $\Fq$-independent $u_1,\dots,u_{k_0}\in\tau(\Fqn)$ and $x_k^{(0)}$ with $\tau(x_k^{(0)})=u_k$. Every $F\in\cL_{<(w,\dots,w)}$ is additive in each variable separately (each monomial is).
+
+\emph{Choice of $W$.} We choose $v_k=(v_{1,k},\dots,v_{m,k})\in V^m$ for $k=1,\dots,k_0$ in turn and put $x_{i,k}=x_k^{(0)}+v_{i,k}$, $p_k=(x_{1,k},\dots,x_{m,k})$, keeping the rows $(\prod_iP_{e_i}(x_{i,k}))_{e}$ of evaluation on $\cL_{<(w,\dots,w)}$ (monomial basis $P_e=X^{q^e}$) linearly independent. Given $p_1,\dots,p_{k-1}$ ($k\le k_0$), pick $F\ne0$ in $\cL_{<(w,\dots,w)}$ vanishing at them. We claim $F(x_k^{(0)}+v'_1,\dots,x_k^{(0)}+v'_m)\ne0$ for some $v'\in V^m$. Otherwise, for any $v\in V^m$, expanding by additivity,
+\[
+\sum_{J\subseteq[m]}(-1)^{m-|J|}F\bigl(x_k^{(0)}+\mathbf 1_{1\in J}v_1,\dots,x_k^{(0)}+\mathbf 1_{m\in J}v_m\bigr)=F(v_1,\dots,v_m),
+\]
+because the term taking $v_i$ for $i\in T$ and $x_k^{(0)}$ for $i\notin T$ has coefficient $\sum_{T\subseteq J\subseteq[m]}(-1)^{m-|J|}=\mathbf 1_{T=[m]}$ (in every characteristic). All points on the left are of the form $x_k^{(0)}+v'$ with $v'\in V^m$ (as $0\in V$), so $F$ vanishes on $V^m\supseteq A^m$. Evaluation of $\cL_{<(w,\dots,w)}$ on $A^m$ is the $m$-fold Kronecker power of the Moore matrix of $A$, invertible by Lemma~\ref{lem:annih}(a); so $F=0$, a contradiction. Choosing $v_k$ with $F(p_k)\ne0$ keeps the rows independent. After $k_0$ steps put $S_i=A\cup\{x_{i,1},\dots,x_{i,k_0}\}$ and $W=\{p_1,\dots,p_{k_0}\}$.
+
+\emph{Independence and (1).} If $\sum_a\lambda_aa+\sum_k\mu_kx_{i,k}=0$ with $\lambda,\mu\in\Fq$, applying $\tau$ gives $\sum_k\mu_ku_k=0$, so $\mu=0$, and then $\lambda=0$. So $S_i$ is $\Fq$-independent of size $w+k_0$ and $x_{i,k}\notin A$. Evaluation $\cL_{<(w,\dots,w)}\to\Fqn^W$ has $k_0$ independent rows and $\dim\cL_{<(w,\dots,w)}=k_0$, so it is bijective and gives delta interpolants on $W$; there are none with bound $w-1$ since $\dim\cL_{<(w-1,\dots,w-1)}<k_0$. For $A$ the same holds by Lemma~\ref{lem:annih}(a). So $w_\alpha=w$ for all cylinders and $\sigma_i=2w$.
+
+\emph{(2).} Let $1\le h_i=h\le w+k_0=|S_i|$, so evaluation identifies $\Gab(S_i,h)$ with $\cL_{<h}$ (Lemma~\ref{lem:annih}(a)). Let $E_0=\{F\in\cL_{<(h,\dots,h)}:F|_{X_i=a}=0\ \forall i,\,a\in A\}$. If $h<w$ then $E_0=0$: a $P\in\cL_{<h}$ vanishing on $A$ is $0$, because the $h$ rows of the Moore matrix of $A$ are independent (Lemma~\ref{lem:annih}(a)), and the expansion in the proof of Lemma~\ref{lem:annih}(c) gives $E_0=\bigotimes_iK_i=0$. If $h\ge w$, $E_0$ is described by Lemma~\ref{lem:annih}(c). \emph{Lower bound for every $h$.} The space $K_W$ of functions on $Z$ supported on $W$ lies in $\Compat(\cF;\Gab(h))$ (the point cylinder imposes no condition and $W\cap Z_0=\emptyset$ for the union $Z_0$ of the hyperplane cylinders, since $x_{i,k}\notin A$) and has dimension $k_0$. A codeword whose restriction to $Z$ lies in $K_W$ vanishes on $Z_0$; a codeword vanishes on $\{x_i=a\}\cap G$ iff its polynomial $F$ satisfies $F|_{X_i=a}=0$, because $h\le|S_j|$ and Lemma~\ref{lem:annih}(a) make evaluation on $\prod_{j\ne i}S_j$ injective. Hence $\operatorname{im}\mathrm{res}_Z\cap K_W=\res{E_0}{W}$, and
+\[
+\gap(\cF;\Gab(h))\ \ge\ \dim K_W-\dim(K_W\cap\operatorname{im}\mathrm{res}_Z)=k_0-\dim\res{E_0}{W}.
+\]
+\emph{Equality for $h\ge w$.} Let $\cF_0=\{(\{i\},A)\}_i$, with union $Z_0$; then $Z=Z_0\sqcup W$, since $x_{i,k}\notin A$. For $\cF_0$, $T_i=A$ has $w\le h_i$ elements, so by Proposition~\ref{prop:support} (and Lemma~\ref{lem:annih}(a) for the MDS property) restriction maps $\bigotimes_i\Gab(S_i,h_i)$ onto $\Compat(\cF_0;\Gab(h))$. Restriction to $Z_0$ maps $\Compat(\cF;\Gab(h))$ to $\Compat(\cF_0;\Gab(h))$ (the conditions of $\cF_0$ involve only $Z_0$), onto (extend and restrict), with kernel the functions supported on $W$, which are all compatible because $([m],W)$ imposes no condition; this kernel has dimension $k_0$. Likewise $\operatorname{im}\mathrm{res}_Z\to\operatorname{im}\mathrm{res}_{Z_0}=\Compat(\cF_0;\Gab(h))$ is onto with kernel the restrictions to $W$ of the codewords vanishing on $Z_0$. A codeword vanishes on $\{x_i=a\}\cap G$ iff its polynomial $F$ satisfies $F|_{X_i=a}=0$, because $h_j\le|S_j|$ and Lemma~\ref{lem:annih}(a) make evaluation on $\prod_{j\ne i}S_j$ injective. So these codewords are the evaluations of $E_0$, and $\gap(\cF;\Gab(h))=k_0-\dim\res{E_0}{W}$ for $h\ge w$ (this identity is used for one row of Table~\ref{tab:witness}).
+
+\emph{Counting.} If $h<w$, $E_0=0$ and the gap is at least $k_0=w^m$, which is the claim since $h^+=0$. If $h\ge w$, by Lemma~\ref{lem:annih}(c) every $F\in E_0$ is $G(\tau(X_1),\dots,\tau(X_m))$ with $G=\sum_{t}d_t\prod_iX_i^{q^{t_i}}$, $t_i<h-w=h^+$, and since $\tau(x_{i,k})=u_k$ for all $i$,
+\[
+F(p_k)=\sum_{0\le t_1,\dots,t_m<h^+}d_t\,u_k^{\,q^{t_1}+\dots+q^{t_m}}.
+\]
+So $\res{E_0}{W}$ is spanned by the functions $k\mapsto u_k^{\,E}$ with $E=q^{t_1}+\dots+q^{t_m}$, which depends only on the multiset $\{t_1,\dots,t_m\}$; there are $\binom{h^++m-1}{m}$ such multisets. Hence $\dim\res{E_0}{W}\le\binom{h^++m-1}{m}$, and Lemma~\ref{lem:dual} gives the equality with $\dim(\cB\cap\Fqn^Z)-\dim L$. \qed
+
+\subsection{Proofs of Corollaries~\ref{cor:quant} and~\ref{cor:lines}}\label{sec:pf-cors}
+\begin{proof}[Proof of Corollary~\ref{cor:quant}]
+(a) If $1\le h<2w$ then $h\le w+w^m$ and $h^+\le w-1$; for $w=1$ the bound is $1-0>0$, and for $w\ge2$, $\binom{h^++m-1}{m}\le\binom{w+m-1}{m}<w^m$ by the case $c=0$, which we now prove. At $c=0$: for $w,m\ge2$ there is a multiset of size $m$ from $w$ symbols with two distinct elements, which accounts for at least two of the $w^m$ tuples, so $\binom{w+m-1}{m}<w^m$; and $2w\le w+w^m$. (b) Put $N=w+c$. If $N+1\le\sqrt2\,w$, i.e.\ $w\ge(c+1)/(\sqrt2-1)$, then $\binom{N+1}{2}=N(N+1)/2<(N+1)^2/2\le w^2$, and $N<\sqrt2w\le w^2$ gives $2w+c\le w+w^2$. (c) Let $h=\lfloor2\alpha w\rfloor=\lfloor\alpha\sigma_i\rfloor$, $c=h-2w\ge0$ (as $\alpha\ge1$), $N=w+c\le(2\alpha-1)w$. Then $\binom{N+m-1}{m}\le(N+m-1)^m/m!<w^m$ as soon as $(2\alpha-1)w+m-1<(m!)^{1/m}w$, i.e.\ for $w>(m-1)/\bigl((m!)^{1/m}-(2\alpha-1)\bigr)$; and then $N<(m!)^{1/m}w\le mw\le w^m$ for $w\ge2$, so $h\le w+w^m$. Finally $m!\ge(m/e)^m$ because $e^m\ge m^m/m!$, so $(1+(m!)^{1/m})/2\to\infty$. (d) is immediate from the definitions.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:lines}]
+Each $W_\alpha$ is a set of points of $S_{I_\alpha}$ whose free coordinate is a single index, so the cylinders are lines. Delta interpolants: on $W_1$, $\ell_a(X_1)\prod_{k=3}^mX_k/b_k$ with $\ell_a\in\cL_{<w}$ the Moore interpolants on $A$ (Lemma~\ref{lem:annih}(a)) and $b_k\ne0$; similarly on $W_2$; on $W_3$, $L_p(X_1,X_2)\prod_{k=3}^{m-1}X_k/b_k$ with $L_p$ from Theorem~\ref{thm:main}(1). This gives the stated $\sigma_i$. Since $x_1,x_2\notin A$ on $W$, $\mathrm{Cyl}_3$ is disjoint from $\mathrm{Cyl}_1\cup\mathrm{Cyl}_2$. Let $\psi=X/b_m\in\cL_{<1}$, so $\psi(b_m)=1$ and its evaluation lies in $\Gab(S_m,h_m)$. For $\phi\in\Fqn^W$ the datum $g_\phi$ equal to $0$ on $\mathrm{Cyl}_1\cup\mathrm{Cyl}_2$ and to $\phi(p_1,p_2)\psi(x_m)$ on the line of $\mathrm{Cyl}_3$ through $(p_1,p_2,b_3,\dots,b_{m-1})$ is compatible, and $\phi\mapsto g_\phi$ is injective. If $F\in\bigotimes_i\Gab(S_i,h_i)$ restricts to $g_\phi$, let $F'(X_1,X_2)=F(X_1,X_2,b_3,\dots,b_m)\in\cL_{<(h_1,h_2)}$. It vanishes on $\{a\}\times S_2$ and $S_1\times\{a\}$ for $a\in A$, hence $F'|_{X_1=a}=F'|_{X_2=a}=0$ as polynomials ($h_j\le|S_j|$, Lemma~\ref{lem:annih}(a)), so $F'\in E_0$ for $m=2$, and $F'(p)=\phi(p)$ for $p\in W$. As in the proof of Theorem~\ref{thm:main}, such $\phi$ form a space of dimension at most $\binom{w+c+1}{2}$; note $2w+c\le w+w^2$ since $\binom{w+c+1}{2}<w^2$ forces $w+c<\sqrt2w$. So $\dim(\operatorname{im}\mathrm{res}_Z\cap\{g_\phi\})\le\binom{w+c+1}{2}$ and $\gap\ge w^2-\binom{w+c+1}{2}$.
+\end{proof}
+
+\subsection{Proof of Proposition~\ref{prop:ore}}\label{sec:pf-ore}
+\begin{proof}
+By \cite[Theorem~2]{MPK19a}, with the diagonal matrix morphism $c\mapsto\mathrm{diag}(\sigma(c),\sigma(c))$ and zero derivation, the evaluation of monomials satisfies $N_1(\mathbf a)=1$ and $N_{X_i\mathfrak m}(\mathbf a)=\sigma(N_{\mathfrak m}(\mathbf a))a_i$. Induction gives $N_{X_2^{e_2}}(\mathbf a)=N_{e_2}(a_2)$ and $N_{X_1^{e_1}X_2^{e_2}}(\mathbf a)=\sigma^{e_1}(N_{e_2}(a_2))\,\sigma^{e_1-1}(a_1)\cdots a_1=N_{e_1}(a_1)\sigma^{e_1}(N_{e_2}(a_2))$, as $\Fqn$ is commutative. (1) For fixed $a_2\ne0$, $f(\cdot,a_2)$ is a combination of $a_1\mapsto N_{e_1}(a_1)$ with coefficients $\sum_{e_2}c_{e_1,e_2}\sigma^{e_1}(N_{e_2}(a_2))$, and taking only $e_2=0$ gives every combination. For $a_1=\beta^{q-1}$, $N_{e_1}(a_1)=\beta^{q^{e_1}-1}$, so the space is $\mathrm{diag}(\beta^{-1})$ times $\Gab(B_1,h_1)$, of dimension $\min(|B_1|,h_1)$ by Lemma~\ref{lem:annih}(a); and $|S_1|=|B_1|$ since $\beta^{q-1}=\beta'^{q-1}$ forces $\beta/\beta'\in\Fq^\times$. (2) For fixed $a_1$, $f(a_1,\cdot)$ is a combination of the functions $a_2\mapsto\sigma^{e_1}(N_{e_2}(a_2))$; for $e_2=0$ these are all the constant $1$, so at most $1+h_1(h_2-1)$ distinct functions occur.
+\end{proof}
+
+\section{Verification}\label{sec:verify}
+
+The theorems are proved on paper above; the programs test them on finite cases. Both scripts use Python~3 with the standard library only and exact arithmetic in $\mathrm{GF}(p^n)$, and refuse to run under \texttt{python3 -O}.
+\begin{verbatim}
+cd verify
+python3 check.py
+python3 stress.py
+\end{verbatim}
+On an Apple M5 Max (macOS, Python 3, one thread), \texttt{check.py} takes 4.3~s and \texttt{stress.py} 17.1~s. Their last lines, printed only after every assertion holds, are quoted in the archive README.
+
+\begin{table}[htbp]
+\centering
+\caption{Computed witnesses (exact arithmetic, \texttt{verify/check.py}). ``Gap'' is $\gap(\cF;\Gab(h))$; ``bound'' is $w^m-\binom{w+c+m-1}{m}$ from Theorem~\ref{thm:main}. Rows marked $\dagger$ compute the gap directly as $\dim(\cB\cap\F^Z)-\dim L$; the row $m=4$ computes it as $w^m-\dim\res{E_0}{W}$, the identity in the proof of Theorem~\ref{thm:main}. ``RS'' is the gap of $\RS(S_i,h_i)$ on the same sets: computed directly where a number is given; $0^*$ means that the ordinary delta rank on $W$ was computed to be $w^m$, so the gap is $0$ by \cite[Theorem~1]{CG}.}
+\label{tab:witness}
+\small
+\begin{tabular}{@{}llccccccc@{}}
+\toprule
+Witness & field & $m$ & $w$ & $h$ & gap & bound & RS \\
+\midrule
+common $V$, Thm.~\ref{thm:main}$^\dagger$ & $\mathrm{GF}(2^{6})$ & 2 & 2 & $(4,4)$ & 1 & 1 & 0 \\
+common $V$, Thm.~\ref{thm:main}$^\dagger$ & $\mathrm{GF}(2^{12})$ & 2 & 3 & $(6,6)$ & 3 & 3 & $0^*$ \\
+common $V$, Thm.~\ref{thm:main}$^\dagger$ & $\mathrm{GF}(2^{20})$ & 2 & 4 & $(8,8)$ & 6 & 6 & $0^*$ \\
+\quad same, $c=1$$^\dagger$ & & 2 & 4 & $(9,9)$ & 1 & 1 & --- \\
+common $V$, Thm.~\ref{thm:main}$^\dagger$ & $\mathrm{GF}(2^{10})$ & 3 & 2 & $(4,4,4)$ & 4 & 4 & $0^*$ \\
+common $V$, Thm.~\ref{thm:main} & $\mathrm{GF}(2^{18})$ & 4 & 2 & $(4,4,4,4)$ & 11 & 11 & $0^*$ \\
+\quad same, $c=1$ & & 4 & 2 & $(5,5,5,5)$ & 4 & 1 & --- \\
+lines, Cor.~\ref{cor:lines}$^\dagger$ & $\mathrm{GF}(2^6)$ & 3 & 2 & $(4,4,4)$ & 1 & 1 & 0 \\
+two subspaces, Example$^\dagger$ & $\mathrm{GF}(2^6)$ & 2 & 2 & $(3,3)$ & 1 & --- & 0 \\
+two subspaces, Example$^\dagger$ & $\mathrm{GF}(3^6)$ & 2 & 2 & $(3,3)$ & 1 & --- & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{example}
+Theorem~\ref{thm:main} uses one subspace $V$ for all hyperplane cylinders. With two different one-dimensional subspaces $\Fq a_1$, $\Fq a_2$ ($a_1/a_2\notin\Fq$), hyperplanes $\{X_1=a_1\}$, $\{X_2=a_2\}$ (bound $1$) and four points $(x_k,y_k)$ with $\tau_{a_1}(x_k)=\tau_{a_2}(y_k)=u_k$ and linearized delta rank $4$ (bound $2$), so $\sigma_i=3$, the computed gap at $h=(3,3)$ is 1 over $\mathrm{GF}(2^6)$ ($\dim(\cB\cap\F^Z)=5$, $\dim L=4$) and 1 over $\mathrm{GF}(3^6)$, while the Reed--Solomon gap on the same sets is $0$ (computed). The polynomial $\tau_{a_1}(X_1)^q\tau_{a_2}(X_2)-\tau_{a_1}(X_1)\tau_{a_2}(X_2)^q\in\cL_{<(3,3)}$ vanishes on all three cylinders (checked over $\mathrm{GF}(2^6)$, where it is nonzero at 12 of the $25$ grid points off the cylinders).
+\end{example}
+
+\textbf{What \texttt{check.py} does.} (0) Base cases. (1) Proposition~\ref{prop:duals}(1) over $\mathrm{GF}(2^4)$, $\mathrm{GF}(2^6)$ with $q=2$ and $q=4$, and $\mathrm{GF}(3^4)$, for every $1\le h<N$. (2) Proposition~\ref{prop:duals}(2) over $\mathrm{GF}(3^4)$, length $8$, two classes, $h=1,\dots,7$. (3) Proposition~\ref{prop:support}: the construction of its proof is run on every vector of a basis of $\Compat(\cF;A)$ (145 vectors in 12 cases; by linearity this covers all compatible data of these cases), asserting that the output restricts to the datum and lies in the tensor code; and $\dim(\cB\cap\F^Z)=\dim L$ is computed from parity checks, for Gabidulin ($q=2,4$), skew Reed--Solomon, linearized Reed--Solomon (two blocks, overlapping non-product bases) and non-MDS codes, the empty family and point cylinders, with a control (restriction not onto $T_i$) where the computed gap is $1$. (4) Corollary~\ref{cor:supportsharp} (gaps $1$ and $3$ at $|T_i|-1$, $0$ at $|T_i|$) and a family with $|T_i|=(2,2)$ where $h=(1,2)$ already gives gap $0$, so $|T_i|\le h_i$ is not necessary in general. (5) Table~\ref{tab:witness}: for the $(m,w)=(2,2)$ witness also $h=1,2,3<2w$, where the direct gap is asserted to be at least $w^m-\binom{h^++m-1}{m}$ and positive (Corollary~\ref{cor:quant}(a); computed gaps 4, 4, 3); witnesses built as in the proof of Theorem~\ref{thm:main}, with $\tau_V(x_{i,k})=u_k$, $\Fq$-independence of $S_i$ and both delta ranks asserted; the inclusion--exclusion identity of that proof checked over $\mathrm{GF}(2^6)$ and $\mathrm{GF}(3^4)$. (6) Proposition~\ref{prop:ore} for four pairs $(h_1,h_2)$ over $\mathrm{GF}(2^6)$ (bound in (2) attained) and $\mathrm{GF}(3^4)$. \texttt{check.py --mutate} runs four false statements (the support bound lowered by one; the bound $\sigma_i$ for Gabidulin; the Gabidulin dual without the Frobenius shift; $X_1$-slices of rank at most $h_2$), each of which must be rejected by an assertion.
+
+\textbf{What \texttt{stress.py} does.} It uses its own field arithmetic, other irreducible polynomials and its own construction of the witnesses of Theorem~\ref{thm:main}, following the proof step by step. It recomputes 34 dual-code identities (Gabidulin over $\mathrm{GF}(2^5)$, $\mathrm{GF}(2^6)$ with $q=2,4$, $\mathrm{GF}(3^4)$, $\mathrm{GF}(5^3)$; linearized Reed--Solomon with blocks $4+3$ and $2+3+2$; skew Reed--Solomon for $\sigma=\mathrm{Frob}_2$ and $\mathrm{Frob}_4$ on $\mathrm{GF}(2^6)$); 17 gaps directly as $\dim(\cB\cap\F^Z)-\dim L$, each also with $\dim\Compat$ computed from its definition rather than through Lemma~\ref{lem:dual} (witnesses with $(m,w)=(2,2)$, $(2,3)$, $(3,2)$, $q=2,3$; the line family of Corollary~\ref{cor:lines} with $q=3$ and $h_3=1,4,6$; Reed--Solomon on the same sets; the same sets inside two-block linearized Reed--Solomon codes); 12 skew slice ranks with the evaluation computed by right division instead of the formula; and 9 boundary cases ($h=N$ in the duals, $w=1$, $h_i=|T_i|$, empty $T_i$, a zero code). It rejects 11 mutations: 7 altered copies of \texttt{check.py} (Gabidulin dual without the shift; LRS dual with $\mathbf b$ for $\mathbf b^{-1}$; the construction of Proposition~\ref{prop:support} without the maps $\pi'_i$; Gabidulin in place of Reed--Solomon in a Reed--Solomon comparison; commutative evaluation in Proposition~\ref{prop:ore}; the multiset count for $c=0$ used at $c=1$; all coordinates of a witness point shifted by the same element of $V$), each of which stops with an assertion or construction error, and the four false statements of \texttt{check.py --mutate}.
+
+The programs do not check the proofs for all $q$, $m$, $w$, nor the cited theorems.
+
+\section{Scope and limits}\label{sec:scope}
+\begin{itemize}
+\item All proofs are on paper here and were read by AI referees, not by specialists; the paper is not peer reviewed.
+\item The comparison with Reed--Solomon codes uses \cite[Theorem~1]{CG}, a preprint by the same author that is not peer reviewed. We do not prove that the bases of Theorem~\ref{thm:main} admit ordinary interpolation with bound $w$ in general: the construction controls only linearized delta ranks. On each computed witness the ordinary delta rank on $W$ was computed to be $w^m$, and the Reed--Solomon gap is $0$ there (Table~\ref{tab:witness}).
+\item The exact threshold for the family of Theorem~\ref{thm:main} is open: it lies between $\lfloor\alpha\cdot2w\rfloor$ for every $\alpha<(1+(m!)^{1/m})/2$ (large $w$) and $w+w^m$. The computed gaps for $m=4$, $w=2$, $c=1$ exceed the bound of Theorem~\ref{thm:main} (Table~\ref{tab:witness}), because distinct multisets can give equal exponents $q^{t_1}+\dots+q^{t_m}$. Whether the worst case over all families with given $m$ and bounds $w_\alpha$ is a function of $(m,(w_\alpha))$ alone, or can grow with the sizes of the bases, is open.
+\item Proposition~\ref{prop:support} also appears in the companion preprint \cite{CN} by the same author; Proposition~\ref{prop:duals} gives new proofs of known duals; Proposition~\ref{prop:ore} follows directly from \cite[Theorem~2]{MPK19a}.
+\item Of \cite{Gab85} we read nothing; it is cited as in \cite{MPK19b}. Of \cite{MP18} we read the definitions and the statements of Definition~31, Proposition~34 and Theorem~4 in the arXiv source, not their proofs. \cite{CD23} works with a trace pairing on spaces of $\Fq$-linear maps; we cite it only for its statements.
+\item No part of this paper is formalised in a proof assistant.
+\end{itemize}
+
+\section{AI disclosure}
+Text and code were produced with substantial help from AI systems; the author directed the work.
+
+\begingroup\raggedright
+\begin{thebibliography}{9}
+\bibitem{CD23} X.~Caruso and A.~Durand, Duals of linearized Reed--Solomon codes, \emph{Des. Codes Cryptogr.} 91 (2023), 241--271. doi:10.1007/s10623-022-01102-7, arXiv:2110.12675v1.
+\bibitem{Gab85} E.~M.~Gabidulin, Theory of codes with maximum rank distance, \emph{Problems Inform. Transmission} 21 (1985), no.~1, 1--12 (as cited in \cite{MPK19b}; not read).
+\bibitem{MP18} U.~Mart\'inez-Pe\~nas, Skew and linearized Reed--Solomon codes and maximum sum rank distance codes over any division ring, \emph{J. Algebra} 504 (2018), 587--612. doi:10.1016/j.jalgebra.2018.02.005, arXiv:1710.03109v2.
+\bibitem{MPK19a} U.~Mart\'inez-Pe\~nas and F.~R.~Kschischang, Evaluation and interpolation over multivariate skew polynomial rings, \emph{J. Algebra} 525 (2019), 111--139. doi:10.1016/j.jalgebra.2018.12.032, arXiv:1710.09606v2.
+\bibitem{MPK19b} U.~Mart\'inez-Pe\~nas and F.~R.~Kschischang, Reliable and secure multishot network coding using linearized Reed--Solomon codes, \emph{IEEE Trans. Inform. Theory} 65 (2019), 4785--4803. doi:10.1109/TIT.2019.2912165, arXiv:1805.03789v3.
+\bibitem{MP22} U.~Mart\'inez-Pe\~nas, Theory and applications of linearized multivariate skew polynomials, \emph{Linear Algebra Appl.} 637 (2022), 1--23. doi:10.1016/j.laa.2021.12.002, arXiv:2001.01273v3.
+\bibitem{CG} A.~R.~Pullagurla, Gluing low-degree polynomials along unions of coordinate cylinders: a sharp degree bound in every dimension and over every field, preprint, Zenodo (2026). doi:10.5281/zenodo.25454467.
+\bibitem{CN} A.~R.~Pullagurla, Cylinder gluing for general linear codes, products of algebraic curves and symmetric polynomials (companion preprint, released at the same time), Zenodo (2026). doi:10.5281/zenodo.25461803.
+\end{thebibliography}
+\endgroup
+
+\end{document}

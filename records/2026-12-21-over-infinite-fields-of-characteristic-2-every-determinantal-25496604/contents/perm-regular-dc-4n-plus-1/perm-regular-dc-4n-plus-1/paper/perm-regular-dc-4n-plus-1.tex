@@ -1,0 +1,496 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amssymb,amsthm,mathtools,booktabs,array,tikz,xurl,hyperref}
+\usetikzlibrary{patterns}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem*{definition}{Definition}
+\newtheorem*{remark}{Remark}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\one}{\mathbf{1}}
+\DeclareMathOperator{\perm}{perm}
+\DeclareMathOperator{\dc}{dc}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\codim}{codim}
+\DeclareMathOperator{\charr}{char}
+
+\title[Determinantal representations of small permanents]{Over infinite fields of characteristic \texorpdfstring{$\ne2$}{not 2}, every determinantal representation of the \texorpdfstring{\lowercase{$n\times n$}}{n x n} permanent has size \texorpdfstring{\lowercase{$\ge4n+1$}}{at least 4n+1} for \texorpdfstring{\lowercase{$5\le n\le7$}}{5 <= n <= 7}}
+\author{Aditya Reddy Pullagurla}
+\address{decomposition.ai}
+\date{21 December 2026. Preprint, not peer reviewed. DOI: reserved at upload}
+
+\raggedbottom
+\begin{document}
+
+\begin{abstract}
+\sloppy
+A determinantal representation of size $m$ of the $n\times n$ permanent over a field $\F$ is an $m\times m$ matrix $A_0+A_1(X)$, with $A_0$ constant and $A_1$ linear in the entries of $X$, whose determinant is $\perm_n(X)$; it is \emph{regular} if $\rank A_0=m-1$. We prove that for $n\in\{5,6,7,8\}$ and every infinite field $\F$ of characteristic different from $2$, every regular determinantal representation of $\perm_n$ has size at least $4n+1$, that is $21$, $25$, $29$ and $33$. By a theorem of von zur Gathen (Linear Algebra Appl.\ 96 (1987), Theorem~3.1) every determinantal representation of $\perm_n$, $n\ge3$, over such a field is regular, so the determinantal complexity satisfies $\dc_\F(\perm_n)\ge4n+1$ for these $n$ and fields. The largest bounds known to us that hold over all these fields were $20$, $23$ and $26$ for $n=5,6,7$ (Hofmann, arXiv:2612.23453, a machine-checked preprint, for regular representations). For $n=8$ the bound $33$ is not new: it follows from a lemma of Xu (hexagon:2612.04673v1, 20 December 2026, Theorem~2.2) applied at the identity matrix, where the Hessian of $\perm_n$ has rank at least $n^2-1$; that argument gives only $14$, $19$, $26$ for $n=5,6,7$ ($25$ for $n=7$ in characteristic $3$); in characteristic $0$ the bound $33$ also follows from a public Lean proof of $\dc_\F(\perm_n)\ge\lceil n^2/2\rceil+1$ (September 2026). For $n=8$ our proof is only an independent recheck. The bounds are not new over subfields of $\mathbb{R}$ for $n\ge6$, where Yabe's bound $(n-1)^2+1$ is larger, nor for $n=5$ in characteristic $0$, where a Lean proof of the bound $21$ for all representations was posted in November 2026. Every algebraic branching program (with edges labelled by affine linear forms) computing $\perm_n$ over such a field has at least $4n+2$ vertices. The method is the one of Hofmann: a Schur-complement normal form, a totally isotropic subspace, a torus degeneration to a set of cells, and the second- and third-order terms of the permanent at points of that set. We use a rank inequality valid for every $n\ge5$ (an abstract form of which is in Hofmann's December 2026 Lean code), add an identity for the cubic term on blocks of ones, and exact certificates over $\mathbb{F}_3$ and $\mathbb{F}_5$ for the small characteristics. The proof is computer-assisted: finite case checks, determinants and Gr\"obner bases over $\mathbb{F}_3$ and $\mathbb{F}_5$ are done by programs in the archive. Preprint, not peer reviewed.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and prior work}\label{sec:intro}
+
+Let $\F$ be a field and $V=\F^{n\times n}$. A \emph{determinantal representation} of size $m$ of $\perm_n(X)=\sum_{\sigma}\prod_ix_{i\sigma(i)}$ is a pair $A_0\in\F^{m\times m}$, $A_1\colon V\to\F^{m\times m}$ linear, with $\det(A_0+A_1(X))=\perm_n(X)$ as polynomials in the entries of $X$; the least such $m$ is called the determinantal complexity $\dc_\F(\perm_n)$ (as in \cite{ABV}). Valiant \cite{Valiant} showed that every polynomial is a projection of a determinant, so this number is finite. Since $\det A_0=\perm_n(0)=0$, $\rank A_0\le m-1$, and the representation is \emph{regular} if $\rank A_0=m-1$. We write $\dc^{\mathrm{reg}}_\F(\perm_n)$ for the least size of a regular representation; $\dc^{\mathrm{reg}}_\F\ge\dc_\F$.
+
+\begin{theorem}\label{thm:main}
+Let $\F$ be an infinite field with $\charr\F\ne2$ and $n\in\{5,6,7,8\}$. Every regular determinantal representation of $\perm_n$ over $\F$ has size at least $4n+1$: $\dc^{\mathrm{reg}}_\F(\perm_5)\ge21$, $\dc^{\mathrm{reg}}_\F(\perm_6)\ge25$, $\dc^{\mathrm{reg}}_\F(\perm_7)\ge29$, $\dc^{\mathrm{reg}}_\F(\perm_8)\ge33$.
+\end{theorem}
+
+We do not treat characteristic $2$, where the permanent is the determinant. The proof (Sections~\ref{sec:frame}--\ref{sec:proof}) is computer-assisted: finitely many determinants, ranks, case enumerations and Gr\"obner bases over $\mathbb{Z}$, $\mathbb{F}_3$ and $\mathbb{F}_5$ are done by the programs described in Section~\ref{sec:verify}.
+
+\begin{remark}
+For $n=8$ the bound of Theorem~\ref{thm:main} also follows from a lemma of Xu \cite[Theorem~2.2]{Xu}: if a homogeneous polynomial $F$ of degree $d\ge1$ (for $d=1$ the statement is trivial; here $F=\perm_n$, of degree $n\ge5$) equals $\det M$ with $M$ affine of size $m$ and $\rank M(0)=m-1$, then for every point $x$ there is a subspace $U_x\subseteq\F^N$ (here $N=n^2$) of dimension at least $N-m+1$ on which $u\mapsto F(x+u)$ has degree at most $1$. Then the Hessian of $F$ at $x$ vanishes on $U_x\times U_x$, so its rank is at most $2(m-1)$. At $x=I_n$ the Hessian of $\perm_n$ is $J_n-I_n$ on the diagonal cells (all ones minus the identity) together with $\binom n2$ blocks $\bigl(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\bigr)$ on the pairs of cells $(i,j),(j,i)$, and zero elsewhere; since $\det(J_n-I_n)=(-1)^{n-1}(n-1)$, its rank is $n^2$, or $n^2-1$ when $\charr\F$ divides $n-1$. This gives $\dc^{\mathrm{reg}}_\F(\perm_n)\ge1+\lceil(n^2-1)/2\rceil$ in every characteristic $\ne2$, and $1+\lceil n^2/2\rceil$ in characteristic $0$: $14,19,26,33$ for $n=5,\dots,8$ ($25$ for $n=7$ in characteristic $3$). With Proposition~\ref{prop:regular} it also gives $\dc_\F(\perm_8)\ge33$ for every infinite field of characteristic $\ne2$. In characteristic $0$, a public Lean development \cite{DG} proves $\dc_\F(\perm_n)\ge\lceil n^2/2\rceil+1$ for all representations ($14,19,26,33$). So the bounds of Theorem~\ref{thm:main} are new only for $n=5,6,7$; for $n=8$ our proof is an independent recheck of the bound $33$ obtained through \cite[Theorem~2.2]{Xu}, not a new result. (Xu states Theorem~2.2 for every field and does not apply it to the permanent; the computation at $I_n$ is ours.)
+\end{remark}
+
+\begin{corollary}\label{cor:abp}
+Let $\F$ be infinite with $\charr\F\ne2$ and $n\in\{5,6,7,8\}$. Every algebraic branching program over $\F$ (edges labelled by affine linear forms) that computes $\perm_n$ has at least $4n+2$ vertices.
+\end{corollary}
+
+\begin{corollary}\label{cor:complex}
+Let $\F$ be infinite with $\charr\F\ne2$. Every determinantal representation of $\perm_n$ over $\F$, $n\ge3$, is regular (Proposition~\ref{prop:regular}, from \cite[Theorem~3.1]{vzG}). Hence $\dc_\F(\perm_n)\ge4n+1$ for $n\in\{5,6,7,8\}$: $\dc_\F(\perm_5)\ge21$, $\dc_\F(\perm_6)\ge25$, $\dc_\F(\perm_7)\ge29$, $\dc_\F(\perm_8)\ge33$.
+\end{corollary}
+
+Proposition~\ref{prop:regular} is a direct consequence of \cite[Theorem~3.1]{vzG} (read in the published version): for an infinite field of characteristic $\ne2$, $n\ge3$ and a polynomial map $f$ with $\perm_n=\det\circ f$, the image of $f$ contains no matrix of rank at most $m-2$. Its proof uses \cite[Lemma~2.3]{vzG} (stated for $n\ge3$ over an algebraically closed field), which bounds the singular locus of $\{\perm_n=0\}$. Alper, Bogart and Velasco \cite[Proposition~2.1]{ABV} and Hofmann \cite[Proposition~14]{Hof} (over $\C$) obtain the regularity conclusion $\rank A_0\ge m-1$ for affine-linear representations $A_0+A_1(X)$ by the same codimension argument; they do not prove the statement of \cite[Theorem~3.1]{vzG} itself. Corollary~\ref{cor:complex} therefore rests on this published theorem, which we have read but not re-derived (Section~\ref{sec:scope}).
+
+\begin{table}[htbp]
+\centering
+\caption{Lower bounds for the size of a determinantal representation of $\perm_n$, $n=5,\dots,8$, and the upper bound of Grenet. ``All'' means all representations, ``regular'' means $\rank A_0=m-1$. Statement numbers and values were read in the sources (Section~\ref{sec:scope} lists how). Rows 4 and 8 are not stated as bounds in their sources: row 4 is what the Hessian rank proved in \cite{4H} gives through the argument of \cite{MR} as written in \cite[\S2.1]{CCL}, and row 8 is the remark after Theorem~\ref{thm:main}. Bold: new bounds of this paper.}
+\label{tab:known}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{5.0cm}>{\raggedright\arraybackslash}p{3.1cm}cccc@{}}
+\toprule
+Source & Fields, model & $n=5$ & $6$ & $7$ & $8$\\
+\midrule
+Mignon--Ressayre \cite{MR}: $n^2/2$ & char.\ $0$, all & 13 & 18 & 25 & 32\\
+Yabe \cite{Yabe}: $(n-1)^2+1$ & $\mathbb{R}$ and subfields, all & 17 & 26 & 37 & 50\\
+Cai--Chen--Li \cite[Thm.~2.3, \S2.1]{CCL}: $(n-3)(n-4)/2$ & char.\ $p$ odd, all; only if $p\mid n$ ($p\ne23$) or $p\mid n+1$ ($p\ne3,5$) & 1 ($p=5$) & 3 ($p=3,7$) & 6 ($p=7$) & ---\\
+Largest Hessian rank at a smooth zero, $n^2$ or $n^2-1$ if $p\mid n-1$ \cite{4H}, with \cite[\S2.1]{CCL} & infinite, char.\ $p$ odd, all (Lean, unrefereed) & 13 & 18 & 25 (24 if $p=3$) & 32\\
+Lean proof \cite{4P} & char.\ $0$, all & 21 & --- & --- & ---\\
+Lean proof \cite{DG}: $\lceil n^2/2\rceil+1$ & char.\ $0$, all & 14 & 19 & 26 & 33\\
+Hofmann \cite[Thm.~1]{Hof} & infinite, char.\ $\ne2$, regular & 20 & 23 & 26 & ---\\
+Xu \cite[Thm.~2.2]{Xu} at $X=I_n$ (the remark after Theorem~\ref{thm:main}) & any, char.\ $\ne2$, regular & 14 & 19 & 26 (25 if $p=3$) & 33\\
+\textbf{Theorem~\ref{thm:main}} & infinite, char.\ $\ne2$, regular & \textbf{21} & \textbf{25} & \textbf{29} & 33\\
+\textbf{Corollary~\ref{cor:complex}} & infinite, char.\ $\ne2$, all & \textbf{21} & \textbf{25} & \textbf{29} & 33\\
+\midrule
+Grenet \cite{Grenet}: $2^n-1$ (upper bound) & char.\ $\ne2$, all & 31 & 63 & 127 & 255\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Relation to known results.} Table~\ref{tab:known} lists the bounds we found. Mignon and Ressayre \cite{MR} proved $\dc_\F(\perm_n)\ge n^2/2$ in characteristic $0$. Cai, Chen and Li \cite{CCL} extended a quadratic bound to every characteristic $p\ne2$: their Theorem~2.3 gives a zero of $\perm_n$ over $\F_p$ with Hessian rank at least $(n-3)(n-4)$ for the $n$ with $p\mid n$ when $p\ne23$, and with $p\mid n+1$ when $p\ne3,5$, hence $\dc(\perm_n)\ge(n-3)(n-4)/2$ over fields of characteristic $p$ for those $n$; their Corollary~2.4 states $\dc(\perm_n)\ge(n-2)(n-3)/2$ for infinitely many $n$. For $n\le8$ these are at most $15$. Bedi and Suagee \cite{BS} give a quadratic bound in characteristic $0$ and odd characteristic (as described in sources we could read); their paper and its ECCC version could not be retrieved on 21 December 2026, and secondary descriptions state $\dc(\perm_n)\ge n(n-1)/2$, at most $28$ for $n\le8$. A public Lean development \cite{4H} (November 2026, not refereed) states that the largest Hessian rank of $\perm_n$ at a smooth rational zero over an infinite field is $n^2$ when $2$ and $n-1$ are nonzero and $n^2-1$ in odd characteristic dividing $n-1$; through the argument of \cite{MR} as written in \cite[\S2.1]{CCL} this would give $\dc_\F(\perm_n)\ge\lceil n^2/2\rceil$ (or $\lceil(n^2-1)/2\rceil$), which is $13,18,25,32$ for $n=5,\dots,8$ ($24$ for $n=7$ and $p=3$). Yabe \cite{Yabe} proved $\dc_\F(\perm_n)\ge(n-1)^2+1$ for $\F=\mathbb{R}$, hence for every subfield of $\mathbb{R}$, which exceeds $4n+1$ for $n\ge6$: Theorem~\ref{thm:main} adds nothing over $\mathbb{Q}$ or $\mathbb{R}$ for $n\ge6$. A second public Lean development \cite{4P} (November 2026, not refereed) states $\dc_\F(\perm_5)\ge21$ for every field of characteristic $0$ (its theorem \texttt{determinantal\_lower\_bound\_twenty\_one} is stated for every field of characteristic $0$), for all representations; so Theorem~\ref{thm:main} is new for $n=5$ only in odd characteristic. A third, \cite{DG} (September 2026, not refereed), proves $\dc_\F(\perm_n)\ge\lceil n^2/2\rceil+1$ for every field of characteristic $0$ and $n\ge3$, one more than \cite{MR}; this gives $33$ for $n=8$ in characteristic $0$ and is below our bounds for $n=5,6,7$. Corollary~\ref{cor:complex} is new for $n=5,6,7$ in odd characteristic and for $n=6,7$ over fields of characteristic $0$ that are not formally real. Hofmann \cite{Hof} proved $\dc^{\mathrm{reg}}_\F(\perm_n)\ge20,23,26$ for $n=5,6,7$ over every infinite field with $2\ne0$, with proofs formalised in Lean~4 \cite{HofZ}. Xu \cite[Theorem~2.2]{Xu} (20 December 2026, not refereed) proved an affine-restriction lemma for regular representations at arbitrary points; applied at the identity matrix it gives $\dc^{\mathrm{reg}}_\F(\perm_8)\ge33$, and with Proposition~\ref{prop:regular} $\dc_\F(\perm_8)\ge33$ (the remark after Theorem~\ref{thm:main}), so our bounds for $n=8$ are not new. Sheshadri \cite{SheshadriCubic} states, in his main theorem, a cubic lower bound over algebraically closed fields of odd characteristic $p$ for $n\ge128(5p+38)$ (and, over $\C$, for Pfaffian representations, for $n\ge1408$); he cites a manuscript of September 2026, which we did not read, for a cubic bound on the border determinantal complexity over $\C$, whose construction concerns large $n$. Ju \cite{Ju} states $\lceil2(n-2)(n-3)/3\rceil+1$ for $n\ge4$ for the border determinantal complexity over $\C$ ($5,9,15,21$ for $n=5,\dots,8$). So, among the bounds we found (by Proposition~\ref{prop:regular}, bounds for regular representations and for all representations coincide over these fields), Theorem~\ref{thm:main} is the largest for $n=5,6,7$ in every odd characteristic and over every infinite field of characteristic $0$ that is not formally real (for example $\C$ or $\mathbb{Q}(i)$), except $n=5$ in characteristic $0$ (over formally real fields such as $\mathbb{R}(t)$, Yabe's bound may extend by specialisation, and we claim nothing there); for $n=8$ it equals the bound of the remark after Theorem~\ref{thm:main}. We do not treat $n\ge9$: there $4n+1$ is smaller than the bound $1+\lceil(n^2-1)/2\rceil$ of the remark after Theorem~\ref{thm:main}.
+
+We found no earlier statement of Theorem~\ref{thm:main} for $n=5,6,7$ (for $n=5$ in odd characteristic) or of the bounds of Corollary~\ref{cor:complex} for these $n$ and fields (arXiv, OpenAlex including works citing \cite{Hof}, \cite{CCL} and \cite{MR}, TheoremSearch, Zenodo, GitHub, and the web; searched 21 December 2026; zbMATH Open did not respond). This is not a claim of priority.
+
+\textbf{Method.} We follow Hofmann \cite{Hof}, whose framework (Section~\ref{sec:frame}) we restate with proofs so that the paper is self-contained. A small regular representation forces a large subspace $K\subseteq V$ on which the permanent and its gradient vanish; a torus action degenerates $K$ to the span $V_S$ of a set $S$ of cells, keeping two kinds of information: a lower bound on $h=m-1$ from any nonzero Hessian minor of $\perm_n$ at a point of $V_S$ (Lemma~\ref{lem:rank}), and, for each $z_0\in V_S$, a subspace of codimension at most $c=h-(n^2-\dim K)$ on which the Hessian at $z_0$ and the cubic term of $\perm_n(z_0+\lambda y)$ vanish (Lemma~\ref{lem:torus}). The proof is then a case analysis on $s=|S|$ (Figure~\ref{fig:cases}): for large $s$ a Hessian minor whose determinant is $\pm2^a$ gives $h\ge4n$; for small $s$ the cubic term on a block of ones (Lemma~\ref{lem:Tm}) or on a matrix over $\mathbb{F}_3$ or $\mathbb{F}_5$ (Lemmas~\ref{lem:crit} and~\ref{lem:char3}) cannot vanish on a subspace of codimension at most $c$. What is new relative to \cite{Hof}: Lemmas~\ref{lem:Tm}--\ref{lem:hesskernel} and~\ref{lem:Z34}--\ref{lem:Z56} (Lemma~\ref{lem:PZ} is Hofmann's), the Hessian witnesses of Table~\ref{tab:wit} other than those taken from \cite{Hof}, and the case analysis. The rank inequality of Lemma~\ref{lem:rank} for every $n\ge5$ is not in \cite{Hof} (whose inequalities have coefficient at most $2k$ for $n\ge8$), but an abstract form of it (\texttt{chain\_bound}) is in Hofmann's Lean repository \cite{HofChain}, committed on 20 December 2026; we prove it here directly.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[font=\scriptsize]
+\input{figures/fig1.tex}
+\end{tikzpicture}
+\caption{The cases of the proof of Theorem~\ref{thm:main}. Assume a regular representation of $\perm_n$ of size $4n$, so $h=4n-1$. Each box is a possible size $s=|S|$ of the set of leading cells (Section~\ref{sec:frame}); no other size is possible. Dark boxes: a Hessian minor gives $h\ge4n$ (Lemma~\ref{lem:rank}). Light boxes: a lemma on the cubic term or on the Hessian kernel gives $c>s-(n^2-h)$, contradicting Lemma~\ref{lem:torus}(1). Hatched boxes: both kinds of argument are used, for different arrangements of the cells. Exact: the case table is asserted by \texttt{verify/check.py}, which prints the data drawn here.}
+\label{fig:cases}
+\end{figure}
+
+\section{The framework of Hofmann}\label{sec:frame}
+
+This section restates, with proofs, lemmas of \cite[Sections~3--6]{Hof}, except that Lemma~\ref{lem:rank} is proved for every $n$. Throughout, $n\ge5$, $\F$ is infinite with $2\ne0$, $V=\F^{n\times n}$, $(A_0,A_1)$ is a regular representation of $\perm_n$ of size $m$, and $h=m-1$.
+
+\begin{lemma}[{\cite{Hof}, Lemma~2}]\label{lem:normal}
+There are linear maps $b\colon V\to\F^{1\times h}$, $c\colon V\to\F^{h\times1}$, $D\colon V\to\F^{h\times h}$ with $b(X)D(X)^kc(X)=0$ for $0\le k\le n-3$ and $b(X)D(X)^{n-2}c(X)=\perm_n(X)$ for all $X$.
+\end{lemma}
+\begin{proof}
+Choose invertible $P,Q$ with $PA_0Q=\mathrm{diag}(0,1,\dots,1)$ and put $\kappa=\det P\det Q$. For a scalar $t$ write $P(A_0+tA_1(X))Q=\bigl(\begin{smallmatrix}ta&-tb'\\tc&I_h-tD\end{smallmatrix}\bigr)$ with $a,b',c,D$ linear in $X$. The Schur complement gives $\kappa t^n\perm_n(X)=\det(I_h-tD)\bigl(ta+\sum_{k\ge0}t^{k+2}b'D^kc\bigr)$ as formal power series in $t$. The constant term of $\det(I_h-tD)$ is $1$; comparing the coefficients of $t,\dots,t^n$ gives $a=0$, $b'D^kc=0$ for $k\le n-3$ and $b'D^{n-2}c=\kappa\perm_n$. Put $b=\kappa^{-1}b'$.
+\end{proof}
+
+Let $K=\ker b\cap\ker c$, $d=\dim K$, $W=\F^{1\times h}\times\F^{h\times1}$ with the nondegenerate symmetric form $\langle(\beta,\gamma),(\beta',\gamma')\rangle=\beta\gamma'+\beta'\gamma$ ($\dim W=2h$, so $\dim T+\dim T^\perp=2h$ for every subspace $T$), $\Phi(y)=(b(y),c(y))$, $U=\Phi(V)$ (so $\dim U=n^2-d$), and $\cD_z(\beta,\gamma)=(\beta D(z),D(z)\gamma)$. The map $\cD_z$ is self-adjoint, so
+\begin{equation}\label{eq:pair}
+\langle\cD_z^i\Phi(y),\cD_z^j\Phi(y')\rangle=b(y)D(z)^{i+j}c(y')+b(y')D(z)^{i+j}c(y).
+\end{equation}
+For $z\in K$ let $H_z(y,y')$ be the right side of \eqref{eq:pair} with $i+j=n-2$. Let $c_3(z,y)$ be the coefficient of $\lambda^3$ in $\perm_n(z+\lambda y)$, and $S_k(A,B)=\sum_{i+j=k-1}A^iBA^j$, so that $(A+\lambda B)^k=A^k+\lambda S_k(A,B)+O(\lambda^2)$ and
+\begin{equation}\label{eq:S}
+S_{k+1}(A,B)A+AS_{k+1}(A,B)=S_{k+2}(A,B)+AS_k(A,B)A.
+\end{equation}
+
+\begin{lemma}[{\cite{Hof}, Lemma~3}]\label{lem:line}
+Let $z\in K$, $y,y'\in V$, $Z=D(z)$. (1) The right side of \eqref{eq:pair} is $0$ if $i+j\le n-3$. (2) $b(y)S_k(Z,D(y))c(y)=0$ for $k\le n-3$. (3) $\perm_n$ and its first partial derivatives vanish at $z$, and $H_z$ is the Hessian form of $\perm_n$ at $z$. (4) $c_3(z,y)=b(y)S_{n-2}(Z,D(y))c(y)$.
+\end{lemma}
+\begin{proof}
+Since $b(z)=0$ and $c(z)=0$, Lemma~\ref{lem:normal} at $z+\lambda y$ reads $\lambda^2b(y)(Z+\lambda D(y))^kc(y)=0$ for $k\le n-3$ and $=\perm_n(z+\lambda y)$ for $k=n-2$. As $\F$ is infinite, $b(y)(Z+\lambda D(y))^kc(y)$ is the zero polynomial for $k\le n-3$; its constant and linear coefficients give $b(y)Z^kc(y)=0$ and (2). The right side of \eqref{eq:pair} is the polarisation of $y\mapsto b(y)Z^{i+j}c(y)$, which gives (1). For $k=n-2$, $\perm_n(z+\lambda y)$ has no terms of degree $0$ and $1$ in $\lambda$, its degree-$2$ term is $\lambda^2b(y)Z^{n-2}c(y)$ (whose polarisation is $H_z$), and its degree-$3$ term is (4).
+\end{proof}
+
+\begin{lemma}[{\cite{Hof}, Lemma~5}]\label{lem:cubic}
+If $z\in K$, $y\in V$ and $\cD_z\Phi(y)\in U$, then $c_3(z,y)=0$.
+\end{lemma}
+\begin{proof}
+Write $B=b(y)$, $C=c(y)$, $Z=D(z)$, $Y=D(y)$, and pick $w\in V$ with $b(w)=BZ$, $c(w)=ZC$; let $W'=D(w)$ and $S_k(M)=S_k(Z,M)$. For $u=sy+\varepsilon w$, Lemma~\ref{lem:line}(2) says that $b(u)S_k(D(u))c(u)$ vanishes identically in $s,\varepsilon$ for $k\le n-3$. Its coefficients of $s^2\varepsilon$ ($k=n-3$), $s\varepsilon^2$ ($k=n-4$) and $\varepsilon^3$ ($k=n-5\ge0$) give
+$BS_{n-3}(W')C+B(S_{n-3}(Y)Z+ZS_{n-3}(Y))C=0$, $B(S_{n-4}(W')Z+ZS_{n-4}(W'))C+BZS_{n-4}(Y)ZC=0$ and $BZS_{n-5}(W')ZC=0$. By \eqref{eq:S} the first is $BS_{n-3}(W')C+BS_{n-2}(Y)C+BZS_{n-4}(Y)ZC=0$ and the second is $BS_{n-3}(W')C+BZS_{n-5}(W')ZC+BZS_{n-4}(Y)ZC=0$. Their difference and the third equation give $BS_{n-2}(Y)C=0$, which is $c_3(z,y)=0$ by Lemma~\ref{lem:line}(4).
+\end{proof}
+
+Put $c=h-(n^2-d)$. Since $U$ is totally isotropic by \eqref{eq:pair} and Lemma~\ref{lem:line}(1), $\dim U\le h$, so $c\ge0$.
+
+\begin{lemma}[{\cite{Hof}, Lemma~6}]\label{lem:Yz}
+For $z\in K$, $Y_z=\{y\in V:\cD_z\Phi(y)\in U\}$ has codimension at most $c$ in $V$, and $c_3(z,y)=0$, $H_z(y,y')=0$ for $y\in Y_z$, $y'\in V$.
+\end{lemma}
+\begin{proof}
+$U+\cD_zU$ is totally isotropic by \eqref{eq:pair} and Lemma~\ref{lem:line}(1) (exponents $\le2\le n-3$), so $\dim(U+\cD_zU)/U\le h-\dim U=c$, and $Y_z$ is the kernel of $y\mapsto\cD_z\Phi(y)+U$. For $y\in Y_z$, Lemma~\ref{lem:cubic} gives $c_3(z,y)=0$, and $H_z(y,y')=\langle\cD_z\Phi(y),\cD_z^{n-3}\Phi(y')\rangle=0$ by Lemma~\ref{lem:line}(1) since $\cD_z\Phi(y)\in U$.
+\end{proof}
+
+\begin{lemma}[{\cite{Hof}, Lemma~7}]\label{lem:limit}
+Let $A(t)$ be a matrix with $N$ columns and polynomial entries in $t$, with $\rank A(t)\le c$ for all $t\ne0$ in $\F$. The set $Y_0$ of values $Y(0)$ of polynomial vectors $Y$ with $AY=0$ is a subspace with $\dim Y_0\ge N-c$.
+\end{lemma}
+\begin{proof}
+Let $e$ be the largest degree of an entry of $A$, and $K_\mu$ the space of polynomial solutions of degree $<\mu$. The map $K_{\mu+1}\to Y_0$, $Y\mapsto Y(0)$, has kernel $tK_\mu$, so $\dim K_\mu\le\mu\dim Y_0$. A vector $Y$ of degree $<\mu$ satisfies $AY=0$ iff $A(t_i)Y(t_i)=0$ at $\mu+e+1$ distinct nonzero $t_i$, each at most $c$ independent conditions on the $\mu N$ coefficients; so $\mu N\le\dim K_\mu+c(\mu+e+1)$. With $\mu=c(e+1)+1$ this gives $\mu(N-c-\dim Y_0)\le c(e+1)<\mu$, so $N-c-\dim Y_0\le0$.
+\end{proof}
+
+Give the cell $(i,j)$ the weight $w(i,j)=(i-1)+n(j-1)$ (all distinct), let $\tau_t$ multiply the entry in cell $q$ by $t^{w(q)}$, call the nonzero cell of smallest weight of a nonzero matrix its \emph{leading cell}, let $S$ be the set of leading cells of nonzero elements of $K$, $s=|S|$, $V_S=\Span\{E_q:q\in S\}$, and $\eta_q(z,y)=\sum_{q'}\frac{\partial^2\perm_n}{\partial x_q\partial x_{q'}}(z)y_{q'}$.
+
+\begin{lemma}[{\cite{Hof}, Lemma~8; the bound $d\ge n^2-h$ is \cite{Hof}, Lemma~4(1) with $k=0$}]\label{lem:torus}
+(1) $s\ge d\ge n^2-h$, hence $c\le s-(n^2-h)$. (2) If a polynomial $f$ on $V$ satisfies $f(\tau_tX)=t^rf(X)$ for some integer $r$ and vanishes on $K$, it vanishes on $V_S$. (3) For every $z_0\in V_S$ there is a subspace $Y_0\subseteq V$ of codimension at most $c$ with $c_3(z_0,y)=0$ and $\eta_q(z_0,y)=0$ for all $y\in Y_0$ and all cells $q$.
+\end{lemma}
+\begin{proof}
+(1) Keeping the entries in the cells of $S$ is injective on $K$; and $d\ge n^2-h$ is $c\ge0$. Then $c=h-n^2+d\le h-n^2+s$. (2) For $q\in S$ pick $v_q\in K$ with leading cell $q$ and entry $1$ there. For scalars $u_q$ put $Z(t)=\sum_qu_qt^{-w(q)}\tau_t(v_q)$; its entries are polynomials in $t$, $Z(0)=\sum_qu_qE_q$, and $Z(t)=\tau_t(k_t)$ with $k_t\in K$ for $t\ne0$, so $f(Z(t))=t^rf(k_t)=0$ for $t\ne0$, hence at $t=0$. (3) Take $Z(t)$, $k_t$ as in (2) with $Z(0)=z_0$. Every monomial of $\perm_n$ has the same weight $\omega$, so $c_3(\tau_tz,\tau_ty)=t^\omega c_3(z,y)$ and $t^{w(q)}\eta_q(\tau_tz,\tau_ty)=t^\omega\eta_q(z,y)$. Fix a linear map $\pi$ on $W$ with kernel $U$; then $Y_z=\ker(y\mapsto\pi\cD_z\Phi(y))$ for $z\in K$, and this map is linear in $z$ of rank $\le c$. For a suitable integer $M$ the matrix $A(t)$ of $Y\mapsto t^M\pi\cD_{k_t}\Phi(\tau_t^{-1}Y)$ has polynomial entries, rank $\le c$ for $t\ne0$, and kernel $\tau_t(Y_{k_t})$. If $AY=0$, then for $t\ne0$, $\tau_t^{-1}Y(t)\in Y_{k_t}$, so by Lemmas~\ref{lem:Yz} and~\ref{lem:line}(3) $c_3(Z(t),Y(t))=0$ and $\eta_q(Z(t),Y(t))=0$; these polynomials vanish at $t=0$. Apply Lemma~\ref{lem:limit}.
+\end{proof}
+
+\begin{lemma}\label{lem:rank}
+Let $P\in\{0,1\}^{n\times n}$ and cells $p_1,\dots,p_k,q_1,\dots,q_k$ be such that $\det\bigl(\frac{\partial^2\perm_n}{\partial x_{p_i}\partial x_{q_j}}(P)\bigr)_{i,j}\ne0$ in $\F$ ($k\ge0$). If the support of $P$ or of $P^{\mathsf T}$ lies in a copy of $S$ under row and column permutations, then
+\[2(n^2-s)+(n-3)k\le2(n^2-d)+(n-3)k\le2h.\]
+\end{lemma}
+\begin{proof}
+Permuting rows and columns and transposing do not change $\perm_n$, so we may assume the support of $P$ is in $S$, i.e.\ $P\in V_S$ (for $P^{\mathsf T}$ use the transposed cells). Let $f$ be the determinant of the $k\times k$ Hessian submatrix with rows $p_i$, columns $q_j$; it satisfies $f(\tau_tX)=t^rf(X)$ for an integer $r$ and $f(P)\ne0$, so by Lemma~\ref{lem:torus}(2) there is $z\in K$ with $f(z)\ne0$; by Lemma~\ref{lem:line}(3) the matrix $(H_z(E_{p_i},E_{q_j}))$ is invertible. For $0\le r\le n-2$ let $T_r=U+\Span\{\cD_z^t\Phi(E_{p_i}):1\le t\le r,\ 1\le i\le k\}$. Suppose $u+\sum_{t\le r,i}a_{t,i}\cD_z^t\Phi(E_{p_i})=0$ with $u\in U$, and let $t^*\ge1$ be the largest $t$ with some $a_{t,i}\ne0$. Pairing with $\cD_z^{n-2-t^*}\Phi(E_{q_j})$ kills $u$ and the terms with $t<t^*$ (exponent $\le n-3$, Lemma~\ref{lem:line}(1)) and leaves $\sum_ia_{t^*,i}H_z(E_{p_i},E_{q_j})=0$ for all $j$, so $a_{t^*,i}=0$, a contradiction; hence $\dim T_r=(n^2-d)+rk$. Let $r_1=\lfloor(n-3)/2\rfloor$ and $r_2=\lceil(n-3)/2\rceil$, so $1\le r_1\le r_2\le n-2$ and $r_1+r_2=n-3$. Every pairing between $T_{r_1}$ and $T_{r_2}$ has exponent $\le n-3$, so $T_{r_1}\subseteq T_{r_2}^\perp$ and $\dim T_{r_1}+\dim T_{r_2}\le2h$, i.e.\ $2(n^2-d)+(n-3)k\le2h$. Finally $s\ge d$.
+\end{proof}
+
+\cite[Lemmas~4 and~10]{Hof} prove $n^2-d+k\le h$ for all $n\ge5$, $2(n^2-d)+3k\le2h$ for $n\ge6$ and $n^2-d+2k\le h$ for $n\ge7$; Lemma~\ref{lem:rank} coincides with these for $n=5,6,7$ and has coefficient $\frac{n-3}2$ at $k$ for $n\ge8$, which we use at $n=8$. An abstract Krylov-chain inequality with the same conclusion, \texttt{chain\_bound}, is in \cite{HofChain} (20 December 2026). We use it in the form $h\ge n^2-s+\tfrac{n-3}2k$. We say that $S$ \emph{contains a copy of} a $0/1$ matrix $P$ if, after permuting rows and columns and possibly transposing $P$, every cell where $P$ has entry $1$ lies in $S$; then Lemma~\ref{lem:rank} applies to $P$.
+
+\begin{remark}
+Every later lemma uses only Lemma~\ref{lem:rank}, Lemma~\ref{lem:torus}(3) at points $z_0\in V_S$, and the invariance of $\perm_n$ under row and column permutations and transposition. A lemma proved for a configuration therefore holds for every copy of it, including transposed copies; we state each for one position.
+\end{remark}
+
+\section{Local lemmas}\label{sec:local}
+
+\subsection{Hessian witnesses}
+The second derivative of $\perm_n$ in two cells in distinct rows and columns is the permanent of the matrix without those rows and columns, and it is $0$ for two cells in one row or one column. For a matrix $P$, distinct rows $i,i'$ and a list $J$ of columns, let $G=G(P;i,i';J)$ be the $|J|\times|J|$ matrix with zero diagonal and $(j,j')$ entry the permanent of $P$ without rows $i,i'$ and columns $j,j'$.
+
+\begin{lemma}\label{lem:wit}
+The Hessian submatrix of $\perm_n$ at $P$ with rows $(i,j)_{j\in J}$ followed by $(i',j)_{j\in J}$ and columns $(i',j)_{j\in J}$ followed by $(i,j)_{j\in J}$ is $\mathrm{diag}(G,G)$. If $P$ is a $0/1$ matrix, $\det G\ne0$ in $\F$ and $S$ contains a copy of $P$, then Lemma~\ref{lem:rank} applies with $k=2|J|$. For each entry of Table~\ref{tab:wit}, $\det G$ (or the stated minor) is $\pm2^a$; so these witnesses apply over every field with $2\ne0$.
+\end{lemma}
+\begin{proof}
+Entries between two cells of row $i$, or of row $i'$, vanish; an entry between $(i,j)$ and $(i',j')$ is $G_{jj'}$ (zero when $j=j'$). The determinants are computed exactly over $\mathbb{Z}$ by \texttt{verify/check.py}.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\caption{Hessian witnesses. Rows and columns are numbered from $1$; $P$ is given by its ones, row by row, as bit strings; $(i,i')$ and $J$ are as in Lemma~\ref{lem:wit}. $P_n$ (from \cite{Hof} for $n\in\{5,6,7\}$) has ones at $(j,j)$, $j\le n-2$, and at $(1,n-1)$, $(1,n)$. $Q_1,Q_2,Q_3,Q_5$, $P_n$ and the minor for $Q_4$ are from \cite[Table~2, Lemma~12]{Hof}. All determinants were computed exactly by the programs in \texttt{verify/} (Section~\ref{sec:verify}), once through $G$ and once from the Hessian entries of the minor computed directly; for $Q_4$ and $X_e$ the penultimate column gives the determinant of the minor of Lemma~\ref{lem:wit2}, computed directly and not through $G$.}
+\label{tab:wit}
+\scriptsize
+\begin{tabular}{@{}llllrr@{}}
+\toprule
+name & $n$ & ones of $P$ (rows $1,2,\dots$) & $(i,i')$, $J$ & $\det G$ & $k$\\
+\midrule
+$Q_1$ & 5 & 10110, 01110, 00111 & $(4,5)$, $1,2,3,4,5$ & $8$ & 10\\
+$Q_2$ & 5 & 10000, 01110, 00111 & $(4,5)$, $2,3,4,5$ & $-4$ & 8\\
+$Q_3$ & 5 & 01011, 00111, 10000 & $(4,5)$, $2,3,4,5$ & $-4$ & 8\\
+$Q_5$ & 6 & 100000, 010000, 001110, 000111 & $(5,6)$, $3,6,4,5$ & $-4$ & 8\\
+$P_n$ & 5--8 & see caption & $(n-1,n)$, $1,n-1,n$ & $2$ & 6\\
+$R_5$ & 5 & 10111, 11011, 11000 & $(4,5)$, $1,3,4,5$ & $-32$ & 8\\
+$R_5\oplus I_1$ & 6 & $R_5$ in rows 1--3, one at $(4,6)$ & $(5,6)$, $1,3,4,5$ & $-32$ & 8\\
+$W_{6}^{a}$ & 6 & 101100, 110011, 001010, 000001 & $(5,6)$, $1,2,3,4$ & $-4$ & 8\\
+$W_{6}^{b}$ & 6 & 011010, 011110, 100011, 100110 & $(5,6)$, $1,2,4,5$ & $-32$ & 8\\
+$W_{6}^{c}$ & 6 & 111001, 110010, 001101, 000001 & $(5,6)$, $1,2,3,5$ & $-4$ & 8\\
+$R_7$ & 7 & 1011011, 1101011, 1110011, 0000111, 1110011 & $(6,7)$, $1,5,6,7$ & $-16384$ & 8\\
+$W_7$ & 7 & 0100100, 1100101, 1001100, 0011010, 1011011 & $(6,7)$, $1,2,4,7$ & $-128$ & 8\\
+$R_7\oplus I_1$ & 8 & $R_7$ in rows 1--5, cols 1--7; one at $(6,8)$ & $(7,8)$, $1,5,6,7$ & $-16384$ & 8\\
+$X_a$ & 5 & 11101, 11110, 10000, 10000 & $(3,5)$, $2,3,4$ & $2$ & 6\\
+$X_b$ & 5 & 01111, 11110, 10000, 10000 & $(3,5)$, $2,3,4$ & $2$ & 6\\
+$X_c$ & 5 & 01111, 01111, 10000, 10000 & $(3,5)$, $2,3,4$ & $16$ & 6\\
+$X_d$ & 5 & 01111, 11100, 10000, 10000, 10000 & $(3,4)$, $2,4,5$ & $4$ & 6\\
+$X_f$ & 5 & 01111, 01110, 10000, 10000, 10000 & $(3,4)$, $2,3,4$ & $2$ & 6\\
+$X_g$ & 5 & 01011, 10111, 10000, 10000, 10000 & $(3,4)$, $2,3,4$ & $4$ & 6\\
+$X_h$ & 5 & 11110, 11101, 00011 & $(4,5)$, $1,2,3$ & $16$ & 6\\
+$X_i$ & 5 & 11110, 11001, 00111 & $(4,5)$, $1,2,3$ & $16$ & 6\\
+\midrule
+$Q_4$ & 5 & 11110, 11110, 10000, 10000, 10000 & see Lemma~\ref{lem:wit2} & $256$ & 6\\
+$X_e$ & 5 & 11110, 01110, 10000, 10000, 10000 & see Lemma~\ref{lem:wit2} & $-256$ & 6\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{lemma}\label{lem:wit2}
+At $Q_4$ the Hessian submatrix of $\perm_5$ with rows $(3,5),(4,5),(5,5),(3,2),(4,2),(5,2)$ and columns $(3,2),(4,2),(5,2),(3,5),(4,5),(5,5)$ has determinant $256$ \cite[Lemma~12]{Hof}; at $X_e$ the principal Hessian submatrix on the cells $(3,2),(3,5),(4,2),(4,5),(5,2),(5,5)$ has determinant $-256$. So Lemma~\ref{lem:rank} applies with $k=6$ whenever $S$ contains a copy of $Q_4$, resp.\ $X_e$.
+\end{lemma}
+\begin{proof}
+Exact computation (\texttt{verify/check.py}).
+\end{proof}
+
+\subsection{Matchings and small forms}
+A \emph{matching} is a set of cells in distinct rows and columns; a \emph{line} is a row or a column. By the theorem of K\H{o}nig and Egerv\'ary, which follows from Hall's theorem \cite{Hall}, a set of cells with no matching of size $r+1$ is covered by $r$ lines.
+
+\begin{lemma}[{\cite{Hof}, Lemma~9(1),(3)}]\label{lem:forms}
+(1) $\perm_3$ vanishes on no subspace of $\F^{3\times3}$ of codimension at most $2$. (2) $D_3(x)=x_1x_2x_3+x_4x_5x_6+x_7x_8x_9$ vanishes on no subspace of $\F^9$ of codimension at most $1$.
+\end{lemma}
+\begin{proof}
+(1) The leading cells (for any order of the nine cells) of such a subspace $Y$ form a set of at least $7$ cells, which two lines cannot cover, so it contains a matching of size $3$. The argument of Lemma~\ref{lem:torus}(2), applied to $Y$, shows $\perm_3$ vanishes at the matrix with ones on that matching, where it is $1$. (2) If $Y\ni e_1,\dots,e_9$ then $D_3(e_1+e_2+e_3)=1$. If $e_i\notin Y$, let $a$ be the sum of the three unit vectors of a block among $\{1,2,3\},\{4,5,6\},\{7,8,9\}$ not containing $i$; since $Y$ is a hyperplane, $a-\sigma e_i\in Y$ for some $\sigma$, and $D_3(a-\sigma e_i)=1$.
+\end{proof}
+
+\begin{lemma}[{\cite{Hof}, Lemma~11(1)--(3)}]\label{lem:match}
+(1) $S$ contains no matching of size $n-1$. (2) If $S$ contains a matching of size $n-2$, Lemma~\ref{lem:rank} applies with $k=4$. (3) If $S$ contains a matching of size $n-3$, then $c\ge3$.
+\end{lemma}
+\begin{proof}
+Let the matching be on the diagonal and $z_0$ its $0/1$ matrix. (1) $\partial\perm_n/\partial x_{(n,n)}(z_0)=1$, contradicting Lemma~\ref{lem:line}(3) through Lemma~\ref{lem:torus}(2). (2) With $i=n-1$, $i'=n$, the Hessian submatrix at $z_0$ with rows $(i,i),(i',i'),(i,i'),(i',i)$ and columns $(i',i'),(i,i),(i',i),(i,i')$ is the identity. (3) For $y$ supported on the last three rows and columns with block $y'$, $\perm_n(z_0+\lambda y)=\lambda^3\perm_3(y')$; by Lemma~\ref{lem:torus}(3) $\perm_3$ vanishes on a subspace of $\F^{3\times3}$ of codimension $\le c$, so $c\ge3$ by Lemma~\ref{lem:forms}(1).
+\end{proof}
+
+\begin{lemma}\label{lem:proj}
+Let $F$ be a trilinear form on $\F^{a_0}\times\F^{a_1}\times\F^{a_2}$ vanishing on a subspace $Y$. There are subspaces $U_t\subseteq\F^{a_t}$ with $\dim U_0+\dim U_1+\dim U_2=\dim Y$ and $F\equiv0$ on $U_0\times U_1\times U_2$.
+\end{lemma}
+\begin{proof}
+(As in \cite[proof of Lemma~9]{Hof}.) Let $U_0=\{u:(u,0,0)\in Y\}$, $Y'$ the projection of $Y$ to the last two factors, $U_1=\{v:(v,0)\in Y'\}$, $U_2$ the projection of $Y'$ to the last factor; the dimensions add up. For $u\in U_0$, $v\in U_1$, $w\in U_2$ choose $(u',v,0),(u'',v'',w)\in Y$; then $F(u,v,w)=F(u''+u'+u,v''+v,w)-F(u''+u',v''+v,w)-F(u''+u,v'',w)+F(u'',v'',w)$, a combination of values on $Y$.
+\end{proof}
+
+For $Z\in\F^{(m-3)\times m}$ and a $3$-subset $I\subseteq[m]$ let $b_I=\perm_{m-3}(Z\setminus I)$ ($Z$ without the columns $I$), and let $M(w)$ be the symmetric $m\times m$ matrix with zero diagonal and entries $m_{ij}(w)=\sum_{\ell\ne i,j}b_{\{i,j,\ell\}}w_\ell$.
+
+\begin{lemma}\label{lem:blockid}
+Let $m\le n$ and $z_0=Z\oplus I_{n-m}$ (with $Z$ in rows $1,\dots,m-3$, columns $1,\dots,m$, and the identity block in the last $n-m$ rows and columns), and let $y$ be supported on rows $m-2,m-1,m$ and columns $1,\dots,m$, with rows $u,v,w$. Then $\perm_n(z_0+\lambda y)=\perm_m\bigl(\begin{smallmatrix}Z\\\lambda y'\end{smallmatrix}\bigr)$ and $c_3(z_0,y)=u^{\mathsf T}M(w)v=\sum_{i,j,\ell\text{ distinct}}b_{\{i,j,\ell\}}u_iv_jw_\ell$, a symmetric trilinear form. If $S$ contains a copy of $\one_{(m-3)\times m}\oplus I_{n-m}$ and $c\le m-1$, there are subspaces $U_0,U_1,U_2\subseteq\F^m$ with $\sum\dim U_t\ge2m+1$ on which this form vanishes, and for each $t$ and $w\in U_t$, $\rank M(w)\le\dim U_t-1$.
+\end{lemma}
+\begin{proof}
+The matrix $z_0+\lambda y$ is block diagonal, which gives the first two identities. By Lemma~\ref{lem:torus}(3) the form vanishes on a subspace of $(\F^m)^3$ of codimension $\le c\le m-1$; apply Lemma~\ref{lem:proj}. For $w\in U_0$ (say), $M(w)U_2\subseteq U_1^\perp$, so $\dim\ker M(w)\ge\dim U_1+\dim U_2-m$ and $\rank M(w)\le2m-\dim U_1-\dim U_2\le\dim U_0-1$; by symmetry the same holds for each $t$.
+\end{proof}
+
+\subsection{Blocks of ones}
+\begin{lemma}\label{lem:Tm}
+Let $4\le m\le n$ and $\charr\F\nmid2(m-2)(m-3)!$. If $S$ contains a copy of $\one_{(m-3)\times m}\oplus I_{n-m}$, then $c\ge m$.
+\end{lemma}
+\begin{proof}
+Take $Z=\one$; then $b_I=(m-3)!\ne0$ and $M(w)=(m-3)!\,M_w$ where $M_w$ has zero diagonal and entries $\Sigma-w_i-w_j$, $\Sigma=\sum_\ell w_\ell$. Suppose $c\le m-1$ and take $U_0,U_1,U_2$ from Lemma~\ref{lem:blockid}, sorted so that $k=\dim U_2$ is largest; then $\rank M_w\le k-1$ for $w\in U_2$. Put $v_j=2w_j-\Sigma$ (so $\sum_jv_j=(2-m)\Sigma$). Since $2\ne0$, $x\in\ker M_w$ iff $v_ix_i-\alpha v_i-\beta=0$ for all $i$, where $\alpha=\frac12\sum_jx_j$, $\beta=\frac12\sum_jv_jx_j$. Let $I=\{i:v_i|_{U_2}\equiv0\}$, $t=|I|$, $J=[m]\setminus I$; since $\F$ is infinite we may pick $w\in U_2$ with $v_j(w)\ne0$ for $j\in J$, and $\Sigma(w)\ne0$ unless $\Sigma|_{U_2}\equiv0$.
+
+\emph{Case $t\ge1$.} Then $\beta=0$ and $x_j=\alpha$ for $j\in J$, and $0=2\beta=\alpha(2-m)\Sigma$. If $\Sigma(w)\ne0$: $\alpha=0$ (as $m-2\ne0$), so $\ker M_w=\{x:x_J=0,\sum_Ix_i=0\}$ has dimension $t-1$ and $\rank M_w=m-t+1$; and $U_2$ satisfies the $t$ independent equations $2w_i=\Sigma$, $i\in I$ ($t=m$ would force $(m-2)\Sigma=0$), so $k\le m-t$, contradicting $\rank M_w\le k-1$. If $\Sigma|_{U_2}\equiv0$: $U_2$ satisfies $w_i=0$ ($i\in I$) and $\sum_Jw_j=0$, independent when $t\le m-2$ (and $t\ge m-1$ forces $w=0$), so $k\le m-t-1$; while $\ker M_w$ has dimension $t$ ($\alpha$ free, $\sum_Ix_i=(2-m+t)\alpha$), so $\rank M_w=m-t>k-1$.
+
+\emph{Case $t=0$.} Then $x_j=\alpha+\beta/v_j$, and summing against $1$ and against $v_j$ gives $(m-2)\alpha+(\sum_jv_j^{-1})\beta=0$ and $(2-m)\Sigma\alpha+(m-2)\beta=0$. If $\Sigma|_{U_2}\equiv0$, this forces $\alpha=\beta=0$, so $\rank M_w=m>k-1$. Otherwise the second equation has the nonzero coefficient $m-2$ at $\beta$, so $\dim\ker M_w\le1$ and $\rank M_w\ge m-1$; this contradicts $\rank M_w\le k-1$ when $k\le m-1$, except when $k=m-1$. If $k=m$, then $U_2=\F^m$ contains $w$ with $\Sigma(w)=0$ and all $w_j\ne0$ (for example $(1^{m/2},(-1)^{m/2})$ for $m$ even and $(1^{(m+1)/2},(-1)^{(m-3)/2},-2)$ for $m$ odd), for which the previous sentence gives $\rank M_w=m$. If $k=m-1$, let $H=U_2\cap\{\Sigma=0\}$, of dimension at least $m-2\ge2$. If $H$ lies in no hyperplane $\{w_i=0\}$, some $w\in H$ has all $w_i\ne0$ and $\rank M_w=m$. Otherwise $H\subseteq\{w_i=0\}$ for some $i$ and $U_2=\{aw_i+b\Sigma=0\}$. If $b=0$, then $e_j\in U_2$ for $j\ne i$, and $M_{e_j}$ contains the principal submatrix $J_{m-1}-I_{m-1}$ (all ones minus the identity), of determinant $(-1)^{m-2}(m-2)\ne0$, so $\rank M_{e_j}\ge m-1$. If $b\ne0$, then $H=\{w_i=0,\ \sum_{\ell\ne i}w_\ell=0\}$ contains $w$ with $w_\ell\ne0$ for all $\ell\ne i$ (as $m-1\ge3$); there $t=1$ and $\Sigma=0$ at this point, and the computation of the first case gives $\rank M_w=m-1$. In every case $\rank M_w>k-1$ for some $w\in U_2$, a contradiction.
+\end{proof}
+
+For $m=4$ the condition is $\charr\F\ne2$; this case is proved in the proof of \cite[Lemma~11(4)]{Hof} by another argument. The hypothesis of Lemma~\ref{lem:Tm} fails for $\charr\F=3$ when $m\ge5$, and for $\charr\F=5$ when $m\ge7$; the next three lemmas cover $m\le8$ there.
+
+\begin{lemma}\label{lem:eval}
+Let $M(w)$ be an $m\times m$ matrix of linear forms in $w\in\F^m$, $1\le k\le m$, and $T(m,k)=\binom{m+k-1}k-\binom{2k-1}k+1$. If some $k\times k$ minors $\mu_a$ of $M$ and points $p^{(b)}\in\F^m$ give an evaluation matrix $(\mu_a(p^{(b)}))$ of rank at least $T(m,k)$, then no $k$-dimensional subspace $U\subseteq\F^m$ has $\rank M(w)\le k-1$ for all $w\in U$.
+\end{lemma}
+\begin{proof}
+Such a $U$ makes every $\mu_a$ vanish on $U$, so (as $\F$ is infinite) every $\mu_a$ lies in the kernel of the surjective restriction map from forms of degree $k$ on $\F^m$ to forms of degree $k$ on $U$, which has dimension $\binom{m+k-1}k-\binom{2k-1}k=T(m,k)-1$. The evaluation matrix factors through that kernel, so its rank is at most $T(m,k)-1$.
+\end{proof}
+
+\begin{lemma}\label{lem:crit}
+Let $p$ be an odd prime, $\charr\F=p$, $4\le m\le n$, $Z\in\F_p^{(m-3)\times m}$, and $M(w)$ as above. Assume: (i) the $\binom m2\times m$ coefficient matrix of the forms $m_{ij}$ has rank $m$; (ii) for each $k$ with $3\le k\le\min(4,m-2)$ some evaluation matrix of $k\times k$ minors at points of $\F_p^m$ has rank $\ge T(m,k)$; (iii) for each $k$ with $5\le k\le m-2$ there is $V_k\in\F_p^{m\times(m+1-k)}$ of full rank such that, writing $w=\sum_av_aV_{k,\cdot a}$, on each affine chart $v_0=\dots=v_{\ell-1}=0$, $v_\ell=1$ ($\ell\le m-1-k$) the $k\times k$ minors of $M$ generate the unit ideal over $\F_p$, and $\rank M(V_{k,\cdot,m-k})\ge k$; (iv) there are $u,v\in\F_p^m$ with $g(t)=\det M(u+tv)$ of degree $m$ and $\gcd(g,g')=1$ over $\F_p$. If $S$ contains a copy of $\one_{(m-3)\times m}\oplus I_{n-m}$, then $c\ge m$.
+\end{lemma}
+\begin{proof}
+Put $z_0=Z\oplus I_{n-m}\in V_S$. Suppose $c\le m-1$, take $U_t$ from Lemma~\ref{lem:blockid} sorted so that $k=\dim U_0$ is smallest; then $1\le k\le m$ and $\rank M(w)\le k-1$ on $U_0$. Ranks of matrices over $\F_p$ do not change in $\F$. $k=1$: $M\equiv0$ on a line, contradicting (i). $k=2$: a symmetric matrix with zero diagonal of rank $\le1$ is zero when $2\ne0$ (if $M=xy^{\mathsf T}\ne0$, then $x_iy_i=0$ for all $i$, and $M_{ij}\ne0$ forces $y_i=0=x_j$, so $M_{ji}=0\ne M_{ij}$), again contradicting (i). $k=3,4$ ($k\le m-2$): Lemma~\ref{lem:eval} and (ii). $5\le k\le m-2$: $\dim U_0+\dim(V_k\otimes\F)=m+1$, so some nonzero $w=\sum_ac_aV_{k,\cdot a}\in U_0$; scale so that the first nonzero $c_\ell$ is $1$. If $\ell=m-k$, then $\rank M(w)\ge k$ by (iii); otherwise all $k\times k$ minors vanish at $(c_{\ell+1},\dots)$, and evaluating an expression $1=\sum q_jf_j$ over $\F_p$ gives $1=0$. $k=m$: $\det M\equiv0$, contradicting $\deg g=m$. $k=m-1$: $U_0=\{L=0\}$ is a hyperplane on which all cofactors of $M$ vanish; by $\partial_r\det M=\sum_{i,j}C_{ij}\partial_rM_{ij}$, $L$ divides $\det M$ and all $\partial_r\det M$, so $L^2\mid\det M$ (write $\det M=LQ$ and use $\partial_rL\ne0$ for some $r$). As $\det M(v)\ne0$ (leading coefficient of $g$), $L(v)\ne0$, so $L(u+tv)$ has degree $1$ and its square divides $g$; then $\gcd(g,g')\ne1$ over $\F$, hence over $\F_p$, contradicting (iv).
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\caption{The matrices $Z$ over $\mathbb{F}_p$ used with Lemma~\ref{lem:crit}. The matrices $V_k$ and the lines $u,v$ are listed in \texttt{verify/certs\_char35.py}, which generates the evaluation points and minors of (ii) deterministically; ``eval.\ rank'' is the rank found against the threshold $T(m,k)$. The Gr\"obner bases in (iii) were computed in Singular and recomputed in Macaulay2.}
+\label{tab:crit}
+\scriptsize
+\begin{tabular}{@{}cccl@{}}
+\toprule
+$m$ & $p$ & rows of $Z$ & eval.\ rank $k=3$; $k=4$\\
+\midrule
+7 & 3 & 0001222, 0221221, 2011101, 1200102 & $83\ge75$; $181\ge176$\\
+7 & 5 & 3443033, 0020223, 2422301, 1441123 & $83\ge75$; $195\ge176$\\
+8 & 3 & 01102121, 12020021, 10220101, 00001121, 01121102 & $119\ge111$; $301\ge296$\\
+8 & 5 & 14021132, 41344144, 43430040, 33433111, 30210341 & $120\ge111$; $316\ge296$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{lemma}\label{lem:char3}
+Let $\charr\F=3$. (a) If $S$ contains a copy of $\one_{2\times5}\oplus I_{n-5}$, then $c\ge5$. (b) If $n\ge6$ and $S$ contains a copy of $\one_{3\times6}\oplus I_{n-6}$, then $c\ge6$.
+\end{lemma}
+\begin{proof}
+For a symmetric zero-diagonal matrix the principal $3\times3$ minor on $\{i,j,\ell\}$ is $2m_{ij}m_{i\ell}m_{j\ell}$. Hence if $\rank M(w)\le2$ on a subspace $U$, then, $\F$ being infinite, for every triple one of $m_{ij},m_{i\ell},m_{j\ell}$ vanishes identically on $U$; the graph $G$ of pairs $\{i,j\}$ with $m_{ij}|_U\equiv0$ meets every triple, i.e.\ its complement is triangle-free.
+
+Replacing the $U_t$ of Lemma~\ref{lem:blockid} by subspaces, we may assume that their sorted dimensions equal one of the triples listed below (each with sum exactly $2m+1$); the form still vanishes on their product.
+
+(a) Take $Z=Z_{2,5}=\bigl(\begin{smallmatrix}0&1&2&1&2\\1&1&2&1&0\end{smallmatrix}\bigr)$ over $\F_3$; all ten $b_I$ are $1$ or $2$. Suppose $c\le4$; Lemma~\ref{lem:blockid} gives dimensions $\dim U_0\le\dim U_1\le\dim U_2$ equal to $(1,5,5)$, $(2,4,5)$, $(3,3,5)$ or $(3,4,4)$. The coefficient matrix of the $m_{ij}$ has rank $5$, so $M(w)\ne0$ for $w\ne0$, which excludes $\rank M\le0$ on $U_0$ (case $(1,5,5)$) and $\rank M\le1$ on $U_0$ (case $(2,4,5)$, as in the proof of Lemma~\ref{lem:crit}). In the remaining cases $\dim U_0=3$ and $\rank M\le2$ on $U_0$; for each of the $27$ graphs $G$ on $5$ vertices whose complement is a maximal triangle-free graph, the forms $\{m_{ij}:\{i,j\}\in G\}$ have rank at least $3$ over $\F_3$, so $\dim U_0\le2$, a contradiction.
+
+(b) Take $Z=Z_{3,6}$ with rows $121102$, $120120$, $022011$ over $\F_3$; all twenty $b_I$ are $1$ or $2$ and the coefficient matrix of the $m_{ij}$ has rank $6$. Suppose $c\le5$; the sorted dimensions are $(1,6,6)$, $(2,5,6)$, $(3,4,6)$, $(3,5,5)$ or $(4,4,5)$. The first two are excluded as in (a). If $\dim U_0=3$, $\rank M\le2$ on $U_0$; for all $211$ minimal graphs $G$ on $6$ vertices with triangle-free complement the forms $m_{ij}$, $\{i,j\}\in G$, have rank at least $4$, so $\dim U_0\le2$. In the case $(4,4,5)$ take $t=2$ in Lemma~\ref{lem:blockid}: $U_2=\{L=0\}$ is a hyperplane, $L=\sum_{i=0}^5b_iw_i$ (coordinates $w_0,\dots,w_5$), with $\rank M\le4$ on it. As in the proof of Lemma~\ref{lem:crit}, $L^2\mid\det M$. Since $\rank M(e_0)=5$, $e_0\notin U_2$, so $b_0\ne0$. For each of the six pairs $(\gamma,r_\gamma)$ listed below, $g_\gamma(w_0)=\det M(w_0,\gamma)\in\F_3[w_0]$ is nonzero and equals $(w_0-r_\gamma)^{\mu}q(w_0)$ with $\mu\in\{3,4\}$, $q$ squarefree over $\F_3$ and $q(r_\gamma)\ne0$; as $\F_3$ is perfect, $r_\gamma$ is the only repeated root of $g_\gamma$ in an algebraic closure of $\F$. Since $L(w_0,\gamma)=b_0w_0+\sum_{k\ge1}b_k\gamma_k$ has degree $1$ and its square divides $g_\gamma$, its root is $r_\gamma$: $r_\gamma b_0+\sum_kb_k\gamma_k=0$. The six pairs are $((0,0,0,1,1),0)$, $((0,0,1,0,2),0)$, $((0,0,1,1,1),1)$, $((0,0,1,2,0),1)$, $((0,1,0,0,1),0)$, $((1,0,0,0,1),0)$, and the resulting $6\times6$ system has rank $6$ over $\F_3$, so $b=0$, a contradiction.
+\end{proof}
+
+\begin{corollary}\label{cor:blocks}
+Let $\charr\F\ne2$, $4\le m\le\min(n,8)$. If $S$ contains a copy of $\one_{(m-3)\times m}\oplus I_{n-m}$, then $c\ge m$.
+\end{corollary}
+\begin{proof}
+The primes dividing $2(m-2)(m-3)!$ are $2$ for $m=4$; $2,3$ for $m=5,6$; $2,3,5$ for $m=7,8$. Lemma~\ref{lem:Tm} covers all other characteristics; Lemma~\ref{lem:char3} covers characteristic $3$ for $m=5,6$; Lemma~\ref{lem:crit} with Table~\ref{tab:crit} covers characteristics $3$ and $5$ for $m=7,8$ (the blocks of ones contain the support of every $Z$).
+\end{proof}
+
+\subsection{Blocks with an empty column}
+\begin{lemma}\label{lem:hesskernel}
+Let $z_0\in V$ have zero rows $r_1,r_2$ and zero column $c^*$, let $z'$ be $z_0$ without these rows and this column, and $\alpha_j=\perm(z'\setminus j)$ for $j\ne c^*$ ($z'$ without the column $j$). Then $\eta_q(z_0,y)=0$ for $q$ outside rows $r_1,r_2$; $\eta_{(r_1,j)}(z_0,y)=\alpha_jy_{r_2c^*}$ for $j\ne c^*$; $\eta_{(r_1,c^*)}(z_0,y)=\sum_{j\ne c^*}\alpha_jy_{r_2j}$; and symmetrically with $r_1,r_2$ exchanged. If $\alpha\ne0$, the subspace $R=\{y:\eta_q(z_0,y)=0\ \forall q\}$ is cut out by $y_{r_1c^*}=y_{r_2c^*}=0$, $\sum_j\alpha_jy_{r_1j}=\sum_j\alpha_jy_{r_2j}=0$, and has codimension $4$.
+\end{lemma}
+\begin{proof}
+The entry of the Hessian at cells $q,q'$ is the permanent of $z_0$ without their rows and columns; it vanishes unless the two rows removed are $r_1,r_2$ (otherwise a zero row remains) and $c^*$ is one of the two columns removed (otherwise a zero column remains).
+\end{proof}
+
+\begin{lemma}[{\cite{Hof}, Lemma~11(5)}]\label{lem:PZ}
+Let $n=5$ and $P_Z$ have ones at $(i,i)$ and $(i,4)$, $i=1,2,3$. If $S$ contains a copy of $P_Z$, then $c\ge6$.
+\end{lemma}
+\begin{proof}
+Lemma~\ref{lem:hesskernel} with $r_1,r_2=4,5$, $c^*=5$ gives $\alpha=(1,1,1,1)$, $\dim R=21$, and $Y_0\subseteq R$ for the subspace $Y_0$ of Lemma~\ref{lem:torus}(3) at $z_0=P_Z$; so $25-c\le21$. For $x\in\F^9$ let $y(x)$ have column $5$ equal to $(x_3,x_6,x_9,0,0)^{\mathsf T}$, row $4$ equal to $(x_1,x_4,x_7,-x_1-x_4-x_7,0)$, row $5$ equal to $(x_2,x_5,x_8,-x_2-x_5-x_8,0)$ and zeros elsewhere; then $y(x)\in R$ and $\perm_5(z_0+\lambda y(x))=-2\lambda^3D_3(x)$. The $x$ with $y(x)\in Y_0$ form a subspace of codimension $\le21-(25-c)=c-4$ on which $D_3$ vanishes, so $c-4\ge2$ by Lemma~\ref{lem:forms}(2).
+\end{proof}
+
+\begin{lemma}\label{lem:Z34}
+Let $n\in\{5,6\}$. If $S$ contains a copy of $\one_{3\times4}\oplus I_{n-5}$, then $c\ge7$.
+\end{lemma}
+\begin{proof}
+Let $z_0$ have $Z_{3,4}=\bigl(\begin{smallmatrix}1&1&0&1\\0&1&1&1\\1&0&1&1\end{smallmatrix}\bigr)$ in rows $1$--$3$, columns $1$--$4$, and (for $n=6$) a one at $(4,5)$; $r_1,r_2=n-1,n$ and $c^*=n$. In Lemma~\ref{lem:hesskernel}, $\alpha=(3,3,3,2)$ for the four columns of $Z_{3,4}$ (for $n=6$ there is a fifth entry $\alpha_5=0$, since deleting column $5$ leaves row $4$ of $z'$ zero; $\alpha\ne0$ still), so $\dim R=n^2-4$ and $\operatorname{codim}_R(Y_0)\le c-4$. Let $B=[2I_3\;\;-3\one]\in\mathbb{Z}^{3\times4}$; its rows span $\{x\in\F^4:\sum\alpha_jx_j=0\}$ because $2\ne0$. Let $W_9\subseteq R$ consist of the $y$, zero outside the cells named here, with $u\in\F^3$ in column $c^*$, rows $1$--$3$, $B^{\mathsf T}v$ in row $r_1$ and $B^{\mathsf T}w$ in row $r_2$ (columns $1$--$4$). Then $c_3(z_0,y)=2\sum_{i=1}^3u_iv^{\mathsf T}\widetilde M_iw$ with
+\[\widetilde M_1=-\begin{pmatrix}6&2&4\\2&6&4\\4&4&6\end{pmatrix},\quad \widetilde M_2=-\begin{pmatrix}6&4&4\\4&6&2\\4&2&6\end{pmatrix},\quad \widetilde M_3=-\begin{pmatrix}6&4&2\\4&6&4\\2&4&6\end{pmatrix}.\]
+If $c\le6$, then $Y_0\cap W_9$ has codimension $\le2$ in $W_9$, and Lemma~\ref{lem:proj} gives $U_0,U_1,U_2\subseteq\F^3$ (for $u,v,w$) with $\sum\dim U_t\ge7$, dominating one of: $(3,3,1)$ or $(3,1,3)$, excluded by $\det\widetilde M_i=-64$; $(1,3,3)$, excluded because the $\widetilde M_i$ are linearly independent (the $3\times3$ minors of their $6\times3$ coefficient matrix have greatest common divisor $8$); $(3,2,2)$, which would give $\rank\widetilde M_i\le2$; $(2,3,2)$ or $(2,2,3)$, which give $\rank\sum_iu_i\widetilde M_i\le1$ on the $2$-dimensional $U_0$, so all six distinct $2\times2$ minors of $\sum_it_i\widetilde M_i$ vanish on $U_0$; their coefficient matrix in the monomials $t_it_j$ has determinant $-2^{11}$ (after dividing the $\widetilde M_i$ by $-2$), so every $t_it_j$ vanishes on $U_0$ and $U_0=0$.
+\end{proof}
+
+\begin{lemma}\label{lem:C}
+Let $n=5$. If $S$ contains a copy of $S_C=\{(1,j),(2,j):j\le4\}\cup\{(3,1),(4,1)\}$, then $c\ge5$.
+\end{lemma}
+\begin{proof}
+Let $z_0$ be the $0/1$ matrix of $S_C$. Its Hessian has entries $0$ and $2$, and $\eta_q(z_0,y)=0$ for all $q$ is equivalent to the four equations $y_{55}=0$, $y_{52}+y_{53}+y_{54}=0$, $y_{35}+y_{45}=0$, $y_{32}+y_{33}+y_{34}+y_{42}+y_{43}+y_{44}=0$ (computed exactly), which involve disjoint variables; so $R$ has dimension $21$ in every characteristic $\ne2$. If $c\le4$ then $Y_0=R$. The matrix $y$ with rows $3,4,5$ equal to $(0,-1,0,0,1)$, $(0,1,0,0,-1)$, $(0,1,-1,0,0)$ and rows $1,2$ zero lies in $R$, but $\perm_5(z_0+\lambda y)=-4\lambda^3$, so $c_3(z_0,y)\ne0$.
+\end{proof}
+
+\begin{lemma}\label{lem:Z45}
+Let $n=6$. If $S$ contains a copy of $\one_{4\times5}$ (rows $1$--$4$, columns $1$--$5$), then $c\ge8$.
+\end{lemma}
+\begin{proof}
+Put $Z$ in rows $1$--$4$, columns $1$--$5$; $r_1,r_2=5,6$, $c^*=6$. If $\alpha\ne0$, Lemma~\ref{lem:hesskernel} gives $\dim R=32$. Let $B\in\F^{4\times5}$ have rows spanning $\alpha^\perp$, and $W_{12}\subseteq R$ the $y$, zero outside the cells named here, with $u\in\F^4$ in column $6$ (rows $1$--$4$), $B^{\mathsf T}v$ in row $5$, $B^{\mathsf T}w$ in row $6$. Then $c_3(z_0,y)=\sum_{i=1}^4u_iv^{\mathsf T}M_iw$ for symmetric $M_i$ computed from $Z$ and $B$. If $c\le7$, Lemma~\ref{lem:proj} gives $U_0,U_1,U_2\subseteq\F^4$ with $\sum\dim U_t\ge9$, dominating one of $(1,4,4)$; $(4,a,b)$ with $a+b\ge5$; $(2,4,3)$, $(2,3,4)$; $(3,4,2)$, $(3,2,4)$, $(3,3,3)$. These are excluded respectively by: linear independence of the $M_i$; some $\det M_i\ne0$; the $2\times2$ minors of $M(t)=\sum t_iM_i$ spanning all $10$ quadratic forms (then $\rank M(u)\le1$ on a plane is impossible); and $L^2\nmid\det M(t)$ for every linear $L$ with $L(e_1)\ne0$ (if $\rank M(u)\le2$ on the hyperplane $U_0=\{L=0\}$ then $L^2\mid\det M$ as in Lemma~\ref{lem:crit}, and $e_1\notin U_0$ because $\det M_1\ne0$), shown by lines $t=(t_1,\gamma)$ on which $\det M$ is squarefree of full degree. The certificates: for $\charr\F\ne2,5$, $Z=\bigl(\begin{smallmatrix}1&1&0&0&1\\0&1&1&0&1\\0&0&1&1&1\\1&0&0&1&1\end{smallmatrix}\bigr)$, $\alpha=(4,4,4,4,2)$, $B=[I_4\;\;-2\one]$, $\det M_i=20$, the $4\times4$ minors of the coefficient matrix of the $M_i$ have gcd $16$, three $10\times10$ minors of the coefficient matrix of the $2\times2$ minors have gcd $2^{20}$, and for $\gamma=(1,0,1)$, $(1,0,2)$ the quartics $\frac14\det M(t_1,\gamma)$ have leading coefficient $5$ and discriminants with gcd $2^{18}$. For $\charr\F=5$, $Z=\bigl(\begin{smallmatrix}1&2&0&1&0\\0&1&2&0&1\\1&0&1&2&0\\0&1&0&1&2\end{smallmatrix}\bigr)$ over $\F_5$, $\alpha=(1,3,1,1,1)$, $B$ with rows $(-3,1,0,0,0)$, $(-1,0,1,0,0)$, $(-1,0,0,1,0)$, $(-1,0,0,0,1)$ (mod $5$), $\det M_i\equiv2,2,3,4$, the $M_i$ are independent, the $2\times2$ minors span the $10$ quadratic forms, and $\det M(t_1,1,0,1)$ is a squarefree quartic over $\F_5$.
+\end{proof}
+
+\begin{lemma}\label{lem:Z56}
+Let $n=7$. If $S$ contains a copy of $\one_{5\times6}$, then $c\ge9$.
+\end{lemma}
+\begin{proof}
+As in Lemma~\ref{lem:Z45} with $Z$ in rows $1$--$5$, columns $1$--$6$, $r_1,r_2=6,7$, $c^*=7$, and $u,v,w\in\F^5$. If $c\le8$, the dimensions sum to at least $11$ and dominate one of $(1,5,5)$; $(5,a,b)$, $a+b\ge6$; $(2,5,4)$, $(2,4,5)$, where $\rank M(u)\le1$ on a plane, excluded by Lemma~\ref{lem:eval} with $k=2$, $T(5,2)=13$; $(3,5,3)$, $(3,3,5)$, $(3,4,4)$, where $\rank M(u)\le2$ on a $3$-space, excluded by Lemma~\ref{lem:eval} with $k=3$, $T(5,3)=26$; $(4,5,2)$, $(4,2,5)$, $(4,4,3)$, $(4,3,4)$, excluded by squarefree lines as in Lemma~\ref{lem:Z45}. For $\charr\F\ne2,3$: $Z=[C\mid\one]$ with $C$ the circulant with first row $(1,1,0,0,0)$, $\alpha=(5,5,5,5,5,2)$, $B=[2I_5\;\;-5\one]$, $\det M_i=-48$ (after dividing the $M_i$ by $4$), two $5\times5$ minors of the coefficient matrix equal to $5$ and $3$, two $13\times13$ and two $26\times26$ evaluation matrices and two lines $\gamma=(1,0,1,0)$, $(1,1,2,0)$ whose determinants (resp.\ discriminants) have gcd with no prime factor other than $2,3$, and leading coefficients $-48$. For $\charr\F=3$: $Z=[C'\mid\one]$ with $C'$ the circulant with first row $(1,1,1,0,0)$, $\alpha=(1,\dots,1)$, $B=[I_5\;\;2\one]$, $\det M_i\equiv2$, rank $5$ for the $M_i$, invertible $13\times13$ and $26\times26$ evaluation matrices over $\F_3$, and a squarefree quintic $\det M(t_1,0,0,1,1)$ over $\F_3$. The evaluation points and minors are listed in \texttt{verify/blocks\_67.py}.
+\end{proof}
+
+\begin{lemma}\label{lem:hall}
+Let $n\ge5$, $0\le t\le n-4$. If $S$ lies in $n-3$ rows and misses $t$ cells of them, then $S$ contains a copy of $\one_{(n-t-3)\times(n-t)}\oplus I_t$.
+\end{lemma}
+\begin{proof}
+Let $C$ be a set of $t$ columns containing all missing cells. If a set $A\subseteq C$ of size $a\ge1$ had fewer than $a$ neighbours among the $n-3$ rows, it would miss at least $n-2-a$ rows, i.e.\ at least $a(n-2-a)\ge\min(n-3,2(n-4))\ge n-3>t$ cells (for $1\le a\le n-4$), which is impossible. By Hall's theorem \cite{Hall} there is a matching of $C$ into $t$ of the rows; the other $n-t-3$ rows are full on the other $n-t$ columns.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
+
+Assume a regular representation with $h\le4n-1$. Then $d\ge n^2-4n+1$ and $c\le s-(n^2-4n+1)$ (Lemma~\ref{lem:torus}(1)); by Lemma~\ref{lem:match}(1) and the theorem of K\H{o}nig and Egerv\'ary, $n-2$ lines cover $S$. By Lemma~\ref{lem:rank} it suffices in each case to exhibit a Hessian witness with $n^2-s+\frac{n-3}2k\ge4n$, or a lemma giving $c>s-(n^2-4n+1)$. ``$a$r$+b$c'' denotes $a$ rows and $b$ columns, and up to transposition we may assume $a\ge b$ (or the lines are rows only). Finite statements marked (E) are checked exhaustively by \texttt{verify/check.py}; the case table of Figure~\ref{fig:cases} is asserted there as well.
+
+\subsection{\texorpdfstring{$n=5$}{n = 5}} Here $h\le19$, $c\le s-6$, three lines cover $S$, $s\le15$, and the witness bound reads $h\ge25-s+k$.
+\begin{itemize}
+\item $s\in\{14,15\}$: the lines are three rows missing at most one cell, which contain $Q_1$; $h\ge20$. $s=13$: three rows missing two cells contain $Q_2$, a full 2r$+$1c contains $Q_3$; $h\ge20$ \cite[proof of Theorem~1]{Hof}.
+\item $s=12$ ($c\le6$): three rows within four columns form $\one_{3\times4}$ and Lemma~\ref{lem:Z34} gives $c\ge7$; three rows meeting all five columns contain $R_5$ (E: all five classes), $h\ge21$; 2r$+$1c missing one cell contains $Q_3$ (E), $h\ge21$.
+\item $s=11$ ($c\le5$): every such set contains $P_Z$ (Lemma~\ref{lem:PZ}, $c\ge6$), $P_5$ or $Q_4$ ($k=6$, $h\ge20$), or $Q_3$ ($h\ge22$) (E).
+\item $s=10$ ($c\le4$): every such set contains two full rows (Lemma~\ref{lem:char3}(a) or~\ref{lem:Tm} with $m=5$ through Corollary~\ref{cor:blocks}, $c\ge5$), $S_C$ (Lemma~\ref{lem:C}, $c\ge5$), $P_Z$, or $P_5$ ($k=6$, $h\ge21$) (E). For nine classes of sets the program finds this through the witnesses $X_a,\dots,X_i$ of Table~\ref{tab:wit} and Lemma~\ref{lem:wit2}, because its test for $P_5$ is only a sufficient one; each $X$ contains a copy of $P_5$ or $P_5^{\mathsf T}$, which \texttt{stress.py} checks.
+\item $s=9$ ($c\le3$): a matching of size $3$ gives $h\ge20$ (Lemma~\ref{lem:match}(2)); otherwise two lines cover $S$, two rows missing one cell or a full row and column, which contain $\one_{1\times4}\oplus I_1$ (Corollary~\ref{cor:blocks}, $m=4$: $c\ge4$).
+\item $6\le s\le8$ ($c\le2$): $S$ is in no single line, so it has a matching of size $2$ and $c\ge3$ (Lemma~\ref{lem:match}(3)).
+\end{itemize}
+
+\subsection{\texorpdfstring{$n=6$}{n = 6}} Here $h\le23$, $c\le s-13$, four lines cover $S$, $s\le24$, and the witness bound reads $2h\ge72-2s+3k$; we need $2h\ge48$.
+\begin{itemize}
+\item $s\in\{23,24\}$: $Q_5$ ($k=8$) gives $2h\ge48$. $s=22$: 3r$+$1c holds $21$ and 2r$+$2c holds $20$ cells, so $S$ is four rows missing two cells; each such set contains a copy of $W_6^a$, $W_6^b$ or $W_6^c$ (E: $276$ sets, three classes), $k=8$, $2h\ge52$. $s=21$: $P_6$ ($k=6$), $2h\ge48$ \cite[proof of Theorem~1]{Hof}.
+\item $s\in\{19,20\}$ ($c\le6,7$): every 2r$+$2c or 3r$+$1c set contains $P_6$ (E), $2h\ge50$. For four rows with sizes $a\ge b\ge c'\ge d'$: if $a=6$ then $b\ge5$, $c'\ge4$, $d'\ge1$ (since $6+6+3+3$, $6+4+4+4$, $6+6+6+0$ are $18$), so we can pick cells of the last three rows in three distinct columns (first in the shortest row); with $T$ the other three columns, the full row and these cells give $P_6$. If $a\le5$, the sizes are $(5,5,5,5)$ or $(5,5,5,4)$ (E: $1296$ and $3240$ sets): one class is $\one_{4\times5}$ (Lemma~\ref{lem:Z45}, $c\ge8$), one contains $\one_{3\times4}\oplus I_1$ (Lemma~\ref{lem:Z34}, $c\ge7$), and the rest contain $R_5\oplus I_1$ ($2h\ge56$).
+\item $s\in\{16,17,18\}$ ($c\le s-13$): a matching of size $4$ gives $2h\ge48$. Otherwise three lines cover $S$: $s=18$ forces three full rows, $\one_{3\times6}$ (Corollary~\ref{cor:blocks}, $c\ge6$); $s=17$ forces three rows missing one cell, which contain $\one_{2\times5}\oplus I_1$ ($c\ge5$); $s=16$ forces three rows missing two cells or a full 2r$+$1c, which contain $\one_{1\times4}\oplus I_2$ ($c\ge4$) (E).
+\item $13\le s\le15$ ($c\le2$): two lines hold at most $12$ cells, so $S$ has a matching of size $3$ and $c\ge3$.
+\end{itemize}
+
+\subsection{\texorpdfstring{$n=7$}{n = 7}} Here $h\le27$, $c\le s-22$, five lines cover $S$, $s\le35$, and the witness bound reads $h\ge49-s+2k$; we need $h\ge28$.
+\begin{itemize}
+\item $s=35$: five full rows contain $R_7$, $h\ge30$. $s=34$: 4r$+$1c holds $31$ cells, so $S$ is five rows missing one cell, which contain $W_7$ (E: $35$ sets), $h\ge31$.
+\item $31\le s\le33$: $P_7$ ($k=6$) gives $h\ge28$. Indeed 3r$+$2c holds $29$ cells; a full 4r$+$1c contains $P_7$ (E); five rows missing $t\in\{2,3,4\}$ cells have no empty column (a $5\times6$ block holds $30<s$ cells) and become five rows missing five cells with no empty column after deleting $5-t$ cells from columns with at least two cells, a case treated next.
+\item $s=30$ ($c\le8$): all $31$ sets 4r$+$1c missing one cell contain $P_7$ (E). Let $S$ be five rows missing five cells. If a column is empty, $S=\one_{5\times6}$ and Lemma~\ref{lem:Z56} gives $c\ge9$. Otherwise we find a row $r_0$, three cells $T$ of $r_0$ and a matching of size $4$ in the other four rows outside the columns of $T$; then $S$ contains $P_7$ and $h\ge31$. (i) If a row $r^*$ misses five cells, let $r_0\ne r^*$ be a full row and $T$ three columns missed by $r^*$; the other rows are full and $r^*$ has its two cells outside $T$. (ii) If a row $r^*$ misses four cells, let $r_0=r^*$ and $T$ its three cells; the other four rows miss at most one cell. (iii) If every row misses at most three cells and a column $c^*$ misses four, let $r_0$ be the row with a cell in $c^*$ and $T$ three of its cells, including $c^*$; the four missing cells of $c^*$ are in $T$'s columns, so the other rows miss at most one cell outside $T$. (iv) Otherwise every row and column misses at most three cells; take any row $r_0$ and three of its cells. In each case, in the $4\times4$ array of the other rows and the columns outside $T$, a set of $a$ rows with fewer than $a$ neighbours would miss at least $a(5-a)$ cells: $6>5$ for $a=2,3$, and for $a\in\{1,4\}$ a row or a column missing all four cells of the array, which (i)--(iv) exclude. By Hall's theorem the matching exists.
+\item $s=29$: four lines hold at most $28$ cells, so a matching of size $5$ exists and $h\ge28$ (Lemma~\ref{lem:match}(2)).
+\item $25\le s\le28$ ($c\le s-22$): a matching of size $5$ gives $h\ge29$; otherwise four lines cover $S$. 2r$+$2c holds $24$ cells; a full 3r$+$1c ($s=25$) contains $\one_{1\times4}\oplus I_3$ (E), $c\ge4$; four rows missing $t=28-s$ cells contain $\one_{(4-t)\times(7-t)}\oplus I_t$ (Lemma~\ref{lem:hall}), so $c\ge7-t>s-22$ (Corollary~\ref{cor:blocks}).
+\item $22\le s\le24$ ($c\le2$): three lines hold $21$ cells, so a matching of size $4$ gives $c\ge3$.
+\end{itemize}
+
+\subsection{\texorpdfstring{$n=8$}{n = 8}} Here $h\le31$, $c\le s-33$, six lines cover $S$, $s\le48$, and the witness bound reads $2h\ge2(64-s)+5k$; we need $2h\ge64$.
+\begin{itemize}
+\item $s=48$: 5r$+$1c holds $43$ cells, so $S$ is six full rows, containing $R_7\oplus I_1$; $2h\ge72$.
+\item $43\le s\le47$: 4r$+$2c holds $40$ cells. A full 5r$+$1c ($s=43$) contains $P_8$ (E). Six rows missing $t\le5$ cells contain a full row $r_0$; if a row $r^*$ misses five cells, let $T$ contain a column missed by $r^*$; else if a column $c^*$ misses five cells, let $T\ni c^*$; complete $T$ to three columns. In the remaining $5\times5$ array each row and column misses at most four cells and at most five cells are missing, while a Hall violation by $a\in\{2,3,4\}$ rows needs $a(6-a)\ge8$ missing cells; so a matching of size $5$ exists and $P_8$ is contained; $2h\ge2\cdot17+30=64$.
+\item $s\in\{41,42\}$: five lines hold $40$ cells, so a matching of size $6$ gives $2h\ge64$.
+\item $36\le s\le40$ ($c\le s-33$): a matching of size $6$ gives $2h\ge68$; otherwise five lines cover $S$. 3r$+$2c holds $34$ cells; a full 4r$+$1c ($s=36$) contains $\one_{1\times4}\oplus I_4$ (E), $c\ge4$; five rows missing $t=40-s$ cells contain $\one_{(5-t)\times(8-t)}\oplus I_t$ (Lemma~\ref{lem:hall}), so $c\ge8-t>s-33$ (Corollary~\ref{cor:blocks}).
+\item $33\le s\le35$ ($c\le2$): four lines hold $32$ cells, so a matching of size $5$ gives $c\ge3$.
+\end{itemize}
+In every case the assumption $h\le4n-1$ fails; hence $m=h+1\ge4n+1$. \qed
+
+\begin{remark}
+On $S=[n-3]\times[n]$ the argument stops at $4n+1$: there $V_S$ consists of matrices with three zero rows, the Hessian at every $z_0\in V_S$ vanishes, and on the codimension-$n$ subspace $\{y:y_{n-2,j}=0\ \forall j\}$ the polynomial $\perm_n(z_0+\lambda y)$ is identically zero. So Lemma~\ref{lem:torus}(3) cannot exclude $c=n$, i.e.\ $h=4n$, at $s=n^2-3n$.
+\end{remark}
+
+\section{The corollaries}\label{sec:cor}
+
+\begin{proof}[Proof of Corollary~\ref{cor:abp}]
+(The argument of \cite[Corollary~13]{Hof}, stated there for $n\in\{5,6,7\}$.) Remove vertices on no source--sink path, order the $v$ vertices topologically, and let $L$ be the $v\times v$ matrix of summed edge labels. The computed polynomial is the $(1,v)$ entry of $(I-L)^{-1}$; $I-L$ is unitriangular, so by Cramer's rule this entry is $\pm\det M$ with $M$ the matrix $I-L$ without its last row and first column. $M=A_0+A_1(X)$ has size $v-1$, and $M$ without its first row and last column is unitriangular, so $\rank A_0\ge v-2$; multiplying a row by $-1$ if needed gives a regular representation. Theorem~\ref{thm:main} gives $v-1\ge4n+1$.
+\end{proof}
+
+\begin{proposition}[{\cite{vzG}, Theorem~3.1; see also \cite{ABV}, Proposition~2.1, and \cite{Hof}, Proposition~14}]\label{prop:regular}
+Let $\F$ be an infinite field with $\charr\F\ne2$ and $n\ge3$. Every determinantal representation of $\perm_n$ over $\F$ is regular.
+\end{proposition}
+\begin{proof}
+Let $A(X)=A_0+A_1(X)$ be a representation of size $m$; $A$ is a polynomial (affine) map with $\perm_n=\det\circ A$. By \cite[Theorem~3.1]{vzG} (hypotheses: $\F$ infinite, $\charr\F\ne2$, $n\ge3$, $A$ polynomial), the image of $A$ contains no matrix of rank at most $m-2$; in particular $\rank A_0=\rank A(0)\ge m-1$. Since $\det A_0=\perm_n(0)=0$, $\rank A_0=m-1$. (The proof in \cite{vzG} passes to an algebraic closure, where $A^{-1}$ of the rank-$\le m-2$ locus would have dimension at least $n^2-4$ and lie in the singular locus of $\{\perm_n=0\}$, contradicting \cite[Lemma~2.3]{vzG}, which bounds every component by $n^2-5$.)
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:complex}]
+Proposition~\ref{prop:regular} and Theorem~\ref{thm:main}.
+\end{proof}
+
+\section{Verification}\label{sec:verify}
+
+Every proof step not done by hand above is a finite exact computation, done by the programs in \texttt{verify/} (Python~3 with SymPy, and Singular for the Gr\"obner bases of Lemma~\ref{lem:crit}; Macaulay2 recomputes those in \texttt{stress.py}). All arithmetic is exact, over $\mathbb{Z}$, $\mathbb{Q}$ and prime fields ($\mathbb{F}_3$ and $\mathbb{F}_5$ in the certificates; $\mathbb{F}_7$, $\mathbb{F}_{11}$, $\mathbb{F}_{13}$ also in \texttt{stress.py}); no floating point. Every script refuses to run under \texttt{python3 -O}. \texttt{check.py} and \texttt{stress.py} also compare SHA-256 fingerprints of the case table, of the witness, minor and certificate data, and (in \texttt{check.py}) of the three component scripts with fixed values, so an edited input is rejected.
+\begin{verbatim}
+cd verify
+python3 check.py
+python3 stress.py
+\end{verbatim}
+On an Apple M5 Max (macOS, Python 3.12 with SymPy 1.14, Singular 4.4, Macaulay2 1.26), \texttt{check.py} takes 24~s and \texttt{stress.py} 35~s; their last lines, printed only after every assertion holds, are quoted in the archive README.
+
+\texttt{check.py} runs three component scripts and asserts the case table of Figure~\ref{fig:cases}. \texttt{small\_n567.py} checks: the witnesses $Q_1$--$Q_5$, $P_n$, $R_5$, $R_5\oplus I_1$, $R_7$, $X_a$--$X_i$ (Lemmas~\ref{lem:wit}, \ref{lem:wit2}); the identities in the proofs of Lemmas~\ref{lem:PZ}, \ref{lem:Z34}, \ref{lem:C}; the data of Lemma~\ref{lem:char3} (the $b_I$, the ranks, the $27$ and $211$ graphs, the six lines); and the exhaustive statements (E) for $n=5$ (all subsets of three rows with $6\le s\le12$ and of 2r$+$1c with $6\le s\le13$, reduced to classes by exact canonical forms; the three-row cases with $s\ge14$, through $Q_1$, and $s=13$, through $Q_2$, are taken from \cite[proof of Theorem~1]{Hof}), for $n=6$ at $s=19,20$, and, for $n=7$, containment statements at $31\le s\le34$ and $26\le s\le28$ (some stronger, some weaker than those used in Section~\ref{sec:proof}; the rest of the $n=7$ cases are checked in \texttt{blocks\_67.py} or proved by hand). \texttt{blocks\_67.py} checks: $P_n$ for $n\le12$; the rank identities of Lemma~\ref{lem:Tm} at sample points for small $m$; Lemma~\ref{lem:hall} exhaustively for $n=5,6$ and on sample configurations for $7\le n\le12$; all certificates of Lemmas~\ref{lem:Z45} and~\ref{lem:Z56}; the witnesses $W_6^{a,b,c}$, $W_7$, $R_7\oplus I_1$; and the statements (E) for $n=6$ ($276$, $1296$ and $3240$ sets, $s=16,17$), $n=7$ ($s=25$, $30$, $34$) and $n=8$ ($s=36$, $43$, $48$, and worst cases at $s=43$--$47$). \texttt{certs\_char35.py} checks the certificates of Lemma~\ref{lem:crit} for the four matrices of Table~\ref{tab:crit}: all $b_I$ (computed by two permanent formulas), condition (i), the evaluation ranks (ii), the unit ideals (iii) on every chart with Singular (and, for $m=7$, also in SymPy), and the lines (iv); and the remark at the end of Section~\ref{sec:proof} for $n=5,6,7$.
+
+\texttt{stress.py} recomputes several of these by other routes (not all; the exhaustive enumerations are recomputed only on samples): every Hessian witness of Table~\ref{tab:wit} and Lemma~\ref{lem:wit2} from the Hessian entries of the minor, computed with a separate permanent routine (Ryser's formula), and $G$ separately; the four equations of Lemma~\ref{lem:C} and, from the full $n^2\times n^2$ Hessian, the kernel structure of Lemma~\ref{lem:hesskernel} for $Z_{3,4}$, $P_Z$ and the matrices of Lemmas~\ref{lem:Z45}, \ref{lem:Z56}; the cubic forms of Lemmas~\ref{lem:PZ}, \ref{lem:Z34}, \ref{lem:C} by direct expansion of $\perm_n(z_0+\lambda y)$ at several values of $\lambda$; condition (ii) of Lemma~\ref{lem:crit} with fresh random minors and points and an elimination written separately; the unit ideals of (iii) in Macaulay2; the lines (iv) by a separate polynomial gcd over $\F_p$; the Hessian of $\perm_n$ at $I_n$ used in the remark after Theorem~\ref{thm:main}; and two case statements of Section~\ref{sec:proof} on random samples ($n=7$, $s=30$; $n=8$, $43\le s\le48$) with a separate containment search. It checks boundary cases (for blocks of ones, $M_w=0$ at $w=(1,\dots,1)$ when $p\mid m-2$, and $b_I=(m-3)!=0$ when $p\le m-3$, so the proof of Lemma~\ref{lem:Tm} does not apply there; Lemmas~\ref{lem:crit} and~\ref{lem:char3} cover these cases) and runs 48 mutation tests (one of them, a degenerate line, also occurs among the built-in tests): the $14$ built into the component scripts, for each of the $24$ witnesses of Table~\ref{tab:wit} the first single-entry change to $3$ (in a fixed search order; 61 changes tried in all) that the power-of-two determinant test rejects, degenerate lines, a changed certificate entry, a one-point certificate, and changes to the case table; each is rejected by an assertion.
+
+\section{Scope and limits}\label{sec:scope}
+\begin{itemize}
+\item Theorem~\ref{thm:main} is about \emph{regular} representations over \emph{infinite} fields; Corollary~\ref{cor:complex} extends it to all representations through \cite[Theorem~3.1]{vzG}. Finite fields are not covered.
+\item Corollary~\ref{cor:complex} depends on \cite[Theorem~3.1]{vzG}, which we read in the published version (publisher's open-archive copy) but did not re-derive. That paper proves that the singular locus of the permanental hypersurface has codimension at least $5$ (\cite[Lemma~2.3]{vzG}, for $n\ge3$; \cite[Example~2.2]{vzG} determines the singular locus for $n=3$); the existence of a component of codimension $2n$ is only noted, without proof, in \cite[Remark~2.4]{vzG}. \cite[Theorem~4.14]{BCMV} states the bounds $5$ and $2k$ together and attributes them to von zur Gathen.
+\item The framework of Section~\ref{sec:frame} follows \cite{Hof} (arXiv v1, read in its source); we re-proved each lemma we use. The proof of Theorem~\ref{thm:main} is computer-assisted: the exhaustive case checks and certificates are trusted to the programs in \texttt{verify/}, SymPy and Singular (Gr\"obner bases for $m=8$ in Lemma~\ref{lem:crit} only in Singular in \texttt{check.py}, recomputed in Macaulay2 in \texttt{stress.py}).
+\item The proofs were read by AI referees, not by specialists; the paper is not peer reviewed. Nothing is formalised in a proof assistant.
+\item The bounds are not new for $n=8$ (the remark after Theorem~\ref{thm:main}, from the unrefereed preprint \cite{Xu}, whose Theorem~2.2 we read and checked), over subfields of $\mathbb{R}$ for $n\ge6$ \cite{Yabe}, nor for $n=5$ in characteristic $0$ \cite{4P}. We keep $n=8$ in Theorem~\ref{thm:main} because our proof covers it. We do not treat $n\ge9$ or characteristic $2$. We could not read \cite{BS} (publisher abstract withheld from automated access; ECCC server down) and quote its bound only as described elsewhere. We read \cite{CCL} in the journal version (author's copy), \cite{Yabe}, \cite{SheshadriCubic} and \cite{Ju} only for the statements quoted (the September 2026 manuscript cited in \cite{SheshadriCubic} was not read), and \cite{4P,4H} at the commits cited (their Lean proofs were not rerun).
+\end{itemize}
+
+\section{AI disclosure}
+Text and code were produced with substantial help from AI systems; the author directed the work.
+
+\begingroup\raggedright
+\begin{thebibliography}{99}
+\bibitem{ABV} J.~Alper, T.~Bogart and M.~Velasco, A lower bound for the determinantal complexity of a hypersurface, \emph{Found. Comput. Math.} 17 (2017), 829--836. doi:10.1007/s10208-015-9300-x; read in arXiv:1505.02205v1, whose numbering we use.
+\bibitem{4P} 4ndrxxs, Determinantal complexity of the five-by-five permanent (Lean~4 development), GitHub repository 4ndrxxs/permanent-five-determinantal-complexity, commit cdfc8a74 (28 November 2026), theorem \texttt{PermanentFive.determinantal\_lower\_bound\_twenty\_one} (fields of characteristic $0$) in \texttt{verification/permanent/PermanentTwentyOne.lean}. \url{https://github.com/4ndrxxs/permanent-five-determinantal-complexity/blob/cdfc8a748d/verification/permanent/PermanentTwentyOne.lean}.
+\bibitem{4H} 4ndrxxs, Maximum Hessian rank at a smooth permanent zero (Lean~4 development), GitHub repository 4ndrxxs/permanent-maximum-hessian-rank, commit c93be459 (repository head on 21 December 2026; created 28 November 2026). \url{https://github.com/4ndrxxs/permanent-maximum-hessian-rank/tree/c93be459784d908a4ba3952f8c383ff6e724a54f}.
+\bibitem{BS} H.~Bedi and J.~Suagee, Degree 2 lower bound for permanent in arbitrary characteristic, \emph{Theory Comput. Syst.} (2026). doi:10.1007/s00224-025-10253-8; ECCC TR24-015. Not read (see Section~\ref{sec:scope}).
+\bibitem{BCMV} A.~Boralevi, E.~Carlini, M.~Micha{\l}ek and E.~Ventura, On the codimension of permanental varieties, preprint (2024). arXiv:2402.17839v2.
+\bibitem{CCL} J.-Y.~Cai, X.~Chen and D.~Li, Quadratic lower bound for permanent vs.\ determinant in any characteristic, \emph{Comput. Complexity} 19 (2010), 37--56. doi:10.1007/s00037-009-0284-2.
+\bibitem{DG} Dugongue, MathProofs (Lean~4 developments), GitHub repository Dugongue/MathProofs, file \texttt{PermanentDeterminantalLowerBound\_CharZero\_AllSizes.lean}, theorem \texttt{permanent\_determinantal\_bound\_ceiling} (fields of characteristic $0$), commit 188ab112 (24 September 2026). \url{https://github.com/Dugongue/MathProofs/blob/188ab1129e/PermanentDeterminantalLowerBound_CharZero_AllSizes.lean}.
+\bibitem{Grenet} B.~Grenet, An upper bound for the permanent versus determinant problem, manuscript dated 25 May 2012. \url{https://www-verimag.imag.fr/~grenetb/publis/Gre11.pdf}.
+\bibitem{Hall} P.~Hall, On representatives of subsets, \emph{J. London Math. Soc.} s1-10 (1935), 26--30. doi:10.1112/jlms/s1-10.37.26.
+\bibitem{Hof} M.~Hofmann, Machine-checked lower bounds for regular determinantal representations of the permanents of size 5, 6 and 7, preprint, 14 December 2026. arXiv:2612.23453v1. Statement numbers refer to v1 (one counter for theorems, lemmas, propositions and corollaries).
+\bibitem{HofChain} M.~Hofmann, \texttt{Pfaffian/Chain.lean}, theorem \texttt{chain\_bound}, GitHub repository CeadeS/perm5, commit 213b290e (20 December 2026). \url{https://github.com/CeadeS/perm5/blob/213b290e249117ba2282073b09a86ce80ab3a037/Pfaffian/Chain.lean}.
+\bibitem{HofZ} M.~Hofmann, CeadeS/perm5: v0.3.0 (Lean~4 formalisation), Zenodo (2026). doi:10.5281/zenodo.25216162.
+\bibitem{Ju} J.-H.~Ju, Lower bounds for determinantal complexity via affine linear subspaces and Hessian rank loci, preprint (2026). arXiv:2612.16495v1.
+\bibitem{MR} T.~Mignon and N.~Ressayre, A quadratic bound for the determinant and permanent problem, \emph{Int. Math. Res. Not.} 2004, no.~79, 4241--4253. doi:10.1155/S1073792804142566.
+\bibitem{SheshadriCubic} K.~Sheshadri, Cubic lower bounds for the permanent in odd characteristic, for Pfaffian representations, and for polynomial entries, preprint (2026). arXiv:2610.40484v1.
+\bibitem{Valiant} L.~G.~Valiant, Completeness classes in algebra, in \emph{Proc. 11th ACM Symp. Theory of Computing} (1979), 249--261. doi:10.1145/800135.804419.
+\bibitem{vzG} J.~von zur Gathen, Permanent and determinant, \emph{Linear Algebra Appl.} 96 (1987), 87--100. doi:10.1016/0024-3795(87)90337-5.
+\bibitem{Xu} R.~Xu, Exact determinantal complexity of universal sums of products of linear forms, preprint, 20 December 2026. hexagon:2612.04673v1, \url{https://hexagonmath.org/pdf/2612.04673v1}.
+\bibitem{Yabe} A.~Yabe, Bi-polynomial rank and determinantal complexity, preprint (2015). arXiv:1504.00151.
+\end{thebibliography}
+\endgroup
+
+\end{document}

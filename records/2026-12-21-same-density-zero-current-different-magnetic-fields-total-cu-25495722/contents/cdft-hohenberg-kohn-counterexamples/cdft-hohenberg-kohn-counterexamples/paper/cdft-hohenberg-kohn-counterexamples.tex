@@ -1,0 +1,312 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.0in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amssymb,amsthm,mathtools,booktabs,array,tikz,xurl,enumitem,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\allowdisplaybreaks
+\emergencystretch=2em
+
+\title[Total-current Hohenberg--Kohn counterexamples]{Same density, zero current, different magnetic fields: total-current Hohenberg--Kohn counterexamples for noninteracting spinless fermions, \texorpdfstring{$N$}{N} divisible by 2, 3, 5 or 7}
+\author{Aditya Reddy Pullagurla}
+\address{decomposition.ai}
+\date{21 December 2026. Preprint, not peer reviewed. DOI: reserved at upload}
+
+\raggedbottom
+\begin{document}
+\sloppy
+
+\begin{abstract}
+\sloppy
+For $N$ spinless fermions in $\mathbb{R}^3$ with one-particle Hamiltonian $(-i\nabla+\mathbf{A})^2+v$, the total-current Hohenberg--Kohn conjecture, as formulated by Laestadius and Csirik (arXiv:2610.27294v1, an unrefereed preprint), asserts that a nondegenerate ground state's density $\rho$ and total current $\mathbf{j}=\mathbf{j}^{\mathrm p}+\rho\mathbf{A}$ determine $v$ up to a constant and $\mathbf{A}$ up to a gauge. They disproved it for $N=2$ (and, without Zeeman coupling, for four spin-$\tfrac12$ particles), and Laestadius (arXiv:2612.22943v1) for $N=2$ with Coulomb repulsion. We show that for noninteracting spinless fermions the conjecture fails for every $N\ge2$ divisible by $2$, $3$, $5$ or $7$: there are real $v$ and $\mathbf{A}$ with $\nabla\times\mathbf{A}\ne0$ such that $H(v,\mathbf{A})$ and $H(v,-\mathbf{A})$ have simple, isolated $N$-particle ground states with the same density $\rho>0$ and total current identically zero. For even $N$, $v$ and $\mathbf{A}$ are smooth and bounded. For $N$ divisible by $3$, $5$ or $7$ (even such $N$ are also covered by the bounded construction) a second construction gives $\mathbf{A}$ smooth and bounded and $v$ smooth with $v-(x^2+y^2)$ bounded on each slab $\{|z|\le Z\}$; for $N\in\{3,5,7\}$, $v=v_\perp(x,y)+c^2z^2-c$ and the density is the Gaussian $\frac N\pi\sqrt{c/\pi}\,e^{-x^2-y^2-cz^2}$. For even $N$ the proof multiplies the planar construction of Laestadius and Csirik by the $M=N/2$ lowest eigenstates of a chain of $M$ widely separated P\"oschl--Teller wells, and uses that construction as stated there. For $N_0\in\{3,5,7\}$ (and, as a calibration, $N_0=2$, which is the Gaussian example of Laestadius and Csirik) we construct an explicit family, with axial potential $c^2z^2-c$ and $c>N_0-1$, in which $N_0$ planar orbitals of angular momenta $0,-1,\dots,-(N_0-1)$ have equal norms and Gaussian total density; the spectral ordering is reduced to two scalar inequalities, which are checked by exact interval arithmetic and Sturm sequences. Multiples $N_0M$ follow by replacing $c^2z^2-c$ with a chain of $M$ widely separated wells and occupying its $M$ lowest axial states; the density is then Gaussian only in the planar variables. Other odd $N$, starting with $N=11$, are not covered. Preprint, not peer reviewed.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+For a real scalar potential $v$ and a real vector potential $\mathbf{A}$ on $\mathbb{R}^3$, let $h_{v,\mathbf{A}}=(-i\nabla+\mathbf{A})^2+v$ and let $H_0(v,\mathbf{A})=\sum_{j=1}^Nh^{(j)}_{v,\mathbf{A}}$ act on $\bigwedge^NL^2(\mathbb{R}^3)$ (no interaction). For a normalized state $\Psi$, the density, paramagnetic current and total (physical) current are
+\[\rho_\Psi(x)=N\!\int|\Psi(x,X')|^2\,dX',\qquad \mathbf{j}^{\mathrm p}_\Psi(x)=N\operatorname{Im}\!\int\overline{\Psi(x,X')}\nabla_x\Psi(x,X')\,dX',\qquad \mathbf{j}_{\Psi,\mathbf{A}}=\mathbf{j}^{\mathrm p}_\Psi+\rho_\Psi\mathbf{A}.\]
+Laestadius and Csirik \cite[Section~2]{LC} say that the \emph{total-current HK conjecture holds} in a class $\mathcal P$ of potential pairs if, whenever $(v_1,\mathbf{A}_1),(v_2,\mathbf{A}_2)\in\mathcal P$ give Hamiltonians with nondegenerate ground states $\Psi_1,\Psi_2$ and $(\rho_{\Psi_1},\mathbf{j}_{\Psi_1,\mathbf{A}_1})=(\rho_{\Psi_2},\mathbf{j}_{\Psi_2,\mathbf{A}_2})$, then $v_1-v_2$ is constant and $\mathbf{A}_1-\mathbf{A}_2$ is a gradient. They state the Hamiltonian, the densities and the gauge transformation for arbitrary particle number $N$ and display $N=1,2$. For $N=1$ the statement holds under regularity assumptions \cite[Proposition~2.1]{LC}, which credits \cite{Tellgren2012,LB2014}. For $N\ge2$ the question was recorded as open by Laestadius and Benedicks \cite{LB2015}, by Garrigue \cite{Garrigue} and by Penz et al.\ \cite{Penz2023}; the last also discuss idealized examples whose density vanishes on a tube (see the prior-work paragraph below), whereas all examples here have everywhere positive density. With the paramagnetic current in place of the total current, potential uniqueness fails \cite{CV2002}, since different potentials can share the same ground state \cite[Section~1]{LC}. Such examples do not carry over to the total current: from $\mathbf{j}=\mathbf{j}^{\mathrm p}+\rho\mathbf{A}$ it follows that two potentials with the same ground state have total currents that differ by $\rho(\mathbf{A}_1-\mathbf{A}_2)$, which is nonzero on any subset of positive measure of $\{\rho>0\}$ on which $\mathbf{A}_1\ne\mathbf{A}_2$.
+
+Laestadius and Csirik \cite[Theorem~3.1]{LC} gave noninteracting counterexamples for $N=2$, one with a Gaussian density and one with smooth bounded potentials, and \cite[Theorem~4.1]{LC} one with Coulomb repulsion and Dirac monopole fields; their \cite[Remark~3.3]{LC} gives four spin-$\tfrac12$ particles without Zeeman coupling. Laestadius \cite[Theorem~1.1]{L26} gave a counterexample for two Coulomb-interacting fermions with bounded $v$ and a single continuous $\mathbf{A}$. All of these rest on one mechanism \cite[Lemma~2.2]{LC}: if $H(v,\mathbf{A})$ has a nondegenerate ground state with zero total current and $\nabla\times\mathbf{A}\ne0$, then complex conjugation gives a ground state of $H(v,-\mathbf{A})$ with the same density and current. We use the same mechanism. Our results are about the particle number.
+
+\begin{theorem}\label{thm:main}
+Let $N\ge2$ be divisible by $2$, $3$, $5$ or $7$. There are real potentials $v\in C^\infty(\mathbb{R}^3)$ and $\mathbf{A}\in(C^\infty(\mathbb{R}^3)\cap L^\infty(\mathbb{R}^3))^3$ with $\nabla\cdot\mathbf{A}=0$ and $\nabla\times\mathbf{A}\ne0$ such that $H_0(v,\mathbf{A})$ and $H_0(v,-\mathbf{A})$ on $\bigwedge^NL^2(\mathbb{R}^3)$ each have a simple, isolated ground state, the two ground states have the same density $\rho$ with $\rho(x)>0$ for every $x$, and both total currents vanish identically. If $N$ is even one can take in addition $v\in L^\infty(\mathbb{R}^3)$. If $N=N_0M$ with $N_0\in\{3,5,7\}$ and $M\ge2$ one can take $v=v_\perp(x,y)+v_\parallel(z)$ with $v_\perp$ smooth, $v_\perp-(x^2+y^2)$ bounded, $v_\parallel$ a bounded chain of $M$ separated wells, and $\rho=\frac{N_0}{\pi}e^{-x^2-y^2}S_M(z)$, where $S_M>0$ is the sum of the squares of the $M$ lowest axial eigenfunctions; for $N\in\{3,5,7\}$ one can take $v(x,y,z)=v_\perp(x,y)+c^2z^2-c$ with $v_\perp$ smooth and $v_\perp(x,y)-(x^2+y^2)$ bounded, and then $\rho(x,y,z)=\frac N\pi\sqrt{c/\pi}\,e^{-x^2-y^2-cz^2}$, for every $c>N-1$. In particular the total-current HK conjecture fails for $N$ noninteracting spinless fermions for each such $N$, with everywhere positive densities, and for even $N$ it fails in the class of smooth bounded potentials.
+\end{theorem}
+
+Without Zeeman coupling, doubly occupying spatial orbitals gives the spin-$\tfrac12$ statement of Corollary~\ref{cor:spin}. Table~\ref{tab:known} places the results among the known counterexamples, and Figure~\ref{fig:levels} shows the occupied levels in the two constructions. Table~\ref{tab:map} lists the steps.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Counterexamples to the total-current HK conjecture in $\mathbb{R}^3$. ``Bounded'' means $v,\mathbf{A}\in C^\infty\cap L^\infty$ (for \cite{L26}: $v\in C^\infty\cap L^\infty$, $\mathbf{A}$ continuous and in $L^3$). Statement numbers were read in the arXiv v1 sources of \cite{LC,L26}.}
+\label{tab:known}
+\begin{tabular}{@{}p{2.9cm}p{3.4cm}p{1.9cm}p{6.2cm}@{}}
+\toprule
+Source & Particles & Interaction & Potentials \\
+\midrule
+\cite[Thm.~3.1(i)]{LC} & $N=2$ & none & $\mathbf{A}$ bounded, $v$ harmonic in $z$, Gaussian density\\
+\cite[Thm.~3.1(ii)]{LC} & $N=2$ & none & bounded\\
+\cite[Rem.~3.3]{LC} & $4$, spin-$\tfrac12$ & none & as in Thm.~3.1, no Zeeman term\\
+\cite[Thm.~4.1]{LC} & $N=2$ & Coulomb & harmonic $v$, Dirac monopole fields $\pm\tfrac12$\\
+\cite[Thm.~1.1]{L26} & $N=2$ & Coulomb & bounded $v$, continuous $\mathbf{A}\in L^3$\\
+\midrule
+Theorem~\ref{thm:even} & every even $N$ & none & bounded\\
+Theorem~\ref{thm:gauss} & $N\in 2\mathbb{N}\cup3\mathbb{N}\cup5\mathbb{N}\cup7\mathbb{N}$, $N\ge2$ (bases $N_0=2,3,5,7$) & none & $\mathbf{A}$ bounded, $v=v_\perp+v_\parallel$ with $v_\perp-(x^2+y^2)$ bounded; for $N\in\{3,5,7\}$, $v_\parallel=c^2z^2-c$ ($c>N-1$), Gaussian density; for multiples a bounded chain of wells in $z$ (the harmonic case with $N_0=2$ is \cite[Thm.~3.1(i)]{LC}; $N_0=2$ with a chain gives further even $N$, also covered by Theorem~\ref{thm:even})\\
+Corollary~\ref{cor:spin} & $N=2N_{\mathrm{orb}}$, $N_{\mathrm{orb}}\ge2$ divisible by $2,3,5$ or $7$; spin-$\tfrac12$ & none & bounded if $4\mid N$ ($v$ unbounded e.g.\ for $N=6$); no Zeeman term\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[font=\footnotesize]
+\input{figures/fig1.tex}
+\end{tikzpicture}
+\caption{Schematic of the occupied one-particle levels (filled) and the bound for the rest of the spectrum (shaded), by angular-momentum sector $m$ about the $z$ axis. (a) Even $N=2M$, drawn for $M=3$ (Theorem~\ref{thm:even}): $M$ axial levels in $[-\delta_-,\delta_+]$, drawn schematically (their order and signs as drawn are not claimed), in the sectors $m=0$ and $m=-1$ at planar energies $0$ and $20$; the rest lies above $\min(\Sigma_\perp,25)-\delta_-$. (b) The Gaussian family with $N_0=3$, $M=1$ (Theorem~\ref{thm:gauss}): one level $2k$ in each sector $m=-k$, $k=0,1,2$; everything else lies above $4$. In both cases the summed paramagnetic current of the orbitals in the sectors $m<0$ is cancelled pointwise by $\rho\mathbf{A}$. Schematic: level positions and the shaded thresholds follow the bounds proved in the theorems, but are not drawn to scale, and vertical scales differ between panels.}
+\label{fig:levels}
+\end{figure}
+
+\textbf{Prior work.} We searched arXiv, OpenAlex (with Semantic Scholar and Crossref as fallbacks; including citation queries for \cite{LC,L26,CV2002,Tellgren2012} and later works of their first authors), TheoremSearch, Zenodo and GitHub on 21 December 2026 (the log lists 618 result lines, with repeats, and 3 failed queries to zbMATH Open). Apart from \cite{LC,L26} we found no counterexample to the total-current HK conjecture in which the density is positive everywhere, and in particular none with everywhere positive density for $N\ge3$ spinless fermions. Penz et al.\ \cite[Section~7]{Penz2023} discuss idealized examples, for one or many electrons, in which the density vanishes on a tube and, by the Byers--Yang theorem, the total current is a periodic function of the magnetic flux through the tube, so different fluxes can give the same total current; our densities are positive everywhere. A GitHub repository of the authors of \cite{LC} formalizes their $N=2$ and $N=4$ examples in Lean. A Zenodo record by Zixuan He (doi:10.5281/zenodo.25032917, ``Local density--physical-current uniqueness under supported magnetic variations'', 2026) cites \cite{LC}. According to its DataCite metadata (read on 21 December 2026 and included in the archive; we did not read the work itself), it treats the interacting Hamiltonian with $\kappa\sum_{i<j}|x_i-x_j|^{-1}$, $\kappa>0$, and gives local injectivity near fixed smooth decaying baseline potentials for magnetic variations supported in a ball. It assumes $\kappa>0$, so it does not concern the noninteracting systems of this paper. One SSRN preprint whose title announces Hohenberg--Kohn theorems for arbitrary scalar and vector potentials (doi:10.2139/ssrn.4813317) could not be read by our tools; see Section~\ref{sec:scope}. This is not a claim of priority.
+
+\textbf{Plan.} Section~\ref{sec:setting} sets up the reduction. Section~\ref{sec:even} treats even $N$, Section~\ref{sec:gauss} the Gaussian family, and Section~\ref{sec:proofmain} proves Theorem~\ref{thm:main} and Corollary~\ref{cor:spin}. Section~\ref{sec:verify} describes the programs.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Map of the proof. ``Computer-assisted'' means that finitely many inequalities in the proof are checked by the exact programs of Section~\ref{sec:verify}.}
+\label{tab:map}
+\begin{tabular}{@{}p{3.2cm}p{6.4cm}p{4.6cm}@{}}
+\toprule
+Statement & Content & Uses \\
+\midrule
+Lemma~\ref{lem:timerev} & time reversal & \cite[Lemma~2.2]{LC}\\
+Lemma~\ref{lem:slater} & closed shells give simple ground states & ---\\
+Lemma~\ref{lem:wells} & spectrum of $M$ separated P\"oschl--Teller wells & single-well spectrum \cite[Section~5.2, Step~4]{LC}\\
+Theorem~\ref{thm:even} & even $N$, bounded & Lemmas~\ref{lem:timerev}--\ref{lem:wells}, \cite[Section~5.2, Step~4]{LC}\\
+Lemma~\ref{lem:convex} & equal norms as a convex minimisation & ---\\
+Lemma~\ref{lem:darboux} & spectral ordering reduced to (I1), (I2) & ---\\
+Lemma~\ref{lem:barrier} & polynomial barriers for (I1), (I2) & Lemma~\ref{lem:convex}\\
+Theorem~\ref{thm:gauss} & $N_0\in\{3,5,7\}$ (calibration $N_0=2$) and multiples $N_0M$ & Lemmas~\ref{lem:timerev}--\ref{lem:barrier}; computer-assisted\\
+Theorem~\ref{thm:main}, Corollary~\ref{cor:spin} & spinless $N\ge2$ divisible by $2,3,5$ or $7$; spin-$\tfrac12$ $N=2N_{\mathrm{orb}}$, $N_{\mathrm{orb}}\ge2$ divisible by $2,3,5$ or $7$ & Theorems~\ref{thm:even}, \ref{thm:gauss}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Setting and reduction}\label{sec:setting}
+
+\begin{lemma}[Time reversal]\label{lem:timerev}
+Let $v,\mathbf{A}$ be real and suppose $H_0(v,\mathbf{A})$ has a nondegenerate ground state $\Psi$. Then $\overline\Psi$ is the nondegenerate ground state of $H_0(v,-\mathbf{A})$, $\rho_{\overline\Psi}=\rho_\Psi$ and $\mathbf{j}_{\overline\Psi,-\mathbf{A}}=-\mathbf{j}_{\Psi,\mathbf{A}}$. If moreover $\mathbf{j}_{\Psi,\mathbf{A}}=0$ and $\nabla\times\mathbf{A}\ne0$, the pairs $(v,\mathbf{A})$ and $(v,-\mathbf{A})$ violate the total-current HK conjecture. (This is \cite[Lemma~2.2]{LC}, stated there for $N=2$.)
+\end{lemma}
+\begin{proof}
+Complex conjugation $K$ is antiunitary, preserves antisymmetry and satisfies $K(-i\nabla+\mathbf{A})K=-(-i\nabla-\mathbf{A})$, so $KH_0(v,\mathbf{A})K=H_0(v,-\mathbf{A})$ and $K$ maps eigenspaces to eigenspaces. Moreover $|\overline\Psi|=|\Psi|$ and $\mathbf{j}^{\mathrm p}_{\overline\Psi}=-\mathbf{j}^{\mathrm p}_\Psi$, so $\mathbf{j}_{\overline\Psi,-\mathbf{A}}=-\mathbf{j}^{\mathrm p}_\Psi-\rho_\Psi\mathbf{A}=-\mathbf{j}_{\Psi,\mathbf{A}}$. If the current vanishes, both pairs give $(\rho_\Psi,0)$, the scalar potentials agree, and $\mathbf{A}-(-\mathbf{A})=2\mathbf{A}$ has nonzero curl, so it is not a gradient. The argument is the one of \cite[Lemma~2.2]{LC}, written there for $N=2$; nothing in it depends on $N$.
+\end{proof}
+
+\begin{lemma}[Closed shells]\label{lem:slater}
+Suppose $h_{v,\mathbf{A}}$ has orthonormal eigenfunctions $\psi_1,\dots,\psi_N$ with eigenvalues $\epsilon_1\le\dots\le\epsilon_N$ and $\sigma(h_{v,\mathbf{A}})\setminus\{\epsilon_1,\dots,\epsilon_N\}\subset[\epsilon_N+\gamma,\infty)$ for some $\gamma>0$, where the eigenvalues $\epsilon_j$ are counted with multiplicity and their eigenspaces are spanned by the $\psi_j$. Then $\Psi=\psi_1\wedge\dots\wedge\psi_N$ is, up to a phase, the unique ground state of $H_0(v,\mathbf{A})$, it is isolated (the rest of the spectrum lies in $[\sum_j\epsilon_j+\gamma,\infty)$), and $\rho_\Psi=\sum_j|\psi_j|^2$, $\mathbf{j}^{\mathrm p}_\Psi=\sum_j\operatorname{Im}(\overline{\psi_j}\nabla\psi_j)$.
+\end{lemma}
+\begin{proof}
+Let $P_j$ be the projection onto $\psi_j$ and $P=\sum_jP_j$. By the spectral theorem $h:=h_{v,\mathbf{A}}\ge\sum_j\epsilon_jP_j+(\epsilon_N+\gamma)(1-P)=:h'$, and $H_0\ge H_0'$, the corresponding sum for $h'$. The operators $\sum_iP^{(i)}_j$ ($j=1,\dots,N$) and $K:=\sum_i(1-P)^{(i)}$ commute and act on $\bigwedge^NL^2$; on a joint eigenvector with $K=k$, the antisymmetry allows each $\psi_j$ to be occupied at most once, so $H_0'\ge\sum_{j\le N-k}\epsilon_j+k(\epsilon_N+\gamma)\ge\sum_{j=1}^N\epsilon_j+k\gamma$. The joint eigenspace with $k=0$ is $\bigwedge^N\operatorname{ran}P=\operatorname{span}\{\Psi\}$, on which $H_0=\sum_j\epsilon_j$. Hence $H_0-\sum_j\epsilon_j\ge\gamma$ on $\Psi^\perp$. The formulas for $\rho_\Psi$ and $\mathbf{j}^{\mathrm p}_\Psi$ follow from orthonormality, which removes all cross terms.
+\end{proof}
+
+For separable potentials $v=v_\perp(r)+v_\parallel(z)$ and an azimuthal field $\mathbf{A}=a(r)\mathbf{e}_\theta$ in cylindrical coordinates $(r,\theta,z)$, $h_{v,\mathbf{A}}=h_\perp\otimes1+1\otimes h_\parallel$ with $h_\parallel=-\partial_z^2+v_\parallel$ and $h_\perp\cong\bigoplus_{m\in\mathbb{Z}}\mathcal L_m$, where
+\[\mathcal L_m:=-\partial_r^2-\frac1r\partial_r+\Bigl(\frac mr+a(r)\Bigr)^2+v_\perp(r)\quad\text{on }L^2((0,\infty),r\,dr),\]
+acting on functions $u(r)e^{im\theta}$. An orbital $u(r)e^{im\theta}\chi(z)$ with real $u,\chi$ has $\rho=|u|^2\chi^2$ and $\mathbf{j}^{\mathrm p}=\frac mr|u|^2\chi^2\,\mathbf{e}_\theta$.
+
+\section{Every even \texorpdfstring{$N$}{N}}\label{sec:even}
+
+\begin{lemma}[Wells of P\"oschl--Teller type]\label{lem:wells}
+For any integer $M \ge 1$ and any $c > 0$, let $h_\parallel^{(M, L)} := -\partial_z^2 + v_\parallel^{(M, L)}(z)$ on $L^2(\mathbb{R})$, where
+\[v_\parallel^{(M, L)}(z) := c^2 - 2c^2 \sum_{j=1}^{M} \operatorname{sech}^2\!\bigl(c(z - jL)\bigr) \;\in\; C^\infty(\mathbb{R}) \cap L^\infty(\mathbb{R}).\]
+Then for every $L > 0$, $\sigma_{\mathrm{ess}}(h_\parallel^{(M, L)}) = [c^2, \infty)$; moreover, there exist $\delta_\pm(L) \to 0$ as $L \to \infty$ (for fixed $M, c$) such that for all sufficiently large $L$ (specifically $cL \ge 4$ and $c^2 - \delta_-(L) > \delta_+(L)$), $h_\parallel^{(M, L)}$ has exactly $M$ discrete eigenvalues $e_0 < e_1 < \dots < e_{M-1}$ (counted with multiplicity; simple by the 1D Wronskian criterion) inside $[-\delta_-(L), \delta_+(L)]$, while the remainder of its spectrum lies in $[c^2 - \delta_-(L), \infty)$. Moreover, the real orthonormal eigenfunctions $\chi_0, \dots, \chi_{M-1}$ satisfy $S_M(z) := \sum_{k=0}^{M-1} \chi_k(z)^2 > 0$ for every $z \in \mathbb{R}$.
+\end{lemma}
+\begin{proof}
+Since $v_\parallel^{(M, L)}(z) - c^2 \to 0$ as $|z| \to \infty$, Weyl's criterion gives $\sigma_{\mathrm{ess}}(h_\parallel^{(M, L)}) = [c^2, \infty)$. Let $h_{\parallel, 0} := -\partial_z^2 + c^2 - 2c^2 \operatorname{sech}^2(cz)$, whose unique bound state is $\chi_*(z) = \sqrt{c/2}\,\operatorname{sech}(cz)$ at eigenvalue $0$, with $\sigma(h_{\parallel, 0}) \setminus \{0\} = [c^2, \infty)$ (proved via $Q = \partial_z + c\tanh(cz)$ in \cite{LC}, Section~5.2, Step~4).
+
+Fix $\phi \in C^\infty(\mathbb{R})$ with $0 \le \phi \le 1$, $\phi(t) = 1$ for $|t| \le 1/4$, and $\phi(t) = 0$ for $|t| \ge 1/3$. For $j = 1, \dots, M$, define $\zeta_j(z) := \sin\!\bigl(\frac{\pi}{2}\phi((z - jL)/L)\bigr)$ (pairwise disjoint supports in $[jL - L/3, jL + L/3]$) and $\zeta_0(z) := \cos\!\bigl(\frac{\pi}{2}\sum_{j=1}^M \phi((z - jL)/L)\bigr)$. Then $\zeta_0, \dots, \zeta_M \in C^\infty(\mathbb{R})$, $\sum_{j=0}^M \zeta_j^2 \equiv 1$, and $\sum_{j=0}^M |\zeta_j'(z)|^2 = \frac{\pi^2}{4L^2}\sum_{j=1}^M |\phi'((z - jL)/L)|^2 \le C_\phi / L^2$.
+
+\begin{itemize}
+\item \emph{Upper bound on $e_0, \dots, e_{M-1}$:} The $M$ functions $\tilde\chi_j(z) := \zeta_j(z)\chi_*(z - jL)$ have pairwise disjoint supports, so by locality of $h_\parallel^{(M, L)}$ both $\langle \tilde\chi_j, \tilde\chi_k\rangle = 0$ and $\langle \tilde\chi_j, h_\parallel^{(M, L)}\tilde\chi_k\rangle = 0$ for all $j \neq k$. Since the other $M - 1$ wells are nonpositive, $\langle \tilde\chi_j, h_\parallel^{(M, L)} \tilde\chi_j \rangle \le \langle \tilde\chi_j, h_{\parallel, 0}(\cdot - jL)\tilde\chi_j \rangle = \int |\zeta_j'(z)|^2 \chi_*(z - jL)^2\,dz$ (by integration by parts using $h_{\parallel, 0}\chi_* = 0$). Since $\operatorname{supp}(\zeta_j') \subseteq \{|z - jL| \ge L/4\}$, $|\zeta_j'| \le \pi\|\phi'\|_\infty/(2L)$, and $\int_{|u|\ge L/4} \chi_*(u)^2\,du \le \int_{|u|\ge L/4} 2c e^{-2c|u|}\,du = 2 e^{-cL/2}$, for $cL \ge 4$ we have $\|\tilde\chi_j\|^2 \ge 1 - 2e^{-cL/2} \ge 1/2$ and
+  \[\frac{\langle \tilde\chi_j, h_\parallel^{(M, L)} \tilde\chi_j \rangle}{\|\tilde\chi_j\|^2} \le \frac{\pi^2 \|\phi'\|_\infty^2}{L^2} e^{-cL/2} =: \delta_+(L) \to 0.\]
+  By min-max, $e_0 \le \dots \le e_{M-1} \le \delta_+(L)$.
+\item \emph{Lower bound on $e_0$ and $e_M$:} By the IMS identity, for all $\psi \in H^1(\mathbb{R})$,
+  \[\langle \psi, h_\parallel^{(M, L)}\psi \rangle = \sum_{j=0}^M \langle \zeta_j \psi, h_\parallel^{(M, L)}(\zeta_j \psi) \rangle - \sum_{j=0}^M \int |\zeta_j'|^2 |\psi|^2\,dz.\]
+  On $\operatorname{supp}(\zeta_j)$ ($j \ge 1$), every $k \neq j$ satisfies $|z - kL| \ge 2L/3 > L/4$; on $\operatorname{supp}(\zeta_0)$, every $j \in [M]$ satisfies $|z - jL| \ge L/4$. Put $\delta_-(L) := 2c^2 M \operatorname{sech}^2(cL/4) + C_\phi / L^2 \to 0$. Then
+  \[\langle \psi, h_\parallel^{(M, L)}\psi \rangle \ge \sum_{j=1}^M \langle \zeta_j \psi, h_{\parallel, 0}(\cdot - jL)(\zeta_j \psi) \rangle + c^2 \|\zeta_0 \psi\|^2 - \delta_-(L)\|\psi\|^2.\]
+  Since $h_{\parallel, 0} \ge 0$ and $c^2 > 0$, this yields $e_0 \ge -\delta_-(L)$. Moreover, setting $W := \operatorname{span}\{\tilde\chi_1, \dots, \tilde\chi_M\}$ ($\dim W = M$), every $\psi \in H^1(\mathbb{R}) \cap W^\perp$ satisfies $\langle \zeta_j \psi, \chi_*(\cdot - jL) \rangle = \langle \psi, \tilde\chi_j \rangle = 0$ for all $j \in [M]$, hence $\langle \zeta_j \psi, h_{\parallel, 0}(\cdot - jL)(\zeta_j \psi) \rangle \ge c^2 \|\zeta_j \psi\|^2$. Summing over $j = 0, \dots, M$ yields $\langle \psi, h_\parallel^{(M, L)}\psi \rangle \ge (c^2 - \delta_-(L))\|\psi\|^2$, so min-max gives $e_M \ge c^2 - \delta_-(L)$.
+\item \emph{Positivity and simplicity:} For the lowest eigenvalue $e_0$ of a 1D Schr\"odinger operator with smooth bounded potential, the normalized ground state $\chi_0$ may be taken real and strictly positive everywhere on $\mathbb{R}$, and all $\chi_k$ may be chosen real (since $h_\parallel^{(M, L)}$ is real). Thus $S_M(z) \ge \chi_0(z)^2 > 0$ for every $z \in \mathbb{R}$. 
+\end{itemize}
+\end{proof}
+
+
+\begin{theorem}[Every even $N$, bounded potentials]\label{thm:even}
+For every integer $M \ge 1$, there exist real potentials $v \in C^\infty(\mathbb{R}^3) \cap L^\infty(\mathbb{R}^3)$ and $\mathbf{A} \in (C^\infty(\mathbb{R}^3) \cap L^\infty(\mathbb{R}^3))^3$ with $\nabla \times \mathbf{A} \neq 0$ such that $H_0(v, \mathbf{A})$ and $H_0(v, -\mathbf{A})$ on $\bigwedge^{2M} L^2(\mathbb{R}^3)$ each have a simple, isolated ground state with identical strictly positive density $\rho > 0$ everywhere on $\mathbb{R}^3$ and identically zero total current $\mathbf{j} \equiv 0$.
+\end{theorem}
+\begin{proof}
+Take the planar pair $(v_{\perp, t_*}(r), a_{t_*}(r)\mathbf{e}_\theta)$ of \cite{LC} Theorem~3.1(ii) (Step~4 of the proof in Section~5.2 of \cite{LC}): both potentials are smooth and bounded on $\mathbb{R}^2$, $\mathbf{A}(x, y, z) := a_{t_*}(r)\mathbf{e}_\theta \in (C^\infty(\mathbb{R}^3) \cap L^\infty(\mathbb{R}^3))^3$ has $B_z(r) > 0$ everywhere ($B_z(0) = 2t_* > 0$), and the planar operator $h_\perp$ has $\sigma_{\mathrm{ess}}(h_\perp) = [441/4, \infty)$ with simple lowest two eigenvalues $0$ (eigenfunction $C_0 f_{t_*}(r)$, $m = 0$, $f_{t_*} > 0$ everywhere) and $\lambda = 20$ (eigenfunction $C_0 q_{t_*}(r) f_{t_*}(r) e^{-i\theta}$, $m = -1$), separated from the rest of $\sigma(h_\perp)$: $\Sigma_\perp:=\inf\bigl(\sigma(h_\perp)\setminus\{0,20\}\bigr)>20$, since $\sigma_{\mathrm{ess}}(h_\perp)=[441/4,\infty)$ and eigenvalues below it are isolated. Set $c := 5$ ($c^2 = 25 > 20$), and choose $L$ large enough in Lemma~\ref{lem:wells} that $\delta_+(L) + \delta_-(L) < \min(10, \Sigma_\perp - 20, 5)$ and $c^2 - \delta_-(L) > 20 + \delta_+(L)$. Put $v(x, y, z) := v_{\perp, t_*}(r) + v_\parallel^{(M, L)}(z) \in C^\infty(\mathbb{R}^3) \cap L^\infty(\mathbb{R}^3)$.
+
+For the tensor sum $h_{v, \mathbf{A}} = h_\perp \otimes 1 + 1 \otimes h_\parallel^{(M, L)}$, the $2M$ orthonormal orbitals
+\[\psi_{0, k}(r, \theta, z) := C_0 f_{t_*}(r)\chi_k(z), \qquad \psi_{-, k}(r, \theta, z) := C_0 q_{t_*}(r) f_{t_*}(r) e^{-i\theta}\chi_k(z) \qquad (0 \le k \le M - 1)\]
+have eigenvalues $e_k \in [-\delta_-, \delta_+]$ and $20 + e_k \in [20 - \delta_-, 20 + \delta_+]$, while every other spectral value lies in $[\min(\Sigma_\perp, c^2) - \delta_-, \infty)$, strictly above $20 + \delta_+$. Hence their Slater determinant $\Psi_{2M}$ is the unique, simple, isolated ground state of $H_0(v, \mathbf{A})$. Its density and paramagnetic current are
+\[\rho(r, z) = C_0^2\bigl(1 + q_{t_*}(r)^2\bigr) f_{t_*}(r)^2 S_M(z) > 0, \qquad \mathbf{j}^{\mathrm{p}}(r, z) = -\frac{C_0^2 q_{t_*}(r)^2 f_{t_*}(r)^2}{r} S_M(z)\,\mathbf{e}_\theta,\]
+because every $\chi_k$ is real (so $j^{\mathrm{p}}_r = j^{\mathrm{p}}_z = 0$). Both $\rho$ and $\mathbf{j}^{\mathrm p}$ carry the common factor $S_M(z)$, so $\mathbf{j}^{\mathrm p}+\rho\mathbf{A}=S_M(z)C_0^2f_{t_*}^2\bigl(-q_{t_*}^2/r+(1+q_{t_*}^2)a_{t_*}\bigr)\mathbf{e}_\theta$, which vanishes because of $a_{t_*}(r) = q_{t_*}(r)^2/(r(1 + q_{t_*}(r)^2))$, yielding $\mathbf{j}_{\Psi_{2M}, \mathbf{A}} = \mathbf{j}^{\mathrm{p}} + \rho \mathbf{A} \equiv 0$ everywhere (and on the axis by continuity). Time reversal gives the claim for $-\mathbf{A}$.
+\end{proof}
+
+
+\section{A Gaussian family: \texorpdfstring{$N\in\{3,5,7\}$}{N in {3,5,7}} and their multiples}\label{sec:gauss}
+
+Fix an integer $N_0 \ge 2$. For $u = (u_1, \dots, u_{N_0 - 1}) \in \mathbb{R}^{N_0 - 1}$, set $u_0 := 0$, $t_k := e^{u_k} > 0$, $s := r^2 = x^2 + y^2$, and
+\[P(s) := \sum_{k=0}^{N_0 - 1} t_k s^k, \qquad p_k(s) := \frac{t_k s^k}{P(s)}, \qquad f(s) := \frac{s P'(s)}{P(s)} = \mathbb{E}_{p(s)}[K],\]
+where $K \in \{0, \dots, N_0 - 1\}$ has probability vector $p(s)$. Differentiating gives
+\[f'(s) = \frac{(P'(s) + s P''(s))P(s) - s P'(s)^2}{P(s)^2} = \frac{\operatorname{Var}_{p(s)}(K)}{s} > 0 \qquad (s > 0),\]
+with $f'(0) = t_1 > 0$. Define the vector and planar scalar potentials
+\[\mathbf{A}(x, y, z) := a(r)\mathbf{e}_\theta = \frac{P'(r^2)}{P(r^2)}(-y, x, 0), \qquad B_z(r) := \frac{1}{r}\frac{d}{dr}\bigl(ra(r)\bigr) = 2f'(r^2) > 0,\]
+\[v_\perp(x, y) := r^2 - 2 - B_z(r) + 2 r a(r) = r^2 - 2 - 2f'(r^2) + 2f(r^2).\]
+Because $P(s) \ge 1$ for all $s \ge 0$, both $\mathbf{A}$ and $v_\perp$ are $C^\infty$ on $\mathbb{R}^3$, $\mathbf{A}$ is bounded with $|\mathbf{A}(x)| = O(1/r)$ and $\nabla \cdot \mathbf{A} = 0$, $\nabla \times \mathbf{A} = B_z(r)\mathbf{e}_z$ is strictly positive everywhere ($B_z(0) = 2t_1 > 0$), and $v_\perp(x, y) \sim r^2 + 2(N_0 - 2) \to +\infty$ as $r \to \infty$ (so $h_\perp$ is essentially self-adjoint on $C_c^\infty(\mathbb{R}^2)$ with compact resolvent and purely discrete spectrum, by relative boundedness, in the sense of forms and of operators, of $2\mathbf{A}\cdot(-i\nabla_\perp) + |\mathbf{A}|^2 + (v_\perp - r^2)$ with respect to $-\Delta_\perp + r^2$).
+
+\begin{lemma}[Normalisation as a convex problem]\label{lem:convex}
+Define $\Phi : \mathbb{R}^{N_0 - 1} \to \mathbb{R}$ by
+\[\Phi(u) := \int_0^\infty e^{-s} \log\!\left(1 + \sum_{k=1}^{N_0 - 1} e^{u_k} s^k\right)ds - \frac{1}{N_0}\sum_{k=1}^{N_0 - 1} u_k.\]
+Then $\Phi$ is $C^\infty$, strictly convex, and coercive on $\mathbb{R}^{N_0 - 1}$, so it has a unique global minimizer $u^*$, characterized by $I_k(u^*) := \int_0^\infty e^{-s} p_k(s)\,ds = \frac{1}{N_0}$ for all $k = 0, \dots, N_0 - 1$ (since $\sum_{k=0}^{N_0-1} I_k = 1$). Moreover, for any $u_0 \in \mathbb{R}^{N_0-1}$ and $r > 0$, setting $H_0 := \nabla^2\Phi(u_0)$:
+\begin{enumerate}[label=(\arabic*)]
+\item For every $u \in \overline{B_2(u_0, r)}$ and all $s \ge 0$, $e^{-2r} p_k^{(0)}(s) \le p_k(s) \le e^{2r} p_k^{(0)}(s)$ ($0 \le k \le N_0 - 1$).
+\item For every $u \in \overline{B_2(u_0, r)}$, $\nabla^2\Phi(u) \succeq e^{-2r} H_0$. Hence if $\|\nabla\Phi(u_0)\|_2 < \frac{1}{2} e^{-2r} \lambda_{\min}(H_0)\,r$, then $u^* \in B_2(u_0, r)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Differentiating under the integral sign gives $\partial_k \Phi(u) = I_k(u) - 1/N_0$ and $(\nabla^2 \Phi(u))_{kj} = \delta_{kj} I_k(u) - \int_0^\infty e^{-s} p_k(s) p_j(s)\,ds$. For any $w \in \mathbb{R}^{N_0-1}$, putting $w_0 := 0$,
+\[w^T \nabla^2\Phi(u) w = \int_0^\infty e^{-s}\operatorname{Var}_{p(s)}(w_K)\,ds = \int_0^\infty e^{-s} \min_{c \in \mathbb{R}} \sum_{k=0}^{N_0-1} p_k(s)(w_k - c)^2\,ds, \tag{V}\]
+which is strictly positive for $w \neq 0$ (since $p_k(s) > 0$ for $s > 0$ and $w_0 = 0$). For coercivity, putting $M(u) := \max_{0 \le k \le N_0-1} u_k \ge 0$ and choosing $k^*$ attaining $M(u)$, we have $\log P(s) \ge u_{k^*} + k^* \log s$, hence $\int_0^\infty e^{-s}\log P(s)\,ds \ge M(u) - C_{N_0}$ (with $C_{N_0} := (N_0 - 1)\int_0^1 e^{-s}|\log s|\,ds$), so $\Phi(u) \ge \frac{1}{N_0}\sum_{k=0}^{N_0-1}(M(u) - u_k) - C_{N_0} \to +\infty$ as $\|u\|_\infty \to \infty$ (since $u_0 = 0$ forces $\max_k (M(u) - u_k) \ge \frac{1}{2}\|u\|_\infty$).
+
+For (1), $\|u - u_0\|_2 \le r$ implies $|u_k - u_k^0| \le r$ for all $k$, so $e^{-r} t_k^0 \le t_k \le e^r t_k^0$, $e^{-r} P_0(s) \le P(s) \le e^r P_0(s)$, and $e^{-2r} p_k^{(0)}(s) \le p_k(s) \le e^{2r} p_k^{(0)}(s)$. Substituting into (V) gives $w^T\nabla^2\Phi(u)w \ge e^{-2r} w^T H_0 w$. By Taylor's theorem, for every $u \in \partial B_2(u_0, r)$,
+\[\Phi(u) - \Phi(u_0) = \langle\nabla\Phi(u_0), u - u_0\rangle + \int_0^1 (1 - \tau)(u - u_0)^T\nabla^2\Phi(u_0 + \tau(u - u_0))(u - u_0)\,d\tau\]
+\[\ge -\|\nabla\Phi(u_0)\|_2\,r + \frac{1}{2} e^{-2r}\lambda_{\min}(H_0)\,r^2 > 0.\]
+Thus the minimum of $\Phi$ on $\overline{B_2(u_0, r)}$ lies strictly inside $B_2(u_0, r)$, where $\nabla\Phi = 0$; by strict convexity, that point is $u^*$.
+\end{proof}
+
+
+\begin{lemma}[Factorisation and reduction to two scalar inequalities]\label{lem:darboux}
+For any $N_0 \ge 2$ and any $t_1, \dots, t_{N_0-1} > 0$, let $u_k(r) := r^k e^{-r^2/2} P(r^2)^{-1/2}$ ($k \ge 0$). Then:
+\begin{enumerate}[label=(\arabic*)]
+\item For every integer $k \ge 0$, setting $D_k := \partial_r + r + a(r) - k/r$, we have $\mathcal{L}_{-k} - 2k = D_k^* D_k \ge 0$ and $D_k u_k = 0$, so $2k$ is a simple ground-state eigenvalue of $\mathcal{L}_{-k}$ (with eigenfunction $u_k e^{-ik\theta} \in \mathcal{S}(\mathbb{R}^2) \subset \operatorname{dom}(h_\perp)$). In particular, $\mathcal{L}_{-k} \ge 2N_0 > 2(N_0 - 1)$ for all $k \ge N_0$.
+\item For every integer $k \in \{0, \dots, N_0 - 1\}$, every excited eigenvalue $E > 2k$ of $\mathcal{L}_{-k}$ satisfies
+\[E \;\ge\; \inf_{s > 0}\bigl(s + 2f(s) + 2f'(s)\bigr). \tag{I1}\]
+\item For every integer $m \ge 1$, every eigenvalue $E$ of $\mathcal{L}_{+m}$ satisfies
+\[E \;\ge\; \inf_{s > 0}\!\left(s + 2f(s) - 2f'(s) - 2 + \frac{(1 + f(s))^2}{s}\right). \tag{I2}\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Put $U_k(r) := r + a(r) - k/r$. In $L^2((0, \infty), r\,dr)$, $D_k^* = -\partial_r - 1/r + U_k$, so
+\[D_k^* D_k = -\partial_r^2 - \frac{1}{r}\partial_r + U_k^2 - U_k' - \frac{U_k}{r}, \qquad D_k D_k^* = -\partial_r^2 - \frac{1}{r}\partial_r + U_k^2 + U_k' + \frac{1}{r^2} - \frac{U_k}{r}.\]
+Using $U_k^2 = r^2 + (a - k/r)^2 + 2ra - 2k$ and $U_k' + U_k/r = 2 + (ra)'/r = 2 + B_z(r)$ gives $D_k^* D_k = \mathcal{L}_{-k} - 2k$ directly. Since $u_k(r) = r^k \tilde u(r^2)$ satisfies $u_k'/u_k = k/r - r - a = -U_k$, we have $D_k u_k = 0$. Every smooth sector-$(-k)$ function $\psi$ has $\psi(r) = r^k \tilde\psi(r^2)$, so $D_k \psi = O(r^{k+1})$ near $r = 0$, the boundary term at $r = 0$ vanishes, and $\langle\psi, (\mathcal{L}_{-k} - 2k)\psi\rangle = \|D_k \psi\|^2 \ge 0$ with equality iff $\psi \in \operatorname{span}(u_k)$. This proves (1).
+
+For (2), let $\psi \in \operatorname{dom}(\mathcal{L}_{-k}) \cap u_k^\perp$ be an eigenfunction with eigenvalue $E > 2k$. Since $h_\perp$ has smooth coefficients, $\psi e^{-ik\theta} \in C^\infty(\mathbb{R}^2)$ decays super-exponentially as $r \to \infty$ and satisfies $\psi(r) = c_0 r^k + c_1 r^{k+2} + \cdots$ near $r = 0$. Thus $w := D_k \psi \neq 0$ satisfies $w(r) = O(r^{k+1})$ near $r = 0$ and $D_k^* w = O(r^k)$, so integration by parts has zero boundary term at $r = 0$ and gives $(E - 2k)\|w\|^2 = \langle w, D_k D_k^* w\rangle$. Computing $D_k D_k^* + 2k = (\mathcal{L}_{-k} + 2 + 2a' + (2k + 1)/r^2) = \mathcal{L}_{-(k+1)} + 2 + 2B_z(r)$ (using $\mathcal{L}_{-(k+1)} - \mathcal{L}_{-k} = (2k+1)/r^2 - 2a/r$) yields
+\[D_k D_k^* + 2k = -\partial_r^2 - \frac{1}{r}\partial_r + \frac{(k + 1 - f(s))^2}{s} + s + 2f(s) + 2f'(s) \;\ge\; -\partial_r^2 - \frac{1}{r}\partial_r + s + 2f(s) + 2f'(s).\]
+Since $w(r) = O(r^{k+1})$ implies $r w'(r) w(r) = O(r^{2k+2}) \to 0$ as $r \to 0^+$, fixing a smooth radial cutoff $\eta_R(r) = \eta(r/R)$ ($0 \le \eta \le 1$, $\eta = 1$ on $[0,1]$, $\eta = 0$ on $[2,\infty)$, $|\eta'| \le 2$) gives, via IMS/integration by parts for $H_w := -\partial_r^2 - r^{-1}\partial_r + V_k(r)$ with $V_k(r) := \frac{(k+1-f(s))^2}{s} + s + 2f(s) + 2f'(s)$ and $(H_w - E)w = 0$:
+\begin{multline*}\int_0^\infty V_k(r)\eta_R(r)^2 |w(r)|^2 r\,dr \le \int_0^\infty \bigl(|\partial_r(\eta_R w)|^2 + V_k \eta_R^2 |w|^2\bigr) r\,dr\\ = E\|\eta_R w\|^2 + \int_0^\infty |\eta_R'(r)|^2 |w(r)|^2 r\,dr \le \left(E + \frac{4}{R^2}\right)\|w\|^2.\end{multline*}
+(The same cutoff argument justifies $(E - 2k)\|w\|^2 = \langle w, D_k D_k^* w\rangle$ at $r \to \infty$.) Letting $R \to \infty$ and using Fatou's lemma yields $E \ge \inf_{s > 0} V_k(s) \ge \inf_{s > 0}(s + 2f(s) + 2f'(s))$ (note also that the exact eigenfunction $\psi e^{-ik\theta}$ obeys Agmon super-exponential decay since $v_\perp \sim r^2$ and $\mathbf{A} \in L^\infty$), proving (2).
+
+For (3), for any $m \ge 1$ and $f(s) \ge 0$, the potential of $\mathcal{L}_{+m}$ is
+\[\frac{(m + f(s))^2}{s} + s - 2 - 2f'(s) + 2f(s) \;\ge\; \frac{(1 + f(s))^2}{s} + s + 2f(s) - 2f'(s) - 2,\]
+and the nonnegative radial kinetic energy yields (3).
+\end{proof}
+
+
+\begin{lemma}[Polynomial barriers]\label{lem:barrier}
+For any $u_0 \in \mathbb{R}^{N_0-1}$ and $r > 0$, let $f_0, f_0'$ correspond to $u_0$, and choose rationals $0 < \mathrm{em} \le e^{-2r}$, $\mathrm{ep} \ge e^{2r}$, $0 < \mathrm{em4} \le e^{-4r}$. Then for every $u \in \overline{B_2(u_0, r)}$ and every $s > 0$ (and at $s = 0$ for the $P_1$ inequality by continuity),
+\[P_0(s)^2\bigl(s + 2f(s) + 2f'(s) - 2(N_0 - 1)\bigr) \;\ge\; P_1(s) := s P_0^2 + 2\,\mathrm{em}\bigl(s P_0' P_0 + \tilde f'_0\bigr) - 2(N_0 - 1) P_0^2,\]
+\[s P_0(s)^2\bigl(W_{+1}(s) - 2(N_0 - 1)\bigr) \;\ge\; P_2(s),\]\[P_2(s) := s^2 P_0^2 + 2\,\mathrm{em}\,s^2 P_0' P_0 - 2\,\mathrm{ep}\,s\tilde f'_0 - 2(\mathrm{ep} - \mathrm{em4}) s^2 (P_0')^2 - 2 N_0 s P_0^2 + (P_0 + \mathrm{em}\,s P_0')^2,\]
+where $\tilde f'_0(s) := (P_0'(s) + s P_0''(s)) P_0(s) - s P_0'(s)^2$ is the numerator of $f_0'(s)$, and $W_{+1}(s):=s + 2f(s) - 2f'(s) - 2 + (1 + f(s))^2/s$ is the function inside the infimum in (I2).
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:convex}(1), $e^{-2r} p_k^{(0)}(s) \le p_k(s) \le e^{2r} p_k^{(0)}(s)$. Hence $\mathrm{em}\,f_0(s) \le f(s) \le \mathrm{ep}\,f_0(s)$, and
+\[s f'(s) = \min_{c \in \mathbb{R}} \sum_{k=0}^{N_0-1} p_k(s)(k - c)^2 \ge e^{-2r}\min_{c \in \mathbb{R}} \sum_{k=0}^{N_0-1} p_k^{(0)}(s)(k - c)^2 = e^{-2r} s f_0'(s) \ge \mathrm{em}\,s f_0'(s),\]
+while $s f'(s) = \mathbb{E}[K^2] - \mathbb{E}[K]^2 \le e^{2r}\mathbb{E}_0[K^2] - e^{-4r}\mathbb{E}_0[K]^2 = e^{2r} s f_0'(s) + (e^{2r} - e^{-4r}) f_0(s)^2 \le \mathrm{ep}\,s f_0'(s) + (\mathrm{ep} - \mathrm{em4}) f_0(s)^2$. Substituting these bounds and clearing denominators by $P_0(s)^2 > 0$ (and $s P_0(s)^2 > 0$) gives $P_1$ and $P_2$.
+\end{proof}
+
+
+\begin{theorem}[$N_0\in\{3,5,7\}$ and their multiples; computer-assisted]\label{thm:gauss}
+For each $N_0 \in \{3, 5, 7\}$ (and benchmark $N_0 = 2$ from \cite{LC} Theorem~3.1(i)), let $u^* \in \mathbb{R}^{N_0-1}$ be the unique minimizer of $\Phi$ from Lemma~\ref{lem:convex}, and let $(v_\perp, \mathbf{A})$ be the corresponding smooth potentials above (with $\mathbf{A} \in (C^\infty(\mathbb{R}^3) \cap L^\infty(\mathbb{R}^3))^3$ and $\nabla \times \mathbf{A} = B_z(r)\mathbf{e}_z \neq 0$). Then:
+\begin{enumerate}[label=(\arabic*)]
+\item (Exact Gaussian density, $M = 1$): For every $c > N_0 - 1$, setting $v(x, y, z) := v_\perp(x, y) + c^2 z^2 - c \in C^\infty(\mathbb{R}^3)$, the Hamiltonians $H_0(v, \pm\mathbf{A})$ on $\bigwedge^{N_0} L^2(\mathbb{R}^3)$ each have a simple, isolated ground state with identical Gaussian density $\rho(x, y, z) = \frac{N_0}{\pi}\sqrt{\frac{c}{\pi}}\,e^{-x^2 - y^2 - cz^2} > 0$ and identically zero total current $\mathbf{j} \equiv 0$.
+\item (All multiples $N = N_0 M$, $M \ge 1$): For every integer $M \ge 1$, setting $c := \sqrt{2N_0 + 1}$ and $v(x, y, z) := v_\perp(x, y) + v_\parallel^{(M, L)}(z) \in C^\infty(\mathbb{R}^3)$ for sufficiently large $L$, the Hamiltonians $H_0(v, \pm\mathbf{A})$ on $\bigwedge^{N_0 M} L^2(\mathbb{R}^3)$ each have a simple, isolated ground state with identical strictly positive density $\rho > 0$ and identically zero total current $\mathbf{j} \equiv 0$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For each $N_0 \in \{2, 3, 5, 7\}$, the pure-integer verifier \texttt{verify/gaussian\_family.py} certifies (using outward-rounded fixed-point integer intervals at scale $D = 10^{18}$ with Leibniz-rule second-derivative midpoint remainder bounds and exact tail bound $e^{-S_{\max}}$, exact \texttt{Fraction} Sylvester leading principal minors for $\lambda_{\min}(H_0)$, and exact primitive-integer Sturm sequences for $P_1, P_2$ on $[0, \infty)$):
+\begin{center}\small\begin{tabular}{@{}rrrrrr@{}}\toprule $N_0$ & $r$ & $\|\nabla\Phi(u_0)\|_2$ & $\tfrac12e^{-2r}\mu_0r$ & $\mu_0\le\lambda_{\min}(H_0)$ & $\deg P_1,P_2$\\\midrule $2$ & $1/100$ & $\le1.05\times10^{-4}$ & $7.34\times10^{-4}$ & $\ge0.1498$ & $3,4$\\ $3$ & $1/100$ & $\le4.43\times10^{-5}$ & $2.93\times10^{-4}$ & $\ge0.0599$ & $5,6$\\ $5$ & $1/100$ & $\le1.18\times10^{-5}$ & $8.79\times10^{-5}$ & $\ge0.0179$ & $9,10$\\ $7$ & $1/200$ & $\le4.18\times10^{-6}$ & $1.97\times10^{-5}$ & $\ge0.0079$ & $13,14$\\ \bottomrule\end{tabular}\\[2pt]\parbox{0.9\textwidth}{\footnotesize Centres $t^{(0)}=e^{u_0}$: $N_0=2$: (1.639189); $N_0=3$: (2.500703, 2.628612); $N_0=5$: (4.476798, 8.779505, 9.890050, 7.161662); $N_0=7$: (6.488053, 19.275487, 34.434418, 40.924757, 34.014302, 20.423444). In every row the Sturm count of real roots of $P_1$ and of $P_2$ on $[0,\infty)$ is $0$. Printed bounds are rounded outward.}\end{center}
+By Lemma~\ref{lem:convex}(2), $u^* \in B_2(u_0, r)$. Since $P_1(0) > 0$, $P_2(0) = 1 > 0$, both leading coefficients are positive, and both polynomials are square-free with $0$ real roots on $[0, \infty)$, Lemma~\ref{lem:barrier} implies $P_1(s) > 0$ and $P_2(s) > 0$ for all $s \ge 0$. Because $\deg P_1 = 2N_0 - 1 > \deg P_0^2 = 2N_0 - 2$ and $\deg P_2 = 2N_0 > \deg(s P_0^2) = 2N_0 - 1$ with $P_2(0) = 1 > 0$, the rational functions $P_1(s)/P_0(s)^2$ and $P_2(s)/(s P_0(s)^2)$ tend to $+\infty$ at their open endpoints ($s \to +\infty$, and $s \to 0^+$ for $P_2/(s P_0^2)$), so both have strictly positive infima on $(0, \infty)$: $P_1/P_0^2$ is continuous and positive on the closed half-line $[0,\infty)$ and tends to $+\infty$, so it has a positive minimum on $[0,\infty)$, and $P_2/(sP_0^2)$ is continuous and positive on $(0,\infty)$ and tends to $+\infty$ at both ends. By Lemma~\ref{lem:darboux}, the lowest $N_0$ eigenvalues of $h_\perp$ are precisely the simple eigenvalues $0, 2, \dots, 2(N_0 - 1)$ with eigenfunctions $\phi_{-k}(r, \theta) = \sqrt{N_0/\pi}\,\sqrt{t_k^*} u_k(r) e^{-ik\theta}$ ($0 \le k \le N_0 - 1$), and all remaining eigenvalues of $h_\perp$ lie in $[\Sigma_\perp, \infty)$, where $\Sigma_\perp>2(N_0-1)$ is the infimum of the rest of the (purely discrete) spectrum of $h_\perp$.
+
+\begin{itemize}
+\item In (1), $h_\parallel = -\partial_z^2 + c^2 z^2 - c$ has spectrum $\{2c\ell : \ell \ge 0\}$ with simple ground state $\chi_0(z) = (c/\pi)^{1/4} e^{-cz^2/2}$ and $2c > 2(N_0 - 1)$. Thus $\{\phi_{-k}\chi_0\}_{k=0}^{N_0-1}$ is a closed shell strictly separated from the rest of $\sigma(h_{v, \mathbf{A}})$. Because $N_0 I_k(u^*) = 1$, each orbital is normalized; their Slater determinant has $\rho(x, y, z) = \frac{N_0}{\pi}\sqrt{\frac{c}{\pi}} e^{-r^2 - cz^2}\frac{\sum_k t_k^* r^{2k}}{P(r^2)} = \frac{N_0}{\pi}\sqrt{\frac{c}{\pi}} e^{-x^2 - y^2 - cz^2} > 0$, and $\mathbf{j}^{\mathrm{p}} = -\rho \frac{r P'(r^2)}{P(r^2)}\mathbf{e}_\theta = -\rho\mathbf{A}$, so $\mathbf{j} \equiv 0$.
+\item In (2), apply Lemma~\ref{lem:wells} with $c^2 = 2N_0 + 1 > 2N_0$ and $L$ large enough that $\delta_+(L) + \delta_-(L) < \min(1, \Sigma_\perp - 2(N_0 - 1), 3)$. Then $\{\phi_{-k}\chi_j\}_{0\le k < N_0,\, 0\le j < M}$ is a closed shell strictly separated from the rest of $\sigma(h_{v, \mathbf{A}})$, with $\rho = \frac{N_0}{\pi} e^{-r^2} S_M(z) > 0$ and $\mathbf{j}^{\mathrm{p}} = -\rho\mathbf{A}$, so $\mathbf{j} \equiv 0$.
+\end{itemize}
+Time reversal (Lemma~\ref{lem:timerev}) completes both parts.
+\end{proof}
+
+
+\begin{remark}
+Lemmas~\ref{lem:convex}--\ref{lem:barrier} hold for every $N_0\ge2$. That the infima in (I1) and (I2) exceed $2(N_0-1)$ is certified here only for $N_0\in\{2,3,5,7\}$. A proof of this for every $N_0$ would cover every particle number $N\ge2$; we do not claim one.
+\end{remark}
+
+\section{Proof of Theorem~\ref{thm:main}; spin}\label{sec:proofmain}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+If $N$ is even, use Theorem~\ref{thm:even}; it gives bounded potentials, an azimuthal (hence divergence-free) field and $\nabla\times\mathbf{A}\ne0$. If $N$ is odd, then $N=N_0M$ with $N_0\in\{3,5,7\}$ and $M\ge1$ odd; (even $N$ divisible by $3,5,7$ are also covered by Theorem~\ref{thm:gauss}, with unbounded $v$); use Theorem~\ref{thm:gauss}, part~(1) for $M=1$ and part~(2) for $M\ge2$. There $\mathbf{A}=a(r)\mathbf{e}_\theta$ is smooth, bounded and divergence free, $\nabla\times\mathbf{A}=B_z\mathbf{e}_z$ with $B_z>0$, $v_\perp(x,y)-(x^2+y^2)=-2-2f'(r^2)+2f(r^2)$ is bounded, and the axial potential ($c^2z^2-c$, or the bounded chain of wells) is bounded on slabs. In every case Lemma~\ref{lem:timerev} turns the zero-current ground state into a pair of gauge-inequivalent potentials with the same $(\rho,\mathbf{j})$, so the conjecture fails in any class $\mathcal P$ containing both pairs.
+\end{proof}
+
+\begin{corollary}[Spin-$\tfrac12$ without Zeeman coupling]\label{cor:spin}
+Let $N=2N_{\mathrm{orb}}$ with $N_{\mathrm{orb}}\ge2$ divisible by $2$, $3$, $5$ or $7$. For spin-$\tfrac12$ fermions with the spin-independent one-particle operator $h_{v,\mathbf{A}}\otimes1_{\mathbb{C}^2}$ and $H_0=\sum_{j=1}^N(h_{v,\mathbf{A}}\otimes1)^{(j)}$ on $\bigwedge^{N}(L^2(\mathbb{R}^3)\otimes\mathbb{C}^2)$, the total-current HK conjecture fails, with smooth bounded potentials when $N_{\mathrm{orb}}$ is even (that is, $4\mid N$); for odd $N_{\mathrm{orb}}$, for instance $N=6$, the potentials of Theorem~\ref{thm:gauss} are used and $v$ is unbounded.
+\end{corollary}
+\begin{proof}
+Take the potentials of Theorem~\ref{thm:main} for $N_{\mathrm{orb}}$ particles; its proof provides $N_{\mathrm{orb}}$ lowest spatial orbitals $\psi_1,\dots,\psi_{N_{\mathrm{orb}}}$ of $h_{v,\mathbf{A}}$ separated by a gap $\gamma$ from the rest of the spectrum. The operator $h_{v,\mathbf{A}}\otimes1$ has the $2N_{\mathrm{orb}}$ orthonormal eigenfunctions $\psi_j\otimes e_\uparrow$, $\psi_j\otimes e_\downarrow$, with the same eigenvalues, and the rest of its spectrum lies at least $\gamma$ higher. Lemma~\ref{lem:slater}, applied on $L^2(\mathbb{R}^3)\otimes\mathbb{C}^2$ (its proof uses only the spectral theorem), gives the unique ground state, with spin-summed density $2\rho>0$ and total current $2\mathbf{j}=0$. Lemma~\ref{lem:timerev} applies verbatim, with complex conjugation acting componentwise in the fixed spin basis $e_\uparrow,e_\downarrow$. For $N=4$ this is \cite[Remark~3.3]{LC}.
+\end{proof}
+
+\section{Verification}\label{sec:verify}
+
+The archive contains three verification programs (Python~3.9 or later, standard library only); each refuses to run under \texttt{python3 -O}.
+\begin{itemize}
+\item \texttt{verify/gaussian\_family.py} checks the finitely many inequalities used in the proof of Theorem~\ref{thm:gauss}: for $N_0\in\{2,3,5,7\}$ it encloses $\|\nabla\Phi(u_0)\|_2$ and $H_0=\nabla^2\Phi(u_0)$ in outward-rounded fixed-point integer intervals (scale $10^{18}$; the integrals by the midpoint rule with second-derivative remainders and the tail bound $e^{-S_{\max}}$), proves $\lambda_{\min}(H_0)\ge\mu_0$ by exact leading principal minors, checks the inequality of Lemma~\ref{lem:convex}(2), and shows by exact Sturm sequences that $P_1$ and $P_2$ of Lemma~\ref{lem:barrier} have no root on $[0,\infty)$. It also spot-checks the identities of Lemma~\ref{lem:darboux} at three rational points ($N_0=2$ is a calibration against \cite[Theorem~3.1(i)]{LC}).
+\item \texttt{verify/check.py} runs it, requires its final line, checks the reported radii, degrees and Sturm counts, compares the printed bounds with independent floating-point estimates of $\|\nabla\Phi(u_0)\|_2$ and $\lambda_{\min}(H_0)$, and prints
+\begin{verbatim}
+check: all assertions held: Theorem 4.4 (N_0 = 2, 3, 5, 7)
+\end{verbatim}
+\item \texttt{verify/stress.py} tries to break the statements by other routes, in floating point with stated tolerances: Newton iteration for $\nabla\Phi=0$ with an independent quadrature (the estimated root lies within $r/4$ of $u_0$); the margins of (I1), (I2) on a dense grid; finite-volume radial spectra of $h_\perp$ for $N_0=2,3,5$ (exactly one discretised level below $2(N_0-1)+0.2$, within $0.02$ of $2k$, in each sector $m=-k$ with $0\le k<N_0$, and none below $2(N_0-1)+0.2$ elsewhere for $-N_0-2\le m\le3$); the identities of Lemma~\ref{lem:darboux} at 72 random draws of a rational polynomial and point (exact); discretised level counts for Lemma~\ref{lem:wells} with $c=5$ (for $L=2$ and $M=1,\dots,4$ exactly $M$ discretised levels below $12.5$; for $L=0.05$ and $M=3$ only two, consistent with the separation hypothesis of the lemma); the identities $\mathcal L_0f_t=0$, $\mathcal L_{-1}(q_tf_t)=20q_tf_t$ for the planar pair of \cite{LC} used in Theorem~\ref{thm:even} (these check the algebra of the formulas, since $U_t'$ cancels in both residuals, not the spectral ordering) and the positivity of $U_t'+a_t/r$; four negative controls (known-false statements that \texttt{gaussian\_family.py -{}-mutate} must refute) and 3 mutations (altered copies of \texttt{gaussian\_family.py}: a wrong centre for $N_0=3$ and for $N_0=5$, and radius $1/100$ for $N_0=7$), each rejected by the expected assertion (the gradient bound, or two positive real roots of $P_2$), whose message must equal the one the unaltered routine produces for the altered input. It prints
+{\footnotesize\begin{verbatim}
+stress: all assertions held: 1050 checks, 4 negative controls, 3 mutations rejected
+\end{verbatim}}
+\end{itemize}
+On an Apple M5 Max (macOS, Python 3, one thread), \texttt{check.py} takes 2~s and \texttt{stress.py} 5~s. The programs check the stated finite inequalities; they do not check the analytic parts of the proofs (Lemmas~\ref{lem:wells}, \ref{lem:convex}, \ref{lem:darboux}, \ref{lem:barrier} and the reductions in Theorems~\ref{thm:even}, \ref{thm:gauss}).
+
+\section{Scope and limits}\label{sec:scope}
+\begin{itemize}
+\item All results are for noninteracting fermions; this paper treats no interacting case. The examples with Coulomb repulsion in the two preprints \cite{LC,L26} have $N=2$.
+\item Odd $N$ not divisible by $3$, $5$ or $7$ (the smallest is $N=11$) are not covered. That the infima in (I1), (I2) exceed $2(N_0-1)$ was certified only for $N_0\in\{2,3,5,7\}$. For odd $N$ the scalar potential is not bounded; bounded potentials for odd $N$ are not obtained here.
+\item Theorem~\ref{thm:even} uses the planar construction of \cite[Theorem~3.1(ii)]{LC} (its Section~5.2, Step~4) as stated there, including its spectral ordering; we read that proof but did not rewrite it. \cite{LC} and \cite{L26} are unrefereed preprints.
+\item Spin: no Zeeman term $\boldsymbol\sigma\cdot\mathbf{B}$.
+\item The Zenodo record of Zixuan He (doi:10.5281/zenodo.25032917) is known to us only through its DataCite metadata (read on 21 December 2026): it concerns interacting systems ($\kappa>0$) and local injectivity for magnetic variations supported in a ball, so it does not concern the noninteracting systems treated here. The SSRN preprint doi:10.2139/ssrn.4813317 (Gonis and Zhang, 2024) was not read; if it contains a counterexample for some $N\ge3$ under hypotheses that include ours, the corresponding part of our results is not new.
+\item The proofs were read by AI referees, not by specialists; nothing is formalized in a proof assistant.
+\end{itemize}
+
+\section*{AI disclosure}
+Text and code were produced with substantial help from AI systems; the author directed the work.
+
+\begingroup\small
+\begin{thebibliography}{99}
+\bibitem{CV2002} K.~Capelle and G.~Vignale, Nonuniqueness and derivative discontinuities in density-functional theories for current-carrying and superconducting systems, Phys.\ Rev.\ B \textbf{65}, 113106 (2002). doi:10.1103/PhysRevB.65.113106.
+\bibitem{Garrigue} L.~Garrigue, Unique continuation for many-body Schr\"odinger operators and the Hohenberg--Kohn theorem. II. The Pauli Hamiltonian, Doc.\ Math.\ \textbf{25}, 869--898 (2020). doi:10.4171/DM/765. Read in arXiv:1901.03207v3; the statement that the case $N\ge2$ with the total current is open is in the subsection on spin-current DFT.
+\bibitem{LB2014} A.~Laestadius and M.~Benedicks, Hohenberg--Kohn theorems in the presence of magnetic field, Int.\ J.\ Quantum Chem.\ \textbf{114}, 782--795 (2014). doi:10.1002/qua.24668.
+\bibitem{LB2015} A.~Laestadius and M.~Benedicks, Nonexistence of a Hohenberg--Kohn variational principle in total current-density-functional theory, Phys.\ Rev.\ A \textbf{91}, 032508 (2015). doi:10.1103/PhysRevA.91.032508. Read in arXiv:1404.3297v1 (abstract: the many-electron question is ``still an open question'').
+\bibitem{L26} A.~Laestadius, A counterexample to the total-current Hohenberg--Kohn conjecture with bounded potentials and full Coulomb coupling, arXiv:2612.22943v1 (14 December 2026).
+\bibitem{LC} A.~Laestadius and M.~A.~Csirik, Counterexamples to the total-current Hohenberg--Kohn conjecture, arXiv:2610.27294v1 (19 October 2026).
+\bibitem{Penz2023} M.~Penz, E.~I.~Tellgren, M.~A.~Csirik, M.~Ruggenthaler and A.~Laestadius, The structure of the density-potential mapping. Part II: Including magnetic fields, ACS Phys.\ Chem.\ Au \textbf{3}, 492--511 (2023). doi:10.1021/acsphyschemau.3c00006. Read in arXiv:2303.01357v2.
+\bibitem{Tellgren2012} E.~I.~Tellgren, S.~Kvaal, E.~Sagvolden, U.~Ekstr\"om, A.~M.~Teale and T.~Helgaker, Choice of basic variables in current-density-functional theory, Phys.\ Rev.\ A \textbf{86}, 062506 (2012). doi:10.1103/PhysRevA.86.062506.
+\end{thebibliography}
+\endgroup
+
+\end{document}

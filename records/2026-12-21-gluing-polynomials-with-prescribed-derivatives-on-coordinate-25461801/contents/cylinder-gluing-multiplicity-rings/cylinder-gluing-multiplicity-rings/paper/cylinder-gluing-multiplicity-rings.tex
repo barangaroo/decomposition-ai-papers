@@ -1,0 +1,344 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amssymb,amsthm,mathtools,booktabs,array,tikz,xurl,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem*{definition}{Definition}
+\newtheorem*{remark}{Remark}
+\newcommand{\fm}{\mathfrak m}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cZ}{\mathcal{Z}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\ot}{\otimes}
+
+\title[Gluing polynomials from prescribed derivatives]{Gluing polynomials with prescribed derivatives on coordinate slices: a degree bound over fields, sharp for constant multiplicities, and what changes over rings}
+\author{Aditya Reddy Pullagurla}
+\address{decomposition.ai}
+\date{21 December 2026. Preprint, not peer reviewed. DOI: 10.5281/zenodo.25461801}
+
+\raggedbottom
+\begin{document}
+
+\begin{abstract}
+A coordinate cylinder in $R^m$ fixes the coordinates in a nonempty set $I\subseteq[m]$ to a point $p$ of a finite base $W\subseteq R^I$. Prescribe, on each cylinder of a finite family, a polynomial up to order $\rho(p)$ in the fixed variables (a jet: values and Hasse derivatives of total order less than $\rho(p)$), of degree less than $h_j$ in each free variable $X_j$, with the prescriptions agreeing where cylinders meet. We prove that over every field these jets come from one polynomial of degree less than $h_j$ in each $X_j$ as soon as $h_i\ge\max\{1,\sum_{\alpha:\,i\in I_\alpha}r_\alpha w_\alpha\}$, where $w_\alpha$ is an interpolation bound of the base of cylinder $\alpha$ and $r_\alpha$ its largest multiplicity. This extends our earlier theorem for values only ($\rho\equiv1$; doi:10.5281/zenodo.25454467) to Hasse derivatives of every order in every characteristic. For constant multiplicities the threshold cannot be lowered by one at any coordinate $i$ when $|S_i|\ge\sum_\alpha w_\alpha$. The statement has a dual form for tensor products of univariate multiplicity codes on a grid $S_1\times\dots\times S_m$ (codewords supported on the union of the cylinders are sums of codewords on free-direction fibres, as in the earlier record), and for the same configurations the dual form also fails at the lowered threshold. Over a commutative local ring the extension theorem holds verbatim when the coordinates used by the bases have distinct residues, and its dual form holds over every finite chain ring, for instance $\mathbb{Z}/p^k\mathbb{Z}$ or a Galois ring $\mathrm{GR}(p^k,d)$, when the grid coordinates have distinct residues. Over finite chain rings such as $\mathbb{Z}/p^k\mathbb{Z}$, where residues may collide, we give an exact if-and-only-if criterion for gluing along hyperplanes, by pairwise congruences in a tensor basis built from Smith normal forms; and we give an explicit datum on three lines in $(\mathbb{Z}/4\mathbb{Z})^3$ that satisfies all pairwise conditions but extends to no polynomial of any degree. The proofs are self-contained and elementary (an induction with delta interpolants and inverses modulo powers of ideals); they do not depend on the earlier record or on any unrefereed source. Exact computations over finite fields and rings of order $2$ to $16$ test every statement on small cases. This is a preprint, not peer reviewed.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and prior work}
+
+\textbf{The question.} Let $S_1,\dots,S_m$ be finite subsets of a field $F$. Our earlier record \cite{P26} proves the following: polynomials prescribed on finitely many coordinate cylinders of the grid $S_1\times\dots\times S_m$, agreeing where the cylinders meet and of degree less than $h_j$ in each free variable, are the restrictions of one polynomial of degree less than $h_j$ in each variable, as soon as $h_i\ge\max\{1,\sum_{\alpha:\,i\in I_\alpha}w_\alpha\}$ \cite[Theorem~1]{P26}, and this is sharp \cite[Theorem~2]{P26}. Here we prescribe more: on each cylinder, the values together with all Hasse derivatives in the fixed variables of total order less than a multiplicity $\rho_\alpha(p)$, as in Hermite interpolation; and we replace the field by a finite or local ring.
+
+\textbf{Results.} Theorem~\ref{thm:hermite} proves the extension statement with multiplicities over every field, in every characteristic, under $h_i\ge\max\{1,\sum_{\alpha:\,i\in I_\alpha}r_\alpha w_\alpha\}$ with $r_\alpha=\max_p\rho_\alpha(p)$, together with its dual form for tensor products of univariate multiplicity codes, in the sense of codes built from evaluations of polynomials and their derivatives \cite{KSY14}. Theorem~\ref{thm:sharp} shows that for constant multiplicities the threshold cannot be lowered at any coordinate, in either form. Theorem~\ref{thm:local} transfers the extension statement to commutative local rings when the coordinates of the bases have distinct residues, and the dual form to finite chain rings. Theorem~\ref{thm:chain} gives an exact criterion for hyperplane cylinders over finite chain rings with arbitrary residue collisions, and Theorem~\ref{thm:z4} shows that pairwise compatibility does not suffice for lines in $(\mathbb{Z}/4\mathbb{Z})^3$. Figure~\ref{fig:main} shows the sharpness configuration and the obstruction; Table~\ref{tab:known} places the results.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\footnotesize]
+\input{figures/fig1.tex}
+\end{tikzpicture}
+\caption{(a) A configuration of Theorem~\ref{thm:sharp} for $m=2$, $i=1$, $|S_1|=5$, $|S_2|=4$: the line $\{x_1=a_1\}$ with multiplicity $2$ (thick), the line $\{x_1=a_2\}$ with multiplicity $1$, and the point $(a_3,b_2)$ with multiplicity $2$ (square), each with interpolation bound $1$, so $K=2+1+2=5$. On the dashed line $\{x_2=b_2\}$ they prescribe $5$ independent Hermite conditions on a polynomial in $X_1$, so $h_1=4$ fails while Theorem~\ref{thm:hermite} applies at $h_1=5$. All $20$ grid points are drawn (exact). (b) The plane $\{x_0=0\}$ of $(\mathbb{Z}/4\mathbb{Z})^3$ in Theorem~\ref{thm:z4}: the two axes are the lines $\{x_0=x_2=0\}$ and $\{x_0=x_1=0\}$, and the filled points are where the lines $\{(x_1,x_2)=(0,0)\}$ and $\{(x_1,x_2)=(2,2)\}$ meet the plane. Every polynomial has alternating sum $\Delta\equiv0\pmod4$ over the four circled points (signs shown), while the prescribed values give $\Delta=2$ (exact).}
+\label{fig:main}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Statements about polynomials prescribed on unions of coordinate flats. $w_\alpha$ is an interpolation bound of a base, $\rho$ a multiplicity, $r_\alpha=\max\rho_\alpha$. Theorem numbers of \cite{P26} were read in its published source; for \cite{HS95} we read the zbMATH review and for \cite{KDOT} the arXiv abstract only; \cite{G71} we could not read.}
+\label{tab:known}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{3.7cm}@{}}
+\toprule
+Source & Data and flats & Scalars & Degree condition \\
+\midrule
+univariate Hermite interpolation (classical) & $m=1$, points with multiplicities $\rho(p)$ & every field & $\deg<h$, $h\ge\sum_p\rho(p)$ \\
+\cite{HS95} & traces of a polynomial and of some derivatives on intersections of hyperplanes from a given set & $\mathbb{R}^k$ & total degree \\
+\cite{KDOT} & values and partial derivatives at all points of a rectilinear grid & characteristic $0$ & per variable \\
+\cite[Theorems~1, 2]{P26} & values ($\rho\equiv1$) on coordinate cylinders, any $m$ & every field & $h_i\ge\max\{1,\sum_{\alpha\ni i}w_\alpha\}$, sharp \\
+Theorem~\ref{thm:hermite} (here) & jets of total order $<\rho_\alpha(p)$ on coordinate cylinders, any $m$ & every field & $h_i\ge\max\{1,\sum_{\alpha\ni i}r_\alpha w_\alpha\}$ \\
+Theorem~\ref{thm:sharp} & constant multiplicities & every field & $h_i=K-1$ fails (both forms) \\
+\cite{G71} & blending-function interpolation (title only; not read) & --- & --- \\
+Theorem~\ref{thm:local} & as Theorem~\ref{thm:hermite}, distinct residues & local rings; dual: finite chain rings & as Theorem~\ref{thm:hermite} \\
+Theorem~\ref{thm:chain} & hyperplanes, residues may collide & finite chain rings & $h_i\ge|W_i|$; exact criterion \\
+Theorem~\ref{thm:z4} & three lines & $\mathbb{Z}/4\mathbb{Z}$ & no degree suffices \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Prior-work search.} We found no earlier statement of Theorems~\ref{thm:hermite}--\ref{thm:z4}. We searched arXiv, OpenAlex (including works citing \cite{P26} and \cite{KMRS}, and later works of the first author of \cite{KMRS}), TheoremSearch, zbMATH Open, Zenodo and GitHub (pull requests, issues and code, including the repositories google-deepmind/formal-conjectures and lefttosolve2/open-math-agents) on 21 December 2026, by the object in words (Hermite interpolation on unions of coordinate cylinders; polynomial extension from jets along coordinate flats; multiplicity codes supported on unions of cylinders; interpolation over Galois rings and chain rings along hyperplanes; gluing polynomials on hyperplanes over $\mathbb{Z}/p^k\mathbb{Z}$); the log ($577$ hits, $0$ failed channels) is in the archive. This is not a claim of priority. The closest classical work we found is that of Hakopian and Sahakian \cite{HS95}: according to its zbMATH review, it recovers a polynomial of total degree $n$ on $\mathbb{R}^k$ from its traces and traces of some derivatives on the intersections of hyperplanes from a given set, under consistency conditions that are necessary and sufficient. Our setting differs (coordinate-wise degrees, flats that are coordinate cylinders over arbitrary finite bases, weights by interpolation bounds, every field and local rings), and we did not check whether their results imply ours in any case. Kechriniotis, Delibasis, Oikonomou and Tsigaridas \cite{KDOT} study Hermite interpolation on full rectilinear grids in characteristic zero; in our language this concerns point cylinders only. The classical blending-function methods of bivariate and multivariate interpolation of Gordon \cite{G71} are a nearby subject. We could not obtain the text of \cite{G71} (it is closed access, and neither Crossref nor OpenAlex holds an abstract); we cite it from its bibliographic record, attribute nothing to it beyond what its title says, and did not check whether it implies cases of Theorem~\ref{thm:hermite}, for example for hyperplane cylinders. Our proofs do not use it. Classical univariate Hermite interpolation, multiplicity codes \cite{KSY14}, and the Smith normal form over chain rings are ingredients, not claims.
+
+\section{Setting and results}\label{sec:results}
+
+\textbf{Jets.} Let $R$ be a commutative ring, $m\ge1$, $[m]=\{1,\dots,m\}$, $I^c=[m]\setminus I$, $X_I=(X_i)_{i\in I}$, $\deg_j$ the degree in $X_j$ ($\deg_j0=-\infty$); empty sums are $0$. For $\emptyset\ne I\subseteq[m]$ and $p\in R^I$ let $\fm_{I,p}=(X_i-p_i:i\in I)\subseteq R[X_1,\dots,X_m]$, with $\fm_{I,p}^0=R[X]$; we also put $\fm_{\emptyset,\emptyset}^0=R[X]$ and $\fm_{\emptyset,\emptyset}^t=0$ for $t\ge1$. The Hasse derivative $D^e_I$ ($e\in\mathbb{Z}_{\ge0}^I$) is the $R$-linear map with $D^e_I(X^\beta)=\prod_{i\in I}\binom{\beta_i}{e_i}X^{\beta-e}$ (integer binomial coefficients, $\binom{a}{b}=0$ for $b>a$); $|e|=\sum_ie_i$. Lemma~\ref{lem:jets} below collects the facts we use: every $P$ has a unique expansion $P=\sum_ec_e(X_{I^c})\prod_{i\in I}(X_i-p_i)^{e_i}$ with $c_e=(D^e_IP)|_{X_I=p}$, and $P\in\fm_{I,p}^r$ iff $c_e=0$ for all $|e|<r$. Write $P\bmod\fm_{I,p}^r$ for $\sum_{|e|<r}c_e\prod(X_i-p_i)^{e_i}$.
+
+\begin{definition}[Interpolation with a bound]
+A finite nonempty set $W\subseteq R^I$ \emph{admits interpolation with bound} $w\ge1$ if there are $L_p\in R[X_I]$ ($p\in W$), the \emph{delta interpolants}, with $\deg_jL_p<w$ for $j\in I$ and $L_p(q)=\mathbf 1_{p=q}$ for $p,q\in W$.
+\end{definition}
+
+A \emph{Hermite cylinder family} is a finite indexed family $(I_\alpha,W_\alpha,\rho_\alpha,w_\alpha)_{\alpha=1}^s$, repetitions allowed, with $\emptyset\ne I_\alpha\subseteq[m]$, $W_\alpha\subseteq R^{I_\alpha}$ finite and nonempty admitting interpolation with bound $w_\alpha\ge1$, and $\rho_\alpha:W_\alpha\to\mathbb{Z}_{\ge1}$; put $r_\alpha=\max_{p\in W_\alpha}\rho_\alpha(p)$ and $\sigma_i=\sum_{\alpha:\,i\in I_\alpha}r_\alpha w_\alpha$. Cylinders with $I_\alpha=[m]$ are points. For integers $h_1,\dots,h_m$, a \emph{jet datum} is a family $g_{\alpha,p}\in R[X_1,\dots,X_m]$ ($\alpha\in[s]$, $p\in W_\alpha$) with $\deg_jg_{\alpha,p}<h_j$ for $j\in I_\alpha^c$. It is \emph{compatible} if
+\[
+g_{\alpha,p}-g_{\beta,q}\in\fm_{I_\alpha,p}^{\rho_\alpha(p)}+\fm_{I_\beta,q}^{\rho_\beta(q)}\qquad\text{whenever }p_{I_\alpha\cap I_\beta}=q_{I_\alpha\cap I_\beta}.
+\]
+An \emph{extension} is $g\in R[X]$ with $\deg_jg<h_j$ for all $j$ and $g-g_{\alpha,p}\in\fm_{I_\alpha,p}^{\rho_\alpha(p)}$ for all $\alpha,p$. Compatibility is necessary for an extension. For $\rho\equiv1$, $g\bmod\fm_{I,p}$ is the restriction $g|_{X_I=p}$ and these notions are those of \cite{P26}.
+
+\textbf{Multiplicity codes.} Let $S_1,\dots,S_m\subseteq R$ be finite and nonempty, and $r_1,\dots,r_m\ge1$. Put $\Omega_i=S_i\times\{0,\dots,r_i-1\}$, $\Omega=\prod_i\Omega_i$, and for $0\le h_i$ let $\cM_i:R[X_i]_{<h_i}\to R^{\Omega_i}$, $(\cM_if)(x,e)=(D^ef)(x)$. With the dot product on $R^N$ and $V^\perp$ its orthogonal, let $C_i=\operatorname{im}(\cM_i)^\perp\subseteq R^{\Omega_i}$ and $\cB_h=\sum_iC_i\ot\bigotimes_{j\ne i}R^{\Omega_j}\subseteq R^\Omega$. For a Hermite cylinder family with $W_\alpha\subseteq S_{I_\alpha}=\prod_{i\in I_\alpha}S_i$ and $r_i=\max(\{1\}\cup\{r_\alpha:i\in I_\alpha\})$, put
+\[
+\cZ=\{(x,e)\in\Omega:\ \exists\,\alpha,\ \exists\,p\in W_\alpha:\ x_{I_\alpha}=p,\ |e_{I_\alpha}|<\rho_\alpha(p)\},
+\]
+let $R^\cZ\subseteq R^\Omega$ be the arrays supported on $\cZ$, and let $L$ be the span of the \emph{free-direction fibre codewords}: the arrays $c\ot\mathbf 1_{(y,f)}$ with $c\in C_k$, where for some $\alpha$ and $p\in W_\alpha$ we have $k\notin I_\alpha$, $(y,f)\in\prod_{j\ne k}\Omega_j$, $y_{I_\alpha}=p$ and $|f_{I_\alpha}|<\rho_\alpha(p)$. The fibre $\Omega_k\times\{(y,f)\}$ is then a line in a free direction of the cylinder of $(\alpha,p)$ and lies in $\cZ$; so each such array lies in $\cB_h$ and is supported on $\cZ$, and $L\subseteq\cB_h\cap R^\cZ$. For $\rho\equiv1$ these are the line codewords on free-direction lines of the cylinders in \cite{P26}.
+
+\begin{theorem}[Hermite cylinder gluing over a field]\label{thm:hermite}
+Let $F$ be a field and $(I_\alpha,W_\alpha,\rho_\alpha,w_\alpha)_\alpha$ a Hermite cylinder family over $F$, and let $h_i\ge\max\{1,\sigma_i\}$ for every $i\in[m]$.
+\begin{enumerate}
+\item Every compatible jet datum has an extension.
+\item If $W_\alpha\subseteq S_{I_\alpha}$ for finite nonempty $S_i\subseteq F$, and $h_i\le r_i|S_i|$ for every $i$, then $\cB_h\cap F^\cZ=L$.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}
+Point cylinders have no free direction and contribute nothing to $L$. For $\rho\equiv1$, Theorem~\ref{thm:hermite} is \cite[Theorem~1]{P26} with the rescalings there chosen as $D_i=\mathrm{diag}(v_i)$, $v_i(c)=\prod_{b\in S_i\setminus\{c\}}(c-b)^{-1}$; then $C_i^\perp=\operatorname{im}\cM_i$ by \cite[Lemma~5]{P26}. Let $L_\cZ\supseteq L$ be the span of the codewords $c\ot\mathbf 1_{(y,f)}$, $c\in C_k$, on \emph{all} fibres $\Omega_k\times\{(y,f)\}$ contained in $\cZ$, however they are covered (by one cylinder in a fixed direction, by several cylinders, or by points). Under the hypotheses of Theorem~\ref{thm:hermite}(2), $L\subseteq L_\cZ\subseteq\cB_h\cap F^\cZ=L$, so $L_\cZ=L$. Below the threshold the two spans can differ: for the configuration of Theorem~\ref{thm:sharp} over $\mathrm{GF}(5)$ with $S_1=S_2=\{0,1\}$, two cylinders $\{x_1=0\}$ and $\{x_1=1\}$ of multiplicity $2$ and $h=(3,2)$, \texttt{stress.py} finds $\dim(\cB_h\cap F^\cZ)=\dim L_\cZ=2$ and $\dim L=0$. We use $L$ throughout, as in \cite{P26}.
+\end{remark}
+
+\begin{theorem}[Sharpness for constant multiplicities]\label{thm:sharp}
+Let $F$ be a field, $S_1,\dots,S_m\subseteq F$ finite and nonempty, $i\in[m]$, $s\ge1$, and for $\alpha\in[s]$ let $I_\alpha\subseteq[m]$ contain $i$ and $w_\alpha,r_\alpha\ge1$ be integers. Put $K=\sum_\alpha r_\alpha w_\alpha$ and $r_j=\max(\{1\}\cup\{r_\alpha:j\in I_\alpha\})$, and suppose $|S_i|\ge\sum_\alpha w_\alpha$. Then there are bases $W_\alpha\subseteq S_{I_\alpha}$ admitting interpolation with bound $w_\alpha$ and not with bound $w_\alpha-1$, with $\rho_\alpha\equiv r_\alpha$, such that for $h_i=K-1$ and $h_j=r_j|S_j|$ ($j\ne i$):
+\begin{enumerate}
+\item some compatible jet datum has no extension $g$ with $\deg_ig<K-1$ (whatever $\deg_jg$, $j\ne i$);
+\item $\cB_h\cap F^\cZ\ne L$.
+\end{enumerate}
+\end{theorem}
+
+For this family $\sigma_i=K$. So Theorem~\ref{thm:hermite}(1) applies at $h_i=K$ together with $h_j\ge\max\{1,\sigma_j\}$ for $j\ne i$ (and part (2) when moreover $h_j\le r_j|S_j|$ for all $j$), while at $h_i=K-1$ extension fails whatever the other $h_j$ are, and the dual form fails at $h_j=r_j|S_j|$. Note $K\le r_i\sum_\alpha w_\alpha\le r_i|S_i|$, so $h_i=K-1<r_i|S_i|$. For $\rho\equiv1$ this is \cite[Theorem~2]{P26}, extended to $K=1$ in part (2).
+
+
+\textbf{Local rings.} Let $(R,\fm)$ be a commutative local ring with residue field $\kappa=R/\fm$ and quotient map $\pi$. A \emph{finite chain ring} is a finite commutative local ring whose maximal ideal is principal, $\fm=(\varpi)$, with $\varpi^k=0\ne\varpi^{k-1}$; its ideals are $(\varpi^t)$, $0\le t\le k$, and every nonzero element is $u\varpi^v$ with $u$ a unit (Lemma~\ref{lem:chain}). A \emph{Galois ring} $\mathrm{GR}(p^k,d)$ is $(\mathbb{Z}/p^k\mathbb{Z})[t]/(f)$ with $f$ monic of degree $d$ and irreducible modulo $p$; it is a finite chain ring with $\varpi=p$ and $\kappa=\mathbb{F}_{p^d}$ (Lemma~\ref{lem:chain}). Fields are chain rings with $k=1$.
+
+\begin{theorem}[Local rings]\label{thm:local}
+Let $(R,\fm)$ be a commutative local ring and $(I_\alpha,W_\alpha,\rho_\alpha,w_\alpha)_\alpha$ a finite family with $\emptyset\ne I_\alpha\subseteq[m]$, $W_\alpha\subseteq R^{I_\alpha}$ finite and nonempty, $w_\alpha\ge1$, $\rho_\alpha:W_\alpha\to\mathbb{Z}_{\ge1}$, such that
+\begin{enumerate}
+\item[(a)] for each $i$, $\pi$ is injective on $T_i=\{p_i:\alpha\in[s],\ p\in W_\alpha,\ i\in I_\alpha\}$;
+\item[(b)] for each $\alpha$, $\pi(W_\alpha)\subseteq\kappa^{I_\alpha}$ admits interpolation over $\kappa$ with bound $w_\alpha$.
+\end{enumerate}
+Then each $W_\alpha$ admits interpolation over $R$ with bound $w_\alpha$, and with $h_i\ge\max\{1,\sigma_i\}$:
+\begin{enumerate}
+\item every compatible jet datum over $R$ has an extension over $R$;
+\item if moreover $R$ is a finite chain ring (for instance $\mathbb{Z}/p^k\mathbb{Z}$ or $\mathrm{GR}(p^k,d)$), $W_\alpha\subseteq S_{I_\alpha}$ for finite nonempty $S_i\subseteq R$ on which $\pi$ is injective, and $h_i\le r_i|S_i|$, then $\cB_h\cap R^\cZ=L$.
+\end{enumerate}
+\end{theorem}
+
+\textbf{Hyperplanes over finite chain rings.} Let $R$ be a finite chain ring, $W_1,\dots,W_m\subseteq R$ finite nonempty with $w_i=|W_i|$, $h_i\ge w_i$, $B_h=R[X_1,\dots,X_m]_{<(h_1,\dots,h_m)}$ (polynomials with $\deg_iX<h_i$), $I(W_i)=\{f\in R[X_i]:f(a)=0\ \forall a\in W_i\}$ and $J_i=I(W_i)R[X_1,\dots,X_m]$. By Lemma~\ref{lem:chain} there is an $R$-basis $u_{i,0},\dots,u_{i,w_i-1}$ of $R[X_i]_{<w_i}$ and integers $0\le f_{i,t}\le k$ with $I(W_i)\cap R[X_i]_{<w_i}=\bigoplus_t(\varpi^{f_{i,t}})u_{i,t}$; put $u_{i,t}=X_i^{t-w_i}\prod_{a\in W_i}(X_i-a)$ and $f_{i,t}=0$ for $t\ge w_i$, and $u_{\mathbf t}=\prod_iu_{i,t_i}$ for $\mathbf t\in\mathbb{Z}_{\ge0}^m$. A \emph{hyperplane datum} is a family $g_{i,a}\in R[X_{[m]\setminus\{i\}}]$ with $\deg_jg_{i,a}<h_j$ ($i\in[m]$, $a\in W_i$).
+
+\begin{theorem}[Hyperplane gluing over finite chain rings]\label{thm:chain}
+In this setting there is $g\in B_h$ with $g|_{X_i=a}=g_{i,a}$ for all $i$ and $a\in W_i$ if and only if
+\begin{enumerate}
+\item for each $i$ there is $G_i\in B_h$ with $G_i|_{X_i=a}=g_{i,a}$ for all $a\in W_i$, and
+\item $G_i-G_j\in J_i+J_j$ for all $i<j$.
+\end{enumerate}
+Condition (2) does not depend on the choice of the $G_i$ in (1). Writing $G_i=\sum_{\mathbf t<h}c_{\mathbf t}(G_i)u_{\mathbf t}$, (2) holds iff $c_{\mathbf t}(G_i)\equiv c_{\mathbf t}(G_j)\pmod{\varpi^{\min(f_{i,t_i},f_{j,t_j})}}$ for all $i<j$ and $\mathbf t<h$; then $g=\sum_{\mathbf t<h}c_{\mathbf t}u_{\mathbf t}$ with $c_{\mathbf t}=c_{\mathbf t}(G_{i^*})$, $i^*\in\arg\max_if_{i,t_i}$, is an extension.
+\end{theorem}
+
+\begin{theorem}[Pairwise compatibility does not suffice for lines over $\mathbb{Z}/4\mathbb{Z}$]\label{thm:z4}
+Let $R=\mathbb{Z}/4\mathbb{Z}$, with variables $X_0,X_1,X_2$, and take the three line families $W_1=\{(0,0),(2,2)\}\subseteq R^{\{1,2\}}$, $W_2=\{(0,0)\}\subseteq R^{\{0,2\}}$, $W_3=\{(0,0)\}\subseteq R^{\{0,1\}}$ with data $g_{1,(0,0)}=0$, $g_{1,(2,2)}=2$, $g_{2,(0,0)}=0$, $g_{3,(0,0)}=0$. Let $J_\alpha$ be the ideal of polynomials vanishing on the lines of family $\alpha$ (that is, $I(W_\alpha)R[X_0,X_1,X_2]$). Then:
+\begin{enumerate}
+\item $J_1=(X_1-X_2,\,2X_1,\,X_1^2-2X_1)$, $J_2=(X_0,X_2)$, $J_3=(X_0,X_1)$; the polynomials $G_1=X_1$, $G_2=G_3=0$ realise the data on each family, and $G_\alpha-G_\beta\in J_\alpha+J_\beta$ for all $\alpha<\beta$;
+\item $X_1\in(J_1+J_2)\cap(J_1+J_3)$ but $X_1\notin J_1+(J_2\cap J_3)$, where $J_2\cap J_3=(X_0,X_1X_2)$;
+\item no polynomial in $R[X_0,X_1,X_2]$, of any degree, agrees with the data at the four points $(0,0,0),(0,2,0),(0,0,2),(0,2,2)$; in particular none extends the datum.
+\end{enumerate}
+\end{theorem}
+
+The data of Theorem~\ref{thm:z4} are compatible in the sense above (two lines with a common point carry equal values there); the residue condition (a) of Theorem~\ref{thm:local} fails, since $T_1=\{0,2\}$ and $2\equiv0\pmod2$.
+
+\begin{remark}[Polynomials versus functions]
+Theorem~\ref{thm:chain} concerns identities in $R[X_{[m]\setminus\{i\}}]$. On a finite ring a datum may fail (2) and still be matched by a polynomial pointwise: over $\mathbb{Z}/4\mathbb{Z}$, $m=2$, $W_1=W_2=\{0,2\}$, $g_{1,0}=0$, $g_{1,2}=2+2X_2$, $g_{2,0}=g_{2,2}=X_1$, the lifts $G_1=X_1+X_1X_2$ and $G_2=X_1$ give $G_1-G_2=X_1X_2\notin J_1+J_2$ (here $f_{1,1}=f_{2,1}=1$ and the coefficient of $u_{(1,1)}=X_1X_2$ is $1\not\equiv0\pmod2$), while $X_1+X_1X_2+X_1^2X_2$ agrees with the data at every point of $(\mathbb{Z}/4\mathbb{Z})^2$, because $2x(x+1)\equiv0\pmod4$ for all $x$ although $2X_1(X_1+1)\ne0$ in $R[X_1]$.
+\end{remark}
+
+\section{Proofs}\label{sec:proofs}
+
+Table~\ref{tab:map} shows how the statements depend on each other.
+
+\begin{table}[htbp]
+\centering
+\caption{Proof map.}
+\label{tab:map}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Statement & uses & proved in \\
+\midrule
+Lemma~\ref{lem:jets} (jets, units, sums of jet ideals) & Taylor expansion & \S\ref{sec:pf-jets} \\
+Lemma~\ref{lem:lift} (recursive lift over local rings) & Lemma~\ref{lem:jets}, delta interpolants & \S\ref{sec:pf-lift} \\
+Theorem~\ref{thm:local}(1), hence Theorem~\ref{thm:hermite}(1) & Lemma~\ref{lem:lift} & \S\ref{sec:pf-ext} \\
+Lemma~\ref{lem:chain} (chain rings, Smith form) & --- & \S\ref{sec:pf-chain} \\
+Lemma~\ref{lem:duality} (duality over fields and chain rings) & Lemma~\ref{lem:chain} & \S\ref{sec:pf-dual} \\
+Theorems~\ref{thm:hermite}(2) and~\ref{thm:local}(2) & Theorem~\ref{thm:local}(1), Lemma~\ref{lem:duality} & \S\ref{sec:pf-dual} \\
+Theorem~\ref{thm:sharp} & univariate divisibility, Lemma~\ref{lem:duality} & \S\ref{sec:pf-sharp} \\
+Theorem~\ref{thm:chain} & Lemma~\ref{lem:chain} & \S\ref{sec:pf-chainthm} \\
+Theorem~\ref{thm:z4} & evaluation at four points & \S\ref{sec:pf-z4} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Jets}\label{sec:pf-jets}
+
+\begin{lemma}\label{lem:jets}
+Let $R$ be a commutative ring, $\emptyset\ne I\subseteq[m]$, $p\in R^I$, $r\ge0$.
+\begin{enumerate}
+\item[(a)] Every $P\in R[X]$ has a unique expansion $P=\sum_ec_e(X_{I^c})Y^e$ with $Y_i=X_i-p_i$, namely $c_e=(D^e_IP)|_{X_I=p}$, and $P\in\fm_{I,p}^r$ iff $c_e=0$ for $|e|<r$. Truncation $P\bmod\fm_{I,p}^r$ does not raise $\deg_j$ for $j\in I^c$.
+\item[(b)] If $U\in R[X_I]$ and $U(p)\in R^\times$, then $U^{-1}_r=U(p)^{-1}\sum_{t<r}(1-U(p)^{-1}U)^t\in R[X_I]$ satisfies $UU^{-1}_r\equiv1\pmod{\fm_{I,p}^r}$.
+\item[(c)] Let $J\subseteq[m]$ be nonempty, $q\in R^J$ with $p_{I\cap J}=q_{I\cap J}$, $\rho\ge0$, $A'=I\cap J$, $C'=J\setminus I$. Then $P=\sum_ec_eY^e$ lies in $\fm_{I,p}^r+\fm_{J,q}^\rho$ iff $c_e\in\fm_{C',q_{C'}}^{\max(0,\rho-|e_{A'}|)}$ for every $|e|<r$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The substitution $X_i\mapsto Y_i+p_i$ ($i\in I$) is an $R[X_{I^c}]$-algebra automorphism, so the expansion exists and is unique; applying $D^e_I$ to $\prod(X_i-p_i)^{e'_i}$ and setting $X_I=p$ gives $\mathbf 1_{e=e'}$, since $D^e_I((X_i-p_i)^{e'_i})=\binom{e'_i}{e_i}(X_i-p_i)^{e'_i-e_i}$. In the $Y$-coordinates $\fm_{I,p}^r$ is spanned over $R[X_{I^c}]$ by the monomials $Y^e$ with $|e|\ge r$. (b) $v=1-U(p)^{-1}U\in\fm_{I,p}$, so $v^r\in\fm_{I,p}^r$ and $U(p)^{-1}U\cdot\sum_{t<r}v^t=(1-v)\sum_{t<r}v^t=1-v^r$. (c) Put $Y_i=X_i-q_i$ for $i\in C'$ as well (consistent on $A'$). Over $R[X_{[m]\setminus(I\cup J)}]$ both ideals are monomial ideals in the variables $Y_{I\cup J}$: $\fm_{I,p}^r$ is spanned by the monomials with $|\mu_I|\ge r$, and $\fm_{J,q}^\rho$ by those with $|\mu_J|\ge\rho$. A polynomial lies in a sum of two such ideals iff each of its monomial terms lies in one of them. Expanding $c_e$ in $Y_{C'}$, the term $Y^eY_{C'}^\nu$ with $|e|<r$ lies in the sum iff $|e_{A'}|+|\nu|\ge\rho$, which is the claim.
+\end{proof}
+
+\subsection{The recursive lift}\label{sec:pf-lift}
+
+\begin{lemma}[Recursive lift]\label{lem:lift}
+Let $(R,\fm)$ be a commutative local ring with residue field $\kappa$, $m\ge1$, and $\cR$ a finite indexed family of tuples $(I_\alpha,W_\alpha,\rho_\alpha,w_\alpha,L^{(\alpha)})$ with $\emptyset\ne I_\alpha\subseteq[m]$, $W_\alpha\subseteq R^{I_\alpha}$ finite and nonempty, $\rho_\alpha:W_\alpha\to\mathbb{Z}_{\ge1}$, $r_\alpha=\max\rho_\alpha$, $w_\alpha\ge1$, and delta interpolants $L^{(\alpha)}_p$ of $W_\alpha$ with bound $w_\alpha$. Put $s_j(\cR)=\sum_{\alpha\in\cR:\,j\in I_\alpha}r_\alpha w_\alpha$. Let $K\subseteq[m]$, $a\in R^K$, and assume that $\pi$ is injective on
+\[
+T_i=\{a_i:i\in K\}\cup\{p_i:\alpha\in\cR,\ p\in W_\alpha,\ i\in I_\alpha\}\qquad\text{for every }i\in[m].
+\]
+Let $r\ge1$ and let $D_j$ ($j\in K^c$) be integers with $D_j\ge s_j(\cR)$.
+\begin{itemize}
+\item[(Z)] Let $h_0\in R[X_{K^c}]$ with $\deg_jh_0<D_j$ ($j\in K^c$), and $h_0\in\fm_{I_\alpha\setminus K,\,q_{I_\alpha\setminus K}}^{\rho_\alpha(q)}$ for all $\alpha\in\cR$, $q\in W_\alpha$ with $q_{K\cap I_\alpha}=a_{K\cap I_\alpha}$.
+\item[(H)] Let $K\ne\emptyset$ and $h\in R[X]$ with $\deg_jh<D_j$ ($j\in K^c$), and $h\in\fm_{K,a}^r+\fm_{I_\alpha,q}^{\rho_\alpha(q)}$ for all $\alpha\in\cR$, $q\in W_\alpha$ with $q_{K\cap I_\alpha}=a_{K\cap I_\alpha}$.
+\end{itemize}
+In either case (with $h_0$ in place of $h$ in case (Z)) there is $F_{\rm out}\in R[X]$ with
+\begin{enumerate}
+\item $F_{\rm out}-h\in\fm_{K,a}^r$ (for $K=\emptyset$ this means $F_{\rm out}=h$);
+\item $F_{\rm out}\in\fm_{I_\alpha,q}^{\rho_\alpha(q)}$ for all $\alpha\in\cR$ and $q\in W_\alpha$;
+\item $\deg_jF_{\rm out}<D_j$ for $j\in K^c$ and $\deg_jF_{\rm out}\le s_j(\cR)+r-1$ for $j\in K$.
+\end{enumerate}
+\end{lemma}
+
+Injectivity of $\pi$ on $T_i$ means: two distinct elements of $T_i$ differ by a unit, since their difference is not in $\fm$ and $R$ is local. It holds for every subfamily, every restriction of point sets to subsets of coordinates, and every subset of points. (Over a field it is automatic.)
+
+\begin{proof}
+Induction on $\mu=(|\cR|,\ |\{\alpha\in\cR:I_\alpha\cap K\ne\emptyset\}|,\ \epsilon)$ in the lexicographic order on $\mathbb{Z}_{\ge0}^3$ (a well-order), with $\epsilon=0$ for case (Z) and $\epsilon=1$ for case (H).
+
+\emph{Case (Z), base: $I_\alpha\cap K=\emptyset$ for every $\alpha\in\cR$} (this includes $\cR=\emptyset$ and $K=\emptyset$). The hypothesis says $h_0\in\fm_{I_\alpha,q}^{\rho_\alpha(q)}$ for all $\alpha,q$. Take $F_{\rm out}=h_0$: (1), (2) hold, $\deg_jh_0<D_j$ for $j\in K^c$ and $\deg_jh_0=0\le s_j+r-1$ for $j\in K$, as $h_0\in R[X_{K^c}]$ and $r\ge1$.
+
+\emph{Case (Z), inductive step.} Choose $\alpha_0=(I_0,W_0,\rho_0,w_0,L)\in\cR$ with $A:=K\cap I_0\ne\emptyset$, let $r_0=\max\rho_0$, $\cR'=\cR\setminus\{\alpha_0\}$, $B=K\setminus I_0$, $C=I_0\setminus K$, $E=[m]\setminus(K\cup I_0)$, so $[m]=A\sqcup B\sqcup C\sqcup E$ and $s_j(\cR)=s_j(\cR')+r_0w_0\mathbf 1_{j\in I_0}$.
+
+\emph{Case 1: $C=\emptyset$ and $a_{I_0}\in W_0$.} The hypothesis at $q=a_{I_0}$ reads $h_0\in\fm_{\emptyset,\emptyset}^{\rho_0(q)}=0$. Take $F_{\rm out}=0$.
+
+\emph{Case 2: otherwise.} First we vanish on the cylinders of $\alpha_0$ through $X_A=a_A$. If $C=\emptyset$ (so $a_{I_0}\notin W_0$) put $\cR_{\rm sub}=\cR'$. If $C\ne\emptyset$ let $W^*=\{q\in R^C:(a_A,q)\in W_0\}$; if $W^*=\emptyset$ put $\cR_{\rm sub}=\cR'$, and otherwise let $\cR_{\rm sub}$ be $\cR'$ plus the new entry $(C,W^*,\rho^*,w_0,\tilde L)$ with $\rho^*(q)=\rho_0(a_A,q)$ and $\tilde L_q(X_C)=L_{(a_A,q)}(a_A,X_C)$; these are delta interpolants of $W^*$ with bound $w_0$, and $\max\rho^*\le r_0$. The hypotheses of (Z) hold for $(\cR_{\rm sub},K,a,r,h_0,D)$: the sets $T_i$ do not grow; $s_j(\cR_{\rm sub})\le s_j(\cR)\le D_j$ for $j\in K^c$ (as $C\subseteq I_0$ and $\max\rho^*\le r_0$); the vanishing hypothesis for the new entry at $q$ is that for $\alpha_0$ at $(a_A,q)$, because $I_0\setminus K=C$. And $\mu$ decreases: if no entry is added $|\cR_{\rm sub}|<|\cR|$; otherwise $|\cR_{\rm sub}|=|\cR|$ while $\alpha_0$, which meets $K$, is replaced by an entry with $C\cap K=\emptyset$. By induction there is $F_1$ with $F_1-h_0\in\fm_{K,a}^r$; $F_1\in\fm_{I_\alpha,q}^{\rho_\alpha(q)}$ for $\alpha\in\cR'$; $\deg_jF_1<D_j$ ($j\in K^c$) and $\deg_jF_1\le s_j(\cR')+r-1$ ($j\in K$, since $j\notin C$). Moreover $F_1\in\fm_{I_0,p}^{\rho_0(p)}$ for every $p\in W_0$ with $p_A=a_A$: there is no such $p$ if $C=\emptyset$, and otherwise $p_C\in W^*$ and $\fm_{C,p_C}^{\rho_0(p)}\subseteq\fm_{I_0,p}^{\rho_0(p)}$.
+
+Next we correct the other cylinders of $\alpha_0$. Let $p\in W_0$ with $p_A\ne a_A$. Choose $j(p)\in A$ with $p_{j(p)}\ne a_{j(p)}$; both lie in $T_{j(p)}$, so $p_{j(p)}-a_{j(p)}\in R^\times$. Put $r_p=\rho_0(p)\le r_0$ and
+\[
+U_p=(X_{j(p)}-a_{j(p)})^r\,L_p(X_{I_0})^{r_0}\in R[X_{I_0}].
+\]
+(The exponent of $L_p$ is $r_0$, not $r_p$, so that $U_p$ vanishes to order $\ge\rho_0(p')$ at every $p'\in W_0\setminus\{p\}$.) Since $U_p(p)=(p_{j(p)}-a_{j(p)})^r$ is a unit, Lemma~\ref{lem:jets}(b) gives $U_p^{-1}\in R[X_{I_0}]$ with $U_pU_p^{-1}\equiv1\pmod{\fm_{I_0,p}^{r_p}}$. Let $h_p=(U_p^{-1}F_1)\bmod\fm_{I_0,p}^{r_p}$ and $D_{p,j}=D_j$ for $j\in E$, $D_{p,j}=s_j(\cR')+r$ for $j\in B$. The hypotheses of (H) hold for $(\cR',I_0,p,r_p,h_p,D_{p,\cdot})$: $\mu$ decreases as $|\cR'|<|\cR|$; $T_i$ does not grow (as $p\in W_0$); for $j\in E$, $\deg_jh_p\le\deg_jF_1<D_j$ and $D_j\ge s_j(\cR)\ge s_j(\cR')$, by Lemma~\ref{lem:jets}(a) and $U_p^{-1}\in R[X_{I_0}]$; for $j\in B$, $\deg_jh_p\le s_j(\cR')+r-1<D_{p,j}$; and for $\alpha\in\cR'$, $q\in W_\alpha$ with $q_{I_0\cap I_\alpha}=p_{I_0\cap I_\alpha}$, $F_1\in\fm_{I_\alpha,q}^{\rho_\alpha(q)}$ gives $U_p^{-1}F_1\in\fm_{I_\alpha,q}^{\rho_\alpha(q)}$, and $h_p$ differs from it by an element of $\fm_{I_0,p}^{r_p}$. By induction there is $H_p$ with $H_p-h_p\in\fm_{I_0,p}^{r_p}$, $H_p\in\fm_{I_\alpha,q}^{\rho_\alpha(q)}$ for $\alpha\in\cR'$, $\deg_jH_p<D_j$ ($j\in E$), $\deg_jH_p\le s_j(\cR')+r-1$ ($j\in B$) and $\deg_jH_p\le s_j(\cR')+r_p-1$ ($j\in I_0$). Put
+\[
+F_{\rm out}=F_1-\sum_{p\in W_0,\ p_A\ne a_A}U_pH_p .
+\]
+(1) $U_p\in\fm_{K,a}^r$ since $j(p)\in K$; so $F_{\rm out}-h_0\equiv F_1-h_0\equiv0$. (2) For $\alpha\in\cR'$, $F_1$ and all $H_p$ lie in $\fm_{I_\alpha,q}^{\rho_\alpha(q)}$. Let $p'\in W_0$. For $p\ne p'$, $L_p(p')=0$ gives $L_p\in\fm_{I_0,p'}$ and $U_p\in\fm_{I_0,p'}^{r_0}\subseteq\fm_{I_0,p'}^{\rho_0(p')}$. If $p'_A=a_A$, then $F_1\in\fm_{I_0,p'}^{\rho_0(p')}$ and $p'$ is not in the sum. If $p'_A\ne a_A$, then modulo $\fm_{I_0,p'}^{r_{p'}}$ we have $F_{\rm out}\equiv F_1-U_{p'}H_{p'}\equiv F_1-U_{p'}h_{p'}\equiv F_1-U_{p'}U_{p'}^{-1}F_1\equiv0$. (3) For each summand $U_pH_p$: if $j\in E$, $\deg_j=\deg_jH_p<D_j$; if $j\in B$, $\deg_j\le s_j(\cR')+r-1=s_j(\cR)+r-1$; if $j\in A$, $\deg_jU_p\le r+r_0(w_0-1)$ and so $\deg_j\le r+r_0(w_0-1)+s_j(\cR')+r_0-1=s_j(\cR)+r-1$; if $j\in C$, $j\ne j(p)$ and $\deg_j\le r_0(w_0-1)+s_j(\cR')+r_0-1=s_j(\cR)-1<D_j$. The same bounds hold for $F_1$.
+
+\emph{Case (H).} Put $\mathrm{cur}_0=h\bmod\fm_{K,a}^r$ and $F^{(0)}=0$. For $t=0,\dots,r-1$ we keep: (I1) $F^{(t)}+\mathrm{cur}_t\equiv h\pmod{\fm_{K,a}^r}$; (I2) $\mathrm{cur}_t\in\fm_{K,a}^t$, $\mathrm{cur}_t$ is reduced modulo $\fm_{K,a}^r$, and $\mathrm{cur}_t\in\fm_{K,a}^r+\fm_{I_\alpha,q}^{\rho_\alpha(q)}$ for all $\alpha,q$ with $q_{K\cap I_\alpha}=a_{K\cap I_\alpha}$; (I3) $F^{(t)}\in\fm_{I_\alpha,q}^{\rho_\alpha(q)}$ for all $\alpha,q$; (I4) $\deg_jF^{(t)},\deg_j\mathrm{cur}_t<D_j$ ($j\in K^c$) and $\deg_jF^{(t)}\le s_j(\cR)+r-1$ ($j\in K$). They hold at $t=0$. Given step $t$, write $\mathrm{cur}_t=\sum_{|e|\ge t}h_eY_K^e$ with $h_e\in R[X_{K^c}]$ (Lemma~\ref{lem:jets}(a)). For $|e|=t$ let $\cR_e$ be obtained from $\cR$ by replacing $\rho_\alpha(q)$ with $\rho'_\alpha(q)=\max(0,\rho_\alpha(q)-|e_{K\cap I_\alpha}|)$ when $q_{K\cap I_\alpha}=a_{K\cap I_\alpha}$ (unchanged otherwise), dropping points with $\rho'=0$ and entries with no points left (the same delta interpolants restricted to the remaining points). Then (Z) applies to $(\cR_e,K,a,r-t,h_e,D)$: $\mu$ decreases since the first two coordinates do not grow and $\epsilon$ drops from $1$ to $0$; $s_j(\cR_e)\le s_j(\cR)\le D_j$; $T_i$ does not grow; and by Lemma~\ref{lem:jets}(c) applied to (I2) with $|e|=t<r$, $h_e\in\fm_{I_\alpha\setminus K,\,q_{I_\alpha\setminus K}}^{\rho'_\alpha(q)}$. So there is $G_e$ with $G_e-h_e\in\fm_{K,a}^{r-t}$, $G_e\in\fm_{I_\alpha,q}^{\rho'_\alpha(q)}$ for all $\alpha,q$, $\deg_jG_e<D_j$ ($j\in K^c$) and $\deg_jG_e\le s_j(\cR)+r-t-1$ ($j\in K$). Put $\Delta_t=\sum_{|e|=t}Y_K^eG_e$, $F^{(t+1)}=F^{(t)}+\Delta_t$, $\mathrm{cur}_{t+1}=(\mathrm{cur}_t-\Delta_t)\bmod\fm_{K,a}^r$. (I1) is clear. Since $Y_K^e(G_e-h_e)\in\fm_{K,a}^r$, the terms of order $t$ cancel and $\mathrm{cur}_{t+1}\in\fm_{K,a}^{t+1}$. For (I3): if $q_{K\cap I_\alpha}\ne a_{K\cap I_\alpha}$ then $\rho'_\alpha(q)=\rho_\alpha(q)$; otherwise $Y_i=X_i-q_i$ for $i\in K\cap I_\alpha$, so $Y_K^e\in\fm_{I_\alpha,q}^{|e_{K\cap I_\alpha}|}$ and $Y_K^eG_e\in\fm_{I_\alpha,q}^{\rho_\alpha(q)}$. This also gives the second part of (I2). (I4): $\deg_j(Y_K^eG_e)\le t+s_j(\cR)+r-t-1$ for $j\in K$. At $t=r$, $\mathrm{cur}_r\in\fm_{K,a}^r$ is reduced, so $\mathrm{cur}_r=0$, and $F_{\rm out}=F^{(r)}$ satisfies (1)--(3).
+\end{proof}
+
+\subsection{The extension theorems}\label{sec:pf-ext}
+
+\emph{Proof of Theorem~\ref{thm:local}, interpolation and part (1); Theorem~\ref{thm:hermite}(1) is the case $R=F$.} By (a), $\pi$ is injective on $W_\alpha$. Let $M_\alpha$ be the $|W_\alpha|\times w_\alpha^{|I_\alpha|}$ matrix of the monomials $X^e$, $e_j<w_\alpha$, evaluated on $W_\alpha$. By (b) its reduction has rank $|W_\alpha|$ over $\kappa$, so some $|W_\alpha|\times|W_\alpha|$ minor is not in $\fm$, hence a unit; inverting that submatrix gives delta interpolants over $R$ with bound $w_\alpha$. Order the family as $\alpha=1,\dots,s$ and put $g^{(0)}=0$. Suppose $\deg_jg^{(t-1)}<h_j$ for all $j$ and $g^{(t-1)}-g_{\alpha,q}\in\fm_{I_\alpha,q}^{\rho_\alpha(q)}$ for $\alpha<t$. For $p\in W_t$ let $r_p=\rho_t(p)$, let $V_p^{-1}$ be an inverse of $V_p=(L^{(t)}_p)^{r_t}$ modulo $\fm_{I_t,p}^{r_p}$ (Lemma~\ref{lem:jets}(b), $V_p(p)=1$), and $h_p=(V_p^{-1}(g_{t,p}-g^{(t-1)}))\bmod\fm_{I_t,p}^{r_p}$. Then $\deg_jh_p<h_j$ for $j\in I_t^c$; and for $\alpha<t$, $q\in W_\alpha$ with $q_{I_t\cap I_\alpha}=p_{I_t\cap I_\alpha}$, compatibility and the induction hypothesis give $g_{t,p}-g^{(t-1)}\in\fm_{I_t,p}^{r_p}+\fm_{I_\alpha,q}^{\rho_\alpha(q)}$, hence $h_p$ lies in this ideal. Lemma~\ref{lem:lift}(H) with $\cR=(\alpha)_{\alpha<t}$, $K=I_t$, $a=p$, $r=r_p$, $D_j=h_j$ (valid: $h_j\ge\sigma_j\ge s_j(\cR)$, and $T_i$ is contained in the set of (a)) gives $F_p$ with $F_p-h_p\in\fm_{I_t,p}^{r_p}$, $F_p\in\fm_{I_\alpha,q}^{\rho_\alpha(q)}$ ($\alpha<t$), $\deg_jF_p<h_j$ ($j\in I_t^c$), $\deg_jF_p\le s_j(\cR)+r_p-1$ ($j\in I_t$). Put $g^{(t)}=g^{(t-1)}+\sum_{p\in W_t}V_pF_p$. For $\alpha<t$ nothing changes modulo $\fm_{I_\alpha,q}^{\rho_\alpha(q)}$. At $p'\in W_t$: for $p\ne p'$, $V_p\in\fm_{I_t,p'}^{r_t}\subseteq\fm_{I_t,p'}^{\rho_t(p')}$, and $V_{p'}F_{p'}\equiv V_{p'}h_{p'}\equiv g_{t,p'}-g^{(t-1)}$ modulo $\fm_{I_t,p'}^{r_{p'}}$. Degrees: for $j\in I_t^c$, $\deg_j(V_pF_p)<h_j$; for $j\in I_t$, $\deg_j(V_pF_p)\le r_t(w_t-1)+s_j(\cR)+r_t-1=s_j(\cR)+r_tw_t-1\le\sigma_j-1<h_j$. Take $g=g^{(s)}$. \qed
+
+\subsection{Chain rings}\label{sec:pf-chain}
+
+\begin{lemma}\label{lem:chain}
+Let $R$ be a finite chain ring with $\fm=(\varpi)$, $\varpi^k=0\ne\varpi^{k-1}$.
+\begin{enumerate}
+\item[(a)] Every nonzero $x\in R$ is $u\varpi^v$ with $u\in R^\times$ and $0\le v<k$; the ideals of $R$ are $(\varpi^t)$, $0\le t\le k$; and $\{x:\varpi^dx=0\}=(\varpi^{k-d})$.
+\item[(b)] For every square matrix $E$ over $R$ there are invertible matrices $U,V$ over $R$ and integers $0\le d_t\le k$ with $UEV=\mathrm{diag}(\varpi^{d_1},\dots,\varpi^{d_n})$.
+\item[(c)] For finite nonempty $W\subseteq R$, $w=|W|$, there are an $R$-basis $u_0,\dots,u_{w-1}$ of $R[X]_{<w}$ and integers $0\le f_t\le k$ such that
+\[I(W)\cap R[X]_{<w}=\textstyle\bigoplus_t(\varpi^{f_t})u_t.\]
+\item[(d)] $\mathrm{GR}(p^k,d)$ is a finite chain ring with $\varpi=p$ and residue field $\mathbb{F}_{p^d}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) $\varpi$ is nilpotent, so for $x\ne0$ there is a largest $v$ with $x\in(\varpi^v)$, and $v<k$; write $x=\varpi^vu$. If $u\in\fm=(\varpi)$ then $x\in(\varpi^{v+1})$, so $u\notin\fm$ and $u$ is a unit. An ideal is then generated by an element of least $v$. Finally $\varpi^d u\varpi^v=0$ iff $d+v\ge k$. (b) If $E\ne0$, choose an entry of least $v$, move it to position $(1,1)$ and scale its row by a unit so that it equals $\varpi^v$; every other entry of the first row and column is a multiple of $\varpi^v$ by (a), so row and column operations clear them; continue with the remaining block. (c) Apply (b) to the evaluation matrix $E$ of $R[X]_{<w}$ on $W$: $UEV=\mathrm{diag}(\varpi^{d_t})$. The columns of $V$ give a basis $u_t$, and $\sum_tc_tu_t\in I(W)$ iff $EVc=0$ iff $\varpi^{d_t}c_t=0$ for all $t$ iff $c_t\in(\varpi^{k-d_t})$; put $f_t=k-d_t$. (d) $R/(p)=\mathbb{F}_p[t]/(\bar f)$ is a field with $p^d$ elements, so $(p)$ is maximal; as $p$ is nilpotent, every element outside $(p)$ is invertible modulo $p$ and hence invertible, so $(p)$ is the unique maximal ideal; $p^k=0\ne p^{k-1}$ as $1,t,\dots,t^{d-1}$ is a $\mathbb{Z}/p^k\mathbb{Z}$-basis.
+\end{proof}
+
+\subsection{Duality, Theorem~\ref{thm:hermite}(2) and Theorem~\ref{thm:local}(2)}\label{sec:pf-dual}
+
+\begin{lemma}[Duality]\label{lem:duality}
+Let $R$ be a field or a finite chain ring, $N\ge1$, and $M,M_1,M_2\subseteq R^N$ submodules. Then $(M^\perp)^\perp=M$, $(M_1+M_2)^\perp=M_1^\perp\cap M_2^\perp$ and $(M_1\cap M_2)^\perp=M_1^\perp+M_2^\perp$.
+\end{lemma}
+
+\begin{proof}
+The second identity holds over any ring, and the third follows from the first two: $(M_1^\perp+M_2^\perp)^\perp=M_1^{\perp\perp}\cap M_2^{\perp\perp}=M_1\cap M_2$; take $\perp$. Over a field the first is linear algebra. Let $R$ be a finite chain ring and $\chi:(R,+)\to\mathbb{C}^\times$ a character that is nontrivial on the minimal ideal $(\varpi^{k-1})$ (it exists because that ideal is a nonzero subgroup). Every nonzero ideal contains $(\varpi^{k-1})$ by Lemma~\ref{lem:chain}(a), so $\ker\chi$ contains no nonzero ideal. The map $y\mapsto\chi(\langle\cdot,y\rangle)$ from $R^N$ to the character group of $R^N$ is injective (if $\chi(\langle x,y\rangle)=1$ for all $x$, the ideal generated by the coordinates of $y$ lies in $\ker\chi$, so $y=0$), hence bijective. The characters trivial on $M$ are those with $\chi(\langle M,y\rangle)=1$; as $\langle M,y\rangle$ is an ideal, this means $y\in M^\perp$. So $|M^\perp|=|R^N/M|$, and $M\subseteq M^{\perp\perp}$ with $|M^{\perp\perp}|=|R|^N/|M^\perp|=|M|$.
+\end{proof}
+
+\emph{Proof of Theorem~\ref{thm:hermite}(2) and Theorem~\ref{thm:local}(2).} Let $R$ be the field $F$ or a finite chain ring (a field is a chain ring with $k=1$; $\mathrm{GR}(p^k,d)$ is one by Lemma~\ref{lem:chain}(d)). Write $\pi$ for the residue map ($\pi=\mathrm{id}$ for $F$).
+
+\emph{Step 1: $\cM_i$ is split injective.} The reduced map $\bar\cM_i:\kappa[X_i]_{<h_i}\to\kappa^{\Omega_i}$ (which is $\cM_i$ for the points $\pi(S_i)$, distinct by hypothesis) is injective: if $(D^ef)(\bar x)=0$ for $e<r_i$ then $(X_i-\bar x)^{r_i}\mid f$ by Lemma~\ref{lem:jets}(a), the factors for distinct $\bar x$ are coprime, and $\deg f<h_i\le r_i|S_i|$. Hence some $h_i\times h_i$ minor of $\cM_i$ is a unit and $U_i=\operatorname{im}\cM_i$ is a free direct summand, $R^{\Omega_i}=U_i\oplus V_i$, with $\cM_i$ injective. Tensor products of the $\cM_i$ are injective, and for every $I\subseteq[m]$, $\bigcap_{k\in I}\bigl(U_k\ot\bigotimes_{j\in I\setminus\{k\}}R^{\Omega_j}\bigr)=\bigotimes_{j\in I}U_j$ (expand $\bigotimes_j(U_j\oplus V_j)$ into direct summands).
+
+\emph{Step 2: $\cB_h^\perp=\operatorname{im}\cM$,} where $\cM=\bigotimes_i\cM_i:R[X]_{<h}\to R^\Omega$, $(\cM g)(x,e)=(D^eg)(x)$ (as $D^e(X^d)=\prod_iD^{e_i}(X_i^{d_i})$). An array is orthogonal to $C_i\ot\bigotimes_{j\ne i}R^{\Omega_j}$ iff each direction-$i$ fibre lies in $C_i^\perp=U_i^{\perp\perp}=U_i$ (Lemma~\ref{lem:duality}). By Lemma~\ref{lem:duality} and Step 1, $\cB_h^\perp=\bigcap_i(U_i\ot\bigotimes_{j\ne i}R^{\Omega_j})=\bigotimes_iU_i=\operatorname{im}\cM$.
+
+\emph{Step 3: $(\cB_h\cap R^\cZ)^{\perp_\cZ}=\pi_\cZ(\operatorname{im}\cM)$,} where $\pi_\cZ$ restricts to $\cZ$ and $\perp_\cZ$ is the orthogonal inside $R^\cZ$. Indeed $R^\cZ=(R^{\Omega\setminus\cZ})^\perp$, so by Lemma~\ref{lem:duality} $(\cB_h\cap R^\cZ)^\perp=\cB_h^\perp+R^{\Omega\setminus\cZ}$, and $u\in R^\cZ$ is orthogonal to $\cB_h\cap R^\cZ$ iff its extension by zero lies in $\cB_h^\perp+R^{\Omega\setminus\cZ}$, i.e.\ iff $u\in\pi_\cZ(\cB_h^\perp)$.
+
+\emph{Step 4: $L^{\perp_\cZ}\subseteq\pi_\cZ(\operatorname{im}\cM)$.} Let $u\in R^\cZ$ be orthogonal to $L$. For $\alpha$, $p\in W_\alpha$ and $e\in\mathbb{Z}_{\ge0}^{I_\alpha}$ with $|e|<\rho_\alpha(p)$ (so $e_i<r_i$), let $u_{\alpha,p,e}\in R^{\Omega_{I_\alpha^c}}$, $u_{\alpha,p,e}(y,f)=u((p,y),(e,f))$. Membership in $\cZ$ of $((p,y),(e,f))$ does not depend on $(y,f)$, so every direction-$k$ fibre ($k\in I_\alpha^c$) through these points lies in $\cZ$, and orthogonality to $L$ puts each direction-$k$ fibre of $u_{\alpha,p,e}$ in $C_k^\perp=U_k$. By Step 1, $u_{\alpha,p,e}\in\bigotimes_{j\in I_\alpha^c}U_j=\operatorname{im}\cM_{I_\alpha^c}$, so $u_{\alpha,p,e}=\cM_{I_\alpha^c}(c_{\alpha,p,e})$ for a unique $c_{\alpha,p,e}\in R[X_{I_\alpha^c}]$ with $\deg_jc<h_j$ (a scalar if $I_\alpha=[m]$). Put $g_{\alpha,p}=\sum_{|e|<\rho_\alpha(p)}c_{\alpha,p,e}\prod_{i\in I_\alpha}(X_i-p_i)^{e_i}$. This datum is compatible: let $p\in W_\alpha$, $q\in W_\beta$ agree on $A'=I_\alpha\cap I_\beta$, $B'=I_\alpha\setminus I_\beta$, $C'=I_\beta\setminus I_\alpha$, $E'=[m]\setminus(I_\alpha\cup I_\beta)$, and expand both polynomials in $Y_i=X_i-p_i$ ($i\in I_\alpha$), $Y_i=X_i-q_i$ ($i\in C'$). For exponents with $|e_{A'}|+|e_{B'}|<\rho_\alpha(p)$ and $|e_{A'}|+|e_{C'}|<\rho_\beta(q)$, let $P_1,P_2\in R[X_{E'}]_{<h}$ be the coefficients of $Y^{(e_{A'},e_{B'},e_{C'})}$. All these exponents are $<r_i$, so for every $(z,f)\in\Omega_{E'}$ the point $((p_{A'},p_{B'},q_{C'},z),(e_{A'},e_{B'},e_{C'},f))$ is in $\cZ$ (witnessed by $\alpha$, and by $\beta$), and both $(\cM_{E'}P_1)(z,f)$ and $(\cM_{E'}P_2)(z,f)$ equal $u$ at that point, by the definition of the $c$'s and Lemma~\ref{lem:jets}(a) (Hasse derivatives in disjoint sets of variables commute). By injectivity $P_1=P_2$, and Lemma~\ref{lem:jets}(c) gives $g_{\alpha,p}-g_{\beta,q}\in\fm_{I_\alpha,p}^{\rho_\alpha(p)}+\fm_{I_\beta,q}^{\rho_\beta(q)}$. By Theorem~\ref{thm:hermite}(1), respectively Theorem~\ref{thm:local}(1) (hypotheses (a), (b) are those of Theorem~\ref{thm:local}(2)), there is an extension $g\in R[X]_{<h}$. For $(x,e)\in\cZ$ witnessed by $(\alpha,p)$, $D^e(g-g_{\alpha,p})(x)=0$ since $g-g_{\alpha,p}\in\fm_{I_\alpha,p}^{\rho_\alpha(p)}$; so $(\cM g)(x,e)=(\cM g_{\alpha,p})(x,e)=u(x,e)$, i.e.\ $u=\pi_\cZ(\cM g)$.
+
+\emph{Step 5.} By Steps 3 and 4, $L^{\perp_\cZ}\subseteq(\cB_h\cap R^\cZ)^{\perp_\cZ}$; taking $\perp_\cZ$ and using Lemma~\ref{lem:duality} in $R^\cZ$, $\cB_h\cap R^\cZ\subseteq L$. The reverse inclusion is clear. \qed
+
+\subsection{Sharpness}\label{sec:pf-sharp}
+
+\emph{Proof of Theorem~\ref{thm:sharp}.} Choose pairwise disjoint $A_\alpha\subseteq S_i$ with $|A_\alpha|=w_\alpha$ and $b_j\in S_j$ ($j\ne i$), and let $W_\alpha=\{p\in S_{I_\alpha}:p_i\in A_\alpha,\ p_j=b_j\ (j\in I_\alpha\setminus\{i\})\}$, $\rho_\alpha\equiv r_\alpha$. Lagrange polynomials in $X_i$ show bound $w_\alpha$; bound $w_\alpha-1$ is impossible, since polynomials with all $\deg_j<w_\alpha-1$ restrict on $W_\alpha$ to univariate polynomials of degree $<w_\alpha-1$. Points of different cylinders have different $i$-th coordinates and $i\in I_\alpha\cap I_\beta$, so every datum is compatible.
+
+(1) Let $g_{\alpha,p}=X_i^{K-1}$. If $g$ with $\deg_ig<K-1$ satisfied $g-X_i^{K-1}\in\fm_{I_\alpha,p}^{r_\alpha}$ for all $\alpha,p$, substitute $X_j=b_j$ ($j\ne i$): this maps $\fm_{I_\alpha,p}$ into $(X_i-p_i)$, so $q(X_i)=g(b,X_i)-X_i^{K-1}$ is divisible by $\prod_\alpha\prod_{a\in A_\alpha}(X_i-a)^{r_\alpha}$, of degree $K$. But $q\ne0$ has degree $K-1$ (its leading coefficient is $-1$). Contradiction.
+
+(2) Every $I_\alpha$ contains $i$, so no free-direction fibre has direction $i$. Define $u\in F^\cZ$ by $u(x,e)=(D^{e_i}X_i^{K-1})(x_i)\,\mathbf 1_{e_{-i}=0}$. On a free-direction fibre of direction $k\ne i$, $u$ is $0$ if some $e_l>0$ ($l\ne i,k$), and otherwise equals a constant times $\mathbf 1_{e_k=0}$, which is $\cM_k$ of a constant ($h_k\ge1$), hence orthogonal to $C_k$. So $u\perp L$. If $u=\pi_\cZ(\cM g)$ with $\deg_ig<K-1$, then at $x_{-i}=b$, $e_{-i}=0$, the points $(x_i,e_i)$ with $x_i\in A_\alpha$, $e_i<r_\alpha$ lie in $\cZ$, so $q=g(b,X_i)-X_i^{K-1}$ has $(D^eq)(a)=0$ for $e<r_\alpha$, $a\in A_\alpha$, and the argument of (1) gives a contradiction. Hence $u\notin\pi_\cZ(\operatorname{im}\cM)=(\cB_h\cap F^\cZ)^{\perp_\cZ}$ (Steps 1--3 above, which need only $0\le h_j\le r_j|S_j|$ for all $j$; here $h_i=K-1<r_i|S_i|$, and $h_i=0$ when $K=1$), so $L^{\perp_\cZ}\ne(\cB_h\cap F^\cZ)^{\perp_\cZ}$ and $L\ne\cB_h\cap F^\cZ$. \qed
+
+
+\subsection{Proof of Theorem~\ref{thm:chain}}\label{sec:pf-chainthm}
+By Lemma~\ref{lem:chain}(c) we have $u_{i,t}$, $f_{i,t}$ for $t<w_i$. Let $P_i=\prod_{a\in W_i}(X_i-a)$, monic of degree $w_i$, in $I(W_i)$. Division by $P_i$ writes every $f\in R[X_i]$ uniquely as $f=qP_i+r'$ with $\deg r'<w_i$ (and $\deg q<h_i-w_i$ if $\deg f<h_i$), and $f\in I(W_i)$ iff $r'\in I(W_i)$. Hence $\{u_{i,t}:t<h_i\}$ is a basis of $R[X_i]_{<h_i}$, $\{u_{\mathbf t}\}$ is a basis of $R[X]$ (and $\{u_{\mathbf t}:\mathbf t<h\}$ of $B_h$), and $I(W_i)=\bigoplus_t(\varpi^{f_{i,t}})u_{i,t}$, so $J_i=\bigoplus_{\mathbf t}(\varpi^{f_{i,t_i}})u_{\mathbf t}$. Writing $G=\sum_{\mathbf s}\phi_{\mathbf s}(X_i)u'_{\mathbf s}$ over a basis $u'_{\mathbf s}$ of $R[X_{[m]\setminus\{i\}}]$, $G|_{X_i=a}=0$ for all $a\in W_i$ iff every $\phi_{\mathbf s}\in I(W_i)$ iff $G\in J_i$; so the lifts in (1) are exactly $G_i+(J_i\cap B_h)$, and (2) does not depend on the choice. Since the ideals of $R$ are totally ordered, $(\varpi^a)+(\varpi^b)=(\varpi^{\min(a,b)})$ and $J_i+J_j=\bigoplus_{\mathbf t}(\varpi^{\min(f_{i,t_i},f_{j,t_j})})u_{\mathbf t}$, which is the coordinate form of (2). ($\Rightarrow$) Take $G_i=g$. ($\Leftarrow$) For $\mathbf t<h$ and $i^*\in\arg\max_if_{i,t_i}$, the coordinate form gives $c_{\mathbf t}(G_{i^*})\equiv c_{\mathbf t}(G_j)\pmod{\varpi^{f_{j,t_j}}}$ for every $j$, so $g=\sum c_{\mathbf t}(G_{i^*})u_{\mathbf t}\in B_h$ satisfies $g-G_j\in J_j$ and $g|_{X_j=a}=G_j|_{X_j=a}=g_{j,a}$. \qed
+
+\subsection{Proof of Theorem~\ref{thm:z4}}\label{sec:pf-z4}
+(1) The three generators of $K_1=(X_1-X_2,2X_1,X_1^2-2X_1)$ vanish at $(X_1,X_2)=(0,0)$ and $(2,2)$, so $K_1\subseteq J_1$. Conversely, for $f\in J_1$ reduce modulo $X_1-X_2$ to $f_1\in R[X_0,X_1]$, still vanishing on both lines, and divide by the monic $X_1^2-2X_1$ in $R[X_0][X_1]$: the remainder $a(X_0)+b(X_0)X_1$ vanishes at $X_1=0$ and $X_1=2$, so $a=0$ and $2b=0$, i.e.\ $b\in2R[X_0]$ and $bX_1\in(2X_1)$. The descriptions of $J_2,J_3$ are clear. $G_1=X_1$ takes the values $0$ and $2$ on the two lines of family $1$, and $G_2=G_3=0$; $G_1-G_2=X_1=(X_1-X_2)+X_2\in J_1+J_2$, $G_1-G_3=X_1\in J_3$, $G_2-G_3=0$. (2) The first part is (1). A polynomial lies in $(X_0,X_2)\cap(X_0,X_1)$ iff each monomial not divisible by $X_0$ is divisible by $X_1X_2$, so $J_2\cap J_3=(X_0,X_1X_2)$. All generators of $J_1+(J_2\cap J_3)$ vanish at $(0,2,2)$ (note $2\cdot2=0$ and $2^2-2\cdot2=0$), while $X_1$ takes the value $2$ there. (3) For $g\in R[X_0,X_1,X_2]$ let $\Delta(g)=g(0,2,2)-g(0,2,0)-g(0,0,2)+g(0,0,0)$. On a monomial $X_0^{d_0}X_1^{d_1}X_2^{d_2}$: if $d_0\ge1$ all four values are $0$; if $d_1=0$ or $d_2=0$ the terms cancel in pairs; otherwise $\Delta=2^{d_1+d_2}\equiv0\pmod4$. So $\Delta(g)=0$ for every $g$. The data prescribe $g(0,2,2)=2$ (line $\{(X_1,X_2)=(2,2)\}$), $g(0,2,0)=0$ (line $\{X_0=X_2=0\}$), $g(0,0,2)=0$ (line $\{X_0=X_1=0\}$) and $g(0,0,0)=0$, giving $\Delta=2$. \qed
+
+\emph{Proof of the remark after Theorem~\ref{thm:z4}.} For $W=\{0,2\}\subseteq\mathbb{Z}/4\mathbb{Z}$ the evaluation matrix of $1,X$ is $\begin{psmallmatrix}1&0\\1&2\end{psmallmatrix}$; subtracting the first row from the second gives $\mathrm{diag}(1,2)$, so $u_0=1$, $u_1=X$, $f_0=2$, $f_1=1$, and $X_1X_2=u_{(1,1)}$ has coefficient $1\not\equiv0\pmod{2^{\min(1,1)}}$. The pointwise claims are direct checks: $g=X_1+X_1X_2+X_1^2X_2$ gives $0$ at $x_1=0$, $2+2x_2$ at $x_1=2$, $x_1$ at $x_2=0$, and $3x_1+2x_1^2\equiv x_1+2x_1(x_1+1)\equiv x_1$ at $x_2=2$. \qed
+
+\section{Verification}\label{sec:verify}
+
+The statements are proved on paper above; the programs test them on finite cases. Both use Python~3 with the standard library only, exact arithmetic in $\mathrm{GF}(2)$, $\mathrm{GF}(3)$, $\mathrm{GF}(4)$, $\mathrm{GF}(5)$, $\mathrm{GF}(7)$, $\mathbb{Z}/4\mathbb{Z}$, $\mathbb{Z}/8\mathbb{Z}$, $\mathbb{Z}/9\mathbb{Z}$ and $\mathrm{GR}(4,2)=(\mathbb{Z}/4\mathbb{Z})[t]/(t^2+t+1)$, and refuse to run under \texttt{python3 -O}.
+\begin{verbatim}
+cd verify
+python3 check.py
+python3 stress.py
+\end{verbatim}
+On an Apple M5 Max (macOS, Python 3, one thread), \texttt{check.py} takes 0.3~s and \texttt{stress.py} 4.0~s. Their last lines, printed only after every assertion holds, are quoted in the archive README.
+
+\texttt{check.py} implements the recursion of Lemma~\ref{lem:lift} and the construction of Theorem~\ref{thm:local}(1) literally and asserts conclusions (1)--(3) of Lemma~\ref{lem:lift} at every call. It runs them on every vector of a basis of the space of compatible jet data, computed by linear algebra, in 9 cases over fields of order $2$ to $5$ with $m\le3$ (213 vectors, 2{,}928 recursive calls; a sum of extensions extends the sum of the data, so this covers all compatible data of these cases), and on planted data in 3 cases with $m\le4$, 5 cases with per-point multiplicities (over $\mathrm{GF}(5)$, $\mathrm{GF}(7)$, $\mathbb{Z}/8\mathbb{Z}$) and 6 cases over $\mathbb{Z}/4\mathbb{Z}$, $\mathbb{Z}/8\mathbb{Z}$, $\mathbb{Z}/9\mathbb{Z}$ and $\mathrm{GR}(4,2)$. It checks Theorem~\ref{thm:hermite}(2) in 7 cases from parity checks, asserting $L\subseteq\cB_h$ and $\dim L=\dim(\cB_h\cap F^\cZ)$; Theorem~\ref{thm:sharp}(2) in 4 configurations (strict at $h_i=K-1$, equality at $h_i=K$) and in one more with $K=r_i|S_i|$; Theorem~\ref{thm:local}(2) over $\mathbb{Z}/9\mathbb{Z}$ ($r=1$) and $\mathrm{GR}(4,2)$ ($r=2$) by the count $|L|\cdot|\pi_\cZ(\operatorname{im}\cM)|=|R|^{|\cZ|}$ with Howell forms; Theorem~\ref{thm:chain} in 5 cases (the explicit extension for perturbed lifts, and a violating datum shown infeasible by a Howell-form membership test); and Theorem~\ref{thm:z4} for $\deg_i<h$, $h=2,3,4$, and pointwise.
+
+\texttt{stress.py} uses its own ring arithmetic, Taylor shifts and linear algebra. It recomputes Theorem~\ref{thm:hermite}(1) without the recursion as the equality of the rank of the restriction map and the dimension of the compatible data (7 configurations), Theorem~\ref{thm:sharp}(1) as a strict inequality at $h_i=K-1$ (4 configurations, including $K=1$), and Theorems~\ref{thm:hermite}(2) and \ref{thm:sharp}(2) with $\cB_h$ spanned by fibre codewords (14 configurations); it also computes the span $L_\cZ$ of the remark after Theorem~\ref{thm:hermite}, asserting $L_\cZ=L$ at the threshold and $\cB_h\cap F^\cZ=L_\cZ\ne L$ in two configurations with $K=r_i|S_i|$. It enumerates every polynomial and every datum in 8 ring checks: Theorem~\ref{thm:local}(1) over $\mathbb{Z}/4\mathbb{Z}$ and $\mathrm{GR}(4,2)$, Theorem~\ref{thm:local}(2) over $\mathbb{Z}/4\mathbb{Z}$ with $\cB_h\cap R^\cZ$ and $L$ enumerated as sets (no duality used), Theorem~\ref{thm:chain} over $\mathbb{Z}/4\mathbb{Z}$ ($m=2,3$) and $\mathbb{Z}/9\mathbb{Z}$, where the criterion, computed both from its own Smith coordinates and from the truncated ideal sums, agrees with the existence of an extension on all data or on samples of $1500$ to $3000$ data, and Theorem~\ref{thm:z4} on all monomials of degree at most $8$ per variable. It rejects 6 altered copies of \texttt{check.py}, each by \texttt{check.py}'s own assertions: the power of $L_p$ lowered from $r_0$ to $\rho_0(p)$ in Lemma~\ref{lem:lift} and in the proof of Theorem~\ref{thm:local}(1), the factor $(X_{j(p)}-a_{j(p)})^r$ replaced by its first power, the binomial factor of the Hasse derivative dropped in the parity checks, the coefficient in Theorem~\ref{thm:chain} taken from a lift of smallest exponent, and the degree bound $D_{p,j}$ on $B$ lowered by one.
+
+The programs do not check the proofs for all fields, rings and $m$.
+
+\section{Scope and limits}\label{sec:scope}
+\begin{itemize}
+\item The statements are proved on paper and were read by AI referees, not by specialists; the paper is not peer reviewed.
+\item For per-point multiplicities the threshold $\sum r_\alpha w_\alpha$ uses the largest multiplicity of each base and is not sharp in general: for $m=1$, univariate Hermite interpolation needs only $h\ge\sum_p\rho(p)$. Theorem~\ref{thm:sharp} concerns constant multiplicities.
+\item The dual form uses the free-direction fibre codewords $L$, as in \cite{P26}; below the threshold the larger span $L_\cZ$ of all fibre codewords in $\cZ$ can differ from $L$ (remark after Theorem~\ref{thm:hermite}).
+\item Only total-order jets $\fm_{I,p}^{\rho}$ are treated, not other sets of derivatives (for instance box-shaped ones).
+\item Theorem~\ref{thm:local} needs distinct residues on the coordinates used by the bases, and its dual form is proved over finite chain rings only. Theorem~\ref{thm:z4} shows that some condition is needed when residues collide. Beyond hyperplanes (Theorem~\ref{thm:chain}) we do not characterise extendable data over finite chain rings with colliding residues.
+\item Of \cite{HS95} we read the zbMATH review and of \cite{KDOT} the arXiv abstract; we could not read \cite{G71} and cite it from its bibliographic record. We did not check whether these works imply cases of ours.
+\item No part of this paper is formalised in a proof assistant.
+\end{itemize}
+
+\section{AI disclosure}
+Text and code were produced with substantial help from AI systems; the author directed the work.
+
+\begingroup\raggedright
+\begin{thebibliography}{9}
+\bibitem{G71} W.~J.~Gordon, Blending-function methods of bivariate and multivariate interpolation and approximation, \emph{SIAM J. Numer. Anal.} 8 (1971), 158--177. doi:10.1137/0708019. Not read; cited from its bibliographic record.
+\bibitem{HS95} H.~A.~Hakopian and A.~A.~Sahakian, Multivariate polynomial interpolation to traces on manifolds, \emph{J. Approx. Theory} 80 (1995), 50--75. doi:10.1006/jath.1995.1004.
+\bibitem{KDOT} A.~I.~Kechriniotis, K.~K.~Delibasis, I.~P.~Oikonomou and G.~N.~Tsigaridas, Classical multivariate Hermite coordinate interpolation on $n$-dimensional grids, preprint. arXiv:2301.01833v5.
+\bibitem{KMRS} S.~Kopparty, O.~Meir, N.~Ron-Zewi and S.~Saraf, High rate locally-correctable and locally-testable codes with sub-polynomial query complexity, preprint (2015). arXiv:1504.05653v1.
+\bibitem{KSY14} S.~Kopparty, S.~Saraf and S.~Yekhanin, High-rate codes with sublinear-time decoding, \emph{J. ACM} 61 (2014), no.~5, 1--20. doi:10.1145/2629416.
+\bibitem{P26} A.~R.~Pullagurla, Gluing low-degree polynomials along unions of coordinate cylinders: a sharp degree bound in every dimension and over every field, preprint, Zenodo (2026). doi:10.5281/zenodo.25454467.
+\end{thebibliography}
+\endgroup
+
+\end{document}

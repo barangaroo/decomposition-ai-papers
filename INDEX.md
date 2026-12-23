@@ -1,20 +1,38 @@
-# All 154 papers by field
+# All 176 papers by field
 
 Grouped by field, then by topic, newest first. Every row links to the files here, the DOI and the web page.
 
-- [Geometry, Lattices and Coverings](#geometry-lattices-and-coverings) (46)
-- [Tensor Rank and Algebraic Complexity](#tensor-rank-and-algebraic-complexity) (30)
-- [Combinatorics](#combinatorics) (18)
-- [Quantum Information and Physics](#quantum-information-and-physics) (13)
-- [Algebra and Representation Theory](#algebra-and-representation-theory) (12)
+- [Geometry, Lattices and Coverings](#geometry-lattices-and-coverings) (47)
+- [Tensor Rank and Algebraic Complexity](#tensor-rank-and-algebraic-complexity) (36)
+- [Combinatorics](#combinatorics) (21)
+- [Algebra and Representation Theory](#algebra-and-representation-theory) (19)
+- [Quantum Information and Physics](#quantum-information-and-physics) (17)
 - [Analysis and Spectral Geometry](#analysis-and-spectral-geometry) (11)
 - [Formal Verification](#formal-verification) (9)
-- [Number Theory](#number-theory) (5)
+- [Number Theory](#number-theory) (6)
 - [Optimization and Machine Learning](#optimization-and-machine-learning) (5)
 - [Probability and Stochastic Geometry](#probability-and-stochastic-geometry) (4)
 - [Algorithms and Data Structures](#algorithms-and-data-structures) (1)
 
 ## Geometry, Lattices and Coverings
+
+### Hadwiger & Illumination (13)
+
+| Published | Title | DOI | Web |
+|---|---|---|---|
+| 2026-12-23 | [Constant-width bodies in dimensions 7 and 8 are X-rayed by 45 and 106 lines and illuminated by 90 and 212 directions (computer-assisted)](records/2026-12-23-constant-width-bodies-in-dimensions-7-and-8-are-x-rayed-by-4-25544766) | [10.5281/zenodo.25544766](https://doi.org/10.5281/zenodo.25544766) | [page](https://decomposition.ai/papers/constant-width-7d-8d-xray-illumination/) |
+| 2026-12-06 | [Notes on Hadwiger's illumination problem: c(K) ≤ 7 for non-parallelepipeds K ⊂ ℝ³ with (4/5)Q₃ ⊆ A(K)+b ⊆ Q₃ or (9/10)Q₃ ⊆ A(½(K−K)) ⊆ Q₃ (Lean 4 verified), and bounds for bodies with a parallelotope line projection or smooth parallel sections](records/2026-12-06-notes-on-hadwiger-s-illumination-problem-c-k-7-for-non-paral-24829822) | [10.5281/zenodo.24829822](https://doi.org/10.5281/zenodo.24829822) | [page](https://decomposition.ai/papers/hadwiger-illumination-notes/) |
+| 2026-12-05 | [Hadwiger's covering problem for centrally symmetric bodies in ℝ³: parallelepipeds need 8 smaller homothets, every other body needs at most 6 (Lean 4 verified), with an application to six smaller balls in three-dimensional normed spaces](records/2026-12-05-hadwiger-s-covering-problem-for-centrally-symmetric-bodies-i-24877834) | [10.5281/zenodo.24877834](https://doi.org/10.5281/zenodo.24877834) | [page](https://decomposition.ai/papers/three-pairs-symmetric-3d/) |
+| 2026-12-05 | [Three-arc covers of shadow boundaries of constant-width bodies in three dimensions](records/2026-12-05-three-arc-covers-of-shadow-boundaries-of-constant-width-bodi-24853617) | [10.5281/zenodo.24853617](https://doi.org/10.5281/zenodo.24853617) | [page](https://decomposition.ai/papers/shadow-boundary-borsuk/) |
+| 2026-12-04 | [Bodies of constant width in ℝ⁵ have X-ray number at most 12 and illumination number at most 24 (computer-assisted)](records/2026-12-04-bodies-of-constant-width-in-have-x-ray-number-at-most-12-and-24834848) | [10.5281/zenodo.24834848](https://doi.org/10.5281/zenodo.24834848) | [page](https://decomposition.ai/papers/constant-width-5d-illumination/) |
+| 2026-12-04 | [Bodies of constant width in ℝ⁴ have X-ray number 4 and illumination number at most 8 (computer-assisted)](records/2026-12-04-bodies-of-constant-width-in-have-x-ray-number-4-and-illumina-24805997) | [10.5281/zenodo.24805997](https://doi.org/10.5281/zenodo.24805997) | [page](https://decomposition.ai/papers/constant-width-4d-xray-illumination/) |
+| 2026-12-03 | [Centrally symmetric convex bodies in ℝ⁴ are illuminated by 23 pairs of opposite directions (Lean 4 verified)](records/2026-12-03-centrally-symmetric-convex-bodies-in-are-illuminated-by-23-p-24768640) | [10.5281/zenodo.24768640](https://doi.org/10.5281/zenodo.24768640) | [page](https://decomposition.ai/papers/hadwiger-symmetric-4d-46/) |
+| 2026-12-03 | [Explicit upper bounds for Hadwiger's covering problem in dimensions 5 to 15 and 20 (Lean 4 verified)](records/2026-12-03-explicit-upper-bounds-for-hadwiger-s-covering-problem-in-dim-24768593) | [10.5281/zenodo.24768593](https://doi.org/10.5281/zenodo.24768593) | [page](https://decomposition.ai/papers/hadwiger-high-dim-bounds/) |
+| 2026-12-03 | [Bodies of constant width in ℝ³ can be illuminated by four directions](records/2026-12-03-bodies-of-constant-width-in-can-be-illuminated-by-four-direc-24763919) | [10.5281/zenodo.24763919](https://doi.org/10.5281/zenodo.24763919) | [page](https://decomposition.ai/papers/constant-width-3d-illumination/) |
+| 2026-12-03 | [Non-parallelepiped polytopes in ℝ³ with at most 10 vertices are illuminated by 7 directions (Lean 4 verified)](records/2026-12-03-non-parallelepiped-polytopes-in-with-at-most-10-vertices-are-24763732) | [10.5281/zenodo.24763732](https://doi.org/10.5281/zenodo.24763732) | [page](https://decomposition.ai/papers/hadwiger-3d-few-vertices-7/) |
+| 2026-12-02 | [An explicit near-cube radius for Hadwiger's covering problem: c(K) ≤ 2ⁿ − 1 when (1 − 1/(8n))[−1,1]ⁿ ⊆ T(K) ⊆ [−1,1]ⁿ and K is not a parallelotope (Lean 4 verified)](records/2026-12-02-an-explicit-near-cube-radius-for-hadwiger-s-covering-problem-24763703) | [10.5281/zenodo.24763703](https://doi.org/10.5281/zenodo.24763703) | [page](https://decomposition.ai/papers/hadwiger-near-cube-explicit/) |
+| 2026-12-02 | [The six-ball puffed cube K_R ⊂ ℝ³ has illumination number 4](records/2026-12-02-the-six-ball-puffed-cube-k-r-has-illumination-number-4-24734118) | [10.5281/zenodo.24734118](https://doi.org/10.5281/zenodo.24734118) | [page](https://decomposition.ai/papers/illumination-3d-puffed-cube/) |
+| 2026-11-27 | [Centrally symmetric 3-polytopes with at most 12 vertices are illuminated by three pairs of opposite directions](records/2026-11-27-centrally-symmetric-3-polytopes-with-at-most-12-vertices-are-24587488) | [10.5281/zenodo.24587488](https://doi.org/10.5281/zenodo.24587488) | [page](https://decomposition.ai/papers/hadwiger-symmetric-3d-v12/) |
 
 ### Lattice Coverings (13)
 
@@ -33,23 +51,6 @@ Grouped by field, then by topic, newest first. Every row links to the files here
 | 2026-11-26 | [Exact polar-polytope verification of four lattice covering records in dimensions 8, 12, 14 and 15](records/2026-11-26-exact-polar-polytope-verification-of-four-lattice-covering-r-24561130) | [10.5281/zenodo.24561130](https://doi.org/10.5281/zenodo.24561130) | [page](https://decomposition.ai/papers/polar-polytope-coverings-8d-12d-14d-15d/) |
 | 2026-11-25 | [Thinner lattice coverings in dimensions 11, 12 and 15, and a lattice packing–covering constant in dimension 13](records/2026-11-25-thinner-lattice-coverings-in-dimensions-11-12-and-15-and-a-l-24534207) | [10.5281/zenodo.24534207](https://doi.org/10.5281/zenodo.24534207) | [page](https://decomposition.ai/papers/lattice-coverings-11-15/) |
 | 2026-11-25 | [New thinnest known lattice coverings in dimensions 8, 9, 10 and lattice packing–coverings in dimensions 7–10](records/2026-11-25-new-thinnest-known-lattice-coverings-in-dimensions-8-9-10-an-24527166) | [10.5281/zenodo.24527166](https://doi.org/10.5281/zenodo.24527166) | [page](https://decomposition.ai/papers/lattice-coverings-7-10/) |
-
-### Hadwiger & Illumination (12)
-
-| Published | Title | DOI | Web |
-|---|---|---|---|
-| 2026-12-06 | [Notes on Hadwiger's illumination problem: c(K) ≤ 7 for non-parallelepipeds K ⊂ ℝ³ with (4/5)Q₃ ⊆ A(K)+b ⊆ Q₃ or (9/10)Q₃ ⊆ A(½(K−K)) ⊆ Q₃ (Lean 4 verified), and bounds for bodies with a parallelotope line projection or smooth parallel sections](records/2026-12-06-notes-on-hadwiger-s-illumination-problem-c-k-7-for-non-paral-24829822) | [10.5281/zenodo.24829822](https://doi.org/10.5281/zenodo.24829822) | [page](https://decomposition.ai/papers/hadwiger-illumination-notes/) |
-| 2026-12-05 | [Hadwiger's covering problem for centrally symmetric bodies in ℝ³: parallelepipeds need 8 smaller homothets, every other body needs at most 6 (Lean 4 verified), with an application to six smaller balls in three-dimensional normed spaces](records/2026-12-05-hadwiger-s-covering-problem-for-centrally-symmetric-bodies-i-24877834) | [10.5281/zenodo.24877834](https://doi.org/10.5281/zenodo.24877834) | [page](https://decomposition.ai/papers/three-pairs-symmetric-3d/) |
-| 2026-12-05 | [Three-arc covers of shadow boundaries of constant-width bodies in three dimensions](records/2026-12-05-three-arc-covers-of-shadow-boundaries-of-constant-width-bodi-24853617) | [10.5281/zenodo.24853617](https://doi.org/10.5281/zenodo.24853617) | [page](https://decomposition.ai/papers/shadow-boundary-borsuk/) |
-| 2026-12-04 | [Bodies of constant width in ℝ⁵ have X-ray number at most 12 and illumination number at most 24 (computer-assisted)](records/2026-12-04-bodies-of-constant-width-in-have-x-ray-number-at-most-12-and-24834848) | [10.5281/zenodo.24834848](https://doi.org/10.5281/zenodo.24834848) | [page](https://decomposition.ai/papers/constant-width-5d-illumination/) |
-| 2026-12-04 | [Bodies of constant width in ℝ⁴ have X-ray number 4 and illumination number at most 8 (computer-assisted)](records/2026-12-04-bodies-of-constant-width-in-have-x-ray-number-4-and-illumina-24805997) | [10.5281/zenodo.24805997](https://doi.org/10.5281/zenodo.24805997) | [page](https://decomposition.ai/papers/constant-width-4d-xray-illumination/) |
-| 2026-12-03 | [Centrally symmetric convex bodies in ℝ⁴ are illuminated by 23 pairs of opposite directions (Lean 4 verified)](records/2026-12-03-centrally-symmetric-convex-bodies-in-are-illuminated-by-23-p-24768640) | [10.5281/zenodo.24768640](https://doi.org/10.5281/zenodo.24768640) | [page](https://decomposition.ai/papers/hadwiger-symmetric-4d-46/) |
-| 2026-12-03 | [Explicit upper bounds for Hadwiger's covering problem in dimensions 5 to 15 and 20 (Lean 4 verified)](records/2026-12-03-explicit-upper-bounds-for-hadwiger-s-covering-problem-in-dim-24768593) | [10.5281/zenodo.24768593](https://doi.org/10.5281/zenodo.24768593) | [page](https://decomposition.ai/papers/hadwiger-high-dim-bounds/) |
-| 2026-12-03 | [Bodies of constant width in ℝ³ can be illuminated by four directions](records/2026-12-03-bodies-of-constant-width-in-can-be-illuminated-by-four-direc-24763919) | [10.5281/zenodo.24763919](https://doi.org/10.5281/zenodo.24763919) | [page](https://decomposition.ai/papers/constant-width-3d-illumination/) |
-| 2026-12-03 | [Non-parallelepiped polytopes in ℝ³ with at most 10 vertices are illuminated by 7 directions (Lean 4 verified)](records/2026-12-03-non-parallelepiped-polytopes-in-with-at-most-10-vertices-are-24763732) | [10.5281/zenodo.24763732](https://doi.org/10.5281/zenodo.24763732) | [page](https://decomposition.ai/papers/hadwiger-3d-few-vertices-7/) |
-| 2026-12-02 | [An explicit near-cube radius for Hadwiger's covering problem: c(K) ≤ 2ⁿ − 1 when (1 − 1/(8n))[−1,1]ⁿ ⊆ T(K) ⊆ [−1,1]ⁿ and K is not a parallelotope (Lean 4 verified)](records/2026-12-02-an-explicit-near-cube-radius-for-hadwiger-s-covering-problem-24763703) | [10.5281/zenodo.24763703](https://doi.org/10.5281/zenodo.24763703) | [page](https://decomposition.ai/papers/hadwiger-near-cube-explicit/) |
-| 2026-12-02 | [The six-ball puffed cube K_R ⊂ ℝ³ has illumination number 4](records/2026-12-02-the-six-ball-puffed-cube-k-r-has-illumination-number-4-24734118) | [10.5281/zenodo.24734118](https://doi.org/10.5281/zenodo.24734118) | [page](https://decomposition.ai/papers/illumination-3d-puffed-cube/) |
-| 2026-11-27 | [Centrally symmetric 3-polytopes with at most 12 vertices are illuminated by three pairs of opposite directions](records/2026-11-27-centrally-symmetric-3-polytopes-with-at-most-12-vertices-are-24587488) | [10.5281/zenodo.24587488](https://doi.org/10.5281/zenodo.24587488) | [page](https://decomposition.ai/papers/hadwiger-symmetric-3d-v12/) |
 
 ### Discrete Geometry (10)
 
@@ -94,10 +95,14 @@ Grouped by field, then by topic, newest first. Every row links to the files here
 
 ## Tensor Rank and Algebraic Complexity
 
-### Tensor Rank (23)
+### Tensor Rank (27)
 
 | Published | Title | DOI | Web |
 |---|---|---|---|
+| 2026-12-23 | [Conditional on Lee's thin matrix multiplication bound, b identical tensor copies can have rank at most about √b times one copy](records/2026-12-23-conditional-on-lee-s-thin-matrix-multiplication-bound-b-iden-25555845) | [10.5281/zenodo.25555845](https://doi.org/10.5281/zenodo.25555845) | [page](https://decomposition.ai/papers/identical-copies-tensor-rank/) |
+| 2026-12-23 | [Border rank can stay unchanged after adjoining a rank-one tensor (Lean 4 verified)](records/2026-12-23-border-rank-can-stay-unchanged-after-adjoining-a-rank-one-te-25544784) | [10.5281/zenodo.25544784](https://doi.org/10.5281/zenodo.25544784) | [page](https://decomposition.ai/papers/rank-one-addition/) |
+| 2026-12-23 | [Symmetric tensors of border rank at most the order plus two](records/2026-12-23-symmetric-tensors-of-border-rank-at-most-the-order-plus-two-25544780) | [10.5281/zenodo.25544780](https://doi.org/10.5281/zenodo.25544780) | [page](https://decomposition.ai/papers/large-order-comon/) |
+| 2026-12-17 | [Four alternating least-squares updates almost surely fit tensors with Gaussian-perturbed factors. Linear width, prescribed ties (Lean 4 verifies minimization and exact fit)](records/2026-12-17-four-alternating-least-squares-updates-almost-surely-fit-ten-25313256) | [10.5281/zenodo.25313256](https://doi.org/10.5281/zenodo.25313256) | [page](https://decomposition.ai/papers/four-update-als/) |
 | 2026-12-16 | [A symmetric trilinear form with border rank 91 and symmetric border rank 92](records/2026-12-16-a-symmetric-trilinear-form-with-border-rank-91-and-symmetric-25287230) | [10.5281/zenodo.25287230](https://doi.org/10.5281/zenodo.25287230) | [page](https://decomposition.ai/papers/symmetric-border-rank-91-92/) |
 | 2026-12-14 | [All-Field Strassen Rank Additivity through Excess 4 and Rank 8, Exact Binary Rank of 𝔽₂[x]/(x⁴) × 𝔽₂[x]/(x⁴), and Sharp Binary Waring Thresholds](records/2026-12-14-all-field-strassen-rank-additivity-through-excess-4-and-rank-25188925) | [10.5281/zenodo.25188925](https://doi.org/10.5281/zenodo.25188925) | [page](https://decomposition.ai/papers/all-field-strassen-additivity/) |
 | 2026-12-14 | [Simultaneous Composite Two-Error Tensor Cuts via Cyclotomic Companion Factorization and Exact Beyond-Flattening Tensor and Slice Rank Bounds (computer-assisted, Lean 4 core verified)](records/2026-12-14-simultaneous-composite-two-error-tensor-cuts-via-cyclotomic-25188615) | [10.5281/zenodo.25188615](https://doi.org/10.5281/zenodo.25188615) | [page](https://decomposition.ai/papers/simultaneous-two-error-cuts-composite/) |
@@ -122,10 +127,12 @@ Grouped by field, then by topic, newest first. Every row links to the files here
 | 2026-11-25 | [Tensor rank of the algebras 𝔽[x₁, …, xₙ]/(x₁ᵈ, …, xₙᵈ) and of Kronecker powers of the W-state](records/2026-11-25-tensor-rank-of-the-algebras-x-x-x-x-and-of-kronecker-powers-24530819) | [10.5281/zenodo.24530819](https://doi.org/10.5281/zenodo.24530819) | [page](https://decomposition.ai/papers/zuiddam-w-state-ranks/) |
 | 2026-11-25 | [Lower bounds for the tensor rank of multiplication in GF(2⁸), GF(3⁶) and GF(4⁶)](records/2026-11-25-lower-bounds-for-the-tensor-rank-of-multiplication-in-gf-2-g-24528655) | [10.5281/zenodo.24528655](https://doi.org/10.5281/zenodo.24528655) | [page](https://decomposition.ai/papers/finite-field-rank-lower-bounds/) |
 
-### Rigidity & Complexity (6)
+### Rigidity & Complexity (8)
 
 | Published | Title | DOI | Web |
 |---|---|---|---|
+| 2026-12-21 | [Over infinite fields of characteristic ≠ 2, every determinantal representation of the n×n permanent has size ≥ 4n+1 for 5≤n≤7](records/2026-12-21-over-infinite-fields-of-characteristic-2-every-determinantal-25496604) | [10.5281/zenodo.25496604](https://doi.org/10.5281/zenodo.25496604) | [page](https://decomposition.ai/papers/perm-regular-dc-4n-plus-1/) |
+| 2026-12-21 | [Lower bounds for determinantal representations of the hafnian, and for regular representations of undirected Hamiltonian cycle polynomials on 5–7 vertices](records/2026-12-21-lower-bounds-for-determinantal-representations-of-the-hafnia-25494316) | [10.5281/zenodo.25494316](https://doi.org/10.5281/zenodo.25494316) | [page](https://decomposition.ai/papers/hafnian-hc-determinantal-lower-bounds/) |
 | 2026-12-06 | [Non-uniqueness of the circulant C₂ₖ for every even n ≥ 8, and the 213 maximal basic {0,1} matrices of real rank 5 (computer-assisted)](records/2026-12-06-non-uniqueness-of-the-circulant-c-for-every-even-n-8-and-the-24889045) | [10.5281/zenodo.24889045](https://doi.org/10.5281/zenodo.24889045) | [page](https://decomposition.ai/papers/parnas-shraibman-real-rank-5/) |
 | 2026-12-04 | [Every (q+1)-arc in PG(p, q) is a normal rational curve for primes p ≥ 5 and powers q of p with q ≥ 2p + 3, and Chowdhury's Conjecture 1.14 holds in characteristic 3](records/2026-12-04-every-q-1-arc-in-pg-p-q-is-a-normal-rational-curve-for-prime-24834840) | [10.5281/zenodo.24834840](https://doi.org/10.5281/zenodo.24834840) | [page](https://decomposition.ai/papers/segre-arcs-p-plus-1/) |
 | 2026-12-02 | [Worst-case network faults and almost bent functions: three-hop fault thresholds of Cayley graphs from APN maps](records/2026-12-02-worst-case-network-faults-and-almost-bent-functions-three-ho-24734167) | [10.5281/zenodo.24734167](https://doi.org/10.5281/zenodo.24734167) | [page](https://decomposition.ai/papers/network-faults-apn/) |
@@ -141,10 +148,11 @@ Grouped by field, then by topic, newest first. Every row links to the files here
 
 ## Combinatorics
 
-### Extremal Combinatorics (6)
+### Extremal Combinatorics (7)
 
 | Published | Title | DOI | Web |
 |---|---|---|---|
+| 2026-12-23 | [New bounds and exact values in extremal graph theory, Ramsey theory and combinatorial design (computer-assisted)](records/2026-12-23-new-bounds-and-exact-values-in-extremal-graph-theory-ramsey-25563062) | [10.5281/zenodo.25563062](https://doi.org/10.5281/zenodo.25563062) | [page](https://decomposition.ai/papers/new-bounds-and-exact-values/) |
 | 2026-12-14 | [Disproof of Ryser's Conjecture for Linear Intersecting r-Partite Hypergraphs in Every Prime Characteristic and Dual P₃-Free Cluster-Colored Complete Graphs with Clique-Cover Number r (Lean 4 Verified)](records/2026-12-14-disproof-of-ryser-s-conjecture-for-linear-intersecting-r-par-25184607) | [10.5281/zenodo.25184607](https://doi.org/10.5281/zenodo.25184607) | [page](https://decomposition.ai/papers/linear-ryser-all-primes-lean4/) |
 | 2026-12-06 | [Suho Oh fibre systems and pure O-sequences for corank-3 matroids: weighted classes and bounded-line cosimple duals (computer-assisted)](records/2026-12-06-suho-oh-fibre-systems-and-pure-o-sequences-for-corank-3-matr-24908685) | [10.5281/zenodo.24908685](https://doi.org/10.5281/zenodo.24908685) | [page](https://decomposition.ai/papers/corank3-fibre-systems/) |
 | 2026-12-06 | [All-m log-concavity of Möbius multichain counts for matroids of rank ≤ 8, with a sharp rank-9 barrier for convex-hull methods](records/2026-12-06-all-m-log-concavity-of-m-bius-multichain-counts-for-matroids-24889224) | [10.5281/zenodo.24889224](https://doi.org/10.5281/zenodo.24889224) | [page](https://decomposition.ai/papers/matroid-dual-chow-logconcavity/) |
@@ -152,10 +160,12 @@ Grouped by field, then by topic, newest first. Every row links to the files here
 | 2026-12-05 | [Odd independence in leaper graphs and grid tori, and powers of rectangular bishop graphs](records/2026-12-05-odd-independence-in-leaper-graphs-and-grid-tori-and-powers-o-24864369) | [10.5281/zenodo.24864369](https://doi.org/10.5281/zenodo.24864369) | [page](https://decomposition.ai/papers/odd-independence-leapers-bishop-powers/) |
 | 2026-12-04 | [An order-7 flag-algebra upper bound on the Turán density of K₅⁽⁴⁾: π(K₅⁽⁴⁾) < 0.69888 (computer-assisted)](records/2026-12-04-an-order-7-flag-algebra-upper-bound-on-the-tur-n-density-of-24832680) | [10.5281/zenodo.24832680](https://doi.org/10.5281/zenodo.24832680) | [page](https://decomposition.ai/papers/k5-4-turan-order7/) |
 
-### Additive Combinatorics (4)
+### Additive Combinatorics (6)
 
 | Published | Title | DOI | Web |
 |---|---|---|---|
+| 2026-12-20 | [Sets in {1,…,N} with no subset summing to odd t∈[N+6,3N/2], or odd t∈(N,2N) for even N≥10, have at most ⌊N/2⌋ elements (Lean-verified)](records/2026-12-20-sets-in-1-n-with-no-subset-summing-to-odd-t-n-6-3n-2-or-odd-25426042) | [10.5281/zenodo.25426042](https://doi.org/10.5281/zenodo.25426042) | [page](https://decomposition.ai/papers/erdos361-odd-targets/) |
+| 2026-12-20 | [Green's Problem 12 on Möbius-ladder counts holds for sets of density below 2/19 in abelian groups of order at most 788 (computer-assisted)](records/2026-12-20-green-s-problem-12-on-m-bius-ladder-counts-holds-for-sets-of-25425806) | [10.5281/zenodo.25425806](https://doi.org/10.5281/zenodo.25425806) | [page](https://decomposition.ai/papers/green12-sparse-order-788/) |
 | 2026-12-12 | [Exact Motzkin density for almost all sets of d+2 missing differences in ℤᵈ](records/2026-12-12-exact-motzkin-density-for-almost-all-sets-of-d-2-missing-dif-25127751) | [10.5281/zenodo.25127751](https://doi.org/10.5281/zenodo.25127751) | [page](https://decomposition.ai/papers/motzkin-generic-density/) |
 | 2026-12-12 | [Exact Motzkin densities for four missing differences in ℤ²: the set {(1,0), (0,1), (a,a), (a,−a)} gives a/(2a+2), every generating set in [−3,3]² attains the character bound (computer-assisted), and odd dilations of rank-two relation lattices](records/2026-12-12-exact-motzkin-densities-for-four-missing-differences-in-the-25118332) | [10.5281/zenodo.25118332](https://doi.org/10.5281/zenodo.25118332) | [page](https://decomposition.ai/papers/motzkin-rank-two-densities/) |
 | 2026-12-12 | [A full-rank lattice in ℤ³ for which no parity class of a fundamental parallelepiped contains a set of optimal Motzkin density (84 versus 86 of 216 vertices; computer-assisted), and the rank-one case](records/2026-12-12-a-full-rank-lattice-in-for-which-no-parity-class-of-a-fundam-25116991) | [10.5281/zenodo.25116991](https://doi.org/10.5281/zenodo.25116991) | [page](https://decomposition.ai/papers/motzkin-greedy-parity/) |
@@ -184,57 +194,34 @@ Grouped by field, then by topic, newest first. Every row links to the files here
 | 2026-12-02 | [A re-weighted bent-function step graphon for the Ramsey multiplicity of K₇: C_89d ≤ 0.6614789615 · 2⁻²⁰](records/2026-12-02-a-re-weighted-bent-function-step-graphon-for-the-ramsey-mult-24734106) | [10.5281/zenodo.24734106](https://doi.org/10.5281/zenodo.24734106) | [page](https://decomposition.ai/papers/k7-ramsey-multiplicity/) |
 | 2026-11-26 | [Certified S₄ × S₄ × S₂ Cayley step graphon for the Ramsey multiplicity of K₆: c₆ < 0.7411769017 · 2⁻¹⁴](records/2026-11-26-certified-s-s-s-cayley-step-graphon-for-the-ramsey-multiplic-24571557) | [10.5281/zenodo.24571557](https://doi.org/10.5281/zenodo.24571557) | [page](https://decomposition.ai/papers/ramsey-k6-cayley-graphon/) |
 
-## Quantum Information and Physics
-
-### Quantum Control & Optics (9)
-
-| Published | Title | DOI | Web |
-|---|---|---|---|
-| 2026-12-07 | [Quantum Wielandt Bounds, Multiplicative-Index Sharpness, and Exact Primitivity Indices in Low Dimensions (Lean 4 and Computer-Assisted)](records/2026-12-07-quantum-wielandt-bounds-multiplicative-index-sharpness-and-e-24914421) | [10.5281/zenodo.24914421](https://doi.org/10.5281/zenodo.24914421) | [page](https://decomposition.ai/papers/quantum-wielandt-primitivity-indices/) |
-| 2026-12-06 | [An upper bound K_G(4) ≤ 1.538396970814 for the order-four real Grothendieck constant via H₄-symmetric polytopes (computer-assisted)](records/2026-12-06-an-upper-bound-k-g-4-1-538396970814-for-the-order-four-real-24889147) | [10.5281/zenodo.24889147](https://doi.org/10.5281/zenodo.24889147) | [page](https://decomposition.ai/papers/grothendieck-kg4-h4/) |
-| 2026-12-06 | [Local hidden-variable models for two-qubit Werner states under all nonsequential POVMs above v = 1/2, a bound K_G(3) ≤ 1.453435412225, and a strict GHZ₃–W₃ gap (computer-assisted)](records/2026-12-06-local-hidden-variable-models-for-two-qubit-werner-states-und-24885517) | [10.5281/zenodo.24885517](https://doi.org/10.5281/zenodo.24885517) | [page](https://decomposition.ai/papers/quantum-nonlocality-werner-povm/) |
-| 2026-12-04 | [A 36-term product stabilizer decomposition of eight copies of the qutrit Norrell state, and γ_N ≤ (1 + log₃ 2)/4](records/2026-12-04-a-36-term-product-stabilizer-decomposition-of-eight-copies-o-24829791) | [10.5281/zenodo.24829791](https://doi.org/10.5281/zenodo.24829791) | [page](https://decomposition.ai/papers/qutrit-norrell-stabilizer-rank/) |
-| 2026-11-28 | [An exact rational lower bound e₀/J ≥ −0.545990 for the spin-½ pyrochlore Heisenberg antiferromagnet from an 18-site cluster with four-spin counterterms](records/2026-11-28-an-exact-rational-lower-bound-e-j-0-545990-for-the-spin-pyro-24618645) | [10.5281/zenodo.24618645](https://doi.org/10.5281/zenodo.24618645) | [page](https://decomposition.ai/papers/pyrochlore-kagome-lower-bounds/) |
-| 2026-11-28 | [Ancilla-free photonic pair sources cannot produce ∣AME(4,3)⟩, and complex weights do not raise the three-photon GHZ ceilings](records/2026-11-28-ancilla-free-photonic-pair-sources-cannot-produce-ame-4-3-an-24612507) | [10.5281/zenodo.24612507](https://doi.org/10.5281/zenodo.24612507) | [page](https://decomposition.ai/papers/x46-photonic-ame43-hypergraph-ghz/) |
-| 2026-11-28 | [Trace-preserving PPT channels in dimensions 17 and 16 from the dimension-ten pair of OpenAI, with squares that are not entanglement breaking if OpenAI's Theorem 1.2 holds](records/2026-11-28-trace-preserving-ppt-channels-in-dimensions-17-and-16-from-t-24610879) | [10.5281/zenodo.24610879](https://doi.org/10.5281/zenodo.24610879) | [page](https://decomposition.ai/papers/ppt2-channel-d17-d16/) |
-| 2026-11-28 | [Faisal's one-copy certificate for NPT bound entanglement: an exact check, a further Werner state in dimension 8, and no covariant certificate in dimensions 3 to 7](records/2026-11-28-faisal-s-one-copy-certificate-for-npt-bound-entanglement-an-24610109) | [10.5281/zenodo.24610109](https://doi.org/10.5281/zenodo.24610109) | [page](https://decomposition.ai/papers/npt-werner-certificate-d8/) |
-| 2026-11-27 | [A computer-assisted existence proof for a Pontryagin extremal of the global Rydberg-blockade CZ gate, with Ω₀T* ∈ [7.611389105, 7.611389110]](records/2026-11-27-a-computer-assisted-existence-proof-for-a-pontryagin-extrema-24587059) | [10.5281/zenodo.24587059](https://doi.org/10.5281/zenodo.24587059) | [page](https://decomposition.ai/papers/rydberg-cz-pontryagin-extremal/) |
-
-### Quantum Information (2)
-
-| Published | Title | DOI | Web |
-|---|---|---|---|
-| 2026-12-14 | [Sandwiched Norm Multiplicativity, ℤ₂-Covariant Rényi Capacities, and Strong-Converse Exponents for Rank-One-Reset Channels, with Schur-Weighted Schatten Compression and a Scalar 3×3 Support-Graph Classification (computer-assisted)](records/2026-12-14-sandwiched-norm-multiplicativity-covariant-r-nyi-capacities-25184702) | [10.5281/zenodo.25184702](https://doi.org/10.5281/zenodo.25184702) | [page](https://decomposition.ai/papers/rank-one-reset-block-compression/) |
-| 2026-12-14 | [Catalytic Stabilizer-to-Code Spectral Reductions and Gaussian Cut Formulas Beyond Abelian Codes: Stabilizer States, Modular Group-Algebra Families, and Non-Abelian Subgroup-Code Families (computer-assisted)](records/2026-12-14-catalytic-stabilizer-to-code-spectral-reductions-and-gaussia-25179605) | [10.5281/zenodo.25179605](https://doi.org/10.5281/zenodo.25179605) | [page](https://decomposition.ai/papers/gaussian-cut-stabilizers-groups/) |
-
-### Mathematical Physics (1)
-
-| Published | Title | DOI | Web |
-|---|---|---|---|
-| 2026-12-13 | [Strong Graded-Locality and Graded-Local Conformal Nets for Simple CFT-Type C₂-Cofinite Unitary Vertex Operator Superalgebras](records/2026-12-13-strong-graded-locality-and-graded-local-conformal-nets-for-s-25152800) | [10.5281/zenodo.25152800](https://doi.org/10.5281/zenodo.25152800) | [page](https://decomposition.ai/papers/unitary-vosa-conformal-nets/) |
-
-### Quantum Algorithms (1)
-
-| Published | Title | DOI | Web |
-|---|---|---|---|
-| 2026-12-13 | [Exact Quantum Order Finding in Unknown-Order Unique-Encoding Finite Black-Box Groups over a Fixed Finite Gate Set with O(n²) Queries](records/2026-12-13-exact-quantum-order-finding-in-unknown-order-unique-encoding-25152802) | [10.5281/zenodo.25152802](https://doi.org/10.5281/zenodo.25152802) | [page](https://decomposition.ai/papers/exact-quantum-order-finding/) |
-
 ## Algebra and Representation Theory
 
-### Algebra & Geometry (5)
+### Algebra & Geometry (6)
 
 | Published | Title | DOI | Web |
 |---|---|---|---|
+| 2026-12-21 | [Nonzero permanents in characteristic p: a sufficient condition for the Wu–Yang theorem, with a uniform proof of small cases of Kahn's conjecture](records/2026-12-21-nonzero-permanents-in-characteristic-p-a-sufficient-conditio-25461795) | [10.5281/zenodo.25461795](https://doi.org/10.5281/zenodo.25461795) | [page](https://decomposition.ai/papers/kahn-tarsi-char-p/) |
 | 2026-12-06 | [The Weak Lefschetz Property in Characteristic Zero for Codimension-Three Artinian Gorenstein Algebras of Socle Degree at Most Eight and Arbitrary-Sperner Slope-Two Peaks](records/2026-12-06-the-weak-lefschetz-property-in-characteristic-zero-for-codim-24908681) | [10.5281/zenodo.24908681](https://doi.org/10.5281/zenodo.24908681) | [page](https://decomposition.ai/papers/wlp-codim3-gorenstein-socle8/) |
 | 2026-12-06 | [Toric–Fermat transversality, Chow-motivic closure, and conditional Hodge, Tate and standard conjectures for smooth toric–Delsarte hypersurfaces](records/2026-12-06-toric-fermat-transversality-chow-motivic-closure-and-conditi-24885484) | [10.5281/zenodo.24885484](https://doi.org/10.5281/zenodo.24885484) | [page](https://decomposition.ai/papers/toric-delsarte-hodge-tate/) |
 | 2026-12-06 | [Kleppe's degenerate-splitting question for complex cubics in five and eight variables (computer-assisted)](records/2026-12-06-kleppe-s-degenerate-splitting-question-for-complex-cubics-in-24883849) | [10.5281/zenodo.24883849](https://doi.org/10.5281/zenodo.24883849) | [page](https://decomposition.ai/papers/kleppe-additive-splitting-six-cases/) |
 | 2026-12-06 | [Polystability of rank-two tensor products and slope bounds for low-rank subbundles of exterior powers of Hermitian vector bundles](records/2026-12-06-polystability-of-rank-two-tensor-products-and-slope-bounds-f-24883810) | [10.5281/zenodo.24883810](https://doi.org/10.5281/zenodo.24883810) | [page](https://decomposition.ai/papers/bost-polystability-rank-two/) |
 | 2026-12-05 | [Ordinary and symmetric border rank of complex cubics one above the flattening bound](records/2026-12-05-ordinary-and-symmetric-border-rank-of-complex-cubics-one-abo-24864382) | [10.5281/zenodo.24864382](https://doi.org/10.5281/zenodo.24864382) | [page](https://decomposition.ai/papers/cubic-comon-low-rank-border-rank/) |
 
-### Representation Theory (4)
+### Polynomial Interpolation & Codes (5)
 
 | Published | Title | DOI | Web |
 |---|---|---|---|
+| 2026-12-21 | [Gluing linearized polynomials along coordinate cylinders: across dimensions, no constant multiple of the Reed–Solomon degree bound suffices](records/2026-12-21-gluing-linearized-polynomials-along-coordinate-cylinders-acr-25472351) | [10.5281/zenodo.25472351](https://doi.org/10.5281/zenodo.25472351) | [page](https://decomposition.ai/papers/cylinder-gluing-rank-metric-codes/) |
+| 2026-12-21 | [Gluing low-degree polynomials along coordinate cylinders and disjoint affine flats: a sharp bound for cylinders, an explicit bound for flats](records/2026-12-21-gluing-low-degree-polynomials-along-coordinate-cylinders-and-25461804) | [10.5281/zenodo.25461804](https://doi.org/10.5281/zenodo.25461804) | [page](https://decomposition.ai/papers/cylinder-gluing-all-m/) |
+| 2026-12-21 | [Gluing functions along coordinate cylinders: a sufficient criterion for linear codes, with degree bounds for curve products and symmetric polynomials](records/2026-12-21-gluing-functions-along-coordinate-cylinders-a-sufficient-cri-25461803) | [10.5281/zenodo.25461803](https://doi.org/10.5281/zenodo.25461803) | [page](https://decomposition.ai/papers/cylinder-gluing-curve-products/) |
+| 2026-12-21 | [Gluing polynomials with prescribed derivatives on coordinate slices: a degree bound over fields, sharp for constant multiplicities, and what changes over rings](records/2026-12-21-gluing-polynomials-with-prescribed-derivatives-on-coordinate-25461801) | [10.5281/zenodo.25461801](https://doi.org/10.5281/zenodo.25461801) | [page](https://decomposition.ai/papers/cylinder-gluing-multiplicity-rings/) |
+| 2026-12-21 | [Interpolation on the interiors of closed sets in unequal norm-one grids, in every characteristic, by an elementary induction](records/2026-12-21-interpolation-on-the-interiors-of-closed-sets-in-unequal-nor-25461797) | [10.5281/zenodo.25461797](https://doi.org/10.5281/zenodo.25461797) | [page](https://decomposition.ai/papers/gj26-interior-interpolation-elementary/) |
+
+### Representation Theory (5)
+
+| Published | Title | DOI | Web |
+|---|---|---|---|
+| 2026-12-22 | [Irreducible characters whose tensor square contains every irreducible character, for the Weyl group D₂₉ and for D₃₀/{±I} (computer-assisted)](records/2026-12-22-irreducible-characters-whose-tensor-square-contains-every-ir-25510520) | [10.5281/zenodo.25510520](https://doi.org/10.5281/zenodo.25510520) | [page](https://decomposition.ai/papers/weyl-d29-pd30-universal-squares/) |
 | 2026-12-14 | [Universal Tensor Squares over ℝ and ℚ for Non-Abelian Finite Simple Groups (Unconditional Outside Aₙ), and Sharp Rational Realizability (ℚ(χ) = ℚ, m_ℚ(χ) = 1) Outside Exceptional PSUₘ(q) (computer-assisted)](records/2026-12-14-universal-tensor-squares-over-and-for-non-abelian-finite-sim-25162603) | [10.5281/zenodo.25162603](https://doi.org/10.5281/zenodo.25162603) | [page](https://decomposition.ai/papers/real-rational-universal-tensor-squares/) |
 | 2026-12-14 | [Universal Tensor Squares for Projective Weyl Groups and Wreath Quotients: Exact Classifications for PB₂ₘ, PB₂ₘ⁺, PD₄ₖ, and Infinite Families of Cᵣ ≀ Sᵣₘ → (Cᵣ ≀ Sᵣₘ)/Z (computer-assisted)](records/2026-12-14-universal-tensor-squares-for-projective-weyl-groups-and-wrea-25162507) | [10.5281/zenodo.25162507](https://doi.org/10.5281/zenodo.25162507) | [page](https://decomposition.ai/papers/weyl-wreath-universal-tensor-squares/) |
 | 2026-12-14 | [Split-Class Reduction, Infinite Families, and Parseval-Checked Verification (3 ≤ m ≤ 13) for Conjecture 9.1 of Slonim (2026) on Alternating Groups Aₙ (computer-assisted)](records/2026-12-14-split-class-reduction-infinite-families-and-parseval-checked-25162474) | [10.5281/zenodo.25162474](https://doi.org/10.5281/zenodo.25162474) | [page](https://decomposition.ai/papers/slonim-conj91-split-reduction/) |
@@ -257,6 +244,45 @@ Grouped by field, then by topic, newest first. Every row links to the files here
 | Published | Title | DOI | Web |
 |---|---|---|---|
 | 2026-12-14 | [Finite Congruence Lattice Representations for 205 of the 222 Eight-Element Lattices and All 46 Connected Non-Classical Cases (computer-assisted)](records/2026-12-14-finite-congruence-lattice-representations-for-205-of-the-222-25184800) | [10.5281/zenodo.25184800](https://doi.org/10.5281/zenodo.25184800) | [page](https://decomposition.ai/papers/congruence-lattices-8elem-222/) |
+
+## Quantum Information and Physics
+
+### Quantum Control & Optics (9)
+
+| Published | Title | DOI | Web |
+|---|---|---|---|
+| 2026-12-07 | [Quantum Wielandt Bounds, Multiplicative-Index Sharpness, and Exact Primitivity Indices in Low Dimensions (Lean 4 and Computer-Assisted)](records/2026-12-07-quantum-wielandt-bounds-multiplicative-index-sharpness-and-e-24914421) | [10.5281/zenodo.24914421](https://doi.org/10.5281/zenodo.24914421) | [page](https://decomposition.ai/papers/quantum-wielandt-primitivity-indices/) |
+| 2026-12-06 | [An upper bound K_G(4) ≤ 1.538396970814 for the order-four real Grothendieck constant via H₄-symmetric polytopes (computer-assisted)](records/2026-12-06-an-upper-bound-k-g-4-1-538396970814-for-the-order-four-real-24889147) | [10.5281/zenodo.24889147](https://doi.org/10.5281/zenodo.24889147) | [page](https://decomposition.ai/papers/grothendieck-kg4-h4/) |
+| 2026-12-06 | [Local hidden-variable models for two-qubit Werner states under all nonsequential POVMs above v = 1/2, a bound K_G(3) ≤ 1.453435412225, and a strict GHZ₃–W₃ gap (computer-assisted)](records/2026-12-06-local-hidden-variable-models-for-two-qubit-werner-states-und-24885517) | [10.5281/zenodo.24885517](https://doi.org/10.5281/zenodo.24885517) | [page](https://decomposition.ai/papers/quantum-nonlocality-werner-povm/) |
+| 2026-12-04 | [A 36-term product stabilizer decomposition of eight copies of the qutrit Norrell state, and γ_N ≤ (1 + log₃ 2)/4](records/2026-12-04-a-36-term-product-stabilizer-decomposition-of-eight-copies-o-24829791) | [10.5281/zenodo.24829791](https://doi.org/10.5281/zenodo.24829791) | [page](https://decomposition.ai/papers/qutrit-norrell-stabilizer-rank/) |
+| 2026-11-28 | [An exact rational lower bound e₀/J ≥ −0.545990 for the spin-½ pyrochlore Heisenberg antiferromagnet from an 18-site cluster with four-spin counterterms](records/2026-11-28-an-exact-rational-lower-bound-e-j-0-545990-for-the-spin-pyro-24618645) | [10.5281/zenodo.24618645](https://doi.org/10.5281/zenodo.24618645) | [page](https://decomposition.ai/papers/pyrochlore-kagome-lower-bounds/) |
+| 2026-11-28 | [Ancilla-free photonic pair sources cannot produce ∣AME(4,3)⟩, and complex weights do not raise the three-photon GHZ ceilings](records/2026-11-28-ancilla-free-photonic-pair-sources-cannot-produce-ame-4-3-an-24612507) | [10.5281/zenodo.24612507](https://doi.org/10.5281/zenodo.24612507) | [page](https://decomposition.ai/papers/x46-photonic-ame43-hypergraph-ghz/) |
+| 2026-11-28 | [Trace-preserving PPT channels in dimensions 17 and 16 from the dimension-ten pair of OpenAI, with squares that are not entanglement breaking if OpenAI's Theorem 1.2 holds](records/2026-11-28-trace-preserving-ppt-channels-in-dimensions-17-and-16-from-t-24610879) | [10.5281/zenodo.24610879](https://doi.org/10.5281/zenodo.24610879) | [page](https://decomposition.ai/papers/ppt2-channel-d17-d16/) |
+| 2026-11-28 | [Faisal's one-copy certificate for NPT bound entanglement: an exact check, a further Werner state in dimension 8, and no covariant certificate in dimensions 3 to 7](records/2026-11-28-faisal-s-one-copy-certificate-for-npt-bound-entanglement-an-24610109) | [10.5281/zenodo.24610109](https://doi.org/10.5281/zenodo.24610109) | [page](https://decomposition.ai/papers/npt-werner-certificate-d8/) |
+| 2026-11-27 | [A computer-assisted existence proof for a Pontryagin extremal of the global Rydberg-blockade CZ gate, with Ω₀T* ∈ [7.611389105, 7.611389110]](records/2026-11-27-a-computer-assisted-existence-proof-for-a-pontryagin-extrema-24587059) | [10.5281/zenodo.24587059](https://doi.org/10.5281/zenodo.24587059) | [page](https://decomposition.ai/papers/rydberg-cz-pontryagin-extremal/) |
+
+### Quantum Information (4)
+
+| Published | Title | DOI | Web |
+|---|---|---|---|
+| 2026-12-23 | [Eight stabilizer states are necessary and sufficient to match the remaining flattening ranks of Diao's sixteen-party tensor after every merger](records/2026-12-23-eight-stabilizer-states-are-necessary-and-sufficient-to-matc-25566280) | [10.5281/zenodo.25566280](https://doi.org/10.5281/zenodo.25566280) | [page](https://decomposition.ai/papers/stabilizer-states-after-mergers/) |
+| 2026-12-21 | [Every Kochen–Specker set of rays in dimension d has at least 3d+1 rays](records/2026-12-21-every-kochen-specker-set-of-rays-in-dimension-d-has-at-least-25501010) | [10.5281/zenodo.25501010](https://doi.org/10.5281/zenodo.25501010) | [page](https://decomposition.ai/papers/kochen-specker-ray-lower-bounds/) |
+| 2026-12-14 | [Sandwiched Norm Multiplicativity, ℤ₂-Covariant Rényi Capacities, and Strong-Converse Exponents for Rank-One-Reset Channels, with Schur-Weighted Schatten Compression and a Scalar 3×3 Support-Graph Classification (computer-assisted)](records/2026-12-14-sandwiched-norm-multiplicativity-covariant-r-nyi-capacities-25184702) | [10.5281/zenodo.25184702](https://doi.org/10.5281/zenodo.25184702) | [page](https://decomposition.ai/papers/rank-one-reset-block-compression/) |
+| 2026-12-14 | [Catalytic Stabilizer-to-Code Spectral Reductions and Gaussian Cut Formulas Beyond Abelian Codes: Stabilizer States, Modular Group-Algebra Families, and Non-Abelian Subgroup-Code Families (computer-assisted)](records/2026-12-14-catalytic-stabilizer-to-code-spectral-reductions-and-gaussia-25179605) | [10.5281/zenodo.25179605](https://doi.org/10.5281/zenodo.25179605) | [page](https://decomposition.ai/papers/gaussian-cut-stabilizers-groups/) |
+
+### Mathematical Physics (3)
+
+| Published | Title | DOI | Web |
+|---|---|---|---|
+| 2026-12-21 | [Coulomb-interacting counterexamples to the total-current Hohenberg–Kohn conjecture for N ≥ 2 spinless and even N ≥ 4 spin-½ electrons without Zeeman term](records/2026-12-21-coulomb-interacting-counterexamples-to-the-total-current-hoh-25497362) | [10.5281/zenodo.25497362](https://doi.org/10.5281/zenodo.25497362) | [page](https://decomposition.ai/papers/cdft-hk-coulomb-all-n/) |
+| 2026-12-21 | [Same density, zero current, different magnetic fields: total-current Hohenberg–Kohn counterexamples for noninteracting spinless fermions, N divisible by 2, 3, 5 or 7](records/2026-12-21-same-density-zero-current-different-magnetic-fields-total-cu-25495722) | [10.5281/zenodo.25495722](https://doi.org/10.5281/zenodo.25495722) | [page](https://decomposition.ai/papers/cdft-hohenberg-kohn-counterexamples/) |
+| 2026-12-13 | [Strong Graded-Locality and Graded-Local Conformal Nets for Simple CFT-Type C₂-Cofinite Unitary Vertex Operator Superalgebras](records/2026-12-13-strong-graded-locality-and-graded-local-conformal-nets-for-s-25152800) | [10.5281/zenodo.25152800](https://doi.org/10.5281/zenodo.25152800) | [page](https://decomposition.ai/papers/unitary-vosa-conformal-nets/) |
+
+### Quantum Algorithms (1)
+
+| Published | Title | DOI | Web |
+|---|---|---|---|
+| 2026-12-13 | [Exact Quantum Order Finding in Unknown-Order Unique-Encoding Finite Black-Box Groups over a Fixed Finite Gate Set with O(n²) Queries](records/2026-12-13-exact-quantum-order-finding-in-unknown-order-unique-encoding-25152802) | [10.5281/zenodo.25152802](https://doi.org/10.5281/zenodo.25152802) | [page](https://decomposition.ai/papers/exact-quantum-order-finding/) |
 
 ## Analysis and Spectral Geometry
 
@@ -312,6 +338,12 @@ Grouped by field, then by topic, newest first. Every row links to the files here
 | 2026-12-16 | [No coprime positive solutions to x²+y⁵=zᵏ (k ≥ 7) or x²+y³=z¹¹, assuming two unrefereed OpenAI preprints of 14 December 2026](records/2026-12-16-no-coprime-positive-solutions-to-x-y-z-k-7-or-x-y-z-assuming-25249813) | [10.5281/zenodo.25249813](https://doi.org/10.5281/zenodo.25249813) | [page](https://decomposition.ai/papers/fermat-catalan-exponent-two-ii/) |
 | 2026-12-16 | [No coprime positive solutions to x² + yʲ = zᵏ (any arrangement) for j, k ≥ 6 or even j ≥ 6, k ≥ 5, or to x² ± y³ = zᵏ with y³ ≤ zᵏ for k ≥ 13, assuming two OpenAI preprints (computer-assisted)](records/2026-12-16-no-coprime-positive-solutions-to-x-y-z-any-arrangement-for-j-25246359) | [10.5281/zenodo.25246359](https://doi.org/10.5281/zenodo.25246359) | [page](https://decomposition.ai/papers/fermat-catalan-exponent-two/) |
 | 2026-12-15 | [Which repunits in a negative base are positive perfect powers? Only 1 − 19 + 19² = 7³](records/2026-12-15-which-repunits-in-a-negative-base-are-positive-perfect-power-25245375) | [10.5281/zenodo.25245375](https://doi.org/10.5281/zenodo.25245375) | [page](https://decomposition.ai/papers/negative-base-repunit-powers/) |
+
+### Analytic Number Theory (1)
+
+| Published | Title | DOI | Web |
+|---|---|---|---|
+| 2026-12-23 | [Assuming abc, the k-Free Values of a Squarefree Integer Polynomial Have the Euler-Product Density: A Lean 4 Formalization of Granville's Method](records/2026-12-23-assuming-abc-the-k-free-values-of-a-squarefree-integer-polyn-25544788) | [10.5281/zenodo.25544788](https://doi.org/10.5281/zenodo.25544788) | [page](https://decomposition.ai/papers/granville-squarefree-abc-lean4/) |
 
 ### Diophantine Geometry (1)
 

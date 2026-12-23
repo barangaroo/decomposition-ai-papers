@@ -1,0 +1,365 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amssymb,amsthm,mathtools,booktabs,array,tikz,xurl,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\Haf}{Haf}
+\DeclareMathOperator{\Pf}{Pf}
+\DeclareMathOperator{\UHC}{UHC}
+\DeclareMathOperator{\dc}{dc}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\codim}{codim}
+\DeclareMathOperator{\spa}{span}
+\DeclareMathOperator{\Crit}{Crit}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\charr}{char}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\dcr}{\dc^{\mathrm{reg}}}
+\newcommand{\eg}{\operatorname{eg}}
+
+\title[Determinantal representations of the hafnian]{Lower bounds for determinantal representations of the hafnian, and for regular representations of undirected Hamiltonian cycle polynomials on 5–7 vertices}
+\author{Aditya Reddy Pullagurla}
+\address{decomposition.ai}
+\date{21 December 2026. Preprint, not peer reviewed.}
+
+\raggedbottom
+\emergencystretch=3em
+\begin{document}
+
+\begin{abstract}
+\sloppy
+A determinantal representation of a polynomial $F$ of size $m$ is an $m\times m$ matrix of affine linear forms whose determinant is $F$; it is regular if its constant part has rank $m-1$. Hofmann (arXiv:2612.23453v1) proved lower bounds for regular representations of the $5\times5$, $6\times6$ and $7\times7$ permanents with a method based on a Schur complement normal form, totally isotropic subspaces and a torus degeneration, and in a public Lean repository extended it to the hafnian of order $8$ to $14$ and to the Pfaffian. We state the method, for regular representations, for every homogeneous polynomial of degree at least $4$ over every infinite field, including characteristic $2$ (with the degeneration step for polynomials that are also weighted-homogeneous for distinct weights, and the cubic step for degree at least $5$), and apply it. (1) For every $n\ge4$ and every field of characteristic different from $2$, every determinantal representation of the hafnian $\Haf_{2n}$ has size at least $9n-14$; for $n=4,5,6$ this gives $22,31,40$, above the regular bounds $19,28,38$ in Hofmann's repository; over subfields of $\mathbb{R}$ a Hessian-signature bound of Dugongue is larger for $n\ge6$, and over fields of characteristic $0$ the full-rank Hessian zero found there gives more for $n\ge8$. (2) Over every field of characteristic $2$, where hafnian and Pfaffian coincide, the size is at least $19,28,37,46,56$ for $n=4,\dots,8$ and $9n-14$ for $n\ge9$. (3) Over every field of characteristic $0$ or greater than $59$, every determinantal representation of $\Haf_{16}$ has size at least $61$; over $\mathbb{C}$ this is one more than $\lceil 120/2\rceil=60$, the most the Hessian rank method of Mignon and Ressayre can give in $120$ variables (over subfields of $\mathbb{R}$ the signature bound gives $92$). (4) Over every infinite field, regular representations of the undirected Hamiltonian cycle polynomial on $5$, $6$ and $7$ vertices have size at least $9$, $11$ and $13$. Results (1)--(3) apply to all representations because the critical locus of the hafnian and of the Pfaffian has codimension at least $6$ in every characteristic, which by a proposition of Alper, Bogart and Velasco makes every representation regular. The proofs are on paper; exact computations, which the archive replays, check every finite case. Preprint, not peer reviewed.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $\F$ be a field and $F\in\F[x_1,\dots,x_N]$. A \emph{determinantal representation} of $F$ of size $m$ is a pair $(A_0,A_1)$ with $A_0\in\F^{m\times m}$ and $A_1\colon\F^N\to\F^{m\times m}$ linear such that $\det(A_0+A_1(X))=F(X)$ as polynomials. The \emph{determinantal complexity} $\dc_\F(F)$ is the least such $m$. The representation is \emph{regular} if $\rank A_0=m-1$, and $\dcr_\F(F)$ is the least size of a regular representation. If $F$ is homogeneous of positive degree then $\det A_0=F(0)=0$, so $\rank A_0\le m-1$ always.
+
+For a graph on vertex set $[2n]$ we use one variable $x_{ij}$ for each pair $i<j$, so $N=\binom{2n}{2}$. The \emph{hafnian} and the \emph{Pfaffian} are
+\[
+\Haf_{2n}=\sum_{\mu}\prod_{\{i,j\}\in\mu}x_{ij},\qquad \Pf_{2n}=\sum_{\mu}\operatorname{sgn}(\mu)\prod_{\{i,j\}\in\mu}x_{ij},
+\]
+summed over the $(2n-1)!!$ perfect matchings $\mu$ of the complete graph $K_{2n}$, with the usual sign. For $n$ vertices, the \emph{undirected Hamiltonian cycle polynomial} $\UHC_n$ is the sum, over the $(n-1)!/2$ Hamiltonian cycles $C$ of $K_n$, of $\prod_{e\in C}x_e$, in $\binom n2$ variables. All three are homogeneous and multilinear, with integer coefficients. Since $\operatorname{perm}_n(Y)=\Haf_{2n}\bigl(\begin{smallmatrix}0&Y\\Y^{\mathsf T}&0\end{smallmatrix}\bigr)$, every lower bound for the permanent is one for the hafnian; the Pfaffian, in contrast, has determinantal representations of size polynomial in $n$. Note that $\Pf_{2n}^2$ is the determinant of a skew-symmetric matrix of size $2n$, which is a representation of $\Pf_{2n}^2$, not of $\Pf_{2n}$; and $\det_n$ is a restriction of $\Pf_{2n}$, so $\dc(\Pf_{2n})\ge n$.
+
+\subsection*{Results}
+Throughout, ``every field'' includes finite fields and fields of characteristic $2$ and $3$.
+
+\begin{theorem}[framework]\label{thm:frame}
+Theorem~\ref{thm:M} in Section~\ref{sec:frame}: Hofmann's method for regular representations \cite{Hof26} holds for every homogeneous polynomial of degree $d\ge4$ over every infinite field, of any characteristic; its degeneration step holds when the polynomial is in addition weighted-homogeneous for pairwise distinct weights, and its cubic part needs $d\ge5$.
+\end{theorem}
+
+\begin{theorem}\label{thm:haf}
+Let $n\ge4$ and let $\F$ be a field with $\charr\F\ne2$. Then $\dc_\F(\Haf_{2n})\ge 9n-14$. In particular $\dc_\F(\Haf_8)\ge22$, $\dc_\F(\Haf_{10})\ge31$, $\dc_\F(\Haf_{12})\ge40$, $\dc_\F(\Haf_{14})\ge49$ and $\dc_\F(\Haf_{16})\ge58$.
+\end{theorem}
+
+\begin{theorem}\label{thm:char2}
+Let $n\ge4$ and let $\F$ be a field of characteristic $2$, so that $\Haf_{2n}=\Pf_{2n}$ over $\F$. Then
+\[
+\dc_\F(\Haf_{2n})\ \ge\ \min\Bigl\{\tbinom{n+2}{2}+3n-8,\ \tbinom{n+3}{2}+1,\ 9n-14\Bigr\},
+\]
+which is $19,28,37,46,56$ for $n=4,\dots,8$ and $9n-14$ for every $n\ge9$. The same bound holds for $\Haf_{2n}$ and for $\Pf_{2n}$ over every field (for $\Pf_{2n}$ in characteristic $\ne2$ these values are already stated in \cite{HofRepo}; we claim nothing new there).
+\end{theorem}
+
+\begin{theorem}\label{thm:haf16}
+Let $\F$ be a field with $\charr\F=0$ or $\charr\F>59$. Then $\dc_\F(\Haf_{16})\ge 61$.
+\end{theorem}
+
+\begin{theorem}\label{thm:uhc}
+For every infinite field $\F$, $\dcr_\F(\UHC_5)\ge9$, $\dcr_\F(\UHC_6)\ge11$ and $\dcr_\F(\UHC_7)\ge13$.
+\end{theorem}
+
+The bounds of Theorems~\ref{thm:haf}--\ref{thm:haf16} are first proved for regular representations over infinite fields of the characteristics stated (Theorems~\ref{thm:regodd}, \ref{thm:regall} and~\ref{thm:reg16}). They extend to all representations over all fields of the respective characteristics (finite fields included) by Lemma~\ref{lem:crit} and Corollary~\ref{cor:regular}: the critical locus of $\Haf_{2n}$ and of $\Pf_{2n}$ has codimension at least $6$ in every characteristic, so the singular locus of the hypersurface, which is contained in the critical locus, has codimension greater than $4$; for homogeneous polynomials with this property a proposition of Alper, Bogart and Velasco \cite[Proposition~2.1]{ABV} forces every representation to be regular. For $\UHC_5$ the critical locus is too large for this argument, and for $\UHC_6,\UHC_7$ we have not determined it (Section~\ref{sec:uhc}); Theorem~\ref{thm:uhc} is stated for regular representations only.
+
+\begin{table}[htbp]
+\centering
+\caption{Lower bounds for the size of a determinantal representation of $\Haf_{2n}$ ($N=\binom{2n}{2}$ variables). ``Regular'' bounds hold for representations with $\rank A_0=m-1$; by Corollary~\ref{cor:regular} every representation of $\Haf_{2n}$ is regular. The proof of Mignon and Ressayre \cite{MR04}, as summarized in \cite[Section~1]{OAI26}, shows that the Hessian of $F$ at a zero has rank at most $2m$; since this Hessian is $N\times N$, the method gives at most $\lceil N/2\rceil$. The permanent row uses $\dc_{\mathbb{C}}(\operatorname{perm}_4)=15$, a result of Sheshadri as stated in \cite[Section~1]{Hof26}, the regular bounds $20,23,26$ of \cite{Hof26} (characteristic $\ne2$), and $\dc(\operatorname{perm}_8)\ge32$ over $\mathbb{C}$ \cite{MR04}. Hofmann's repository \cite{HofRepo} states its bounds as Lean theorems; we read the statements, not the proofs. Bold (rows of Theorems~\ref{thm:haf} and~\ref{thm:haf16}, characteristic $\ne2$): values not implied by the other rows: for $n=4,5$ over every field of characteristic $\ne2$; for $n=6$ and for $61$ over $\mathbb{C}$ and other algebraically closed fields of the allowed characteristics. In odd characteristic $p\le59$ we found no published statement matching $58$ at $n=8$. We do not mark it, because the Witt-index bound \cite[Proof~11, Theorem~2.1]{Dug26} holds over every field of characteristic $\ne2$ and we have not examined what it gives at zeros of $\Haf_{16}$ in odd characteristic, or over fields such as $\mathbb{C}(t)$ (a representation over $\mathbb{C}$ is also one over $\mathbb{C}(t)$); such a computation might reach Theorem~\ref{thm:haf16} by another route. Over subfields of $\mathbb{R}$ (and, by specialization, fields such as $\mathbb{R}(t)$) the real bound of \cite{Dug26} is larger for $n\ge6$ and at $n=8$; over other fields the Witt-index argument of \cite{Dug26} at its zero may give more than $\lceil N/2\rceil$, which we have not examined. The characteristic-$2$ row is compared in the text with the bounds $16,22,29,37,43$ that \cite{HofRepo} states over every infinite field.}
+\label{tab:bounds}
+\begin{tabular}{lccccc}
+\toprule
+ & $n=4$ & $n=5$ & $n=6$ & $n=7$ & $n=8$\\
+\midrule
+$N$ & $28$ & $45$ & $66$ & $91$ & $120$\\
+$\lceil N/2\rceil$: Hessian ceiling; $\charr0$ bound via \cite{Dug26} & $14$ & $23$ & $33$ & $46$ & $60$\\
+$2n^2-5n+4$, subfields of $\mathbb{R}$ \cite{Dug26} & $16$ & $29$ & $46$ & $67$ & $92$\\
+Restriction to $\operatorname{perm}_n$ \cite{MR04,Hof26} & $15$ & $20$ & $23$ & $26$ & $32$\\
+Regular, $\charr\ne2$, \cite{HofRepo} & $19$ & $28$ & $38$ & $49$ & --\\
+Theorem~\ref{thm:haf}, $\charr\ne2$ & $\mathbf{22}$ & $\mathbf{31}$ & $\mathbf{40}$ & $49$ & $58$\\
+Theorem~\ref{thm:haf16}, $\charr=0$ or $>59$ & & & & & $\mathbf{61}$\\
+Theorem~\ref{thm:char2}, $\charr=2$ & $19$ & $28$ & $37$ & $46$ & $56$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[font=\footnotesize]
+\input{figures/fig1.tex}
+\end{tikzpicture}
+\caption{Lower bounds for $\dc(\Haf_{2n})$ against $n$. Filled circles: Theorem~\ref{thm:haf} ($9n-14$, characteristic $\ne2$) and, at $n=8$, Theorem~\ref{thm:haf16} ($61$). Open squares: Theorem~\ref{thm:char2} (characteristic $2$). Crosses: regular bounds in Hofmann's repository \cite{HofRepo} (characteristic $\ne2$). Dashed: $\lceil N/2\rceil$, the largest value the Hessian rank method can give. Dotted: $\lceil n^2/2\rceil$, the permanent bound of \cite{MR04} over $\mathbb{C}$ by restriction. The sequences for $9n-14$, characteristic $2$, $\lceil N/2\rceil$ and $\lceil n^2/2\rceil$ are computed by \texttt{verify/check.py}; Hofmann's values and the value $61$ (characteristic $0$ or $>59$) are entered in \texttt{make\_fig1.py} from \cite{HofRepo} and Theorem~\ref{thm:haf16}. Squares are drawn slightly left and crosses slightly right of the abscissa $n$, so that marks with equal or close values stay visible.}
+\label{fig:bounds}
+\end{figure}
+
+\subsection*{Relation to known results}
+Mignon and Ressayre proved $\dc_{\mathbb{C}}(\operatorname{perm}_n)\ge n^2/2$ \cite{MR04} by comparing Hessian ranks at a zero (see the summary in \cite[Section~1]{OAI26}); Cai, Chen and Li carried the method to every characteristic other than $2$ \cite{CCL10}, and Yabe proved $\dc_{\mathbb{R}}(\operatorname{perm}_n)\ge(n-1)^2+1$ \cite{Yab15}. Ju's lower bound $\lceil2(n-2)(n-3)/3\rceil+1$ for the border determinantal complexity of $\operatorname{perm}_n$ over $\mathbb{C}$ ($n\ge4$; as stated in \cite[Section~1]{Hof26}) \cite{Ju26} also transfers to $\Haf_{2n}$ and exceeds $9n-14$ for $n\ge17$ (for example $205$ against $166$ for $\Haf_{40}$). By restriction these give $\dc(\Haf_{2n})\ge n^2/2$ over $\mathbb{C}$, which exceeds $9n-14$ for $n\ge17$, and Yabe's bound exceeds $9n-14$ over subfields of $\mathbb{R}$ for $n\ge10$. Cubic lower bounds for the permanent are stated for large sizes only: $\operatorname{perm}_m$ with $m\ge1408$ over $\mathbb{C}$ in an OpenAI preprint \cite[Theorem~1.1]{OAI26}, and over algebraically closed fields of odd characteristic $p$ for $m\ge128(5p+38)$ in \cite[Theorem~1.1]{She26}. A public collection of proofs by Dugongue \cite{Dug26} (added 17 December 2026) contains a Witt-index form of the Hessian bound: at a zero $p$ with $\nabla f(p)\ne0$, $\dc_\F(f)\ge R-\nu_\F(q_p)$, where $R$ is the rank and $\nu_\F$ the Witt index over $\F$ of the Hessian quadratic form ($\charr\F\ne2$) \cite[Proof~11, Theorem~2.1]{Dug26}; and, for the hafnian, a rational zero with nonsingular Hessian of real signature $(4n-4,\,2n^2-5n+4)$, giving $\dc_{\mathbb{R}}(\Haf_{2n})\ge2n^2-5n+4$ for $n\ge4$ \cite[Proof~12, Theorem~3.1]{Dug26}. Since the Witt index of a nondegenerate form of rank $N$ is at most $\lfloor N/2\rfloor$, the same zero gives (if the argument of \cite{Dug26} is correct) $\dc_\F(\Haf_{2n})\ge\lceil N/2\rceil$ over every field of characteristic $0$ (our deduction). These exceed $9n-14$ over subfields of $\mathbb{R}$ for $n\ge6$ and over every field of characteristic $0$ for $n\ge8$. Circuit lower bounds in a later OpenAI preprint \cite{OAI26b}, stated for the directed Hamiltonian cycle polynomial over every field and for the permanent outside characteristic $2$, at all sizes beyond a threshold that depends on the characteristic, make $\dc(\operatorname{perm}_n)$, hence $\dc(\Haf_{2n})$, superpolynomial for large $n$ outside characteristic $2$; the remark at the end of Section~\ref{sec:uhc} carries the directed bound to $\UHC_n$. Alper, Bogart and Velasco proved $\dc(f)\ge\codim\operatorname{Sing}(f)+1$ when this codimension exceeds $4$ \cite[Theorem~1.2]{ABV} for homogeneous $f$ of degree $>2$; with Xie's computation of the codimension $4n-2$ of the critical locus of $\Haf_{2n}$ in characteristic $\ne2,3$ for $n\ge2$ \cite[Theorem~1.1]{Xie}, and since the singular locus lies in the critical locus, this gives $\dc(\Haf_{2n})\ge4n-1$ there for the homogeneous $\Haf_{2n}$, $n\ge3$.
+
+Our method is Hofmann's \cite{Hof26}. In his public Lean repository \cite{HofRepo} (we read it at commit \texttt{997ac16}, 20 December 2026) Hofmann has applied it to the hafnian and the Pfaffian. For the hafnian (added 15 December 2026) it states regular bounds $19,28,38,49$ for $\Haf_8,\Haf_{10},\Haf_{12},\Haf_{14}$ over infinite fields with $2\ne0$ (files \texttt{Hafnian/Small.lean}, \texttt{Hafnian/Haf14.lean}). For the Pfaffian (added 20 December 2026) it states, for all representations over infinite fields with $2\ne0$, $\dc(\Pf_{2n})\ge19,28,37,46,56,67,76,85$ for $n=4,\dots,11$ and $\dc(\Pf_{2n})\ge9n-14$ for $n\ge12$ (files \texttt{Pfaffian/ChainSmall.lean}, \texttt{Pfaffian/Chain.lean}); over every infinite field it states $\dc(\Pf_{2n})\ge6n-5$ for $n\ge7$ and $16,22,29,37,43$ for $n=4,\dots,8$ (files \texttt{Pfaffian/General.lean}, \texttt{Pfaffian/Small.lean}). The argument behind his Pfaffian bound $9n-14$ (a Hessian minor of size $6$ at a matching of size $n-2$, and the Erdős--Gallai bound) is the one we use in Theorem~\ref{thm:regall}. Consequently:
+\begin{itemize}
+\item We claim nothing new for the Pfaffian in characteristic $\ne2$: there Theorem~\ref{thm:char2}'s numbers are Hofmann's. Our only Pfaffian statement beyond \cite{HofRepo} is Theorem~\ref{thm:char2} in characteristic $2$, where the Pfaffian is the hafnian.
+\item For the hafnian in characteristic $\ne2$, the values $22,31,40$ ($n=4,5,6$) improve Hofmann's $19,28,38$ (over subfields of $\mathbb{R}$, \cite{Dug26} gives more at $n=6$); the value $49$ at $n=7$ equals his; for $n\ge8$ the bound $9n-14$ is the hafnian analogue of his Pfaffian bound (for $n=8$ our proof needs Lemma~\ref{lem:petersen}); in characteristic $0$ the bound $\lceil N/2\rceil$ obtained from \cite{Dug26} is larger for $n\ge8$. His hafnian bounds are stated for regular representations over infinite fields; with Corollary~\ref{cor:regular} they, and ours, hold for all representations over every field of characteristic $\ne2$, finite fields included.
+\item In characteristic $2$, Theorem~\ref{thm:char2} improves the bounds that hold over every infinite field in \cite{HofRepo} (for example $56$ instead of $43$ at $n=8$, and $9n-14$ instead of $6n-5$).
+\item Theorem~\ref{thm:haf16} and Theorem~\ref{thm:uhc} concern polynomials not treated in \cite{HofRepo}. Over subfields of $\mathbb{R}$, Theorem~\ref{thm:haf16} is superseded by the bound $92$ of \cite{Dug26}; over $\mathbb{C}$ it exceeds by one the bound $60$ that the zero of \cite{Dug26} gives there. Over fields that are neither real nor algebraically closed, and over fields such as $\mathbb{C}(t)$ (whose bounds also apply over $\mathbb{C}$), the Witt-index bound of \cite{Dug26} at suitable zeros may already give $61$ or more; we have not examined this.
+\end{itemize}
+A search on 21 December 2026 (arXiv; OpenAlex, with Crossref and Semantic Scholar used where OpenAlex did not answer, including works citing \cite{Hof26}, \cite{ABV} and \cite{MR04}; TheoremSearch, Zenodo, GitHub, and the web) found no lower bound for determinantal representations of the hafnian or of $\UHC_n$ beyond those discussed above. The search has limits: zbMATH Open returned server errors for most queries that day, several automated hits are keyword matches outside the subject, lists of candidate citing works come partly from unverified Crossref keyword matches and are incomplete, and \cite{Dug26} was found during review, not by our automated search.
+
+\section{The framework}\label{sec:frame}
+
+This section restates the method of \cite[Lemmas~2--8]{Hof26}. The proofs are Hofmann's, written there for $\operatorname{perm}_n$; we repeat them with $\operatorname{perm}_n$ replaced by $F$, and check that no step divides by an integer.
+
+Let $\F$ be an infinite field of any characteristic, $V=\F^N$, and $F\in\F[x_1,\dots,x_N]$ homogeneous of degree $d\ge4$. Let $(A_0,A_1)$ be a regular representation of $F$ of size $m=h+1$. For $z,y,y'\in V$ put
+\[
+H_z(y,y')=[\lambda\mu]\,F(z+\lambda y+\mu y'),\qquad c_3(z,y)=[\lambda^3]\,F(z+\lambda y),
+\]
+where $[\cdot]$ denotes a coefficient. $H_z$ is the polar form of the quadratic part of $F$ at $z$; it is defined in every characteristic, and for multilinear $F$, $H_z(E_p,E_q)$ is the coefficient of $x_px_q$ in $F(z+x)$ (zero if $p=q$), where $E_p$ are the unit vectors. For square matrices $A,B$ let $S_k(A,B)=\sum_{i+j=k-1}A^iBA^j$; so $S_0=0$, $(A+\lambda B)^k=A^k+\lambda S_k(A,B)+O(\lambda^2)$, and
+\begin{equation}\label{eq:S}
+S_{k+1}(A,B)A+AS_{k+1}(A,B)=S_{k+2}(A,B)+AS_k(A,B)A.
+\end{equation}
+
+\begin{theorem}[Hofmann's method in every characteristic]\label{thm:M}
+There are linear maps $b\colon V\to\F^{1\times h}$, $c\colon V\to\F^{h\times1}$, $D\colon V\to\F^{h\times h}$ with the following properties. Put $\cK=\ker b\cap\ker c$, $\delta=\dim\cK$, $\Phi(y)=(b(y),c(y))\in W:=\F^{1\times h}\times\F^{h\times1}$, $U=\Phi(V)$ (so $\dim U=N-\delta$), $\kappa=h-(N-\delta)$, $\cD_z(\beta,\gamma)=(\beta D(z),D(z)\gamma)$, and $\langle(\beta,\gamma),(\beta',\gamma')\rangle=\beta\gamma'+\beta'\gamma$.
+\begin{enumerate}
+\item[(a)] $b\,D^kc=0$ for $0\le k\le d-3$ and $b\,D^{d-2}c=F$, as functions of $X$.
+\item[(b)] For $z\in\cK$: $F(z)=0$; all first partial derivatives of $F$ vanish at $z$; $\langle\cD_z^i\Phi(y),\cD_z^j\Phi(y')\rangle=0$ for $i+j\le d-3$; $\langle\cD_z^i\Phi(y),\cD_z^j\Phi(y')\rangle=H_z(y,y')$ for $i+j=d-2$; and $c_3(z,y)=b(y)S_{d-2}(D(z),D(y))c(y)$.
+\item[(c)] If $z\in\cK$ and $y_1,\dots,y_k,y'_1,\dots,y'_k\in V$ are such that the matrix $(H_z(y_i,y'_j))_{i,j}$ is invertible ($k=0$ allowed), then $2(N-\delta)+(d-3)k\le 2h$. In particular $\kappa\ge0$.
+\item[(d)] If $d\ge5$ and $z\in\cK$, then $Y_z=\{y:\cD_z\Phi(y)\in U\}$ has codimension at most $\kappa$, and $c_3(z,y)=0$ and $H_z(y,y')=0$ for all $y\in Y_z$, $y'\in V$.
+\item[(e)] Suppose $F(\tau_tx)=t^\omega F(x)$ for $\tau_t(x)_p=t^{w(p)}x_p$, with pairwise distinct integers $w(1),\dots,w(N)\ge0$. Let $S\subseteq[N]$ be the set of leading coordinates (nonzero coordinate of least weight) of the nonzero elements of $\cK$, $s=|S|$, $V_S=\spa\{E_p:p\in S\}$. Then $s\ge\delta$, hence $h\ge N-s+\kappa$; every polynomial $f$ with $f(\tau_tx)=t^rf(x)$ for some integer $r$ that vanishes on $\cK$ vanishes on $V_S$; and if $d\ge5$, every $z_0\in V_S$ has a subspace $Y_0\subseteq V$ of codimension at most $\kappa$ with $c_3(z_0,y)=0$ and $H_{z_0}(E_p,y)=0$ for all $y\in Y_0$ and all $p$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Choose invertible $P,Q$ with $PA_0Q=\diag(0,1,\dots,1)$, let $\kappa_0=\det P\det Q$, and write $P(A_0+tA_1(X))Q=\bigl(\begin{smallmatrix}ta&-tb'\\tc&I_h-tD\end{smallmatrix}\bigr)$ with $a,b',c,D$ linear in $X$. The Schur complement formula and $F(tX)=t^dF(X)$ give $\kappa_0t^dF(X)=\det(I_h-tD)\bigl(ta+\sum_{k\ge0}t^{k+2}b'D^kc\bigr)$ in $\F[X][[t]]$. Since $\det(I_h-tD)$ has constant term $1$, comparing the coefficients of $t,\dots,t^d$ gives $a=0$, $b'D^kc=0$ for $k\le d-3$ and $b'D^{d-2}c=\kappa_0F$. Put $b=\kappa_0^{-1}b'$.
+
+(b) Let $z\in\cK$, $Z=D(z)$. By (a) at $z+\lambda y$, $\lambda^2\,b(y)(Z+\lambda D(y))^kc(y)$ is $0$ for $k\le d-3$ and is $F(z+\lambda y)$ for $k=d-2$. As $\F$ is infinite, for $k\le d-3$ the polynomial $b(y)(Z+\lambda D(y))^kc(y)$ in $\lambda$ vanishes; its constant term is $b(y)Z^kc(y)$ and its linear term is $b(y)S_k(Z,D(y))c(y)$. The map $\cD_z$ is self-adjoint, and $\langle\cD_z^i\Phi(y),\cD_z^j\Phi(y')\rangle=b(y)Z^{i+j}c(y')+b(y')Z^{i+j}c(y)$ is the polar form of $y\mapsto b(y)Z^{i+j}c(y)$; this gives the vanishing for $i+j\le d-3$. For $k=d-2$ the identity shows that $F(z+\lambda y)$ has no terms of degree $0$ and $1$ in $\lambda$, that its quadratic term is $b(y)Z^{d-2}c(y)$, whose polar form is $H_z$, and that its cubic term is $b(y)S_{d-2}(Z,D(y))c(y)$. The form $\langle\,,\rangle$ has Gram matrix $\bigl(\begin{smallmatrix}0&I_h\\I_h&0\end{smallmatrix}\bigr)$, of determinant $\pm1$, so it is nondegenerate in every characteristic and $\dim T+\dim T^\perp=2h$ for every subspace $T\subseteq W$.
+
+(c) For $0\le r\le d-2$ let $T_r=U+\spa\{\cD_z^t\Phi(y_i):1\le t\le r,\ 1\le i\le k\}$. Suppose $u+\sum_{t\le r,i}a_{t,i}\cD_z^t\Phi(y_i)=0$ with $u\in U$ and not all $a_{t,i}=0$; let $t^*\ge1$ be the largest $t$ with some $a_{t,i}\ne0$. Pairing with $\cD_z^{d-2-t^*}\Phi(y'_j)$ kills $u$ and all terms with $t<t^*$ by (b), and leaves $\sum_ia_{t^*,i}H_z(y_i,y'_j)=0$ for all $j$, a contradiction. So $\dim T_r=N-\delta+rk$. With $r_1=\lfloor(d-3)/2\rfloor$ and $r_2=\lceil(d-3)/2\rceil$, (b) gives $T_{r_1}\subseteq T_{r_2}^\perp$, so $2(N-\delta)+(d-3)k=\dim T_{r_1}+\dim T_{r_2}\le2h$.
+
+(d) Let $y\in V$ with $\cD_z\Phi(y)=\Phi(w)$ for some $w\in V$. Write $B=b(y)$, $C=c(y)$, $Y=D(y)$, $W'=D(w)$, so $b(w)=BZ$, $c(w)=ZC$. For $u=sy+\varepsilon w$, (b) gives $b(u)S_k(Z,D(u))c(u)=0$ for $k\le d-3$. Writing $S_k(M)=S_k(Z,M)$, the coefficients of $s^2\varepsilon$ for $k=d-3$, of $s\varepsilon^2$ for $k=d-4$, and of $\varepsilon^3$ for $k=d-5$ (here $d\ge5$ is used) are
+\begin{gather*}
+BS_{d-3}(W')C+B(S_{d-3}(Y)Z+ZS_{d-3}(Y))C=0,\\
+B(S_{d-4}(W')Z+ZS_{d-4}(W'))C+BZS_{d-4}(Y)ZC=0,\qquad BZS_{d-5}(W')ZC=0.
+\end{gather*}
+Rewriting the first two with \eqref{eq:S} and subtracting, then using the third, gives $BS_{d-2}(Y)C=0$, that is, $c_3(z,y)=0$ by (b). Next, $U+\cD_zU$ is totally isotropic by (b) (as $2\le d-3$), so its dimension is at most $h$; $Y_z$ is the kernel of $y\mapsto\cD_z\Phi(y)+U\in(U+\cD_zU)/U$, a space of dimension at most $h-\dim U=\kappa$. Finally, for $y\in Y_z$, $H_z(y,y')=\langle\cD_z\Phi(y),\cD_z^{d-3}\Phi(y')\rangle=0$, because $\cD_z\Phi(y)=\Phi(w)$ for some $w$ and $\langle\Phi(w),\cD_z^{d-3}\Phi(y')\rangle=0$ by (b).
+
+(e) The map $\cK\to\F^S$ keeping the coordinates in $S$ is injective (a nonzero vector of $\cK$ is nonzero at its leading coordinate), so $s\ge\delta$ and $h=N-\delta+\kappa\ge N-s+\kappa$. For $p\in S$ choose $v_p\in\cK$ with leading coordinate $p$ and entry $1$ there; for scalars $u_p$ let $Z(t)=\sum_pu_pt^{-w(p)}\tau_t(v_p)$. Its entries are polynomials in $t$, $Z(0)=\sum_pu_pE_p$, and $Z(t)=\tau_t(k_t)$ with $k_t\in\cK$ for $t\ne0$. If $f$ vanishes on $\cK$ then $f(Z(t))=t^rf(k_t)=0$ for $t\ne0$, so $f(Z(0))=0$ as $\F$ is infinite. For the last part, homogeneity gives $c_3(\tau_tz,\tau_ty)=t^\omega c_3(z,y)$ and, since $\tau_tE_p=t^{w(p)}E_p$, $t^{w(p)}H_{\tau_tz}(E_p,\tau_ty)=t^\omega H_z(E_p,y)$. Fix $z_0=Z(0)$ and a linear map $\pi$ on $W$ with kernel $U$. For $t\ne0$, $Y_{k_t}$ is the kernel of $y\mapsto\pi(\cD_{k_t}\Phi(y))$, which has rank at most $\kappa$ by (d). For a suitable integer $M_0$ the matrix $A(t)$ of $Y\mapsto t^{M_0}\pi(\cD_{k_t}\Phi(\tau_t^{-1}Y))$ has polynomial entries, rank at most $\kappa$ and kernel $\tau_t(Y_{k_t})$ for $t\ne0$. If $Y(t)$ is a vector of polynomials with $A(t)Y(t)=0$, then $\tau_t^{-1}Y(t)\in Y_{k_t}$ for $t\ne0$, so $c_3(Z(t),Y(t))=0$ and $H_{Z(t)}(E_p,Y(t))=0$ for $t\ne0$, hence at $t=0$. Let $Y_0=\{Y(0)\}$. Hofmann's limit lemma \cite[Lemma~7]{Hof26} shows $\dim Y_0\ge N-\kappa$: for $m'\ge0$ let $K_{m'}$ be the solutions $Y$ of degree $<m'$; then $\dim K_{m'+1}\le\dim Y_0+\dim K_{m'}$, while evaluating at $m'+e+1$ distinct nonzero points ($e$ the largest degree of an entry of $A$) gives $m'N\le\dim K_{m'}+\kappa(m'+e+1)$; with $m'=\kappa(e+1)+1$ these give $m'(N-\kappa-\dim Y_0)\le\kappa(e+1)<m'$.
+\end{proof}
+
+\begin{remark}
+The torus transfer in (e) is used as follows: if a $k\times k$ minor of the matrix $(H_z(E_p,E_q))_{p,q}$, on fixed rows and columns, is nonzero at some $z_0\in V_S$, then, since this minor is $\tau_t$-homogeneous as a function of $z$, it does not vanish on $\cK$, and (c) applies with this $k$. Likewise, $F$ and its first partial derivatives vanish on $\cK$ by (b), so they vanish on $V_S$.
+\end{remark}
+
+For $\Haf_{2n}$ and $\Pf_{2n}$ we use the weights $w(\{i,j\})=2^{i-1}+2^{j-1}$: they are pairwise distinct (two binary digits equal to $1$), and every perfect matching has weight $2^{2n}-1$. For $\UHC_n$ the same weights give every Hamiltonian cycle weight $2(2^n-1)$. In both cases $S$ is a set of edges, that is, a graph, and $V_S$ is the space of edge weightings supported on $S$.
+
+\section{Matchings, the Petersen lemma and Hessian witnesses}\label{sec:tools}
+
+Let $\nu(G)$ be the matching number of a graph $G$ and, for $v\ge 2r+1$, let $\eg(v,r)=\max\{\binom{2r+1}{2},\binom r2+r(v-r)\}$.
+
+\begin{lemma}[Erdős--Gallai]\label{lem:eg}
+A graph on $v$ vertices with $\nu\le r$ has at most $\eg(v,r)$ edges. More precisely, it is a subgraph of a graph $G(t;c_1,\dots,c_q)$ consisting of $t\le r$ vertices joined to everything and $q=v+t-2r$ disjoint cliques on odd numbers $c_1,\dots,c_q$ of vertices with $\sum c_i=v-t$.
+\end{lemma}
+
+\begin{proof}
+The edge bound is \cite[Theorem~(4.1)]{EG59}; we derive both statements from the Tutte--Berge formula $\nu(G)=\frac12\min_T\bigl(v-o(G-T)+|T|\bigr)$, where $o$ counts components with an odd number of vertices (Berge's deficiency theorem; see \cite[Section~2]{Plu92}). That formula gives a set $T$ of $t$ vertices such that $G-T$ has at least $q$ components with an odd number of vertices; the number of odd components has the parity of $v-t$, as does $q$. Merge all even components and an odd number of odd components into one odd set so that exactly $q$ odd sets remain; $G$ is a subgraph of $G(t;c_1,\dots,c_q)$, and $q\le v-t$ gives $t\le r$. The number of edges of $G(t;c)$ is at most $\binom t2+t(v-t)+\binom{2r-2t+1}{2}$ (one large clique), a convex function of $t$ on $[0,r]$, maximal at $t=0$ or $t=r$.
+\end{proof}
+
+\begin{lemma}[weighted Petersen lemma]\label{lem:petersen}
+Let $\F$ be an infinite field with $\charr\F\ne2$. If $\Haf_6$ vanishes on a linear subspace $Y_0\subseteq\F^{15}$, then $\codim Y_0\ge5$.
+\end{lemma}
+
+\begin{proof}
+Suppose $\codim Y_0\le4$. Label the vertices $0,\dots,5$, write $y=(u,z)$ with $u_i=y_{i5}$ ($0\le i\le4$) and $z\in\F^{10}$ the edges of $K_5$ on $\{0,\dots,4\}$. Let $U_6=\{u:(u,0)\in Y_0\}$, $d_6=\dim U_6$, $H=\pi_z(Y_0)$, $k_5=10-\dim H$. Then $d_6+\dim H=\dim Y_0\ge11$, so $k_5\le d_6-1$ and $d_6\ge1$. For $u\in U_6$ and $z\in H$ pick $(u',z)\in Y_0$; then $(u'+\lambda u,z)\in Y_0$, and as $\Haf_6$ is linear in the $u$-variables, $Q_u(z):=\sum_iu_i\Haf_4(z_{\setminus i})=0$ on $H$, where $z_{\setminus i}$ is the restriction to the edges avoiding $i$. The polar form of $Q_u$ is $z^{\mathsf T}G(u)z'$, where $G(u)$ is the $10\times10$ matrix with $G(u)_{e,f}=u_i$ if $e,f$ are disjoint edges avoiding $i$, and $0$ otherwise (a weighted adjacency matrix of the Petersen graph). It vanishes on $H\times H$, so $\rank G(u)\le2k_5\le2(d_6-1)$. Let $w$ be the number of indices $i$ with $u_i\not\equiv0$ on $U_6$; then $d_6\le w$, and since $\F$ is infinite some $u\in U_6$ has all these $w$ coordinates nonzero. Exact identities in $\mathbb{Z}[u_0,\dots,u_4]$ (checked by the program) give: the principal minor of $G(u)$ on the $6$ edges avoiding $i_0$ is $-u_{i_0}^6$; the principal $8\times8$ minor deleting the edges $\{a,b\},\{a,c\}$ is $4u_a^4u_b^2u_c^2$; the principal $9\times9$ minor deleting $\{0,1\}$ is $16u_0^3u_1^3u_2u_3u_4$ (and $\det G(u)=48\prod u_i^2$). Hence $\rank G(u)\ge6>2(w-1)$ if $w\le3$, $\ge8>6$ if $w=4$, and $\ge9>8$ if $w=5$ (as $2\ne0$), contradicting $\rank G(u)\le2(w-1)$. The bound is attained by setting the five edges at one vertex to zero.
+\end{proof}
+
+In characteristic $2$ every $8\times8$ principal minor and the determinant of $G(u)$ vanish and $\rank G(u)=6$ for all $u\ne0$; Lemma~\ref{lem:petersen} is not used there.
+
+\begin{lemma}[Hessian witnesses]\label{lem:wit}
+Let $n\ge4$, $F\in\{\Haf_{2n},\Pf_{2n}\}$, and let $S$ be a graph on $[2n]$.
+\begin{enumerate}
+\item If $S$ contains a matching $M$ of size $n-2$, leaving the four vertices $Q$ uncovered, then for $z_0=1_M$ (for $\Pf$: entry $+1$ at each $\{i,j\}\in M$) the matrix $(H_{z_0}(E_e,E_f))$ on the $6$ edges inside $Q$ is a direct sum of three blocks $\bigl(\begin{smallmatrix}0&\pm1\\\pm1&0\end{smallmatrix}\bigr)$; it has determinant $-1$ over every field.
+\item Let $F=\Haf_{2n}$. If $S$ contains a matching of size $n-3$ and, disjoint from it, a star $K_{1,5}$ with leaf set $L$, then for $z_0$ the indicator of these edges the matrix $(H_{z_0}(E_e,E_f))$ on the $10$ edges inside $L$ is $G(1,1,1,1,1)$, which has a principal $9\times9$ minor equal to $16$.
+\item For $n=4$ and $F=\Haf_8$ there are weightings $z_0$ with entries $\pm1$ supported on $K_{2,6}$, on $K_{2,5}$ plus an isolated vertex, and on $K_{2,5}$ plus an edge from one centre to a sixth vertex, whose Hessians have principal minors of sizes $12$, $10$, $10$ with determinants $2^{12}$, $-2^{10}$, $-2^8$; and the indicator of a matching edge plus a disjoint $K_{1,5}$ gives the minor $16$ of size $9$ by (2).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) $H_{z_0}(E_e,E_f)$ is the coefficient of $x_ex_f$ in $F(z_0+x)$. A perfect matching contributing to it consists of $e$, $f$ and $n-2$ edges of $M$, so $e,f$ are complementary pairs in $Q$, and the coefficient is $\pm1$. (2) For disjoint edges $e,f$ inside $L$ the remaining leaf is matched to the centre, so the coefficient is $1$ exactly when $e\cup f$ misses one leaf. (3) The weightings and minors are listed in \texttt{verify/check.py} and checked there exactly.
+\end{proof}
+
+\section{The hafnian: regular representations}\label{sec:haf}
+
+Let $(A_0,A_1)$ be a regular representation of size $h+1$ of $F\in\{\Haf_{2n},\Pf_{2n}\}$ over an infinite field, $d=n\ge4$, and let $S$, $s$, $\kappa$ be as in Theorem~\ref{thm:M}(e). By the remark after Theorem~\ref{thm:M}, $S$ has no perfect matching (else $F(1_M)=\pm1$ on $V_S$) and no matching of size $n-1$ (else the derivative $\partial F/\partial x_e$, for the edge $e$ joining the two uncovered vertices, is $\pm1$ at $1_M$). So $\nu(S)\le n-2$. We use (c) in the form $h\ge N-s+\lceil(n-3)k/2\rceil$, and $N-\eg(2n,r)$ for $r=n-2,n-3,n-4$ equals $\min\{6n-6,\binom{n+2}{2}\}$, $\min\{10n-15,\binom{n+3}{2}\}$, $\min\{14n-28,\binom{n+4}{2}\}$ (direct computation).
+
+\begin{theorem}\label{thm:regodd}
+If $\charr\F\ne2$ and $\F$ is infinite, then $\dcr_\F(\Haf_{2n})\ge9n-14$ for every $n\ge4$.
+\end{theorem}
+
+\begin{proof}
+Suppose $h\le9n-16$.
+
+\emph{$\nu(S)\le n-4$.} For $n=4$, $S=\emptyset$ and $h\ge28$. For $n\ge5$, $h\ge N-s\ge\min\{14n-28,\binom{n+4}{2}\}>9n-15$, since $(14n-28)-(9n-15)=5n-13>0$ and $2\binom{n+4}{2}-2(9n-15)=n^2-11n+42>0$.
+
+\emph{$\nu(S)=n-3$.} For $n=4$, $s\le\eg(8,1)=7$ and $h\ge21$. For $n\ge5$ take a matching $M\subseteq S$ of size $n-3$ with uncovered set $Q$, $|Q|=6$, and $z_0=1_M$. For every $y$, $c_3(z_0,y)=\Haf_6(y|_Q)$, the hafnian of the restriction of $y$ to the edges inside $Q$ (a contributing matching uses all of $M$ and three edges inside $Q$). By Theorem~\ref{thm:M}(e) ($d\ge5$) and Lemma~\ref{lem:petersen} applied to the projection of $Y_0$, $\kappa\ge5$. Hence $h\ge N-\eg(2n,n-3)+5\ge\min\{10n-10,\binom{n+3}{2}+5\}>9n-15$, since $2\binom{n+3}{2}+10-2(9n-15)=n^2-13n+46>0$.
+
+\emph{$\nu(S)=n-2$ and $s\le\binom{2n-3}{2}$.} Lemma~\ref{lem:wit}(1) gives $k=6$, so $2h\ge2(N-\binom{2n-3}{2})+6(n-3)=18n-30$, $h\ge9n-15$.
+
+\emph{$\nu(S)=n-2$ and $s>\binom{2n-3}{2}$.} For $n\ge7$, $\binom{2n-3}{2}-\binom{n-2}{2}-(n-2)(n+2)=(n-2)(n-7)/2\ge0$, so $\eg(2n,n-2)=\binom{2n-3}{2}$ and this case does not occur. For $n=4,5,6$, Lemma~\ref{lem:eg} and an enumeration of the graphs $G(t;c)$ (by the program) show that the only one with more than $\binom{2n-3}{2}$ edges is $K_{n-2}\vee(n+2)K_1$, with $13$, $24$, $38$ edges; since $S$ lies in such a graph and $s>\binom{2n-3}{2}=10,21,36$, $S$ is this graph minus at most $2$, $2$, $1$ edges, and so contains $K_{n-2,n+2}$ minus at most that many edges. For $n=4$ ($h\le20$) the program checks all $1+13+78=92$ such graphs: with no edge deleted $S\supseteq K_{2,6}$ ($k\ge12$, $2h\ge30+12$); with one deleted $S$ contains $K_{2,5}$ plus an edge from a centre to the sixth vertex ($k\ge10$, $2h\ge32+10$; if the deleted edge joins the two centres, $S=K_{2,6}$ contains it); with two deleted it contains one of the patterns of Lemma~\ref{lem:wit}(3) ($k\ge9$, $2h\ge34+9$); in each case $h\ge21$. For $n=5$ ($h\le29$) all $1+21+210=232$ subgraphs of $K_{3,7}$ with at most two edges removed contain a matching of size $2$ plus a disjoint $K_{1,5}$, so $k\ge9$ by Lemma~\ref{lem:wit}(2) and $2h\ge2(45-24)+2\cdot9$, $h\ge30$. For $n=6$ ($h\le38$) all $1+32=33$ subgraphs of $K_{4,8}$ with at most one edge removed contain a matching of size $3$ plus a disjoint $K_{1,5}$, so $2h\ge2(66-38)+3\cdot9$, $h\ge42$. All determinants used are $\pm$ powers of $2$, hence nonzero since $\charr\F\ne2$.
+
+Each case contradicts $h\le9n-16$, so $h+1\ge9n-14$.
+\end{proof}
+
+\begin{theorem}\label{thm:regall}
+For every infinite field $\F$ and $F\in\{\Haf_{2n},\Pf_{2n}\}$, $n\ge4$: $\dcr_\F(F)\ge\min\{\binom{n+2}{2}+3n-8,\binom{n+3}{2}+1,9n-14\}$.
+\end{theorem}
+
+\begin{proof}
+If $\nu(S)=n-2$, Lemma~\ref{lem:wit}(1) gives $k=6$ in every characteristic and $h\ge N-\eg(2n,n-2)+3(n-3)=\min\{\binom{n+2}{2}+3n-9,9n-15\}$. If $\nu(S)\le n-3$, $h\ge N-\eg(2n,n-3)=\min\{\binom{n+3}{2},10n-15\}$. Take the minimum and add $1$; since $10n-15>9n-15$ the term $10n-14$ can be dropped. The values for $n=4,\dots,25$ are checked by the program; $\binom{n+2}{2}+3n-8\ge9n-14$ for $n\ge8$ and $\binom{n+3}{2}+1\ge 9n-14$ for $n\ge 9$.
+\end{proof}
+
+\section{Every representation is regular}\label{sec:crit}
+
+\begin{lemma}\label{lem:crit}
+Let $K$ be an algebraically closed field of any characteristic, $n\ge2$ and $F_{2n}\in\{\Haf_{2n},\Pf_{2n}\}$. The common zero set $\Crit(F_{2n})\subseteq K^N$ of all first partial derivatives of $F_{2n}$ has codimension at least $6$.
+\end{lemma}
+
+For $\Pf_{2n}$ this is classical (at a point of the critical locus the skew matrix has rank at most $2n-4$); for $\Haf_{2n}$ in characteristic $\ne2,3$ and $n\ge2$, Xie proved that the codimension is exactly $4n-2$ \cite[Theorem~1.1]{Xie}. A later file in the repository of \cite{Dug26} (\texttt{CrossoversDecember/HafnianCodimension.md}, commit 27a1c49, 20 December 2026) bounds the codimension of the common zeros of all hafnians of a fixed order in characteristic $\ne2$; applied to the first partial derivatives of $\Haf_{2n}$ it gives codimension at least $2n+1$. With \cite[Proposition~2.1]{ABV} and \cite[Theorem~1.2]{ABV} this gives $\dc(\Haf_{2n})\ge2n+2$ in characteristic $\ne2$ ($n\ge3$), below our bounds for $n\ge4$. We claim nothing new in Lemma~\ref{lem:crit}; the following elementary proof covers both polynomials in every characteristic, which is all Corollary~\ref{cor:regular} needs.
+
+\begin{proof}
+Induction on $n$. For $n=2$, $F_4=x_{12}x_{34}\pm x_{13}x_{24}+x_{14}x_{23}$ and the six partial derivatives are $\pm$ the six variables, so $\Crit(F_4)=\{0\}$. Let $n\ge3$ and let $Z$ be an irreducible component of $\Crit(F_{2n})$. For an edge $\{i,j\}$, $\partial F_{2n}/\partial x_{ij}=\pm F_{2n-2}(X_{\setminus\{i,j\}})$, where $X_{\setminus A}$ deletes the vertices in $A$.
+
+\emph{Case 1: every principal sub-hafnian (sub-Pfaffian) $F_{2n-4}(X_{\setminus Q})$, $|Q|=4$, vanishes on $Z$.} Let $\pi$ forget the $4n-3$ variables at the vertices $2n-1,2n$. For $X\in Z$, $F_{2n-2}(\pi X)=\pm\partial F_{2n}/\partial x_{2n-1,2n}(X)=0$ and $\partial F_{2n-2}/\partial x_{ij}(\pi X)=\pm F_{2n-4}(X_{\setminus\{i,j,2n-1,2n\}})=0$. So $Z\subseteq\pi^{-1}\Crit(F_{2n-2})$ and $\dim Z\le\binom{2n-2}{2}-6+4n-3=N-6$.
+
+\emph{Case 2: some $H(X)=F_{2n-4}(X_{\setminus Q})$ does not vanish on $Z$}; after relabelling (which changes $\Pf$ only by signs of variables and an overall sign) $Q=\{2n-3,\dots,2n\}$. For a pair $\{k,l\}\subset Q$ let $\{i,j\}=Q\setminus\{k,l\}$. The only variable inside $Q$ that occurs in $F_{2n-2}(X_{\setminus\{i,j\}})$ is $x_{kl}$, and expanding along it gives $F_{2n-2}(X_{\setminus\{i,j\}})=\pm x_{kl}H(X)+R_{kl}(X)$ with $H,R_{kl}$ free of the six variables inside $Q$. On the dense open set $\{H\ne0\}\cap Z$ the equations $\partial F_{2n}/\partial x_{ij}=0$ give $x_{kl}=\mp R_{kl}/H$ for all six pairs, so the projection forgetting these six variables is injective there, and $\dim Z\le N-6$.
+\end{proof}
+
+\begin{corollary}\label{cor:regular}
+Let $\F$ be any field, $n\ge2$, and $F_{2n}\in\{\Haf_{2n},\Pf_{2n}\}$. Every determinantal representation of $F_{2n}$ over $\F$ is regular. Consequently, for every field $\F$ with algebraic closure $\overline\F$, $\dc_\F(F_{2n})\ge\dcr_{\overline\F}(F_{2n})$.
+\end{corollary}
+
+\begin{proof}
+A representation over $\F$ is one over $K=\overline\F$. The singular locus of $V(F_{2n})$ is contained in $\Crit(F_{2n})$, which has codimension at least $6>4$ by Lemma~\ref{lem:crit}, so $V(F_{2n})$ has singular locus of codimension $>4$. Since $F_{2n}$ is homogeneous (of degree $n\ge2$), \cite[Proposition~2.1]{ABV}, which is stated over any field for a homogeneous polynomial whose singular locus has codimension $>4$, gives $\rank_K A_0=m-1$. (Its proof uses the chain rule, the codimension $4$ of the matrices of rank at most $m-2$, a codimension bound for inverse images cited there, and $f(0)=0$ for homogeneous $f$; none depends on the characteristic.) Rank does not change under field extension, so the representation is regular over $\F$, and it is a regular representation over the infinite field $K$.
+\end{proof}
+
+Theorems~\ref{thm:haf} and~\ref{thm:char2} follow from Theorems~\ref{thm:regodd} and~\ref{thm:regall} and Corollary~\ref{cor:regular} (for Theorem~\ref{thm:char2} over a field of characteristic $2$, $\overline\F$ has characteristic $2$ as well).
+
+\section{The hafnian of order 16}\label{sec:haf16}
+
+\begin{theorem}\label{thm:reg16}
+Let $K$ be an algebraically closed field with $\charr K=0$ or $\charr K>59$. Then $\dcr_K(\Haf_{16})\ge61$.
+\end{theorem}
+
+Theorem~\ref{thm:haf16} follows by Corollary~\ref{cor:regular}.
+
+\begin{proof}
+Suppose $h\le59$; here $N=120$, $d=8$, and $\nu(S)\le6$ as in Section~\ref{sec:haf}.
+
+(1) $\nu(S)\le4$: $s\le\eg(16,4)=54$, $h\ge66$.
+(2) $\nu(S)=5$: $s\le\eg(16,5)=65$ and $\kappa\ge5$ as in the proof of Theorem~\ref{thm:regodd}, so $h\ge55+5=60$.
+(3) $\nu(S)=6$, $s\le75$: $k=6$ by Lemma~\ref{lem:wit}(1), so $2h\ge2\cdot45+5\cdot6$, $h\ge60$.
+(4) $\nu(S)=6$, $s\ge76$. By Lemma~\ref{lem:eg} and an enumeration of the graphs $G(t;c)$ on $16$ vertices with $t\le6$, the only one with at least $76$ edges is $K_{13}+3K_1$ ($78$ edges; the next largest has $75$). So $S$ is $K_{13}$ on a set $C$ minus $d'\in\{0,1,2\}$ edges, plus three isolated vertices $I=\{a_0,a_1,a_2\}$; up to symmetry the deleted edges are $\emptyset$, $\{01\}$, $\{01,23\}$ or $\{01,02\}$. Let $z_0=1_S$, and for $i\in C$ let $\alpha_i=\Haf_{12}(z_0[C\setminus\{i\}])$, the number of perfect matchings of $S[C\setminus\{i\}]$; these are $10395=11!!$ for $d'=0$; $10395$ ($i=0,1$) and $9450$ otherwise for $d'=1$; $9450$ ($i\le3$) and $8610$ otherwise for $\{01,23\}$; $10395$ ($i=0$), $9450$ ($i=1,2$) and $8505$ otherwise for $\{01,02\}$. Their prime factors are at most $41$.
+
+By Theorem~\ref{thm:M}(e) there is $Y_0$ with $\codim Y_0\le\kappa\le h-(120-s)\le17-d'$, $c_3(z_0,\cdot)=0$ and $H_{z_0}(E_p,\cdot)=0$ on $Y_0$. A perfect matching contributing to $H_{z_0}(E_p,E_q)$ uses $p$, $q$ and six edges of $S$ inside $C$; so $p\cup q$ covers $I$ and one vertex $i\in C$, and the entry is $\alpha_i$. Writing $u_i=y_{a_0i}$, $v_i=y_{a_1i}$, $w_i=y_{a_2i}$ ($i\in C$), the equations $H_{z_0}(E_p,y)=0$ for $p\in I\times C$ and $p$ inside $I$ give $y_{a_ra_s}=0$ and $u,v,w\in V_0:=\{u\in K^{13}:\sum\alpha_iu_i=0\}$. These are $6$ independent conditions, so the projection $W$ of $Y_0$ to $V_0^3$ has codimension $r\le\kappa-6\le11-d'$ in $V_0^3$. A perfect matching contributing to $c_3(z_0,y)$ with $y_{a_ra_s}=0$ uses one edge from each $a_r$ to $C$, so on $Y_0$
+\[
+c_3(z_0,y)=T(u,v,w):=\sum_{i,j,k\in C\text{ distinct}}u_iv_jw_k\Haf_{10}(z_0[C\setminus\{i,j,k\}]),
+\]
+and $T$ vanishes on $W$. Let $\Delta=12-r\ge d'+1$, $W_w=\{w:(0,0,w)\in W\}$, $d_w=\dim W_w$, and $k'=\codim_{V_0^2}\pi_{u,v}(W)$; then $d_w=\Delta+k'$. For $w\in W_w$ and $(u,v)\in\pi_{u,v}(W)$, $T(u,v,w)=0$ (take $(u,v,w')\in W$ and use linearity in the last slot). Let $M(w)$ be the bilinear form $(u,v)\mapsto T(u,v,w)$ on $V_0$. With $U_0=\{u:(u,0)\in\pi_{u,v}W\}$ and $V_1=\pi_v\pi_{u,v}W$, $M(w)$ vanishes on $U_0\times V_1$ and $\codim U_0+\codim V_1=k'$, so
+\begin{equation}\label{eq:rank}
+\rank M(w)\le d_w-\Delta\qquad\text{for all }w\in W_w.
+\end{equation}
+We find $w\in W_w$ violating \eqref{eq:rank} in each case. Each displayed formula is an identity of trilinear forms on $V_0^3$ (in the coordinates named), with $T$ divided by the stated normalizer; $M(w)$ is normalized by the same constant. All identities below are exact over $\mathbb{Q}$ and checked by the program; the coefficient $\frac{1793}{2000}$ ($1793=11\cdot163$) is never used, since every branch restricts to $A_u=A_v=0$ (or has $A_w=0$), where the term $A_uA_vA_w$ vanishes; every denominator, and every quantity that the argument needs to be nonzero (the coefficients used and the witness minors), has prime factors at most $59$, so they hold in characteristic $>59$. Write $H_0^{(q)}=\{u\in K^q:\sum u_i=0\}$, and note the \emph{diagonal lemma}: if $\mu\in K^q$ has $t$ nonzero entries, the form $\diag(\mu)$ restricted to $H_0^{(q)}$ has rank $t$ if $t<q$, and rank $q-1$ or $q-2$ if $t=q$, according as $\sum\mu_i^{-1}\ne0$ or $=0$. Ranks of restrictions of $M(w)$ to subspaces are lower bounds for $\rank M(w)$.
+
+\emph{$d'=0$} ($\Delta\ge1$). $V_0=H_0^{(13)}$ and $T=1890\sum_iu_iv_iw_i$ on $V_0^3$. For generic $w\in W_w$ with support of size $t$, $d_w\le t-1$; the diagonal lemma gives $\rank M(w)\ge\min(t,11)\ge d_w$ unless $d_w=12$, and then $W_w=V_0$ contains $w=(1,\dots,1,-12)$ with $\sum w_i^{-1}=143/12\ne0$, rank $12$.
+
+\emph{$d'=1$} ($\Delta\ge2$). Let $R=\{2,\dots,12\}$, $A_u=u_0+u_1$, $b_u=u_0-u_1$, $P_2(u,v)=\sum_Ru_iv_i$, $P_3=\sum_Ru_iv_iw_i$. Then $V_0=\{\sum_Ru_i=-\frac{11}{10}A_u\}$ and
+\begin{multline*}
+\tfrac{1}{840}T=2P_3-\tfrac1{40}\bigl(A_uP_2(v,w)+A_vP_2(u,w)+A_wP_2(u,v)\bigr)\\+\tfrac{1793}{2000}A_uA_vA_w+\tfrac{99}{160}\bigl(A_ub_vb_w+A_vb_ub_w+A_wb_ub_v\bigr).
+\end{multline*}
+Put $\mu_i(w)=2w_i-\frac1{40}A_w$ ($i\in R$), so $\sum_R\mu_i=-\frac{99}{40}A_w$. If $A\equiv0$ and $b\equiv0$ on $W_w$, then $W_w\subseteq H_0^{(11)}$, $d_w\le t-1$ for the support size $t$ of a generic $w$, and $M(w)$ restricted to $H_0^{(11)}$ is $2\diag(w_R)$ of rank $\ge\min(t,9)\ge d_w-1$. If $A\equiv0\not\equiv b$ on $W_w$, a generic $w$ has $b_w\ne0$; the coordinate $b$ pairs only with $A$, with coefficient $\frac{99}{160}b_w$, so $\rank M(w)=2+\rank(2\diag(w_R)|_{H_0^{(11)}})$; as $d_w\le1+\max(0,t_R-1)$ this is $\ge d_w-1$. If $A\not\equiv0$ on $W_w$, let $Z=\{i\in R:\mu_i\equiv0\text{ on }W_w\}$, $z=|Z|\le10$, $q'=11-z$; the $\mu_i$ ($i\in Z$) are independent on $V_0$, so $d_w\le q'+1$. For generic $w$ and $z\ge1$, on $\{A=0,\ u_j=0\ (j\in Z\setminus\{i_0\}),\ u_{i_0}=-\sum_{i\notin Z}u_i\}$ the form is $\diag(\frac{99}{160}A_w,(\mu_i)_{i\notin Z})$, of rank $q'+1\ge d_w-1$. For $z=0$, on $\{A=0\}$ the rank is at least $1+9\ge d_w-1$ if $d_w\le11$; if $d_w=12$ the vector with $A=0$, $b=1$, $w_R=(1,\dots,1,-10)$ gives rank $12$.
+
+\emph{$d'=2$, deleted edges $01,23$} ($\Delta\ge3$). Let $R=\{4,\dots,12\}$, $S_u=u_0+u_1+u_2+u_3$, $D_u=u_0+u_1-u_2-u_3$, $x_u=u_0-u_1$, $y_u=u_2-u_3$. Then $V_0=\{\sum_Ru_i=-\frac{45}{41}S_u\}$ and $\frac1{750}T=2P_3-\lambda(S_uP_2(v,w)+S_vP_2(u,w)+S_wP_2(u,v))+T_0$ with $\lambda=\frac{23}{1025}$, where $T_0$ involves only $S,D,x,y$; when $S_u=S_v=0$ it restricts to the form $M_3$ in $(D,x,y)$ with matrix
+\[
+M_3=\begin{pmatrix}aS_w&bx_w&-by_w\\bx_w&bD_w+eS_w&0\\-by_w&0&-bD_w+eS_w\end{pmatrix},\quad a=\tfrac{3717}{16400},\ b=\tfrac{63}{200},\ e=\tfrac{2457}{8200}.
+\]
+Put $\mu_i(w)=2w_i-\lambda S_w$, so $\sum_R\mu_i=-\frac{2457}{1025}S_w$. If $S\equiv0$ on $W_w$: on $\spa(D,x,y)\oplus H_0^{(9)}$ the form is $M_3(0,D_w,x_w,y_w)\oplus2\diag(w_R)$. If $(D,x,y)\equiv0$ on $W_w$, $W_w\subseteq H_0^{(9)}$ and the diagonal lemma gives rank $\ge\min(d_w+1,7)\ge d_w-2$. Otherwise a generic $w$ has $\rank M_3\ge2$ (the lower right $2\times2$ minor is $-b^2D_w^2$, and if $D_w=0$ the minors $-b^2x_w^2$, $-b^2y_w^2$ remain); with $k_A=\dim(W_w\cap\{w_R=0\})\le3$ and $d_R=d_w-k_A$, either $d_R=0$ and $2\ge d_w-2$, or the support $t_R\ge d_R+1$ gives rank $\ge2+\min(t_R,7)\ge d_w-2$. If $S\not\equiv0$ on $W_w$, define $Z,z\le8,q'=9-z$ as before, so $d_w\le q'+3$, and note $\rank M_3\ge1$ since its two last diagonal entries sum to $2eS_w\ne0$. If $z\ge1$, the restriction as before gives rank $\ge1+q'\ge d_w-2$. If $z=0$, on $\{S=0\}$ the rank is at least $\rank M_3+7$, which is $\ge d_w-2$ for $d_w\le9$. For $d_w\in\{10,11\}$: $\rank M_3\le1$ with $S_w\ne0$ forces $bD=\pm eS$, then $y=0$ (resp.\ $x=0$) and $b^2x^2=2aeS^2$ (resp.\ $b^2y^2=2aeS^2$), a union of four subspaces of $V_0$ of dimension $9$; so some $w\in W_w$ has $S_w\ne0$ and $\rank M_3\ge2$, and the rank is $\ge9\ge d_w-2$. For $d_w=12$ the vector $S=0$, $D=1$, $x=y=0$, $w_R=(1,\dots,1,-8)$ gives rank $12$.
+
+\emph{$d'=2$, deleted edges $01,02$} ($\Delta\ge3$). Let $R=\{3,\dots,12\}$, $L_u=2u_0+u_1+u_2$, $E_u=u_0$, $x_u=u_1-u_2$. Then $V_0=\{\sum_Ru_i=-\frac{10}{9}L_u+E_u\}$ and $\frac1{735}T=2P_3-\frac2{63}(L_uP_2(v,w)+L_vP_2(u,w)+L_wP_2(u,v))+T_0(L,E,x)$, where for $L_u=L_v=0$ the form $T_0$ restricts to the form in $(E,x)$ with matrix $\bigl(\begin{smallmatrix}\frac{160}{63}L_w-2w_0&-\frac97x_w\\-\frac97x_w&\frac57L_w-\frac97w_0\end{smallmatrix}\bigr)$. Put $\mu_i(w)=2w_i-\frac2{63}L_w$, so $\sum_R\mu_i=-\frac{160}{63}L_w+2w_0$; with $Z$, $z$, $q'=10-z$ as before, the $\mu_i$ ($i\in Z$) are independent on $V_0$ and $d_w\le q'+2$. If $z=10$ then $d_w\le2<\Delta$, impossible. If $1\le z\le9$, on $\{L=E=x=0,\ u_j=0\ (j\in Z\setminus\{i_0\}),\ u_{i_0}=-\sum_{i\notin Z}u_i\}$ the form is $\diag(\mu_i)_{i\notin Z}$, of rank $q'\ge d_w-2$. If $z=0$ and $d_w\le11$: let $S_1=\sum_R\mu_i(w)^{-1}$ for generic $w$; if $S_1\ne0$, the restriction to $\{L=E=0\}\supseteq H_0^{(10)}$ has rank $\ge9\ge d_w-2$; if $S_1=0$, the restriction to $\{L=x=0\}$ has rank $10$ (the vector $(\mu_i^{-1})_i\in H_0^{(10)}$ pairs to $1$ with the vector $E=1$, $u_R=e_j$ ($j\in R$), and to $0$ with $H_0^{(10)}$, which splits off a hyperbolic plane; the program checks an example). If $d_w=12$, the vector $L=E=0$, $x=1$, $w_R=(1,\dots,1,-9)$ gives rank $12$.
+
+Every case contradicts \eqref{eq:rank} or $h\le59$, so $h\ge60$.
+\end{proof}
+
+The cubic computation of case (4) alone stops at $n=8$: for $S=K_{2n-3}+3K_1$ it gives at best $h\ge8n-4$, which is $60$ at $n=8$ but below $\lceil N/2\rceil$ for $n\ge9$.
+
+\section{Hamiltonian cycle polynomials}\label{sec:uhc}
+
+\begin{proof}[Proof of Theorem~\ref{thm:uhc}]
+Let $n\in\{5,6,7\}$, $N=\binom n2$, and suppose a regular representation has $h\le2n-3$. Apply Theorem~\ref{thm:M} with $d=n\ge5$ and the weights above. $S$ has no Hamiltonian cycle ($\UHC_n(1_C)=1$) and no Hamiltonian path ($\partial\UHC_n/\partial x_{ab}$ is the sum of Hamiltonian paths from $a$ to $b$ and equals $1$ at $1_P$ for a path $P$ from $a$ to $b$). We use the following facts: (P2), (C), (P1) hold over every field, and (L) over every infinite field; the minors are exact integer computations by the program.
+\begin{itemize}
+\item[(P2)] If $S$ contains two vertex-disjoint paths covering all vertices, each with at least two vertices, with ends $a_1,b_1$ and $a_2,b_2$, then at $z_0=1_{P_1\cup P_2}$ the Hessian on the edges $a_1a_2,b_1b_2,a_1b_2,b_1a_2$ has determinant $\pm1$; so $k\ge4$ and $h\ge N-s+2(n-3)$.
+\item[(C)] For $n=6,7$, if $S$ contains a cycle through $n-1$ vertices missing $v$, the Hessian at its indicator on the edges from $v$ to four consecutive cycle vertices is the adjacency matrix of a path on $4$ vertices, determinant $1$; so $h\ge N-s+2(n-3)$.
+\item[(P1)] If $S$ contains a path through $n-1$ vertices, with ends $a,b$, missing $v$, the Hessian at its indicator on $va,vb$ has determinant $-1$; so $h\ge N-s+(n-3)$.
+\item[(L)] (Here $\F$ is infinite.) If $\codim Y_0\le1$ for some $z_0\in V_S$, then $c_3(z_0,\cdot)$ vanishes on a hyperplane $\{\ell=0\}$ and is divisible by $\ell$. If $c_3(z_0,\cdot)$ is multilinear, then, since degrees in each variable add, $\ell$ and the quotient involve disjoint variables, so every monomial of $c_3(z_0,\cdot)$ contains exactly one variable of $\ell$. If no nonempty set of variables has this property, then $\kappa\ge2$; if $c_3(z_0,\cdot)$ has a coefficient $\pm1$, then $\kappa\ge1$.
+\end{itemize}
+The program lists all $1024$ graphs on $5$ labelled vertices and all $156$ and $1044$ isomorphism classes of graphs on $6$ and $7$ vertices, and treats every graph without a Hamiltonian path as follows.
+
+$n=5$ (need $h\ge8$; $391$ graphs; all have $s\le6$). If $s\le2$, $h\ge N-s\ge8$. If $s=3$, some $c_3(1_S,\cdot)$-coefficient is $1$, so $\kappa\ge1$. If $s=4$ and $S=K_{1,4}$, $c_3(1_S,\cdot)$ is multilinear with $12$ monomials, all with coefficient $1$, and no set of variables as in (L) exists, so $\kappa\ge2$ and $h\ge8$; for the other graphs with $s=4$ the $2\times2$ minors of the integer Hessian at $1_S$ have greatest common divisor $1$, so $k\ge2$ in every characteristic and $h\ge6+2$. If $s=5$, either (P2) applies or $S$ is $K_4$ minus an edge plus an isolated vertex $v$; with the edges of $K_4$ ordered $01,02,03,12,13,23$, deleting $23$ and weighting the others $(1,1,1,1,t)$, the Hessian minor on rows $v0,v1,v2$ and columns $v0,v2,v3$ is $-t^2(t-1)$, nonzero for $t\notin\{0,1\}$, so $k\ge3$ and $h\ge5+3$. If $s=6$, $S=K_4+K_1$; weighting the six edges $(1,1,1,t,1,t+1)$ the $4\times4$ Hessian on the edges at $v$ has determinant $-t(16t^4+55t^3+82t^2+55t+16)$, whose coefficients have greatest common divisor $1$, so it is a nonzero polynomial over every field and $k=4$, $h\ge4+4$.
+
+$n=6$ (need $h\ge10$; $65$ classes; all have $s\le10$). If $s\le5$, $h\ge10$. Otherwise (P2) or (C) applies ($h\ge N-s+6\ge11$), except for $6$ classes with $s=6$, each of which has a subset $z_0\subseteq S$ with a coefficient $1$ in $c_3(1_{z_0},\cdot)$, so $\kappa\ge1$ and $h\ge9+1$; and $2$ classes with $s=7$, where (P1) gives $h\ge8+3$.
+
+$n=7$ (need $h\ge12$; $310$ classes; all have $s\le15$). If $s\le9$, $h\ge12$. Otherwise (P2) or (C) applies ($h\ge N-s+8\ge14$), except for $6$ classes with $s=10$, handled by a coefficient $1$ as for $n=6$ ($h\ge11+1$); one class with $s=11$ where (P1) applies ($h\ge10+4$); and $K_2\vee5K_1$ ($s=11$), where for $z_0$ consisting of the five edges from one centre and the two edges from the other centre to two of the five vertices, $c_3(z_0,\cdot)$ is multilinear with $24$ monomials of coefficient $1$ and no set of variables as in (L), so $\kappa\ge2$ and $h\ge10+2$.
+
+Every case gives $h\ge2n-2$, a contradiction.
+\end{proof}
+
+\begin{remark}
+Lemma~\ref{lem:crit} does not extend to $\UHC_5$: every Hamiltonian cycle uses two edges at each vertex, so $\UHC_n$ and all its first partial derivatives vanish where the $n-1$ edges at one vertex are zero. This subspace lies in $V(\UHC_n)$, so the singular locus of $V(\UHC_n)$ has codimension at most $n-1$, which is at most $4$ for $n\le5$; the hypothesis of \cite[Proposition~2.1]{ABV} (a homogeneous polynomial, here $\UHC_n$, whose singular locus has codimension $>4$) fails. For $n=6,7$ we have not determined this codimension; for a given $n\in\{6,7\}$ and a given characteristic, if it exceeds $4$ over the algebraic closure, the argument of Corollary~\ref{cor:regular} extends the corresponding bound of Theorem~\ref{thm:uhc} to all representations over fields of that characteristic.
+\end{remark}
+
+\begin{remark}[large $n$]
+For $N\ge3$ and $n=3N+p$ with $p\in\{0,1,2\}$, the directed Hamiltonian cycle polynomial $\operatorname{HC}_N$ in the arc variables $x_{uv}$ ($u\ne v$) is obtained from $\UHC_n$ by substituting variables, $0$ and $1$. Replace each vertex $v$ of the complete digraph by a path $\mathrm{in}_v,\mathrm{mid}_v,\mathrm{out}_v$ whose two edges get the value $1$ (for one vertex, subdivide this path by $p$ further vertices, also with edges of value $1$); give the edge $\{\mathrm{out}_u,\mathrm{in}_v\}$ the value $x_{uv}$ and every other edge the value $0$. In a Hamiltonian cycle of the resulting graph every $\mathrm{mid}$ vertex (and every subdividing vertex) has degree $2$, so both edges of each path are used; each $\mathrm{in}_v$ then has exactly one further edge, to some $\mathrm{out}_u$, and each $\mathrm{out}_u$ one further edge, to some $\mathrm{in}_w$. Reading the cycle in the direction in which it enters the path of $v$ at $\mathrm{in}_v$ traverses every path from $\mathrm{in}$ to $\mathrm{out}$, so the cycle determines exactly one directed Hamiltonian cycle $u\to v\to w\to\cdots$, with weight $\prod x_{uv}$, and conversely. The program checks this identity for $N=3,4,5$ and $p=0,1,2$. Hence a circuit computing $\UHC_n$ yields one of the same size computing $\operatorname{HC}_N$, and the lower bound for $\operatorname{HC}_N$ over every field in \cite[Theorem~1.1]{OAI26b} (for $N$ beyond a threshold depending on the characteristic) applies to $\UHC_n$ for large $n$. Since a determinant of order $m$ has a circuit of size polynomial in $m$ over every field \cite{Ber84}, $\dc(\UHC_n)$ grows faster than any polynomial in $n$ over every field. Theorem~\ref{thm:uhc} is a statement about small $n$.
+\end{remark}
+
+\section{Computations, scope and limits}\label{sec:comp}
+
+The archive contains \texttt{verify/check.py} and \texttt{verify/stress.py} (Python~3.9 or later, standard library only, exact integer and rational arithmetic; they refuse to run with \texttt{-O}). \texttt{check.py} verifies, by assertions: the weights; the polynomial identities of Lemma~\ref{lem:petersen} in $\mathbb{Z}[u_0,\dots,u_4]$; the Hessian witnesses of Lemma~\ref{lem:wit}; the enumerations of the graphs $G(t;c)$ and the 92, 232 and 33 graphs in the proof of Theorem~\ref{thm:regodd}; the arithmetic of Theorems~\ref{thm:regodd} and~\ref{thm:regall} for $n\le25$; the expansion in Lemma~\ref{lem:crit} for $n=3,4$; for Theorem~\ref{thm:reg16}, the values $\alpha_i$, the four normal forms of $T$ on all ordered triples of basis vectors of $V_0$ (the displayed terms and the restrictions $M_3$, $M_2$; coefficients of $T_0$ that the proof does not use are left unchecked), the matrices $M_3$ and $M_2$, the witness ranks with nonsingular minors whose prime factors are at most $59$; and the case analysis of Theorem~\ref{thm:uhc}, with isomorphism classes generated by edge augmentation and their completeness checked by orbit counting. On an Apple M5 Max (macOS, Python 3, one thread) it runs in 2~s. \texttt{stress.py} recomputes the main quantities by other routes (hafnians and Pfaffians by enumeration of matchings, Hessian entries by finite differences, the Erdős--Gallai function by brute force on small graphs, the normal forms of $T$ at random points of $V_0$) and checks that 21 altered copies of \texttt{check.py}, each changing one claimed value or one step of a computation, are rejected; it runs in 23~s.
+
+\emph{Scope.} Theorems~\ref{thm:haf}--\ref{thm:haf16} are about exact determinantal complexity; we prove nothing about border complexity. Theorem~\ref{thm:haf16} assumes $\charr\F=0$ or $>59$ because $59$ is the largest prime among the denominators and the quantities our proof needs to be nonzero; this condition is sufficient for our argument, and we do not claim that it is necessary. Theorem~\ref{thm:uhc} is for regular representations over infinite fields and $n\in\{5,6,7\}$. The proof of Theorem~\ref{thm:M} follows Hofmann's Lemmas~2--8 \cite{Hof26} (normal form, totally isotropic subspaces, the cubic term, the space $Y_z$, the limit lemma and the degeneration to coordinate subspaces), which he proves for $\operatorname{perm}_n$ and formalizes in Lean; our version for general $F$ is not formalized. Hofmann's statements quoted from \cite{HofRepo} were read at the commit named; we did not build that repository. The proofs here were checked by the author and by AI reviewers; the paper is not peer reviewed.
+
+\emph{Acknowledgement of tools.} Text and code were prepared with substantial help from AI systems; the author directed the work and is responsible for it.
+
+\begingroup\raggedright
+\begin{thebibliography}{99}
+\bibitem{ABV} J.~Alper, T.~Bogart and M.~Velasco, A lower bound for the determinantal complexity of a hypersurface, \emph{Found. Comput. Math.} 17 (2017), 829--836. doi:10.1007/s10208-015-9300-x. Statement numbers refer to arXiv:1505.02205.
+\bibitem{Ber84} S.~J.~Berkowitz, On computing the determinant in small parallel time using a small number of processors, \emph{Inform. Process. Lett.} 18 (1984), 147--150. doi:10.1016/0020-0190(84)90018-8.
+\bibitem{CCL10} J.-Y.~Cai, X.~Chen and D.~Li, Quadratic lower bound for permanent vs.\ determinant in any characteristic, \emph{Comput. Complexity} 19 (2010), 37--56. doi:10.1007/s00037-009-0284-2.
+\bibitem{Dug26} Dugongue, MathProofs, GitHub repository Dugongue/MathProofs, commit d43edeca (files first added 17 December 2026), \texttt{ProofCollection/Proofs/11-WittIndexHessianBounds/Proof.md} and \texttt{12-RealHessianSignatures/Proof.md}, \url{https://github.com/Dugongue/MathProofs/tree/d43edeca55f6a7119e7d7d79e223923b828680ce/ProofCollection/Proofs}.
+\bibitem{EG59} P.~Erd\H{o}s and T.~Gallai, On maximal paths and circuits of graphs, \emph{Acta Math. Acad. Sci. Hungar.} 10 (1959), 337--356. doi:10.1007/BF02024498.
+\bibitem{Hof26} M.~Hofmann, Machine-checked lower bounds for regular determinantal representations of the permanents of size 5, 6 and 7, preprint (2026). arXiv:2612.23453v1.
+\bibitem{HofRepo} M.~Hofmann, perm5: Lean~4 proofs of lower bounds for determinantal representations, GitHub repository CeadeS/perm5, commit 997ac16eee (20 December 2026), \url{https://github.com/CeadeS/perm5/tree/997ac16eee}.
+\bibitem{Plu92} M.~D.~Plummer, Matching theory---a sampler: from D\'enes K\H{o}nig to the present, \emph{Discrete Math.} 100 (1992), 177--219. doi:10.1016/0012-365X(92)90640-2.
+\bibitem{Ju26} J.-H.~Ju, Lower bounds for determinantal complexity via affine linear subspaces and Hessian rank loci, preprint (2026). arXiv:2612.16495v1.
+\bibitem{MR04} T.~Mignon and N.~Ressayre, A quadratic bound for the determinant and permanent problem, \emph{Int. Math. Res. Not.} 2004, no.~79, 4241--4253. doi:10.1155/S1073792804142566.
+\bibitem{OAI26} OpenAI, A cubic lower bound for border determinantal complexity of the permanent, OpenAI Math Release preprint, 24 September 2026, GitHub repository openai/math, commit 25d68c0, directory \url{https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/A-cubic-lower-bound-for-border-determinantal-complexity-of-the-permanent-September-24-2026}.
+\bibitem{OAI26b} OpenAI, Circuit lower bounds for Hamiltonian cycle and the permanent, OpenAI Math Release preprint, 24 November 2026, GitHub repository openai/math, commit 25d68c0, directory \url{https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Circuit-lower-bounds-for-Hamiltonian-cycle-and-the-permanent-November-24-2026} (Theorem~1.1 in \texttt{build/intro.tex}); not indexed by Crossref or OpenAlex.
+\bibitem{She26} K.~Sheshadri, Cubic lower bounds for the permanent in odd characteristic, for Pfaffian representations, and for polynomial entries, preprint (2026). arXiv:2610.40484v1.
+\bibitem{Xie} Y.~Xie, Principal hafnian varieties and cofactor fibers, Zenodo record of 10 October 2026. doi:10.5281/zenodo.23285465 (version DOI; concept DOI 10.5281/zenodo.23285464).
+\bibitem{Yab15} A.~Yabe, Bi-polynomial rank and determinantal complexity, preprint (2015). arXiv:1504.00151.
+\end{thebibliography}
+\endgroup
+
+\end{document}

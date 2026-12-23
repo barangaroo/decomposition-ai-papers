@@ -1,0 +1,280 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amssymb,amsthm,mathtools,booktabs,array,tikz,xurl,hyperref}
+\usetikzlibrary{decorations.pathreplacing}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem*{definition}{Definition}
+\newtheorem*{remark}{Remark}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\one}{\mathbf{1}}
+\DeclareMathOperator{\spa}{span}
+\DeclareMathOperator{\rk}{rk}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\ip}[2]{\langle #1|#2\rangle}
+
+\title[Kochen--Specker sets need at least $3d+1$ rays]{Every Kochen--Specker set of rays in dimension \texorpdfstring{\lowercase{$d$}}{d} has at least \texorpdfstring{\lowercase{$3d+1$}}{3d+1} rays}
+\author{Aditya Reddy Pullagurla}
+\address{decomposition.ai}
+\date{21 December 2026. Preprint, not peer reviewed. DOI: reserved at upload}
+
+\raggedbottom
+\begin{document}
+
+\begin{abstract}
+\sloppy
+A Kochen--Specker (KS) set in $\R^d$ or $\C^d$ is a finite set of rays admitting no assignment of $0$s and $1$s that gives orthogonal rays at most one $1$ and every orthonormal basis in the set exactly one $1$. Let $m_d$ be the least number of rays in a KS set in $\C^d$ ($d\ge3$). The strongest general lower bound we found is $m_d\ge\lfloor3d/2\rfloor+11$ for $d\ge6$, from the argument of Bu, Wu and Xu (arXiv:2612.27917v1, 2026, an unrefereed preprint); the table of rank-one KS sets of Waegell and Aravind (2017) includes sets of $21n$ rays in dimension $6n$. We prove that every KS set of rays in $\R^d$ or $\C^d$ has at least $3d+1$ rays, which exceeds $\lfloor3d/2\rfloor+11$ for every $d\ge7$. The proof is a few lines: fix a basis $B$; for $u\in B$, weight each ray $x\ne u$ not orthogonal to $u$ by $|\langle x|u\rangle|^2$; a weighted form of Hajnal's inequality for maximum-weight cliques gives $w(U)+w(P)\ge2$ for the union $U$ and intersection $P$ of the residual contexts through a suitable ray; a further residual context $D$ adds weight $w(D\setminus U)\ge w(P)$ outside $U$, and one more ray of positive weight outside both makes the total more than $2$; and by Parseval's identity the totals over $u\in B$ add up to the number of rays outside $B$. In $\C^5$ we prove, with a computer enumeration of the possible overlap patterns of bases, that every KS set whose rays each have at most seven orthogonal partners has at least $20$ rays. Bu, Wu and Xu prove $m_5\ge19$ and show that a $19$-ray KS set in $\C^5$ would need maximum degree seven; combined with their result, which rests on their computer classification of ten-ray proofs, our theorem gives $m_5\ge20$. Exact programs check the finite steps and test the argument on two known KS sets. Preprint, not peer reviewed.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and prior work}
+
+\enlargethispage{6pt}
+A ray is a one-dimensional subspace of $\F^d$, $\F\in\{\R,\C\}$. Extending \cite[Definition~1]{BWX}, which is stated for $\C^d$, to $\F\in\{\R,\C\}$, we call a \emph{Kochen--Specker (KS) set} in $\F^d$ a finite set $V$ of distinct rays for which there is no $f:V\to\{0,1\}$ with
+\begin{equation}\label{eq:ks}
+f(x)+f(y)\le1\ \text{whenever }x\perp y,\qquad \textstyle\sum_{x\in C}f(x)=1\ \text{for every orthonormal basis }C\subseteq V .
+\end{equation}
+For $d\ge3$ write $m_d^{\F}$ for the least size of a KS set in $\F^d$ and $m_d=m_d^{\C}$; since a KS set in $\R^d$ is one in $\C^d$, $m_d\le m_d^{\R}$. Xu, Chen and G\"uhne \cite{XCG} state Peres's conjecture that every KS set has at least $18$ vectors and prove it for $d=5$ and, jointly, for all $d\ge6$; for $d=3$ and $d=4$ they state that it was already proven that any KS set has at least $22$ and at least $18$ vectors, respectively, citing Uijlen and Westerbaan and \cite{PMMM} jointly. Bu, Wu and Xu \cite[Theorem~2]{BWX} prove that for every $d\ge3$ a KS proof over $\C^d$ contains at least $18$ rays; they also determined $m_4=18$ and $m_6=21$, and proved $m_3\ge25$ and $m_5\ge19$ \cite[Theorems~1--4, Appendix~D]{BWX}. For $d\ge6$ their argument gives $m_d\ge\lfloor3d/2\rfloor+11$ \cite[proof of Theorem~2]{BWX}, the strongest lower bound for general $d$ that we found. The table of rank-one KS sets with complete bases in \cite[Fig.~4]{WA} includes sets of $21n$ rays in dimension $6n$ and of $21m+c_j$ rays in dimension $6m+j$, where $(c_1,\dots,c_5)=(11,13,18,18,20)$, with $m\ge2$ for $d=6m+1,6m+3,6m+5$ and $m\ge1$ for $d=6m+2,6m+4$; in dimension $11$ the table gives a $40$-ray set (its row $40n$ for $d=11n$). (With projectors of higher rank much smaller sets exist \cite{WA}; we treat rays only.)
+
+\textbf{Results.} We prove (Section~\ref{sec:results}):
+\begin{itemize}
+\item every KS set in $\R^d$ or $\C^d$ has at least $3d+1$ rays (Theorem~\ref{thm:main}); this exceeds $\lfloor3d/2\rfloor+11$ for every $d\ge7$ (Figure~\ref{fig:bounds}) and is weaker than the known lower bounds for $3\le d\le6$ (Table~\ref{tab:known});
+\item in $\C^5$, a KS set whose orthogonality graph has maximum degree at most $7$ has at least $20$ rays (Theorem~\ref{thm:five}); with \cite[Appendix~D]{BWX} this gives $m_5\ge20$ (Corollary~\ref{cor:m5}), conditional on the classification of ten-ray GHZ proofs in \cite[Appendix~A.2]{BWX}.
+\end{itemize}
+Theorem~\ref{thm:main} uses no search and no result of \cite{BWX,XCG}.
+
+\textbf{Method.} For a ray $u$ of a KS set, the rays other than $u$ that are not orthogonal to $u$ carry the probabilities $w(x)=|\ip xu|^2$; each basis avoiding $u$ gives probabilities summing to $1$ on these rays, and no orthonormal set of them has total more than $1$. Deleting $u$ and its orthogonal partners leaves a state-dependent proof for the state $u$ (a GHZ-type proof in the terminology of \cite{XCG}, a GHZ proof in that of \cite{BWX}); deleting a ray and its orthogonal partners is the method of \cite{XCG} for converting a KS set into such a proof (see \cite[Lemma~1]{BWX}). We prove a weighted form of Hajnal's inequality \cite[Lemma~3]{CEK} for such families (Lemma~\ref{lem:hajnal}) and use it to show that the total weight is more than $2$ (Lemma~\ref{lem:two}, Figure~\ref{fig:proof}). Parseval's identity for a basis $B$ then counts the rays outside $B$. For Theorem~\ref{thm:five} we analyse, for a set of at most $19$ rays, how bases overlap when degrees are at most $7$ and build an assignment satisfying \eqref{eq:ks} by hand from the possible overlap patterns, which a program enumerates. Table~\ref{tab:map} lists the statements.
+
+\textbf{Prior work.} We searched arXiv, OpenAlex (with the works citing \cite{BWX} and \cite{XCG} and the later works of their first authors, by an author-name search whose matches are unfiltered), Zenodo, TheoremSearch and GitHub on 21 December 2026, by label and by the objects in words (``lower bound'', ``number of vectors'', ``Kochen--Specker'', ``dimension''); the log, with 346 entries (including two author headings), is in the archive; zbMATH Open failed on three of the four automatic queries that day, and OpenAlex queries fell back to Semantic Scholar or Crossref where the log marks it. We read \cite{BWX,XCG,WA,CEG05,LG,CEK,KPS,LBG,PMMM} in their sources and checked the review \cite{BCG} and the measure-theoretic bound of \cite{WC}, stated for $d=3$. The lower bounds we found are for fixed small dimension (in $d=3$: $22$ for real rays, attributed to Uijlen and Westerbaan in \cite[\S1]{BWX}; $24$ for real rays \cite{KPS}; $24$ for real and complex rays \cite{LBG}; $25$ for real rays \cite{LG} and for complex rays \cite[Thm.~1]{BWX}; in $d=4$: $18$ \cite[Thm.~2]{BWX}, with an earlier search over real rays restricted to complete bases \cite{PMMM}, cited for $d=4$ in \cite{XCG} and \cite[\S1]{BWX}; in $d=5$: $18$ \cite{XCG} and $19$ \cite[App.~D]{BWX}; in $d=6$: $21$ \cite[Thm.~4]{BWX}) or of the form $\lfloor3d/2\rfloor+11$ \cite{BWX}; the argument of \cite{XCG} removes two intersecting bases and, for $d\ge6$, gives $d+12$. We found no earlier lower bound growing like $3d$, and no earlier proof of $m_5\ge20$. This is not a claim of priority.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[font=\footnotesize,x=0.36cm,y=0.052cm]
+\input{figures/fig1.tex}
+\end{tikzpicture}
+\caption{Bounds on the least number of rays in a KS set in $\C^d$ for $3\le d\le40$. Solid line with dots: Theorem~\ref{thm:main} ($3d+1$; also over $\R$). Dashed line with squares: the lower bounds of \cite{BWX} ($25,18,19,21$ for $d=3,4,5,6$, then $\lfloor3d/2\rfloor+11$). Dotted line with triangles: the sizes of the rank-one KS sets with complete bases tabulated in \cite[Fig.~4]{WA}, for $d\ge4$ where that table gives one (the smallest entry applicable to $d$). Exact values, computed by \texttt{verify/check.py}.}
+\label{fig:bounds}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Known bounds on $m_d$ (complex rays unless stated) and this paper. Statement numbers were read in the sources: \cite{BWX} in its v1 PDF and TeX source, \cite{XCG}, \cite{WA} and \cite{LG} in their arXiv sources and PDFs. ``Cond.'' means conditional on the ten-ray classification of \cite[Appendix~A.2]{BWX}.}
+\label{tab:known}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{3.8cm}@{}}
+\toprule
+Dimension & Known lower bound & Known upper bound & This paper \\
+\midrule
+$3$ & $25$ \cite[Thm.~1]{BWX}; real rays $25$ \cite{LG} & $31$ (Conway--Kochen, as cited in \cite{BWX}) & $10$ \\
+$4$ & $18$ \cite[Thm.~2]{BWX}; earlier real search with complete bases \cite{PMMM} & $18$ \cite{CEG96} & $13$ \\
+$5$ & $19$ \cite[App.~D]{BWX} & $29$ \cite{CEG05} & $16$; $20$ if max.\ degree $\le7$ (Thm.~\ref{thm:five}); $m_5\ge20$ cond.\ (Cor.~\ref{cor:m5}) \\
+$6$ & $21$ \cite[Thm.~4]{BWX} & $21$ (LBPC21, see \cite{BWX}) & $19$ \\
+$d\ge6$ & $\lfloor3d/2\rfloor+11$ \cite[proof of Thm.~2]{BWX} & $21n$ for $d=6n$; $21m+c_j$ for $d=6m+j$, $(c_1,\dots,c_5)=(11,13,18,18,20)$, $m\ge2$ for odd $j$, $m\ge1$ for even $j$; $40$ for $d=11$ \cite[Fig.~4]{WA} & $3d+1$ (Thm.~\ref{thm:main}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Setting and results}\label{sec:results}
+
+Fix $\F\in\{\R,\C\}$ with the inner product $\ip xy$ conjugate-linear in $x$. We represent each ray $x$ by a unit vector $\ket x$; $P_x\ket v=\ip xv\ket x$ is the orthogonal projection onto $x$. For a KS set $V$, $G$ is its orthogonality graph (rays adjacent when orthogonal), $N(u)$ the set of rays orthogonal to $u$, $N[u]=N(u)\cup\{u\}$, and $\cK$ the set of orthonormal bases contained in $V$; a basis is a $d$-clique of $G$. Since $f\equiv0$ would satisfy \eqref{eq:ks} if $\cK$ were empty, $\cK\ne\emptyset$.
+
+\begin{theorem}\label{thm:main}
+Every KS set in $\R^d$ or $\C^d$ has at least $3d+1$ rays. Thus $m_d^{\R}\ge m_d\ge3d+1$ for $d\ge3$.
+\end{theorem}
+
+\begin{theorem}\label{thm:five}
+Every KS set in $\C^5$ whose orthogonality graph has maximum degree at most $7$ has at least $20$ rays. \emph{(Computer-assisted: the finite enumeration in Section~\ref{sec:five} is done by \texttt{verify/check.py}.)}
+\end{theorem}
+
+\begin{corollary}[partly conditional]\label{cor:m5}
+\textup{(1)} Using only the result of Xu, Chen and G\"uhne that every GHZ-type proof has at least ten events (rays) \cite{XCG}, in the form $\Delta\le n-11$ of \cite[Lemma~4]{BWX}, Theorem~\ref{thm:five} gives $m_5\ge19$. \textup{(2)} If the classification of ten-ray GHZ proofs in \cite[Appendix~A.2]{BWX} is correct, then $m_5\ge20$, so $20\le m_5\le29$.
+\end{corollary}
+
+\begin{remark}
+Part~(1) reproves the bound $m_5\ge19$ of \cite[Appendix~D]{BWX} without the ten-ray classification. Part~(2) depends on that classification through \cite[Appendix~D]{BWX}, which excludes maximum degree $8$ for $19$ rays; \cite{BWX} is an unrefereed preprint. For $3\le d\le6$ the known lower bounds of Table~\ref{tab:known} are larger than $3d+1$.
+\end{remark}
+
+\begin{table}[htbp]
+\centering
+\caption{Map of the proofs. ``Code'' names the test of \texttt{verify/check.py} that checks a finite step or tests the statement on examples.}
+\label{tab:map}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{5.4cm}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{3.6cm}@{}}
+\toprule
+Statement & Uses & Code \\
+\midrule
+Lemma~\ref{lem:residual} (residual and weights) & definitions & T1 \\
+Lemma~\ref{lem:hajnal} (weighted Hajnal inequality) & --- & T1; random tests in \texttt{stress.py} \\
+Lemma~\ref{lem:two} ($w(R_u)>2$) & Lemmas~\ref{lem:residual}, \ref{lem:hajnal} & T1 \\
+Theorem~\ref{thm:main} & Lemma~\ref{lem:two}, Parseval & T1 \\
+Lemmas~\ref{lem:twocliques}--\ref{lem:select}, Theorem~\ref{thm:five} & Section~\ref{sec:five} & T2, T3 \\
+Corollary~\ref{cor:m5} & Theorem~\ref{thm:five}, \cite[Lemma~4, App.~D]{BWX} & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:residual}
+
+For a ray $u$ of a KS set $V$ let $R_u=V\setminus N[u]$ (the rays not orthogonal to $u$, other than $u$), $\cA_u=\{C\cap R_u: C\in\cK,\ u\notin C\}$ (the \emph{residual contexts}), and $w_u(x)=|\ip xu|^2>0$ for $x\in R_u$; for $S\subseteq R_u$ write $w_u(S)=\sum_{x\in S}w_u(x)$.
+
+\begin{lemma}[closed-neighbourhood deletion]\label{lem:residual}
+Let $u\in V$. \textup{(The deletion is the conversion of \cite[Appendix~A]{XCG}; (a) and (b) together say that \cite[Lemma~1]{BWX} applies; (c) and (d) are proved here.)} \textup{(a)} Every $A\in\cA_u$ is orthonormal and $\sum_{x\in A}P_x\ket u=\ket u$. \textup{(b)} There is no $f:R_u\to\{0,1\}$ with $f(x)+f(y)\le1$ for orthogonal $x,y\in R_u$ and $\sum_{x\in A}f(x)=1$ for all $A\in\cA_u$. \textup{(c)} $\cA_u\neq\emptyset$. \textup{(d)} $w_u(A)=1$ for $A\in\cA_u$, and $w_u(S)\le1$ for every orthonormal $S\subseteq R_u$.
+\end{lemma}
+
+\begin{proof}
+(a) For a basis $C\not\ni u$, $\sum_{x\in C}P_x\ket u=\ket u$ and $P_x\ket u=0$ for $x\in C\setminus R_u\subseteq N(u)$. (b) Such an $f$ extends to $V$ by $f(u)=1$ and $f=0$ on $N(u)$: bases through $u$ get exactly $u$, bases avoiding $u$ get exactly one ray of $C\cap R_u$, and no two orthogonal rays both get $1$. (c) If $\cA_u=\emptyset$, every basis contains $u$ and $f=\one_{\{u\}}$ satisfies \eqref{eq:ks}. (d) Pairing (a) with $\ket u$ gives $\sum_{x\in A}|\ip xu|^2=\ip uu=1$; for orthonormal $S$, $\sum_{x\in S}|\ip xu|^2\le1$ by Bessel's inequality.
+\end{proof}
+
+\begin{lemma}[weighted Hajnal inequality]\label{lem:hajnal}
+Let $w$ be a positive weight on a finite graph in which every clique has weight at most $1$, and let $\mathcal F$ be a nonempty finite family of cliques of weight $1$. Then $w(\bigcup\mathcal F)+w(\bigcap\mathcal F)\ge2$.
+\end{lemma}
+
+\begin{proof}
+For one clique both terms are $1$. Let $\mathcal F'=\mathcal F\cup\{A\}$, $U=\bigcup\mathcal F$, $P=\bigcap\mathcal F$. Every vertex of $A\cap U$ lies in a clique of $\mathcal F$, which contains $P$; so $P\cup(A\cap U)$ is a clique, and $w(P)+w(A\cap U)-w(P\cap A)\le1=w(A\cap U)+w(A\setminus U)$. Hence $w(P\setminus A)\le w(A\setminus U)$, that is, $w(U\cup A)+w(P\cap A)\ge w(U)+w(P)$, and induction on $|\mathcal F|$ gives the claim.
+\end{proof}
+
+With the weight $1/\omega$ on every vertex of a graph of clique number $\omega$, and $\mathcal F$ a nonempty family of maximum cliques, this is Hajnal's inequality $|\bigcap\mathcal F|+|\bigcup\mathcal F|\ge2\omega$ \cite[Lemma~3]{CEK}. By Lemma~\ref{lem:residual}(d) it applies to the orthogonality graph on $R_u$ with weight $w_u$ and any nonempty family of residual contexts, which are cliques of maximum weight $1$.
+
+\begin{lemma}\label{lem:two}
+For every ray $u$ of a KS set, $w_u(R_u)>2$.
+\end{lemma}
+
+\begin{proof}
+Let $x\in R_u$ lie in the largest number of residual contexts, let $\mathcal F$ be the (nonempty) family of residual contexts containing $x$, $U=\bigcup\mathcal F$ and $P=\bigcap\mathcal F$; Lemma~\ref{lem:hajnal} gives $w_u(U)+w_u(P)\ge2$. Some residual context $A_0$ avoids $x$, since otherwise $\one_{\{x\}}$ contradicts Lemma~\ref{lem:residual}(b). Pairing $\sum_{z\in A_0}\ip zu\ket z=\ket u$ with $\ket x$ gives $\sum_{z\in A_0}\ip xz\ip zu=\ip xu\ne0$, so some $y\in A_0$ is not orthogonal to $x$. Every ray of $U$ other than $x$ shares a context with $x$ and is orthogonal to it, so $y\notin U$. No residual context contains both $x$ and $y$, and if every one contained one of them, $\one_{\{x,y\}}$ would contradict Lemma~\ref{lem:residual}(b); so some residual context $D$ contains neither. A ray of $D\cap P$ would lie in more contexts than $x$; so $D\cap P=\emptyset$. Every ray of $D\cap U$ lies in a context of $\mathcal F$, hence is orthogonal to the rays of $P$; so $P\cup(D\cap U)$ is orthonormal and $w_u(P)+w_u(D\cap U)\le1=w_u(D)$, that is, $w_u(D\setminus U)\ge w_u(P)$. The sets $U$, $D\setminus U$ and $\{y\}$ are disjoint, so $w_u(R_u)\ge w_u(U)+w_u(P)+w_u(y)\ge2+w_u(y)>2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Take a basis $B\in\cK$ and let $n=|V|$. For $u\in B$, $R_u\subseteq V\setminus B$, since the other rays of $B$ are orthogonal to $u$. For each $x\in V\setminus B$, Parseval's identity in the orthonormal basis $B$ gives $\sum_{u\in B}|\ip xu|^2=1$, and the terms with $x\notin R_u$ vanish. Summing Lemma~\ref{lem:two} over $u\in B$,
+\[2d<\sum_{u\in B}w_u(R_u)=\sum_{x\in V\setminus B}\ \sum_{u\in B:\,x\in R_u}|\ip xu|^2=|V\setminus B|=n-d,\]
+so $n\ge3d+1$.
+\end{proof}
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[font=\footnotesize]
+\draw[rounded corners=8pt] (0,0) rectangle (5.2,2.2);
+\node[anchor=north west] at (0.05,2.15) {$U=\bigcup\mathcal F$ (contexts through $x$)};
+\draw[rounded corners=6pt,dashed] (0.5,0.25) rectangle (2.6,1.5);
+\node at (1.55,1.2) {$P=\bigcap\mathcal F$};
+\fill (1.55,0.6) circle (1.5pt) node[right] {$x$};
+\draw[rounded corners=8pt,thick] (3.4,-0.8) rectangle (7.4,1.1);
+\node[anchor=south east] at (7.35,-0.75) {context $D$};
+\node at (6.2,0.4) {$D\setminus U$};
+\fill (8.4,1.6) circle (1.5pt) node[right] {$y\not\perp x$};
+\node[align=left,anchor=west] at (-0.2,-1.6) {$w(U)+w(P)\ge2$ (Lemma~\ref{lem:hajnal}); $D\cap P=\emptyset$; $w(D\setminus U)\ge w(P)$; $y\notin U\cup D$.};
+\end{tikzpicture}
+\caption{Schematic of the proof of Lemma~\ref{lem:two} for one ray $u$: the sets of rays in $R_u$ used there. Boxes are sets of rays; sizes and positions are not to scale.}
+\label{fig:proof}
+\end{figure}
+
+\begin{remark}
+For CEG18 and LBPC21 the least value of $w_u(R_u)$ over rays $u$ of bases is $7/2$ and $5/2$ (test T1).
+\end{remark}
+
+\section{Dimension five with maximum degree seven}\label{sec:five}
+
+Let $V$ be a KS set in $\C^5$ with maximum degree at most $7$ and $|V|\le19$, and let $V_0\subseteq V$ be a KS set minimal under inclusion; its orthogonality graph $G_0$ is an induced subgraph, so it also has maximum degree at most $7$ and $n_0=|V_0|\le19$. Every ray of $V_0$ lies in a basis contained in $V_0$ (otherwise a valid assignment of $V_0$ minus that ray extends by $0$; see \cite[Lemma~2]{BWX}). The bases in $V_0$ are the $5$-cliques of $G_0$.
+
+\begin{lemma}\label{lem:twocliques}
+Two distinct $5$-cliques of $G_0$ share $0$, $2$ or $3$ rays, and every ray lies in at most two $5$-cliques.
+\end{lemma}
+
+\begin{proof}
+Sharing four rays forces the two remaining rays to equal the orthogonal complement of the four; sharing exactly one ray $x$ gives $x$ eight neighbours. Suppose $x$ lies in three $5$-cliques $B_1,B_2,B_3$. If $|B_1\cap B_2|=2$, then $B_1\setminus B_2$ and $B_2\setminus B_1$ are two orthonormal bases of the $3$-dimensional space $(B_1\cap B_2)^\perp$, and a ray of one orthogonal to two rays of the other would equal the third. If $|B_1\cap B_2|=3$, $B_1\setminus B_2$ and $B_2\setminus B_1$ are two orthonormal bases of a plane, and no ray of one is orthogonal to a ray of the other. Test T2 enumerates every choice of $B_3\ni x$ (up to relabelling of new rays) with $|B_3\cap B_i|\in\{2,3\}$ and $x$ of degree at most $7$, $22$ configurations, and finds in each a pair $B_i,B_j$ and the third clique containing such a forbidden orthogonality.
+\end{proof}
+
+Let $D$ be the graph on the $5$-cliques of $G_0$ joining two cliques that intersect, with weight $|B\cap B'|\in\{2,3\}$. By Lemma~\ref{lem:twocliques}, the intersections of one clique with its neighbours in $D$ are disjoint, so their weights sum to at most $5$: each clique has at most two neighbours, and two weight-$3$ edges never meet. Each component of $D$ is a path $P(w_1,\dots,w_k)$ of cliques $B_1,\dots,B_{k+1}$ or a cycle $C(w_1,\dots,w_k)$ ($k\ge3$) with $S_i=B_i\cap B_{i+1}$ of size $w_i$ (indices of a cycle modulo $k$), and the components partition $V_0$. Let $Q_i$ be the rays of $B_i$ in no other clique. In the graph $E_B$ formed by the edges inside cliques, a ray of a weight-$2$ set $S_i$ has degree $7$, a ray of a weight-$3$ set degree $6$, and a ray of a $Q_i$ degree $4$. Its \emph{spare} $7-\deg_{E_B}$ bounds its number of further neighbours in $G_0$; rays of spare $0$ are \emph{frozen} and have no neighbours outside their cliques.
+
+\begin{lemma}\label{lem:cycles}
+In a cycle component let $\Pi_i=\spa(S_i)$ for $w_i=2$. If $w_i=2$, $w_{i+1}=3$, $w_{i+2}=2$, then $\Pi_i=\Pi_{i+2}=S_{i+1}^\perp$; if $w_i=w_{i+1}=2$, then $\Pi_i\perp\Pi_{i+1}$. A cycle forcing a plane orthogonal to itself or three mutually orthogonal planes in $\C^5$ does not occur. This excludes the 7 cycle types $C(2,2,2)$, $C(2,2,3)$, $C(2,2,3,2,3)$, $C(2,2,2,2,3)$, $C(2,2,3,2,3,2,3)$, $C(2,2,2,2,3,2,3)$, $C(2,2,2,3,2,2,3)$ with at most $19$ rays.
+\end{lemma}
+
+\begin{proof}
+In the first case $B_{i+1}=S_i\sqcup S_{i+1}$ and $B_{i+2}=S_{i+1}\sqcup S_{i+2}$ are bases, so $\Pi_i=S_{i+1}^\perp=\Pi_{i+2}$; in the second, $S_i,S_{i+1}$ are disjoint subsets of the basis $B_{i+1}$. Three orthogonal planes would span dimension $6$. Test T3 applies these rules to every cycle type.
+\end{proof}
+
+\begin{lemma}\label{lem:frozen}
+No component of $D$ has a set of frozen rays that is stable in $E_B$ and meets each of its cliques.
+\end{lemma}
+
+\begin{proof}
+Let $T$ be such a set in a component with ray set $W$. Frozen rays have no neighbours outside their cliques. If $W=V_0$, $\one_T$ satisfies \eqref{eq:ks}. Otherwise, by minimality $V_0\setminus W$ has a valid assignment, and with $\one_T$ on $W$ it gives one for $V_0$, since every $5$-clique lies in one component.
+\end{proof}
+
+\begin{lemma}\label{lem:select}
+Let $V_1,\dots,V_r$ ($r\le3$) be disjoint finite sets and $H$ a graph on their union in which every vertex of $V_i$ has at most $d_i$ neighbours outside $V_i$. Then there are pairwise non-adjacent $v_i\in V_i$ if: $r=1$ and $V_1\ne\emptyset$; or $r=2$ and $d_1<|V_2|$, $V_1\ne\emptyset$; or $r=3$ and, after reordering, $V_1\ne\emptyset$ and for all $k_2,k_3\ge0$ with $k_2+k_3\le d_1$: $|V_2|-k_2\ge1$, $|V_3|-k_3\ge1$, and ($|V_3|-k_3>d_2$ or $|V_2|-k_2>d_3$).
+\end{lemma}
+
+\begin{proof}
+Take any $v_1\in V_1$; it has $k_2$ neighbours in $V_2$ and $k_3$ in $V_3$, $k_2+k_3\le d_1$. For $r=2$ a non-neighbour $v_2$ remains. For $r=3$ let $V_i'$ be the non-neighbours of $v_1$ in $V_i$; if $|V_3'|>d_2$, any $v_2\in V_2'$ has a non-neighbour in $V_3'$, and symmetrically.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:five}]
+Test T3 of \texttt{verify/check.py} lists all paths and cycles with at most $19$ rays allowed by the weight rules, removes the cycles of Lemma~\ref{lem:cycles}, and finds that exactly 19 of the component types surviving Lemma~\ref{lem:cycles} have no frozen stable set meeting all their cliques; by Lemma~\ref{lem:frozen} every component of $D$ is one of them. Table~\ref{tab:hard} lists them with a certificate: a set $F$ of frozen rays and blocks $V_i$ (each of the form $S_i$ or $Q_i$) such that no edge of $E_B$ joins two of the sets $\{x\}$ ($x\in F$) and $V_i$, and $F$ with one ray from each block meets every clique of the component exactly once (the program checks all choices). Every ray of a block $S_i$ of weight $3$ has spare $1$ and every ray of a block $Q_i$ spare $3$. The possible sizes are $5,7,10,11,12,13,15,16,17,18,19$. The program lists the 32 multisets of these types with at most $19$ rays in total (4 with exactly $19$: $P()+P(3)+P(3)$, $P(3)+P(3,2,3)$, $P(2,2,2,2,3)$, $P(2,2,3,2,2)$); each has at most three blocks in total, and each meets the criterion of Lemma~\ref{lem:select} with $d_i$ the spare of the block and $H$ the edges of $G_0$ outside $E_B$. Choose rays $v_i$ as in Lemma~\ref{lem:select} and let $T$ be the union of all sets $F$ and the $v_i$. Frozen rays have no neighbours outside $E_B$, there are no $E_B$-edges between the chosen sets or between components, and the $v_i$ are pairwise non-adjacent in $H$; so $T$ is stable in $G_0$ and meets every $5$-clique exactly once, and $\one_T$ satisfies \eqref{eq:ks} for $V_0$, a contradiction.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\caption{The 19 component types with at most $19$ rays that survive Lemma~\ref{lem:cycles} and have no frozen transversal, with the certificates used in the proof of Theorem~\ref{thm:five}: a frozen ray of $S_i$, blocks $S_i$ (weight $3$, spare $1$) or $Q_i$ (private rays, spare $3$), and the block signatures (size, spare). Generated from the output of \texttt{verify/check.py}, which checks every entry.}
+\label{tab:hard}
+\small
+\input{table_hard.tex}
+\end{table}
+
+\begin{proof}[Proof of Corollary~\ref{cor:m5}]
+By \cite[Lemma~4]{BWX}, whose proof uses only Lemma~\ref{lem:residual} and the result of \cite{XCG} that every GHZ-type proof has at least ten events (rays), an $n$-ray KS set has maximum degree $\Delta\le n-11$. For $n\le18$, $\Delta\le7$ and Theorem~\ref{thm:five} applies; this is (1). For $n=19$, $\Delta\le8$; \cite[Appendix~D]{BWX} excludes $\Delta=8$ using the classification of \cite[Appendix~A.2]{BWX}, and Theorem~\ref{thm:five} excludes $\Delta\le7$. The upper bound $29$ is \cite{CEG05}.
+\end{proof}
+
+\section{Verification}\label{sec:verify}
+
+Theorem~\ref{thm:main} is proved on paper; Theorem~\ref{thm:five} is proved on paper with a finite enumeration done by program. The programs check the finite steps and test the argument of Theorem~\ref{thm:main} on examples; they do not check the arguments. Both use Python~3 with the standard library only, exact arithmetic in $\Q$ and $\Q(\omega)$, $\omega=e^{2\pi i/3}$, and refuse to run under \texttt{python3 -O}.
+\begin{verbatim}
+cd verify
+python3 check.py
+python3 stress.py
+\end{verbatim}
+On an Apple M5 Max (macOS, Python 3, one thread), \texttt{check.py} takes 0.2~s and \texttt{stress.py} 1.0~s; their last lines, printed only after every assertion holds, are quoted in the archive README.
+
+\texttt{check.py}: T1 takes two known KS sets, CEG18 in $\R^4$ \cite{CEG96} and LBPC21 in $\C^6$, with coordinates as in \cite[Fig.~1]{WA}; it checks that each is a KS set with $9$ and $7$ bases, and for every ray $u$ of every basis it computes the weights exactly, checks that every residual context has weight $1$ (Lemma~\ref{lem:residual}(d)) and that the orthonormal sets used in the proof of Lemma~\ref{lem:two} are orthonormal, checks Lemma~\ref{lem:hajnal} for every nonempty family of residual contexts when there are at most $12$ of them and otherwise for the families through each ray, constructs $x$, $y$ and $D$ as in the proof of Lemma~\ref{lem:two} and checks each inequality there, and checks that $\sum_{u\in B}w_u(R_u)=n-d$ for every basis $B$. T2 checks the 22 configurations of Lemma~\ref{lem:twocliques} (and that there are exactly that many); T3 lists the components (a component with $b$ cliques has $n_c\ge5b/2$ rays, since each ray lies in at most two cliques, so $b\le7$ when $n_c\le19$; paths with at most $7$ weights and cycles with at most $7$ cliques suffice), excludes the cycles of Lemma~\ref{lem:cycles}, checks the certificates of Table~\ref{tab:hard} for every choice of rays from the blocks, and checks the criterion of Lemma~\ref{lem:select} for the 32 multisets.
+
+\texttt{stress.py} tests Lemma~\ref{lem:hajnal} on 574 families of maximum-weight cliques in random weighted graphs; checks the KS property of CEG18 by all $2^{18}$ assignments and of both sets by the parity argument (each ray in two bases, an odd number of bases), and recomputes the Parseval sums ray by ray; checks the length cutoff at the boundary lengths, compares the cycles removed by the (shared) cycle filter with the list in Lemma~\ref{lem:cycles}, and recomputes the components without frozen transversal by brute force over frozen sets (the component generator is shared with \texttt{check.py}); tests Lemma~\ref{lem:select} on every admissible set of edges between blocks for the small block signatures and on random maximal admissible graphs for the large ones (33{,}598 graphs), and its failure at $(3,3)+(3,3)$; and recomputes Lemma~\ref{lem:twocliques} over all $5$-subsets of a $12$-ray universe without identifying relabellings (the obstruction test is shared). It checks that 9 mutations are rejected by \texttt{check.py}: degree bound $8$ in Lemma~\ref{lem:twocliques}; the obstruction for two cliques sharing three rays removed; no cycle filter; spare $4$ for the private rays of a one-clique component; a non-frozen ray declared frozen; a frozen ray dropped from a certificate; an empty block; one ray removed from CEG18; the intermediate bound $2+w_u(y)>2$ in Lemma~\ref{lem:two} raised to $>5/2$ for LBPC21.
+
+\section{Scope and limits}\label{sec:scope}
+\begin{itemize}
+\item Theorem~\ref{thm:main} concerns rays (rank-one projectors) and orthonormal bases contained in the set; it says nothing about KS sets of higher-rank projectors \cite{WA}. For $3\le d\le6$ it is weaker than the known lower bounds; it improves the known general bound for $d\ge7$. The gap to the known constructions, $21n$ rays in dimension $6n$, remains.
+\item Theorem~\ref{thm:five} is unconditional but computer-assisted. Corollary~\ref{cor:m5}(2) depends on \cite[Appendix~D]{BWX} and the computer classification of \cite[Appendix~A.2]{BWX}, which we did not reproduce; \cite{BWX} is an unrefereed preprint. Part~(1) depends on the ten-ray bound of \cite{XCG}, also computer-assisted.
+\item We read \cite{KPS,LBG,PMMM} in their arXiv sources; the bound $22$ for real rays in $d=3$ of Uijlen and Westerbaan we cite as attributed in \cite[\S1]{BWX}. These concern $d=3,4$ and do not bear on our statements. We cite Hajnal's inequality as stated in \cite[Lemma~3]{CEK}; Lemma~\ref{lem:hajnal} is proved here. Statement numbers of \cite{BWX} refer to its v1 PDF, those of \cite{WA} to its arXiv PDF.
+\item The proofs were read by AI referees, not by specialists; the paper is not peer reviewed. Nothing is formalised in a proof assistant.
+\end{itemize}
+
+\section{AI disclosure}
+Text and code were produced with substantial help from AI systems; the author directed the work.
+
+\begingroup\raggedright
+\begin{thebibliography}{9}
+\bibitem{BWX} D.-Z.~Bu, F.-L.~Wu and Z.-P.~Xu, Complete proof of the Peres conjecture for contextuality, preprint, 17 December 2026. arXiv:2612.27917v1.
+\bibitem{BCG} C.~Budroni, A.~Cabello, O.~G\"uhne, M.~Kleinmann and J.-\AA.~Larsson, Kochen--Specker contextuality, \emph{Rev. Mod. Phys.} 94 (2022), 045007. doi:10.1103/RevModPhys.94.045007, arXiv:2102.13036.
+\bibitem{CEG96} A.~Cabello, J.~M.~Estebaranz and G.~Garc\'ia-Alcaine, Bell--Kochen--Specker theorem: a proof with 18 vectors, \emph{Phys. Lett. A} 212 (1996), 183--187. doi:10.1016/0375-9601(96)00134-X.
+\bibitem{CEG05} A.~Cabello, J.~M.~Estebaranz and G.~Garc\'ia-Alcaine, Recursive proof of the Bell--Kochen--Specker theorem in any dimension $n>3$, \emph{Phys. Lett. A} 339 (2005), 425--429. doi:10.1016/j.physleta.2005.03.067, arXiv:quant-ph/0504217v1.
+\bibitem{CEK} D.~Christofides, K.~Edwards and A.~D.~King, A note on hitting maximum and maximal cliques with a stable set, preprint (2012). arXiv:1109.3092v2.
+\bibitem{KPS} M.~Kirchweger, T.~Peitl and S.~Szeider, Co-certificate learning with SAT modulo symmetries, preprint (2023). arXiv:2306.10427v2.
+\bibitem{LBG} Z.~Li, C.~Bright and V.~Ganesh, A SAT solver + computer algebra attack on the minimum Kochen--Specker problem, in \emph{Proc. IJCAI 2024}, 1898--1906. doi:10.24963/ijcai.2024/210, arXiv:2306.13319v7.
+\bibitem{LG} Z.~Li and V.~Ganesh, Climbing the SkyLadder: a certified lower bound of 25 for Kochen--Specker sets in $\mathbb{R}^3$, preprint (2026). arXiv:2611.35799v1.
+\bibitem{PMMM} M.~Pavi\v{c}i\'c, J.-P.~Merlet, B.~McKay and N.~D.~Megill, Kochen--Specker vectors, \emph{J. Phys. A} 38 (2005), 1577--1592. doi:10.1088/0305-4470/38/7/013, arXiv:quant-ph/0409014v2.
+\bibitem{WA} M.~Waegell and P.~K.~Aravind, Minimal complexity of Kochen--Specker sets does not scale with dimension, \emph{Phys. Rev. A} 95 (2017), 050101. doi:10.1103/PhysRevA.95.050101, arXiv:1702.05215v1; figure numbers refer to the arXiv version, titled ``The minimum complexity of Kochen--Specker sets does not scale with dimension''.
+\bibitem{WC} T.~Williams and A.~Constantin, Maximal non-Kochen--Specker sets and a lower bound on the size of Kochen--Specker sets, \emph{Phys. Rev. A} 111 (2025), 012223. doi:10.1103/PhysRevA.111.012223, arXiv:2403.05230v2.
+\bibitem{XCG} Z.-P.~Xu, J.-L.~Chen and O.~G\"uhne, Proof of the Peres conjecture for contextuality, \emph{Phys. Rev. Lett.} 124 (2020), 230401. doi:10.1103/PhysRevLett.124.230401, arXiv:2001.07656v2.
+\end{thebibliography}
+\endgroup
+
+\end{document}

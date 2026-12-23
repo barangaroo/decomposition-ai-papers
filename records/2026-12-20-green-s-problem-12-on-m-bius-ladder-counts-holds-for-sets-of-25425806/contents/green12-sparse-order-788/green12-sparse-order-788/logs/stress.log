@@ -1,0 +1,13 @@
+# python3 stress.py  (fresh unzip, 2026-12-20T01:21+0800, arm64, Python 3.12.13, sympy 1.14.0, numpy 2.5.5)
+A. genuine certificates accepted by both checkers at 7 pairs
+B. 31 mutated certificates rejected by both checkers (incl. mode int -> gen at (788, 82))
+C. 24 calibrated line raises: 0.5x slack accepted and 2x slack rejected by both checkers
+D. without the new local branches 5 certificates fail ((641,67) ... (788,55)); (400,42) still passes
+D2. with Liu's order-640 local bound instead, (779,81), (788,82), (788,55) fail and (700,73) passes
+E. (789, 83) is a required sparse pair with no certificate here; the certified range ends at N = 788
+F. smoke test (m = 2, 3; outside the certified range): m^15 < N^5 L on 16 hosts, transfer-matrix count = direct count on Z_7
+G. all 6 verifiers refuse python -O
+stress tests finished: 31 mutations, 24 calibrated raises and 10 ablation runs behaved as required
+real 26.12
+user 19.24
+sys 0.20

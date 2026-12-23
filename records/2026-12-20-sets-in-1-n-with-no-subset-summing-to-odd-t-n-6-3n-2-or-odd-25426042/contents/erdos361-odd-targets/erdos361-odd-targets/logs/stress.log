@@ -1,0 +1,14 @@
+# python3 stress.py  (fresh unzip, 2026-12-20T02:12+0800, arm64, Python 3.15.3, Apple clang version 21.0.0 (clang-2100.5.3.3))
+A. recomputation: 224 pairs (N,t), N in [3,30], odd t in (N,2N); 63 in the range of Theorem E, 25 in the range of Theorem O and 110 in the range of Theorem E2 (52 of them outside Theorem E), all with F = floor(N/2); F(8,t) = 4 for odd t in (8,16); 34 pairs outside these ranges have F > floor(N/2), and the only even N among them are N = 4 (t = 7), N = 6 (t = 11)
+A. Figure 1 data agree with the recomputation on all 224 points
+B. sharpness: A_2 and A_4 have (N+1)/2 elements and avoid t = N+2, N+4 for all odd N in [5,301] (298 sets)
+B. t = 3N/2 + 1: F(4,7) = 3 (exception); F(N,3N/2+1) = N/2 for N = 8, 12, 16, 20 (N = 8: Proposition 6; N >= 12: Theorem E2)
+B. reduction step: fails at N = 5 (A = {1,2,3}, t = 7); holds for odd N in [7,21]
+B. positive control: mainenum.c finds structured avoiding sets at u = 2, 4 (N = 13, 101)
+B. P1 example (N = 59, t = 63, 30 elements) avoids t; Lemma U exception L = {2,4,5,7} misses 8 and 10; {1,2,3,11,13,14,15,16} is a second extremal set for N = 16, t = 23
+B. Lemma T for odd M in [7,17] (6 cases), Lemma R6 for M <= 16 (91 pairs (M,t)), Lemma R for 6 <= M <= 16 (99 pairs): no avoiding set; Lemma T fails at M = 5 ({1,3,4,5}, t = 11); Lemma R fails for M <= 5 exactly at (M,t) = (3,7), (4,11), (5,11)
+C. mutations: 21 of 21 deliberately wrong statements or corrupted checkers rejected
+stress passed: N <= 30 recomputed, boundary cases, 21 mutations
+real 5.19
+user 3.00
+sys 0.27
