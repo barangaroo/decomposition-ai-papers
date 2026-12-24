@@ -1,0 +1,14 @@
+# python3 -B mutation_tests.py  (fresh unzip, 2026-12-24T18:53+0800, Python 3.12.13, SymPy 1.14.0, Apple M5 Max, single process)
+[PASS] unmutated verifier exits 0
+[PASS] mutant caught: non-unimodular subdivision (v1 + 2 v2 instead of v1 + v2)  ->  AssertionError: Exceeded 1500 blowups
+[PASS] mutant caught: column shift applied to the wrong column (breaks equal row sums)  ->  AssertionError: Pullback mismatch for Chain-Fermat cubic surface (P^3): z0^3 + z1^2 z2 + z2^2 z3 + z3^3
+[PASS] mutant caught: singular Delsarte matrix (last row of chain-Fermat case zeroed)  ->  AssertionError: Delsarte matrix A must be invertible
+[PASS] mutant caught: primes dividing m allowed in the Jacobian test  ->  AssertionError
+[PASS] mutant caught: Jacobian test weakened to G = 0 only (derivative equations dropped)  ->  AssertionError: false alarm for p not dividing m
+[PASS] mutant caught: singularity detector stubbed to always answer 'smooth'  ->  AssertionError: p | m not detected
+[PASS] mutant caught: Fermat exponent in the Jacobian test multiplied by p (p now divides the exponent)  ->  AssertionError: false alarm for p not dividing m
+
+ALL 7 MUTANTS CAUGHT, baseline passes.
+real 60.37
+user 57.34
+sys 0.73

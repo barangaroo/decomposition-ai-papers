@@ -1,0 +1,665 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,tabularx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\raggedbottom
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Sph}{\mathbb{S}}
+\newcommand{\vol}{\operatorname{vol}}
+\renewcommand{\epsilon}{\varepsilon}
+
+\input{figures/fig1_points.tex}
+
+\title[Which radii can a dense forest have?]{Which distances from the origin can a dense forest have?\\ Exact criteria, and the shell resolution\\ each visibility rate needs}
+\author{Aditya Reddy Pullagurla}
+\address{decomposition.ai}
+\date{2026-12-24. Version 2. doi:10.5281/zenodo.25593506. Preprint, not peer reviewed.}
+
+\begin{document}
+
+\begin{abstract}
+A dense forest in $\R^d$ is a set of points of finite density that comes within any given distance $\epsilon>0$ of every sufficiently long line segment. We determine exactly which lists of distances from the origin can occur. For $d\ge2$, a multiset $A$ of positive reals is the list of distances $\{|y|\}$ of a dense forest if and only if $A$ has at most $O(R^d)$ elements up to $R$ and every shell $[r,r+h)$ with $r$ large contains at least $c(h)\,r^{d-1}$ of them. A uniformly discrete dense forest exists if and only if, in addition, $A$ is finite on bounded intervals and has $O(r^{d-1})$ elements in each unit shell. Neither criterion constrains the directions of the points. Applied to the radii $n^{1/d}$ of a spiral set, the second criterion recovers that uniformly discrete spiral dense forests exist in every dimension $d\ge2$. That statement, with a logarithmic visibility bound, was posted publicly by Y.~Lin on 2026-12-07; Adiceam and Tsokanos had conjectured that no spiral set is a dense forest. The proofs combine thin grids, a Fourier count of lattice points in thin spherical shells, random thinning of a separated set, and disjoint classes of indices reserved for each scale. Version~2 adds rates (Section~\ref{sec:rates}). Call a function $g\le1$ a resolution if $g(r)\ge c\,r^{1-d}$ and $g(s)/g(r)$ is bounded above and below for $r\le s\le2r$, and call a multiset admissible at resolution $g$ if it is finite on bounded intervals, each unit shell $[r,r+1]$ holds $O(r^{d-1})$ elements and each shell $[r,r+h)$ with $g(r)\le h\le1$ holds at least $c\,h\,r^{d-1}$. For boxes of shortest side $w$ at least $d-k$ of whose sides are comparable to $w$, and a nonincreasing cost $W$ with $W(w)\ge c_W(1+\log^+(1/w))$ and $W(w/2)\le C_WW(w)$ for $w\le1$, every admissible multiset carries a uniformly discrete set meeting every such box of volume at least a constant times $W(w)$ if and only if $r^{k/2}g(r)^{d-k/2}=O(W(g(r)))$; otherwise one admissible multiset defeats every set. For logarithmic cost the critical resolution is $((\log r)^2/r^k)^{1/(2d-k)}$; for rods ($k=1$) this is the exact resolution that guarantees visibility $O(\epsilon^{1-d}\log(2/\epsilon))$. The constructions combine random resampling with the local lemma and a separated random sampling of the prescribed spheres. All proofs are on paper. They were read by AI referees and have not been peer reviewed. Companion scripts check the elementary counting lemmas and the finite geometric inequalities of the rate proofs in exact arithmetic.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{Dense forests and the question}
+Throughout, $d\ge2$, $|\cdot|$ is the Euclidean norm, $B_R$ is the closed ball of radius $R$ about the origin and $\omega_d=\vol(B_1)$.
+
+\begin{definition}\label{def:forest}
+A set $Y\subset\R^d$ has \emph{finite density} if $\limsup_{R\to\infty}\#(Y\cap B_R)/R^d<\infty$. It is a \emph{dense forest} if it has finite density and for every $\epsilon\in(0,1)$ there is $V(\epsilon)<\infty$ such that every line segment of length $V(\epsilon)$ has a point of its relative interior at distance less than $\epsilon$ from $Y$. It is \emph{uniformly discrete} if $\inf\{|y-y'|:y\ne y'\in Y\}>0$. Its \emph{radial multiset} is the multiset $\{|y|:y\in Y\}$, each point counted once (we take $0\notin Y$).
+\end{definition}
+
+This is Definition~1.4 of Adiceam and Tsokanos \cite[p.~3]{AT} (with their dimension $d+1$ written as $d$), except that they allow distance at most $\epsilon$ and require $V$ to be monotone; neither difference changes which sets qualify (replace $\epsilon$ by $\epsilon/2$, and $V(\epsilon)$ by $1+\inf_{0<\epsilon''\le\epsilon}V(\epsilon'')$). Dense forests arose from a question of Bishop on rectifiability of curves \cite[\S3.1]{Adiceam} and are closely related to Danzer's question whether a set of finite density can meet every convex set of volume one, which is open \cite[\S1.1, Problem~1]{Adiceam}; Solomon and Weiss \cite{SW} constructed uniformly discrete dense forests in every dimension, Shirandami \cite[Thm.~1.1]{Shirandami} gave a criterion for unions of finitely many grids to be dense forests, and later work bounds the visibility function $V$ (Table~\ref{tab:compare}).
+
+A \emph{spiral set} is a set $\{n^{1/d}u_n:n\ge1\}$ with unit vectors $u_n$ \cite[eq.~(1.1)]{AT}; with these radii the ball $B_R$ contains $\lfloor R^d\rfloor$ points. In the plane, the radii $\sqrt n$ with directions turning by the golden angle give Vogel's model of a sunflower head (Figure~\ref{fig:one}(a)). Adiceam and Tsokanos wrote that whether some spiral set is a dense forest was open, and that they conjecture none is \cite[p.~6]{AT}. Tevet proved that no planar spiral set with a constant turn (a Fermat spiral) is a dense forest \cite[Cor.~7]{Tevet} and conjectured that some planar spiral set with freely chosen directions is one \cite[Further Questions, p.~12]{Tevet}.
+
+This raises a question about the radii alone: \emph{which multisets of distances from the origin can a dense forest have, if the directions are free?} We answer it exactly, with and without uniform discreteness.
+
+\subsection{Results}
+For a multiset $A$ of positive reals (elements counted with multiplicity) write $A(I)$ for the number of elements in an interval $I$.
+
+\begin{theorem}[radial criterion]\label{thm:radii}
+Let $d\ge2$ and let $A$ be a finite or countable multiset of positive reals. There is a dense forest in $\R^d$ whose radial multiset is exactly $A$ if and only if
+\begin{enumerate}
+\item[(R1)] $A((0,R])=O(R^d)$ as $R\to\infty$, and
+\item[(R2)] for each $h>0$ there are $c(h)>0$ and $R(h)<\infty$ with $A([r,r+h))\ge c(h)\,r^{d-1}$ for all $r\ge R(h)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[uniformly discrete criterion]\label{thm:separated}
+Let $d\ge2$ and let $A$ be a finite or countable multiset of positive reals. There is a uniformly discrete dense forest in $\R^d$ whose radial multiset is exactly $A$ if and only if
+\begin{enumerate}
+\item[(U1)] $A((0,R])<\infty$ for every $R>0$,
+\item[(U2)] there is $C<\infty$ with $A([r,r+1])\le C r^{d-1}$ for all sufficiently large $r$, and
+\item[(U3)] condition \textup{(R2)} holds.
+\end{enumerate}
+\end{theorem}
+
+The conditions concern only counts in shells: no rate is imposed on $c(h)$, and nothing is assumed about directions, gaps between consecutive radii, or multiplicities beyond (U2). For $A=\{n^{1/d}:n\ge1\}$ one has $A((0,R])=\lfloor R^d\rfloor$ and $A([r,r+h))=(r+h)^d-r^d+\theta$ with $|\theta|\le1$, so (U1)--(U3) hold.
+
+\begin{corollary}[spiral dense forests]\label{cor:spiral}
+For every $d\ge2$ there are unit vectors $u_n$ such that $\{n^{1/d}u_n:n\ge1\}$ is a uniformly discrete dense forest.
+\end{corollary}
+
+Corollary~\ref{cor:spiral} is not new. It was stated publicly on 2026-12-07, with the visibility bound $V(\epsilon)=O_d(\epsilon^{1-d}\log(2/\epsilon))$, in the manuscript and Lean~4 development of the repository \cite{Lin}; we have not checked that development. Here it is the special case $A=\{n^{1/d}\}$ of Theorem~\ref{thm:separated}, without a rate. The criteria also rule families out. The radii $\lfloor n^{1/d}\rfloor$ have $(\lfloor R\rfloor+1)^d-1$ elements up to $R$, asymptotically the same number as the spiral radii, but they put every point on a sphere of integer radius; shells strictly between two integers are empty, so (R2) fails and no dense forest has these radii. The radii $n^{1/(d-1)}$ fail (R2) because their shells hold only about $r^{d-2}$ points. On the other hand, each radius $n^{1/d}$ may be repeated up to a fixed number of times, and the radii of any uniformly discrete set may be added, without leaving the class of Theorem~\ref{thm:separated}.
+
+\emph{Rates (new in Version~2).} Theorems~\ref{thm:radii} and~\ref{thm:separated} say nothing about how fast the visibility function grows. Section~\ref{sec:rates} measures the fineness of the shell counts by a function $g(r)$ (lower bounds $A([r,r+h))\ge c\,h\,r^{d-1}$ are required only for $g(r)\le h\le1$) and determines, for each shape class of boxes and each cost $W$, exactly which $g$ guarantee that every such multiset carries a uniformly discrete set meeting all boxes of volume at least a constant times $W(w)$ (Theorem~\ref{thm:rate}). For logarithmic cost and rods this gives the resolution $r^{-1/(2d-1)}(\log r)^{2/(2d-1)}$ that guarantees visibility $O(\epsilon^{1-d}\log(2/\epsilon))$ (Corollary~\ref{cor:log}, Table~\ref{tab:exponents}). Sufficiency comes from one realization that serves all shape classes and costs at once (Theorem~\ref{thm:local}); necessity comes from multisets with vacant thin shells (Figure~\ref{fig:empty}).
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}p{2.9cm}@{}}
+\toprule
+Source & Statement (setting) & Uniformly discrete & Visibility $V(\epsilon)$\\
+\midrule
+Solomon--Weiss \cite[Thm.~1.3]{SW} & dense forests exist ($\R^d$, any $d$) & yes & no rate\\
+Alon \cite[Thm.~1.1]{Alon} & a dense forest ($\R^2$) & yes & $\epsilon^{-1}2^{C\sqrt{\log(1/\epsilon)}}$\\
+Kashkan \cite[Thm.~1.1]{Kashkan} & a dense forest ($\R^d$, $d\ge2$) & no & $O(\epsilon^{1-d}\log(1/\epsilon))$\\
+Adiceam--Tsokanos \cite[Thm.~1.6]{AT} & criterion for a given spiral set to be a dense forest; conjecture that none is (p.~6) & -- & --\\
+Tevet \cite[Cor.~7]{Tevet} & no Fermat spiral is a dense forest ($\R^2$) & -- & --\\
+Lin \cite{Lin} (repository, not refereed) & a spiral set that is a dense forest ($\R^d$, $d\ge2$); a set (radii not prescribed) with counts in all boxes of volume $\ge C\log(2+1/w)$ & yes & $O_d(\epsilon^{1-d}\log(2/\epsilon))$\\
+\midrule
+Theorem~\ref{thm:radii} & exact criterion: which radial multisets occur ($\R^d$, $d\ge2$) & not required & no rate\\
+Theorem~\ref{thm:separated} & exact criterion for uniformly discrete forests; spiral sets are one case & yes & no rate\\
+Theorem~\ref{thm:rate}, Cor.~\ref{cor:log} (Version~2) & exact shell resolution $g$ guaranteeing hits of all boxes of a shape class above volume $D\,W(w)$, for every multiset with shell counts at resolution $g$; $b_1(r)=r^{-1/(2d-1)}(\log r)^{2/(2d-1)}$ & yes & $O(\epsilon^{1-d}\log(2/\epsilon))$ iff $g=O(b_1)$ (rods)\\
+Theorem~\ref{thm:local} (Version~2) & one set for all shape classes: hits every box with volume $\ge D_1(1+\log^+(1/w))$ and radial range $\ge D_2\,g$ & yes & as above\\
+\bottomrule
+\end{tabularx}
+\caption{The results compared in this paper. Rows for other sources restate the cited statement as read in the source (arXiv versions listed in the references; for \cite{Lin}, the theorem statements of its manuscript at the cited commit); we have not reproduced their proofs. The repository \cite{Lin} is a public claim that has not been refereed; we have not checked it.}
+\label{tab:compare}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{scope}
+\figsunflower
+\node at (0,-3.35) {\small (a) golden-angle spiral};
+\end{scope}
+\begin{scope}[xshift=6.6cm]
+\figfilled
+\figassigned
+\node at (0,-3.35) {\small (b) one scale of the proof of Thm.~\ref{thm:radii}};
+\end{scope}
+\end{tikzpicture}
+\caption{Two planar spiral sets with the same radii $\sqrt n$, $n\le 3600$. (a) Directions turn by the golden angle (Vogel's model of a sunflower head). (b) Schematic of one scale of the construction in Section~\ref{sec:radii}: the points of two grids (lines $8$ apart, points $1$ apart along each line) are moved radially by less than $h=0.7071$ onto the circles $|x|=\sqrt n$ (black squares, $2148$ points); the other $1452$ radii get golden-angle directions (grey dots). The $676$ grid points in bins with fewer radii than grid points are left out, as in the proof; this causes the visible gaps. Every long segment must cross the bent grid lines. The proof uses infinitely many scales and reserves a separate class of indices for each; this picture shows one scale with all indices available. Drawn exactly from these definitions by the script \texttt{make\_figs.py} in the folder \texttt{paper/figures} of the archive.}
+\label{fig:one}
+\end{figure}
+
+\subsection{How the proofs go}
+Necessity comes from tangent segments. Near a large sphere one can place about $r^{d-1}$ disjoint short segments, each of which must be seen, so every thin shell must hold about $r^{d-1}$ points (Figure~\ref{fig:tangent}). For sufficiency we use, at scale $2^{-k}$, a union of $d$ rectangular grids whose lines are far apart. Any long segment crosses a grid hyperplane and then passes near a grid point (Lemma~\ref{lem:grid}). A Fourier argument counts lattice points in thin spherical shells (Lemma~\ref{lem:shell}), so the grid fits into a small share of the prescribed radii in each shell. Moving its points radially onto those spheres changes distances by less than the scale; for the radii $n^{1/d}$ this step, and the greedy placement of the remaining radii used for Theorem~\ref{thm:separated}, also appear in the final section of \cite{Lin}, where the shell counts come with a rate. Each scale $k$ uses its own class of indices (Lemma~\ref{lem:reserve}), so all scales coexist. For uniformly discrete forests the grids are replaced by sparse layers chosen from one fixed separated set by random thinning on a large torus (Lemmas~\ref{lem:sites} and~\ref{lem:layers}), and the unused radii are placed greedily away from existing points (Lemma~\ref{lem:fill}). Figure~\ref{fig:map} shows how the lemmas combine. The rate results of Section~\ref{sec:rates} use a different construction. A coarse set, built block by block from a separated supply of sites by random resampling, the local lemma and compactness, hits all boxes down to widths comparable to the resolution; a fine set, sampled at random on the prescribed spheres away from the coarse set, hits thin boxes, whose many spheres give them enough mass (Figure~\ref{fig:ratemap}).
+
+\subsection{Prior work}
+We searched for earlier statements of Theorems~\ref{thm:radii} and~\ref{thm:separated} and of Corollary~\ref{cor:spiral} on 2026-12-15, and for earlier statements of the rate results of Section~\ref{sec:rates} on 2026-12-24. The search covered arXiv full-text queries; Crossref, OpenAlex and Semantic Scholar, including the works citing \cite{AT}, \cite{Tevet} and \cite{Alon}; Zenodo through DataCite; GitHub repositories and code; and the web. The queries included ``dense forest'' with ``spiral'', ``prescribed radii'', ``radial'', ``concentric spheres'' and ``uniformly discrete'', and the objects described in words. The only earlier statement we found is the spiral case in \cite{Lin}, described above. Kashkan's thesis \cite[Ch.~4, p.~46]{KashkanThesis} lists the existence of a uniformly discrete forest with visibility $O(\epsilon^{1-d}\log(1/\epsilon))$ as open; \cite{Lin} claims such a forest. We found no earlier criterion for general radial multisets. For Section~\ref{sec:rates} the queries added visibility rates, thin shells and boxes of small volume, and the works citing \cite{Kashkan}; we rechecked the repository \cite{Lin}, which had no commits after 2026-12-07 on 2026-12-24. We found no earlier statement relating the resolution of shell counts to visibility rates. This is not a claim of priority. The search logs are in the archive.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw,rounded corners=2pt,align=center,font=\small,inner sep=4pt,minimum height=0.9cm},
+  arr/.style={-{Latex[length=2mm]},thick}]
+\node[box] (shell) at (3.7,0) {Lem.~\ref{lem:shell}\\ lattice points in shells};
+\node[box] (res) at (3.7,-1.5) {Lem.~\ref{lem:reserve}\\ index classes};
+\node[box] (grid) at (0,-0.75) {Lem.~\ref{lem:grid}\\ grids see segments};
+\node[box] (sites) at (7.4,0) {Lem.~\ref{lem:sites}\\ separated sites};
+\node[box] (tail) at (10.8,0) {Lem.~\ref{lem:tail}\\ tail bound};
+\node[box] (layers) at (7.4,-1.5) {Lem.~\ref{lem:layers}\\ sparse layers};
+\node[box] (fill) at (10.8,-1.5) {Lem.~\ref{lem:fill}\\ filling};
+\node[box,fill=black!8] (T1) at (1.3,-3.1) {Thm.~\ref{thm:radii}};
+\node[box,fill=black!8] (T2) at (6.2,-3.1) {Thm.~\ref{thm:separated}};
+\node[box,fill=black!8] (C3) at (10.8,-3.1) {Cor.~\ref{cor:spiral}};
+\draw[arr] (shell.south west) to[bend right=25] (T1.north east);
+\draw[arr] (grid) -- (T1);
+\draw[arr] (res) -- (T1);
+\draw[arr] (res) -- (T2);
+\draw[arr] (shell.south east) to[bend left=25] (T2.north);
+\draw[arr] (sites) -- (layers);
+\draw[arr] (tail) -- (layers);
+\draw[arr] (layers) -- (T2);
+\draw[arr] (fill) -- (T2);
+\draw[arr] (T2) -- (C3);
+\end{tikzpicture}
+\caption{Map of the proofs. An arrow means the first statement is used to prove the second. Theorem~\ref{thm:radii} is proved in Section~\ref{sec:radii}, Theorem~\ref{thm:separated} and Corollary~\ref{cor:spiral} in Section~\ref{sec:separated}.}
+\label{fig:map}
+\end{figure}
+
+\section{Proof of Theorem~\ref{thm:radii}}\label{sec:radii}
+
+\subsection{Necessity}
+Let $Y$ be a dense forest with radial multiset $A$. Finite density is (R1). Fix $h>0$, put $\delta=\min(h/8,1/2)$ and $L=\max(1,V(\delta))$, and let $s=r+h/2$ with $r$ large. Choose a maximal set of points on the sphere $|x|=s$ at mutual distance at least $4(L+1)$. Caps of chord radius $4(L+1)$ about them cover the sphere, and for $s>8(L+1)$ each has area at most $C_d(L+1)^{d-1}$ (project to the tangent plane), so there are at least $c_d(s/(L+1))^{d-1}$ points. At each point draw the segment of length $L$ tangent to the sphere with midpoint there (Figure~\ref{fig:tangent}). Its points have radii between $s$ and $\sqrt{s^2+L^2/4}\le s+L^2/(8s)$. For large $r$ the closed $\delta$-neighbourhoods of these segments therefore lie in the open shell $r<|x|<r+h$. They are pairwise disjoint because the midpoints are $4(L+1)$ apart. Each contains a point of $Y$, so $A([r,r+h))\ge c_d(s/(L+1))^{d-1}$, which gives (R2).
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=1.05]
+\draw[black!40] (0,0) circle (2.3);
+\draw[black!40] (0,0) circle (2.75);
+\draw[dashed,black!60] (0,0) circle (2.525);
+\foreach \a in {90,135,180,225,270,315,0,45} {
+  \draw[very thick] ($(\a:2.525)+(\a+90:0.55)$) -- ($(\a:2.525)+(\a-90:0.55)$);
+  \draw[black!50] ($(\a:2.525)+(\a+90:0.55)+(\a:0.17)$) -- ($(\a:2.525)+(\a-90:0.55)+(\a:0.17)$);
+  \draw[black!50] ($(\a:2.525)+(\a+90:0.55)+(\a:-0.17)$) -- ($(\a:2.525)+(\a-90:0.55)+(\a:-0.17)$);
+}
+\fill (0,0) circle (1pt) node[below left] {\small $0$};
+\draw[-{Latex[length=2mm]}] (0,0) -- (200:2.3) node[midway,below] {\small $r$};
+\node[anchor=west,align=left,font=\small] at (3.4,1.3) {shell $r\le|x|<r+h$};
+\draw[black!60] (3.35,1.3) -- (2.6,0.6);
+\node[anchor=west,align=left,font=\small] at (3.4,-1.4) {tangent segments of length $L$,\\ with their $\delta$-neighbourhoods};
+\draw[black!60] (3.35,-1.4) -- (2.2,-1.6);
+\end{tikzpicture}
+\caption{Schematic of the necessity of (R2). Disjoint tangent segments of length $L=V(\delta)$, thickened by $\delta$, fit inside a thin shell; each must contain a point of the forest, so the shell holds at least a constant times $r^{d-1}$ points. Only $8$ segments are drawn; their number grows like $(r/L)^{d-1}$.}
+\label{fig:tangent}
+\end{figure}
+
+\subsection{Three lemmas}
+
+\begin{lemma}[lattice points in thin shells]\label{lem:shell}
+Let $\Lambda\subset\R^d$, $d\ge2$, be a translate of a full-rank lattice with $\rho$ points per unit volume, and let $h>0$. Then
+\[\#\{x\in\Lambda: r\le|x|<r+h\}=\rho\,d\,\omega_d\,h\,r^{d-1}+o(r^{d-1})\qquad(r\to\infty).\]
+The same holds for a finite union of such translates, counted with multiplicity, with $\rho$ the sum of the densities.
+\end{lemma}
+
+\begin{proof}
+Fix $0<\eta<h/3$ and a smooth nonnegative $\psi$ of integral one supported in the open ball of radius $\eta$. Let $F^+=\psi*\mathbf 1_{\{r-\eta\le|x|<r+h+\eta\}}$ and $F^-=\psi*\mathbf 1_{\{r+\eta\le|x|<r+h-\eta\}}$. Then $F^-\le\mathbf 1_{\{r\le|x|<r+h\}}\le F^+$ pointwise, including on both boundary spheres. Write $\Lambda=v+\Gamma$ and sum $F^\pm$ over $\Lambda$ by periodising over a fundamental domain of $\Gamma$. The resulting Fourier series has coefficient $\rho\,\widehat\psi(\xi)\,\widehat{\mathbf 1}_{\mathrm{shell}}(\xi)\,e^{2\pi i\xi\cdot v}$ at each dual lattice point $\xi\in\Gamma^*$. It converges absolutely because $\widehat\psi$ decays rapidly, and its value at the origin is $\sum_{x\in\Lambda}F^\pm(x)$.
+
+Divide by $r^{d-1}$. The terms with $\xi=0$ tend to $\rho\,d\,\omega_d(h\pm2\eta)$. For $\xi\neq0$, write the shell transform in polar coordinates. It is an integral, over radii $t$ in an interval of bounded length, of $t^{d-1}$ times a constant multiple of
+\[\int_{-1}^{1}e^{-2\pi i t|\xi|u}(1-u^2)^{(d-3)/2}\,du.\]
+This integral tends to $0$ as $t\to\infty$ by the Riemann--Lebesgue lemma, since $(1-u^2)^{(d-3)/2}$ is integrable for $d\ge2$. So each normalised nonzero term tends to $0$, uniformly over radial intervals of bounded width whose inner radius tends to infinity. The normalised shell transforms are bounded by normalised shell volumes, which are bounded, and $\sum_{\xi\in\Gamma^*}|\widehat\psi(\xi)|<\infty$. By dominated convergence the nonzero terms contribute $o(1)$. Hence the count lies between $\rho d\omega_d(h-2\eta)r^{d-1}+o(r^{d-1})$ and $\rho d\omega_d(h+2\eta)r^{d-1}+o(r^{d-1})$. Let $\eta\to0$. For finite unions add the counts.
+\end{proof}
+
+\begin{lemma}[disjoint index classes]\label{lem:reserve}
+For $k\ge1$ let $I_k$ be the set of positive integers $n$ such that $2^{k-1}$ divides $n$ and $2^k$ does not. The $I_k$ are pairwise disjoint and every set of $m$ consecutive positive integers contains at least $2^{-k}m-1$ elements of $I_k$.
+\end{lemma}
+
+\begin{proof}
+$I_k$ is the residue class $2^{k-1}$ modulo $2^k$, and $m$ consecutive integers contain at least $\lfloor m/2^k\rfloor$ elements of each residue class modulo $2^k$.
+\end{proof}
+
+\begin{lemma}[grids see long segments]\label{lem:grid}
+Let $a,B>0$. For $i=1,\dots,d$ let $G_i$ be the grid with spacing $B$ in coordinate $i$ and spacing $a$ in every other coordinate. Every line segment of length $3\sqrt d\,B$ has a point of its relative interior within distance $\sqrt{d-1}\,a/2$ of $G_1\cup\dots\cup G_d$. The union has $d/(Ba^{d-1})$ points per unit volume, counted with multiplicity.
+\end{lemma}
+
+\begin{proof}
+A segment of length $3\sqrt dB$ has displacement at least $3B$ in some coordinate $i$, so its relative interior crosses a hyperplane $\{x_i=jB\}$. On that hyperplane $G_i$ is a cubic lattice of spacing $a$ in the remaining $d-1$ coordinates, so the crossing point is within $\sqrt{d-1}\,a/2$ of $G_i$.
+\end{proof}
+
+\subsection{Sufficiency}
+Assume (R1) and (R2). By (R1) and monotonicity, $A((0,R])$ is finite for every $R$. So after ordering ties once we can index the elements of $A$ as $\alpha_1\le\alpha_2\le\cdots$; (R2) forces $A$ to be infinite. For each $k\ge1$ the indices in $I_k$ (Lemma~\ref{lem:reserve}) are reserved for scale $k$.
+
+Fix $k$. Put $\epsilon=2^{-k}$, $h=\epsilon/8$ and $a=\epsilon/(4\sqrt d)$, and choose $B\ge1$ with
+\begin{equation}\label{eq:B}
+d\,\omega_d\,h\cdot\frac{d}{Ba^{d-1}}<2^{-k-1}c(h).
+\end{equation}
+Let $G=G_1\cup\dots\cup G_d$ be the grids of Lemma~\ref{lem:grid} with these $a,B$, counted with multiplicity, and let $L=3\sqrt dB$. Every segment of length $L$ has an interior point within $\sqrt{d-1}a/2<\epsilon/8$ of $G$.
+
+Partition $(0,\infty)$ into the bins $[jh,(j+1)h)$. The indices $n$ with $\alpha_n$ in a bin form a block of consecutive integers of size $m\ge c(h)(jh)^{d-1}$ once $jh\ge R(h)$. By Lemma~\ref{lem:reserve}, at least $2^{-k}m-1$ of them lie in $I_k$. By Lemma~\ref{lem:shell} and \eqref{eq:B}, $G$ has at most $2^{-k-1}c(h)(jh)^{d-1}(1+o(1))$ points in the bin. Hence there is $J=J_k$ such that for every $j\ge J$ the points of $G$ in the $j$-th bin can be matched injectively to reserved indices of that bin.
+
+Discard the points of $G$ in earlier bins. Move each remaining grid point radially to its assigned radius $\alpha_n$; it moves by less than $h$. If necessary, then move it along the sphere $|x|=\alpha_n$ by less than $\epsilon/8$ so that it differs from all previously placed points. These choices are made one at a time in a fixed order, and at each step only finitely many points have been placed on that sphere. After all scales, place the indices used by no scale at distinct points of their spheres, again one at a time. The result $Y$ has radial multiset exactly $A$, and it has finite density by (R1).
+
+\emph{Visibility at scale $k$.} Let $R_k=J_kh+1$. Any segment of length $2R_k+3L$ has a subsegment of length $L$ outside $B_{R_k}$, since its part inside the ball has length at most $2R_k$ and the rest consists of at most two pieces. That subsegment has an interior point within $\epsilon/8$ of some $g\in G$. Then $|g|>J_kh$, so $g$ was kept, and its final position is within $\epsilon/8+h+\epsilon/8<\epsilon$ of the segment. So $V(2^{-k})\le 2R_k+3L$. For general $\epsilon\in(0,1)$ use the next dyadic scale below $\epsilon$. \qed
+
+\begin{remark}
+One scale is not enough: the grid of a single scale leaves empty strips, about as wide as its line spacing, at every finer scale. The hypothesis $d\ge2$ is needed: $\Z\setminus\{0\}$ is a dense forest in $\R$ (the interior of every segment of length $3$ contains at least two integers, so at least one nonzero integer), but its radii, each positive integer twice, fail (R2) for $h=1/2$. Correspondingly, in dimension one the spherical integral in Lemma~\ref{lem:shell} does not decay.
+\end{remark}
+
+\section{Proof of Theorem~\ref{thm:separated}}\label{sec:separated}
+
+\subsection{Necessity}
+Let $Y$ be uniformly discrete with separation $s>0$ and put $t=\min(s/3,1/4)$. The balls of radius $t$ about the points of $Y$ are disjoint. Counting those inside $B_{R+t}$ gives (U1). Counting those inside the shell $r-t\le|x|\le r+1+t$ gives $A([r,r+1])\le((r+1+t)^d-(r-t)^d)/t^d=O(r^{d-1})$, which is (U2). Condition (U3) is the necessity part of Theorem~\ref{thm:radii}. Conversely, (U1) and (U2) imply (R1) by summing over unit shells.
+
+\subsection{Four lemmas}
+Let $\varphi(x)=c_0\max(0,1-|x|)$, with $c_0$ chosen so that $\int\varphi=1$. For a set $S$ of sites let $f_S=\sum_{s\in S}\varphi(\cdot-s)$.
+
+\begin{lemma}[tail bound]\label{lem:tail}
+Let $X$ be a finite sum of independent random variables with values in $[0,U]$ and $\mathbb EX\ge\mu>0$. Then $\Pr(X\le\mu/2)\le e^{-\mu/(8U)}$.
+\end{lemma}
+
+\begin{proof}
+Scale to $U=1$. For $\lambda<0$, convexity gives $e^{\lambda X_i}\le1+(e^\lambda-1)X_i$, so $\mathbb Ee^{\lambda X}\le\exp((e^\lambda-1)\mathbb EX)\le\exp((e^\lambda-1)\mu)$. Markov's inequality with $\lambda=-\log2$ gives $\Pr(X\le\mu/2)\le\exp(-\mu/2+(\log2)\mu/2)\le e^{-\mu/8}$, since $(1-\log2)/2>1/8$.
+\end{proof}
+
+\begin{lemma}[separated sites]\label{lem:sites}
+There are a periodic $10$-separated set $S\subset\R^d$, $a_0>0$ and $T_0<\infty$ such that the average of $f_S$ over every segment of length $T\ge T_0$ is at least $a_0$.
+\end{lemma}
+
+\begin{proof}
+Let $b\ge100\sqrt d$ be an integer and $T$ a large integer. Consider the grid of mesh $1/b$ on the torus $\R^d/P\Z^d$ with $P=100T$. Activate grid sites independently with probability $1/2$, and keep an active site only if no other active site lies within distance $10$. Lift periodically; the kept sites are $10$-separated, also across the seams.
+
+For a fixed segment of length $T$, mark points along it at spacing $30$, at distance at least $1$ from its ends, and take a nearest grid site to each mark. Each such site is kept with probability at least a constant $p_0>0$ depending only on $d$ and $b$. These events for different marks depend on disjoint sets of grid sites, because the period exceeds twice the segment length plus the test diameters. So the probability that no marked site is kept is at most $e^{-cT}$. Take a net of segment starts modulo $P$ with mesh radius $1/32$, and a net of directions with mesh radius $1/(32T)$; it has size polynomial in $T$. For $T$ large, with positive probability every net segment has a kept marked site. Then every segment of length $T$ passes within $1/4$ of a kept site at a parameter at least $1$ from its ends. Integrating $\varphi$ over a stretch of length $1/2$ there gives a fixed positive lower bound for the average. Concatenating pieces of length $T$ and discarding the remainder gives the bound for every longer segment.
+\end{proof}
+
+\begin{lemma}[sparse layers]\label{lem:layers}
+Let $S$ be as in Lemma~\ref{lem:sites}, and let $\rho_k>0$ and $\epsilon_k=2^{-k}$ for $k\ge1$. There are pairwise disjoint subsets $S^{(k)}\subset S$, and for each $k$ a set $Z^{(k)}$ obtained by moving every site of $S^{(k)}$ by at most $1$, with the following properties. Each $Z^{(k)}$ is a finite union of translates of a lattice and has at most $\rho_k$ points per unit volume. Every segment of some finite length $L_k$ has an interior point within $\epsilon_k/4$ of $Z^{(k)}$. The union of all $Z^{(k)}$ is $8$-separated.
+\end{lemma}
+
+\begin{proof}
+We choose the layers one at a time. Before step $k$ the unused sites have a common integer period, and their bump sum $f$ has average at least some $a>0$ over all sufficiently long segments. Choose $p\in(0,1/4)$ such that $p$ times the current site density is less than $\rho_k/4$. Choose a new common period $P$, a multiple of the old one, with $P\in[100T,200T]$ for a large $T$. Independently for each unused site modulo $P$, with probability $p$ replace it by a random point with density $\varphi$ about it, and mark the site used.
+
+\emph{Hits.} For a segment of length $T$ consider the cylinder of radius $\epsilon_k/16$ about it. Since $f$ averages at least $a$ along each parallel segment, the expected number of new points in the cylinder is at least $\mu=p\,a\,T\,\omega_{d-1}(\epsilon_k/16)^{d-1}$. The contributions come from distinct sites modulo $P$, so the probability of no point is at most $e^{-\mu}$. A net of starts and directions with errors $\epsilon_k/32$ and $\epsilon_k/(32T)$ has size polynomial in $T$. So for $T$ large, every net segment gets a point with probability close to one. The margins give distance $\epsilon_k/4$ for all segments of length $T$, and an open segment of length $2T$ contains one of them.
+
+\emph{The unused sites stay dense.} The integral of the unused bump sum along a fixed segment has mean at least $(1-p)aT\ge 3aT/4$. It is a sum of independent terms in $[0,2\|\varphi\|_\infty]$, so by Lemma~\ref{lem:tail} it is at most $3aT/8$ with probability exponentially small in $T$. The unused sum is uniformly Lipschitz, so a net of polynomial size keeps its average at least $a/4$ on all segments of length $T$, and hence at least $a/8$ on all longer segments.
+
+\emph{Density.} By Markov's inequality, the new layer has more than $\rho_k$ points per unit volume with probability at most $1/4$.
+
+For $T$ large all three requirements hold together with positive probability; fix such a choice. The new layer and the unused sites are periodic with period $P$, and a $P$-periodic discrete set is a finite union of translates of $P\Z^d$. Separation: the sites are $10$-separated and each moves by at most $1$, so the moved points are $8$-separated.
+\end{proof}
+
+\begin{lemma}[filling]\label{lem:fill}
+Let $A$ satisfy \textup{(U1)} and \textup{(U2)}, and suppose a uniformly discrete set has already been placed, its radii assigned injectively to elements of $A$. Then the remaining elements of $A$ can be given distinct points on their spheres so that the whole set is uniformly discrete.
+\end{lemma}
+
+\begin{proof}
+Choose $\sigma\in(0,1/4)$ smaller than the existing separation, and place the remaining elements one at a time. At radius $r$, a candidate point at distance less than $\sigma$ from an already placed point $y$ satisfies $||y|-r|<\sigma$ and lies in the cap of the $r$-sphere of chord radius $2\sigma$ about $r\,y/|y|$. That cap has area at most $C_d\sigma^{d-1}$. By (U2), for large $r$ there are at most $C'r^{d-1}$ such $y$, counting points placed earlier in this step. So the forbidden caps have total area at most $C'C_d\sigma^{d-1}r^{d-1}$. Once $\sigma$ is small, this is less than the sphere's area $d\omega_dr^{d-1}$, uniformly in large $r$. By (U1), only finitely many elements of $A$ lie below that range, and the least of them is positive; decreasing $\sigma$ further handles them. The placed set is $\sigma$-separated.
+\end{proof}
+
+\subsection{Sufficiency}
+Take $S$ from Lemma~\ref{lem:sites}. Put $h_k=\epsilon_k/8$ and choose $\rho_k$ with $\rho_k\,d\,\omega_d\,h_k<2^{-k-1}c(h_k)$. Build the layers $Z^{(k)}$ of Lemma~\ref{lem:layers}. As in Section~\ref{sec:radii}, Lemma~\ref{lem:shell} (applied to the finite union of lattice translates $Z^{(k)}$) and Lemma~\ref{lem:reserve} let each layer be matched, bin by bin from some $J_k$ on, to the reserved indices $I_k$. Each point moves radially by less than $h_k\le1/16$, so separation stays above $7$, and the exterior-segment argument of Section~\ref{sec:radii} gives visibility at every scale. Lemma~\ref{lem:fill} places the unused elements; for the radii $n^{1/d}$ the same greedy step appears in \cite{Lin}. The result is uniformly discrete, so it has finite density. \qed
+
+\begin{remark}
+Condition (U1) is needed separately. Adding the radii $1/n$, $n\ge1$, to the spiral radii keeps (U2) and (U3) but rules out separation near the origin. Condition (U2) cannot be replaced by (R1): many copies of one large radius must still be separated on its sphere.
+\end{remark}
+
+\begin{proof}[Proof of Corollary~\ref{cor:spiral}]
+For $A=\{n^{1/d}\}$, (U1) holds since $A((0,R])=\lfloor R^d\rfloor$. Since $A([r,r+h))=(r+h)^d-r^d+\theta$ with $|\theta|\le1$, (U2) holds with $C=d2^{d-1}+1$ for $r\ge1$, and (U3) holds with $c(h)=dh/2$ for large $r$. Apply Theorem~\ref{thm:separated}.
+\end{proof}
+
+\section{Rates: which shell resolution guarantees a visibility rate}\label{sec:rates}
+
+This section is new in Version~2. Theorems~\ref{thm:radii} and~\ref{thm:separated} impose no rate on the shell counts and give no rate for the visibility function. Here we ask at which resolution the shell counts must be controlled for every admissible multiset to carry a uniformly discrete set with a prescribed visibility rate, and we answer this exactly.
+
+\subsection{Statements}
+
+A \emph{box} is a set $Q=z+\{\sum_i\xi_iu_i:|\xi_i|\le l_i/2\}$ with an orthonormal basis $u_1,\dots,u_d$ of $\R^d$ and side lengths $l_i>0$; its centre is $z$, its shortest side is $w(Q)=\min_il_i$, its longest side is $L(Q)=\max_il_i$, and $\vol Q=\prod_il_i$. A set \emph{hits} $Q$ if it has a point in the interior of $Q$. When $\max(|z|,L(Q))\ge1$ let $R(Q)$ be the power of two with $R(Q)\le\max(|z|,L(Q))<2R(Q)$, and put $\Delta(Q)=\max_{x\in Q}|x|-\min_{x\in Q}|x|$, the width of the range of radii in $Q$.
+
+\begin{definition}\label{def:rates}
+Fix $d\ge2$.
+\begin{enumerate}
+\item For an integer $1\le k\le d-1$ and $\Lambda\ge1$, $\mathfrak B(k,\Lambda)$ is the family of boxes at least $d-k$ of whose sides are at most $\Lambda\,w(Q)$. For $k=d-1$ this is every box. For $k=1$ and $\Lambda=1$ it consists of the \emph{rods}: boxes with $d-1$ sides equal to $w(Q)$.
+\item A \emph{cost} is a nonincreasing $W:(0,\infty)\to[1,\infty)$ with $W(w)\ge c_W(1+\log^+(1/w))$ for some $c_W>0$ and $W(w/2)\le C_WW(w)$ for $0<w\le1$. Here $\log^+x=\max(0,\log x)$. A set $Y$ is \emph{$(k,\Lambda,W)$-visible} if there is $D<\infty$ such that $Y$ hits every $Q\in\mathfrak B(k,\Lambda)$ with $\vol Q\ge D\,W(w(Q))$.
+\item A \emph{resolution} is a function $g:[1,\infty)\to(0,1]$ with $g(r)\ge c_g\,r^{1-d}$ for some $c_g>0$ and $C_g^{-1}\le g(s)/g(r)\le C_g$ whenever $1\le r\le s\le2r$, for some $C_g\ge1$.
+\item For a resolution $g$, $\mathcal A(g)$ is the class of multisets $A$ of positive reals that are finite on bounded intervals and for which there are $C_0,c_1>0$ and $r_0$ with
+\begin{equation}\label{eq:classA}
+A([r,r+1])\le C_0\,r^{d-1}\quad\text{and}\quad A([r,r+h))\ge c_1\,h\,r^{d-1}\quad\text{for all }r\ge r_0\text{ and }g(r)\le h\le1.
+\end{equation}
+\end{enumerate}
+\end{definition}
+
+The constants $C_0,c_1,r_0$ depend on $A$; only the function $g$ is fixed. A set of points that hits every rod of volume at least $D(1+\log^+(1/w))$ has visibility $V(\epsilon)=O(\epsilon^{1-d}\log(2/\epsilon))$ (proof of Corollary~\ref{cor:log}).
+
+\begin{theorem}[rate criterion]\label{thm:rate}
+Let $d\ge2$, $1\le k\le d-1$, $\Lambda\ge1$, $W$ a cost and $g$ a resolution. Every $A\in\mathcal A(g)$ is the radial multiset of a uniformly discrete $(k,\Lambda,W)$-visible set if and only if
+\begin{equation}\label{eq:ratecond}
+r^{k/2}\,g(r)^{d-k/2}=O\bigl(W(g(r))\bigr)\qquad(r\to\infty).
+\end{equation}
+If \eqref{eq:ratecond} fails, there is $A\in\mathcal A(g)$ such that no set with radial multiset $A$, uniformly discrete or not, is $(k,\Lambda,W)$-visible.
+\end{theorem}
+
+Theorem~\ref{thm:rate} characterises a guarantee over the class $\mathcal A(g)$: when \eqref{eq:ratecond} fails, one member of the class is defeated, and an individual multiset may still be far more regular than \eqref{eq:classA} requires. The constant $D$ may depend on $A$.
+
+For the logarithmic cost $W_0(w)=1+\log^+(1/w)$ the condition becomes explicit. For $r\ge3$ put
+\[b_k(r)=\Bigl(\frac{(\log r)^2}{r^{k}}\Bigr)^{1/(2d-k)}.\]
+
+\begin{corollary}[logarithmic cost]\label{cor:log}
+For $W=W_0$, condition \eqref{eq:ratecond} holds if and only if $g(r)=O(b_k(r))$. In particular, for rods ($k=1$):
+\begin{enumerate}
+\item[(a)] if $g=O(b_1)$, every $A\in\mathcal A(g)$ is the radial multiset of a uniformly discrete set $Y$ with $V(\epsilon)\le C\epsilon^{1-d}\log(2/\epsilon)$ for $0<\epsilon<1$, where $C$ depends on $A$;
+\item[(b)] if $g\neq O(b_1)$, there is $A\in\mathcal A(g)$ such that no set with radial multiset $A$ has $V(\epsilon)=O(\epsilon^{1-d}\log(2/\epsilon))$.
+\end{enumerate}
+\end{corollary}
+
+The critical resolutions are $r^{-1/(2d-1)}(\log r)^{2/(2d-1)}$ for rods and $r^{-(d-1)/(d+1)}(\log r)^{2/(d+1)}$ for all boxes (Table~\ref{tab:exponents}). The spiral radii $A=\{n^{1/d}\}$ belong to $\mathcal A(g)$ for $g(r)=r^{1-d}$: for $h\ge r^{1-d}$ one has $A([r,r+h))\ge(r+h)^d-r^d-1\ge dhr^{d-1}-hr^{d-1}$. Since $r^{1-d}=O(b_1)$, part (a) contains the logarithmic visibility of a uniformly discrete spiral set, which was stated earlier in \cite{Lin} (Section~1.2).
+
+\begin{corollary}[power costs]\label{cor:power}
+Let $g(r)=r^{-\gamma}$ with $0<\gamma\le d-1$, and $W(w)=(1+\log^+(1/w))^a$ $\cdot\max(1,w^{-u})$ with $u\ge0$, $a\ge0$, and $a\ge1$ if $u=0$. Then \eqref{eq:ratecond} holds if and only if
+\[u\ \ge\ \frac{k}{2\gamma}-d+\frac k2 .\]
+\end{corollary}
+
+When the right side is positive, Corollary~\ref{cor:power} gives a pure power cost that is attained and an obstruction for every smaller power. When it is negative, nothing is asserted about replacing the logarithmic cost by a constant.
+
+Sufficiency in Theorem~\ref{thm:rate} comes from a stronger local statement that involves no shape parameter and no cost.
+
+\begin{theorem}[one realization for all shapes]\label{thm:local}
+Let $g$ be a resolution with $g(r)=O(r^{-\eta})$ for some $\eta>0$, and let $A\in\mathcal A(g)$. There are a uniformly discrete set $Y$ with radial multiset $A$ and constants $D_1,D_2,R_0$ such that $Y$ hits every box $Q$ with
+\[R(Q)\ge R_0,\qquad \vol Q\ge D_1\bigl(1+\log^+(1/w(Q))\bigr),\qquad \Delta(Q)\ge D_2\,g(R(Q)).\]
+\end{theorem}
+
+The same $Y$ is therefore $(k,\Lambda,W)$-visible for every $k$, $\Lambda$ and $W$ satisfying \eqref{eq:ratecond}, with a volume constant depending on these (Section~\ref{sec:rateproof}). A box with a long axis pointing away from the origin may have a very small shortest side and still be hit, because its radii range over a long interval. For some resolutions the condition on $\Delta(Q)$ cannot be dropped: when $g\ne O(b_{d-1})$, that is, when \eqref{eq:ratecond} fails for $k=d-1$ and $W=W_0$, the vacant shells of Section~\ref{sec:empty} contain boxes $Q$ with $\vol Q/(1+\log^+(1/w(Q)))$ unbounded and $\Delta(Q)$ comparable to $g(R(Q))$. For the spiral resolution $g(r)=r^{1-d}$ these empty boxes have volume of order $R^{-(d-1)d/2}$, which tends to zero. Applied to the spiral radii with $g(r)=r^{1-d}$, Theorem~\ref{thm:local} gives a uniformly discrete spiral set that hits every box of volume at least $D(1+\log^+(1/w))$ (proof in Section~\ref{sec:rateproof}); \cite{Lin} states the logarithmic visibility of such a spiral and, for a set without prescribed radii, the corresponding statement for boxes with counts.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$d$ & rods: power of $r$ & rods: power of $\log r$ & all boxes: power of $r$ & all boxes: power of $\log r$\\
+\midrule
+2 & $-1/3$ & $2/3$ & $-1/3$ & $2/3$\\
+3 & $-1/5$ & $2/5$ & $-1/2$ & $1/2$\\
+4 & $-1/7$ & $2/7$ & $-3/5$ & $2/5$\\
+5 & $-1/9$ & $2/9$ & $-2/3$ & $1/3$\\
+6 & $-1/11$ & $2/11$ & $-5/7$ & $2/7$\\
+\bottomrule
+\end{tabular}
+\caption{The critical resolution $b_k(r)=r^{-k/(2d-k)}(\log r)^{2/(2d-k)}$ of Corollary~\ref{cor:log} for rods ($k=1$) and for all boxes ($k=d-1$). A resolution $g$ guarantees logarithmic cost for every multiset of $\mathcal A(g)$ exactly when $g=O(b_k)$. Exact fractions printed by \texttt{verify/rates.py}.}
+\label{tab:exponents}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=1.0]
+\fill[black!8] (60:4.4) arc (60:120:4.4) -- (120:5.6) arc (120:60:5.6) -- cycle;
+\fill[white] (66:4.6) arc (66:114:4.6) -- (114:5.4) arc (114:66:5.4) -- cycle;
+\draw[thick] (60:4.4) arc (60:120:4.4);
+\draw[thick] (60:5.6) arc (60:120:5.6);
+\draw[black!50,dashed] (66:4.6) arc (66:114:4.6);
+\draw[black!50,dashed] (66:5.4) arc (66:114:5.4);
+\draw[very thick] (-1.3,4.72) rectangle (1.3,4.98);
+\fill (0,0) circle (1pt) node[below] {\small $0$};
+\draw[-{Latex[length=2mm]},black!70] (0,0) -- (0,4.4) node[pos=0.55,right] {\small $s$};
+\node[anchor=west,font=\small] at (3.1,5.1) {radius $s+t$: element of $A$};
+\node[anchor=west,font=\small] at (2.6,3.6) {radius $s$: element of $A$};
+\node[anchor=east,font=\small,align=right] at (-3.1,4.0) {box of width $ct$,\\ length $c\sqrt{Rt}$};
+\draw[black!60] (-3.05,4.0) -- (-1.2,4.75);
+\end{tikzpicture}
+\caption{Schematic of the necessity argument of Theorem~\ref{thm:rate} (Section~\ref{sec:empty}), with simplified proportions. The multiset puts all its elements at the midpoints of radial bins of length $t\asymp g(R)$, so the open shell between consecutive midpoints (white) holds no point. A box with radial side $ct$, $k$ tangential sides $c\sqrt{Rt}$ and $d-k-1$ further sides $ct$ fits in that shell, has volume $c^dR^{k/2}t^{d-k/2}$, and belongs to $\mathfrak B(k,\Lambda)$.}
+\label{fig:empty}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw,rounded corners=2pt,align=center,font=\footnotesize,inner sep=3pt,minimum height=0.8cm},
+  arr/.style={-{Latex[length=2mm]},thick}]
+\node[box] (ch) at (0,0) {Lem.~\ref{lem:chernoff}\\ tail bounds};
+\node[box] (ll) at (3.5,0) {Lem.~\ref{lem:lll}\\ local lemma};
+\node[box] (geo) at (7.0,0) {Lem.~\ref{lem:geometry}\\ box geometry};
+\node[box] (co) at (0,-1.6) {Prop.~\ref{prop:coarse}\\ coarse points};
+\node[box] (room) at (3.3,-1.6) {Lem.~\ref{lem:room}\\ room for fine points};
+\node[box] (mass) at (7.3,-1.6) {Lem.~\ref{lem:mass}\\ mass in thin boxes};
+\node[box] (samp) at (10.9,-1.6) {Lem.~\ref{lem:sample}\\ separated sampling};
+\node[box] (fine) at (9.6,-3.2) {Lem.~\ref{lem:finetests}\\ fine tests};
+\node[box,fill=black!8] (loc) at (5.2,-3.2) {Thm.~\ref{thm:local}};
+\node[box,fill=black!8] (rate) at (2.2,-4.6) {Thm.~\ref{thm:rate}};
+\node[box] (emp) at (-0.6,-3.2) {Sec.~\ref{sec:empty}\\ empty shells};
+\node[box,fill=black!8] (c1) at (6.4,-4.6) {Cor.~\ref{cor:log}};
+\node[box,fill=black!8] (c2) at (9.6,-4.6) {Cor.~\ref{cor:power}};
+\draw[arr] (ch) -- (co); \draw[arr] (ll) -- (co); \draw[arr] (ll) -- (room);
+\draw[arr] (geo) -- (mass); \draw[arr] (mass.south west) to[bend left=25] (room.south east); \draw[arr] (mass) -- (samp); \draw[arr] (mass) -- (fine); \draw[arr] (fine) -- (samp); \draw[arr] (fine) -- (loc);
+\draw[arr] (co) -- (loc); \draw[arr] (room) -- (loc); \draw[arr] (samp) -- (loc);
+\draw[arr] (loc) -- (rate); \draw[arr] (emp) -- (rate);
+\draw[arr] (rate) -- (c1); \draw[arr] (rate.south) to[bend right=18] (c2.south);
+\end{tikzpicture}
+\caption{Map of the proofs in Section~\ref{sec:rates}. An arrow means the first statement is used to prove the second. Theorem~\ref{thm:local} also uses the filling Lemma~\ref{lem:fill} of Section~\ref{sec:separated}; Lemma~\ref{lem:tail} is also used in Lemma~\ref{lem:sample}; Lemma~\ref{lem:geometry} is also used in Lemma~\ref{lem:finetests} and in the sufficiency proof of Theorem~\ref{thm:rate}; and the family $\mathcal P_R$ of Lemma~\ref{lem:finetests} is also used in Lemma~\ref{lem:room}.}
+\label{fig:ratemap}
+\end{figure}
+
+\subsection{Necessity: empty shells}\label{sec:empty}
+
+Suppose \eqref{eq:ratecond} fails and put $F(r)=r^{k/2}g(r)^{d-k/2}/W(g(r))$. If $R\le r<2R$ with $R$ a power of two, then $g(R)\ge g(r)/C_g$, and doubling applied $m_1=\lceil\log_2C_g\rceil$ times to arguments at most one gives $W(g(R))\le W(g(r)/C_g)\le C_W^{m_1}W(g(r))$. Hence $F(R)\ge2^{-k/2}C_g^{-d}C_W^{-m_1}F(r)$, and $F$ is unbounded on powers of two.
+
+Fix an integer $M\ge8C_g$. For each power of two $R\ge1$ let $n_R=\lceil MR/g(R)\rceil$ and $t_R=R/n_R$, so $g(R)/(2M)\le t_R\le g(R)/M$. Split $[R,2R)$ into the $n_R$ bins $[R+it_R,R+(i+1)t_R)$ and give $A$ exactly $m_R=\lceil t_RR^{d-1}\rceil$ copies of the midpoint of each bin. Then $A$ is finite on bounded intervals.
+
+\emph{$A\in\mathcal A(g)$.} Since $t_RR^{d-1}\ge c_g/(2M)$, $m_R\le(1+2M/c_g)\,t_RR^{d-1}$. Let $r\ge2$. Only blocks $[R,2R)$ with $r/2<R\le r+1$ meet $[r,r+1]$, at most two of them, and in each the bins meeting $[r,r+1]$ have total length at most $1+2t_R\le3$. So $A([r,r+1])\le6(1+2M/c_g)(r+1)^{d-1}\le C_0r^{d-1}$. Now let $g(r)\le h\le1$. For each block meeting $[r,r+h)$ we have $r/2<R\le2r$, hence $t_R\le g(R)/M\le C_gg(r)/M\le h/8$. Bins tile each block and consecutive blocks meet without gap, so the bins contained in $[r,r+h)$ cover it except for at most two partial bins, of total length at most $h/4$. Each whole bin contributes $m_R\ge t_RR^{d-1}\ge t_R(r/2)^{d-1}$, so $A([r,r+h))\ge\tfrac34h(r/2)^{d-1}$.
+
+\emph{Empty boxes.} Fix a power of two $R$, write $t=t_R$, $n=n_R\ge M\ge8$, and let $s$ be the midpoint of bin $\lfloor n/2\rfloor$. The next element of $A$ above $s$ is $s+t<2R$, so $A$ has no element in $(s,s+t)$. Put $c=1/(4\sqrt d)$ and, in coordinates whose first axis is the direction of a point of radius $s$,
+\[Q=[s+t/8,\ s+t/8+ct]\times[-c\sqrt{Rt}/2,\ c\sqrt{Rt}/2]^{k}\times[-ct/2,\ ct/2]^{d-k-1}.\]
+Every $x\in Q$ has $|x|\ge s+t/8>s$ and, using $t\le R\le s$ and $c\le1/4$,
+\[|x|^2\le(s+3t/8)^2+\tfrac{d}{4}c^2Rt<(s+3t/8)^2+\tfrac{st}{4}<(s+t/2)^2 .\]
+So $Q$ lies in the open shell $s<|x|<s+t$ (Figure~\ref{fig:empty}) and contains no point of any set with radial multiset $A$. Since $c\sqrt{Rt}\ge ct$, $w(Q)=ct$ and $d-k$ sides equal $w(Q)$, so $Q\in\mathfrak B(k,\Lambda)$. Its volume is $c^dR^{k/2}t^{d-k/2}\ge c^d(2M)^{-d}R^{k/2}g(R)^{d-k/2}$, and since $ct\ge cg(R)/(2M)$, doubling gives $W(w(Q))\le C_W^{m_2}W(g(R))$ with $m_2=\lceil\log_2(2M/c)\rceil$. Therefore $\vol Q/W(w(Q))\ge c^d(2M)^{-d}C_W^{-m_2}F(R)$, which is unbounded over $R$. For every $D$ some such empty $Q$ has $\vol Q\ge D\,W(w(Q))$. This proves the last sentence of Theorem~\ref{thm:rate}, hence the necessity of \eqref{eq:ratecond}. \qed
+
+\subsection{Proof of the corollaries}
+
+\begin{proof}[Proof of Corollary~\ref{cor:log}]
+For $r\ge3$, $g\ge c_gr^{1-d}$ gives $W_0(g(r))\le1+\log(1/c_g)+(d-1)\log r\le C\log r$. So \eqref{eq:ratecond} gives $r^{k/2}g^{d-k/2}\le C'\log r$, that is $g\le(C'\log r)^{2/(2d-k)}r^{-k/(2d-k)}=C''b_k$. Conversely, if $g\le Cb_k$ for $r\ge r_1$, then $r^{k/2}g^{d-k/2}\le C^{d}\log r$, while $W_0(g)\ge1+\log(1/(Cb_k))\ge c\log r$ for large $r$ because $\log(1/b_k)=(k\log r-2\log\log r)/(2d-k)$. On bounded ranges of $r$ both sides of \eqref{eq:ratecond} are bounded.
+
+(a) By the first part and Theorem~\ref{thm:rate} with $k=1$, $\Lambda=1$, $W=W_0$, there is a uniformly discrete $Y$ with radial multiset $A$ hitting every rod $Q$ with $\vol Q\ge D\,W_0(w(Q))$. Enlarging $D$, we may assume $D\ge2$. Let $0<\epsilon<1$, put $s=2\epsilon/\sqrt d$, and let $\sigma$ be a segment of length $\ell\ge D(1+\log^+(1/s))s^{1-d}$; then $\ell\ge2s^{1-d}\ge s$, since $s^d<(2/\sqrt d)^d\le2$. The rod with axis $\sigma$ and $d-1$ sides $s$ has volume $\ell s^{d-1}\ge D\,W_0(s)$, so it contains a point $y$ of $Y$ in its interior. The foot of the perpendicular from $y$ lies in the relative interior of $\sigma$, at distance less than $s\sqrt{d-1}/2<\epsilon$. Hence $V(\epsilon)\le D(1+\log^+(\sqrt d/(2\epsilon)))(\sqrt d/(2\epsilon))^{d-1}\le C\epsilon^{1-d}\log(2/\epsilon)$.
+
+(b) Take the multiset $A$ of Section~\ref{sec:empty} for $k=1$, $\Lambda=1$, $W=W_0$. For each $D$ it has an empty rod $Q$ of width $w=ct\le1/M\le1/8$ and length $\ell=c\sqrt{Rt}\ge w$, with $w^{d-1}\ell\ge D(1+\log^+(1/w))$. Points within $w/4$ of the middle half of its axis lie in the interior of $Q$, so with $\epsilon=w/4\le1/32$, no point of a set with radial multiset $A$ lies within $\epsilon$ of a segment of length $\ell/2$. Thus $V(\epsilon)\ge\ell/2\ge\tfrac D2 4^{1-d}\epsilon^{1-d}(1+\log(1/(4\epsilon)))\ge\tfrac D6 4^{1-d}\epsilon^{1-d}\log(2/\epsilon)$, using $1+\log(1/(4\epsilon))\ge\tfrac13\log(2/\epsilon)$ for $\epsilon\le1/4$. As $D$ is arbitrary, $V(\epsilon)\ne O(\epsilon^{1-d}\log(2/\epsilon))$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:power}]
+Here $g$ is a resolution because $\gamma\le d-1$, and $W$ is a cost: it is nonincreasing, $W\ge1+\log^+(1/w)$ when $u=0$, $a\ge1$, and $W\ge c(1+\log^+(1/w))$ when $u>0$; and $W(w/2)\le2^u(1+\log2)^aW(w)$ for $w\le1$. For $r>1$, $W(g(r))=(1+\gamma\log r)^ar^{\gamma u}$, so the ratio in \eqref{eq:ratecond} is $r^{e}(1+\gamma\log r)^{-a}$ with $e=k/2-\gamma(d-k/2)-\gamma u$. It is bounded if $e\le0$ and unbounded if $e>0$, and $e\le0$ is the stated inequality.
+\end{proof}
+
+\subsection{Two probabilistic tools}
+
+\begin{lemma}[tail bounds]\label{lem:chernoff}
+Let $X$ be a finite sum of independent random variables with values in $[0,U]$, and $0<\eta\le1$. If $\mathbb EX\le\mu^+$ then $\Pr(X\ge(1+\eta)\mu^+)\le e^{-\eta^2\mu^+/(3U)}$. If $\mathbb EX\ge\mu^->0$ then $\Pr(X\le(1-\eta)\mu^-)\le e^{-\eta^2\mu^-/(2U)}$.
+\end{lemma}
+
+\begin{proof}
+Scale to $U=1$. As in Lemma~\ref{lem:tail}, $\mathbb Ee^{\lambda X}\le\exp((e^\lambda-1)\mathbb EX)$ for real $\lambda$. For the upper bound take $\lambda=\log(1+\eta)$: Markov's inequality gives $\Pr(X\ge(1+\eta)\mu^+)\le\exp(-\mu^+\psi(\eta))$ with $\psi(\eta)=(1+\eta)\log(1+\eta)-\eta$. Now $\psi(\eta)-\eta^2/3$ vanishes at $0$, and its derivative $\log(1+\eta)-2\eta/3$ is concave, vanishes at $0$ and is positive at $1$, so it is nonnegative on $[0,1]$. For the lower bound with $\eta<1$ take $\lambda=\log(1-\eta)<0$; then $(e^\lambda-1)\mathbb EX\le-\eta\mu^-$ and Markov's inequality gives the bound $\exp(-\mu^-(\eta+(1-\eta)\log(1-\eta)))$, and $\eta+(1-\eta)\log(1-\eta)=\sum_{n\ge2}\eta^n/(n(n-1))\ge\eta^2/2$. For $\eta=1$, $\Pr(X=0)\le\prod_i(1-\mathbb EX_i)\le e^{-\mu^-}$.
+\end{proof}
+
+\begin{lemma}[local lemma]\label{lem:lll}
+Let $B_1,\dots,B_N$ be events, each determined by a set $V_i$ of independent random variables, and call $i\ne j$ neighbours if $V_i\cap V_j\ne\emptyset$; let $m_i$ be the number of neighbours of $i$. If $0<x\le1/2$ and $\Pr(B_i)\le x(1-x)^{m_i}$ for all $i$, then $\Pr(\bigcap_{j\in S}B_j^c)\ge(1-x)^{|S|}$ and $\Pr(B_i\mid\bigcap_{j\in S}B_j^c)\le x$ for every $S\subseteq\{1,\dots,N\}\setminus\{i\}$.
+\end{lemma}
+
+\begin{proof}
+Induction on $|S|$; the first claim follows from the second for smaller sets by the chain rule. Split $S$ into the neighbours $S_1$ of $i$ and the rest $S_2$. Since $B_i$ is independent of the events indexed by $S_2$,
+\[\Pr\Bigl(B_i\Bigm|\bigcap_SB_j^c\Bigr)\le\frac{\Pr(B_i\mid\bigcap_{S_2}B_j^c)}{\Pr(\bigcap_{S_1}B_j^c\mid\bigcap_{S_2}B_j^c)}\le\frac{\Pr(B_i)}{(1-x)^{|S_1|}}\le x,\]
+where the denominator was expanded one event at a time using the induction hypothesis.
+\end{proof}
+
+\subsection{Coarse points}
+
+Let $\varphi$ be the tent of Section~\ref{sec:separated}, $\varphi_b(x)=b^{-d}\varphi(x/b)$, and $f_S=\sum_{s\in S}\varphi(\cdot-s)$. The next proposition is a version, starting from an arbitrary separated supply of sites, of a construction whose analogue for a fixed periodic start is stated in \cite{Lin} (a uniformly discrete set with counts in all boxes above a logarithmic volume threshold, and thin-shell counts). We give a complete proof. Let $l=l(d)$ be the least integer with $2^l>2(d-1)^2$ and $2^l\ge4$.
+
+\begin{proposition}[coarse points]\label{prop:coarse}
+Let $S_1,\dots,S_l\subset\R^d$ be disjoint sets whose union $S$ is $10$-separated, and let $a_0>0$, $T_0<\infty$ be such that, for each $i$, $f_{S_i}$ has average at least $a_0$ over every segment of length at least $T_0$. There are a constant $C_3$ depending only on $d$, constants $A_*,j_0,C_Z$ depending on $d,a_0,T_0$, and points $\zeta(s)$, $s\in S$, such that $Z=\{\zeta(s):s\in S\}$ satisfies:
+\begin{enumerate}
+\item[(P1)] $|\zeta(s)-s|<2$ for every $s$, and $Z$ is $6$-separated;
+\item[(P2)] $Z$ hits every box $Q$ with $\vol Q\ge C_Z(1+\log^+(1/w(Q)))$;
+\item[(P3)] for every $j\ge j_0$, with $\delta=2^{-j}$, and every multiple $r$ of $\delta$ with $r\ge3\lceil(A_*j2^j)^{1/(d-1)}\rceil$, at most $C_3\delta r^{d-1}$ points $z\in Z$ satisfy $r\le|z|<r+\delta$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Put $q=2^l$, $\delta_k=2^{-k}$, $T_k=\lceil(Ak2^k)^{1/(d-1)}\rceil$, $H_k=100\,Ak\,2^{(d-1)k}$, $h_M=2^{-2M-10}$ and $B=4\max(1,\|\varphi\|_\infty)$, with constants $A$ and $M_0$ chosen at the end ($M_0$ a power of two). The \emph{blocks} are the index ranges $[M,2M)$ for $M=2^iM_0$, $i\ge0$, and block $M=2^iM_0$ is given to $S_{1+(i\bmod l)}$. Each family thus acts at blocks $M,qM,q^2M,\dots$.
+
+\emph{Positions.} Each site $s$ carries a position, initially $s$, and a density $\varphi_b(\cdot-y)$ about its current position $y$, initially with $b=1$. At each block given to its family, a new position $Y(s)$ is drawn from the current density, independently over the sites of the family, and then $b=h_M$. So the first move has length at most $1$ and the moves after the draw at block $M$ have total length at most $h_M+h_{qM}+\dots\le2h_M$. The positions converge; let $\zeta(s)$ be the limit. All positions, at all times, are within $2$ of their sites, which gives (P1), and the densities of the sites of one family have disjoint supports.
+
+\emph{Invariants.} For a family entering block $M$, let $f$ be the sum of its current densities. We maintain: (H1) $f$ has average at least $a_M$ over every segment of length $T_M$; (H2) $f$ has average (with respect to normalised surface measure) at most $b_M$ on every sphere $|x|=R$ with $R\ge T_M$, and at most $2B$ on every sphere with $R\ge T_{2M/q}$. At the first block of a family, $f=f_{S_i}\le\|\varphi\|_\infty$ pointwise, so (H2) holds with $b_M=B/4$, and (H1) holds with $a_M=a_0$ once $T_{M_0}\ge T_0$. We shall pass to $a_{qM}=a_M(1-1/M)$ and $b_{qM}=b_M(1+1/M)$. Since $\prod(1-1/M)\ge1-2/M_0\ge1/2$ and $\prod(1+1/M)\le e^{2/M_0}\le2$ over all blocks, always $a_M\ge a_0/2$ and $B/4\le b_M\le B/2$.
+
+\emph{Requirements at block $M$.} For the drawn points $Y=\{Y(s)\}$ of the active family and the new density $g=\sum_s\varphi_{h_M}(\cdot-Y(s))$ we require:
+(a) for $M\le k<2M$, every box with all sides in $[\delta_k,H_k]$, longest side at least $2T_k$ and volume at least $Ak$ contains a point of $Y$ at distance at least $\delta_k/8$ from its boundary;
+(b) for $2M/q\le k<2M$ and every multiple $r\ge2T_k$ of $\delta_k$, at most $C\delta_kr^{d-1}$ points of $Y$ satisfy $||y|-r|<3\delta_k$, with $C=C(d)$ fixed below;
+(c) $g$ has average at least $a_M(1-1/M)$ on every segment of length $T_{qM}$;
+(d) $g$ has average at most $b_M(1+1/M)$ on every sphere with $R\ge T_{qM}$ and at most $2B$ on every sphere with $R\ge T_{2M}$.
+Then (c) and (d) are (H1) and (H2) at block $qM$.
+
+\emph{Single tests.} Below, $c>0$ and $C'$ depend only on $d$ and $a_0$. (a) Cover each box family by a net: mesh the centre and the side lengths with accuracy $c_d\delta_k$ and the entries of the orthonormal frame with accuracy $c_d\delta_k/H_k$, and choose one representative satisfying the hypotheses in each occupied cell. With $c_d$ small, the closed central half (each side halved) of a representative lies in every box of its cell at distance at least $\delta_k/8$ from the boundary. The central half has longest side at least $T_k\ge T_M$, so concatenating segments of length $T_M$ shows that $f$ averages at least $a_M/2$ along every segment parallel to that side and crossing it. Hence the expected number of points of $Y$ in the central half is at least $2^{-d-1}a_MAk\ge2^{-d-2}a_0AM$, and the probability that it is empty is at most $\exp(-2^{-d-2}a_0AM)$. (b) By (H2) at radii at least $r-3\delta_k\ge T_k\ge T_{2M/q}$, the expected count is at most $2B\cdot6\delta_k\cdot d\omega_d(r+3\delta_k)^{d-1}\le C_1\delta_kr^{d-1}$. Take $C=2C_1$; Lemma~\ref{lem:chernoff} with $\eta=1$ bounds the failure probability by $\exp(-C_1\delta_kr^{d-1}/3)$. (c) $\mathbb Eg=f*\varphi_{h_M}$, so the expected $g$-average over a segment of length $T_{qM}$ is an average of $f$-averages over translates, each at least $a_M(1-T_M/T_{qM})\ge a_M(1-1/(8M))$ for $M_0$ large. One point contributes at most $U_c=2\|\varphi\|_\infty h_M^{1-d}/T_{qM}$ to the average. Lemma~\ref{lem:chernoff} with $\eta=1/(4M)$ bounds the probability that the average is below $a_M(1-1/(2M))$ by $\exp(-cM^{-2}h_M^{d-1}T_{qM})$. (d) A uniform point of the sphere of radius $R$ plus an independent displacement with density $\varphi_{h_M}$ has a rotation-invariant law carried by radii in $[R-h_M,R+h_M]$, so by (H2) the expected $g$-average on the sphere is at most $b_M$ when $R-h_M\ge T_M$, in particular for $R\ge T_{2M}$. One point contributes at most $U_s=C'h_M^{-1}R^{1-d}$. Lemma~\ref{lem:chernoff} with $\mu^+=b_M\ge B/4$, $\eta=1/(2M)$, and with $\mu^+=B/2$, $\eta=1$, bounds the probabilities of exceeding $b_M(1+1/(2M))$ and $B$ by $\exp(-cM^{-2}h_MR^{d-1})$ and $\exp(-ch_MR^{d-1})$.
+
+Every possible $g$ is Lipschitz with constant at most $C'h_M^{-d-1}$, since the bumps have disjoint supports. Test (c) on segments whose starts lie on a cubical net of mesh $\theta/3$ and whose directions lie on a net of mesh $\theta/(3T_{qM})$, and test (d) on radii spaced $\theta$ apart from each threshold, with $\theta=2^{-(2d+6)M}$. Every segment, or sphere, is then within $\theta$ pointwise of a tested one (for spheres, compare points with the same direction), and $C'h_M^{-d-1}\theta\le C''2^{-4M}$, which is less than $a_0/(8M)$ and than $B/(8M)$ for $M_0$ large. Thus passing the tests at the thresholds $a_M(1-1/(2M))$, $b_M(1+1/(2M))$ and $B$ gives (c) and (d).
+
+\emph{All tests together.} Each test event is determined by the draws $Y(s)$ of the sites whose current density meets the test region. There is $D$ depending only on $d$ such that, for $M\ge\log_2A$ and $M_0$ large: each site affects at most $e^{DM}$ tests; each box or segment test involves at most $e^{DM}$ sites; each shell or sphere test at radius $R$ involves at most $C'R^{d-1}$ sites. Indeed, a site affects only tests whose regions meet the ball of radius $3$ about it; the numbers of net boxes, net segments, radii and indices $k$ concerned are bounded by fixed powers of $H_{2M}$, $T_{qM}$, $1/\theta$, $1/\delta_{2M}$ and $M$, all at most $e^{DM}$ once $A\le2^M$. Box and segment regions have diameter at most $e^{DM}$, and shells and spheres meet an annulus of width at most $8$; positions are $6$-separated. So a box or segment test has at most $e^{2DM}$ neighbours and a shell or sphere test at radius $R$ at most $C'R^{d-1}e^{DM}$. Put $x=e^{-JM}$ with $J=2D+10$. Since $(1-x)^m\ge e^{-2xm}$, it suffices that each event has probability at most $\exp(-JM-2xm)$. For box tests this holds once $A\ge2^{d+3}(J+1)/a_0$. For segment tests the exponent $cM^{-2}h_M^{d-1}T_{qM}$ is at least a constant times $M^{-2}2^{M(q/(d-1)-2(d-1))}$, which grows exponentially since $q>2(d-1)^2$. For a shell test the exponent $F=C_1\delta_kr^{d-1}/3$ satisfies $F\ge C_1Ak/3\ge C_1A(2M/q)/3\ge2JM$ for $A$ large, and $F/2\ge(C_1/6)2^{-2M}r^{d-1}\ge2C'e^{(D-J)M}r^{d-1}$. For sphere tests the exponents at the least radii are at least a constant times $M^{-2}2^{-2M}AqM2^{qM}$ and $2^{-9}AM$, and the second requirement holds as for shells. We choose $D$ and $J$, then $A$, then $M_0$. By Lemma~\ref{lem:lll}, every finite set of tests can be passed simultaneously. Each draw lies in a compact ball, and each test is passed on a closed set of draws depending on finitely many of them (a hit in a closed set, an upper bound for the number of points in an open shell, a non-strict inequality for a continuous average). By compactness there is one choice of draws passing all tests. We fix it and proceed to the next block.
+
+\emph{(P3).} For each family, the ranges $[2M/q,2M)$ over its blocks cover all $k\ge M_0$. Given $k\ge M_0$, take the block $M$ of a family with $2M/q\le k<2M$. Each point of $Z$ from that family differs from its draw at block $M$ by at most $2h_M<\delta_k/8$, so a point with $r\le|\zeta|<r+\delta_k$ comes from a draw with $||y|-r|<3\delta_k$. By (b), summed over the $l$ families, (P3) holds with $C_3=lC$, $j_0=M_0$ and $A_*=A$.
+
+\emph{(P2).} Let $Q$ be a box with $w=w(Q)<32\delta_{M_0}$ and let $k\ge M_0$ satisfy $16\delta_k\le w<32\delta_k$. Suppose $\vol Q\ge C_7Ak$ with $C_7=32\cdot4^{d-1}$. Shorten every side longer than $H_k$ to $H_k$ about its midpoint; the resulting box $Q'\subseteq Q$ has sides in $[\delta_k,H_k]$ and volume at least $\min(\vol Q,H_k(16\delta_k)^{d-1})\ge Ak$. Its longest side is $\min(L(Q),H_k)\ge2T_k$, because $L(Q)^{d-1}\ge\vol Q/w\ge(C_7/32)Ak2^k$ and $2T_k\le4(Ak2^k)^{1/(d-1)}\le H_k$. By (a) for the block containing $k$, some draw lies in $Q'$ at distance at least $\delta_k/8$ from its boundary, and its limit point moves less than $\delta_k/8$, so $Z$ hits $Q$. Since $k\le5+\log_2(1/w)\le6(1+\log^+(1/w))$, the hypothesis holds when $\vol Q\ge6C_7A(1+\log^+(1/w))$. If $w\ge32\delta_{M_0}$, keep a longest side of $Q$ and shrink the others to $16\delta_{M_0}$ about their midpoints; the case already treated applies with $k=M_0$ once $L(Q)\ge C_7AM_0(16\delta_{M_0})^{1-d}$, which holds when $\vol Q\ge L(Q)^d$ exceeds the $d$-th power of that number. So (P2) holds with $C_Z$ the larger of the two constants.
+\end{proof}
+
+\subsection{Fine points}
+
+From now on fix $g$ with $g(r)=O(r^{-\eta})$, $\eta>0$, and $A\in\mathcal A(g)$ with constants $C_0,c_1,r_0$. For powers of two $R\ge4$ put
+\[b_*(R)=\Bigl(\frac{(\log R)^2}{R^{d-1}}\Bigr)^{1/(d+1)},\qquad B_R=\max\bigl(g(R),b_*(R)\bigr).\]
+Then (B1) $B_R\le C_BR^{-\eta'}$ for some $\eta'>0$; (B2) $R^{d-1}B_R/\log R\to\infty$; (B3) $C_B^{-1}\le B_{R'}/B_R\le C_B$ whenever $R'/R\in[2^{-6},2^6\sqrt d]$, with $C_B$ depending on $d,g$.
+
+Order the elements of $A$ as $\alpha_1\le\alpha_2\le\cdots$ and let $A_0$ and $A_1$ consist of the elements with odd and with even index. Fix $K\ge1$ so large that $KB_R\ge g(s)$ for all $s\in[R/16,8\sqrt dR]$; this uses only $C_g$. Each interval of consecutive indices gives each class at least half its length rounded down, and $A([s,s+h))\ge c_1KB_R(R/16)^{d-1}\to\infty$ uniformly by (B2). Splitting longer intervals into pieces of length in $[1/2,1]$, we get $R_1$ such that for $\iota=0,1$, all powers of two $R\ge R_1$ and all intervals $[s,s+h)\subseteq[R/16,8\sqrt dR]$ with $h\ge KB_R$:
+\begin{equation}\label{eq:split}
+A_\iota([s,s+h))\ge\tfrac{c_1}4\,h\,s^{d-1}.
+\end{equation}
+Let $\mu=\sum_{\alpha\in A_1}\sigma_\alpha$, where $\sigma_\alpha$ is the uniform probability measure on the sphere $|x|=\alpha$ and repeated elements count separately, and put $C(\rho)=\sup_x\mu(\bar B(x,\rho))$. Then $C(\rho)<\infty$ for every $\rho$: for $|x|$ large only $O_\rho(|x|^{d-1})$ spheres meet the ball, by \eqref{eq:classA}, and each gives it mass $O_\rho(|x|^{1-d})$; for bounded $x$ use finiteness of $A$ on bounded intervals.
+
+For a box $Q$ with centre $z$, frame $u_i$ and sides $l_i$, write $z=\sum_i\zeta_iu_i$, let $\tau_i$ be the sign of $\zeta_i$ ($\tau_i=1$ if $\zeta_i=0$), and define the \emph{interior test}
+\[P(Q)=\Bigl\{z+\sum_i\tau_ix_iu_i:\ l_i/8\le x_i\le l_i/4\Bigr\},\qquad U(Q)=\max_i\frac{(|\zeta_i|+l_i)\,l_i}{R(Q)} .\]
+
+\begin{lemma}[box geometry]\label{lem:geometry}
+Let $Q$ be a box with $R=R(Q)$ defined, $w=w(Q)$, $L=L(Q)$. Then:
+\begin{enumerate}
+\item[(a)] $\vol P(Q)=8^{-d}\vol Q$, every point of $P(Q)$ is at distance at least $w/4$ from the boundary of $Q$, and $R/8\le|x|\le4\sqrt dR$ on $P(Q)$;
+\item[(b)] $\Delta(Q)\le4d\,U(Q)$ and $U(Q)\ge L^2/R$;
+\item[(c)] $w\le2\Delta(Q)$ and $L^2\le24\sqrt d\,R\,\Delta(Q)$;
+\item[(d)] on $P(Q)$, the coordinate $\tau_i(x-z)\cdot u_i+|\zeta_i|=|x\cdot u_i|$ lies in $[\max(|\zeta_i|,l_i/8),\,|\zeta_i|+l_i/4]$, and $|x|$ is strictly increasing along every segment in $P(Q)$ parallel to $\tau_iu_i$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The volume and the margin $l_i/2-l_i/4$ are immediate. For $x\in P(Q)$, $|x|^2=\sum_i(|\zeta_i|+x_i)^2\ge\max(|z|^2,L^2/64)\ge R^2/64$, and $|x|\le|z|+\sqrt dL/4<2R+\sqrt dR/2\le4\sqrt dR$. (d) follows from the same formula, since $\partial|x|/\partial x_i=(|\zeta_i|+x_i)/|x|>0$. (b) In the frame of $Q$ the coordinates $\xi_i$ of $x\in Q$ range independently over $[\zeta_i-l_i/2,\zeta_i+l_i/2]$, so the range of $|x|^2$ is $\sum_i[(|\zeta_i|+l_i/2)^2-\max(0,|\zeta_i|-l_i/2)^2]$. Each term is $2|\zeta_i|l_i$ if $|\zeta_i|\ge l_i/2$ and at most $(|\zeta_i|+l_i/2)^2\le(|\zeta_i|+l_i)l_i$ otherwise, so the range is at most $2dRU(Q)$. The largest radius in $Q$ is at least $R/2$: if $|z|\ge R$ use $z$; otherwise $L\ge R$ and one end of the longest axis through $z$ has radius at least $L/2$. Hence $\Delta(Q)\le2dRU(Q)/(R/2)$. Taking $i$ with $l_i=L$ gives $U(Q)\ge L^2/R$. (c) $Q$ contains the ball of radius $w/2$ about $z$, on which the radius ranges over an interval of length at least $w/2$. On the longest axis through $z$, $|x|^2=|z-\zeta_iu_i|^2+(\zeta_i+t)^2$ with $t$ ranging over an interval of length $L$, so $|x|^2$ has range at least $L^2/4$; this range is at most $2\Delta(Q)\max_Q|x|\le2\Delta(Q)(2R+\sqrt dR)$.
+\end{proof}
+
+\begin{lemma}[mass in thin boxes]\label{lem:mass}
+There is $c_2>0$ depending on $d$ and $c_1$ such that for every power of two $R\ge R_1$ and every box $Q$ with $R(Q)=R$ and $U(Q)\ge512\sqrt d\,KB_R$, $\mu(P(Q))\ge c_2\vol Q$.
+\end{lemma}
+
+\begin{proof}
+Choose $i$ with $U(Q)=(|\zeta_i|+l_i)l_i/R$ and put $\beta=(|\zeta_i|+l_i)/R$. Fix the other coordinates $y$ of a point of $P(Q)$ and let $\rho(x_i)$ be its radius as a function of $x_i\in[l_i/8,l_i/4]$. By Lemma~\ref{lem:geometry}(a),(d), $\rho'=(|\zeta_i|+x_i)/\rho\in[\beta/(32\sqrt d),8\beta]$. So the image $I_y$ of this fibre is an interval of length at least $U(Q)/(256\sqrt d)$, contained in $[R/8,4\sqrt dR]$, and its middle half $I'_y$ has length at least $KB_R$. By \eqref{eq:split}, $A_1(I'_y)\ge\frac{c_1}4|I'_y|(R/8)^{d-1}\ge c\,U(Q)R^{d-1}$. Each sphere $|x|=\alpha$ meets each fibre at most once. Projecting $\sigma_\alpha$ restricted to $P(Q)$ along $u_i$, its density with respect to Lebesgue measure on the projection is $1/(d\omega_d\alpha^{d-1}\rho')$ where the sphere meets the fibre (the sphere is locally a graph over the hyperplane orthogonal to $u_i$, with area element $dy/|\rho'|$). Summing over $\alpha\in A_1\cap I'_y$ and using $\alpha\le4\sqrt dR$ and $\rho'\le8\beta$, the projected density of $\mu$ is at least $cU(Q)R^{d-1}/(R^{d-1}\beta)=c\,l_i$ at every point of the projection. Integrating over the projection, which has measure $\vol P(Q)/(l_i/8)$, gives $\mu(P(Q))\ge8c\vol P(Q)=8^{1-d}c\vol Q$.
+\end{proof}
+
+Call a box $Q$ a \emph{fine test} at scale $R$ if $R(Q)=R$, $w(Q)<C_5B_R$, $\vol Q\ge D_0(1+\log^+(1/w(Q)))$ and $\Delta(Q)\ge D_2g(R)$, where $C_5=16KC_B$ and $D_0\ge1$, $D_2$ are constants fixed below.
+
+\begin{lemma}[fine tests]\label{lem:finetests}
+Let $D_2=2048\,d^{3/2}K$. If $D_0$ is large enough (depending on $d,g,K$), there are $R_3$, $N$ and $c_3>0$, with $N$ depending only on $d$ and $c_3$ only on $d,c_1,\eta'$, such that for every power of two $R\ge R_3$ there is a family $\mathcal P_R$ of at most $R^N$ boxes with: every fine test at scale $R$ contains some $P\in\mathcal P_R$ in its interior, and $\mu(P)\ge c_3D_0\log R$ for every $P\in\mathcal P_R$.
+\end{lemma}
+
+\begin{proof}
+Let $Q$ be a fine test at scale $R$. If $B_R=g(R)$, Lemma~\ref{lem:geometry}(b) gives $U(Q)\ge\Delta(Q)/(4d)\ge512\sqrt dKB_R$. If $B_R=b_*(R)$, then $w<C_5B_R\le C_5C_BR^{-\eta'}$ gives $\log^+(1/w)\ge(\eta'/2)\log R$ for large $R$, so $L^{d-1}\ge\vol Q/w\ge D_0\eta'\log R/(2C_5B_R)$ and, by Lemma~\ref{lem:geometry}(b) and $R^{d-1}b_*(R)^{d+1}=(\log R)^2$,
+\[U(Q)\ge\frac{L^2}R\ge\Bigl(\frac{D_0\eta'}{2C_5}\Bigr)^{2/(d-1)}\Bigl(\frac{\log R}{B_R}\Bigr)^{2/(d-1)}\frac1R=\Bigl(\frac{D_0\eta'}{2C_5}\Bigr)^{2/(d-1)}B_R,\]
+which is at least $512\sqrt dKB_R$ for $D_0$ large. By Lemma~\ref{lem:mass}, $\mu(P(Q))\ge c_2\vol Q\ge c_2D_0(\eta'/2)\log R$. Now parametrise boxes with $R(Q)=R$ by centre, side lengths and frame (all entries bounded by $2R$ in absolute value), divide the parameter space into cubes of side $R^{-d-2}$, and in each cube that contains a fine test choose one such test $Q'$ and put $P(Q')$ into $\mathcal P_R$. There are at most $R^N$ cubes. For $Q$ in the cube of $Q'$ and $x\in P(Q')$, the coordinates of $x$ in the frames of $Q$ and $Q'$ differ by $O_d(R^{-d-1})$, and so do the side lengths, while $P(Q')$ has margin at least $w(Q')/4\ge\vol Q'/(4L(Q')^{d-1})\ge(2R)^{1-d}/4$ in $Q'$; so $P(Q')$ lies in the interior of $Q$ for $R$ large.
+\end{proof}
+
+\begin{lemma}[room for fine points]\label{lem:room}
+Let $S\ge2$, let $b_0=\lceil100\sqrt d\rceil$, $\Gamma=b_0^{-1}\Z^d$ and $J=(8b_0+1)^d$. Activate each $v\in\Gamma$ independently with probability $p\le1/(8Je^{C(4S)})$, give active sites independent uniform colours in $\{1,\dots,l\}$, and call an active site \emph{retained} if no other active site lies within distance $10$. Let $F$ be the union of the closed balls of radius $4S$ about $Sv$ over all active $v$. If $D_0$ is so large that $\sum_{R\ge R_3}R^{N}e^{-c_3D_0\log R/4}\le1/2$ (sum over powers of two), there is a choice of activations and colours such that:
+\begin{enumerate}
+\item[(i)] the retained sites of colour $a$, $a=1,\dots,l$, form disjoint sets $S_a$ whose union is $10$-separated, and for some $a_0>0$ and $T_0$ each $f_{S_a}$ has average at least $a_0$ on every segment of length at least $T_0$;
+\item[(ii)] $\mu(P\setminus F)\ge\mu(P)/2$ for every $P\in\bigcup_{R\ge R_3}\mathcal P_R$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{Line events.} For a segment of length $T$ and a colour $a$, mark points along it at spacing $30$, at distance at least $1$ from its ends, and take a nearest point of $\Gamma$ to each mark. The bad event is that none of these grid points is retained with colour $a$. Each is retained with colour $a$ with probability at least $p\,l^{-1}(1-p)^{(20b_0+1)^d}>0$, independently over marks, because the decisions depend on disjoint neighbourhoods. So the bad event has probability at most $e^{-c(p)T}$. Use segments with starts on a net of mesh $1/32$ and directions on a net of mesh $1/(32T)$, and all colours. Each bad event depends on $O(T)$ grid sites, and each grid site occurs in at most a polynomial $\mathcal Q(T)$ of them, so with $x=e^{-c(p)T/2}$ the hypothesis of Lemma~\ref{lem:lll} holds for $T$ large.
+
+\emph{Joint activation.} Let $\mathcal L$ be a finite set of these line events, $G=\bigcap_{\mathcal L}B^c$, and $v_1,\dots,v_t$ distinct sites. Let $G_1$ be the intersection over the events of $\mathcal L$ not involving these sites and $G_2$ over the at most $t\mathcal Q(T)$ others. Then
+\[\Pr(\text{all }v_j\text{ active}\mid G)\le\frac{\Pr(\text{all }v_j\text{ active}\mid G_1)}{\Pr(G_2\mid G_1)}\le p^t(1-x)^{-t\mathcal Q(T)}\le(2p)^t\]
+for $T$ large, by independence and by Lemma~\ref{lem:lll} applied one event at a time.
+
+\emph{Mass events.} Fix $P\in\mathcal P_R$, $m=\mu(P)$, $u_v=\mu(P\cap\bar B(Sv,4S))$, and let $I_v$ indicate that $v$ is active. Then $u_v\le C(4S)$, only finitely many $u_v$ are nonzero, $\sum_vu_v\le Jm$ because each point lies in at most $J$ of the balls, and $\mu(P\cap F)\le\sum_vu_vI_v$. Expanding $\prod_v(1+(e^{u_v}-1)I_v)$ and using the joint activation bound,
+\[\mathbb E\Bigl[e^{\sum_vu_vI_v}\Bigm|G\Bigr]\le\prod_v\bigl(1+2p(e^{u_v}-1)\bigr)\le\exp\bigl(2pe^{C(4S)}Jm\bigr)\le e^{m/4}.\]
+So $\Pr(\mu(P\cap F)\ge m/2\mid G)\le e^{-m/4}\le e^{-c_3D_0\log R/4}$, and by the hypothesis on $D_0$, any finite set of line events and mass events can be avoided together with positive probability. Each event depends on finitely many activations and colours, which take values in finite sets, so by compactness one choice avoids all of them.
+
+\emph{From net segments to all segments.} Every segment of length $T$ is within $1/16$, pointwise at equal parameters, of a net segment. So it passes within $1/16+\sqrt d/(2b_0)<1/4$ of a retained site of colour $a$ at a parameter at least $1$ from its ends, and the integral of the tent about that site over a stretch of length $1/2$ is at least a positive constant $c_\varphi$. Splitting longer segments into pieces of length $T$ gives (i) with $T_0=T$ and $a_0=c_\varphi/(2T)$. The sets $S_a$ are disjoint and their union is $10$-separated by construction.
+\end{proof}
+
+\begin{lemma}[separated sampling]\label{lem:sample}
+Let $F\subset\R^d$ be closed, $C_6=2(1+3^d)$, and $0<p'\le1/(4eC_6C(1))$. Suppose that every $P\in\mathcal P=\bigcup_{R\ge R_3}\mathcal P_R$ satisfies $\mu(P\setminus F)\ge\mu(P)/2$, and that $\sum_{R\ge R_3}R^N\bigl(e^{-p'c_3D_0\log R/16}+2^{-p'c_3D_0\log R/(4C_6)}\bigr)<1$. Then there are a set $A_1'$ of elements of $A_1$ and points $x_\alpha$ with $|x_\alpha|=\alpha$, $\alpha\in A_1'$, outside $F$, at mutual distance greater than $1$, such that every $P\in\mathcal P$ contains some $x_\alpha$.
+\end{lemma}
+
+\begin{proof}
+Select each element $\alpha$ of $A_1$ independently with probability $p'$ and give each selected element an independent uniform point $X_\alpha$ on its sphere, the \emph{candidates}. Delete candidates in $F$, and delete every candidate that has another candidate within distance $1$. Fix $P\in\mathcal P_R$, put $E=P\setminus F$, $m=\mu(P)$ and let $H$ be the number of candidates in $E$, a sum of independent indicators with mean $\nu=p'\mu(E)\ge p'm/2$. By Lemma~\ref{lem:tail}, $\Pr(H<\nu/2)\le e^{-\nu/8}$.
+
+Suppose $H\ge\nu/2$ but every candidate in $E$ is deleted. Consider the finite graph whose edges join two candidates at distance at most $1$, at least one of them in $E$, and take a maximal matching. Unmatched candidates in $E$ are at mutual distance greater than $1$, and each is within distance $1$ of a matched candidate; balls of radius $1/2$ about the unmatched ones are disjoint, so at most $3^d$ of them are within $1$ of any one point. Hence the matching has $j\ge\lceil\nu/(2C_6)\rceil$ edges, each of which can be oriented from a candidate in $E$ to another candidate within distance $1$. The expected number of such ordered pairs $(\alpha,\beta)$ is at most $\sum_\alpha p'\sigma_\alpha(E)\cdot p'\sup_x\mu(\bar B(x,1))\le\nu p'C(1)$. Events for disjoint pairs are independent, so the probability that $j$ disjoint pairs occur is at most $(\nu p'C(1))^j/j!\le(e\nu p'C(1)/j)^j\le(2eC_6p'C(1))^j\le2^{-j}$. Thus $P$ contains no surviving candidate with probability at most $e^{-p'm/16}+2^{-p'm/(4C_6)}$. Since $m\ge c_3D_0\log R$, the sum of these bounds over $\mathcal P$ is less than $1$, and some outcome leaves a survivor in every $P$. The survivors are the required points.
+\end{proof}
+
+\subsection{Proofs of Theorems~\ref{thm:local} and~\ref{thm:rate}}\label{sec:rateproof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:local}]
+The constants are chosen in this order: $K,R_1$ (from \eqref{eq:split}); $C_5$ and $D_2$; $l$ and $C_3$ (Proposition~\ref{prop:coarse}, depending only on $d$); an integer $S\ge2$ with $S^d>4\cdot3^dC_3/c_1$; $b_0,J$ and $p$ (Lemma~\ref{lem:room}); $p'$ (Lemma~\ref{lem:sample}); and $D_0$ large enough for Lemmas~\ref{lem:finetests}, \ref{lem:room} and~\ref{lem:sample}. None of these depends on the sites chosen later.
+
+\emph{Sites and coarse points.} Lemma~\ref{lem:room} gives sites $S_1,\dots,S_l$ and the closed set $F$. Proposition~\ref{prop:coarse} applied to them gives $Z$ and constants $C_Z,A_*,j_0$. Consider $SZ$. For a power of two $R$, split $[R,2R)$ into $\lfloor R/(KB_R)\rfloor$ equal bins of length $t\in[KB_R,2KB_R]$. Choose $j$ with $t/(2S)<\delta=2^{-j}\le t/S$. The points of $SZ$ with radius in a bin $[\rho,\rho+t)$ are $S$ times points of $Z$ with radius in an interval of length $t/S$, covered by at most three intervals $[m\delta,(m+1)\delta)$ with $m\delta\ge R/(2S)$. By (B2), for $R$ large these satisfy the conditions of (P3) ($j\ge j_0$, and $R/(2S)\ge3((A_*j2^j)^{1/(d-1)}+1)$ because $j=O(\log R)$ and $2^j\le2S/(KB_R)$), so the bin contains at most $3C_3(t/S)(3R/S)^{d-1}<\frac{c_1}4tR^{d-1}$ points of $SZ$, fewer than its elements of $A_0$ by \eqref{eq:split}. For all $R\ge R_5$, map the points of $SZ$ in each bin injectively to elements of $A_0$ in the same bin and move each point radially to its element; it moves by less than $t\le2KB_R<1/2$. Discard the points of $SZ$ below $R_5$. Call the result $Y_0$. It is $11$-separated, because $SZ$ is $6S$-separated, and each of its points lies within $2S+1/2$ of $Sv$ for its retained site $v$, hence in $F$.
+
+\emph{Coarse boxes.} Let $Q$ be a box with $R(Q)=R$ large, $w=w(Q)\ge C_5B_R$ and $\vol Q\ge D_c(1+\log^+(1/w))$, where $D_c=8^dS^dC_Z(1+\log(8S))$. The box $P(Q)/S$ has shortest side $w/(8S)$ and volume $8^{-d}S^{-d}\vol Q\ge C_Z(1+\log^+(8S/w))$, so by (P2) it contains a point $\zeta$ of $Z$ in its interior. Then $S\zeta\in P(Q)$ has radius in $[R/8,4\sqrt dR]$ by Lemma~\ref{lem:geometry}(a), so it was moved, by less than $2KB_{R'}\le2KC_BB_R\le w/8$ by (B3). As $P(Q)$ has margin $w/4$ in $Q$, $Y_0$ hits $Q$.
+
+\emph{Fine points.} Lemma~\ref{lem:sample} gives points $x_\alpha$, $\alpha\in A_1'$, outside $F$, at mutual distance greater than $1$, one in every $P\in\mathcal P$. Their distance to $Y_0$ is at least $4S-(2S+1/2)>3$. By Lemma~\ref{lem:finetests}, every fine test at scale $R\ge R_3$ is hit.
+
+\emph{Completion.} The set $Y_0\cup\{x_\alpha\}$ is uniformly discrete, and its radii are assigned injectively to elements of $A$. Since $A$ is finite on bounded intervals and $A([r,r+1])\le C_0r^{d-1}$ for large $r$, Lemma~\ref{lem:fill} places the remaining elements and yields a uniformly discrete $Y$ with radial multiset exactly $A$. Adding points preserves hits. With $D_1=\max(D_0,D_c)$ and $R_0$ large, every box $Q$ with $R(Q)\ge R_0$, $\vol Q\ge D_1(1+\log^+(1/w(Q)))$ and $\Delta(Q)\ge D_2g(R(Q))$ is either a coarse box ($w(Q)\ge C_5B_R$) or a fine test, and is hit.
+\end{proof}
+
+\begin{proof}[Proof of sufficiency in Theorem~\ref{thm:rate}]
+Assume \eqref{eq:ratecond}. Doubling gives $W(w)\le C_WW(1)\,w^{-m}$ for $0<w\le1$ with $m=\max(1,\log_2C_W)$, so \eqref{eq:ratecond} gives $g(r)^{d-k/2+m}\le Cr^{-k/2}$ and $g(r)=O(r^{-\eta})$ with $\eta=k/(2d-k+2m)$. Let $A\in\mathcal A(g)$ and let $Y,D_1,D_2,R_0$ be as in Theorem~\ref{thm:local}.
+
+Let $Q\in\mathfrak B(k,\Lambda)$, $w=w(Q)$, $L=L(Q)$. If $R(Q)$ is undefined or below $R_0$, then $L<2R_0$ and $\vol Q<(2R_0)^d$. Otherwise let $R=R(Q)$ and suppose $\Delta(Q)<D_2g(R)$. By Lemma~\ref{lem:geometry}(c), $w<2D_2g(R)$ and $L^2\le24\sqrt dRD_2g(R)$. At least $d-k$ sides are at most $\Lambda w$ and the others at most $L$, so
+\[\vol Q\le(\Lambda w)^{d-k}L^k\le C\,R^{k/2}g(R)^{d-k/2}\le C'\,W(g(R))\le C''\,W(w).\]
+The last step holds by monotonicity if $w\le g(R)$; if $g(R)<w\le1$ it follows from $g(R)>w/(2D_2)$ and doubling applied $\lceil\log_2(2D_2)\rceil$ times; if $w>1$ then $W(g(R))\le W(1/(2D_2))$ is bounded and $W(w)\ge c_W$. Take $D>\max(C'',(2R_0)^d/c_W,D_1/c_W)$. A box $Q\in\mathfrak B(k,\Lambda)$ with $\vol Q\ge D\,W(w)$ then has $R(Q)\ge R_0$, $\Delta(Q)\ge D_2g(R(Q))$ and $\vol Q\ge D_1(1+\log^+(1/w))$, so $Y$ hits it.
+\end{proof}
+
+This argument uses $k$, $\Lambda$ and $W$ only in the choice of $D$, which proves the remark after Theorem~\ref{thm:local}. For the spiral radii, $g(r)=r^{1-d}$ is a resolution with $g=O(r^{-\eta})$, and $W_0$ with $k=d-1$ satisfies \eqref{eq:ratecond} by Corollary~\ref{cor:log}, since $r^{1-d}=O(b_{d-1})$; so the spiral set of Theorem~\ref{thm:local} hits every box of volume at least $D(1+\log^+(1/w))$.
+
+\section{Verification}
+The proofs above are on paper. The folder \texttt{verify/} of the archive holds four scripts, \texttt{verify.py}, \texttt{stress.py}, \texttt{rates.py} and \texttt{rates\_stress.py}, which need only Python~3.9 or later and its standard library. For the stated ranges they check in exact integer and rational arithmetic:
+\begin{itemize}
+\item the counts and shell bounds for the spiral radii used in Corollary~\ref{cor:spiral}, for $2\le d\le 6$ and $r\le 60$;
+\item Lemma~\ref{lem:reserve}, by exhaustion for $k\le 8$;
+\item Lemma~\ref{lem:grid}, on 3000 random segments with rational endpoints in dimensions $2$ to $4$.
+\end{itemize}
+The script \texttt{rates.py} (Version~2) checks in exact rational arithmetic: the exponent identities behind Corollaries~\ref{cor:log} and~\ref{cor:power} and Table~\ref{tab:exponents}, for $2\le d\le 12$; that the box of Section~\ref{sec:empty} lies in the vacant shell, for 1974 random rational parameter choices; the inequalities of Lemma~\ref{lem:geometry}, on 1466 random boxes with rational centres, side lengths and rational orthogonal frames in dimensions $2$ to $4$ (squared radii are compared exactly); and the elementary constants used in Lemmas~\ref{lem:chernoff} and~\ref{lem:sample} and in Corollary~\ref{cor:log}(b), at rational points. The stress file \texttt{rates\_stress.py} recomputes the extreme radii of boxes independently (by enumerating vertices and face projections in world coordinates), checks both inequalities of the class $\mathcal A(g)$ for the multiset of Section~\ref{sec:empty} with $d=2$, $g(r)=r^{-1/2}$ at 400 random shells, and rejects 7 deliberate corruptions of constants and formulas.
+The script \texttt{verify.py} also gives floating-point sanity checks: Lemma~\ref{lem:shell} for $\Z^2$ and $\Z^3$, and the one-scale picture of Figure~\ref{fig:one}(b), whose points are checked to lie on the circles $|x|=\sqrt n$ with each $n$ used once.
+
+The stress file recomputes the counts by a second method and tests boundary cases: dimension one, the radii $1/n$, the radii $n^{1/(d-1)}$ and the radii $\lfloor n^{1/d}\rfloor$. It also rejects 7 deliberate corruptions; three of them feed corrupted inputs to the checks of \texttt{verify.py} itself (a sparser index class, doubled grid spacing, all grids but the first removed). Every summary line is printed only after its assertions pass, and all four scripts refuse to run under \texttt{python3 -O}. The scripts do not check the proofs. Commands, expected output and runtimes on Apple M5 Max (18 CPU cores, arm64), Python 3.9.6 are in the archive's \texttt{README.md}.
+
+\section{Scope and limits}
+\begin{itemize}
+\item All statements are proved on paper only. The proofs were read by AI referees, not by human experts; the paper has not been peer reviewed, and no step is formalised. The scripts check finite inequalities and exponent identities, not the proofs.
+\item Theorems~\ref{thm:radii} and~\ref{thm:separated} give no rate for the visibility function. The constructions are not explicit: they use random choices, and in Section~\ref{sec:rates} the constants are not effective.
+\item Theorem~\ref{thm:rate} characterises a guarantee over the class $\mathcal A(g)$, not the best rate for an individual multiset. Corollary~\ref{cor:power} says nothing about improving a logarithmic cost to a constant when its critical exponent is negative.
+\item The logarithmic visibility of a uniformly discrete spiral set, contained in Corollary~\ref{cor:log}(a), was stated earlier in \cite{Lin}; Proposition~\ref{prop:coarse} is a version of a construction whose analogue \cite{Lin} states for boxes. We have read only the statements of \cite{Lin}.
+\item Corollary~\ref{cor:spiral} is not new (see Section~1.2). We have not checked the manuscript or Lean development of \cite{Lin}, which also gives the rate $O_d(\epsilon^{1-d}\log(2/\epsilon))$ for the spiral case.
+\item Nothing is said about spiral sets with a prescribed angular rule, such as the golden-angle spiral of Figure~\ref{fig:one}(a), or about Danzer's question.
+\item We read the arXiv versions of \cite{AT,Tevet,Kashkan,SW}, the author's preprint of \cite{Alon} dated 19 August 2017 (\url{https://web.math.princeton.edu/~nalon/PDFS/forest2.pdf}), the arXiv versions of \cite{Adiceam,Shirandami} and the thesis \cite{KashkanThesis} (University of Toronto repository copy). We did not read the journal versions, and theorem numbers refer to the versions read.
+\end{itemize}
+
+\section{Version history}
+Version~1 (doi:10.5281/zenodo.25229758, 2026-12-15) contains Sections~1--3 with Theorems~\ref{thm:radii} and~\ref{thm:separated}, Corollary~\ref{cor:spiral} and Lemmas~\ref{lem:shell}--\ref{lem:fill}; these are unchanged in Version~2 apart from cross-references. Version~2 adds Section~\ref{sec:rates} (Theorems~\ref{thm:rate} and~\ref{thm:local}, Corollaries~\ref{cor:log} and~\ref{cor:power}, Proposition~\ref{prop:coarse}, Lemmas~\ref{lem:chernoff}--\ref{lem:sample}, Table~\ref{tab:exponents}, Figures~\ref{fig:empty} and~\ref{fig:ratemap}), the scripts \texttt{rates.py} and \texttt{rates\_stress.py}, rows of Table~\ref{tab:compare}, and the corresponding text in the abstract, introduction, verification and scope.
+
+\section{AI disclosure}
+Text and code were produced with substantial help from AI systems; the author directed the work.
+
+{\raggedright
+\begin{thebibliography}{9}
+\bibitem{Adiceam} F.~Adiceam, Around the Danzer problem and the construction of dense forests, \emph{Enseign. Math.} 68 (2022), 25--60. doi:10.4171/lem/1020. arXiv:2010.06756v4.
+\bibitem{AT} F.~Adiceam and I.~Tsokanos, Visibility properties of spiral sets, \emph{Moscow J. Comb. Number Theory} 11 (2022), 149--159. doi:10.2140/moscow.2022.11.149. arXiv:2111.01843v2.
+\bibitem{Alon} N.~Alon, Uniformly discrete forests with poor visibility, \emph{Combin. Probab. Comput.} 27 (2018), 442--448. doi:10.1017/S0963548317000505.
+\bibitem{Kashkan} K.~Kashkan, A new construction of forests with low visibility, \emph{Mathematika} 71 (2025), e70013. doi:10.1112/mtk.70013. arXiv:2407.01633v3.
+\bibitem{KashkanThesis} K.~Kashkan, \emph{Dense Forests with Low Visibility}, PhD thesis, University of Toronto, 2025. \url{https://hdl.handle.net/1807/150516}.
+\bibitem{Lin} Y.~Lin (repository owner), \emph{Uniformly discrete forests and spirals with logarithmic visibility}, manuscript and Lean~4 development, public GitHub repository \url{https://github.com/CoolRmal/dense-forests}, created 2026-12-07, commit 5e92974. Not refereed.
+\bibitem{Shirandami} V.~Shirandami, Dense forests constructed from grids, \emph{Math. Z.} 305 (2023), Paper No.~15. doi:10.1007/s00209-023-03331-5. arXiv:2303.14719v2.
+\bibitem{SW} Y.~Solomon and B.~Weiss, Dense forests and Danzer sets, \emph{Ann. Sci. \'Ec. Norm. Sup\'er.} 49 (2016), 1053--1074. doi:10.24033/asens.2303. arXiv:1406.3807v2.
+\bibitem{Tevet} Y.~Ailon Tevet, Chabauty limits of Fermat spirals, \emph{Combin. Number Theory} 14 (2025), pp.~239ff. doi:10.2140/cnt.2025.14.239. arXiv:2506.22863v2.
+\end{thebibliography}
+}
+
+\end{document}

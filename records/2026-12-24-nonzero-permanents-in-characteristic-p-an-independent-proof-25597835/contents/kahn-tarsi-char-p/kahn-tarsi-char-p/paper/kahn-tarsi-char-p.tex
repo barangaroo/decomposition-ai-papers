@@ -1,0 +1,357 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amssymb,amsthm,mathtools,booktabs,array,tikz,xurl,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem*{definition}{Definition}
+\newtheorem*{remark}{Remark}
+\newcommand{\K}{K}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\dd}{\mathrm{d}}
+\DeclareMathOperator{\perm}{perm}
+\DeclareMathOperator{\spa}{span}
+\DeclareMathOperator{\CT}{CT}
+
+\title[Nonzero permanents in characteristic $p$]{Nonzero permanents in characteristic \texorpdfstring{\lowercase{$p$}}{p}: an independent proof of special cases of results of Jafari and Moghaddamzadeh}
+\author{Aditya Reddy Pullagurla}
+\address{decomposition.ai}
+\date{24 December 2026. Version 2, a correction of version 1 (21 December 2026, doi:10.5281/zenodo.25461795). Preprint, not peer reviewed. DOI of version 2: 10.5281/zenodo.25597835}
+
+\raggedbottom
+\begin{document}
+
+\begin{abstract}
+\sloppy
+\emph{Correction (version 2).} Version~1 of this record (21 December 2026) said that we had found no earlier statement of Theorem~1. That was wrong. A.~Jafari and M.~J.~Moghaddamzadeh (hexagon:2612.05078v1, an unrefereed preprint dated 20 December 2026, one day before version~1) prove Theorem~1 in a stronger form: over every field, with the excess bound required only for proper \emph{connected} flats (their Theorem~4.3, with complete proofs in all characteristics in their Section~8), and with the same sharpness example (their Example~4.4). Their Corollaries~4.6 and~4.8 and Theorem~D(i) contain our Corollaries~3, 4(1), 4(2), 5 and~6. Earlier still, Q.~Peng and P.~Wu (Zenodo, 10 December 2026, Lemma~4.2) and P.~Wu and Q.~Peng (Zenodo, 11 December 2026, Theorem~2.1) proved Kahn's conjecture for $n\le4$ in every characteristic other than $2$ and~$3$, and for $n\le6$ over $\mathbb{F}_5$ and $n\le5$ over $\mathbb{F}_7$; this contains Corollary~4(1)--(2) for $p=5$ and, over $\mathbb{F}_7$, for $p=7$. Nothing of substance in this paper is new. We keep it as an independent proof, written without knowledge of these preprints, of special cases of their results; the mathematics is unchanged from version~1. A table at the start of the paper matches each statement of version~1 with its earlier source.
+
+\smallskip
+Wu and Yang (arXiv:2612.29378v1, 17 December 2026, an unrefereed preprint) proved over fields of characteristic zero that a product $\prod_iL_i^{p_i}$ of linear forms has a monomial with nonzero coefficient whose exponent of each $x_j$ is at most $c_j$, under a Hall-type condition; consequences include the permanent conjecture of Kahn in characteristic zero. We show that their proof works over every field of prime characteristic $p$ under one more hypothesis: for a Hall pairing, every nonempty proper flat $F$ of the list $(x_1,\dots,x_n,L_1,\dots,L_r)$ has excess $m_F^+-m_F^-\le p$, where $m_F^+$ counts the form copies and $m_F^-$ the coordinate copies of the pairing that lie in $F$. The bound $p$ cannot be replaced by $p+1$. Three changes to their argument suffice: the exterior algebra is taken alternating; the existence half of their Lemma~3.3, which fails in characteristic $p$, is not used; and their Lemma~4.2 is replaced by an ordering of the exchange steps that never meets a parameter shift divisible by $p$. Consequences in characteristic $p$: every $r\times n$ matrix in which any $k$ rows have nonzero entries in at least $2k$ columns has an $r\times r$ submatrix with nonzero permanent when $r\le\lfloor p/2\rfloor$ (false for every $r\ge p$); for $p$ odd and invertible $A$, $[A\ A]$ has an $n\times n$ submatrix with nonzero permanent when $n\le(p+1)/2$, and when $n=(p+3)/2$ and every column of $A^{-1}$ has a zero entry; $[A\ B]$ has one for invertible $A,B$ when $n\le\lfloor p/2\rfloor$; and the version with $2k-1$ columns holds for $r\le\lfloor p/4\rfloor$. These matrix statements follow from Theorem~1 by one uniform argument; they are not new (see above), and many of their cases also follow from results of Yu (1999, 2026) and Kirkup (2008). Our proof repeats the remaining steps of Wu and Yang without change; we checked each of them in characteristic $p$ but did not re-derive them, so our proof of Theorem~1 depends on that unrefereed preprint (the proof of Jafari and Moghaddamzadeh does not). Exact finite computations test every statement on small cases. Preprint, not peer reviewed.
+\end{abstract}
+
+\maketitle
+
+\section*{Correction (version 2)}
+
+Version~1 of this paper (21 December 2026, doi:10.5281/zenodo.25461795) said in its prior-work paragraph: ``We found no earlier statement of Theorem~1''. That statement was wrong, and version~1 also failed to cite two earlier Zenodo records. This version corrects the credit. The theorems, their numbering, their proofs and the verification programs are unchanged from version~1; the changes are this section, Table~\ref{tab:credit}, the abstract, the prior-work and related-work paragraphs of Section~1, the entries of Table~\ref{tab:known}, the scope section and the reference list, together with a column of Table~\ref{tab:map} and short comparisons in the comments on Lemma~\ref{lem:audit} that name the corresponding statements of \cite[Section~8]{JM} (not used in our proofs).
+
+\textbf{What was missed.} Jafari and Moghaddamzadeh \cite{JM}, in a preprint dated 20 December 2026 on the Hexagon server, one day before version~1, prove the following \cite[Theorem~4.3]{JM}. Let $\K$ be any field, let $u_1,\dots,u_n$ be nonzero linear forms in $x_1,\dots,x_m$, let $a\in\mathbb{N}^n$, and let $c$ be a load of $u^aE=\prod_iu_i^{a_i+1}$ (the exponent vector of a selection of one variable from each factor). If $\operatorname{char}\K=p>0$, assume that every proper \emph{connected} flat $F$ of the list of the $m$ coordinates and the $n$ forms has excess $\Delta(F)=\sum_{u_i\in F}(a_i+1)-\sum_{x_j\in F}c_j\le p$ \cite[Definition~4.1]{JM}. Then $u^a$ has a monomial with nonzero coefficient below $c$ (with more information on where it lies). Theorem~\ref{thm:main} is a special case. Indeed, with $u_i=L_i$, $a_i=p_i$, the pairing of Section~\ref{sec:results} is a selection with load $c'\le c$, the excess $\Delta(F)$ computed with $c'$ is our $e(F)$, and a connected flat is nonempty; so our hypothesis gives theirs for $c'$, and their conclusion below $c'$ gives ours. Their proof (\cite[Section~8]{JM}) follows the method of Wu and Yang \cite{WY}, is written out in full in every characteristic and does not depend on the correctness of \cite{WY}, whereas our proof uses steps of \cite{WY} unchanged. It meets the same two obstacles as ours: a factor $\lambda_F+k$ with $p\mid k$ in the denominators, avoided by interleaving the exchange steps \cite[Lemma~8.11]{JM}, and the failure in characteristic $p$ of ``zero derivative implies constant'', which their proof does not use \cite[introduction to Section~8]{JM}. Their Example~4.4 is our Proposition~\ref{prop:sharp}(1).
+
+All our matrix statements are contained in their results. \cite[Corollary~4.6]{JM}: in characteristic $p\ge2n-1$, an $n\times m$ matrix in which any $k$ rows have nonzero entries in at least $2k-1$ columns has an $n\times n$ submatrix with nonzero permanent, with no rank hypothesis. \cite[Corollary~4.8]{JM}: in characteristic $p\ge2n-2$ the union of two bases of $\K^n$ contains $n$ columns with nonzero permanent. \cite[Theorem~D(i)]{JM}: if $p=3$, or $p\ge5$ and $d\le p/2+2$, then $[A\ A]$ has a $d\times d$ submatrix with nonzero permanent for every $A\in\mathrm{GL}_d(\K)$; since $(p+3)/2\le p/2+2$, this contains Corollary~\ref{cor:kahn}(1) and~(2) without the condition on $A^{-1}$.
+
+Two earlier Zenodo records also contain small cases. Peng and Wu \cite[Lemma~4.2]{PW} (10 December 2026) prove that over a field of characteristic other than $2$ and $3$, a nonzero homogeneous form of degree at most four that is multiaffine in some linear coordinates lies outside $(x_1^3,\dots,x_N^3)$ in all linear coordinates; applied to the product of the rows of $A\in\mathrm{GL}_n(\K)$, $n\le4$, through the identity used in our proof of Corollary~\ref{cor:kahn}, this is Kahn's conjecture for $n\le4$, and it is stated in this form as the case $P=1$ of the second assertion of \cite[Lemma~4.3]{PW}. Wu and Peng \cite[Theorem~2.1]{WP} (11 December 2026) prove, by an exhaustive computation, the same property for products of five independent linear forms over $\mathbb{F}_5$ and $\mathbb{F}_7$ and of six over $\mathbb{F}_5$, and note after it that this gives Kahn's conjecture for $n=6$ over $\mathbb{F}_5$. Together these give Corollary~\ref{cor:kahn}(1)--(2) for $p=5$ over every field of characteristic~$5$, and for $p=7$ over $\mathbb{F}_7$.
+
+Table~\ref{tab:credit} lists every numbered statement of this paper with its earlier source. What is not contained in those sources is minor: Corollary~\ref{cor:kahn}(3), which describes only when our all-flats hypothesis holds (the flats $F_k$ with $z_k=0$ in its proof consist of $n-1$ independent rows, are not connected for $n\ge3$, and do not enter the hypothesis of \cite[Theorem~4.3]{JM}); the explicit counterexample of Lemma~\ref{lem:noexist}; the elementary parts Proposition~\ref{prop:sharp}(2) and Lemma~\ref{lem:order}(2); and the finite computations of Section~\ref{sec:verify}. We make no novelty claim for any statement of this paper.
+
+\textbf{How it was missed.} The searches behind version~1 (21 December 2026) covered arXiv, OpenAlex, TheoremSearch, zbMATH Open, Zenodo and GitHub, but not the Hexagon server, and they did not return \cite{PW,WP}. A search of Hexagon by hand on 24 December 2026 found \cite{JM}; \cite{PW,WP} were identified while this version was prepared. Version~1 was written without knowledge of these three preprints. We read \cite{JM} in its PDF (version~1) on 24 December 2026: the statements cited here, and the proofs of Proposition~8.6, Lemma~8.11, Theorem~4.3 (end of Section~8) and Theorem~D. We read \cite{PW,WP} in their Zenodo PDFs and, for \cite{WP}, its \LaTeX{} source; we did not check the computation behind \cite[Theorem~2.1]{WP}. None of the three is peer reviewed.
+
+\begin{table}[htbp]
+\centering
+\caption{Each numbered statement of this paper (numbering as in version~1) and its earlier source. Dates are those printed on the work or, for Zenodo records, the publication date of the record; version~1 of this paper appeared on 21 December 2026.}
+\label{tab:credit}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{4.5cm}>{\raggedright\arraybackslash}p{6.3cm}@{}}
+\toprule
+Statement here & Earlier source & Relation \\
+\midrule
+Theorem~\ref{thm:main} & \cite[Thm.~4.3]{JM}, 20 Dec. 2026 & special case: hypothesis on all nonempty proper flats instead of proper connected flats; their proof (\S8 there) is complete in every characteristic \\
+Proposition~\ref{prop:sharp}(1) & \cite[Example~4.4]{JM} & the same example \\
+Proposition~\ref{prop:sharp}(2) & --- & elementary ($r!=0$ in $\K$ for $r\ge p$); no claim \\
+Corollary~\ref{cor:hall} & \cite[Cor.~4.6]{JM} & contained ($r\le\lfloor p/2\rfloor$ gives $p\ge2r-1$; $2k$ columns give $2k-1$) \\
+Corollary~\ref{cor:kahn}(1) & \cite[Cor.~4.6, Thm.~D(i)]{JM}; $n\le4$: \cite[Lemma~4.2]{PW}, 10 Dec. 2026; over $\mathbb{F}_5$, $\mathbb{F}_7$: \cite[Thm.~2.1]{WP}, 11 Dec. 2026 & contained \\
+Corollary~\ref{cor:kahn}(2) & \cite[Thm.~D(i)]{JM}; cases $p=5$, and $p=7$ over $\mathbb{F}_7$: \cite{PW,WP} & contained, without the condition on $A^{-1}$ \\
+Corollary~\ref{cor:kahn}(3) & --- & not contained; it concerns only the all-flats hypothesis of Theorem~\ref{thm:main} \\
+Corollary~\ref{cor:two} & \cite[Cor.~4.8 with $a=1$; Cor.~4.6]{JM} & contained ($p\ge2n-2$ there) \\
+Corollary~\ref{cor:oneless} & \cite[Cor.~4.6]{JM} & contained ($r\le\lfloor p/4\rfloor$ gives $p\ge2r-1$) \\
+Lemma~\ref{lem:audit} & \cite[\S8]{JM} & contained: complete proofs of the corresponding steps in every characteristic (Section~8 there, from Lemma~8.2 to Proposition~8.10) \\
+Lemma~\ref{lem:noexist} & --- & not stated in \cite{JM}; the underlying failure of ``zero derivative implies constant'' is noted there \\
+Lemma~\ref{lem:order}(1) & \cite[Lemma~8.11]{JM} & contained (a different order; levels in $[1,\max\{1,\Delta(F)-1\}]$) \\
+Lemma~\ref{lem:order}(2) & --- & elementary; no claim \\
+Lemma~\ref{lem:regular} & \cite[Prop.~8.6 and proof of Thm.~4.3]{JM} & contained (denominators attached to proper connected flats) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Introduction and prior work}
+
+\enlargethispage{4pt}
+For an $r\times n$ matrix $A=(a_{ij})$ over a field $\K$ and a set $S$ of rows, let $J(S)$ be the set of columns with a nonzero entry in some row of $S$. Kahn conjectured that for every invertible $n\times n$ matrix $A$ over any field, the $n\times2n$ matrix $[A\ A]$ has an $n\times n$ submatrix with nonzero permanent \cite[Conjecture~2.2]{Yu99}; the problem is recorded as open in \cite{FC}, with the two-matrix version for $[A\ B]$, $A,B$ invertible (over $\mathbb{Z}_3$ a conjecture of Alon, Linial and Meshulam \cite{ALM91}, as stated in \cite{Yu99,FC}). In characteristic $2$ the permanent is the determinant and both statements hold; in characteristic $3$ Kahn's conjecture holds \cite[\S2]{Yu99}, crediting the method of Alon and Tarsi \cite{AT89}; see also \cite[Proposition~20]{Kirkup} for an ideal-theoretic form.
+
+Wu and Yang \cite{WY} proved over fields of characteristic zero:
+\begin{itemize}
+\item \cite[Theorem~1.1]{WY}: if $|J(S)|\ge2|S|$ for every nonempty set $S$ of rows of an $r\times n$ matrix $A$, then $A$ has an $r\times r$ submatrix with nonzero permanent;
+\item \cite[Theorem~1.2]{WY}: if $L_1,\dots,L_r$ are linear forms in $x_1,\dots,x_n$, $p_i\ge1$, $c_j\ge0$, and $\sum_{j\in J(S)}c_j\ge\sum_{i\in S}(p_i+1)$ for every nonempty $S$, then $\prod_iL_i^{p_i}$ has a monomial with nonzero coefficient in which the exponent of each $x_j$ is at most $c_j$;
+\item \cite[Theorems~5.1 and~5.2]{WY}: the same with the right-hand sides lowered by one (for matrices: $|J(S)|\ge2|S|-1$).
+\end{itemize}
+Theorem~1.1 applied to $[A\ A]$ and $[A\ B]$ gives both permanent conjectures in characteristic zero. Davis \cite{Davis} gave an independent proof, over fields of characteristic zero and by a torus integral, of Yu's weighted conjecture \cite[Conjecture~L7.3]{Yu26}, which \cite[\S1]{WY} state is equivalent to \cite[Theorem~5.1]{WY}. The conjectures and weighted versions proved by both are stated in Yu's survey \cite{Yu26} (Conjectures A2, L6, L7.1--L7.3). None of these statements holds in characteristic $p$ as stated: the all-ones $p\times2p$ matrix satisfies the hypothesis of \cite[Theorem~1.1]{WY}, and each of its $p\times p$ submatrices has permanent $p!=0$ (Proposition~\ref{prop:sharp}).
+
+\textbf{This paper.} Theorem~\ref{thm:main} shows that the proof of \cite{WY} goes through over every field of prime characteristic $p$ when one extra quantity, the \emph{excess} $e(F)$ of each flat $F$ of the arrangement (defined in Section~\ref{sec:results}), is at most $p$, and Proposition~\ref{prop:sharp} shows that $p$ cannot be replaced by $p+1$. The proof locates the places where \cite{WY} uses characteristic zero. There are three: the exterior algebra must be alternating, which is automatic except in characteristic $2$; the existence half of \cite[Lemma~3.3]{WY} is false in characteristic $p$ (Lemma~\ref{lem:noexist}) but is never used; and in \cite[Lemma~4.2]{WY} a denominator factor $\lambda_F+k$ vanishes at $\lambda=0$ when $p\mid k$, not only when $k=0$. We replace the ordering used there by one that keeps the running count $k$ away from multiples of $p$ (Lemma~\ref{lem:order}, Figure~\ref{fig:order}); such an ordering exists exactly when $e(F)\le p$. Corollaries~\ref{cor:hall}--\ref{cor:oneless} are the matrix statements; they are consequences of Theorem~\ref{thm:main}. All of this was proved earlier, in a stronger form, by Jafari and Moghaddamzadeh \cite{JM}; see the Correction section and Table~\ref{tab:credit}. Table~\ref{tab:known} places our statements among known results.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[font=\footnotesize]
+\input{figures/fig1.tex}
+\end{tikzpicture}
+\caption{The running count $k_t$ for one flat $F$ before step $t$ of the exchange, for $p=3$, $a=4$ pairs whose row form lies in $F$ and whose coordinate does not (dots), and $d=2$ pairs with the opposite pattern (squares); the excess is $a-d=2\le p$. A dot at a height divisible by $p$ after the first step (cross) introduces a denominator factor $\lambda_F+k_t$ that vanishes at $\lambda=0$ in characteristic $p$. (a) All dots first, as in the proof of \cite[Lemma~4.2]{WY}: step~4 meets $k=3$. (b) The ordering of Lemma~\ref{lem:order}. Exact: the sequences are computed by \texttt{verify/check.py}.}
+\label{fig:order}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Known results and this paper. Statement numbers were read in the sources: \cite{WY} in its v1 source, \cite{Yu99} in the preprint DIMACS TR~98-42, \cite{Kirkup} in its arXiv v1 source, \cite{Yu26} in its HAL copy, \cite{Davis} in its GitHub repository, \cite{FC} at the commit cited, \cite{JM} in its PDF (version~1), \cite{PW,WP} in their Zenodo PDFs. The last column is proved here as a consequence of Theorem~\ref{thm:main}; all of it is contained in the third column. ``Permanent'' means an $r\times r$ (or $n\times n$) submatrix with nonzero permanent.}
+\label{tab:known}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.8cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{3.4cm}@{}}
+\toprule
+Statement & Characteristic $0$ & Characteristic $p$, known & Characteristic $p$, here \\
+\midrule
+Kahn: $[A\ A]$, $A$ invertible & \cite[Thm.~1.1]{WY}, \cite{Davis} & $p=2$ (perm $=$ det); $p=3$ \cite[\S2]{Yu99}; $n\le4$ reported in \cite[\S2]{Yu99}; $n\le4$, $p\ge5$ \cite[Lem.~4.2]{PW}; $n\le6$ over $\mathbb{F}_5$, $n\le5$ over $\mathbb{F}_7$ \cite[Thm.~2.1]{WP}; $p\ge5$, $n\le p/2+2$ \cite[Thm.~D(i)]{JM}; $A$ with a nonzero $(n-1)$-subpermanent \cite[Lem.~21]{Kirkup}; further cases, including $A$ without zero entries, $n<p$ \cite[Prop.~5, Cor.~6]{Kirkup} & $p$ odd: $n\le\frac{p+1}2$; $n=\frac{p+3}2$ if every column of $A^{-1}$ has a zero (Cor.~\ref{cor:kahn}) \\
+Two matrices: $[A\ B]$ & \cite[Thm.~1.1]{WY}, \cite{Davis} & $p=2$; $n\le3$ from \cite[Thm.~2.3]{Yu99}; $A,B$ without zero entries, $n<p$ \cite[Cor.~6]{Kirkup}; $p\ge2n-2$ \cite[Cor.~4.8]{JM} & $n\le\lfloor p/2\rfloor$ (Cor.~\ref{cor:two}) \\
+$|J(S)|\ge2|S|$ $\Rightarrow$ permanent & \cite[Thm.~1.1]{WY} & false for $r\ge p$ (Prop.~\ref{prop:sharp}); true for $p\ge2r-1$ \cite[Cor.~4.6]{JM}; true without zero entries for $r<p$, and further cases \cite[Prop.~5, Cor.~6]{Kirkup} & true for $r\le\lfloor p/2\rfloor$ (Cor.~\ref{cor:hall}) \\
+$|J(S)|\ge2|S|-1$ $\Rightarrow$ permanent & \cite[Thm.~5.2]{WY}, \cite{Davis} & false for $r\ge p$ (Prop.~\ref{prop:sharp}); true for $p\ge2r-1$ \cite[Cor.~4.6]{JM}; true without zero entries for $r<p$, and further cases \cite[Prop.~5, Cor.~6]{Kirkup}, \cite[Cor.~A6.1]{Yu26} & true for $r\le\lfloor p/4\rfloor$ (Cor.~\ref{cor:oneless}) \\
+Weighted coefficient theorem & \cite[Thm.~1.2]{WY} & under $\Delta(F)\le p$ for proper connected flats \cite[Thm.~4.3]{JM}; sharp \cite[Ex.~4.4]{JM} & under $e(F)\le p$ (Thm.~\ref{thm:main}); $e(F)\le p+1$ not enough (Prop.~\ref{prop:sharp}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Relation of the corollaries to known results.} By \cite[Theorem~2.3]{Yu99} with $l=2$, $[A\ B]$ has a square submatrix of order at least $3n/4$ with nonzero permanent, which is $n$ when $n\le3$; and Yu reports having verified Kahn's conjecture for $n\le4$ \cite[\S2]{Yu99}.
+
+Kirkup \cite{Kirkup} gives three relevant statements. (a) \cite[Lemma~21]{Kirkup}, stated for any field (its proof, contained in that of \cite[Proposition~20]{Kirkup}, uses no assumption on the characteristic): $\det M$ times every $(d-1)\times(d-1)$ subpermanent of $M$ lies in the ideal of $d\times d$ permanents of $(M\mid M)$. So $[A\ A]$ has an $n\times n$ submatrix with nonzero permanent for every invertible $A$ that has a nonzero $(n-1)\times(n-1)$ subpermanent; Corollary~\ref{cor:kahn} adds something only for invertible $A$ all of whose $(n-1)\times(n-1)$ subpermanents vanish. (b) \cite[Proposition~5]{Kirkup}: $d!$ times the product of a $(d-1)\times(d-1)$ subpermanent on columns $\alpha$ and of the entries of the remaining row outside $\alpha$ lies in the ideal of $d\times d$ permanents of a generic $d\times(2d-1)$ matrix. When $d<p$ this gives the conclusion of Corollaries~\ref{cor:hall}--\ref{cor:oneless} for every $r\times n$ matrix containing an $r\times(2r-1)$ submatrix (with $d=r$) with such a configuration, and by induction (\cite[Corollary~6]{Kirkup}) for every matrix without zero entries; with Proposition~\ref{prop:sharp}(2), the threshold for matrices without zero entries is exactly $r\le p-1$. (c) \cite[Proposition~20]{Kirkup} is an ideal-theoretic form of Kahn's conjecture in characteristic $3$. Yu's survey \cite{Yu26} states, in a section without assumption on the characteristic, that an $n\times(2n-1)$ matrix whose $n\times n$ minors are all nonzero has an $n\times n$ submatrix with nonzero permanent \cite[Corollary~A6.1]{Yu26}; such matrices satisfy the hypothesis of Corollary~\ref{cor:oneless}, possibly with zero entries. A short computer search over $\mathbb{F}_{11}$ ($n=5,6$) found invertible, fully indecomposable matrices $A$ with zero entries all of whose $(n-1)\times(n-1)$ subpermanents vanish, so that (a) does not apply; for the two listed in \texttt{verify/check.py} (test T10), $[A\ A]$ is nevertheless covered by (b), and the search found none for which it is not. Version~1 stopped here and said that it did not know whether Corollaries~\ref{cor:hall}--\ref{cor:oneless} contain cases not covered by (a), (b), \cite{Yu99} or \cite[Corollary~A6.1]{Yu26}. They do not contain cases outside \cite{JM}: every one of them is contained in \cite[Corollaries~4.6 and~4.8, Theorem~D(i)]{JM} (Table~\ref{tab:credit}). We present them only as consequences of Theorem~\ref{thm:main} with one proof.
+
+\textbf{Related work.} Keevash \cite{Keevash} and Zhou \cite{Zhou} proved the additive basis conjecture with $2(p-1)$ bases by showing that certain products of linear forms are nonzero in $\K[x]/(x_1^2,\dots,x_m^2)$; they treat rows repeated $p-1$ times: \cite[Corollary~1.3]{Keevash} bounds the permanent rank of $M^{[p-1]}$, the matrix with each row of $M$ repeated $p-1$ times, and \cite[Corollary~5]{Zhou} gives $\prod_iu_i^{p-1}\ne0$ for linearly independent forms $u_i$ under a support condition. Yu \cite[Theorem~3]{Yu25} treats four nonsingular matrices with rows doubled in characteristic $3$. These results concern exponents $p-1$; our corollaries concern exponent $1$ ($[A\ A]$, $[A\ B]$, and Hall-type matrices), and we did not find them implied by \cite{Keevash,Zhou,Yu25}. \cite{Zhou} also introduces polynomial parameters into a differential, as \cite{WY} do. Jafari \cite[Appendix~A]{Jaf} (19 December 2026, Hexagon) adapts the exchanges of \cite{WY} to characteristic $p$ for a different statement, \cite[Theorem~2.3]{Jaf}, a coefficient-preserving retraction onto the span of the products left after deleting a basis, which serves the basis-deletion criterion \cite[Theorem~2.1]{Jaf}, and excludes the possible poles at $\lambda=0$ one connected flat at a time; \cite[\S A.4]{Jaf} gives an example over $\mathbb{F}_5$ in which the support condition of \cite[Theorem~1.2]{WY} holds and its conclusion fails, as in Proposition~\ref{prop:sharp}. The preprint \cite{JM} is the one that contains our results.
+
+\textbf{Prior-work search.} The searches behind version~1 (21 December 2026) did not find \cite{JM,PW,WP}; see the Correction section. For version~2 we searched on 24 December 2026 arXiv, OpenAlex (including works citing \cite{WY}, \cite{Yu99} and version~1 of this paper, and later works of their first authors), TheoremSearch, zbMATH Open, Zenodo, GitHub (pull requests and issues of \texttt{google-deepmind/formal-conjectures}, and code search for \texttt{KahnPermanentConjecture}) and the Hexagon server, by the names of the conjectures and by the objects in words (coefficients of products of linear forms with bounded exponents in characteristic $p$; submatrices with nonzero permanent under a Hall condition; permanent rank of $[A\ A]$ over a finite field), and Hexagon also by hand with single words (permanent, permanental, Kahn, Tarsi, Alon, Saxton, Wu, Yang, Peng, Jafari, weighted, flat, excess, minor, Nullstellensatz, additive and others) and Zenodo by the authors of \cite{PW,WP}. The automated search returned 912 hits; 1 channel failed (the Hexagon search for one query stopped at its request limit, and we covered it by the searches by hand). The log, with the relevant hits and our verdicts, is in the archive. Apart from the works discussed above, we found no work that states Theorem~\ref{thm:main} or cases of Corollaries~\ref{cor:hall}--\ref{cor:oneless} in characteristic $p$. An open pull request in \texttt{google-deepmind/formal-conjectures} (number 11350, 22 December 2026) proves the characteristic-$2$ variant of Kahn's conjecture in Lean. The searches for version~1 also found open pull requests in \texttt{lefttosolve2/open-math-agents} that reduce Kahn's conjecture to rows of support at least four and split off characteristic zero; none states a result in characteristic $p$. This is not a claim of priority.
+
+\section{Setting and results}\label{sec:results}
+
+Throughout, $\K$ is a field of prime characteristic $p$, $L_i=\sum_{j=1}^na_{ij}x_j$ ($1\le i\le r$) are linear forms over $\K$, $p_i\ge1$ and $c_j\ge0$ are integers, and $J(S)=\{j:a_{ij}\ne0\text{ for some }i\in S\}$. The \emph{Hall condition} is
+\begin{equation}\label{eq:hall}\tag{H}
+\textstyle\sum_{j\in J(S)}c_j\ \ge\ \sum_{i\in S}(p_i+1)\qquad\text{for every nonempty }S\subseteq\{1,\dots,r\}.
+\end{equation}
+It implies that every $L_i$ is nonzero. As in \cite[\S2]{WY}, take $p_i+1$ copies of each $L_i$ and $c_j$ copies of each $x_j$, and join a copy of $L_i$ to a copy of $x_j$ when $a_{ij}\ne0$. By \eqref{eq:hall} and Hall's theorem \cite{Hall} there is a \emph{pairing}: an injective map from form copies to adjacent coordinate copies. For a pairing let $c'_j\le c_j$ be the number of copies of $x_j$ used; then $\sum_jc'_j=\sum_i(p_i+1)$, and $c'=c$ when $\sum_jc_j=\sum_i(p_i+1)$.
+
+\begin{definition}
+Regard the entries of $\cA=(x_1,\dots,x_n,L_1,\dots,L_r)$ as distinct labels, even when forms coincide. A \emph{flat} is a set $F$ of labels with $F=\{a\in\cA:a\in\spa F\}$; it is \emph{proper} if $\spa F\ne\K^n$ (in the dual space of linear forms). For a pairing, the \emph{excess} of $F$ is
+\[
+e(F)=m_F^+-m_F^-,\qquad m_F^+=\sum_{i:\,L_i\in F}(p_i+1),\qquad m_F^-=\sum_{j:\,x_j\in F}c'_j .
+\]
+\end{definition}
+
+\begin{theorem}\label{thm:main}
+Assume \eqref{eq:hall}, and that for some pairing every nonempty proper flat $F$ has $e(F)\le p$. Then $\prod_{i=1}^rL_i^{p_i}$ has a monomial with nonzero coefficient in which the exponent of each $x_j$ is at most $c_j$.
+\end{theorem}
+
+The proof (Section~\ref{sec:proof}) is the proof of \cite[Theorem~1.2]{WY} with the changes stated in Lemmas~\ref{lem:audit}--\ref{lem:regular}; the steps of \cite{WY} that we use unchanged are listed in Table~\ref{tab:map}. Our proof of Theorem~\ref{thm:main} therefore depends on the correctness of those steps of the unrefereed preprint \cite{WY}, which we checked in characteristic $p$ (Section~\ref{sec:audit}); the statement itself also follows from \cite[Theorem~4.3]{JM}, whose proof does not use \cite{WY}.
+
+\begin{proposition}\label{prop:sharp}
+Let $p$ be a prime.
+\begin{enumerate}
+\item The bound $e(F)\le p$ in Theorem~\ref{thm:main} cannot be replaced by $e(F)\le p+1$: for $n=p+1$, $r=1$, $L_1=x_1+\dots+x_{p+1}$, $p_1=p$ and $c=(1,\dots,1)$, condition \eqref{eq:hall} holds, the largest excess is $e(\{L_1\})=p+1$, and every monomial of $L_1^p$ with all exponents at most $1$ has coefficient $0$.
+\item For every $r\ge p$, the all-ones matrices $J_{r\times2r}$ and $J_{r\times(2r-1)}$ satisfy $|J(S)|\ge2|S|$, respectively $|J(S)|\ge2|S|-1$, for all nonempty $S$, and over $\K$ every $r\times r$ submatrix of either has permanent $0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{corollary}\label{cor:hall}
+Let $A$ be an $r\times n$ matrix over $\K$ with $|J(S)|\ge2|S|$ for every nonempty set $S$ of rows. If $r\le\lfloor p/2\rfloor$, then $A$ has an $r\times r$ submatrix with nonzero permanent.
+\end{corollary}
+
+\begin{corollary}\label{cor:kahn}
+Let $p$ be odd and $A\in\mathrm{GL}_n(\K)$.
+\begin{enumerate}
+\item If $n\le(p+1)/2$, then $[A\ A]$ has an $n\times n$ submatrix with nonzero permanent.
+\item If $n=(p+3)/2$ and every column of $A^{-1}$ has a zero entry, the same holds.
+\item For $n=(p+3)/2$, $p_i=1$ and $c_j=2$, the hypotheses of Theorem~\ref{thm:main} hold for $L_i=\sum_ja_{ij}x_j$ if and only if every column of $A^{-1}$ has a zero entry.
+\end{enumerate}
+\end{corollary}
+
+Part~(3) says when Theorem~\ref{thm:main} applies at $n=(p+3)/2$; it does not say that the conclusion of~(2) fails for other matrices.
+
+\begin{corollary}\label{cor:two}
+Let $A,B\in\mathrm{GL}_n(\K)$ with $n\le\lfloor p/2\rfloor$. Then $[A\ B]$ has an $n\times n$ submatrix with nonzero permanent.
+\end{corollary}
+
+\begin{corollary}\label{cor:oneless}
+Let $A$ be an $r\times n$ matrix over $\K$ with $|J(S)|\ge2|S|-1$ for every nonempty set $S$ of rows. If $r\le\lfloor p/4\rfloor$, then $A$ has an $r\times r$ submatrix with nonzero permanent.
+\end{corollary}
+
+For $r=1$ Corollary~\ref{cor:oneless} is trivial; the smallest case with $r\ge3$ is $p=13$. By Proposition~\ref{prop:sharp}(2), the largest $r$ for which the conclusions of Corollaries~\ref{cor:hall} and~\ref{cor:oneless} hold for all matrices lies between $\lfloor p/2\rfloor$ (respectively $\lfloor p/4\rfloor$) and $p-1$; we do not know where. For matrices without zero entries it is $p-1$, by \cite[Corollary~6]{Kirkup} and Proposition~\ref{prop:sharp}(2).
+
+\section{\texorpdfstring{Proof of Theorem~\ref{thm:main}}{Proof of Theorem 1}}\label{sec:proof}
+
+\subsection{Reductions}\label{sec:reduce}
+Fix a pairing as in Theorem~\ref{thm:main} and replace each $c_j$ by $c'_j$; a monomial satisfying the smaller bounds satisfies the original ones, and now $N:=\sum_i(p_i+1)=\sum_jc_j$, as in \cite[\S2]{WY}. Replace $\K$ by $\K(t)$, $t$ an indeterminate: the coefficients of $P=\prod_iL_i^{p_i}$ are unchanged, the rank of a set of vectors with entries in $\K$ is the same over $\K(t)$, so flats and excesses are unchanged. So we may assume $\K$ infinite. If $n=1$, every $L_i$ is a nonzero multiple of $x_1$, $P$ is a nonzero multiple of $x_1^{\sum_ip_i}$ and $\sum_ip_i<N=c_1$ \cite[proof of Theorem~1.2 assuming Theorem~2.4]{WY}. Assume $n\ge2$.
+
+\subsection{\texorpdfstring{The steps of \cite{WY} in characteristic $p$}{The steps of Wu-Yang in characteristic p}}\label{sec:audit}
+We use the notation of \cite[\S\S2--4]{WY}: $\Omega^k$ the rational $k$-forms over $\K(x_1,\dots,x_n)$, $\dd$ the exterior derivative, $\iota$ the contraction with $\iota(\dd x_i)=x_i$, $e_a=\dd a/a$, $v_b(I)$, $\omega$, the space $V\subseteq\Omega^{n-1}$, parameters $\lambda_a$ ($a\in\cA$), $\lambda_S=\sum_{a\in S}\lambda_a$, the form $w_\lambda$, the twisted differential $D_\lambda=\dd+w_\lambda\wedge{}$, the substitution $\pi$ and the exchange forms $\eta_t$, $\theta=\eta_N$. We take $\Omega^\bullet$ to be the \emph{alternating} algebra $\Lambda^\bullet_{\K(x)}\Omega^1$, so $\alpha\wedge\alpha=0$ for every $1$-form $\alpha$. In characteristic $\ne2$ this follows from the sign rule stated in \cite[\S2.1]{WY}; in characteristic $2$ it does not, and it is needed: \cite{WY} use $\alpha\wedge\alpha=0$ in Proposition~2.1(iii) ($\dd e_a=-\dd a\wedge\dd a/a^2=0$), in~(1) ($e_b\wedge v_b(I)=e_b\wedge e_I$), in the proof of Lemma~3.2 ($w_G\wedge w_G=0$), in Proposition~3.1(i) ($w_\lambda\wedge w_\lambda=0$) and in the proof of Lemma~3.4 ($u\wedge u=0$, $w_\lambda\wedge w_\lambda=0$). On the alternating algebra, $\dd$ and $\iota$ (contraction with the Euler field $\sum_ix_i\partial/\partial x_i$) satisfy $\dd^2=\iota^2=0$ and the graded Leibniz rules of \cite[Proposition~2.1]{WY} over every field.
+
+\begin{table}[htbp]
+\centering
+\caption{The proof of Theorem~\ref{thm:main}: which statements of \cite{WY} (v1) are used, and their status in characteristic $p$. ``Unchanged'': the proof in \cite{WY} works as written over an infinite field of characteristic $p$ with the alternating algebra, for the reason given; we checked it but do not reproduce it. The last column gives the statement of \cite[Section~8]{JM} that proves the corresponding step in every characteristic; it is listed for comparison and is not used in our proof. The introduction to \cite[Section~8]{JM} matches Lemma~8.2 with Prop.~2.2, Lemma~8.3 with Lemma~2.3, Lemmas~8.4 and~8.5 with Lemma~3.2 and Prop.~4.1, Prop.~8.6 with (14), Lemmas~8.7, 8.8 and~8.9 with (12), (10) and Lemma~3.4, Prop.~8.10 with \S4.1, and the interleaved order of its \S8.8 (Lemma~8.11) with the order of Lemma~4.2. The other entries, for the \S2 pairing, Prop.~2.1 and (1)--(4), Thm.~2.4 $\Rightarrow$ Thm.~1.2, Prop.~3.1, the existence half of Lemma~3.3, (13) and the proof of Thm.~2.4 from Lemma~4.2 (the end of the proof of Thm.~4.3), are our own matching.}
+\label{tab:map}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}p{5.6cm}>{\raggedright\arraybackslash}p{3.1cm}@{}}
+\toprule
+Statement of \cite{WY} & Status & Reason, or where handled here & In \cite[\S8]{JM} \\
+\midrule
+\S2 pairing; reduction to $\sum c_j=N$ & unchanged & combinatorial (\S\ref{sec:reduce}) & \S8.6, first paragraph \\
+Prop.~2.1, (1)--(4), Prop.~2.2 & unchanged & identities in the alternating algebra; divisions only by nonzero linear forms and nonzero determinants & \S8.2, (8.3)--(8.6), Lemma~8.2 \\
+Lemma~2.3 (constant term) & unchanged & $x_i\partial/\partial x_i$ multiplies $x^m$ by $m_i\in\mathbb{F}_p$; the constant term of the image is $0\cdot u_0=0$ (Lemma~\ref{lem:audit}) & Lemma~8.3 \\
+Thm.~2.4 $\Rightarrow$ Thm.~1.2 & unchanged & uses Prop.~2.2(iii) and Lemma~2.3 & \S8.1, Part~1 \\
+Prop.~3.1, choice of $q$ & unchanged & $\K$ infinite; shifts by $m\in\mathbb{Z}^{\cA}$ act through $\mathbb{F}_p^{\cA}$ & \S8.4, (8.7) \\
+Lemma~3.2 & unchanged & divisions by determinants and by $\lambda_G+k$, $G\ne\emptyset$, a nonzero polynomial & Lemma~8.4 (refined) \\
+Lemma~3.3, existence & false; unused & Lemma~\ref{lem:noexist} & not used \\
+Lemma~3.3, uniqueness via (10) & unchanged & substitution and degree arguments in an integral domain & Lemma~8.8 \\
+Lemma~3.4, (12) & unchanged & uses (10), $D_\lambda^2=0$, top homogeneous parts & Lemmas~8.7, 8.9 \\
+Prop.~4.1, (13), (14); \S4.1 order independence & unchanged & uses Prop.~3.1(ii), Lemma~3.4 and (10) & Lemma~8.5 (refined), Prop.~8.6, Prop.~8.10 \\
+Lemma~4.2 & replaced & Lemmas~\ref{lem:order} and~\ref{lem:regular}, under $e(F)\le p$ & Lemma~8.11 and the proof of Thm.~4.3 \\
+Proof of Thm.~2.4 from Lemma~4.2 & unchanged & needs only $\Delta(0)\ne0$ (\S\ref{sec:finish}) & end of the proof of Thm.~4.3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{lemma}\label{lem:audit}
+Over an infinite field $\K$ of characteristic $p$, with $\Omega^\bullet$ alternating, the statements of \cite{WY} marked ``unchanged'' in Table~\ref{tab:map} hold, with the same proofs.
+\end{lemma}
+
+\begin{proof}[Comments on the proof]
+We record, for each item, what a characteristic-$p$ reader must check; the arguments themselves are those of \cite{WY} (v1), whose statement and equation numbers we give. The comparison at the end of each item names the statement of \cite[Section~8]{JM} that proves the corresponding step in every characteristic, matched as described in the caption of Table~\ref{tab:map} (partly by \cite{JM}, partly by us); our argument does not use it.
+(o) \cite[\S2]{WY}, the Hall pairing and the reduction to $\sum_jc_j=N$: Hall's theorem and counting (Section~\ref{sec:reduce}). (Compare \cite[\S8.6, first paragraph]{JM}.)
+(i) \cite[Propositions~2.1, 2.2]{WY} and \cite[equations (1)--(4)]{WY} are identities in the alternating algebra; the only divisions are by nonzero linear forms and by determinants $\det(b,I)\ne0$ of bases. (Compare \cite[\S8.2, (8.3)--(8.6), Lemma~8.2]{JM}.)
+(ii) \cite[Lemma~2.3]{WY}: $\K(x)$ embeds in the field of iterated Laurent series $\K((x_1))\cdots((x_n))$, and the termwise derivative $\partial/\partial x_i$ there is a derivation agreeing with that of $\K(x)$ on $\K[x]$, hence on $\K(x)$ (a derivation of a domain extends uniquely to its fraction field). The operator $x_i\partial/\partial x_i$ multiplies $x^m$ by the image of $m_i$ in $\mathbb{F}_p$, so the coefficient of $x^0$ in $x_i\partial u/\partial x_i$ is $0$. The rest of the proof is linear algebra over $\K(x)$. (Compare \cite[Lemma~8.3]{JM}.) The deduction of \cite[Theorem~1.2]{WY} from \cite[Theorem~2.4]{WY} uses only \cite[Proposition~2.2(iii)]{WY} and Lemma~2.3. (Compare \cite[\S8.1, Part~1]{JM}.)
+(iii) \cite[Proposition~3.1]{WY}: $q$ exists because $\K$ is infinite; $D_\lambda^2=0$ uses $\dd w_\lambda=0$ and $w_\lambda\wedge w_\lambda=0$; part~(ii) is the product rule with $\dd(h/b)=(h/b)(e_h-e_b)$. Translates $\lambda+m$, $m\in\mathbb{Z}^{\cA}$, are read in $\K[\lambda]$, where $m$ acts through $\mathbb{F}_p^{\cA}$. (Compare \cite[\S8.4, (8.7)]{JM}.)
+(iv) \cite[Lemma~3.2]{WY} divides by $\det(q,I)$, $\det(h,I)$, $\det(h,a,J)$ (bases) and by $\lambda_G$ for nonempty $G$; with translated parameters $\nu=\lambda+m$ the divisor is $\nu_G=\lambda_G+k$ with $k\in\mathbb{Z}$, again a nonzero polynomial since the $\lambda_a$ are independent. The description of possible denominator factors is unchanged. (Compare \cite[Lemma~8.4]{JM}, which also shows that only connected flats occur.)
+(v) The implication (10) of \cite[Lemma~3.3]{WY} ($\eta\in V[\lambda]$, $\pi\eta=0\Rightarrow\eta=0$) is proved by the substitution $\pi_I$, homogeneity and the partial-degree bound (11), restriction to the hyperplane $h=0$, and cancellation of powers of $\lambda_h$ and of $h$ in a polynomial ring; none of this involves the characteristic. Uniqueness in Lemma~3.3 follows from (10). (Compare \cite[Lemma~8.8]{JM}.)
+(vi) \cite[Lemma~3.4]{WY}: the induction proving (12) uses $u\wedge u=0$ and the change of variables $\lambda\leftrightarrow z$, which is invertible and linear; the comparison of top homogeneous parts and the application of (10) to $C_j\omega$ are characteristic-free. (Compare \cite[Lemmas~8.7 and~8.9]{JM}.)
+(vii) \cite[Proposition~4.1]{WY} is Lemma~3.2 with parameters $\nu=\mu-\mathbf{1}_b$ and the product rule. In \S4.1, order independence of $\eta_t$ given $g_t$ uses Lemma~3.4 and then: $\rho_m\in V[\lambda]$, $\rho_m=w_\lambda\wedge\sigma$ with $\sigma$ polynomial in $\lambda$, so $\pi\rho_m=0$ and $\rho_m=0$ by (10). This is the only use of \cite[Lemma~3.3]{WY} in \S4.1, and the proof of Lemma~3.4 uses only (10). The chain of exchanges \cite[(13), (14)]{WY} is Proposition~4.1 applied step by step. (Compare \cite[Lemma~8.5, Propositions~8.6 and~8.10]{JM}.)
+(viii) The proof of \cite[Theorem~2.4]{WY} from \cite[Lemma~4.2]{WY} needs only $\Delta(0)\ne0$ (Section~\ref{sec:finish}); Lemma~4.2 itself is replaced by Lemmas~\ref{lem:order} and~\ref{lem:regular}. (Compare \cite[Lemma~8.11 and the end of the proof of Theorem~4.3]{JM}.)
+\end{proof}
+
+\begin{lemma}\label{lem:noexist}
+Let $n\ge2$. In characteristic $p$, the form $\psi=x_1^p\omega\in\Omega^{n-1}\subseteq\Omega^{n-1}(\lambda)$ satisfies $\dd\psi=\iota\psi=0$, but there are no $\eta\in V(\lambda)$ and $\xi\in\Omega^{n-2}(\lambda)$ with $\psi=\eta+w_\lambda\wedge\xi$. So the existence half of \cite[Lemma~3.3]{WY} fails in characteristic $p$.
+\end{lemma}
+
+\begin{proof}
+$\dd\psi=p\,x_1^{p-1}\dd x_1\wedge\omega+x_1^p\dd\omega=0$ and $\iota\psi=x_1^p\iota\omega=0$ by \cite[Proposition~2.2(i)]{WY}. Suppose $\psi=\eta+w_\lambda\wedge\xi$. Choose $0\ne C\in\K[\lambda]$ with $C\eta\in V[\lambda]$ and $C\xi\in\Omega^{n-2}[\lambda]$, and apply the substitution $\pi=\pi_I$ of \cite[(9)]{WY}, which is multiplicative, fixes $x$, $\omega$ and the elements of $V$, and kills $w_\lambda$: $\pi(C)\,x_1^p\,\omega=\pi(C\eta)$. Each $\pi(\lambda_b)$ is a rational function of $x$ of degree $0$ times parameters, so writing both sides as (rational function)$\cdot\omega$ with coefficients in $\K(x)[\lambda_a:a\notin I]$, every coefficient on the right is homogeneous of degree $0$ in $x$ (elements of $V$ are $(H/E)\omega$ with $\deg H=\deg E$), while every coefficient on the left is homogeneous of degree $p$. A sum $\sum_df_d$ of homogeneous rational functions of distinct degrees $d$ is zero only if every $f_d$ is zero (substitute $x\mapsto sx$ for an indeterminate $s$ and compare powers of $s$). Hence $\pi(C)=0$. But $\pi(C)\ne0$, by (10) applied to $C\omega\in V[\lambda]$ \cite[proof of Lemma~3.4]{WY}. Contradiction.
+\end{proof}
+
+The existence proof in \cite{WY} concludes from $x_1\partial f/\partial x_1=0$ that $f$ does not depend on $x_1$; in characteristic $p$, $f=x_1^p$ is a counterexample. By Lemma~\ref{lem:audit}(v)--(vii), existence is not needed.
+
+\subsection{The ordering lemma}
+
+\begin{lemma}\label{lem:order}
+Let $p$ be a prime and $a,d\ge0$ integers. For a word $\sigma$ in $a$ letters $+$ and $d$ letters $-$ and a position $t$, let $k_t$ be the number of $+$ minus the number of $-$ before position $t$.
+\begin{enumerate}
+\item If $a-d\le p$, there is a word that starts with $+$ when $a\ge1$ and in which $p\nmid k_t$ for every position $t\ge2$ carrying a $+$.
+\item If $a-d>p$, every word has a position $t\ge2$ carrying a $+$ with $k_t=p$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) If $a=0$ any word works. If $1\le a\le p$, take $+^a-^d$: the $+$ at position $t\le a$ has $k_t=t-1\in\{1,\dots,p-1\}$ for $t\ge2$. If $a>p$, then $d\ge a-p\ge1$; take $+^p(-+)^{a-p}-^{d-a+p}$. The first $p$ letters see $k_t=t-1\le p-1$. After them $k=p$; in each block $-+$ the $-$ lowers $k$ to $p-1$ and the $+$ sees $k_t=p-1\in\{1,\dots,p-1\}$ and raises it back to $p$.
+(2) Let $t^*$ be the position of the last $+$. Then $k_{t^*}\ge(a-1)-d\ge p$, so the count, which starts at $k_1=0$ and changes by $\pm1$ per letter, passes from $p$ to $p+1$ at some letter at or before $t^*$; that letter is a $+$ at a position $t$ with $k_t=p$, and $t\ge2$ since $k_1=0$.
+\end{proof}
+
+Part~(2) shows that the hypothesis $e(F)\le p$ is exactly what this method can use; Proposition~\ref{prop:sharp}(1) shows that Theorem~\ref{thm:main} itself fails at excess $p+1$.
+
+\subsection{\texorpdfstring{Regularity at $\lambda=0$}{Regularity at lambda=0}}
+
+\begin{lemma}\label{lem:regular}
+Over an infinite field of characteristic $p$, under the hypotheses of \cite[Theorem~2.4]{WY} with $n\ge2$ and the fixed pairing, assume $e(F)\le p$ for every nonempty proper flat $F$. Let $\Delta\in\K[\lambda]$ be the least common multiple of the reduced denominators of the coordinates of $\theta$ in a fixed $\K$-basis of $V$. Then $\Delta\theta\in V[\lambda]$ and $\Delta(0)\ne0$.
+\end{lemma}
+
+\begin{proof}
+$\Delta\theta\in V[\lambda]$ by definition. Order the pairs as $(h_1,b_1),\dots,(h_N,b_N)$ ($h_t$ a form copy, $b_t$ its coordinate copy) and build $\eta_1,\dots,\eta_N$ by \cite[Proposition~4.1]{WY} with parameters $\lambda^{(t-1)}$, taking $Q$ at step $t$ to be the least common denominator $Q_{t-1}$ of the coordinates of $\eta_{t-1}$. By that proposition, the denominator of $Q_{t-1}\eta_t$ is a product of powers of the linear polynomials $\lambda^{(t-1)}_G=\lambda_G+k_t(G)$, $k_t(G)=\#\{s<t:h_s\in G\}-\#\{s<t:b_s\in G\}$, over flats $G$ with $h_t\in G$ and $b_t\notin G$; such $G$ are nonempty and proper. By induction, the least common denominator of the coordinates of $\eta_N=\theta$ divides a product $\Pi_\sigma$ of powers of such factors, taken over the steps $t$ of the ordering $\sigma$. Since $\theta$ does not depend on the ordering (Lemma~\ref{lem:audit}(vii)), $\Delta$ divides $\Pi_\sigma$ for every ordering $\sigma$.
+
+In $\K[\lambda]$, $\lambda_G+k$ ($k\in\mathbb{Z}$) is a scalar multiple of $\lambda_F$ only if $G=F$ (compare the linear parts; distinct labels have independent parameters) and $k=0$ in $\K$, that is $p\mid k$. And $\lambda_G+k$ vanishes at $\lambda=0$ exactly when $p\mid k$.
+
+Fix a nonempty proper flat $F$. Let $U_+$ be the pairs with $h\in F$, $b\notin F$, $U_-$ those with $h\notin F$, $b\in F$, and $U_0$ the rest; $a=|U_+|$, $d=|U_-|$. Pairs with $h,b\in F$ count once in each of $m_F^+=\#\{s:h_s\in F\}$ and $m_F^-=\#\{s:b_s\in F\}$, so $a-d=e(F)\le p$. Along an ordering, $k_t(F)$ rises by $1$ at a pair of $U_+$, falls by $1$ at a pair of $U_-$ and is unchanged at $U_0$. Take the word of Lemma~\ref{lem:order}(1), read $+$ as the pairs of $U_+$ and $-$ as those of $U_-$ (in any order within each), and put the pairs of $U_0$ after them; call this ordering $\sigma_F$. If $a\ge1$, the first pair $(L_i,x_j)$ lies in $U_+$ and $a_{ij}\ne0$, so replacing $x_j$ by $L_i$ in the coordinate basis gives a basis, and as in \cite[proof of Lemma~4.2]{WY} we may take $\eta_1=(x_j/L_i)\,\omega\in V$ and $\xi_1=0$ by \cite[Proposition~2.2(iii)]{WY}, since $\omega-(L_i/x_j)\eta_1=0$; this step introduces no denominator. A factor $\lambda_F+k$ enters $\Pi_{\sigma_F}$ only at a step $t\ge2$ of $U_+$, with $k=k_t(F)$, and $p\nmid k_t(F)$ by Lemma~\ref{lem:order}. Factors $\lambda_G+k$ with $G\ne F$ are not multiples of $\lambda_F$. By unique factorization $\lambda_F\nmid\Pi_{\sigma_F}$, hence $\lambda_F\nmid\Delta$.
+
+Every irreducible factor of $\Delta$ divides some $\Pi_\sigma$, so it is a scalar multiple of $\lambda_G+k$ for a nonempty proper flat $G$ and $k\in\mathbb{Z}$. If it vanished at $\lambda=0$, it would be a scalar multiple of $\lambda_G$, which we excluded. So $\Delta(0)\ne0$.
+\end{proof}
+
+\begin{remark}
+\cite[Lemma~4.2]{WY} takes for $\Delta$ the product of the reduced denominators; any common multiple of them built from the same irreducible factors serves equally. In characteristic $p$ the conclusion of \cite[Lemma~4.2]{WY} fails for the example of Proposition~\ref{prop:sharp}(1) over $\mathbb{F}_p(t)$: all other steps of the argument hold there (Lemma~\ref{lem:audit}, $n=p+1\ge2$), and they would give the false conclusion.
+\end{remark}
+
+\subsection{End of the proof}\label{sec:finish}
+With $\Delta$ from Lemma~\ref{lem:regular}, the proof of \cite[Theorem~2.4]{WY} applies: by (14) with $t=N$, $\Delta\omega-g\Delta\theta=D_\lambda(\Delta\Xi_N)$ is polynomial in $\lambda$, so by \cite[Lemma~3.4]{WY} it equals $D_\lambda\beta$ with $\beta\in\Omega^{n-2}[\lambda]$ (or $\beta=0$). Since $w_0=0$, setting $\lambda=0$ and dividing by $\Delta(0)\ne0$ gives $\omega-g\theta_0=\dd\zeta$ with $\theta_0=(\Delta\theta)(0)/\Delta(0)\in V$ and $\zeta=\beta(0)/\Delta(0)$. Write $\theta_0=(H/E)\omega$ \cite[Proposition~2.2(iii)]{WY}. By \cite[Lemma~2.3]{WY}, $1=\CT(PH/x^c)=[x^c](PH)=\sum_{0\le\alpha\le c}[x^\alpha]P\,[x^{c-\alpha}]H$, so $[x^\alpha]P\ne0$ for some $\alpha\le c$. This proves Theorem~\ref{thm:main}.
+
+\section{\texorpdfstring{Proofs of Proposition~\ref{prop:sharp} and the corollaries}{Proofs of Proposition 2 and the corollaries}}\label{sec:cor}
+
+\begin{proof}[Proof of Proposition~\ref{prop:sharp}]
+(1) In characteristic $p$, $L_1^p=\sum_jx_j^p$, so no monomial with all exponents at most $1$ appears ($p\ge2$). \eqref{eq:hall} reads $p+1\ge p+1$. The pairing uses every copy, so $c'=c$. The span of $L_1$ contains no $x_j$ (it has $p+1\ge2$ nonzero coefficients) and is not the whole space ($n\ge2$), so $\{L_1\}$ is a nonempty proper flat with $e=p+1-0$. Every flat containing $L_1$ and some $x_j$ has excess at most $p$, and flats without $L_1$ have negative excess, so the largest excess is $p+1$.
+(2) Every column is nonzero in every row, so $|J(S)|$ is the number of columns, $2r\ge2|S|$, respectively $2r-1\ge2|S|-1$. Every $r\times r$ submatrix is the all-ones matrix, with permanent $r!$, which is $0$ in $\K$ for $r\ge p$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:hall}]
+Take $L_i=\sum_ja_{ij}x_j$, $p_i=1$, $c_j=1$; \eqref{eq:hall} is the hypothesis. For any pairing and any flat, $e(F)\le m_F^+\le2r\le p$. Theorem~\ref{thm:main} gives $\alpha\le(1,\dots,1)$ with $[x^\alpha]\prod_iL_i\ne0$; $|\alpha|=r$, and this coefficient is the permanent of the submatrix on the columns $\{j:\alpha_j=1\}$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:kahn}]
+Let $L_i=\sum_ja_{ij}x_j$ be the rows, $p_i=1$, $c_j=2$. The rows in $S$ are linearly independent and supported on $J(S)$, so $|J(S)|\ge|S|$ and \eqref{eq:hall} holds. Since $\sum_jc_j=2n=\sum_i(p_i+1)$, every pairing has $c'=c$. A proper flat $F$ contains at most $n-1$ rows, because they are independent and $\dim\spa F\le n-1$; so $e(F)\le2(n-1)$, which is at most $p-1$ when $n\le(p+1)/2$. Theorem~\ref{thm:main} gives $\alpha\le(2,\dots,2)$ with $|\alpha|=n$ and $[x^\alpha]P\ne0$, $P=\prod_iL_i$. Let $T$ consist of column $j$ of the first copy of $A$ for every $j$ with $\alpha_j\ge1$ and column $j$ of the second copy for every $j$ with $\alpha_j=2$. The $n\times n$ submatrix of $[A\ A]$ on $T$ has permanent $\bigl(\prod_j\alpha_j!\bigr)[x^\alpha]P$ \cite[proof of Theorem~1.1]{WY}: each term of the coefficient of $x^\alpha$ is counted once for each of the $\prod_j\alpha_j!$ ways to assign the factors to the labelled columns. As $\alpha_j!\in\{1,2\}$ and $p$ is odd, this is nonzero. This proves~(1).
+
+For (2) and (3) let $n=(p+3)/2$, so $2(n-1)=p+1$ and $2(n-2)=p-1$. A proper flat with at most $n-2$ rows has $e(F)\le p-1$. A proper flat containing the $n-1$ rows $L_i$, $i\ne k$, has span $H_k=\spa\{L_i:i\ne k\}$; writing $b_k$ for column $k$ of $A^{-1}$, the coefficient vectors satisfy $\langle L_i,b_k\rangle=\delta_{ik}$, so $H_k=\{v:\langle v,b_k\rangle=0\}$. The flat $F_k=\cA\cap H_k$ does not contain $L_k$ and contains $x_j$ exactly when $(A^{-1})_{jk}=0$. Hence $e(F_k)=2(n-1)-2z_k=p+1-2z_k$, where $z_k$ is the number of zero entries of column $k$ of $A^{-1}$. So every nonempty proper flat has excess at most $p$ if and only if $z_k\ge1$ for all $k$, which is~(3). Under this condition Theorem~\ref{thm:main} applies and the argument of~(1) gives~(2).
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:two}]
+The columns of $A$ and of $B$ are disjoint sets of columns of $[A\ B]$, and in each the rows of $S$ have nonzero entries in at least $|S|$ columns (as in the proof of Corollary~\ref{cor:kahn}). So $|J(S)|\ge2|S|$, and Corollary~\ref{cor:hall} applies with $r=n\le\lfloor p/2\rfloor$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:oneless}]
+We follow \cite[proof of Theorem~5.1]{WY}. Take new variables $x'_1,\dots,x'_n,u,v$ and the $2r$ forms $M_i=L_i(x)+u+v$, $M'_i=L_i(x')+u-v$, each with exponent $1$, and bound $1$ on all $2n+2$ variables. Both $u$ and $v$ occur in every form (in characteristic $2$, $u-v=u+v$). For a nonempty set of forms with index sets $S$ (among the $M_i$) and $T$ (among the $M'_i$), the variables occurring number at least $2+|J(S)|+|J(T)|$, with $|J(\emptyset)|=0$; this is at least $2|S|+2|T|$ whether $S$, $T$ or both are nonempty. So \eqref{eq:hall} holds, and every flat has $e(F)\le m_F^+\le4r\le p$. By Theorem~\ref{thm:main}, $\prod_iM_iM'_i$ has a monomial with nonzero coefficient and all exponents at most $1$.
+
+Let $P=\prod_iL_i$ and suppose every monomial of $P$ with all exponents at most $1$ has coefficient $0$. Write $\prod_iM_i=P(x)+(u+v)Q$ and $\prod_iM'_i=P(x')+(u-v)R$, with $Q$ a polynomial in $x,u,v$ and $R$ in $x',u,v$. In $P(x)\prod_iM'_i$ the coefficient of $x^\alpha y$ ($y$ a monomial in $x',u,v$) is $[x^\alpha]P$ times a coefficient of $\prod_iM'_i$, which is $0$ when $\alpha\le(1,\dots,1)$; likewise for $(u+v)Q\,P(x')$ with the roles of $x$ and $x'$ exchanged. The remaining term is $(u^2-v^2)QR$, every monomial of which has exponent at least $2$ in $u$ or in $v$. So $\prod_iM_iM'_i$ has no monomial with nonzero coefficient and all exponents at most $1$, a contradiction. Hence $P$ has such a monomial, $x^\alpha$ with $|\alpha|=r$, and its coefficient is an $r\times r$ permanent of $A$.
+\end{proof}
+
+\section{Verification}\label{sec:verify}
+
+The statements are proved on paper above. All computations are over prime fields $\mathbb{F}_p$ with $p\in\{2,3,5,7,11,13,17\}$ (the values for each test are given below) and over $\mathbb{Q}$. The programs test them on finite cases; they do not check the proofs, and they do not check \cite{WY}. Both scripts use Python~3 with the standard library only, exact arithmetic in prime fields and in $\mathbb{Q}$ (\texttt{fractions}), and refuse to run under \texttt{python3 -O}.
+\begin{verbatim}
+cd verify
+python3 check.py
+python3 stress.py
+\end{verbatim}
+On an Apple M5 Max (macOS, Python 3, one thread), \texttt{check.py} takes 25~s and \texttt{stress.py} 17~s. Their last lines, printed only after every assertion holds, are quoted in the archive README.
+
+\texttt{check.py} asserts: Lemma~\ref{lem:order} for $p\le13$ and $a,d\le2p+3$ (2{,}260 cases), and by brute force over all words for $p\in\{2,3,5\}$, $a+d\le12$ (243 cases) that no word works when $a-d>p$; Proposition~\ref{prop:sharp} for $p\le7$ (8 line examples, computing all flats, and 23 all-ones matrices, including $J_{r\times2r}$ for $r\le\lfloor p/2\rfloor$, where the conclusion holds); Corollary~\ref{cor:kahn} on all of $\mathrm{GL}_2(\mathbb{F}_3)$ and $\mathrm{GL}_2(\mathbb{F}_5)$ and random matrices with $n=(p+1)/2$ up to $p=13$ (804 matrices, flat excess computed from all flats and the permanents by a subset recursion), and at $n=(p+3)/2$ for $p=5,7$ the equivalence of part~(3) and the conclusion of part~(2) (370 matrices); Corollary~\ref{cor:two} on all 230{,}400 pairs in $\mathrm{GL}_2(\mathbb{F}_5)^2$ (4{,}096 with both permanents zero, the others being immediate) and 266 random pairs up to $p=13$; Corollary~\ref{cor:hall} on 425 random sparse matrices satisfying its Hall condition ($(p,r)=(2,1),(3,1),(5,2),(7,3),(11,5),(13,6)$) and Corollary~\ref{cor:oneless} on 150 ($(p,r)=(13,3),(17,4)$); Theorem~\ref{thm:main} in weighted form on 360 random instances over $\mathbb{F}_3$, $\mathbb{F}_5$, $\mathbb{F}_7$ with $n\le4$, $r\le3$, exponents $p_i\le3$ and bounds $c_j\le4$ that satisfy \eqref{eq:hall} and have all excesses at most $p$ (217 with some $p_i>1$; 141 generated instances with larger excess were set aside); the identity $\perm=\bigl(\prod_j\alpha_j!\bigr)[x^\alpha]P$ (135 cases); and, for the 2 matrices over $\mathbb{F}_{11}$ listed in \texttt{verify/check.py} (test T10), invertibility, full indecomposability, the vanishing of all $(n-1)\times(n-1)$ subpermanents, a configuration of \cite[Proposition~5]{Kirkup} in $[A\ A]$, and the conclusion of Corollary~\ref{cor:kahn}. Finally it runs the exchange construction of \cite[Lemma~3.2, Proposition~4.1]{WY} for $A=\bigl(\begin{smallmatrix}1&1&1\\1&2&0\\0&1&1\end{smallmatrix}\bigr)$ with the Hall pairing $L_1\mapsto\{x_1,x_3\}$, $L_2\mapsto\{x_1,x_2\}$, $L_3\mapsto\{x_2,x_3\}$, in exact rational arithmetic with all parameters $\lambda_a=p^{10}$ ($p=5,7$; reference form $q=(1, 3, 2)$) and the pairs in a fixed order. Of the 40 divisions by a parameter sum (both primes together), 12 are by non-units of $\mathbb{Z}_{(p)}$ (a shift $k$ divisible by $p$, as in Figure~\ref{fig:order}(a)); nevertheless the final form $H$ has $p$-integral coefficients and $[x^c](PH)\equiv1\pmod{p^{10}}$ for $c=(2,2,2)$, as Theorem~\ref{thm:main} predicts at $\lambda=0$, where only the reduced denominators of $\theta$ matter (Lemma~\ref{lem:regular}).
+
+\texttt{stress.py} recomputes by other routes: nonzero permanents by brute force over column sets and permutations against the subset recursion and against the coefficient formulation (720 comparisons); the flats by testing every subset of labels for closedness (52 lists); the excess at $n=(p+3)/2$ by the formula $p+1-2z_k$ of the proof of Corollary~\ref{cor:kahn}; and the threshold of Lemma~\ref{lem:order} by a search over states (1{,}360 cases). As a calibration it checks every pair $A,B\in\mathrm{GL}_3(\mathbb{F}_3)$ for $[A\ B]$ by reduction to one $A$ per orbit of $A\mapsto PAQ$ ($P,Q$ monomial) among the 3{,}312 matrices with zero permanent (7 orbits, 23{,}184 pairs); this case already follows from \cite[Theorem~2.3]{Yu99}. It confirms excess exactly $p+1$ on 16 matrices at $n=(p+3)/2$ with a column of $A^{-1}$ free of zeros, and rejects 9 altered copies of \texttt{check.py} (ordering bound $p+1$; blocks $-+$ replaced by $+-$; row weight $p_i+2$; column criterion negated; exponent bound off by one; factorial dropped; parameter shift omitted; weighted Hall condition weakened; Hall condition weakened), each by the assertions of \texttt{check.py}.
+
+\section{Scope and limits}\label{sec:scope}
+\begin{itemize}
+\item No statement of this paper is claimed as new. Theorem~\ref{thm:main}, Proposition~\ref{prop:sharp}(1) and Corollaries~\ref{cor:hall}--\ref{cor:oneless} (apart from Corollary~\ref{cor:kahn}(3)) are contained in the earlier preprint \cite{JM}, and small cases of Corollary~\ref{cor:kahn}(1)--(2) in \cite{PW,WP} (Table~\ref{tab:credit}). We did not check the proofs of \cite{JM} beyond those listed in the Correction section, or the computation behind \cite[Theorem~2.1]{WP}; our proofs do not use them.
+\item Our proof of Theorem~\ref{thm:main} rests on the steps of \cite{WY} marked ``unchanged'' in Table~\ref{tab:map}. We read \cite{WY} (v1, the only version on 21 December 2026) in its source and checked each of those steps in characteristic $p$, but we did not rewrite them; \cite{WY} is an unrefereed preprint whose proof, its authors state, was obtained with the help of an AI system. Our proofs were read by AI referees, not by specialists; the paper is not peer reviewed.
+\item We did not reproduce Yu's report \cite[\S2]{Yu99} that Kahn's conjecture was verified for $n\le4$; the report gives no details.
+\item The largest $r$ in Corollaries~\ref{cor:hall} and~\ref{cor:oneless}, Kahn's conjecture for $n>(p+3)/2$ (and at $n=(p+3)/2$ without the column condition), the two-matrix version for $n>\lfloor p/2\rfloor$, and the Alon--Jaeger--Tarsi conjecture are not addressed here; for results beyond ours on these questions see \cite{JM,PW,WP}.
+\item We read \cite{ALM91} and \cite{AT89} only through \cite{Yu99} and \cite{FC}. We read \cite{Zhou} in its Zenodo version of 18 December 2026 and in the copy hexagon:2612.03157v2; the statement numbers we cite agree in both. We read \cite{Yu26} in its HAL copy, \cite{Kirkup} in its arXiv v1 source, and \cite{Davis} in the GitHub repository named in the reference list. We read \cite{JM} and \cite{Jaf} in their Hexagon PDFs (version~1) and \cite{PW,WP} in their Zenodo PDFs, \cite{WP} also in its \LaTeX{} source, on 24 December 2026.
+\item The computations are finite tests. No part of this paper is formalised in a proof assistant.
+\end{itemize}
+
+\section{AI disclosure}
+Text and code were produced with substantial help from AI systems; the author directed the work.
+
+\begingroup\raggedright
+\begin{thebibliography}{99}
+\bibitem{ALM91} N.~Alon, N.~Linial and R.~Meshulam, Additive bases of vector spaces over prime fields, \emph{J. Combin. Theory Ser. A} 57 (1991), 203--210. doi:10.1016/0097-3165(91)90045-I.
+\bibitem{AT89} N.~Alon and M.~Tarsi, A nowhere-zero point in linear mappings, \emph{Combinatorica} 9 (1989), 393--395. doi:10.1007/BF02125351.
+\bibitem{Davis} C.~Davis, A logarithmic period for the Saxton--Yu permanent conjecture, online manuscript, 14 December 2026, \url{https://itsdavis.com/solved-conjectures/results/saxton-yu/}; read in the GitHub repository 1337isnot1337/solved-conjectures, file \texttt{results/saxton-yu/PROOF.md} (commit 117e9092).
+\bibitem{FC} The Formal Conjectures Authors, Kahn's permanent conjecture, file \texttt{FormalConjectures/Other/KahnPermanentConjecture.lean}, GitHub repository google-deepmind/formal-conjectures, commit cadec7f0 (pull request 10661, merged 19 December 2026). \url{https://github.com/google-deepmind/formal-conjectures/blob/cadec7f0d6c642a1f53ac59231f04a944b3e7fd8/FormalConjectures/Other/KahnPermanentConjecture.lean}.
+\bibitem{Hall} P.~Hall, On representatives of subsets, \emph{J. London Math. Soc.} s1-10 (1935), 26--30. doi:10.1112/jlms/s1-10.37.26.
+\bibitem{Jaf} A.~Jafari, The strong Alon--Tarsi basis conjecture in prime characteristic, preprint, Hexagon, 19 December 2026. hexagon:2612.04492v1, \url{https://hexagonmath.org/2612.04492v1}.
+\bibitem{JM} A.~Jafari and M.~J.~Moghaddamzadeh, On the support of a product of linear forms, weighted permanents and additive bases, preprint, Hexagon, 20 December 2026. hexagon:2612.05078v1, \url{https://hexagonmath.org/2612.05078v1}.
+\bibitem{Kirkup} G.~A.~Kirkup, Minimal primes over permanental ideals, \emph{Trans. Amer. Math. Soc.} 360 (2008), 3751--3771. doi:10.1090/S0002-9947-08-04340-7, arXiv:math/0510025v1; statement numbers refer to the arXiv version.
+\bibitem{Keevash} P.~Keevash, A proof of the Additive Basis Conjecture, preprint (2026). arXiv:2612.28575v1.
+\bibitem{PW} Q.~Peng and P.~Wu, The Alon--Jaeger--Tarsi conjecture for primes at least 37, Zenodo, version 1.0.0, 10 December 2026. doi:10.5281/zenodo.25056221.
+\bibitem{WY} H.~Wu and N.~Yang, Proof of the Weighted Permanent Conjecture, preprint, 17 December 2026. arXiv:2612.29378v1.
+\bibitem{WP} P.~Wu and Q.~Peng, Fibre multiplicity and cube ideals in the Alon--Jaeger--Tarsi problem below 37, Zenodo, version 1.0.0, 11 December 2026. doi:10.5281/zenodo.25063292.
+\bibitem{Yu99} Y.~Yu, The permanent rank of a matrix, \emph{J. Combin. Theory Ser. A} 85 (1999), 237--242. doi:10.1006/jcta.1998.2904. Read in the preprint version, DIMACS Technical Report 98-42 (1998); statement numbers refer to that version.
+\bibitem{Yu26} Y.~Yu, The permanent rank of a matrix (Part Two), Preprints.org (2026). doi:10.20944/preprints202603.0035.v1. Read in the copy hal-05527398v1 (\url{https://hal.science/hal-05527398v1}), deposited on HAL on 25 February 2026.
+\bibitem{Yu25} Y.~Yu, The permanent rank of a matrix (Part Three): note on the additive basis conjecture, preprint (2025). arXiv:2510.01300v2.
+\bibitem{Zhou} Z.~Zhou, Additive bases over prime fields via a weighted Koszul complex, Zenodo, version of 18 December 2026 (record 25395958). doi:10.5281/zenodo.25294993. The PDF is titled ``Additive bases in finite abelian $p$-groups via weighted Koszul complexes''; also hexagon:2612.03157v2, with the same statement numbers.
+\end{thebibliography}
+\endgroup
+
+\end{document}

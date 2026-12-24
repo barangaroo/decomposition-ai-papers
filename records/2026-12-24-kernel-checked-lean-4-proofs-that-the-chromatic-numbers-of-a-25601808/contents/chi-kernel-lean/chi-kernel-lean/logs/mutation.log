@@ -1,0 +1,16 @@
+# mutation: in a copy of lean/, ChiLean/Kernel5Data.lean, lattice basis entry L[0][0] changed from 694 to 695
+$ lake build ChiLean.Kernel5
+✔ [8929/8931] Built ChiLean.Kernel5Data (15s)
+✖ [8930/8931] Building ChiLean.Kernel5Check (134s)
+trace: (lean invocation line removed: it contained local paths)
+error: ChiLean/Kernel5Check.lean:8:2: Tactic `decide` proved that the proposition
+  checkHeader kernel5Cert 124 = true
+is false
+info: ChiLean/Kernel5Check.lean:19:0: 'ChiLean.kernel5_header_ok' depends on axioms: [sorryAx]
+info: ChiLean/Kernel5Check.lean:20:0: 'ChiLean.kernel5_verts_ok' does not depend on any axioms
+info: ChiLean/Kernel5Check.lean:21:0: 'ChiLean.kernel5_halfspaces_ok' does not depend on any axioms
+info: ChiLean/Kernel5Check.lean:22:0: 'ChiLean.kernel5_sublattice_ok' depends on axioms: [propext]
+Some required targets logged failures:
+- ChiLean.Kernel5Check
+error: build failed
+# exit code 1 (nonzero expected); wall time 157 s

@@ -1,0 +1,1232 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,amsmath}
+\usepackage[margin=1.0in]{geometry}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\usepackage{tikz}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\wt}{wt}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\PAut}{PAut}
+\newcommand{\T}{\mathsf{T}}
+
+\title[Bilinear complexity of small finite field extensions]{Lower bounds and exact values for the bilinear complexity of multiplication in small extensions of finite fields}
+\author{Aditya Reddy Pullagurla}
+\address{decomposition.ai\\ ORCID: \url{https://orcid.org/0009-0005-2870-4637}}
+\email{aditya@outlook.com.au}
+\date{24 December 2026. Zenodo version 2, DOI 10.5281/zenodo.25596801 (version~1: 10.5281/zenodo.24553239). Preprint, not peer reviewed.}
+\subjclass[2020]{Primary 68Q17; Secondary 12E20, 12Y05, 15A69, 17A35, 94B05}
+\keywords{Bilinear complexity; tensor rank; multiplication in finite fields; semifields; linear codes; computer-assisted proof}
+
+\begin{document}
+
+\begin{abstract}
+We prove lower bounds for the bilinear complexity of multiplication in every
+division algebra of dimension $n$ over $\F_q$, with no assumption of associativity,
+commutativity or a unit, for seven small pairs $(q,n)$. For the field extensions this gives
+$\mu_5(6)=13$ exactly, and $\mu_3(6)\in[14,15]$, $\mu_2(7)\in[19,22]$, $\mu_4(7)\in[16,17]$ and
+$\mu_2(8)\in[22,24]$; the previous lower bounds were $12$, $12$, $18$, $15$ and $20$. For
+$(q,n)=(4,5)$ and $(4,6)$ the field values $\mu_4(5)=11$ and $\mu_4(6)=14$ were announced
+earlier by others~\cite{Kg,Dy}, with a Lean~4 proof in~\cite{Dy}; there our new content is
+the extension of the lower bounds $11$ and $13$ to all division algebras. For $\F_{5^6}$ we give an explicit symmetric algorithm of length $13$ obtained by
+interpolation on an elliptic curve. As corollaries, cyclic and negacyclic convolution of
+length $7$ over $\F_3$ have bilinear complexity in $[15,16]$, and the product of two binary
+polynomials with $8$ coefficients has bilinear complexity at least $22$. The proofs use the
+three linear codes that a bilinear algorithm of length $R$ defines. They are pairwise mutually
+intersecting $[R,n,\ge n]_q$ codes, and the third code must avoid the zero set of a
+determinant. We classify the codes up to equivalence, reduce by symmetry, and exclude all
+remaining cases by exhaustive exact computation, each decisive step done by at least two
+independently written programs.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $\F_q$ be a finite field. A \emph{division algebra} over $\F_q$ is a finite-dimensional
+$\F_q$-vector space $D$ with an $\F_q$-bilinear multiplication $D\times D\to D$ that has no
+zero divisors. We do not assume associativity, commutativity or a unit, so finite field
+extensions and finite semifields are both included. The \emph{rank} (bilinear complexity)
+$R_{\F_q}(D)$ is the least $R$ such that
+\[
+x\cdot y=\sum_{r=1}^{R}a_r(x)\,b_r(y)\,c_r\qquad(x,y\in D)
+\]
+for linear forms $a_r,b_r$ on $D$ and elements $c_r\in D$. For $D=\F_{q^n}$ this is the
+bilinear complexity $\mu_q(n)$ of multiplication in $\F_{q^n}$ over $\F_q$. The symmetric
+complexity $\mu_q^{\mathrm{sym}}(n)$ requires $a_r=b_r$, so $\mu_q(n)\le\mu_q^{\mathrm{sym}}(n)$.
+The survey of Ballet et al.~\cite{BPRRRC} describes the theory, which goes back to
+Chudnovsky and Chudnovsky~\cite{CC}, and the general framework is in~\cite{BCS}.
+
+For large $q$ the value is known: $\mu_q(n)=2n-1$ when $n\le q/2+1$ \cite[Theorem~2.2]{BPRRRC}.
+For small $q$ and moderate $n$ very few exact values are known. The upper bounds come from
+interpolation on curves~\cite{CC,R,CO,BBP}. The general lower bound is the code bound of
+Brockett and Dobkin~\cite{BD} (given there over $\F_2$, according to~\cite[Section~2.3]{LS},
+which points to~\cite[Theorem~18.4]{BCS} for the $q$-ary form): a bilinear algorithm of length $R$ for an $n$-dimensional
+division algebra gives a linear $[R,n,\ge n]_q$ code, so $R_{\F_q}(D)\ge N_q(n,n)$, the least
+length of such a code. Exhaustive searches for optimal formulae over $\F_2$ and $\F_3$ were
+made by Barbulescu, Detrey, Estibals and Zimmermann~\cite{BDEZ} and by Covanov~\cite{Cov}.
+Lavrauw and Sheekey~\cite{LS} determined the rank of all semifields of order $16$ and $81$,
+using a generalisation of the Brockett--Dobkin correspondence between decompositions and
+linear codes. Each of the three factor matrices of a decomposition of a semifield generates
+such a code~\cite[Section~2.3]{LS}; see also~\cite[Section~3.1]{DLS}. Dumas, Lia and
+Sheekey~\cite{DLS} used the uniqueness of the
+$[10,5,5]_3$ code to prove $\mu_3(5)=11$~\cite[Theorem~6]{DLS}, and
+tabulated the known values over $\F_2$ and $\F_3$. Wang~\cite{Wang} proved automated lower
+bounds for polynomial multiplication and convolutions over $\F_2$ and $\F_3$.
+
+\subsection{Results}
+
+\begin{theorem}\label{thm:main}
+Every division algebra $D$ over $\F_q$ of dimension $n$ satisfies the following bounds.
+\begin{enumerate}
+\item If $(q,n)=(4,5)$, then $R_{\F_4}(D)\ge11$. Hence $\mu_4(5)=\mu_4^{\mathrm{sym}}(5)=11$, a value announced earlier in~\cite{Kg,Dy}.
+\item If $(q,n)=(5,6)$, then $R_{\F_5}(D)\ge13$. Hence $\mu_5(6)=\mu_5^{\mathrm{sym}}(6)=13$.
+\item If $(q,n)=(3,6)$, then $R_{\F_3}(D)\ge14$. Hence $14\le\mu_3(6)\le15$.
+\item If $(q,n)=(4,6)$, then $R_{\F_4}(D)\ge13$. Hence $13\le\mu_4(6)\le14$; the value $\mu_4(6)=14$ was announced earlier in~\cite{Kg,Dy}.
+\item If $(q,n)=(2,7)$, then $R_{\F_2}(D)\ge19$. Hence $19\le\mu_2(7)\le22$.
+\item If $(q,n)=(4,7)$, then $R_{\F_4}(D)\ge16$. Hence $16\le\mu_4(7)\le17$.
+\item If $(q,n)=(2,8)$, then $R_{\F_2}(D)\ge22$. Hence $22\le\mu_2(8)\le24$.
+\end{enumerate}
+The proofs of all seven lower bounds are computer-assisted.
+\end{theorem}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}lllll@{}}
+\toprule
+ & previous interval & source of previous lower end & source of upper end & new\\
+\midrule
+$\mu_4(5)$ & $[10,11]^\dagger$ & code bound $N_4(5,5)=10$ & \cite[Table~2]{BPRRRC}, \cite[Table~3]{BBP} & $11^\dagger$\\
+$\mu_5(6)$ & $[12,13]$ & code bound $N_5(6,6)=12$ & \cite[Prop.~4.3(b)]{R}; Section~\ref{sec:f56} & $13$\\
+$\mu_3(6)$ & $[12,15]$ & \cite[Table~1]{DLS} & \cite[Table~2]{BPRRRC} & $[14,15]$\\
+$\mu_4(6)$ & $[12,14]^\dagger$ & code bound $N_4(6,6)=12$ & \cite[Table~2]{BPRRRC}, \cite[Table~3]{BBP} & $[13,14]^\dagger$\\
+$\mu_2(7)$ & $[18,22]$ & \cite[Table~1]{DLS} & \cite[Table~2]{BPRRRC} & $[19,22]$\\
+$\mu_4(7)$ & $[15,17]$ & code bound $N_4(7,7)=15$ & \cite[Table~2]{BPRRRC}, \cite[Table~3]{BBP} & $[16,17]$\\
+$\mu_2(8)$ & $[20,24]$ & \cite[Table~1]{DLS} & \cite[Table~2]{BPRRRC} & $[22,24]$\\
+\bottomrule
+\end{tabular}
+\caption{Previous and new intervals. The upper bounds in \cite[Table~2]{BPRRRC} are for
+$\mu^{\mathrm{sym}}_q(n)$, hence also for $\mu_q(n)$. Table numbers refer to the arXiv versions
+listed in the references. $^\dagger$For fields, $\mu_4(5)=11$ and $\mu_4(6)=14$ were announced
+earlier in~\cite{Kg} and~\cite{Dy} (Section~1.2); the previous intervals in these two rows are
+the published ones before those announcements, and the new content of these rows is the bound
+for every division algebra of that dimension.}\label{tab:intervals}
+\end{table}
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=0.62cm,y=0.55cm]
+\draw[gray!25] (10,0.4) -- (10,8.4);
+\draw[gray!25] (11,0.4) -- (11,8.4);
+\draw[gray!25] (12,0.4) -- (12,8.4);
+\draw[gray!25] (13,0.4) -- (13,8.4);
+\draw[gray!25] (14,0.4) -- (14,8.4);
+\draw[gray!25] (15,0.4) -- (15,8.4);
+\draw[gray!25] (16,0.4) -- (16,8.4);
+\draw[gray!25] (17,0.4) -- (17,8.4);
+\draw[gray!25] (18,0.4) -- (18,8.4);
+\draw[gray!25] (19,0.4) -- (19,8.4);
+\draw[gray!25] (20,0.4) -- (20,8.4);
+\draw[gray!25] (21,0.4) -- (21,8.4);
+\draw[gray!25] (22,0.4) -- (22,8.4);
+\draw[gray!25] (23,0.4) -- (23,8.4);
+\draw[gray!25] (24,0.4) -- (24,8.4);
+\draw[gray!25] (25,0.4) -- (25,8.4);
+\draw[gray!25] (26,0.4) -- (26,8.4);
+\draw[->] (9,0.4) -- (27,0.4) node[right] {\small rank};
+\draw (10,0.4) -- (10,0.25) node[below] {\scriptsize 10};
+\draw (12,0.4) -- (12,0.25) node[below] {\scriptsize 12};
+\draw (14,0.4) -- (14,0.25) node[below] {\scriptsize 14};
+\draw (16,0.4) -- (16,0.25) node[below] {\scriptsize 16};
+\draw (18,0.4) -- (18,0.25) node[below] {\scriptsize 18};
+\draw (20,0.4) -- (20,0.25) node[below] {\scriptsize 20};
+\draw (22,0.4) -- (22,0.25) node[below] {\scriptsize 22};
+\draw (24,0.4) -- (24,0.25) node[below] {\scriptsize 24};
+\draw (26,0.4) -- (26,0.25) node[below] {\scriptsize 26};
+\node[left] at (9,8) {\small $\mu_4(5)^\dagger$};
+\draw[line width=5pt, gray!45] (9.85,8) -- (11.15,8);
+\draw[line width=2.2pt, black] (10.85,8) -- (11.15,8);
+\fill (11,8) circle (2.6pt);
+\draw[line width=0.9pt] (11,8) circle (5pt);
+\node[left] at (9,7) {\small $\mu_5(6)$};
+\draw[line width=5pt, gray!45] (11.85,7) -- (13.15,7);
+\draw[line width=2.2pt, black] (12.85,7) -- (13.15,7);
+\fill (13,7) circle (2.6pt);
+\node[left] at (9,6) {\small $\mu_3(6)$};
+\draw[line width=5pt, gray!45] (11.85,6) -- (15.15,6);
+\draw[line width=2.2pt, black] (13.85,6) -- (15.15,6);
+\fill (14,6) circle (2.6pt);
+\node[left] at (9,5) {\small $\mu_4(6)^\dagger$};
+\draw[line width=5pt, gray!45] (11.85,5) -- (14.15,5);
+\draw[line width=2.2pt, black] (12.85,5) -- (14.15,5);
+\fill (13,5) circle (2.6pt);
+\draw[line width=0.9pt] (14,5) circle (5pt);
+\node[left] at (9,4) {\small $\mu_2(7)$};
+\draw[line width=5pt, gray!45] (17.85,4) -- (22.15,4);
+\draw[line width=2.2pt, black] (18.85,4) -- (22.15,4);
+\fill (19,4) circle (2.6pt);
+\node[left] at (9,3) {\small $\mu_4(7)$};
+\draw[line width=5pt, gray!45] (14.85,3) -- (17.15,3);
+\draw[line width=2.2pt, black] (15.85,3) -- (17.15,3);
+\fill (16,3) circle (2.6pt);
+\node[left] at (9,2) {\small $\mu_2(8)$};
+\draw[line width=5pt, gray!45] (19.85,2) -- (24.15,2);
+\draw[line width=2.2pt, black] (21.85,2) -- (24.15,2);
+\fill (22,2) circle (2.6pt);
+\node[left] at (9,1) {\small $R(P_8)$ over $\F_2$};
+\draw[line width=5pt, gray!45] (20.85,1) -- (26.15,1);
+\draw[line width=2.2pt, black] (21.85,1) -- (26.15,1);
+\fill (22,1) circle (2.6pt);
+\end{tikzpicture}
+\caption{Intervals for the bilinear complexity before (grey) and after (black) this paper; the dot is the new lower bound. In the rows marked $\dagger$ the black bar is our bound for every division algebra of that dimension, and the ring marks the field value ($\mu_4(5)=11$, $\mu_4(6)=14$) announced earlier in \cite{Kg} and \cite{Dy}; the grey bars are the published intervals before those announcements. Rows one to seven are Table~\ref{tab:intervals}; the last row is the product of two binary polynomials with $8$ coefficients (Corollary~\ref{cor:p8}; previous interval $[21,26]$ from \cite[Tables~1 and~4]{Wang}). A single point means the value is determined.}\label{fig:intervals}
+\end{figure}
+
+Table~\ref{tab:intervals} lists the sources, and Figure~\ref{fig:intervals} shows the intervals. The code bounds $N_4(5,5)=10$, $N_5(6,6)=12$ and
+$N_4(6,6)=12$ are attained by the Griesmer bound~\cite{Gri} (proved there for binary codes;
+we use its $q$-ary form, which~\cite{Zh} attributes to Solomon and Stiffler~\cite{SS} and
+proves in~\cite[Lemma~4.1]{Zh}). For $(q,n)=(4,7)$ the Griesmer
+bound gives $14$, and $N_4(7,7)=15$ because no $[14,7,7]_4$ code exists (version~1 cited
+Greenough and Hill~\cite{GH} for this). Shortening such a
+code four times would give a $[10,3,7]_4$ code, and none exists: its columns would form a
+$(10,3)$-arc in $\mathrm{PG}(2,4)$, a set of $10$ points with at most $3$ on any line, whereas
+the largest $(n,3)$-arc in $\mathrm{PG}(2,4)$ has $9$ points. This classical fact has a short
+proof, given in Appendix~\ref{app:arc}, and our programs also confirm it by exhaustive search. Cotardo and Zullo~\cite[Table~1]{CZ} list the intervals $10$--$11$,
+$12$--$14$, $14$--$22$, $14$--$17$ and $16$--$24$ for $\mu^{\mathrm{sym}}_q(n)$ at
+$(q,n)=(4,5)$, $(4,6)$, $(2,7)$, $(4,7)$ and $(2,8)$, and $12$--$15$ at $(3,6)$. For
+$\mu_3(6)$ the bound $13$ was known for symmetric algorithms~\cite[Table~3]{BDEZ} and for
+partially symmetric algorithms, that is, with $L=R$ in the notation of~\cite[Lemma~9]{DLS}. Table~3 of~\cite{BDEZ}
+contains no general lower bound for $\F_{2^7}$ or $\F_{2^8}$; for $\F_{2^7}$ it reports a
+symmetric search with no solution of length $15$.
+
+For $(5,6)$ we know of no paper that states $\mu_5(6)\le13$. It follows from
+\cite[Prop.~4.3(b)]{R}, and Section~\ref{sec:f56} gives the algorithm explicitly
+(Proposition~\ref{prop:f56upper}).
+
+Two corollaries follow; they are proved in Section~\ref{sec:cor}.
+
+\begin{corollary}\label{cor:c7}
+$15\le R_{\F_3}\bigl(\F_3[x]/(x^7-1)\bigr)=R_{\F_3}\bigl(\F_3[x]/(x^7+1)\bigr)\le16$.
+\end{corollary}
+
+Wang~\cite[Tables~5 and~7]{Wang} lists the lower bound $13$ and the upper bound $16$ for both
+algebras. The lower bound $15$ was first deposited in~\cite{P3}; it was later stated
+independently in~\cite[Theorem~4.3]{S42}.
+
+\begin{corollary}\label{cor:p8}
+The bilinear map $\F_2^8\times\F_2^8\to\F_2^{15}$ that multiplies two binary polynomials of
+degree at most $7$ has bilinear complexity at least $22$.
+\end{corollary}
+
+The previous lower bound was $21$ and the best known upper bound is $26$~\cite[Tables~1
+and~4]{Wang}. In the same way, parts~(3) and~(5) of Theorem~\ref{thm:main} give the lower
+bounds $14$ and $19$ for the products of polynomials with $6$ coefficients over $\F_3$ and
+with $7$ coefficients over $\F_2$. These two bounds were already proved by Wang
+\cite[Table~1]{Wang}, and the later preprint~\cite{S42} states the stronger values
+$R_{\F_3}(P_6)=15$~\cite[Theorem~3.2]{S42} and $R_{\F_2}(P_7)\ge20$~\cite[Theorem~3.6]{S42}.
+For $P_8$ over $\F_2$ it lists the interval $[21,26]$~\cite[Table~1]{S42}, so
+Corollary~\ref{cor:p8} is above it.
+
+\subsection{Method and earlier versions}
+
+All seven proofs use one reduction (Section~\ref{sec:method}). A decomposition of length $R$
+gives three $[R,n,\ge n]_q$ codes $C_1,C_2,C_3$, one for each factor of the structure tensor.
+These codes are pairwise mutually intersecting, and every nonzero word of $C_3$ must lie
+outside the zero set of $w\mapsto\det(G_1\diag(w)G_2^\T)$, where $G_1,G_2$ generate $C_1,C_2$.
+The pair $(C_1,C_2)$ is the classical one~\cite{BD}, and the observation that all three
+factor matrices give such codes is in~\cite[Section~2.3]{LS} (see also~\cite[Section~3.1]{DLS}). We add an exact classification of the codes of length $N_q(n,n)$ or
+$N_q(n,n)+1$, a reduction by the symmetries of the problem, and linear constraints from the
+Cauchy--Binet formula that make the remaining search over diagonal scalings feasible.
+
+The results were first deposited as three preprints on Zenodo~\cite{P1,P2,P3}. The present
+paper consolidates them, with revised proofs and a common presentation. It adds
+Proposition~\ref{prop:f56upper} and Corollary~\ref{cor:p8}, and it compares the results with
+the literature in more detail. Part~(7) supersedes the bound $\mu_2(8)\ge21$ of~\cite{P1}, and
+part~(3) supersedes the bound $\mu_3(6)\ge13$ of~\cite{P1}.
+
+\emph{Version~2.} This text is version~2 of the Zenodo record~\cite{P2}. Version~1 of that
+record proved parts (1), (2), (5), (6) and (7) of Theorem~\ref{thm:main}. Version~2 adds part~(3)
+and Corollary~\ref{cor:c7}, first deposited in~\cite{P3}, and part~(4), first deposited
+in~\cite{P1}, together with Proposition~\ref{prop:f56upper}, Corollary~\ref{cor:p8}, Figure~\ref{fig:intervals},
+Appendices~\ref{app:arc} and~\ref{app:reductions}, revised proofs, and a third check of the
+two added statements. It also credits independent work on $\F_{4^5}$ and $\F_{4^6}$ that was
+announced before version~1 and that version~1 did not cite, and later independent work
+on $\F_{3^6}$ and polynomial products (see below). No result of version~1
+is withdrawn or weakened.
+
+\emph{Literature search.} On 5 December 2026 we searched arXiv (the queries ``bilinear
+complexity'' with ``finite field'', ``tensor rank'' with ``multiplication'' and ``finite
+field'', and ``semifield'' with ``tensor rank''), the works citing~\cite{Wang},
+\cite{DLS}, \cite{BPRRRC} and~\cite{LS} (through Semantic Scholar; OpenAlex was rate-limited
+that day), Zenodo, and the web. That search found no lower bound above the previous ones in Table~\ref{tab:intervals}
+for the seven fields; it missed the announcements of 6 and 7 November 2026 on $\F_{4^5}$ and
+$\F_{4^6}$ described below, which were already public. Recent work on lower
+bounds over $\F_2$ concerns matrix multiplication and polynomial products~\cite{Wang}.
+We repeated the search on 24 December 2026 (arXiv, OpenAlex with Semantic Scholar and
+Crossref fallbacks, TheoremSearch, zbMATH Open, Zenodo by title and by relevance, and GitHub
+repositories and code). The dated log is in the accompanying archive.
+
+\emph{Independent work on $\F_{4^5}$ and $\F_{4^6}$.} In a Kaggle discussion thread opened on
+6 November 2026~\cite{Kg}, the Kaggle user xolotlmictlan posted computer-assisted proofs, with
+code, of $\mu_4(5)=\mu_4^{\mathrm{sym}}(5)=11$ and of $\mu_4^{\mathrm{sym}}(6)=14$. A reply in
+the same thread by the Kaggle user pjmathematician, also on 6 November 2026, announced the
+asymmetric value $\mu_4(6)=14$ with a proof sketch~\cite{Kg}. A public GitHub
+repository~\cite{Dy}, created on 7 November 2026, gives a Lean~4 proof of $\mu_4(5)=11$ and
+$\mu_4(6)=14$. These statements concern the field extensions: the bilinear rank of
+$\F_4$-linear multiplication in a field $L$ with $[L:\F_4]=5$, respectively $6$, is $11$,
+respectively $14$. The README of~\cite{Dy} states that the proof trusts Lean's compiler for
+three finite searches checked with \texttt{native\_decide}. We did not rebuild the Lean proof
+or rerun the Kaggle code. These dates precede version~1 of this record (26 November 2026),
+which did not cite this work. Part~(1) of Theorem~\ref{thm:main} was found independently; for
+fields it gives the value $\mu_4(5)=11$ announced earlier, and its new content is the lower
+bound $11$ for every $5$-dimensional division algebra over $\F_4$. For $\F_{4^6}$ the announced
+value $14$ is larger than the bound of part~(4); the new content of part~(4) is the lower bound
+$13$ for every $6$-dimensional division algebra over $\F_4$.
+
+\emph{Later independent work on $\F_{3^6}$ and polynomial products.} A Zenodo preprint by
+Scientist42~\cite{S42} (record of 3 December 2026, manuscript dated 1 December 2026), later than
+our deposit~\cite{P3} of 26 November 2026, states $R_{\F_3}(\F_{3^6})\ge14$ and the lower bound
+$15$ for cyclic and negacyclic convolution of length $7$ over $\F_3$~\cite[Theorem~4.3]{S42},
+that is, the field case of part~(3) and the lower bound of Corollary~\ref{cor:c7}, obtained
+independently. It also states $R_{\F_3}(P_6)=15$~\cite[Theorem~3.2]{S42} and
+$R_{\F_2}(P_7)\ge20$~\cite[Theorem~3.6]{S42} for full polynomial products, and lists the
+interval $[21,26]$ for $R_{\F_2}(P_8)$~\cite[Table~1]{S42}. The search found no other lower
+bound above those of Table~\ref{tab:intervals} for these seven fields, and none above $21$
+for the product in Corollary~\ref{cor:p8}.
+
+Sections~\ref{sec:f45}--\ref{sec:f28} prove the seven parts. Each section states the
+combinatorial core as a separate theorem, which together with Lemmas~\ref{lem:three}
+and~\ref{lem:det} gives the corresponding part of Theorem~\ref{thm:main}.
+Section~\ref{sec:computations} describes how the proofs were found and how they are checked.
+
+\section{The shared method}\label{sec:method}
+
+Fix a decomposition of length $R$ of an $n$-dimensional division algebra $D$ over $\F_q$.
+Define $\Phi_1,\Phi_2\colon D\to\F_q^R$ and $\Phi_3\colon D^*\to\F_q^R$ by
+$\Phi_1(x)_r=a_r(x)$, $\Phi_2(y)_r=b_r(y)$ and $\Phi_3(\ell)_r=\ell(c_r)$. Then
+$\ell(x\cdot y)=\sum_r\Phi_1(x)_r\Phi_2(y)_r\Phi_3(\ell)_r$. Let $C_i=\operatorname{im}\Phi_i$.
+Two codes of the same length are \emph{mutually intersecting} (MI) if the support of every
+nonzero word of one meets the support of every nonzero word of the other. For words $u,v$ we
+write $u\odot v$ for the coordinatewise product.
+
+\subsection{Three codes}
+
+\begin{lemma}\label{lem:three}
+$C_1,C_2,C_3$ are $[R,n,\ge n]_q$ codes, and they are pairwise mutually intersecting.
+Moreover, for nonzero $u\in C_1$ and $v\in C_2$, the word $u\odot v$ is not in $C_3^\perp$.
+\end{lemma}
+
+\begin{proof}
+For $x\ne0$, left multiplication $L_x$ is bijective and is a sum of $\wt\Phi_1(x)$ maps of rank
+one, so $\wt\Phi_1(x)\ge n$; in particular $\Phi_1$ is injective. The same holds for
+$\Phi_2$. For $\ell\ne0$ the bilinear form $(x,y)\mapsto\ell(x\cdot y)$ is non-degenerate
+(if $\ell(x\cdot D)=0$ with $x\ne0$ then $\ell(D)=0$) and is a sum of $\wt\Phi_3(\ell)$ forms
+of rank one, so $\wt\Phi_3(\ell)\ge n$. If $\Phi_1(x)$ and $\Phi_2(y)$ have disjoint supports,
+then $x\cdot y=0$, so $x=0$ or $y=0$. If $\Phi_1(x)$ and $\Phi_3(\ell)$ have disjoint
+supports, then $\ell(x\cdot D)=0$, so $x=0$ or $\ell=0$; the pair $(C_2,C_3)$ is symmetric.
+Finally, $u\odot v\in C_3^\perp$ for $u=\Phi_1(x)$, $v=\Phi_2(y)$ means $\ell(x\cdot y)=0$ for
+all $\ell$, that is, $x\cdot y=0$.
+\end{proof}
+
+\subsection{The determinant criterion}
+
+Let $G_1,G_2,G_3$ be $n\times R$ generator matrices of $C_1,C_2,C_3$. For $w\in\F_q^R$ put
+$M(w)=G_1\diag(w)G_2^\T$ and
+\[
+I(G_1,G_2)=\{w\in\F_q^R:\det M(w)\ne0\}.
+\]
+For $w=\Phi_3(\ell)$, the matrix $M(w)$ is the Gram matrix of $(x,y)\mapsto\ell(x\cdot y)$ in
+suitable bases.
+
+\begin{lemma}\label{lem:det}
+If $D$ has a decomposition of length $R$ with codes $C_1,C_2,C_3$, then
+$C_3\setminus\{0\}\subseteq I(G_1,G_2)$. Conversely, if $G_1,G_2,G_3$ are $n\times R$
+matrices of rank $n$ and $\det M(w)\ne0$ for every nonzero $w$ in the row space of $G_3$,
+then $T(x,y,z)=\sum_r(x^\T G_1)_r(y^\T G_2)_r(z^\T G_3)_r$ is the structure tensor of an
+$n$-dimensional division algebra of rank at most $R$.
+\end{lemma}
+
+\begin{proof}
+The first claim holds because $(x,y)\mapsto\ell(x\cdot y)$ is non-degenerate for $\ell\ne0$.
+For the converse, suppose that $a^\T M(w)b=0$ for all $w$ in the row space $C_3$, with
+$a,b\ne0$. The linear map $w\mapsto M(w)b$ sends the $n$-dimensional space $C_3$ into the
+$(n-1)$-dimensional space $a^\perp$, so it has a nonzero kernel element $w$. Then $M(w)b=0$,
+which contradicts $\det M(w)\ne0$. So for all $x,y\ne0$ there is $z$ with $T(x,y,z)\ne0$, and
+$T$ defines a multiplication without zero divisors.
+\end{proof}
+
+Every $w\in I(G_1,G_2)$ has weight at least $n$, since $\operatorname{rank}M(w)\le\wt w$.
+Call a tensor $T\in\F_q^n\otimes\F_q^n\otimes\F_q^n$ \emph{nonsingular} if all slices
+$T(\cdot,\cdot,z)$ with $z\ne0$ are invertible. This does not depend on the mode used.
+
+\begin{lemma}\label{lem:s3}
+For $T\in\F_q^n\otimes\F_q^n\otimes\F_q^n$ the following are equivalent: all slices
+$T(\cdot,\cdot,z)$ with $z\ne0$ are invertible; all slices $T(x,\cdot,\cdot)$ with $x\ne0$
+are invertible; all slices $T(\cdot,y,\cdot)$ with $y\ne0$ are invertible.
+\end{lemma}
+
+\begin{proof}
+Let $P_{12}$ be the statement that $T(x,y,\cdot)\ne0$ for all $x,y\ne0$, and define
+$P_{13}$ and $P_{23}$ in the same way. A square matrix has trivial right kernel exactly when
+it has trivial left kernel. So invertibility of all slices in mode $3$ is equivalent to
+$P_{13}$ and also to $P_{23}$. In the same way mode $1$ gives $P_{12}\Leftrightarrow P_{13}$,
+and mode $2$ gives $P_{12}\Leftrightarrow P_{23}$.
+\end{proof}
+
+\begin{lemma}[pivot set]\label{lem:pivot}
+If $u_0\in C_1$ has weight $n$, then $\supp u_0$ is an information set of every
+$n$-dimensional code $C_3$ with $C_3\setminus\{0\}\subseteq I(G_1,G_2)$.
+\end{lemma}
+
+\begin{proof}
+Choose $G_1$ with first row $u_0$. A nonzero $w\in C_3$ that vanishes on $\supp u_0$ makes
+the first row of $M(w)$ zero.
+\end{proof}
+
+\subsection{Cauchy--Binet constraints}
+
+By the Cauchy--Binet formula,
+\begin{equation}\label{eq:cb}
+\det\bigl(G_1\diag(w)G_2^\T\bigr)=\sum_{S\subseteq\{1,\dots,R\},\ |S|=n}\det G_1[S]\,\det G_2[S]\prod_{i\in S}w_i,
+\end{equation}
+where $G[S]$ is the $n\times n$ submatrix on the columns in $S$. In the searches over $\F_3$,
+$\F_4$ and $\F_5$ the third code is written $C_3=\diag(d)\,\tilde C_3$ with $\tilde C_3$ a
+fixed code and $d\in(\F_q^\times)^R$ unknown. Put $e_i=d_i^{-1}$.
+\begin{itemize}
+\item If $\tilde w\in\tilde C_3$ has weight $n$ and support $S$, then \eqref{eq:cb} has a
+single term, $\det M(d\odot\tilde w)=\det G_1[S]\det G_2[S]\prod_{i\in S}d_i\tilde w_i$. It is
+nonzero exactly when $S$ is an information set of both $C_1$ and $C_2$, independently of $d$.
+\item If $\tilde w$ has weight $n+1$ and support $S$, then
+\[
+\det M(d\odot\tilde w)=\Bigl(\prod_{i\in S}d_i\tilde w_i\Bigr)\sum_{i\in S}\beta_ie_i,\qquad
+\beta_i=\det G_1[S\setminus\{i\}]\det G_2[S\setminus\{i\}]\,\tilde w_i^{-1}.
+\]
+So the slice is singular exactly when the linear form $\sum_{i\in S}\beta_ie_i$ vanishes, and
+each word of weight $n+1$ forbids a hyperplane of vectors $e$. By Lemma~\ref{lem:s3} the same
+holds, with the roles of the modes permuted, for words of weight $n+1$ in $C_1$ and $C_2$. In
+a backtracking search over $e$, a form whose variables are all assigned except one removes
+exactly one value of the last variable.
+\item If $h\in\tilde C_3^\perp$ has the minimum dual weight $\delta$ and support $T$, the dual
+words of $\tilde C_3$ supported in $T$ are the multiples of $h$. If $u\in C_1$ and $v\in C_2$
+satisfy $\supp(u\odot v)=T$, then $u\odot v\in C_3^\perp$ exactly when
+$d|_T\odot(u\odot v)|_T$ is proportional to $h|_T$. By Lemma~\ref{lem:three} each such pair
+$(u,v)$ forbids one projective value of $d|_T$.
+\end{itemize}
+
+\subsection{Symmetry reductions}\label{sec:sym}
+
+The following groups act on the set of decompositions of length $R$ of $n$-dimensional
+division algebras, and each preserves the existence of one.
+\begin{enumerate}
+\item[(G1)] \emph{Basis changes} in each of the three modes. They do not change the codes, so
+only the triple $(C_1,C_2,C_3)$ matters.
+\item[(G2)] \emph{Relabelling and rescaling of terms}: $S_R\ltimes(\F_q^\times)^{2R}$, where
+$\pi\in S_R$ permutes the rank-one terms in all three modes at once and $(\lambda_r,\mu_r)$
+replaces $(a_r,b_r,c_r)$ by $(\lambda_ra_r,\mu_rb_r,(\lambda_r\mu_r)^{-1}c_r)$. Since
+$G_1D_1\diag(w)D_2G_2^\T=G_1\diag(D_1D_2w)G_2^\T$ for diagonal $D_1,D_2$, the diagonal
+parts of the monomial maps on $C_1$ and $C_2$ can be moved into $C_3$. Hence we may take
+$C_1=M_a$, $C_2=\sigma(M_b)$ and $C_3=\diag(d)\,\tau(M_c)$ with class representatives
+$M_a,M_b,M_c$, permutations $\sigma,\tau$, and $d$ modulo scalars. The group $\PAut(M_a)$
+(the permutation parts of the monomial automorphisms) acts on $(\sigma,\tau)$ from the left,
+and $\sigma$ matters only modulo $\PAut(M_b)$ on the right.
+\item[(G3)] \emph{Mode permutations}: $S_3$ acting on the three factors of the structure
+tensor. Swapping modes $1$ and $2$ replaces $D$ by its opposite algebra; the other
+permutations preserve nonsingularity by Lemma~\ref{lem:s3}. They allow us to order the
+classes, for example $a\le b\le c$, and to identify $\sigma$ with $\sigma^{-1}$ when $a=b$.
+\item[(G4)] \emph{Field automorphisms} (for $q=4$): applying the Frobenius map to all
+coefficients gives a decomposition of the conjugate algebra, which is again a division
+algebra. This replaces monomial equivalence by semilinear equivalence.
+\end{enumerate}
+Each search below states which of these actions it uses. All case reductions are instances of
+the following principle, proved together with the specific reductions in
+Appendix~\ref{app:reductions}.
+
+\begin{lemma}[reduction]\label{lem:reduction}
+Call a \emph{configuration} a triple $(\pi_iF^{e_i}M_{c_i})_{i=1,2,3}$ of placed codes, with
+class representatives $M_{c_i}$, permutations $\pi_i\in S_R$ and Frobenius exponents $e_i$
+($e_i=0$ unless $q=4$). Say that it is \emph{realizable} if for some $d\in(\F_q^\times)^R$ the
+tensor $\sum_rd_r\,g^{(1)}_r\otimes g^{(2)}_r\otimes g^{(3)}_r$, where $g^{(i)}_r$ is column $r$
+of a generator matrix of the $i$-th code, is nonsingular. Realizability is invariant under
+(i) $\pi_i\mapsto g\pi_i$ for all $i$ simultaneously ($g\in S_R$); (ii) replacing
+$\pi_iF^{e_i}M_{c_i}$ by its image under a monomial or semilinear automorphism of
+$M_{c_i}$, that is, $\pi_i\mapsto\pi_i\rho$ with $\rho$ in the permutation part of
+$\Aut(M_{c_i})$ and $e_i$ changed by the field automorphism of that element; (iii) permuting the
+three entries; (iv) applying the Frobenius map to all three codes. If a set $\mathcal S$ of
+configurations meets every orbit of the group generated by (i)--(iv) on the pairwise MI
+configurations, and no element of $\mathcal S$ is realizable, then no $n$-dimensional division
+algebra has a decomposition of length $R$.
+\end{lemma}
+
+\subsection{Padding}
+
+If $R_{\F_q}(D)<R$, adding zero terms gives a decomposition of length exactly $R$ in which some
+coordinate vanishes in all three codes. So it suffices to exclude length exactly $R$, provided
+the classification of $[R,n,\ge n]_q$ codes includes the codes with a zero coordinate. In
+parts (1), (2), (4) and (6) such codes do not exist (the dual distance is at least $2$); in
+parts (3), (5) and (7) they are treated explicitly.
+
+\section{$\F_{4^5}$: rank at least $11$}\label{sec:f45}
+
+\begin{theorem}\label{thm:f45}
+There are no two mutually intersecting $[10,5,\ge5]_4$ codes $C_1,C_2$ with generator
+matrices $G_1,G_2$ for which some $5$-dimensional subspace $C_3$ satisfies
+$C_3\setminus\{0\}\subseteq I(G_1,G_2)$.
+\end{theorem}
+
+\emph{Codes.} By the Griesmer bound every $[10,5,\ge5]_4$ code has $d=5$. A dual word of
+weight $w\le4$ would give, by shortening, a $[10-w,\ge6-w,\ge5]_4$ code, which the Griesmer
+bound also forbids. So the codes are near-MDS with $d=d^\perp=5$, and they have no zero
+coordinate. An exhaustive enumeration of normalized systematic generator matrices finds
+exactly $4$ monomial classes $M_0,\dots,M_3$, which are also the semilinear classes, with
+$|\PAut|=4,5,5,8$ and with $30,30,31,32$ words of weight $5$ up to scalars. Completeness is
+checked by a mass formula: enumerating every systematic matrix $[I_5\mid P]$ with $d\ge5$
+gives $48{,}637{,}480{,}320$ matrices, which equals
+$\sum_i\frac{10!\cdot3^9}{|\PAut(M_i)|}\cdot\frac{252-|S_5(M_i)|}{252}$, where $S_5(M_i)$ is the
+set of weight-$5$ supports of $M_i$.
+
+\emph{Cases.} Two near-MDS codes of length $10$ with $d=5$ can contain words with disjoint
+supports only if these are complementary weight-$5$ supports. So $(M_a,\sigma(M_b))$ is MI
+exactly when no weight-$5$ support of $M_a$ is the complement of one of $\sigma(M_b)$. This
+leaves $561{,}272$ ordered MI cosets $\sigma\PAut(M_b)$ over the $16$ ordered class pairs. The
+search program reduces them by the left action of the semilinear automorphisms of $M_a$ (G2,
+G4) and by the transpose (G3) to $28{,}318$ cases.
+
+\emph{Search.} For each case the program tabulates $\det M(w)$ for all $4^{10}$ vectors $w$
+by~\eqref{eq:cb}, and searches for $C_3$ in reduced echelon form. By Lemma~\ref{lem:pivot} it
+suffices to search generator matrices that are the identity on the support of one weight-$5$
+word of $M_a$. The sets $I(G_1,G_2)$ have between $244{,}844$ and $259{,}248$ projective
+points. None of the $28{,}318$ cases has a solution. This was found by a C++ program and by a
+separate Python program with a different pivot reduction.
+
+\emph{Independent check.} A program written separately, without the search program's code or
+orbit lists, rebuilt the case set from all $10!$ permutations, reproduced every count of
+cosets per class pair, and used only the left monomial automorphisms and the transpose (no
+Frobenius). It searched $55{,}715$ cases and found no solution ($18{,}445$ CPU seconds).
+
+\emph{Positive controls.} Run with $q=3$, the independent program finds $1{,}752$ solutions
+for $[10,5,\ge5]_3$, each checked separately to define a division algebra; so $5$-dimensional
+division algebras of rank $10$ exist over $\F_3$, and the search finds them. A subspace planted
+in random tables is recovered in $20$ of $20$ trials. The search program also recovers
+decompositions of $\F_{4^3}$ of length $6$ and of $\F_{4^4}$ of length $8$.
+
+\section{$\F_{5^6}$: rank $13$}\label{sec:f56}
+
+\begin{theorem}\label{thm:f56}
+There are no pairwise mutually intersecting $[12,6,\ge6]_5$ codes $C_1,C_2,C_3$ with
+$C_3\setminus\{0\}\subseteq I(G_1,G_2)$.
+\end{theorem}
+
+\emph{Codes.} As in Section~\ref{sec:f45}, the Griesmer bound and shortening give
+$d=d^\perp=6$ for every $[12,6,\ge6]_5$ code. A classification of normalized systematic
+generator matrices gives $31$ monomial classes $M_0,\dots,M_{30}$ (over a prime field
+monomial and semilinear equivalence coincide), with $|\PAut|$ between $1$ and $660$ and $9$
+distinct weight enumerators. A second program recomputed all invariants and automorphism
+groups of the $31$ representatives, and showed the classification complete by a mass formula:
+an independent count of normalized matrices, by the orbits of the first row, gives
+$882{,}213{,}120$, which equals $\sum_i 6!\cdot6!\cdot4\cdot|S_6(M_i)|/|\PAut(M_i)|$.
+
+\emph{The symmetric rank.} Every class has a weight-$6$ support whose complement is also a
+weight-$6$ support (between $6$ and $110$ such pairs). So no $[12,6,6]_5$ code is mutually
+intersecting with itself, and a symmetric decomposition, which has $C_1=C_2$, cannot have
+length $12$. This gives $\mu_5^{\mathrm{sym}}(6)\ge13$ directly.
+
+\emph{Cases.} By (G2) and (G3) we take $(C_1,C_2,C_3)=(M_a,\sigma M_b,\diag(d)\tau M_c)$ with
+the classes ordered by decreasing $|\PAut|$ and then by index, $a\le b\le c$. Let
+$L_x$ be the set of cosets $\sigma\PAut(M_x)$ with $(M_a,\sigma M_x)$ MI, on which
+$\PAut(M_a)$ acts from the left, and number its orbits. Then $\sigma$ runs over orbit
+representatives in $L_b$ and $\tau$ over all of $L_c$ compatible with $\sigma$, with two
+further restrictions: if $b=c$, only $\tau$ whose orbit has index at least that of the orbit
+of $\sigma$; if $b=a\ne c$, only $\sigma$ whose orbit $O$ has index at most that of $O^{-1}$
+(inversion is well defined on orbits). Appendix~\ref{app:reductions} proves that this set
+of cases meets every orbit in Lemma~\ref{lem:reduction}. This gives
+$38{,}406{,}374$ MI cosets, $3{,}023{,}300$ orbit tasks and $532{,}333{,}983$ triples of codes,
+each with $4^{11}$ projective scalings $d$.
+
+\emph{Search.} For each triple, the weight-$7$ constraints of Section~\ref{sec:method} prune
+the scalings, and every surviving scaling is checked against all $3{,}906$ projective words of
+$C_3$ by direct $6\times6$ determinants. Two programs, with different data layouts, variable
+orders and determinant routines, process all $532{,}333{,}983$ triples ($41$ and $67$
+minutes on $18$ threads). Both find the same $42$ scalings that pass the weight-$7$
+constraints of $C_3$; all $42$ fail the exact check, and no division algebra remains.
+
+\emph{Independent check.} A separately written solver uses the weight-$7$ constraints from all
+three modes. It recomputes the automorphism groups, the lists $L_x$ (by a search over $S_{12}$)
+and the orbits itself, and applies the reduction above, whose proof is in
+Appendix~\ref{app:reductions}. Since the reduction is a mathematical rule, a correct
+implementation must reproduce the same numbers of cosets and triples; the program does so for
+each of the $31$ rows, which checks both implementations, and it also records the larger counts
+obtained without the inversion rule. It runs all $532{,}333{,}983$ triples
+to completion ($35{,}717$ CPU seconds): no search tree reaches a leaf, so no scaling survives
+even the linear constraints. The program was compared with a slow reference solver on $600$
+random instances and on $1{,}500$ random class triples, and the Cauchy--Binet identity was
+checked on $12{,}150{,}000$ words.
+
+\emph{Positive controls.} Genuine decompositions of $\F_{5^n}$ of lengths $6,6,9,12,15$ for
+$n=2,\dots,6$, with all three codes randomly rescaled and permuted, give $640,160,96,80,44$
+solutions, the same counts as a slow reference solver, and the planted scaling is always among
+them. Perturbed negative controls give none. The search programs also recover planted scalings
+for elliptic-curve decompositions of $\F_{5^4}$ and $\F_{5^5}$ of lengths $8$ and $10$.
+
+\subsection*{The upper bound}
+
+\begin{proposition}\label{prop:f56upper}
+$\mu_5^{\mathrm{sym}}(6)\le13$. An explicit symmetric bilinear algorithm of length $13$ for
+multiplication in $\F_{5^6}=\F_5[t]/(t^6+t^5+t^4+1)$ is given in the accompanying archive.
+\end{proposition}
+
+\begin{proof}
+The bound is the case $m=6$, $l=1$ of \cite[Prop.~4.3(b)]{R}, applied to an elliptic curve
+over $\F_5$ with $10$ rational points and a closed point of degree $2$: the divisor $G$ is the
+sum of the $10$ rational points and the degree-$2$ point, so $\deg G=12$, and the group
+$X(\F_5)$ of order $10$ is not entirely of $2$-torsion. The cost is $10\mu_5(1)+\mu_5(2)=13$,
+and the proposition gives the symmetric bound as well. Concretely, let $E\colon y^2=x^3+3x$
+over $\F_5$, which has $10$ rational points, and let $O$ be its point at infinity. The
+algorithm lifts $x,y\in\F_{5^6}$ to $f,g\in L(6O)=\langle1,x,y,x^2,xy,x^3\rangle$ through
+evaluation at a point $P\in E(\F_{5^6})$ of degree $6$. It multiplies the values of $f$ and $g$
+at the $9$ affine rational points and their coefficients of $x^3$ (this is the value at $O$,
+since the coefficient of $x^6$ in $fg$ is their product), and multiplies the values at a point
+$R\in E(\F_{25})$ of degree $2$ with Karatsuba's three products. It recovers $fg\in L(12O)$ by
+interpolation and evaluates it at $P$. Our program checks that evaluation at $P$ is bijective
+on $L(6O)$ and that the $12$ interpolation conditions are independent on $L(12O)$. A separate
+program checks directly that the $13$ resulting terms $a_r=b_r$, $c_r$ reproduce all $36$
+products of basis elements of $\F_{5^6}$; by bilinearity this proves the algorithm correct.
+A third program, written for version~2 from the statement alone, repeats this check, verifies
+that $t^6+t^5+t^4+1$ is irreducible over $\F_5$, that $E(\F_5)$ has $10$ points, that $P$ and
+$R$ lie on $E$ with $x(P)$ of degree $6$ and $R$ of degree $2$, and compares $2{,}000$ random
+products; its stress test rejects every single-entry change of the $13$ terms.
+\end{proof}
+
+\section{$\F_{3^6}$: rank at least $14$}\label{sec:f36}
+
+\begin{theorem}\label{thm:f36}
+There is no $6$-dimensional division algebra over $\F_3$ of rank at most $13$.
+\end{theorem}
+
+\emph{Rank at most $12$.} Every ternary $[12,6,\ge6]$ code is equivalent to the extended
+ternary Golay code $G_{12}$~\cite{Pl}, whose $264$ words of weight $6$ have as supports the
+$132$ blocks of a Steiner system $S(5,6,12)$, closed under complements. If two of the codes
+of a decomposition of length $12$ had a common block, the second code would also contain a
+word supported on the complement, and the two words would have disjoint supports. So the
+three Steiner systems would have to be pairwise disjoint. The monomial automorphism group of
+$G_{12}$ has permutation part $M_{12}$, of index $7!=5{,}040$ in $S_{12}$. Of the
+$5{,}040$ systems, $144$ are disjoint from a fixed one, and no two of these $144$ are disjoint
+from each other. Hence $R_{\F_3}(D)\ge13$; this is checked by three programs. The bound $13$
+is not new, but the computation is needed below.
+
+\emph{Codes of length $13$.} By the Griesmer bound every $[13,6,\ge6]_3$ code has $d=6$. A
+complete enumeration from a fixed weight-$6$ row gives $347{,}136$ completions, which fall
+into exactly $10$ monomial classes. One class is $G_{12}$ with a zero coordinate added; the
+other $9$, denoted $C_0,\dots,C_8$, have dual distance at least $2$. For each class the number
+of completions times $|\PAut|$ equals the number of frames times $960$, which certifies that
+the list is complete. If one of the three codes of a decomposition of length $13$ has a zero
+coordinate $r$, then $a_r=0$, $b_r=0$ or $c_r=0$, the term $r$ vanishes, and the rank is at
+most $12$, which was excluded. So all three codes lie in $C_0,\dots,C_8$. Exactly one class,
+$C_2$ (with $d^\perp=5$ and $|\PAut|=78$), is mutually intersecting with itself.
+
+\emph{Pairs.} Of the $45$ unordered pairs $\{C_a,C_b\}$, $27$ admit no MI placement. The
+other $18$ admit $165{,}347{,}274$ MI permutations in $S_{13}$, which fall into exactly $235$
+double cosets.
+
+\emph{Triples and scalings.} By (G2) and (G3) we take classes $i\le j\le k$ and
+$C_3=\diag(d)\tau(C_k)$ with $d\in(\F_3^\times)^{13}$ modulo $\pm1$, that is $2^{12}=4{,}096$
+scalings. Two programs that share no code exclude all cases.
+\begin{itemize}
+\item The first enumerates $19{,}874$ triples of pairwise MI codes, applies the weight-$7$
+Cauchy--Binet constraints to the $81{,}403{,}904$ scalings, leaving $1{,}156{,}319$, and
+rejects all of these by exact $6\times6$ determinants ($231$ seconds on $4$ threads).
+\item The second computes right-coset tables ($326{,}223$ cosets), intersects them to find
+$20{,}036$ triples, reduces these to $14{,}682$ orbits under the stabilizers, and tests all
+$60{,}137{,}472$ scalings by Gaussian elimination on the $364$ projective slices, without the
+Cauchy--Binet sieve ($56$ seconds on $4$ threads). No scaling survives.
+\end{itemize}
+A third program, in Python, repeats the classification, the rank-$12$ exclusion and the
+positive control below. As a positive control, the programs find exactly $12$ of the $512$
+scalings of a $[10,5,5]_3$ configuration that give $5$-dimensional division algebras of rank
+$10$ over $\F_3$, consistent with \cite[Theorem~8]{DLS} (two classes of semifields of order $3^5$ with rank
+$10$; the statement there misprints the order as $3^4$, and Table~1 of~\cite{DLS} refers to
+it as Theorem~7), and they reject a tampered copy.
+
+\section{$\F_{4^6}$: rank at least $13$}\label{sec:f46}
+
+\begin{theorem}\label{thm:f46}
+There is no $6$-dimensional division algebra over $\F_4$ of rank at most $12$.
+\end{theorem}
+
+\emph{Codes.} By the Griesmer bound every $[12,6,\ge6]_4$ code has $d=6$, and a dual word of
+weight $w\le5$ would give a $[12-w,\ge7-w,6]_4$ code, which is too short. So the code is
+near-MDS. Up to monomial equivalence it is unique~\cite[Theorem~1]{BMP}; our program
+re-derives this by classification ($192$ of $192$ systematic codes are equivalent to one
+representative). The representative is the extended quadratic residue code $Q$ of length
+$12$. It is self-dual, its Frobenius conjugate is its image under the coordinate permutation
+$x\mapsto-x$ of the projective line over $\F_{11}$, and its $110$ weight-$6$ supports form a
+self-complementary $3$-$(12,6,10)$ design.
+
+\emph{Reduction.} By (G2) and (G4) we may take $C_1=Q$, $C_2=\sigma(Q)$ and
+$C_3=\Delta\cdot\tau(Q)$ with permutations $\sigma,\tau$ and $\Delta\in(\F_4^\times)^{12}$,
+$\Delta_0=1$. As in Section~\ref{sec:f36}, the three designs of weight-$6$ supports must be
+pairwise disjoint; $3{,}938$ copies of the design are disjoint from a given one. Since $Q$ is
+self-dual, $u\odot v\in C_3^\perp$ if and only if $\Delta\odot u\odot v\in\tau(Q)$.
+
+\emph{Search.} For every admissible pair $(\sigma,\tau)$ up to the symmetries of $Q$, and for
+each of the $3^{11}=177{,}147$ scalings $\Delta$, the search finds nonzero $u\in C_1$,
+$v\in C_2$ of weight $6$ with $\Delta\odot u\odot v\in\tau(Q)$, which contradicts
+Lemma~\ref{lem:three}. The search was done twice, with different reductions: with the $13$
+orbits of $\mathrm{PGL}_2(11)$ ($2{,}016$ triples, $357{,}128{,}352$ configurations, a C++
+program, $31$ seconds), and with the orbits of $\mathrm{PSL}_2(11)$ ($3{,}664$ triples, a
+Python program, about $17$ minutes). Neither leaves a surviving configuration. As a positive
+control, a known semifield of order $81$ and rank $8$ over $\F_3$ is not eliminated by the
+same test.
+
+\section{$\F_{2^7}$: rank at least $19$}\label{sec:f27}
+
+\begin{theorem}\label{thm:f27}
+There are no three pairwise mutually intersecting binary $[18,7,\ge7]$ codes.
+\end{theorem}
+
+Here mutual intersection alone suffices; no determinant is needed.
+
+\emph{Codes.} Let $C$ be an $[18,7,\ge7]_2$ code and $E$ its even $[19,7,\ge8]$ extension. The
+Griesmer bound gives $d(E)=8$. The residual code of a word of weight $10$ or $14$ would be a
+$[9,6,\ge3]$ or a $[5,6]$ code, and neither exists. If $c$ has weight $18$ and $x\ne0,c$ is a
+word of $E$ vanishing at the missing coordinate, then $\wt(x+c)\in\{10,6,2\}$, which is
+impossible. So all weights lie in $\{8,12,16\}$ and $E$ is doubly even. Two words of weight
+$16$ would be at distance at most $6$, so $A_{16}\le1$, and the MacWilliams identities give
+$2(B_1+B_2)=A_{16}-1$, where $B_i$ is the dual weight distribution. Hence $A_{16}=1$,
+$B_1=B_2=0$ and $W_E=1+78y^8+48y^{12}+y^{16}$. In particular $C$ has no zero coordinate and
+$d(C)=7$, and no $[17,7,7]_2$ code exists. Let $w$ be the word of weight $16$ and $Z$ the set of
+the $3$ coordinates outside its support, and let $K$ be the code of words of $E$ vanishing on
+$Z$, restricted to $\supp w$. Since $E$ is doubly even it is self-orthogonal, so $w\in
+E^\perp$; and $\mathbf 1\in E^\perp$ because all weights are even. Hence the indicator
+$\mathbf 1+w$ of $Z$ lies in $E^\perp$, every word of $E$ has even weight on $Z$, and the
+projection of $E$ to $\F_2^Z$ has rank at most $2$. So $\dim K\ge5$, and $K$ has length $16$
+and minimum distance $8$. A binary $[16,6,8]$ code violates the Griesmer bound
+($8+4+2+1+1+1=17>16$), so $\dim K=5$. The code $K$ contains $\mathbf 1$, and a word
+$x\ne0,\mathbf 1$ of $K$ has $\wt x$ and $16-\wt x$ in $\{8,12\}$, so $\wt x=8$; the MacWilliams
+identities then give dual weights $B_1(K)=B_2(K)=0$. Choosing a generator matrix with first
+row $\mathbf 1$, the $16$ columns are distinct and nonzero, hence they are all of
+$\{1\}\times\F_2^4$, and $K$ is the Reed--Muller code $\mathrm{RM}(1,4)$. The three nontrivial
+cosets of $K$ in the projection are bent cosets. There are $28$ bent cosets
+of $\mathrm{RM}(1,4)$ and $336$ admissible ordered pairs, on which the group generated by
+$\mathrm{AGL}(4,2)$ and $S_3$ acts transitively. So $E$ is unique, with $|\Aut E|=5{,}760$;
+it is the extended Golay code shortened at $5$ coordinates. Its two coordinate orbits, of sizes
+$3$ and $16$, give exactly two classes of $[18,7,7]_2$ codes, $C_A$ and $C_B$, with
+$|\Aut|=1{,}920$ and $360$. This agrees with the classifications listed by Araya and
+Harada~\cite[Tables~11 and~12]{AH}: one $[19,7,8]_2$ code and two $[18,7,7]_2$ codes.
+
+\emph{Cases and search.} The search program decomposes all pairs $(C_1,\sigma C_2)$ by a
+stabilizer chain into $7$ branches and $35$ sub-branches, using that the weight-$3$ dual word
+of $C_B$ must map into a $3$-set not covered by the weight-$7$ words of $C_1$. Only the pair
+$(C_A,C_A)$ admits MI placements: $1{,}440$ cosets in $3$ orbits of size $480$ under
+$\Aut(C_A)$. For each of the $3$ orbit representatives $C_2$, none of the $1{,}440$ copies is MI
+with $C_2$, so there is no MI triple. This was computed by a C++ program and a Python program,
+in two pruning modes each, with equal node counts in all $35$ sub-branches. A SAT encoding of
+the $35$ sub-branches, decided by CaDiCaL~\cite{cadical} through PySAT~\cite{pysat}, agrees
+($5$ satisfiable, $30$ unsatisfiable). A second route, the search for $C_3$ with
+Lemma~\ref{lem:pivot}, also finds no solution.
+
+\emph{Independent check.} A separately written program rebuilds $E$ from the Golay code,
+checks the uniqueness of $E$ by the transitivity computation above, and then takes
+\emph{each} of the $19$ punctures of $E$ as $C_1$, so that no orbit computation is trusted.
+For each, it enumerates all MI partner codes on $18$ coordinates directly: the support of a
+weight-$7$ word of $C_1$ is an information set of every partner (otherwise a nonzero word of
+the partner vanishes on it), so each partner has a unique generator matrix that is the
+identity there. It finds $1{,}440$ partners for each of the $3$ punctures of type $C_A$, none
+for the $16$ of type $C_B$, and no MI triple.
+
+\emph{Positive controls.} The same program finds $147$ MI triples and $24$ division algebras
+for a decomposition of $\F_{2^3}$ of length $6$, and $17{,}454$ MI triples and $940$ division
+algebras for a decomposition of $\F_{2^4}$ of length $9$. The pivot search of the search
+program recovers $200$ algebras from the $[13,5,5]_2$ code of a decomposition of $\F_{2^5}$ of
+length $13$, among them $\F_{2^5}$ itself.
+
+\section{$\F_{4^7}$: rank at least $16$}\label{sec:f47}
+
+\begin{theorem}\label{thm:f47}
+There are no pairwise mutually intersecting $[15,7,\ge7]_4$ codes $C_1,C_2,C_3$ with
+$C_3\setminus\{0\}\subseteq I(G_1,G_2)$.
+\end{theorem}
+
+\emph{Codes.} No $[14,7,7]_4$ code exists (Section~1). Hence every $[15,7,\ge7]_4$ code has
+$d=7$, no zero coordinate, and dual distance $6$. A classification of normalized generator
+matrices gives $4$ classes $M_0,\dots,M_3$, with $336,405,405,405$ words of weight $7$ and
+$|\PAut|=7,30,4,60$ (monomial) and $14,60,8,120$ (semilinear). A separate enumeration gives
+$18{,}040{,}320$ normalized matrices, equal to the mass formula
+$\sum_i720\cdot576\cdot|S_6(M_i^\perp)|/|\PAut(M_i)|$, so the list is complete.
+
+\emph{Mutually intersecting pairs.} Since $7+9>15$, two words can have disjoint supports only
+if one has weight $7$. So $(M_a,\pi M_b)$ fails to be MI exactly when a weight-$7$ support of
+one code is mapped onto a $7$-set that is not an information set of the other. Over all
+$\pi\in S_{15}$, exactly $252$ permutations make $(M_0,\pi M_0)$ MI and $7{,}920$ make
+$(M_1,\pi M_1)$ MI; no other ordered pair of classes has an MI permutation. Hence all three
+codes lie in the same class, $M_0$ or $M_1$.
+
+\emph{Cases and search.} Fix $C_1=M_c$, $C_2=\sigma_2(F^{f_2}M_c)$ and
+$C_3=\diag(d)\,\sigma_3(F^{f_3}M_c)$, where $F$ is the Frobenius map and $f_2,f_3\in\{0,1\}$
+(G2, G4). The pairs $(\sigma_2,\sigma_3)$ with all three codes pairwise MI number $1{,}176$ for
+$M_0$ and $216{,}000$ for $M_1$. Under the action of $\PAut_{\mathrm{semi}}(M_c)^3$ described in
+Appendix~\ref{app:reductions} they form $3+5=8$ orbits,
+so $8\cdot4=32$ triples remain, each with $3^{14}=4{,}782{,}969$ scalings $d$. The dual-word
+constraints of Section~\ref{sec:method} (with $\delta=6$) exclude all $153{,}055{,}008$
+scalings; a C++ program and a Python program agree.
+
+\emph{Independent checks.} A separately written program repeats the classification, the
+three-mode reduction (reproducing $1{,}176$, $216{,}000$, $8$ and $32$) and the sieve: none of
+the $32$ triples, nor $160$ further triples from random non-representative pairs, has a
+surviving scaling. A second separately written program performs an exact search over $S_{15}$
+with a proved symmetry reduction, runs all $16$ ordered class pairs, and obtains the same sets
+of $252$ and $7{,}920$ permutations and none otherwise; a run for $(M_1,M_1)$ with no symmetry
+breaking also gives exactly $7{,}920$. Feeding these lists into the three-mode reduction and
+the sieve again gives no survivor in any of the $192$ runs.
+
+\emph{Positive controls.} For a rank-$5$ algorithm for $\F_{4^3}$, with the third code
+disguised by a random diagonal, the sieve keeps the true scaling and leaves exactly the $20$ of
+$81$ scalings that the exact determinant test accepts. For a rank-$8$ algorithm for
+$\F_{4^4}$, checked on all $65{,}536$ products, four methods, one of them a brute force over
+$S_8$, find the same $6{,}596$ MI permutations in $S_8$.
+
+\section{$\F_{2^8}$: rank at least $22$}\label{sec:f28}
+
+\begin{theorem}\label{thm:f28}
+There are no three pairwise mutually intersecting binary $[21,8,\ge8]$ codes.
+\end{theorem}
+
+\emph{Codes.} By the Griesmer bound $d=8$. There are exactly $13$ classes of $[21,8,8]_2$
+codes~\cite[Table~12]{AH}. Our search program re-derives this number from the $47$ classes of
+residual $[13,7,\ge4]_2$ codes, and a separate program checks that the $13$ codes used are
+pairwise inequivalent. We number them $\#0,\dots,\#12$ as in the data file. Class $\#11$ is the
+unique $[20,8,8]_2$ code $C_{20}$~\cite[Table~11]{AH} with a zero coordinate added. Four
+classes, $\#6,\#8,\#10,\#12$, are odd: they are $C_{20}$ extended by one coordinate, the
+\emph{special} coordinate, which lies in no word of weight $8$. Code $\#4$ is the doubly even
+code of the affine plane $\mathrm{AG}(2,3)$, with $|\Aut|=432$.
+
+\emph{The class with a zero coordinate.} Suppose $C_1$ has a zero coordinate. Puncturing there
+gives $C_{20}$ and a $[20,8,\ge7]$ code $C_2'$. No binary $[20,12,5]$ code exists: shortening
+twice would give an $[18,10,5]_2$ code, and our search program shows by exhaustive search
+($11{,}630{,}486$ nodes) that none exists. So $C_2'^\perp$ has a word of weight at most $4$.
+Every $4$-set of coordinates lies in the support of a weight-$8$ word $u$ of $C_{20}$, so the
+restriction of $C_2$ to $\supp u$ has rank at most $7$, and some nonzero $v\in C_2$ is disjoint
+from $u$. So $\#11$ is in no MI pair. (The $13$ pairs involving $\#11$ were also decided
+directly; all are unsatisfiable.)
+
+\emph{Pairs of classes.} The remaining $12$ classes give $78$ unordered class pairs. For each
+pair $(A,B)$ the question is whether some bijection $\pi$ makes $A$ and $\pi(B)$ mutually
+intersecting; the left action of $\Aut(A)$ (G2) is used for symmetry breaking. The result is
+that $77$ pairs admit no such bijection, and the one remaining pair is the $\mathrm{AG}(2,3)$
+self-pair $(\#4,\#4)$, with exactly $7{,}776$ MI copies of $\#4$. Three computations decide
+the pairs.
+\begin{itemize}
+\item \emph{Search program.} A C++ search with dynamic stabilizer chains and rank propagation
+decides all $78$ pairs ($15$ of them by a covering count of weight-$8$ supports). For pairs of
+odd codes it branches on the special coordinates as described below.
+\item \emph{SAT with DRAT proofs.} Each pair is encoded separately as a SAT instance, with
+variables $x(c,p)$ for $\pi(c)=p$, exactly-one constraints, and, for every pair of words
+$u\in A$, $v\in B$ with $\wt u+\wt v\le21$, a clause saying that $\pi(\supp v)$ meets
+$\supp u$; this is exactly the MI condition. Implied rank clauses and lossless symmetry
+clauses from a verified stabilizer chain of $\Aut(A)$ are added; Appendix~\ref{app:reductions}
+proves that these clauses keep at least one member of every orbit of MI bijections. Each instance was decided by
+CaDiCaL~1.9.5~\cite{cadical} through PySAT~\cite{pysat}, and the DRAT proof was checked with
+drat-trim~\cite{drat}. The trusted base is the encoding, the automorphism check, the symmetry
+argument and drat-trim; the solver is not trusted.
+\item \emph{Exact search.} A separate backtracking search, sharing no code with the encoding,
+uses rank and nullity propagation and orbit pruning by $\Aut(A)$.
+\end{itemize}
+Of the $77$ excluded pairs, $72$ have DRAT proofs checked by drat-trim: $65$ by a direct
+proof on $21$ coordinates and $7$ through the branching below ($49$ of the $72$ are also
+decided by the exact search). The direct SAT run timed out for $12$ pairs: the $7$ branched
+ones and the $5$ below. The remaining $5$ pairs, $(12,6)$, $(8,9)$, $(9,9)$, $(12,12)$ and
+$(12,8)$, rest on the exact search (between $7.8\cdot10^6$ and $8.9\cdot10^7$ nodes each), which
+agrees with the search program; DRAT certification of these five was attempted and is
+incomplete.
+
+\emph{Odd pairs: branching on the special coordinate.} Seven pairs of odd codes, $(6,6)$,
+$(8,6)$, $(8,8)$, $(10,10)$, $(12,10)$, $(10,6)$ and $(10,8)$, were too hard for a direct SAT
+run. For these, let
+$s$ be the special coordinate of $B$ and branch on $p=\pi(s)$ over representatives of the
+$\Aut(A)$-orbits on coordinates. In each branch the words of $B$ with $v_s=0$ form a subcode
+of codimension $1$. Puncturing $A$ at $p$ (giving an $8$-dimensional code $A'$ of length $20$)
+and this subcode at $s$ (giving a $[20,7]$ code $E'$) yields a necessary condition on $20$
+coordinates: $A'$ and $\pi(E')$ must be MI. If $p$ is the special coordinate of $A$, then $A'$
+is equivalent to $C_{20}$. Let $A'_6$ be $\#6$ punctured at its special coordinate; we computed
+$|\Aut(A'_6)|=23{,}040$ and explicit isomorphisms $A'_8\to A'_6$ and $A'_{10}\to A'_6$, checked
+independently. So the special branches reduce to three instances $(A'_6,E')$, decided with the
+full group of order $23{,}040$ by cube-and-conquer: the exact search, run to depth $5$ with
+orbit pruning, leaves $95$, $95$ and $87$ partial maps (cubes), and every MI bijection has an
+$\Aut(A'_6)$-image extending one of them (Appendix~\ref{app:reductions}). Each cube, encoded without symmetry clauses, was
+decided by CaDiCaL and its DRAT proof checked by drat-trim; the exact search also refutes the
+three instances directly. The non-special branches were closed with single DRAT proofs on $20$
+coordinates. So all seven pairs are DRAT-certified.
+
+\emph{The remaining pair.} All three codes must therefore be copies of $\#4$. Fix $C_1=\#4$.
+The $7{,}776$ MI copies fall into $22$ orbits under $\Aut(\#4)=\mathrm{AGL}(2,3)$, and no orbit
+representative $C_2$ is MI with any of the $7{,}776$ copies $C_3$. A separate program, with no
+orbit reduction, tests all $30{,}236{,}976$ unordered pairs $(C_2,C_3)$ of copies, including
+$C_2=C_3$, and finds no MI pair.
+
+\emph{Positive controls.} The SAT encoding with all symmetry clauses has exactly $7{,}776$
+models for the $\mathrm{AG}(2,3)$ self-pair, as does the exact search, so neither the symmetry
+clauses nor the propagation removes solutions. Codes from genuine decompositions of $\F_{2^4}$
+(length $9$), $\F_{2^5}$ (length $13$) and $\F_{2^8}$ (length $24$) give satisfiable pairs; for
+$\F_{2^4}$ the triple test finds $5{,}896$ MI pairs $(C_2,C_3)$.
+
+\section{Proofs of the corollaries}\label{sec:cor}
+
+\begin{proof}[Proof of Corollary~\ref{cor:c7}]
+Since $3$ has order $6$ modulo $7$, the cyclotomic polynomial $\Phi_7$ is irreducible over
+$\F_3$, and $\Phi_7(1)=7\ne0$ in $\F_3$. So $\F_3[x]/(x^7-1)\cong\F_3\times\F_{3^6}$, and
+$x\mapsto-x$ gives the same for $x^7+1$. For any bilinear map $B$ we have
+$R(\F_3\times B)=1+R(B)$. Indeed, take a decomposition of length $R$ of the product map of
+$\F_3\times B$, with inputs $(x_0,x')$, $(y_0,y')$. The coordinate $x_0y_0$ is computed, so
+some term has a first factor $u_r$ whose coefficient $\alpha$ on $x_0$ is nonzero.
+Substitute $y_0=0$ and $x_0=-\alpha^{-1}(u_r(x)-\alpha x_0)$, a linear form in $x'$. The
+result still computes $B(x',y')$, because $B$ does not involve $x_0$ or $y_0$, and term $r$
+vanishes, so $R(B)\le R-1$. With Theorem~\ref{thm:main}(3) this gives the lower bound $15$.
+The upper bound $16$ is the one listed by Wang~\cite[Tables~5 and~7]{Wang}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:p8}]
+Let $m$ be an irreducible polynomial of degree $8$ over $\F_2$ and identify $\F_{2^8}$ with
+the polynomials of degree at most $7$. Multiplication in $\F_{2^8}$ is the polynomial product
+followed by the linear map of reduction modulo $m$. Composing the vectors $c_r$ of a
+decomposition of the polynomial product with this linear map gives a decomposition of
+multiplication in $\F_{2^8}$ of the same length. So the polynomial product has rank at least
+$\mu_2(8)\ge22$.
+\end{proof}
+
+\section{How the proofs were found and how they are checked}\label{sec:computations}
+
+\emph{Search and verification.} For each part, a search program classified the codes,
+enumerated the cases and excluded them. Each decisive computation was then repeated by at
+least one program written separately, from the mathematical reduction alone, which used the
+search data at most as input or for comparison; Sections~\ref{sec:f45}--\ref{sec:f28} say
+which computations were duplicated and how. All arithmetic is exact (finite-field and
+integer arithmetic, bit sets). The programs assert their counts and exit with an error on
+failure. Positive controls (algebras known to exist, planted solutions) confirm that each
+search finds solutions where they exist, and negative controls (tampered inputs) confirm that
+the checks reject wrong data.
+
+\emph{Use of AI tools.} The proofs were found, and the search and verification programs were
+written, with substantial help from AI assistants (Google Gemini Neon, Anthropic Claude Opus~5.5 and OpenAI
+ChatGPT, version not recorded). The independent checks described above were written by separate AI sessions that
+did not share code with the search programs. The author directed the work, checked the
+arguments, and takes full responsibility for the paper. The correctness of the results rests
+on the arguments in this paper and on the exact computations in the accompanying archive.
+
+\emph{Accompanying archive.} The archive deposited with this record contains the data
+(generator matrices of all code classes, automorphism groups, case lists, cubes, the explicit
+algorithm of Proposition~\ref{prop:f56upper}) and all programs, with a README. The command
+\texttt{sh verify/run\_all.sh} runs a quick mode; Table~\ref{tab:scope} lists what it covers
+for each part. It prints one line per check and ends with exit status $0$
+only if every check passes. Run in parallel on an $18$-core machine, the eight parts took
+$28$ minutes of wall time (about $2.1$ CPU hours). The full runs of the
+largest searches take many CPU hours and are listed with their commands. For part~(7), the CNF
+files and DRAT proofs are about $76$\,GB uncompressed and are not included; the archive
+contains the SHA-256 hash of every file, three sample proofs, and the scripts that regenerate
+the proofs byte for byte. The folder \texttt{verify/additions}, new in version~2, holds the third
+check of Proposition~\ref{prop:f56upper} and of the two facts used in the proof of
+Corollary~\ref{cor:p8}, with a stress test; the archive's \texttt{logs/} folder holds the
+logs of a quick-mode replay of the version-2 archive (24 December 2026; 135 checks passed, 0 failed, 1 skipped (drat-trim not installed)), in \texttt{logs/quick\_v2/}.
+
+\section{Scope and limits}
+
+\begin{table}[h]
+\centering
+\footnotesize
+\begin{tabular}{@{}p{0.9cm}p{2.8cm}p{1.3cm}p{3.5cm}p{4.9cm}@{}}
+\toprule
+part & method & programs & full run & quick mode\\
+\midrule
+(1) $\F_{4^5}$ & classification, MI cases, exact search for $C_3$ & 3 & C++ 2.3 CPU-h; Python 3{,}120\,s on 18 workers; audit 18{,}445 CPU-s & classification, $1/20$ and $1/100$ samples of the cases, one audit job, controls\\
+(2) $\F_{5^6}$ & classification, triples, Cauchy--Binet sieve, determinants & 3 & 41 and 67\,min on 18 threads; audit 9.9 CPU-h & classification, controls, 100 stratified cases, one complete row ($4{,}255{,}516$ triples; its class has trivial $\PAut$, so it exercises no orbit reduction)\\
+(3) $\F_{3^6}$ & Golay argument, 10 classes, sieve, determinants & 3 & as quick mode & complete ($\approx 6$ CPU-min)\\
+(4) $\F_{4^6}$ & unique code, Schur-product exclusion & 2 & as quick mode & complete (31\,s and $\approx17$\,min)\\
+(5) $\F_{2^7}$ & classification, MI pairs only & 3 & audit on all 19 punctures $\approx45$ CPU-min & complete C++ proof (seconds), Python steps, audit on 2 of 19 punctures\\
+(6) $\F_{4^7}$ & classification, MI permutations in $S_{15}$, 3-mode reduction, sieve & 3 & $S_{15}$ searches $\approx1$ CPU-h $+\,2\times20$\,min & classification, complete 3-mode reduction and decisive sieve (32 triples), samples of the $S_{15}$ searches\\
+(7) $\F_{2^8}$ & classification, pairwise MI via SAT+DRAT and exact search, cubes & 3 & SAT $\approx1.8$ CPU-h $+$ drat-trim $\approx1.6$\,h, branches $\approx2.6$\,h, cubes $\approx4.2$\,h, exact search $\approx4.1$\,h & classification, lemmas for the zero-coordinate class, $\mathrm{AG}(2,3)$ control, exact search on sample pairs, regeneration of one CNF and DRAT proof, drat-trim on 3 samples\\
+\bottomrule
+\end{tabular}
+\caption{Verification of each part. ``Programs'' counts independently written programs that
+carry out the decisive step. All programs and data are in the accompanying archive; for
+part~(7) the $371$ DRAT proofs and $374$ CNF files (about $76$\,GB) are not shipped and are
+regenerated byte for byte by \texttt{verify/f2\_8/full.sh}, which also checks them against the
+included SHA-256 manifest.}\label{tab:scope}
+\end{table}
+
+The lower bounds are computer-assisted. For parts~(3) and~(4) and for the C++ proof of part~(5), the quick
+mode of the accompanying archive repeats the complete computation. For part~(6) it repeats
+the search-side three-mode reduction and the decisive sieve on all $32$ triples, but the
+enumerations of MI permutations in $S_{15}$ on which they rest are sampled ($5$ of the $10$
+class pairs in C++), and the independent three-mode reduction for $M_1$ runs only in the full
+mode; for parts~(1), (2) and~(7) it repeats the classifications, the controls and
+samples of the case searches, and the full runs take the times in Table~\ref{tab:scope}.
+Five of the $77$ excluded class pairs in part~(7) rest on two exact searches without DRAT
+certificates. The classifications of $[21,8,8]_2$ and
+$[20,8,8]_2$ codes are taken from~\cite{AH} and re-derived by our programs. The upper bounds
+in Table~\ref{tab:intervals} other than Proposition~\ref{prop:f56upper} are quoted from the
+tables of~\cite{BPRRRC,BBP} and were not re-derived here. We could not obtain the paper of Cenk and
+\"Ozbudak~\cite{CO} (publisher and repository copies were not accessible to us), so its tables
+were not checked directly; the upper bounds we use are those tabulated in~\cite[Table~2]{BPRRRC}
+and~\cite[Table~3]{BBP}, which attribute several of them to~\cite{CO}. The survey reports the
+lower bound $\mu_q(n)\ge3n-o(n)$ for $q\ge3$ of Bshouty and Kaminski only asymptotically, and
+the table of~\cite{DLS} lists the code bounds of Table~\ref{tab:intervals} as the best lower
+bounds over $\F_2$ and $\F_3$, and the table of~\cite{CZ} lists lower bounds no higher than them.
+The exact values of $\mu_3(6)$, $\mu_2(7)$, $\mu_4(7)$ and $\mu_2(8)$ remain open; for
+$\mu_4(6)$ the value $14$ has been announced~\cite{Kg}, with a Lean~4 proof~\cite{Dy}.
+
+
+\appendix
+
+\section{No $(10,3)$-arc in $\mathrm{PG}(2,4)$}\label{app:arc}
+
+Let $C$ be a $[10,3,7]_4$ code. A zero column would leave a $[9,3,7]_4$ code, which violates
+the Griesmer bound ($7+2+1=10$). So the columns give a multiset $K$ of $10$ points of
+$\mathrm{PG}(2,4)$, and since $d\ge7$ every line contains at most $3$ of them, counted with
+multiplicity. A point $P$ of multiplicity $m\ge2$ is impossible: the $5$ lines through $P$
+cover the other $10-m$ points and each contains at most $3-m$ of them, but $5(3-m)<10-m$. So
+$K$ is a set. Through $P\in K$ the $5$ lines contain the other $9$ points, at most $2$ on each,
+so exactly four lines through $P$ meet $K$ in $3$ points and one in $2$. Counting pairs
+$(P,\ell)$ with $P\in K$ and $|\ell\cap K|=3$ gives $3t_3=4\cdot10$, where $t_3$ is the
+number of such lines; this is impossible since $3\nmid40$.
+
+\section{Proofs of the case reductions}\label{app:reductions}
+
+\begin{proof}[Proof of Lemma~\ref{lem:reduction}]
+By (G1)--(G2) of Section~\ref{sec:sym}, a decomposition of length $R$ of an $n$-dimensional
+division algebra gives a pairwise MI configuration (Lemma~\ref{lem:three}) whose codes are
+$C_i=D_i\pi_iF^{e_i}M_{c_i}$ with diagonal $D_i$, and the tensor of the decomposition is
+$\sum_r(D_1D_2D_3)_r\,g^{(1)}_r\otimes g^{(2)}_r\otimes g^{(3)}_r$ up to basis changes in each
+mode, which do not affect nonsingularity. So the configuration is realizable. Operation (i)
+permutes the terms; (ii) replaces a code by itself up to a diagonal, which is absorbed into
+$d$; (iii) preserves nonsingularity by Lemma~\ref{lem:s3}; (iv) maps a nonsingular tensor to a
+nonsingular one. Mutual intersection is preserved by all four. So realizability is constant
+on orbits, and if $\mathcal S$ meets the orbit of a realizable configuration it contains one.
+\end{proof}
+
+In the reductions below we write a configuration with $\pi_1=\mathrm{id}$, which is possible by
+(i), and $e_1=0$, by (iv). For a class $x$ let $L_x$ be the set of cosets
+$\sigma\PAut(M_x)$ with $(M_a,\sigma M_x)$ MI. An element $g\in\PAut(M_a)$ coming
+from a monomial automorphism maps a configuration $(M_a,\sigma M_b,\tau M_c)$ by (i) to
+$(gM_a,g\sigma M_b,g\tau M_c)$, and $gM_a$ equals $M_a$ up to a diagonal; so it acts on $L_b$
+and $L_c$ from the left by $(\sigma,\tau)\mapsto(g\sigma,g\tau)$, within one orbit of
+Lemma~\ref{lem:reduction}. If $g$ is the permutation part of a semilinear automorphism with
+field automorphism $\phi$, then $gM_a=\phi(M_a)$ up to a diagonal, and (iv) with $\phi^{-1}$
+restores the first code; it replaces $\sigma M_b$ by $\sigma\phi^{-1}(M_b)$. Choosing for each
+class $x$ a permutation $f_x$ with $\phi^{-1}(M_x)=f_x^{-1}M_x$ up to a diagonal (it exists when
+semilinear and monomial classes coincide, as in part~(1)), the action on cosets is
+$(\sigma,\tau)\mapsto(g\sigma f_b^{-1},g\tau f_c^{-1})$, again within one orbit. The inverse of the
+coset $\sigma\PAut(M_a)$ is not well defined, but its orbit is: $(g\sigma\rho)^{-1}=
+\rho^{-1}\sigma^{-1}g^{-1}$ with $\rho\in\PAut(M_a)$, and $\rho^{-1}$ acts on the left.
+
+\emph{Parts (1)--(4).} (a) By (iii) the classes can be sorted, $a\le b\le c$. (b) By the left
+action, $\sigma$ can be moved to a fixed representative of its orbit in $L_b$, and then $\tau$
+is any element of $L_c$ compatible with $\sigma$; it may further be reduced by the stabilizer
+of the coset of $\sigma$ in $\PAut(M_a)$, which fixes the first two codes. (c) If $b=c$ and
+the orbit of $\tau$ has a smaller index than that of $\sigma$, exchange the second and third
+codes by (iii) and repeat (b): the new $\sigma$ lies in the orbit of the old $\tau$ and the new
+$\tau$ in the orbit of the old $\sigma$, so now the orbit index of $\tau$ is at least that of
+$\sigma$. (d) If $a=b\ne c$ and the orbit $O$ of $\sigma$ has a larger index than $O^{-1}$,
+exchange the first two codes by (iii) and apply (i) with $\sigma^{-1}$: this gives
+$(M_a,\sigma^{-1}M_a,\sigma^{-1}\tau M_c)$, whose second code lies in $O^{-1}$; then repeat (b).
+Steps (c) and (d) are never needed together, since (d) applies only when $c\ne a$. So the case
+set of Section~\ref{sec:f56} meets every orbit, and so do the case sets of parts~(1) and~(3),
+which use (a), (b) and (in part~(1)) (d) without (c), with the third code either searched
+for directly (part~(1)) or enumerated as all compatible cosets (part~(3)). In part~(4) there
+is a single class, and using the subgroups $\mathrm{PGL}_2(11)$ or $\mathrm{PSL}_2(11)$ of the
+permutation automorphisms in (b) only enlarges the case set.
+
+\emph{Part (6).} Here all three codes lie in one class $M=M_c$, and the programs enumerate the
+set $X$ of all permutations $s\in S_{15}$ with $(M,sM)$ MI, the set $V$ of pairs
+$(s_2,s_3)\in X^2$ with $s_2^{-1}s_3\in X$, and all four Frobenius exponents
+$(f_2,f_3)$ for the configuration $(M,s_2F^{f_2}M,s_3F^{f_3}M)$. Let $G$ be the permutation
+part of the semilinear automorphism group of $M$. For $g\in G$, the maps
+$(s_2,s_3)\mapsto(gs_2,gs_3)$, $(s_2g,s_3)$ and $(s_2,s_3g)$ preserve $V$ and stay in one orbit
+of Lemma~\ref{lem:reduction}: the first is (i) followed by (iv) to restore the first code,
+and the others are (ii), since $s_2gF^{f_2}M$ equals $s_2F^{f_2}(gM)$ and $gM$ is $M$ up to a
+diagonal and a Frobenius power. These operations change the Frobenius exponents, but all four
+are enumerated for every pair. The programs close each pair under the three maps, check that
+the orbits partition $V$, and keep one pair per orbit with all four exponents. Hence the $32$
+triples meet every orbit of pairwise MI configurations in the class.
+
+\emph{Part (7): symmetry clauses.} Fix codes $A,B$ and an order $c_0,c_1,\dots$ of the
+coordinates of $B$. For a bijection $\pi$ and $g\in\Aut(A)$ (permutation part), $(A,\pi B)$ is
+MI if and only if $(A,g\pi B)$ is, because $g$ maps $A$ to itself up to a diagonal and
+preserves supports. The clauses require that $\pi(c_k)$ be the least element of its orbit under
+the pointwise stabilizer in $\Aut(A)$ of $\pi(c_0),\dots,\pi(c_{k-1})$, for the prefixes for
+which clauses are emitted (every shorter prefix of an emitted prefix also has clauses). Given an
+MI bijection $\pi$, choose $g_0\in\Aut(A)$ moving $\pi(c_0)$ to the least element of its orbit,
+then $g_1$ in the stabilizer of $g_0\pi(c_0)$ moving $g_0\pi(c_1)$ to the least element of its
+orbit under that stabilizer, and so on; each step fixes the earlier images. The resulting
+$g\pi$ is MI and satisfies every emitted clause. So an unsatisfiable instance proves that no
+MI bijection exists. Each automorphism used is checked to map $A$ to itself before use; group
+closure is not needed for this argument.
+
+\emph{Part (7): branches and cubes.} The branch on $p=\pi(s)$ may be restricted to orbit
+representatives of $\Aut(A)$ on coordinates by the same left action. The cubes are the nodes at
+depth $5$ of the exact search that was run (\texttt{mi\_lemma}), with $H_0=\Aut(A'_6)$ (its
+generators checked). A node is a partial map $\nu$ from a set $S$ of coordinates of $B$ to
+positions, together with the domains of the unassigned coordinates. At each node the search
+(1) removes positions from domains by propagation rules, and prunes the node if a domain
+becomes empty or a rule fails; (2) chooses the next coordinate $c$ dynamically (the one with
+the smallest domain); (3) creates one child $\nu\cup\{c\mapsto p'\}$ for one position $p'$ in
+each orbit, on the domain of $c$, of the pointwise stabilizer $H_\nu\le H_0$ of the positions
+$\nu(S)$. The propagation rules (nullity bounds, positions forced by tight words, a Hall
+condition on the remaining positions) remove only assignments with no MI completion: they
+follow from the fact that $(A,\pi B)$ is MI if and only if, for every nonzero $u\in A$, the
+columns of $\pi B$ on $\supp u$ have rank $\dim B$, and similarly with $A$ and $B$ exchanged,
+together with the fact that placing further columns cannot lower the nullity of the columns
+already placed on $\supp u$ (it is pruned when that nullity exceeds $\wt u-\dim B$).
+
+\emph{Claim:} for every MI bijection $\pi$ some $g\in H_0$ makes $g\pi$ extend an emitted cube.
+We show by induction that at every depth there is a surviving node $\nu$ and $g\in H_0$ with
+$g\pi$ extending $\nu$. At the root take $g=1$. Given such $\nu$ and $g$, the bijection $g\pi$ is
+MI and extends $\nu$, so propagation at $\nu$ removes no value $g\pi(c')$ and the node is not
+pruned; in particular $p=g\pi(c)$ lies in the domain of the chosen coordinate $c$. Let $p'$ be
+the representative kept for the $H_\nu$-orbit of $p$ and $h\in H_\nu$ with $hp=p'$. Since $h$
+fixes $\nu(S)$ pointwise, $hg\pi$ extends $\nu\cup\{c\mapsto p'\}$, which is a child of $\nu$;
+and $hg\pi$ is MI because $hg\in\Aut(A'_6)$. At depth $5$ this node is an emitted cube. Each
+cube is refuted by a CNF without symmetry clauses, with the cube's assignments as unit
+clauses, and a DRAT proof checked by drat-trim. Hence no MI bijection exists for the
+instance.
+
+\section*{Statements and Declarations}
+
+\noindent\textbf{Funding.} No funding was received for this work.
+
+\noindent\textbf{Competing interests.} The author has no competing interests to declare.
+
+\noindent\textbf{Data and code availability.} All data and code needed to check the results are
+in the archive deposited with this record. Earlier versions of the results were
+deposited on Zenodo~\cite{P1,P2,P3}; version~1 of this record is~\cite{P2}.
+
+\noindent\textbf{Declaration of generative AI and AI-assisted technologies.} During the
+preparation of this work the author used Google Gemini Neon, Anthropic Claude Opus~5.5 and OpenAI ChatGPT (version not recorded) to
+explore proof strategies, write the search and verification programs, and draft and edit the
+text, as described in Section~\ref{sec:computations}. The author reviewed and edited the
+content and takes full responsibility for the publication.
+
+\begin{thebibliography}{99}
+
+\bibitem{AH} M.~Araya, M.~Harada, On the minimum weights of binary linear complementary dual
+codes, Cryptogr. Commun. \textbf{12} (2020) 285--300,
+\url{https://doi.org/10.1007/s12095-019-00402-5}; table numbers from arXiv:1807.03525v1.
+
+\bibitem{BBP} S.~Ballet, A.~Bonnecaze, B.~Pacifico, Multiplication in finite fields with
+Chudnovsky-type algorithms over the projective line, Contemp. Math. \textbf{832} (2026)
+11--35, \url{https://doi.org/10.1090/conm/832/16605}; table numbers from arXiv:2007.16082v2.
+
+\bibitem{BPRRRC} S.~Ballet, J.~Pieltant, M.~Rambaud, H.~Randriambololona, R.~Rolland,
+J.~Chaumine, On the tensor rank of multiplication in finite extensions of finite fields and
+related issues in algebraic geometry, Russian Math. Surveys \textbf{76} (2021) 29--89,
+\url{https://doi.org/10.1070/RM9928}; theorem and table numbers from arXiv:1906.07456v2.
+
+\bibitem{BDEZ} R.~Barbulescu, J.~Detrey, N.~Estibals, P.~Zimmermann, Finding optimal formulae
+for bilinear maps, in: Arithmetic of Finite Fields (WAIFI 2012), Lecture Notes in Comput. Sci., Springer, 2012, pp.~168--186,
+\url{https://doi.org/10.1007/978-3-642-31662-3_12}.
+
+\bibitem{BMP} J.~Bierbrauer, S.~Marcugini, F.~Pambianco, Additive quaternary codes related to
+exceptional linear quaternary codes, IEEE Trans. Inform. Theory \textbf{66} (2020) 273--277,
+\url{https://doi.org/10.1109/TIT.2019.2946635}; theorem number from arXiv:1804.02468v1.
+
+\bibitem{BD} R.~W.~Brockett, D.~Dobkin, On the optimal evaluation of a set of bilinear forms,
+Linear Algebra Appl. \textbf{19} (1978) 207--235,
+\url{https://doi.org/10.1016/0024-3795(78)90012-5}.
+
+\bibitem{BCS} P.~B\"urgisser, M.~Clausen, M.~A.~Shokrollahi, Algebraic Complexity Theory,
+Grundlehren Math. Wiss., Springer, 1997,
+\url{https://doi.org/10.1007/978-3-662-03338-8}.
+
+\bibitem{CO} M.~Cenk, F.~\"Ozbudak, On multiplication in finite fields, J. Complexity
+\textbf{26} (2010) 172--186, \url{https://doi.org/10.1016/j.jco.2009.11.002}.
+
+\bibitem{CC} D.~V.~Chudnovsky, G.~V.~Chudnovsky, Algebraic complexities and algebraic curves
+over finite fields, J. Complexity \textbf{4} (1988) 285--316,
+\url{https://doi.org/10.1016/0885-064X(88)90012-X}.
+
+\bibitem{CZ} G.~Cotardo, F.~Zullo, Symmetric tensor decompositions over finite fields,
+arXiv:2605.12295v1 (2026).
+
+\bibitem{Cov} S.~Covanov, Improved method for finding optimal formulas for bilinear maps in a
+finite field, Theoret. Comput. Sci. \textbf{790} (2019) 41--65,
+\url{https://doi.org/10.1016/j.tcs.2019.04.029}.
+
+\bibitem{DLS} J.-G.~Dumas, S.~Lia, J.~Sheekey, Computational explorations on semifields,
+arXiv:2602.09577v1 (2026); published as Computational explorations on the tensor rank and the
+additive complexity of semifields, in: Proc. ISSAC 2026, ACM,
+\url{https://doi.org/10.1145/3815436.3815471}. Table, lemma and theorem numbers are those of
+the arXiv version.
+
+\bibitem{Gri} J.~H.~Griesmer, A bound for error-correcting codes, IBM J. Res. Develop.
+\textbf{4} (1960) 532--542, \url{https://doi.org/10.1147/rd.45.0532}.
+
+\bibitem{pysat} A.~Ignatiev, A.~Morgado, J.~Marques-Silva, PySAT: a Python toolkit for
+prototyping with SAT oracles, in: SAT 2018, Lecture Notes in Comput. Sci.,
+Springer, 2018, pp.~428--437, \url{https://doi.org/10.1007/978-3-319-94144-8_26}.
+
+\bibitem{LS} M.~Lavrauw, J.~Sheekey, The tensor rank of semifields of order 16 and 81, Linear
+Algebra Appl. \textbf{643} (2022) 99--124, \url{https://doi.org/10.1016/j.laa.2022.02.015}.
+
+\bibitem{Pl} V.~Pless, On the uniqueness of the Golay codes, J. Combin. Theory \textbf{5}
+(1968) 215--228, \url{https://doi.org/10.1016/S0021-9800(68)80067-5}.
+
+\bibitem{P1} A.~R.~Pullagurla, Lower bounds for the tensor rank of multiplication in
+$\F_{2^8}$, $\F_{3^6}$ and $\F_{4^6}$, preprint, Zenodo, 2026,
+\url{https://doi.org/10.5281/zenodo.24528655}.
+
+\bibitem{P2} A.~R.~Pullagurla, Exact and improved bilinear ranks of small finite-field
+extensions, preprint, Zenodo, 2026, \url{https://doi.org/10.5281/zenodo.24553239}.
+
+\bibitem{P3} A.~R.~Pullagurla, Every six-dimensional division algebra over $\F_3$ has bilinear
+rank at least $14$, preprint, Zenodo, 2026, \url{https://doi.org/10.5281/zenodo.24561056}.
+
+\bibitem{R} H.~Randriambololona, Bilinear complexity of algebras and the Chudnovsky--Chudnovsky
+interpolation method, J. Complexity \textbf{28} (2012) 489--517,
+\url{https://doi.org/10.1016/j.jco.2012.02.005}; proposition number from arXiv:1107.0336v5.
+
+\bibitem{Wang} C.~Wang, Automated lower bounds for bilinear complexity over finite fields,
+arXiv:2603.07280v11 (2026).
+
+\bibitem{Dy} Dyst-0 (GitHub user), Lean 4 proofs: $\mu_4(6)=14$ and $\mu_4(5)=11$, GitHub
+repository \url{https://github.com/Dyst-0/mu4-lean-proofs}, created 7 November 2026; README
+read on 24 December 2026.
+
+\bibitem{Kg} xolotlmictlan (Kaggle user; opening post, 6 November 2026, 13:55 UTC) and
+pjmathematician (Kaggle user; reply, 6 November 2026, 16:01 UTC), Two exact finite-field
+multiplication complexities --- reproducible proofs, Kaggle discussion 756476 in the
+competition ``Google Quantum AI -- Verifiable Quantum Circuit Compilation'',
+\url{https://www.kaggle.com/competitions/google-verifiable-quantum-circuit-compilation/discussion/756476};
+read through Kaggle's page data on 24 December 2026.
+
+\bibitem{S42} Scientist42, Certified bilinear rank bounds and multiplication schemes for small
+polynomial products, matrices, and tensors over $\F_2$ and $\F_3$, preprint, Zenodo, 2026
+(version v2026.12.02, record of 3 December 2026), \url{https://doi.org/10.5281/zenodo.24774918}.
+
+\bibitem{GH} P.~P.~Greenough, R.~Hill, Optimal linear codes over GF(4), Discrete Math.
+\textbf{125} (1994) 187--199, \url{https://doi.org/10.1016/0012-365X(94)90160-0}.
+
+\bibitem{SS} G.~Solomon, J.~J.~Stiffler, Algebraically punctured cyclic codes, Inform. and
+Control \textbf{8} (1965) 170--179, \url{https://doi.org/10.1016/S0019-9958(65)90080-X}.
+
+\bibitem{Zh} G.~Zhang, A hyperplane bound and Ward's divisibility conjecture,
+arXiv:2610.26200v1 (2026); lemma number from that version.
+
+\bibitem{drat} N.~Wetzler, M.~J.~H.~Heule, W.~A.~Hunt, DRAT-trim: efficient checking and
+trimming using expressive clausal proofs, in: SAT 2014, Lecture Notes in Comput. Sci., Springer, 2014, pp.~422--429, \url{https://doi.org/10.1007/978-3-319-09284-3_31}.
+
+\bibitem{cadical} A.~Biere, T.~Faller, K.~Fazekas, M.~Fleury, N.~Froleyks, F.~Pollitt, CaDiCaL~2.0,
+in: Computer Aided Verification (CAV 2024), Lecture Notes in Comput. Sci., Springer,
+2024, pp.~133--152, \url{https://doi.org/10.1007/978-3-031-65627-9_7}. We used the earlier
+version~1.9.5 of the solver.
+
+\end{thebibliography}
+
+\end{document}

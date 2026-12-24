@@ -1,0 +1,67 @@
+# (cd cert && clang -O3 -Wall -Wextra -Werror certify_cw5_x12.c -o certify_cw5_x12 && ./certify_cw5_x12 && bash test_mutations.sh; st=$?; rm -f certify_cw5_x12; exit $st)  (fresh unzip, 2026-12-24T07:56Z, arm64)
+=== 5D Constant-Width Pure-Integer Certifier: X(W) <= 12, I(W) <= 24 ===
+Config: L_12 = L_8^(3)(D_7d, z_1 = 19/40) (+) L_4^(2)(octagon)
+Grid: N_ALPHA=2048, N_Z=2048 (4194304 cells), HIST_BINS=65536, M_A=8192
+
+[Stage 0] PASS: all constants self-verified (PI, SQRT2, SQRT5, R1, cos(pi/7), c_2).
+          c_2^2 >= 0.853553390,  c_2 >= 0.923879532
+
+[Stage 1] PASS: D_7d 2D domain conserved (4194304/4194304 cells).
+          c_1 >= 0.832863816,  s_0 >= 0.382673039 >= 38267/100000 > 3/8 = 0.375000000
+          => B_0(W) = EMPTY unconditionally for every 5D constant-width body!
+
+[Stage 2A] One-shot global check on [38267/100000, 2/5]:
+           P_cap_hi(2/5)     = 0.000085457  (active a-cells: 373/8192)
+           2 V_CB_lo(s_0_lb) = 0.000978983
+           PASS (ONE-SHOT!): ratio P/V <= 0.0873 (< 1.0000)
+
+[Stage 2B] 16-band contiguous refinement on [38267/100000, 40000/100000]:
+  Band  1 [38267, 38375]/100000: P_hi=0.000000001 < V_lo=0.000978983 (ratio<=0.0001, act=25)
+  Band  2 [38375, 38483]/100000: P_hi=0.000000015 < V_lo=0.001030332 (ratio<=0.0001, act=47)
+  Band  3 [38483, 38591]/100000: P_hi=0.000000079 < V_lo=0.001075941 (ratio<=0.0001, act=70)
+  Band  4 [38591, 38700]/100000: P_hi=0.000000257 < V_lo=0.001116619 (ratio<=0.0003, act=94)
+  Band  5 [38700, 38808]/100000: P_hi=0.000000639 < V_lo=0.001153304 (ratio<=0.0006, act=117)
+  Band  6 [38808, 38916]/100000: P_hi=0.000001350 < V_lo=0.001185817 (ratio<=0.0012, act=139)
+  Band  7 [38916, 39025]/100000: P_hi=0.000002560 < V_lo=0.001214913 (ratio<=0.0022, act=163)
+  Band  8 [39025, 39133]/100000: P_hi=0.000004442 < V_lo=0.001241146 (ratio<=0.0036, act=186)
+  Band  9 [39133, 39241]/100000: P_hi=0.000007243 < V_lo=0.001264310 (ratio<=0.0058, act=210)
+  Band 10 [39241, 39350]/100000: P_hi=0.000011287 < V_lo=0.001284895 (ratio<=0.0088, act=233)
+  Band 11 [39350, 39458]/100000: P_hi=0.000016837 < V_lo=0.001303259 (ratio<=0.0130, act=256)
+  Band 12 [39458, 39566]/100000: P_hi=0.000024339 < V_lo=0.001319242 (ratio<=0.0185, act=279)
+  Band 13 [39566, 39675]/100000: P_hi=0.000034421 < V_lo=0.001333175 (ratio<=0.0259, act=302)
+  Band 14 [39675, 39783]/100000: P_hi=0.000047482 < V_lo=0.001345298 (ratio<=0.0353, act=326)
+  Band 15 [39783, 39891]/100000: P_hi=0.000064214 < V_lo=0.001355510 (ratio<=0.0474, act=349)
+  Band 16 [39891, 40000]/100000: P_hi=0.000085457 < V_lo=0.001364040 (ratio<=0.0627, act=373)
+
+=== ALL STAGES PASSED ===
+Domain conservation: s-interval [38267/100000, 2/5] exact (1733/1733 ticks), D_7d 2D grid exact (4194304 cells), a-interval [0,1] exact (8192 cells/band).
+Worst 16-band ratio P_cap_hi(s_U) / 2 V_CB_lo(s_L) <= 0.0627 (< 1.0000).
+CERTIFIED: P_cap(S^4, s) < 2 V_CB^(5)(s) for all s in [s_0, 2/5], and s_0 > 3/8.
+=== 0. Build Clean Certifier ===
+
+=== 1. Zero-Float / Zero-Libm Source & Binary Symbol Audit ===
+  AUDIT OK: certify_cw5_x12.c + binary (0 float/double/math.h code tokens, 0 FP/libm symbols)
+
+=== 2. Mutation Test 1: Corrupted PI_LO must abort verify_constants() ===
+  MUTATION 1 OK: corrupted PI_LO rejected (non-zero exit)
+
+=== 3. Mutation Test 2: Corrupted SQRT5_LO must abort verify_constants() ===
+  MUTATION 2 OK: corrupted SQRT5_LO rejected (non-zero exit)
+
+=== 4. Mutation Test 3: Bad D_7d height z_1 = 3/5 (s_0 < 3/8) must FAIL Stage 1 ===
+  MUTATION 3 OK: suboptimal z_1 = 3/5 (s_0 < 3/8) rejected at Stage 1 (CERTIFIER FAILURE: s_0_lb failed to exceed 3/8 — B_0(W) = empty NOT proved!)
+
+=== 5. Mutation Test 4: Weaker S^1 factor (hexagon c_2^2 = 3/4 instead of octagon) must FAIL ===
+  MUTATION 4 OK: weaker 11-line (D_7d + hexagon) config rejected at Stage 1 (CERTIFIER FAILURE: s_0_lb failed to exceed 3/8 — B_0(W) = empty NOT proved!)
+
+=== 6. Mutation Test 5: Dividing V_CB budget by 15 must FAIL Stage 2A one-shot ===
+  MUTATION 5 OK: V_CB / 15 correctly rejected in Stage 2A (CERTIFIER FAILURE: Stage 2A one-shot inequality P_cap_hi(2/5) < 2 V_CB_lo(s_0_lb) FAILED!)
+
+=== 7. Mutation Test 6: Dividing V_CB budget by 20 must FAIL Stage 2B 16-band check ===
+  MUTATION 6 OK: V_CB / 20 correctly rejected in Stage 2B (Band 15 [39891, 40000]/100000 FAILED!
+CERTIFIER FAILURE: Stage 2B band inequality P_cap_hi(s_U) < 2 V_CB_lo(s_L) FAILED!)
+
+ALL ZERO-FLOAT AUDITS AND 6/6 ADVERSARIAL MUTATION TESTS PASSED!
+real 2.13
+user 1.72
+sys 0.33

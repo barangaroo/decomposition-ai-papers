@@ -1,0 +1,15 @@
+# cd ../verify && python3 -I stress.py  (fresh unzip, 2026-12-24T10:46Z, arm64)
+recomputation (mixed-radix, also row-normalised Fractions): 5
+Neoh-Teh Remark 1 instance n=2, m=4: 2 EFX allocations (expected 2)
+Neoh-Teh Remark 1 instance n=3, m=5: 3 EFX allocations (expected 3)
+Neoh-Teh Remark 1 instance n=4, m=6: 4 EFX allocations (expected 4)
+Neoh-Teh Theorem 3.7 instance n=5, m=7: 25 (expected 25)
+mutated claims rejected: counts 4 and 6, one altered survivor
+checker weakened to 'remove the most valuable good' (EF1): 1970 allocations, not 5 (mutant killed)
+single-entry +-1 changes, recount histogram {count: cases}: {5: 43, 6: 3, 7: 2, 9: 5, 13: 6}
+59 positive single-entry changes, all with at least 5; 43 keep exactly 5
+300 seeded random positive 5x7 profiles (entries 1..30): minimum count 28 (>= 5)
+STRESS PASS
+real 77.92
+user 73.75
+sys 0.29

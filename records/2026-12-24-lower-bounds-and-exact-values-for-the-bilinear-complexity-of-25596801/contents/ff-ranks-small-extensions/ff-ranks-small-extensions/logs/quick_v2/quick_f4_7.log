@@ -1,0 +1,37 @@
+== f4_7: building into verify/f4_7/build/bin
+c++ -std=c++20 -O3 -Wall -Wextra -Werror -pthread search/cpp/phase0_bounds_and_bch.cpp -o build/bin/phase0_bounds_and_bch
+c++ -std=c++20 -O3 -Wall -Wextra -Werror -pthread search/cpp/classify_full_15_7_7.cpp -o build/bin/classify_full_15_7_7
+c++ -std=c++20 -O3 -Wall -Wextra -Werror -pthread search/cpp/check_15_7_7_structure.cpp -o build/bin/check_15_7_7_structure
+c++ -std=c++20 -O3 -Wall -Wextra -Werror -pthread search/cpp/enum_mi_pairs_15_7_7.cpp -o build/bin/enum_mi_pairs_15_7_7
+c++ -std=c++20 -O3 -Wall -Wextra -Werror -pthread search/cpp/check_3mode_and_trilinear_15_7_7.cpp -o build/bin/check_3mode_and_trilinear_15_7_7
+c++ -std=c++20 -O3 -Wall -Wextra -Werror -pthread search/cpp/verify_trilinear_15_7_7.cpp -o build/bin/verify_trilinear_15_7_7
+c++ -std=c++20 -O3 -Wall -Wextra -Werror -pthread search/cpp/audit_target_d_proof.cpp -o build/bin/audit_target_d_proof
+cc -O2 audit/round1/enum_normalized.c -o build/bin/enum_normalized
+cc -O2 audit/round1/sieve.c -o build/bin/sieve
+cc -O2 audit/step4/mi.c -o build/bin/mi
+== f4_7: running 21 checks with JOBS=4
+PASS f4_7: auditor class invariants: d=7, d_perp=6, |PAut_mon|=7/30/4/60, mass formula sums to 18040320; PAut groups equal shipped
+PASS f4_7: search C++ 2-mode MI search SAMPLE (5 of 10 pairs): (M1,M1)=7920 [2 orbits], (M0,M0)=252 [3 orbits], (M3,M3)=(M3,M1)=(M1,M0)=0
+PASS f4_7: search Python step1: bounds + independent classification (4 classes from 6704 raw matrices); JSON equals shipped
+PASS f4_7: auditor sieve on all 32 representative triples (12 M_0 + 20 M_1): 0 survivors of 3^14 each
+PASS f4_7: search audit: no-bad6 search (M3,M3)=0, (M1,M1)=7920; weight-6 dual collisions alone kill all 32 triples
+PASS f4_7: auditor step4 exact MI search (M1,M1): 132 raw x |G|=60 = 7920, all MI by definition, set equal to search-derived list
+PASS f4_7: auditor enumeration of normalized matrices: 150336 sets = 18040320 ordered (A7=336: 4976640, A7=405: 13063680)
+PASS f4_7: search Python 2-mode MI search SAMPLE (double-coset dual-MRV): (M3,M3)=0, (M3,M1)=0, (M1,M1)=7920
+PASS f4_7: auditor step4 exact MI search (M3,M3): 0 MI permutations (72,457,123 nodes)
+PASS f4_7: search Python 3-mode reduction + weight-6 sieve (full): 32 triples, 0 / 153,055,008 survivors
+PASS f4_7: search sieve positive controls: F_{4^3} length-6 (60/243 survive) and F_{4^4} rank 8 (6/2187 survive)
+PASS f4_7: search trilinear sieve (full): 32 triples x 3^14 = 153,055,008 scalings, 0 survivors
+PASS f4_7: auditor expansion of MI orbit reps: |X0|=252, |X1|=7920, all MI by rank criterion; lists equal shipped
+PASS f4_7: auditor 3-mode reduction for M_0: 1176 valid pairs, 3 gauge orbits; 92 sieve inputs equal shipped (M_1 part: full.sh)
+PASS f4_7: auditor step4 tables (|S7|,|NI|) = (112,1148),(135,1215)x3 and (S7,NI)-automorphism groups 14/60/8/120; equal shipped
+PASS f4_7: search classification: exactly 4 classes of [15,7,>=7]_4, mass formula 4976640+1451520+10886400+725760 = 18040320
+PASS f4_7: search check_15_7_7_structure regenerates data/f4_7/search/classes_15_7_7.txt byte-identically
+PASS f4_7: auditor step4 positive control on S_8 (rank-8 algorithm for F_{4^4}): 6596 MI perms by no-sym search, sym search+expansion, brute force; identity included
+PASS f4_7: auditor sieve positive control (rank-5 algorithm for F_{4^3}, 3 disguises): truth kept, 20/81 survive = exact count without sieve
+PASS f4_7: auditor SAT (PySAT/CaDiCaL, definitional encoding) on the S_8 positive control: same 6596 MI permutations
+PASS f4_7: search 3-mode reduction: |X0|=252, |X1|=7920 re-checked; 84 (M0) + 600 (M1) valid support triples
+PASS f4_7: search phase0: no (10,3)-arc in PG(2,4) (so no [10,3,7]_4, [14,7,7]_4), 18/75 cyclic [15,7,7]_4, 5691 candidate rows
+PASS f4_7: search Python positive controls: survivors reconstruct F_{4^3} and F_{4^4} (60 and 6 survivors)
+PASS f4_7: search C++ <-> Python artefacts agree (S7/S8/S6d, all 10 MI pair orbit lists) + AST audit (no floats)
+== f4_7: 0 failure(s); wall time 208 s (JOBS=4)

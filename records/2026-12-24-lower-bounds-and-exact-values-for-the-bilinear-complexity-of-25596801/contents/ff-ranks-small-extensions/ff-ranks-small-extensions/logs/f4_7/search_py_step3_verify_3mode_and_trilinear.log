@@ -1,0 +1,55 @@
+=== STEP 3A: COMPLETE 3-MODE MI TRIPLE ENUMERATION & REDUCTION AUDIT ===
+
+Class M_0: |Aut_semi|=14, |X|=252, 3 double-coset reps.
+  Orbit #0: dir_size=28, unord_size=28, self_inv=True, valid_p3(r)=14 (1 cosets), valid_p3(r^-1)=14
+  Orbit #1: dir_size=28, unord_size=28, self_inv=True, valid_p3(r)=28 (2 cosets), valid_p3(r^-1)=28
+  Orbit #2: dir_size=196, unord_size=196, self_inv=True, valid_p3(r)=0 (0 cosets), valid_p3(r^-1)=0
+  EXHAUSTIVE REDUCTION AUDIT for M_0: verified Aut_semi*X*Aut_semi==X & X^-1==X, checked all 18 left-cosets of p2 x 252 p3 => ALL 1176 valid (p2, p3) in X x X reduce to the 3 support-triple reps x 4 Frobenius combos.
+
+Class M_1: |Aut_semi|=60, |X|=7920, 2 double-coset reps.
+  Orbit #0: dir_size=3600, unord_size=7200, self_inv=False, valid_p3(r)=0 (0 cosets), valid_p3(r^-1)=0
+  Orbit #1: dir_size=720, unord_size=720, self_inv=True, valid_p3(r)=300 (5 cosets), valid_p3(r^-1)=300
+  EXHAUSTIVE REDUCTION AUDIT for M_1: verified Aut_semi*X*Aut_semi==X & X^-1==X, checked all 132 left-cosets of p2 x 7920 p3 => ALL 216000 valid (p2, p3) in X x X reduce to the 5 support-triple reps x 4 Frobenius combos.
+
+=== STEP 3B: EXHAUSTIVE TRILINEAR WEIGHT-6 DUAL SCHUR EXCLUSION ===
+Testing ALL 32 candidate triples x 3^14 = 153,055,008 diagonal scalings D_3 (4 worker processes, pure Python stdlib)...
+  Triple # 0 (M_0 orb=0 coset=0 f2=0 f3=0): wt6_killed=4782969/4782969, SURVIVORS=0 (collisions=927, dual_supps=5, witnesses_verified=20, 0.08s)
+  Triple # 1 (M_0 orb=0 coset=0 f2=0 f3=1): wt6_killed=4782969/4782969, SURVIVORS=0 (collisions=1085, dual_supps=6, witnesses_verified=20, 0.19s)
+  Triple # 2 (M_0 orb=0 coset=0 f2=1 f3=0): wt6_killed=4782969/4782969, SURVIVORS=0 (collisions=1102, dual_supps=6, witnesses_verified=20, 0.11s)
+  Triple # 3 (M_0 orb=0 coset=0 f2=1 f3=1): wt6_killed=4782969/4782969, SURVIVORS=0 (collisions=1196, dual_supps=6, witnesses_verified=20, 0.19s)
+  Triple # 4 (M_0 orb=1 coset=0 f2=0 f3=0): wt6_killed=4782969/4782969, SURVIVORS=0 (collisions=1074, dual_supps=5, witnesses_verified=20, 0.10s)
+  Triple # 5 (M_0 orb=1 coset=0 f2=0 f3=1): wt6_killed=4782969/4782969, SURVIVORS=0 (collisions=1593, dual_supps=8, witnesses_verified=20, 0.22s)
+  Triple # 6 (M_0 orb=1 coset=0 f2=1 f3=0): wt6_killed=4782969/4782969, SURVIVORS=0 (collisions=1467, dual_supps=7, witnesses_verified=20, 0.14s)
+  Triple # 7 (M_0 orb=1 coset=0 f2=1 f3=1): wt6_killed=4782969/4782969, SURVIVORS=0 (collisions=1103, dual_supps=6, witnesses_verified=20, 0.20s)
+  Triple # 8 (M_0 orb=1 coset=1 f2=0 f3=0): wt6_killed=4782969/4782969, SURVIVORS=0 (collisions=1269, dual_supps=6, witnesses_verified=20, 0.25s)
+  Triple # 9 (M_0 orb=1 coset=1 f2=0 f3=1): wt6_killed=4782969/4782969, SURVIVORS=0 (collisions=1247, dual_supps=6, witnesses_verified=20, 0.27s)
+  Triple #10 (M_0 orb=1 coset=1 f2=1 f3=0): wt6_killed=4782969/4782969, SURVIVORS=0 (collisions=1225, dual_supps=6, witnesses_verified=20, 0.23s)
+  Triple #11 (M_0 orb=1 coset=1 f2=1 f3=1): wt6_killed=4782969/4782969, SURVIVORS=0 (collisions=968, dual_supps=5, witnesses_verified=20, 0.22s)
+  Triple #12 (M_1 orb=1 coset=0 f2=0 f3=0): wt6_killed=4782969/4782969, SURVIVORS=0 (collisions=1022, dual_supps=5, witnesses_verified=20, 0.22s)
+  Triple #13 (M_1 orb=1 coset=0 f2=0 f3=1): wt6_killed=4782969/4782969, SURVIVORS=0 (collisions=998, dual_supps=5, witnesses_verified=20, 0.23s)
+  Triple #14 (M_1 orb=1 coset=0 f2=1 f3=0): wt6_killed=4782969/4782969, SURVIVORS=0 (collisions=1022, dual_supps=5, witnesses_verified=20, 0.22s)
+  Triple #15 (M_1 orb=1 coset=0 f2=1 f3=1): wt6_killed=4782969/4782969, SURVIVORS=0 (collisions=1179, dual_supps=6, witnesses_verified=20, 0.24s)
+  Triple #16 (M_1 orb=1 coset=1 f2=0 f3=0): wt6_killed=4782969/4782969, SURVIVORS=0 (collisions=1333, dual_supps=7, witnesses_verified=20, 0.21s)
+  Triple #17 (M_1 orb=1 coset=1 f2=0 f3=1): wt6_killed=4782969/4782969, SURVIVORS=0 (collisions=1406, dual_supps=7, witnesses_verified=20, 0.22s)
+  Triple #18 (M_1 orb=1 coset=1 f2=1 f3=0): wt6_killed=4782969/4782969, SURVIVORS=0 (collisions=1267, dual_supps=6, witnesses_verified=20, 0.20s)
+  Triple #19 (M_1 orb=1 coset=1 f2=1 f3=1): wt6_killed=4782969/4782969, SURVIVORS=0 (collisions=1076, dual_supps=6, witnesses_verified=20, 0.18s)
+  Triple #20 (M_1 orb=1 coset=2 f2=0 f3=0): wt6_killed=4782969/4782969, SURVIVORS=0 (collisions=1238, dual_supps=6, witnesses_verified=20, 0.22s)
+  Triple #21 (M_1 orb=1 coset=2 f2=0 f3=1): wt6_killed=4782969/4782969, SURVIVORS=0 (collisions=1179, dual_supps=6, witnesses_verified=20, 0.24s)
+  Triple #22 (M_1 orb=1 coset=2 f2=1 f3=0): wt6_killed=4782969/4782969, SURVIVORS=0 (collisions=1898, dual_supps=9, witnesses_verified=20, 0.28s)
+  Triple #23 (M_1 orb=1 coset=2 f2=1 f3=1): wt6_killed=4782969/4782969, SURVIVORS=0 (collisions=941, dual_supps=5, witnesses_verified=20, 0.20s)
+  Triple #24 (M_1 orb=1 coset=3 f2=0 f3=0): wt6_killed=4782969/4782969, SURVIVORS=0 (collisions=1602, dual_supps=8, witnesses_verified=20, 0.24s)
+  Triple #25 (M_1 orb=1 coset=3 f2=0 f3=1): wt6_killed=4782969/4782969, SURVIVORS=0 (collisions=1212, dual_supps=6, witnesses_verified=20, 0.20s)
+  Triple #26 (M_1 orb=1 coset=3 f2=1 f3=0): wt6_killed=4782969/4782969, SURVIVORS=0 (collisions=945, dual_supps=5, witnesses_verified=20, 0.17s)
+  Triple #27 (M_1 orb=1 coset=3 f2=1 f3=1): wt6_killed=4782969/4782969, SURVIVORS=0 (collisions=1352, dual_supps=7, witnesses_verified=20, 0.21s)
+  Triple #28 (M_1 orb=1 coset=4 f2=0 f3=0): wt6_killed=4782969/4782969, SURVIVORS=0 (collisions=1173, dual_supps=6, witnesses_verified=20, 0.28s)
+  Triple #29 (M_1 orb=1 coset=4 f2=0 f3=1): wt6_killed=4782969/4782969, SURVIVORS=0 (collisions=1063, dual_supps=5, witnesses_verified=20, 0.22s)
+  Triple #30 (M_1 orb=1 coset=4 f2=1 f3=0): wt6_killed=4782969/4782969, SURVIVORS=0 (collisions=1418, dual_supps=7, witnesses_verified=20, 0.28s)
+  Triple #31 (M_1 orb=1 coset=4 f2=1 f3=1): wt6_killed=4782969/4782969, SURVIVORS=0 (collisions=1460, dual_supps=7, witnesses_verified=20, 0.22s)
+
+=== FINAL STEP 3 VERIFICATION SUMMARY ===
+Total candidate triples tested: 32
+Total (triple, D_3) configurations tested: 153,055,008
+Killed by WEIGHT-6 DUAL SCHUR COLLISIONS ALONE: 153,055,008
+Explicit matrix-level collision witnesses independently checked: 640
+>>> GRAND TOTAL SURVIVORS = 0 <<<
+Sieve wall-clock (4 workers): 1.97s | Step 3 total wall-clock: 8.25s — ALL CHECKS PASSED.

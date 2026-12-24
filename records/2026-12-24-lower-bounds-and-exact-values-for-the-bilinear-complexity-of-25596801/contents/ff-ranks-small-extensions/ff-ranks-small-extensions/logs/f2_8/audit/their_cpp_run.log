@@ -1,0 +1,89 @@
+=====================================================================
+MASTER END-TO-END VERIFIER: R_{F_2}(D) >= 22 (threads=3)
+=====================================================================
+
+[PART 1] Dual d>=5 nonexistence check (0.357634s):
+  Positive control [17, 9, 5]_2 exists: YES (nodes=9)
+  Target           [18, 10, 5]_2 exists: NO (nodes=11630486)
+  => [20, 12, 5]_2 does NOT exist. PASS.
+
+[PART 2] Exhaustive from-scratch classification (2.06319s):
+  [13, 7, >= 4]_2: 47 inequivalent codes (nodes=416412, raw=299525)
+  [21, 8, >= 8]_2: 13 inequivalent codes (nodes=18110, raw=4792; 1 with B1=1 [C_20+0, 4845/4845 4-sets covered], 8 even B1=0, 4 odd C_20+1)
+    #0 (B1=1 C20+0): W8=130 B1..4=[1,0,0,5]
+    #1 (even B1=0 ): W8=98 B1..4=[0,1,1,4] |Aut|=768 (100% verified)
+    #2 (even B1=0 ): W8=106 B1..4=[0,1,1,12] |Aut|=1152 (100% verified)
+    #3 (even B1=0 ): W8=97 B1..4=[0,1,0,9] |Aut|=144 (100% verified)
+    #4 (odd  C20+1): W8=78 B1..4=[0,1,0,6] |Aut|=2304 (100% verified)
+    #5 (even B1=0 ): W8=90 B1..4=[0,0,2,10] |Aut|=96 (100% verified)
+    #6 (odd  C20+1): W8=66 B1..4=[0,0,2,5] |Aut|=1536 (100% verified)
+    #7 (even B1=0 ): W8=102 B1..4=[0,0,4,12] |Aut|=432 (100% verified)
+    #8 (even B1=0 ): W8=90 B1..4=[0,0,2,10] |Aut|=24 (100% verified)
+    #9 (even B1=0 ): W8=89 B1..4=[0,0,1,15] |Aut|=24 (100% verified)
+    #10 (odd  C20+1): W8=64 B1..4=[0,0,1,9] |Aut|=144 (100% verified)
+    #11 (even B1=0 ): W8=82 B1..4=[0,0,0,12] |Aut|=128 (100% verified)
+    #12 (odd  C20+1): W8=62 B1..4=[0,0,0,13] |Aut|=384 (100% verified)
+
+[PART 3] C_20 Codim-1 Non-Intersection Lemma (|Aut(C_20)| = 23,040, 100% verified):
+  Orbit partition of all 255 codim-1 subcodes of C_20: 15 + 20 + 60 + 160 = 255. PASS.
+  Positive control (relaxed dim-7 C_20 vs E_rel): SAT (nodes=470). PASS.
+  (C_20, #4_even [|W8|=78]): EXACT UNSAT | nodes=4 (0.000148458s)
+  (C_20, #6_even [|W8|=66]): EXACT UNSAT | nodes=4 (0.000102667s)
+  (C_20, #10_even [|W8|=64]): EXACT UNSAT | nodes=3738758 (19.3162s)
+  (C_20, #12_even [|W8|=62]): EXACT UNSAT | nodes=8172874 (50.3165s)
+  All 4 codim-1 subcodes of C_20 proved EXACT UNSAT in 69.8715s. PASS.
+
+[PART 4] Exhaustive 2-mode check of ALL 78 pairs of the 12 B_1 = 0 codes:
+  (#1, #4): EXACT UNSAT | nodes=52763 (0.708214s)
+  (#1, #10): EXACT UNSAT | nodes=294298 (4.21238s)
+  (#1, #12): EXACT UNSAT | nodes=81126 (0.853566s)
+  (#2, #12): EXACT UNSAT | nodes=60686 (0.545595s)
+  (#3, #3): EXACT UNSAT | nodes=367384 (4.702s)
+  (#3, #4): EXACT UNSAT | nodes=1833779 (27.3695s)
+  (#3, #6): EXACT UNSAT | nodes=112312 (1.30424s)
+  (#3, #8): EXACT UNSAT | nodes=471992 (7.43483s)
+  (#3, #9): EXACT UNSAT | nodes=262473 (3.81196s)
+  (#3, #10): EXACT UNSAT | nodes=3156613 (61.7683s)
+  (#3, #12): EXACT UNSAT | nodes=2288336 (39.2539s)
+  (#4, #4): EXACT UNSAT | nodes=465 (0.003147s)
+  (#4, #6): EXACT UNSAT | nodes=27 (0.000292625s)
+  (#4, #8): EXACT UNSAT | nodes=915767 (12.4496s)
+  (#4, #9): EXACT UNSAT | nodes=52817 (0.553122s)
+  (#4, #10): EXACT UNSAT | nodes=2028865 (34.9667s)
+  (#4, #12): EXACT UNSAT | nodes=1286587 (20.7091s)
+  (#5, #10): EXACT UNSAT | nodes=744183 (7.60397s)
+  (#5, #12): EXACT UNSAT | nodes=2240062 (20.5076s)
+  (#6, #6): EXACT UNSAT | nodes=8 (0.000130959s)
+  (#6, #8): EXACT UNSAT | nodes=82818 (0.680444s)
+  (#6, #10): EXACT UNSAT | nodes=141225 (1.07573s)
+  (#6, #12): EXACT UNSAT | nodes=26491 (0.146105s)
+  (#7, #7): SAT [POSITIVE CONTROL & UNIQUE SURVIVOR.] leaves=7776 | nodes=13970 (0.18071s)
+  (#7, #10): EXACT UNSAT | nodes=156045 (1.38556s)
+  (#7, #12): EXACT UNSAT | nodes=953473 (7.77674s)
+  (#8, #8): EXACT UNSAT | nodes=63261 (0.511218s)
+  (#8, #10): EXACT UNSAT | nodes=2545000 (22.6568s)
+  (#8, #12): EXACT UNSAT | nodes=3481901 (26.3986s)
+  (#9, #9): EXACT UNSAT | nodes=483604 (3.47422s)
+  (#9, #10): EXACT UNSAT | nodes=1018157 (8.18661s)
+  (#9, #11): EXACT UNSAT | nodes=133420 (0.734851s)
+  (#9, #12): EXACT UNSAT | nodes=3489747 (24.1911s)
+  (#10, #10): EXACT UNSAT | nodes=5197740 (37.0575s)
+  (#10, #11): EXACT UNSAT | nodes=234906 (1.53131s)
+  (#10, #12): EXACT UNSAT | nodes=2435670 (18.8281s)
+  (#11, #11): EXACT UNSAT | nodes=10116820 (54.1051s)
+  (#11, #12): EXACT UNSAT | nodes=7478711 (42.3244s)
+  (#12, #12): EXACT UNSAT | nodes=2070028 (14.8321s)
+  PART 4 SUMMARY (516.406s): cov2/3 UNSAT=15, search UNSAT=62, SAT=1 (total=78/78)
+
+[PART 5] Exact 3-mode exclusion of unique 2-mode survivor (#7, #7, #7) (1.62105s):
+  Distinct mutually intersecting copies C_2: 7776 (across 22 Aut-orbits)
+  Exhaustive 3-mode test (22 reps x 7776 copies): surviving triples = 0
+
+=====================================================================
+VERIFICATION COMPLETE IN 590.32s — ALL ASSERTIONS PASSED.
+THEOREM VERIFIED: ZERO pairwise mutually intersecting triples of
+binary linear [21, 8, >= 8]_2 codes exist => R_{F_2}(D) >= 22 for
+every 8-dimensional division algebra D / F_2 (including F_{2^8}).
+=====================================================================
+./verify_lb22_bin 3 > their_cpp_run.log 2>&1  1277.77s user 10.65s system 218% cpu 9:50.61 total
+exit=0

@@ -1,0 +1,773 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amssymb,amsthm,mathtools,booktabs,array,tikz,pgfplots,hyperref}
+\usetikzlibrary{patterns,arrows.meta,positioning}
+\pgfplotsset{compat=1.17}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{observation}[theorem]{Computational observation}
+\newtheorem{compresult}[theorem]{Computational result}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\DeclareMathOperator{\Var}{Var}
+
+\title[How many lattice animals have minimum site perimeter?]{How many lattice animals have minimum site perimeter?\\ Exact counts, symmetries and subexponential growth on hexagonal and square grids}
+\author{Aditya Reddy Pullagurla}
+\address{decomposition.ai}
+\date{2026-12-24. Version 2. Preprint, not peer reviewed. doi:10.5281/zenodo.25593509}
+
+\raggedbottom
+\begin{document}
+
+\begin{abstract}
+A lattice animal is a connected set of cells of a planar tiling, counted up to translation; its site perimeter is the number of empty cells adjacent to it. We give exact formulas, valid for every size $n$, for the number of $n$-cell animals of minimum site perimeter on the hexagonal grid (polyhexes) and on the square grid (polyominoes). Every hexagonal minimizer is a lattice hexagon of fixed width sum with six independent Young-diagram cuts at its corners, so the count is a sum, over a coset of a three-dimensional lattice, of coefficients of $\prod_{j\ge1}(1-q^j)^{-6}$. On the hexagonal grid these minimizers are also exactly the polyhexes of minimum edge perimeter. On the square grid the minimizing sets were characterised by Gupta, Levcovitz, Margolis and Stark as diagonal boxes with cones removed; we show that the removed corners are four independent checkerboard order ideals and count them by two explicit eta quotients, one of which is Andrews' generating function $\varphi_2$. From the formulas we derive the asymptotic number of minimizers as the size grows. Barequet and Ben-Shachar proved that, beyond finitely many sizes, inflation maps the minimizers of one size bijectively onto those of a larger size, and asked whether the counts at the roots of these inflation chains have a growth constant. They do, and it equals $1$: the root counts are asymptotic to $(3\sqrt2/4)\,p^{-3/2}e^{\pi\sqrt{2p/3}}$ (hexagonal) and $(4\sqrt2/9)\,p^{-3/2}e^{(2\sqrt2\pi/3)\sqrt p}$ (square), where $p$ indexes the perimeter. As a function of the size $N$ the largest count grows like $\exp(cN^{1/4})$. Version~2 adds three results. (i) For every subgroup of the lattice symmetries, the number of minimizers it fixes is a sum over invariant envelopes of coefficients of products of corner series, where a corner whose ideal must be transposed is counted by self-conjugate partitions (hexagonal grid) or by $\prod_{j\,\mathrm{odd}}(1+q^j+q^{2j})$ and $\prod_{j\,\mathrm{even}}(1+q^j+q^{2j})$ (the two corner types of the square grid); this gives the counts up to rotation and reflection. (ii) The number of minimizers and the number with a nontrivial symmetry have expansions with exponentially small relative error, so a uniformly random minimizer is symmetric with probability asymptotic to $(D_J/C_G)\sqrt He^{-\sqrt{\mathcal AH}}$, with explicit constants that depend on the parities of $n$ and $p$. (iii) The largest regular hexagon inside a uniformly random polyhex minimizer has radius $(p-3)/6-(\log2/\pi)\sqrt H+O(H^{1/4})$ in probability, with an explicit limit law for the $H^{1/4}$ term; the worst case was determined by Davoli, Piovano and Stefanelli. The proofs are on paper. The formulas agree with exhaustive enumerations of all 239,119,557 polyhexes with at most 14 cells and all 141,787,644 polyominoes with at most 16 cells, and with a brute-force count that does not use the corner structure up to 72 hexagonal cells (and at the single size 103) and up to 57 square cells; these finite checks reach cut sizes (deficits) of at most 5 and 5 only, so the general corner structure rests on the proofs. The symmetry counts agree with a direct application of every lattice symmetry to all minimizers with at most 14 (hexagonal) and 16 (square) cells and to all hexagonal minimizers with $22$, $45$ and $49$ cells. The parity constants of (ii) were tested against exact counts at 24 sizes up to $n=9,720,002$: the relative error of $J$ is between $10^{-1.5}$ and $10^{-4.5}$ at the eight smallest of these sizes and at most $10^{-10.4}$ at the eight largest.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The objects}
+Consider the hexagonal tiling of the plane and the square tiling. An \emph{animal} with $n$ cells is a set of $n$ cells that is connected through shared edges. Two animals are the same if one is a translate of the other; rotations and reflections are not identified (these are often called \emph{fixed} animals). The \emph{site perimeter} of an animal $S$ is the number of cells not in $S$ that share an edge with a cell of $S$. Throughout, ``perimeter'' means site perimeter unless we say \emph{edge perimeter}, which is the number of cell edges between $S$ and its complement. The two notions differ: the straight and the bent three-cell polyominoes both have edge perimeter $8$, but site perimeters $8$ and $7$.
+
+The minimum site perimeter of an $n$-cell animal is known on both grids. For polyhexes it is $\lceil\sqrt{12n-3}\,\rceil+3$ (Fülep and Sieben~\cite{FS10}; this is quoted as Theorem~20 in~\cite{BBS22}). For polyominoes with $n\ge2$ it is $\lceil\sqrt{8n-4}\,\rceil+2$ (Sieben~\cite{Sie08}; quoted as Theorem~11 in~\cite{BBS22}). For polyhexes the minimum edge perimeter $2\lceil\sqrt{12n-3}\,\rceil$ goes back to Harary and Harborth~\cite{HH76} (we have not read~\cite{HH76}; we rely on the account in~\cite[\S II.10]{Kur26}). We write
+\[
+p_6(n)=\lceil\sqrt{12n-3}\,\rceil,\qquad p_4(n)=\lceil\sqrt{8n-4}\,\rceil,
+\]
+so the minimum site perimeters are $p_6(n)+3$ and $p_4(n)+2$, and we let $G_6(n)$ and $G_4(n)$ be the numbers of $n$-cell animals attaining them.
+
+\subsection{Inflation chains and the growth question}
+\emph{Inflating} an animal adds all of its perimeter cells. Barequet and Ben-Shachar~\cite[Theorem~1 and Sections~3--4]{BBS22} proved that on both grids, for all sizes $n$ beyond a threshold, inflation maps the minimum-perimeter animals of size $n$ bijectively onto those of size $n+\varepsilon(n)$, where $\varepsilon(n)$ is the minimum perimeter (Theorem~1 there allows finitely many exceptional sizes; for polyominoes inflation from $n=2$ to $n=8$ is not onto, since $G_4(2)=2$ and $G_4(8)=4$). Hence $G_6$ and $G_4$ are constant along each \emph{inflation chain} $n\mapsto n+\varepsilon(n)$ beyond that threshold. A size that is not the image of a smaller size is a \emph{root}. By~\cite[Theorem~7 and Sections~3--4]{BBS22} the roots are exactly the smallest sizes with a given minimum perimeter:
+\begin{equation}\label{eq:roots}
+n_6(p)=1+\Big\lfloor\frac{(p-1)^2+3}{12}\Big\rfloor,\qquad n_4(p)=1+\Big\lfloor\frac{(p-1)^2+4}{8}\Big\rfloor,
+\end{equation}
+the first $n$ with $p_6(n)=p$, respectively $p_4(n)=p$. So the whole function $G_d$ is determined by its values at the roots. In~\cite[Section~4.3]{BBS20}, after computing these numbers for polyhexes, the same authors ask whether there is a growth constant for the number of minimum-perimeter polyhexes when only roots are considered, and note that the question is also open for polyominoes. Counting algorithms for both grids appear in~\cite{BBS20,BBS23}. Earlier, for polyominoes, the same authors wrote that the upper envelope of the counts ``seems'' to be exponential and asked for bounds on its growth rate~\cite[\S3]{BBS19}.
+
+\subsection{Results}
+Theorems~\ref{thm:hex} and~\ref{thm:square} give exact formulas for $G_6(n)$ and $G_4(n)$ for every $n$. Proposition~\ref{prop:edge} shows that the hexagonal minimizers of site perimeter coincide with the polyhexes of minimum edge perimeter. Theorem~\ref{thm:asym} gives the asymptotics of $G_d(n)$, uniformly as the ``spare area'' of the size grows. Corollary~\ref{cor:roots} answers the growth question: the ratio of consecutive root counts tends to $1$, with explicit equivalents. Corollary~\ref{cor:shape} gives the limiting law of the shape of the bounding polygon of a uniformly random minimizer. Version~2 adds Section~\ref{sec:sym}, where Theorem~\ref{thm:sym} counts the minimizers fixed by any group of lattice symmetries (Table~\ref{tab:free} lists the counts up to rotation and reflection) and Theorem~\ref{thm:rare} shows that symmetric minimizers are exponentially rare, with explicit constants, and Section~\ref{sec:inradius}, where Theorem~\ref{thm:inradius} gives the law of the largest regular hexagon inside a random polyhex minimizer. Table~\ref{tab:prior} compares these statements with earlier work and Figure~\ref{fig:shapes} shows the structure behind the formulas.
+
+\begin{table}[p]
+\caption{Earlier results on minimum-perimeter animals and related questions, and the statements of this paper. ``Fixed'' means counted up to translation.}\label{tab:prior}
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{7.2cm}@{}}
+\toprule
+Source & Setting & Statement \\ \midrule
+Harary--Harborth~\cite{HH76} (via~\cite{Kur26}) & polyhexes, edge perimeter & minimum edge perimeter $2\lceil\sqrt{12n-3}\rceil$ \\
+Sieben~\cite{Sie08} & polyominoes, site perimeter & minimum $\lceil\sqrt{8n-4}\rceil+2$ \\
+Fülep--Sieben~\cite{FS10} & polyhexes, site perimeter & minimum $\lceil\sqrt{12n-3}\rceil+3$ \\
+Kurz~\cite{Kur08} & polyominoes, edge perimeter & exact count of minimizers up to translation, rotation and reflection \\
+OEIS~\cite{OEIS} & polyominoes, site perimeter & A338210, A338211: $G_4(n)$, and counts up to rotation and reflection, for $n\le19$ \\
+Barequet--Ben-Shachar~\cite{BBS22} & both grids, site perimeter & inflation is a bijection between minimizer sets for $n$ beyond a threshold; roots are \eqref{eq:roots} \\
+Barequet--Ben-Shachar~\cite{BBS19,BBS20,BBS23} & both grids, site perimeter & counting algorithms; plots of counts; growth at roots asked in~\cite[\S4.3]{BBS20}; envelope described as apparently exponential in~\cite[\S3]{BBS19} \\
+Gupta--Levcovitz--Margolis--Stark~\cite{GLMS21} & square lattice, vertex boundary (= site perimeter) & all minimal sets characterised: diagonal box minus a union of cones, with a size condition; uniquely minimal sets classified; no counts \\
+Public draft~\cite{Pol26} & both grids, site perimeter & numerical observations on single hulls: corner factor $P(x)$ on a hexagon, Andrews' $\varphi_2$ and A201077 at the two square corner types, products $C^4$, $C^2D^2$, $D^4$ of the two corner series $C$, $D$; for hexagons a sum over hulls of $[x^j]P(x)^6$ stated without proof and checked for site perimeter at most $30$; no proofs, no asymptotics \\
+Leroux--Rassart--Robitaille~\cite{LRR98} & convex polyominoes & symmetry classes by width, height and area (Burnside, Möbius inversion); asymmetric ones are asymptotically all \\
+Gouyou-Beauchamps--Leroux~\cite{GBL05} & convex polyhexes & generating function by area and perimeter, also for symmetry classes \\
+Canfield--Corteel--Savage~\cite{CCS98} & partitions of $n$ & size of the Durfee square: asymptotically normal \\
+Davoli--Piovano--Stefanelli~\cite{DPS17} & polyhexes, edge perimeter & at most $K_tn^{3/4}+o(n^{3/4})$ cells outside the largest regular hexagon, $K_t=2/3^{1/4}$, sharp \\
+Kurz~\cite{Kur26} & polyhexes, minimum convex-hull area & counts the hull-area minimizers; when a lattice hexagon of minimum perimeter exists (his case (a)) these are exactly the uncut minimum-perimeter hexagons \\ \midrule
+This paper, Thm.~\ref{thm:hex}, Prop.~\ref{prop:edge} & polyhexes, site and edge perimeter & $G_6(n)$ for every $n$: lattice hexagons with six Young-diagram cuts; site and edge minimizers coincide \\
+This paper, Thm.~\ref{thm:square} & polyominoes, site perimeter & $G_4(n)$ for every $n$: four independent checkerboard ideals, counted by $F_0=\varphi_2$ and $F_1$ \\
+This paper, Thm.~\ref{thm:asym}, Cor.~\ref{cor:roots}, \ref{cor:shape} & both grids, site perimeter & asymptotics of $G_d$; root counts grow subexponentially (ratio $\to1$); Gaussian shape law \\
+This paper, Thm.~\ref{thm:sym}, \ref{thm:rare} (v2) & both grids, site perimeter & counts fixed by every symmetry group; counts up to rotation and reflection; $G$ and the symmetric count $J$ with exponentially small relative error; $J/G\sim(D_J/C_G)\sqrt He^{-\sqrt{\mathcal AH}}$ \\
+This paper, Thm.~\ref{thm:inradius} (v2) & polyhexes, uniform minimizer & largest regular hexagon: radius $r_0-(\log2/\pi)\sqrt H+O_P(H^{1/4})$ with limit law \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{tabular}{cc}
+\input{figures/fig1a.tex} & \input{figures/fig1b.tex}\\
+(a) & (b)
+\end{tabular}
+\caption{Exact minimizers drawn from the formulas' description (the script \texttt{make\_figs.py} in \texttt{paper/figures} checks connectivity, size and perimeter). Grey: cells of the animal. Hatched: cells of the envelope that are cut away. (a) A polyhex with $n=45$ cells and site perimeter $27$ ($p=24$, a root). Its envelope is a lattice hexagon with $48$ cells, all three widths $8$; the cuts are Young diagrams of sizes $2$ and $1$ at two corners (Theorem~\ref{thm:hex}). (b) A polyomino with $n=16$ cells and site perimeter $14$ ($p=12$, a root). In the diagonal coordinates $u=x+y$, $v=x-y$ its envelope is a $6\times6$ checkerboard rectangle with $18$ cells; one cut sits at a corner whose corner cell is allowed, the other at a corner whose corner cell is not (Theorem~\ref{thm:square}).}\label{fig:shapes}
+\end{figure}
+
+Write $P(q)=\prod_{j\ge1}(1-q^j)^{-1}$ for the partition generating function, $B(q)=\prod_{j\ge1}(1+q^j)$, and $[q^k]F$ for the coefficient of $q^k$ in a power series $F$ (zero if $k<0$ or $k\notin\Z$).
+
+\begin{theorem}[hexagonal cells]\label{thm:hex}
+Let $n\ge1$, $p=p_6(n)$ and $H=(p^2+3)/12-n$. Put
+\[
+\Gamma_p=\big(\Z-\tfrac p3\big)^2\times\big(\Z+\tfrac{p-1}2\big)\subset\R^3,\qquad Q(u,v,z)=u^2+uv+v^2+z^2 .
+\]
+Then
+\[
+G_6(n)=\sum_{X\in\Gamma_p}[q^{\,H-Q(X)}]\,P(q)^6 .
+\]
+Every term with $Q(X)\le H$ has $H-Q(X)\in\Z_{\ge0}$. Each such $X$ corresponds to one lattice hexagon (the envelope), and its term counts the minimizers with that envelope: they are obtained by removing six Young diagrams of total size $H-Q(X)$, one at each corner.
+\end{theorem}
+
+\begin{proposition}[site and edge perimeter agree on the hexagonal grid]\label{prop:edge}
+For a polyhex $S$ with $n$ cells the following are equivalent: (i) $S$ has minimum site perimeter $p_6(n)+3$; (ii) $S$ has minimum edge perimeter $2p_6(n)$; (iii) $S$ has the maximum number $3n-p_6(n)$ of pairs of adjacent cells. In particular $G_6(n)$ also counts the fixed polyhexes of minimum edge perimeter.
+\end{proposition}
+
+For square cells use $u=x+y$ and $v=x-y$. Let
+\begin{equation}\label{eq:F}
+F_0(q)=P(q)\,B(q^2)\prod_{m\ \mathrm{odd}}(1+q^{3m}),\qquad F_1(q)=P(q^4)\,B(q)^2\,B(q^6).
+\end{equation}
+
+\begin{theorem}[square cells, site perimeter]\label{thm:square}
+$G_4(1)=1$. For $n\ge2$ let $p=p_4(n)$. For integers $W,K\ge2$ with $W+K=p$ and $\epsilon\in\{0,1\}$ put
+\begin{gather*}
+M=\frac{WK+(-1)^\epsilon[WK\ \mathrm{odd}]}{2},\qquad k=M-n,\\
+c=\#\{(i,j)\in\{0,W-1\}\times\{0,K-1\}:\ i+j\equiv\epsilon \bmod 2\}.
+\end{gather*}
+Then
+\[
+G_4(n)=\sum_{W+K=p,\ W,K\ge2}\ \sum_{\epsilon\in\{0,1\}}[q^k]\,F_0(q)^c\,F_1(q)^{4-c}.
+\]
+Each triple $(W,K,\epsilon)$ with $k\ge0$ is one envelope (the cells $(u,v)\in[0,W-1]\times[0,K-1]$ with $u+v\equiv\epsilon$, after translation); its term counts the minimizers with that envelope, obtained by removing a checkerboard ideal at each of its four corners.
+\end{theorem}
+
+The first values are as follows (Table~\ref{tab:values}).
+
+\begin{table}[!ht]
+\caption{The counts $G_6(n)$ and $G_4(n)$ for $n=1,\dots,30$, from Theorems~\ref{thm:hex} and~\ref{thm:square}.}\label{tab:values}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.3cm}>{\raggedright\arraybackslash}p{12.2cm}@{}}
+\toprule
+$G_6$ & 1, 3, 2, 3, 6, 14, 1, 6, 27, 3, 24, 2, 27, 3, 42, 6, 87, 14, 1, 42, 6, 147, 27, 3, 128, 24, 2, 147, 27, 3 \\
+$G_4$ & 1, 2, 4, 9, 1, 4, 22, 4, 28, 4, 52, 9, 1, 28, 4, 106, 22, 4, 124, 28, 4, 206, 52, 9, 1, 124, 28, 4, 392, 106 \\
+\bottomrule
+\end{tabular}
+\end{table}
+The values of $G_6$ for $n\le10$ agree with those of~\cite{BBS23} as quoted in~\cite[\S II.10]{Kur26}.
+
+\begin{theorem}[asymptotics]\label{thm:asym}
+Let $H_6(n)=(p_6(n)^2+3)/12-n$ and $H_4(n)=(p_4(n)^2+4)/8-n$. As $H_d(n)\to\infty$, along any sequence of sizes,
+\[
+G_6(n)\sim\frac{e^{2\pi\sqrt{H_6}}}{8\sqrt3\,H_6^{3/2}},\qquad
+G_4(n)\sim\frac{e^{(4\sqrt2\pi/3)\sqrt{H_4}}}{9\sqrt2\,H_4^{3/2}} .
+\]
+If $H_d(n)$ stays bounded then so does $G_d(n)$.
+\end{theorem}
+
+\begin{corollary}[growth at the roots]\label{cor:roots}
+As $p\to\infty$ through all integers,
+\[
+G_6(n_6(p))\sim\frac{3\sqrt2}{4}\,p^{-3/2}e^{\pi\sqrt{2p/3}},\qquad
+G_4(n_4(p))\sim\frac{4\sqrt2}{9}\,p^{-3/2}e^{(2\sqrt2\pi/3)\sqrt p}.
+\]
+Consequently $G_d(n_d(p+1))/G_d(n_d(p))\to1$, and also $G_d(\rho_{j+1})/G_d(\rho_j)\to1$ and $G_d(\rho_j)^{1/j}\to1$, $G_d(\rho_j)^{1/\rho_j}\to1$ along the increasing sequence $\rho_1<\rho_2<\cdots$ of roots. Moreover
+\[
+\max_{n\le N}G_6(n)\sim\frac{3^{1/4}}{8}N^{-3/4}e^{(2\pi/3^{1/4})N^{1/4}},\qquad
+\max_{n\le N}G_4(n)\sim\frac{2^{1/4}}{9}N^{-3/4}e^{(2^{9/4}\pi/3)N^{1/4}}.
+\]
+\end{corollary}
+
+So the answer to the question in~\cite[\S4.3]{BBS20} is that a growth constant exists on both grids and equals~$1$, and the upper envelope is not exponential; the counts grow like $\exp(c\sqrt p)=\exp(c'n^{1/4})$, as Figure~\ref{fig:growth} shows. No limit of $G_d(n+1)/G_d(n)$ over all sizes exists: for example $G_6(n)=1$ whenever $n=1+3j(j+1)$ is the size of a regular hexagon, while $G_6(n-1)$ is unbounded along these sizes.
+
+\begin{corollary}[shape of a typical minimizer]\label{cor:shape}
+Choose a minimizer uniformly at random among the $G_d(n)$, and let $H=H_d(n)\to\infty$.
+\begin{enumerate}
+\item[(a)] Hexagonal cells: let $X=(u,v,z)\in\Gamma_p$ be the parameter of its envelope in Theorem~\ref{thm:hex}. Then $X/H^{1/4}$ converges in distribution to the law on $\R^3$ with density $\frac{\sqrt3}{2}e^{-\pi Q(x)}$.
+\item[(b)] Square cells: let $(W,K,\epsilon)$ be its envelope in Theorem~\ref{thm:square}. Then $(8\pi^2/(9H))^{1/4}(W-p/2)$ converges in distribution to a standard normal variable, and $\epsilon$ is asymptotically uniform on $\{0,1\}$ and independent of it.
+\end{enumerate}
+\end{corollary}
+
+\begin{figure}[t]
+\centering
+\input{figures/fig2.tex}
+\caption{Exact values of $\log G_d(n)$ at the roots $n=n_d(p)$, computed from Theorems~\ref{thm:hex} and~\ref{thm:square}, against the logarithms of the equivalents in Corollary~\ref{cor:roots}. The ratio of exact to asymptotic value tends to $1$ slowly (it is about $0.94$ for hexagons at $p=2400$; see Section~\ref{sec:verify}). Produced by the script \texttt{make\_figs.py} in \texttt{paper/figures}.}\label{fig:growth}
+\end{figure}
+
+\subsection{Prior work and what is new}\label{sec:prior}
+Kurz~\cite{Kur08} counted the polyominoes of minimum \emph{edge} perimeter by a rectangle with four Ferrers-diagram corners; Theorem~\ref{thm:hex} is the hexagonal analogue of that decomposition, and the hexagonal envelopes are exactly the lattice hexagons whose arithmetic Kurz recently worked out in~\cite[\S II.10, Lemma~10.1 and Theorem~C]{Kur26}. In his notation, with triangle side $A+B-2-r$ and truncations $l,B-1-r,A-1-r$ (our coordinates in Section~\ref{sec:hex}), his $(t,a,b)$ is $(r-l,A-C,B-A)$ and $3t^2+4(a^2+ab+b^2)=12Q(X)$, and $X\in\Gamma_p$ with $Q(X)=H$ are exactly the lattice hexagons with $n$ cells and minimum perimeter. Theorem~C of~\cite{Kur26} counts the polyhexes of minimum convex-hull area. In his case~(a), when such a lattice hexagon exists, these are the lattice hexagons of minimum perimeter, and his count up to translation is the number of uncut terms of Theorem~\ref{thm:hex}. In his case~(b), for example $n=121$, Theorem~\ref{thm:hex} has no uncut term ($G_6(121)=14888$ comes entirely from cut envelopes); there his hull-area minimizers are lattice hexagons of perimeter above the minimum together with a family, his~$(\beta)$, whose members have minimum perimeter and are therefore among the minimizers counted here (at $n=121$ Theorem~\ref{thm:hex} has $24$ envelopes of deficit one, giving $144$ minimizers with a single-cell cut). Kurz also notes~\cite[\S II.10]{Kur26} that the counts of all minimizers in~\cite{BBS23} are at least as large as his. Gouyou-Beauchamps and Leroux~\cite{GBL05} enumerate convex polyhexes by area and perimeter. Every hexagonal minimizer is convex in the three lattice directions (Lemma~\ref{lem:hexcost}), so $G_6(n)$ is in principle a coefficient of their generating function; Theorem~\ref{thm:hex} gives it as an explicit finite sum. The counting algorithms of~\cite{BBS20,BBS23} split a polyhex into a body and caps; our decomposition uses the envelope and its six corners instead. For square cells, Gupta, Levcovitz, Margolis and Stark~\cite[Theorem~A (Theorem~7.6)]{GLMS21} characterised all sets of $\Z^2$ with minimal vertex boundary (which is the site perimeter): the complement of the set in $\Z^2$ is a union of cones, and the number of cells of its enclosing diagonal box missing from it is at most an explicit excess of the box. Lemmas~\ref{lem:sqcost} and~\ref{lem:sqcuts} are a form of that characterisation adapted to counting; we give proofs to keep the paper self-contained, and what is new for squares is the count. The series $F_0$ is the generating function of Andrews' generalized Frobenius partitions $\varphi_2$ (OEIS A053993~\cite{OEIS}, which gives the eta quotient $\eta(q^4)\eta(q^6)^2/(\eta(q)\eta(q^2)\eta(q^3)\eta(q^{12}))$, equal to~\eqref{eq:F} up to a power of $q$), and $F_1$ is the series OEIS A201077, whose listed eta quotient $\eta(q^2)^2\eta(q^{12})/(\eta(q)^2\eta(q^4)\eta(q^6))$ likewise equals~\eqref{eq:F}. The single-corner identities behind~\eqref{eq:F} are cases of substitutions at roots of unity for coloured Young diagrams (Remark~\ref{rem:corner}). A public repository~\cite{Pol26} (machine-written notes, August--November 2026, marked as not verified by a person) reports, as measurements on single hulls, that the perimeter-preserving removals at each corner of a hexagonal hull are counted by $P(x)$, that the two corner types of a square-grid hull are counted by Andrews' $\varphi_2$ and by the series A201077 (our $F_0$ and $F_1$), and that the corners of a hull are independent, with products $C^4$, $C^2D^2$, $D^4$ according to the parities; it states that it has no proof and no general statement of the independence. For hexagonal cells it also states, without proof, a model that reproduces its measured counts for site perimeter at most $30$ (our $p\le27$): that the count is a sum over the minimal hulls (taken from a computer search) of coefficients of $P(x)^6$, which is the form of Theorem~\ref{thm:hex}. What is new here over~\cite{Pol26} is the proofs, the explicit description of the hulls (the coset $\Gamma_p$ and the rectangles of Theorem~\ref{thm:square}), the square-grid formula for every $n$, Proposition~\ref{prop:edge}, and the asymptotics.
+
+We found no earlier proved formula for $G_6(n)$ or $G_4(n)$ valid for all $n$, and no earlier formula with an explicit set of hulls, no earlier asymptotic formula for these numbers, no earlier statement that the hexagonal site and edge minimizers coincide (in the parts of~\cite{FS10} and~\cite{Kur26} we read, only the minimum values and the lattice hexagons are compared), and no earlier answer to the growth question of~\cite[\S4.3]{BBS20}. We could not read the full text of~\cite{BBS23} (only its abstract). We searched arXiv, OpenAlex, Semantic Scholar (including the works citing~\cite{BBS22}, \cite{BBS23} and~\cite{GLMS21}; OpenAlex refused these citation queries), Zenodo, GitHub repositories and code, OEIS and the web on 2026-12-15, by the problem's name and by the objects in words (minimum and minimal site perimeter, edge perimeter, polyhexes, polyominoes, inflation chains, constant-isomer series) for version~1; the log is in the archive. This is not a claim of priority. A public repository~\cite{Uts26} studies how minimum-edge-perimeter polyhexes grow by deleting shortest extreme lines; it concerns individual shapes rather than their number.
+
+\emph{Prior work for the results added in version~2.} Counting symmetry classes through the fixed points of the group elements (Burnside's lemma) and obtaining the asymmetric objects by Möbius inversion over the subgroups is the method of Leroux, Rassart and Robitaille~\cite{LRR98} for convex polyominoes, who also prove that asymmetric convex polyominoes are asymptotically all of them; Gouyou-Beauchamps and Leroux~\cite{GBL05} treat the symmetry classes of convex polyhexes by area and perimeter. Since every hexagonal minimizer is convex along the three lattice directions, the hexagonal counts of Theorem~\ref{thm:sym} are in principle coefficients of the generating functions of~\cite{GBL05}; Theorem~\ref{thm:sym} gives them as short explicit sums, treats the square grid with site perimeter, and leads to the error terms of Theorem~\ref{thm:rare}. The series $S_0$ is the generating function of partitions into parts congruent to $\pm1$ modulo $6$ (OEIS A003105), and $S_1(q)$ is the generating function of partitions with no part divisible by $3$ (OEIS A000726) evaluated at $q^2$~\cite{OEIS}; their interpretation as transposition-invariant checkerboard ideals (Lemma~\ref{lem:selfconj}) is proved here. Davoli, Piovano and Stefanelli~\cite{DPS17} determined the sharp worst-case number of cells of a minimizer outside its largest regular hexagon; Theorem~\ref{thm:inradius} concerns the typical value. The square-grid counts $G_4(n)$ of Table~\ref{tab:values} and the square-grid counts up to rotation and reflection in Table~\ref{tab:free} appear for $n\le19$, as the first nonzero entry of each row, in OEIS A338210 and A338211~\cite{OEIS} (perimeter polynomials of fixed and free polyominoes, computed by enumeration); the hexagonal rows, the counts up to rotation, the counts $J$ and the values for $n\ge20$ are not in the OEIS. Kurz~\cite{Kur08} counted the polyominoes of minimum edge perimeter up to translation, rotation and reflection with the Cauchy--Frobenius (Burnside) lemma, using corner series symmetric about the diagonal of the corner square; Theorem~\ref{thm:sym} uses the same device for site perimeter on both grids. We found no earlier formula for these counts, no earlier estimate of the probability that a minimizer is symmetric, and no earlier law of the largest regular hexagon in a random minimizer. We searched on 2026-12-24 arXiv, OpenAlex, Semantic Scholar, Crossref, TheoremSearch, zbMATH Open, Zenodo (by title and by relevance), GitHub (repositories, code, issues and pull requests, including the current state of~\cite{Pol26}), the OEIS (by the sequences of Table~\ref{tab:free} and by keywords) and the web, by the objects in words (symmetric and free minimum-perimeter polyominoes and polyhexes, largest inscribed hexagon, fluctuations of minimizers, self-conjugate checkerboard partitions, symmetry classes of convex animals) and through the works citing~\cite{BBS22,BBS23,GLMS21,GBL05}; the log is in the archive. This is not a claim of priority.
+
+\subsection{Organisation}
+Section~\ref{sec:hex} proves Theorem~\ref{thm:hex} and Proposition~\ref{prop:edge}, Section~\ref{sec:square} proves Theorem~\ref{thm:square}, and Section~\ref{sec:asym} proves Theorem~\ref{thm:asym} and the corollaries. Section~\ref{sec:sym} (new in version~2) treats symmetries and Section~\ref{sec:inradius} (new in version~2) the largest regular hexagon. Figure~\ref{fig:map} shows how the lemmas depend on each other. Section~\ref{sec:verify} describes the computer checks and Section~\ref{sec:scope} the scope and limits.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[node distance=0.55cm and 0.6cm, every node/.style={draw, rounded corners, font=\small, align=center, inner sep=3pt}, >=Stealth]
+\node (h1) {Lemma~\ref{lem:hexcost}\\ runs, envelope};
+\node (h2) [right=of h1] {Lemma~\ref{lem:hexenv}\\ envelopes, sides $\ge s$};
+\node (h3) [right=of h2] {Lemma~\ref{lem:hexcuts}\\ six corner cuts};
+\node (t1) [below=of h3] {Theorem~\ref{thm:hex}};
+\node (pe) [below=of h1] {Proposition~\ref{prop:edge}};
+\node (s1) [below=of pe] {Lemma~\ref{lem:sqcost}\\ diagonal rectangle};
+\node (s2) [right=of s1] {Lemma~\ref{lem:sqcuts}\\ four corner ideals};
+\node (s3) [right=of s2] {Lemma~\ref{lem:corner}\\ corner products};
+\node (t2) [below=of s3] {Theorem~\ref{thm:square}};
+\node (a1) [below=of s1] {Lemma~\ref{lem:coef}\\ coefficient asymptotics};
+\node (t3) [below=of t2] {Theorem~\ref{thm:asym}};
+\node (c1) [left=of a1, xshift=-0.1cm] {Cor.~\ref{cor:roots}, \ref{cor:shape}};
+\draw[->] (h1)--(h2); \draw[->] (h2)--(h3); \draw[->] (h3)--(t1); \draw[->] (h1)--(pe); \draw[->] (pe)--(t1);
+\draw[->] (s1)--(s2); \draw[->] (s2)--(s3); \draw[->] (s3)--(t2);
+\draw[->] (t1.east) to[out=-10,in=10,looseness=1.6] (t3.east); \draw[->] (t2)--(t3); \draw[->] (a1)--(t3);
+\draw[->] (t3) to[bend left=12] (c1);
+\node (ls) [below=of a1] {Lemma~\ref{lem:selfconj}\\ self-conjugate ideals};
+\node (ts) [right=of ls] {Theorem~\ref{thm:sym}\\ (with Lemmas~\ref{lem:hexcuts}, \ref{lem:sqcuts})};
+\node (tr) [right=of ts] {Theorem~\ref{thm:rare}\\ (uses Lemma~\ref{lem:coef})};
+\node (lc) [below=of ls] {Lemma~\ref{lem:condition}\\ conditioning (uses Lemma~\ref{lem:coef})};
+\node (lh) [right=of lc] {Lemma~\ref{lem:heights}\\ heights of the cuts};
+\node (ti) [right=of lh] {Theorem~\ref{thm:inradius}\\ (uses Cor.~\ref{cor:shape})};
+\draw[->] (ls)--(ts); \draw[->] (ts)--(tr);
+\draw[->] (lc)--(lh); \draw[->] (lh)--(ti);
+\end{tikzpicture}
+\caption{Map of the proofs. An arrow means ``is used in the proof of''. The last two rows are new in version~2; Theorem~\ref{thm:inradius} also uses Theorem~\ref{thm:hex} and Lemma~\ref{lem:hexcuts}, and Theorem~\ref{thm:rare} uses Theorems~\ref{thm:hex} and~\ref{thm:square}.}\label{fig:map}
+\end{figure}
+
+\section{Hexagonal cells}\label{sec:hex}
+
+Represent the cells of the hexagonal tiling by their centres, identified with $\Z^2$ so that the six neighbours of $x$ are $x\pm(1,0)$, $x\pm(0,1)$, $x\pm(1,-1)$. Pairs of adjacent cells (\emph{bonds}) lie on lines of three directions: rows ($y$ constant), columns ($x$ constant) and diagonals ($x+y$ constant). For a finite set $S$ let $b(S)$ be its number of bonds. Each cell has six edges, so the edge perimeter is $6n-2b(S)$.
+
+\begin{lemma}\label{lem:hexcost}
+Let $S$ be a polyhex with $n$ cells, and let $A,B,C$ be the numbers of integers between the least and largest values of $x$, $y$ and $x+y$ on $S$ (inclusive). Put $P=A+B+C$. Then $3n-b(S)\ge P$, with equality if and only if every row, column and diagonal meets $S$ in a set of consecutive cells. Translate $S$ so that the least values of $x$ and $y$ are $0$, and let $l$ be the least value of $x+y$ and $r=A+B-2-\max(x+y)$. Then $S$ lies in the \emph{envelope}
+\[
+E=\{(x,y)\in\Z^2:0\le x\le A-1,\ 0\le y\le B-1,\ l\le x+y\le A+B-2-r\},
+\]
+with $0\le l,r\le\min(A,B)-1$ and $l+r=A+B-1-C$, and
+\begin{equation}\label{eq:capacity}
+|E|=AB-\tfrac{l(l+1)}2-\tfrac{r(r+1)}2=\frac{P^2+3}{12}-Q\big(A-\tfrac P3,\,B-\tfrac P3,\,\tfrac{l-r}2\big).
+\end{equation}
+In particular $n\le(P^2+3)/12$, hence $P\ge p_6(n)$ and $b(S)\le 3n-p_6(n)$. The capacity bound $|T|\le(P(T)^2+3)/12$ holds for every finite nonempty set $T$, with $P(T)$ defined by the same level ranges. Finally, every finite set $T$ of $n$ cells has $b(T)\le3n-p_6(n)$, and a set attaining equality is connected.
+\end{lemma}
+
+\begin{proof}
+On a single line, a set with $m$ cells in $\rho$ maximal runs of consecutive cells has $m-\rho$ bonds along that line. Summing over the three directions, $3n-b(S)$ is the total number of runs. A step between neighbours changes each of $x,y,x+y$ by at most one, so connectivity implies that every row with $y$ between its extremes meets $S$, and similarly for columns and diagonals. Hence there are at least $B$ row runs, $A$ column runs and $C$ diagonal runs, with equality exactly when every line meets $S$ in one run. The containment $S\subseteq E$ is the definition of the six extreme values. Since $S$ has a cell with $x=0$ and that cell has $y\le B-1$, we get $l\le B-1$; similarly $l\le A-1$, and the same argument gives $r\le\min(A,B)-1$. The two triangles $\{x+y<l\}$ and $\{x+y>A+B-2-r\}$ cut from the rectangle $[0,A-1]\times[0,B-1]$ contain $l(l+1)/2$ and $r(r+1)/2$ lattice points and are disjoint because $C\ge1$. The second expression in~\eqref{eq:capacity} is a polynomial identity in $A,B,l,r$ after substituting $C=A+B-1-l-r$ and $P=A+B+C$; it can be checked by expanding both sides. Since $Q\ge0$, $n\le|E|\le(P^2+3)/12$, so $P^2\ge12n-3$. The containment and the capacity formula did not use connectivity, so the capacity bound holds for any finite nonempty set.
+
+For the last statement, let $T$ have $n$ cells and the largest number of bonds among all $n$-cell sets. If $T$ were disconnected, split it into two nonempty parts with no bond between them. Translate one part vertically so that some row meets both parts, and then to the right by one plus the largest difference of $x$-coordinates between a cell of the fixed part and a cell of the moving part in a common row. Afterwards the parts do not overlap (in every common row the moving part lies strictly to the right), the bonds inside each part are unchanged, and the pair that realised the largest difference is now a bond. This contradicts maximality. So every maximizer is connected and has at most $3n-p_6(n)$ bonds by the first part. If a set $T'$ attains $3n-p_6(n)$ and is disconnected, the same move gives an $n$-cell set with more bonds, which is impossible.
+\end{proof}
+
+Lemma~\ref{lem:hexcost} shows that a polyhex with $b(S)=3n-p$, $p=p_6(n)$, has $P=p$ and every line meeting $S$ in an interval. We now describe all such polyhexes. Fix $n\ge1$, $p=p_6(n)$ and $H=(p^2+3)/12-n$.
+
+\begin{lemma}\label{lem:hexenv}
+Let $X=(u,v,z)\in\Gamma_p$ with $Q(X)\le H$, and put $A=p/3+u$, $B=p/3+v$, $C=p-A-B$, $l=(p-1-2C)/2+z$ and $r=(p-1-2C)/2-z$. These are integers, the six numbers
+\[
+l,\quad r,\quad A-1-l,\quad A-1-r,\quad B-1-l,\quad B-1-r
+\]
+(the numbers of unit steps along the six sides of $E$, given by the formula in Lemma~\ref{lem:hexcost}) are all at least $s:=H-Q(X)$, and $s$ is a nonnegative integer equal to $|E|-n$. Every envelope with $P=p$ and $|E|\ge n$ arises from exactly one such $X$. If $s\ge1$, every line of each of the three directions that meets $E$ contains at least $s+1$ cells of $E$. Finally there is at least one $X\in\Gamma_p$ with $Q(X)\le H$.
+\end{lemma}
+
+\begin{proof}
+Integrality of $A,B,C,l,r$ follows from $u,v\in\Z-p/3$ and $z\in\Z+(p-1)/2$. The six side lengths equal $p/6-1/2-w\pm z$ for $w\in\{u,v,-u-v\}$, as a direct substitution shows. By~\eqref{eq:capacity}, $|E|=(p^2+3)/12-Q(X)$, so $|E|-n=H-Q(X)=s$ is an integer.
+
+First, no side length is negative. Since $Q(X)=\tfrac34w^2+\tfrac14(2w'+w)^2+z^2\ge\tfrac34w^2+z^2$ for $w\in\{u,v,-u-v\}$ and a suitable $w'$, we have $(w\pm z)^2\le(1+\tfrac43)(\tfrac34w^2+z^2)\le\tfrac73Q(X)$ by Cauchy--Schwarz. A negative side length is at most $-1$, which forces $|w\pm z|\ge p/6+1/2$ and therefore
+\[
+Q(X)\ge\tfrac37\big(\tfrac p6+\tfrac12\big)^2=\frac{2p-1}{12}+\frac{(p-4)^2}{84}>H,
+\]
+where the last step uses $H=(p^2+3)/12-n<(2p-1)/12$, which is equivalent to $(p-1)^2<12n-3$, true by the definition of $p$. So all six side lengths are nonnegative; then $A,B,C\ge1$ and the envelope with these parameters has all six support lines touching it, so Lemma~\ref{lem:hexcost} applies to it.
+
+Next, every side length $L$ satisfies $L\ge s$. Delete the $L+1$ cells of $E$ on that side. What remains, if nonempty, has a sum of level ranges at most $p-1$, so by the last statement of Lemma~\ref{lem:hexcost} (which holds for any finite nonempty set, with the same proof of the capacity bound) it has at most $((p-1)^2+3)/12<n$ cells. Hence $|E|-(L+1)<n$, that is $L\ge s$.
+
+Conversely an envelope with $P=p$ determines $(A,B,l,r)$ and hence $X$, and $|E|\ge n$ gives $Q(X)\le H$ by~\eqref{eq:capacity}.
+
+For the line lengths: along a family of parallel lines the number of cells of $E$ on a line is a concave function of the line's position (it is the length of the intersection of the line with a convex polygon, sampled at lattice points, and all vertices of $E$ are lattice points), so it is smallest on the two extreme lines. These are sides, with at least $s+1$ cells.
+
+Finally, take $A,B,C$ as equal as possible with sum $p$, and $z=0$ if $p$ is odd and $z=\frac12$ if $p$ is even. The first two coordinates contribute $0$ or $\frac13$ to $Q$ according as $3\mid p$ or not, and the third contributes $0$ or $\frac14$. In each residue class of $p$ modulo $6$ this total equals the fractional part of $(p^2+3)/12$, which is at most $H$ because $H$ differs from that fractional part by the nonnegative integer $\lfloor(p^2+3)/12\rfloor-n$.
+\end{proof}
+
+At a vertex of $E$ where two sides meet, the two unit directions along the sides into $E$ make an angle of $120^\circ$ and their sum is again a neighbour vector. Use these two directions as a basis, with coordinates $(i,j)$ centred at the vertex. In these coordinates
+\[
+E=\{(i,j):0\le i\le U,\ 0\le j\le V,\ -L'\le i-j\le L\}
+\]
+for nonnegative integers with $L,L'$ the two side lengths at the vertex and $U\ge L+s$, $V\ge L'+s$. A \emph{corner cut} of size $t$ at the vertex is a set of $t$ cells $(i,j)$ with $i,j\ge0$ that is closed under decreasing either coordinate (a Young diagram drawn from the vertex). Since a cut containing $(i,j)$ contains the $i+j+1$ cells $(0,0),\dots,(i,0),(i,1),\dots,(i,j)$, a cut of size $t\le s$ lies in $\{i+j\le t-1\}$, which is inside $E$. The number of corner cuts of size $t$ is the number of partitions of $t$, the coefficient $[q^t]P(q)$, and the number of ways to choose six corner cuts, one per vertex, of total size $s$ is $[q^s]P(q)^6$.
+
+\begin{lemma}\label{lem:hexcuts}
+Let $E$ be an envelope from Lemma~\ref{lem:hexenv} with $s=|E|-n\ge0$. The polyhexes $S\subseteq E$ with $n$ cells, envelope exactly $E$ and every line meeting $S$ in an interval are exactly the sets $E\setminus(D_1\cup\dots\cup D_6)$ for corner cuts $D_1,\dots,D_6$ at the six vertices with $\sum|D_i|=s$, and different choices give different sets.
+\end{lemma}
+
+\begin{proof}
+If $s=0$ there is nothing to prove ($S=E$, and $E$ is connected because each row is an interval and consecutive rows overlap or abut). Let $s\ge1$, so all sides have length at least $1$ and $E$ is a genuine hexagon.
+
+\emph{Gaps.} For a side with outward linear form $f$ (one of $\pm x,\pm y,\pm(x+y)$) and supporting value $h$, the \emph{gap} of a cell $c$ is $h-f(c)\in\Z_{\ge0}$. A step between neighbours changes each gap by at most $1$. We claim that for two sides that are neither equal nor adjacent, the sum of their gaps is at least $s$ at every cell of $E$. For opposite sides the sum is constant, equal to a width minus one, for example $A-1=l+(A-1-l)\ge2s$. For two sides separated by one side, use the corner coordinates at a vertex of the middle side: for instance with the sides $j\ge0$ (middle), $i\ge0$ and $i-j\le L$ around it, the sum of the gaps to $i\ge0$ and to $i-j\le L$ is $i+(L-i+j)=L+j\ge L\ge s$. All other pairs are rotations of these. It follows that any two distinct vertices are at graph distance at least $s$: if $Y\neq X$, some side through $Y$ is neither equal nor adjacent to some side through $X$; its gap vanishes at $Y$ and is at least $s$ at $X$.
+
+\emph{Cuts give minimizers.} Let $D_1,\dots,D_6$ be corner cuts with total size $s$. A cell of a cut of size $t$ is at graph distance at most $t-1$ from its vertex, so two cuts at different vertices are disjoint (their union would join two vertices by a path shorter than $s$). In corner coordinates the three line directions are $(1,0)$, $(0,1)$ and $(1,1)$, so a cut meets every line in an initial segment, counted from the end nearer its vertex. Two cuts cannot remove segments from the same end of one line, since both would contain that end cell. Hence each line loses at most an initial and a final segment, and since it has at least $s+1$ cells (Lemma~\ref{lem:hexenv}) and only $s$ cells are removed in total, what remains is a nonempty interval. In particular every side keeps a cell, so the envelope is unchanged, $P=p$, and the set has exactly one run on each of the $p$ occupied lines, hence $3n-p$ bonds. By the last statement of Lemma~\ref{lem:hexcost} it is connected.
+
+\emph{Every minimizer arises once.} Let $S\subseteq E$ have $n$ cells, envelope $E$, and every line meeting $S$ in an interval, and let $D=E\setminus S$, so $|D|=s$. Take $d\in D$. Each of the three lines through $d$ meets $S$ in a nonempty interval not containing $d$, so on each of them one of the two rays from $d$ to the boundary of $E$ lies entirely in $D$. Let the three missing rays have $d_1,d_2,d_3$ cells beyond $d$; they meet only at $d$, so $1+d_1+d_2+d_3\le s$. Moving from $d$ in a unit direction $\delta$, one leaves $E$ exactly when a constraint with $f(\delta)=1$ is violated, so the length of the ray is the least gap at $d$ among the two sides whose outward form increases along $\delta$. Choose for each ray such a side attaining this least gap. Any two chosen sides have gap sum at most $s-1$ at $d$, so they are equal or adjacent. Three sides that are pairwise equal or adjacent consist of at most two adjacent sides; each side accepts only two of the six directions, and the three rays have pairwise non-parallel directions, so exactly two adjacent sides are chosen. In the corner coordinates of their common vertex the three ray directions are $(-1,0)$, $(0,-1)$, $(-1,-1)$, and this triple determines the vertex. We assign $d$ to that vertex; in its coordinates $d=(i,j)$ with $i+j\le s-1$.
+
+We show that $[0,i]\times[0,j]\subseteq D$. The top row $\{(i',j):i'\le i\}$ and the right column $\{(i,j'):j'\le j\}$ are the missing rays. Suppose some $(i',j')$ with $i'<i$, $j'<j$ were in $S$. The column $\{(i',\cdot)\}$ meets $S$ in an interval containing $j'$ but not $j$, so all its cells with second coordinate from $j$ to $L'$ are missing (they exist by the shape of $E$ near the vertex). Together with the $j$ missing cells $(i,0),\dots,(i,j-1)$ this gives at least $L'+1>s$ missing cells, a contradiction. Every cell of the rectangle has the same three missing rays towards the axes, so it is assigned to the same vertex. Thus the cells assigned to each vertex form a corner cut there, and these six cuts partition $D$. Conversely, in a set $E\setminus\bigcup D_i$ built from cuts, every removed cell has exactly the missing rays of its own vertex, so the cuts are recovered from the set. This proves the bijection.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:hex}]
+A minimizer of site perimeter is in particular a polyhex with $P=p$ and all lines intervals (Proposition~\ref{prop:edge} below, whose proof uses only Lemma~\ref{lem:hexcost}); conversely such polyhexes are the minimizers. Normalise each minimizer by translation so that its least $x$ and $y$ are $0$; this picks one representative per translation class, and the envelope is then one of those in Lemma~\ref{lem:hexenv}. Lemma~\ref{lem:hexcuts} counts the minimizers with a given envelope by $[q^s]P(q)^6$, $s=H-Q(X)$. Lemma~\ref{lem:hexenv} shows the envelopes correspond to the points $X\in\Gamma_p$ with $Q(X)\le H$, and that at least one exists, so the minimum $p+3$ is attained.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:edge}]
+The edge perimeter is $6n-2b(S)$, so (ii) and (iii) are equivalent, and by Lemma~\ref{lem:hexcost} together with the existence of minimizers in Lemmas~\ref{lem:hexenv}--\ref{lem:hexcuts}, both are equivalent to: $P=p$ and every line meets $S$ in an interval. Let $N[S]$ be $S$ together with its perimeter cells, so the site perimeter is $|N[S]|-n$. With $a=(1,0)$, $b=(0,-1)$, $c=(-1,1)$ we have $a+b+c=0$ and
+\[
+\{0,a\}+\{0,b\}+\{0,c\}=\{0,\pm a,\pm b,\pm c\},
+\]
+the cell and its six neighbours, so $N[S]=S+\{0,a\}+\{0,b\}+\{0,c\}$ (Minkowski sums). For a finite set $T$, $|T+\{0,a\}|=|T|+\rho_a(T)$ where $\rho_a$ is the number of runs on lines of direction $a$; if $T$ is connected, $\rho_a(T)$ is at least the number $\lambda_a(T)$ of occupied lines in direction $a$, with equality if and only if those lines meet $T$ in intervals. Adding $\{0,a\}$ preserves connectivity, keeps $\lambda_a$, and increases the number of occupied lines in each of the other two directions by exactly one. Applying the three additions in the order $a,b,c$,
+\[
+|N[S]|-n\ \ge\ \lambda_a(S)+\lambda_b(S+\{0,a\})+\lambda_c(S+\{0,a\}+\{0,b\})=B+(A+1)+(C+2)=P+3 .
+\]
+(Lines of direction $a$ are rows, of $b$ columns, of $c$ diagonals.) Equality forces $\rho_a(S)=\lambda_a(S)$; since the order of the three additions is arbitrary, equality forces every line of every direction to meet $S$ in an interval. As $P\ge p$, the minimum site perimeter is at least $p+3$, and a set attaining it has $P=p$ and all lines intervals.
+
+Conversely, suppose $S$ is connected and every line meets it in an interval. We show that $T=S+\{0,a\}$ has the same property; by symmetry the same then holds after adding $\{0,b\}$ and $\{0,c\}$, all three inequalities above are equalities, and the site perimeter is $P+3$. Lines of direction $a$ of $T$ are lines of $S$ extended by one cell. A column $x=x_0$ of $T$ is the union of the column $x_0$ of $S$ and the column $x_0-1$ of $S$ (translated by $a$, with the same $y$-values). If both are nonempty, a path in $S$ from column $x_0-1$ to column $x_0$ contains a bond from $(x_0-1,y)$ to $(x_0,y)$ or $(x_0,y-1)$, so the two intervals of $y$-values contain points at distance at most one and their union is an interval. Diagonals are handled in the same way, since the bonds with $x$ increased by one change $x+y$ by $0$ or $1$. Hence the site-perimeter minimizers are exactly the sets with $P=p$ and all lines intervals, proving (i)$\Leftrightarrow$(iii).
+\end{proof}
+
+\section{Square cells}\label{sec:square}
+
+Index the cells of the square tiling by $\Z^2$ with the four neighbours $x\pm(1,0)$, $x\pm(0,1)$. In the coordinates $u=x+y$, $v=x-y$ the cells are the points with $u\equiv v\pmod2$ and the neighbours of $(u,v)$ are $(u\pm1,v\pm1)$. For a polyomino $S$ with $n\ge2$ cells, let $W$ and $K$ be the numbers of values of $u$ and of $v$ between their extremes on $S$, translate $S$ so that the least $u$ and $v$ are $0$, and let $\epsilon\in\{0,1\}$ be the common parity of $u+v$ on $S$. A translation by an integer vector changes $u$ and $v$ by integers of equal parity, so the normalised set and $\epsilon$ determine the translation class. The \emph{envelope} is $R(W,K,\epsilon)=\{(u,v)\in[0,W-1]\times[0,K-1]:u+v\equiv\epsilon\}$; it has $M=(WK+(-1)^\epsilon[WK\text{ odd}])/2$ cells. A \emph{line} is a set with $u$ fixed or with $v$ fixed.
+
+\begin{lemma}\label{lem:sqcost}
+Let $S$ be a polyomino with $n\ge2$ cells. Then $W,K\ge2$, every line between the extremes meets $S$, and the site perimeter of $S$ is at least $W+K+2$. Moreover $n\le M\le(W+K)^2/8+1/2$, so $W+K\ge p_4(n)$. The site perimeter equals $W+K+2$ if and only if every line meets $S$ in a set of cells that are consecutive in steps of two.
+\end{lemma}
+
+\begin{proof}
+A step changes $u$ and $v$ by exactly one, so connectivity fills all lines between the extremes, and $n\ge2$ gives $W,K\ge2$. The bound $M\le WK/2+1/2\le(W+K)^2/8+1/2$ is clear, and $n\le(W+K)^2/8+1/2$ means $(W+K)^2\ge8n-4$.
+
+Split $S$ into its two \emph{layers} $S^0=\{u\text{ even}\}$ and $S^1=\{u\text{ odd}\}$. Every neighbour of a cell of $S^e$ lies in the other parity class of $u$. Contract the grid $\{u\equiv e,\ v\equiv e\}$ (step two) to $\Z^2$ and let $\tilde S^e$ be the image of $S^e$. In contracted coordinates the four neighbours of a cell of $S^e$ form a translate of $\{0,1\}^2$ in the contracted grid of the other layer, so the set of all neighbours of $S^e$ corresponds to $\tilde S^e+\{0,1\}^2$. The neighbours of $S^0$ and of $S^1$ lie in different parity classes, and every cell of $S$ is a neighbour of some cell of $S$ (as $n\ge2$ and $S$ is connected), so
+\[
+|N[S]|=|\tilde S^0+\{0,1\}^2|+|\tilde S^1+\{0,1\}^2| .
+\]
+For a finite set $T\subset\Z^2$ whose occupied columns and rows form intervals of lengths $w$ and $\rho$, $|T+\{0,1\}\times\{0\}|\ge|T|+\rho$ (one new cell per horizontal run) and the result has $w+1$ occupied columns, so adding $\{0\}\times\{0,1\}$ adds at least $w+1$ more: $|T+\{0,1\}^2|\ge|T|+w+\rho+1$. The occupied columns of $\tilde S^e$ are the values of $u\equiv e$ between the extremes, all occupied; similarly for rows. Summing over the two layers the column counts add to $W$ and the row counts to $K$, so the site perimeter $|N[S]|-n$ is at least $W+K+2$.
+
+Equality holds if and only if both inequalities are equalities for both layers, in either order of the two additions. Equality in the first addition in both orders means every row and every column of $\tilde S^e$ is an interval, which is the stated condition (a row of $\tilde S^e$ is a line $v=$ const of $S$, and a column is a line $u=$ const). Conversely suppose all rows and columns of $\tilde S^0,\tilde S^1$ are intervals. The first addition then costs exactly $\rho$. Two-step paths in $S$ show that $\tilde S^e$ is connected using steps of the form $(\pm1,0),(0,\pm1),(\pm1,\pm1)$, so consecutive occupied columns of $\tilde S^e$ have row intervals that overlap or abut; hence after adding $\{0,1\}\times\{0\}$ every column is still an interval and the second addition costs exactly $w+1$.
+\end{proof}
+
+From now on fix $n\ge2$, $p=p_4(n)$ and consider the envelopes $R(W,K,\epsilon)$ with $W+K=p$, $W,K\ge2$ and $k=M-n\ge0$. By Lemma~\ref{lem:sqcost} the minimizers are exactly the sets $S$ whose envelope is such an $R$ and whose lines meet $S$ in step-two intervals (the existence of at least one such set follows from Lemma~\ref{lem:sqcuts} with the most balanced $W,K$ and $\epsilon=0$, whose capacity is $\lfloor(p^2+4)/8\rfloor\ge n$).
+
+Each outer line of $R$ (the lines $u=0$, $u=W-1$, $v=0$, $v=K-1$) has more than $k$ cells: otherwise deleting it would leave at least $n$ cells in a set with $W+K=p-1$, contrary to the capacity bound. Since an outer line of length $K$ has $\lfloor K/2\rfloor$ or $\lceil K/2\rceil$ cells, this gives $2k<\min(W,K)$, and if $W=2k+1$ then both outer lines $v=0$ and $v=K-1$ have $k+1$ cells, which forces $\epsilon=0$ and $K$ odd.
+
+At each of the four corners of the rectangle $[0,W-1]\times[0,K-1]$ use coordinates $(i,j)\ge0$ increasing into the rectangle. The cells of $R$ near the corner are the points with $i+j\equiv e\pmod2$, where $e=0$ if the corner point itself is a cell of $R$ (an \emph{allowed} corner) and $e=1$ otherwise. Let $\Pi_e$ be the set $\{(i,j)\in\Z_{\ge0}^2:i+j\equiv e\}$ ordered by the relation generated by $(i,j)\succ(i-2,j)$, $(i,j)\succ(i,j-2)$ and $(i,j)\succ(i-1,j-1)$; this is the restriction of the coordinatewise order. A \emph{checkerboard ideal} is a finite down-set of $\Pi_e$. The corner $(0,0)$ of $R$ is allowed exactly when $\epsilon=0$; the corners of the rectangle that are allowed are those counted by $c$ in Theorem~\ref{thm:square}.
+
+\begin{lemma}\label{lem:sqcuts}
+The minimizers with envelope $R=R(W,K,\epsilon)$ are exactly the sets $R\setminus(D_1\cup\dots\cup D_4)$ where $D_m$ is a checkerboard ideal at the $m$-th corner (in that corner's coordinates and parity) and $\sum|D_m|=k$; different choices give different sets.
+\end{lemma}
+
+\begin{proof}
+\emph{Two full strips.} Let $S$ be a minimizer with envelope $R$ and $k$ vacancies. We show there are two consecutive lines $u=a$, $u=a+1$ with no vacancy. If $W\ge2k+2$, at most $k$ of the $W$ lines are deficient and at least $k+2$ are full, so two full ones are consecutive. If $W=2k+1$ then $\epsilon=0$ and $K$ is odd; if no two full lines were consecutive, the $k+1$ full lines would be those with $u$ even and every line with $u$ odd would be deficient. The cells with $u$ odd have $v$ odd; if the four extreme ones $(1,1),(1,K-2),(W-2,1),(W-2,K-2)$ were all present, the interval property on the lines $v=1$ and $v=K-2$ and then on every line $u=$ odd would fill all cells with $u$ odd. So one of them is vacant, say $(1,1)$; but $(1,1)$ is the only possible neighbour of the corner cell $(0,0)\in S$ (the line $u=0$ is full), so $S$ would be disconnected. In the same way there are two consecutive full lines $v=b$, $v=b+1$.
+
+\emph{Vacancies form ideals.} The full strips split the vacancies into four groups, one per corner. Let $(i,j)$ be a vacancy in the corner coordinates of its group. On its line the occupied cells form a step-two interval reaching the full strip, so $(i-2,j)$ is vacant (or outside), and likewise $(i,j-2)$. Then all possible neighbours of $(i-1,j-1)$, namely $(i,j)$, $(i-2,j)$, $(i,j-2)$, $(i-2,j-2)$, are vacant or outside, so $(i-1,j-1)$ is vacant too, since $S$ is connected and has more than one cell. These three steps generate the order of $\Pi_e$, so each group is a checkerboard ideal. A vacancy is assigned to a unique corner because all occupied cells on its two lines lie on one side of it; so the decomposition does not depend on the choice of strips.
+
+\emph{Ideals give minimizers.} Conversely let $D_1,\dots,D_4$ be checkerboard ideals with total size $k$. An ideal containing a cell with first coordinate $\rho-1$ contains at least $\lceil\rho/2\rceil$ cells on the line $j=$ that cell's $j$, so its horizontal reach $\rho$ is at most twice its size, and similarly vertically. The reaches from the left and from the right corners therefore add to at most $2k<W$. When $W=2k+1$ all four corners are allowed, and a nonempty ideal at an allowed corner has reach at most $2|D|-1$: for odd reach by rounding, and for even reach because the farthest cell then has odd first coordinate, hence positive second coordinate, and the ideal also contains $(0,0)$, which is off that line. So in all cases at least two consecutive lines $u=$ const are untouched, and likewise for $v$. The ideals fit inside $R$, are pairwise disjoint, and remove from each line only initial and final step-two segments, so every line keeps a nonempty step-two interval and every outer line keeps a cell. The untouched strips form a connected cross: inside a full rectangle of width and height at least two the cells of one parity class are connected by diagonal steps. From any remaining cell outside the cross, diagonal steps towards both strips stay inside the set, because the removed cells at that corner form an ideal. Thus the set is connected, has envelope $R$ and, by Lemma~\ref{lem:sqcost}, site perimeter $p+2$. The ideals are recovered from the set as its vacancies grouped by corner.
+\end{proof}
+
+\begin{lemma}\label{lem:corner}
+The number of checkerboard ideals of $\Pi_e$ with $m$ cells is $[q^m]F_e(q)$, with $F_0,F_1$ as in~\eqref{eq:F}.
+\end{lemma}
+
+\begin{proof}
+Call cells $(i,j)\in\Z^2_{\ge0}$ with $i+j\equiv e$ \emph{retained} and the others \emph{opposite}. For an ordinary Young diagram $\lambda$ (a finite down-set of $\Z_{\ge0}^2$), its retained cells form a checkerboard ideal $I(\lambda)$, since $(i-1,j-1)\le(i,j)$. We count, for a fixed ideal $I$ with $m$ cells, the diagrams $\lambda$ with $I(\lambda)=I$. An opposite cell is \emph{forced} if it is an immediate predecessor $(i-1,j)$ or $(i,j-1)$ of a cell of $I$, and \emph{allowed} if all its immediate predecessors in $\Z^2_{\ge0}$ lie in $I$. The diagrams with $I(\lambda)=I$ are exactly $I\cup F\cup O$, where $F$ is the set of forced cells and $O$ is any subset of the allowed cells that are not forced; these optional cells can be chosen independently because no two of them are comparable (the lower one would be a predecessor of a retained cell between them, which lies in $I$, so it would be forced). Let $r,s'$ be the numbers of cells of $I$ on the axes $j=0$ and $i=0$, and let $\beta$ be the number of pairs of cells of $I$ that differ by $(1,-1)$. Counting predecessor incidences, $|F|=2m-r-s'-\beta$; counting allowed cells (interior ones come from such pairs, axis ones from cells of $I$ on the axes, and the origin is allowed when it is opposite), $|\mathrm{Allowed}|=\beta+r+s'+e$.
+
+Let $\zeta=e^{2\pi i/3}$, so $(1+\zeta)^2=\zeta$. Give each retained cell weight $q/\zeta$ and each opposite cell weight $\zeta$. The total weight of the diagrams with $I(\lambda)=I$ is
+\[
+(q/\zeta)^m\,\zeta^{|F|}(1+\zeta)^{|\mathrm{Allowed}|-|F|}=q^m\,\zeta^{|F|-m}\,\zeta^{\beta+r+s'-m}(1+\zeta)^e=q^m(1+\zeta)^e .
+\]
+Summing over all ideals,
+\begin{equation}\label{eq:zeta}
+(1+\zeta)^e\sum_{m}\#\{\text{ideals of size }m\}\,q^m=\sum_\lambda (q/\zeta)^{\#\mathrm{ret}(\lambda)}\zeta^{\#\mathrm{opp}(\lambda)} .
+\end{equation}
+To evaluate the right side, recall the classical $2$-core and $2$-quotient decomposition, which we prove in the form needed. Encode $\lambda$ by its bead positions $\lambda_t-t$ ($t\ge1$) and split them by parity into two runners. Let $d$ be the charge of the even runner (beads at nonnegative positions minus empty negative positions); the odd runner has charge $-d$. Adding a box moves one bead up by one, and the parity of its new position equals the parity of the content $i-j$ of the added box, hence of $i+j$. Counting displacements from the packed configuration, $\lambda$ has $d^2+T$ even cells and $d(d-1)+T$ odd cells, where $T$ is the total size of the two runner partitions, and $(d,\mu_0,\mu_1)$ ranges bijectively over $\Z\times\{\text{partitions}\}^2$. Hence
+\[
+\sum_\lambda x^{\#\mathrm{even}}y^{\#\mathrm{odd}}=P(xy)^2\sum_{d\in\Z}x^{d^2}y^{d(d-1)} .
+\]
+For $e=0$ put $x=q/\zeta$, $y=\zeta$; for $e=1$ put $x=\zeta$, $y=q/\zeta$. By~\eqref{eq:zeta},
+\[
+F_0=P(q)^2\sum_d\zeta^{-d}q^{d^2},\qquad F_1=\frac{P(q)^2}{1+\zeta}\sum_d\zeta^{d}q^{d(d-1)} .
+\]
+The Jacobi triple product, in the form $\sum_d z^dq^{d^2}=P(q^2)^{-1}\prod_{j\ge1}(1+zq^{2j-1})(1+z^{-1}q^{2j-1})$, with $z=\zeta^{-1}$ and with $z=\zeta/q$, and the identity $(1+\zeta x)(1+\zeta^{-1}x)=1-x+x^2=(1+x^3)/(1+x)$ give
+\[
+F_0=\frac{P(q)^2}{P(q^2)}\prod_{m\text{ odd}}\frac{1+q^{3m}}{1+q^m},\qquad
+F_1=\frac{P(q)^2}{P(q^2)}\prod_{j\ge1}\frac{1+q^{6j}}{1+q^{2j}},
+\]
+where for $F_1$ the factor $1+\zeta$ from $j=1$ cancels. Using $P(q)/P(q^2)=B(q)$, $\prod_{m\text{ odd}}(1+q^m)=B(q)/B(q^2)$ and $P(q^2)/B(q^2)=P(q^4)$, these are the products in~\eqref{eq:F}. All substitutions are of formal power series with finitely many terms in each degree.
+\end{proof}
+
+\begin{remark}\label{rem:corner}
+For $e=0$ the first step of the proof is the case $n=1$ of Gyenge, Némethi and Szendrői~\cite[Proposition~2.7]{GNS18}: in type $A_n$ the generating series of $0$-generated partitions (those whose addable boxes all carry label $0$) is obtained from the two-variable series of all partitions by a substitution at a primitive $(n+2)$-nd root of unity. A $0$-generated partition is determined by its cells of label $0$, which form a checkerboard ideal. Bertsch, Gyenge and Szendrői~\cite[Theorem~4.6]{BGS23} prove a more general substitution. We include the short proof above because it covers both parities and leads directly to the positive products.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{thm:square}]
+For $n=1$ the single cell has site perimeter $4$. For $n\ge2$, Lemmas~\ref{lem:sqcost} and~\ref{lem:sqcuts} show that the minimizers with a given envelope $R(W,K,\epsilon)$, $W+K=p$, are in bijection with quadruples of checkerboard ideals at its corners with total size $k$, the corner of type $e$ contributing a factor $F_e$ by Lemma~\ref{lem:corner}. The corner $(i,j)\in\{0,W-1\}\times\{0,K-1\}$ of the rectangle is allowed if and only if $i+j\equiv\epsilon$, so there are $c$ allowed corners. Normalising by translation picks one representative per class, and different envelopes give different classes.
+\end{proof}
+
+\section{Asymptotics}\label{sec:asym}
+
+The proofs use the standard device of conditioning independent geometric variables on their weighted sum. Let $Z(q)=\prod_{\iota}(1-q^{a_\iota})^{-1}\prod_{\kappa}(1+q^{b_\kappa})$ be a product over two multisets of positive integers, each integer occurring finitely often in each, such that the counting functions satisfy
+\begin{equation}\label{eq:density}
+\#\{\iota:a_\iota\le x\}=\alpha x+O(1),\qquad\#\{\kappa:b_\kappa\le x\}=\beta x+O(1).
+\end{equation}
+For $t>0$ let $N_\iota$ be geometric with $\Pr(N_\iota=m)=(1-e^{-ta_\iota})e^{-ta_\iota m}$, let $\xi_\kappa$ be Bernoulli with $\Pr(\xi_\kappa=1)=1/(1+e^{tb_\kappa})$, all independent, and $T=\sum a_\iota N_\iota+\sum b_\kappa\xi_\kappa$. Then $\Pr(T=k)=[q^k]Z\cdot e^{-tk}/Z(e^{-t})$.
+
+\begin{lemma}\label{lem:coef}
+Suppose $Z$ is one of $P(q)^6$ or $F_0(q)^cF_1(q)^{4-c}$, $0\le c\le4$. Write $Z(e^{-t})\sim\gamma\,t^{\nu}e^{\mathcal A/t}$ as $t\downarrow0$. Then, with $t_k=\sqrt{\mathcal A/k}$,
+\[
+[q^k]Z\sim\frac{\gamma\,t_k^{\nu+3/2}}{2\sqrt{\pi\mathcal A}}\,e^{2\sqrt{\mathcal Ak}}\qquad(k\to\infty),
+\]
+and $[q^k]Z\le Z(e^{-t})e^{tk}$ for all $t>0$ and $k\ge0$. The constants are: for $P^6$, $\gamma=(2\pi)^{-3}$, $\nu=3$, $\mathcal A=\pi^2$, so $[q^k]P^6\sim\frac1{16}k^{-9/4}e^{2\pi\sqrt k}$; for $F_0^cF_1^{4-c}$, $\gamma=(16\pi^2)^{-1}$, $\nu=2$, $\mathcal A=8\pi^2/9$, independently of $c$.
+\end{lemma}
+
+\begin{proof}
+The upper bound is $[q^k]Z\,e^{-tk}\le Z(e^{-t})$, as the coefficients are nonnegative.
+
+\emph{Values of $Z(e^{-t})$.} Let $\eta(\tau)=e^{\pi i\tau/12}\prod_{n\ge1}(1-e^{2\pi in\tau})$ be Dedekind's eta function. Its transformation law~\cite[eq.~27.14.14]{DLMF} with $(a,b,c,d)=(0,-1,1,0)$, for which the root of unity there equals $1$, reads $\eta(-1/\tau)=(-i\tau)^{1/2}\eta(\tau)$. Put $\tau=it/(2\pi)$. Then $\eta(\tau)=e^{-t/24}/P(e^{-t})$ and $\eta(-1/\tau)=e^{-\pi^2/(6t)}\prod_{n\ge1}(1-e^{-4\pi^2n/t})=e^{-\pi^2/(6t)}(1+o(1))$, so $P(e^{-t})\sim\sqrt{t/2\pi}\,e^{\pi^2/6t}$. From $B(q)=P(q)/P(q^2)$, $B(e^{-t})\sim2^{-1/2}e^{\pi^2/12t}$, and the odd product in $F_0$ equals $B(q^3)/B(q^6)$. Multiplying, $F_0(e^{-t})$ and $F_1(e^{-t})$ are both $\sim\frac{\sqrt t}{2\sqrt\pi}e^{2\pi^2/9t}$, which gives the stated $\gamma,\nu,\mathcal A$.
+
+\emph{Moments.} Each family $P(q^r)$ contributes $\pi^2/(6rt^2)+O(1/t)$ to $\E T$ and $\pi^2/(3rt^3)+O(t^{-2})$ to $\Var T$, by Riemann sums of $x/(e^x-1)$ and $x^2e^x/(e^x-1)^2$ (integrals $\pi^2/6$ and $\pi^2/3$). A family $B(q^r)$ has exactly the cumulants of $P(q^r)$ minus those of $P(q^{2r})$, since $\log B(q^r)=\log P(q^r)-\log P(q^{2r})$ and the cumulants are derivatives of $\log Z(e^{-t})$ in $t$; so its leading constants are half of those of $P(q^r)$. By the computation of $Z(e^{-t})$, in all our cases $\E T=\mathcal A/t^2+O(1/t)$ and $\Var T=2\mathcal A/t^3+O(t^{-2})$. The sum of the third absolute central moments of the summands is $O(t^{-4})$ (a geometric variable with ratio $\varrho$ has third absolute central moment at most a constant times $\varrho/(1-\varrho)^3$, and $\sum_jj^3e^{-tj}/(1-e^{-tj})^3=O(t^{-4})$).
+
+\emph{Local limit.} Put $t=t_k$, so $\E T-k=O(1/t)=o(t^{-3/2})$. Lyapunov's condition holds since $t^{-4}/(t^{-3})^{3/2}=t^{1/2}\to0$, so the characteristic function of $t^{3/2}(T-k)$ converges to that of a centred normal law with variance $2\mathcal A$, i.e.\ $\E e^{iy t^{3/2}(T-k)}\to e^{-\mathcal Ay^2}$. For the inversion we need a bound on $|\phi(\theta)|=|\E e^{i\theta T}|$ for $|\theta|\le\pi$. Our $Z$ contains a full family $P(q)$ (when it contains $P(q)$, i.e.\ for $P^6$ and for $c\ge1$) or a full family $B(q)$ (for $c=0$, from $F_1=P(q^4)B(q)^2B(q^6)$). For a geometric factor of ratio $\varrho_j=e^{-tj}$, $|\E e^{i\theta jN_j}|^{-2}=1+2\varrho_j(1-\cos j\theta)/(1-\varrho_j)^2$, and for a Bernoulli factor with success probability $\pi_j$, $|\E e^{i\theta j\xi_j}|^2=1-2\pi_j(1-\pi_j)(1-\cos j\theta)$. For $j\le m:=\lfloor1/t\rfloor$ we have $\varrho_j\in[e^{-1},1)$ and $\pi_j\in[1/(1+e),1/2]$; since $\log(1+x)\ge c\min(x,1)$ and $1-\cos j\theta\le2$, in both cases
+\[
+-\log|\phi(\theta)|\ \ge\ c_1\sum_{j\le m}(1-\cos j\theta).
+\]
+If $|\theta|\le4\pi/m$, the terms $j\le m/8$ give at least $c_2m^3\theta^2$. If $|\theta|>4\pi/m$, then $|\sum_{j\le m}e^{ij\theta}|\le\pi/|\theta|<m/4$, so the sum is at least $3m/4$. Hence $|\phi(\theta)|\le\exp(-c_3t^{-1}\min(\theta^2/t^2,1))$. With $\theta=t^{3/2}y$ this is a Gaussian majorant $e^{-c_3y^2}$ on $|\theta|\le t$ and is at most $e^{-c_3/t}$ on $t<|\theta|\le\pi$. Fourier inversion and dominated convergence give
+\[
+\Pr(T=k)=\frac1{2\pi}\int_{-\pi}^{\pi}\phi(\theta)e^{-i\theta k}\,d\theta\sim\frac{t^{3/2}}{2\pi}\int_\R e^{-\mathcal Ay^2}dy=\frac{t^{3/2}}{2\sqrt{\pi\mathcal A}} .
+\]
+Finally $[q^k]Z=Z(e^{-t})e^{tk}\Pr(T=k)$ with $\mathcal A/t+tk=2\sqrt{\mathcal Ak}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:asym}, hexagonal cells]
+Let $\beta(h)=[q^h]P(q)^6$ and $H=H_6(n)\to\infty$. By Theorem~\ref{thm:hex}, $G_6(n)=\sum_{X\in\Gamma_p}\beta(H-Q(X))$. Put $Y=X/H^{1/4}$. For $Q(X)\le H/2$, $\sqrt{H-Q}=\sqrt H-Q/(2\sqrt H)-O(Q^2H^{-3/2})$, so on every set $|Y|\le K$,
+\[
+\frac{\beta(H-Q(X))}{\tfrac1{16}H^{-9/4}e^{2\pi\sqrt H}}=e^{-\pi Q(Y)}+o(1)
+\]
+uniformly, by Lemma~\ref{lem:coef}. For $H/2\le H-Q(X)$ the ratio is at most a constant times $e^{-\pi Q(Y)}$, by the coefficient equivalent (with a constant factor) and $\sqrt{H-Q}\le\sqrt H-Q/(2\sqrt H)$. The points with $H-Q(X)<H/2$ number $O(H^{3/2})$ and each contributes at most $Ce^{2\pi\sqrt{H/2}}$ by the upper bound in Lemma~\ref{lem:coef}, which is exponentially smaller. The set $\Gamma_p$ is a translate of $\Z^3$, so $\{Y\}$ is a translate of $H^{-1/4}\Z^3$, a grid of cell volume $H^{-3/4}$. Riemann sums with the Gaussian majorant give
+\[
+G_6(n)\sim\frac{H^{-9/4}e^{2\pi\sqrt H}}{16}\cdot H^{3/4}\int_{\R^3}e^{-\pi Q(y)}\,dy=\frac{e^{2\pi\sqrt H}}{16H^{3/2}}\cdot\frac2{\sqrt3},
+\]
+since the quadratic form $Q$ has determinant $3/4$. If $H$ stays bounded, the finite sum has boundedly many terms, each bounded.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:asym}, square cells]
+Let $H=H_4(n)\to\infty$, $\mathcal A=8\pi^2/9$ and $t=\sqrt{\mathcal A/H}$. In Theorem~\ref{thm:square} write $x=W-p/2$ and $\chi=(-1)^\epsilon[W(p-W)\text{ odd}]$. Then $WK=p^2/4-x^2$ and
+\[
+k=M-n=H-\tfrac{x^2}2-\tfrac{1-\chi}2 .
+\]
+Write $\beta_c(k)=[q^k]F_0^cF_1^{4-c}$. By Lemma~\ref{lem:coef}, uniformly in $c$ (there are five values),
+\[
+\beta_c(k)\sim\frac{t_k^{7/2}e^{2\sqrt{\mathcal Ak}}}{32\pi^2\sqrt{\pi\mathcal A}} .
+\]
+For $|x|\le K t^{-1/2}$ we have $k/H\to1$ and $2\sqrt{\mathcal Ak}=2\sqrt{\mathcal AH}-t(H-k)+o(1)=2\sqrt{\mathcal AH}-tx^2/2+o(1)$. For $k\ge H/2$ the normalised terms are bounded by a constant times $e^{-tx^2/2}$, and the $O(\sqrt H)$ terms with $k<H/2$ are exponentially smaller. For large $H$ every $W$ with $|x|\le Kt^{-1/2}$ has $W,K\ge2$, since $H=O(p)$. For each $\epsilon$ the sum over $W$ is a Riemann sum with unit mesh, $\sum_W e^{-tx^2/2}\sim\sqrt{2\pi/t}$, and both values of $\epsilon$ contribute. Therefore
+\[
+G_4(n)\sim\frac{t^{7/2}e^{2\sqrt{\mathcal AH}}}{32\pi^2\sqrt{\pi\mathcal A}}\cdot2\sqrt{\frac{2\pi}t}=\frac{\sqrt2\,\mathcal A}{16\pi^2}H^{-3/2}e^{2\sqrt{\mathcal AH}}=\frac{e^{(4\sqrt2\pi/3)\sqrt H}}{9\sqrt2\,H^{3/2}} .
+\]
+Bounded $H$ again gives a bounded finite sum.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:shape}]
+In the hexagonal proof, the summands with $Y$ in a set $\Omega$ divided by the total converge to $\frac{\sqrt3}2\int_\Omega e^{-\pi Q}$ for every box $\Omega$, by the same Riemann sums; this is convergence in distribution. In the square proof the same holds for the scaled width $\sqrt t\,x$ (a Riemann sum with mesh $\sqrt t$ for each $\epsilon$ separately), and the two values of $\epsilon$ have asymptotically equal shares of every such set. Note $\sqrt t=(\mathcal A/H)^{1/4}$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:roots}]
+At the root $n=n_6(p)$, $H_6=(p^2+3)/12-1-\lfloor((p-1)^2+3)/12\rfloor=p/6+O(1)$, so $\sqrt{H_6}=\sqrt{p/6}+o(1)$ and Theorem~\ref{thm:asym} gives $G_6\sim\frac{e^{2\pi\sqrt{p/6}}}{8\sqrt3(p/6)^{3/2}}=\frac{3\sqrt2}4p^{-3/2}e^{\pi\sqrt{2p/3}}$. At $n=n_4(p)$, $H_4=p/4+O(1)$ and $G_4\sim\frac{e^{(4\sqrt2\pi/3)\sqrt{p/4}}}{9\sqrt2(p/4)^{3/2}}=\frac{4\sqrt2}9p^{-3/2}e^{(2\sqrt2\pi/3)\sqrt p}$. Both equivalents have the form $\gamma p^{-3/2}e^{a\sqrt p}$, whose ratio at $p+1$ and $p$ tends to $1$. By~\eqref{eq:roots} and~\cite[Theorem~7]{BBS22}, the roots are the sizes $n_d(p)$ for the values $p$ attained by $p_d$. Every sufficiently large integer $p$ is attained, since $n_d(p+1)-n_d(p)$ is about $p/6$ or $p/4$, so the $j$-th root is $\rho_j=n_d(p_0+j)$ for all large $j$ and a fixed offset $p_0$ (small values such as $p=4$ for hexagons are skipped). Hence the statements about $\rho_j$ follow, with $\log G_d(\rho_j)=O(\sqrt j)$ and $\rho_j\asymp j^2$.
+
+For the maximum, let $p_N=p_d(N)$ and let $f_d(H)$ be the equivalent in Theorem~\ref{thm:asym}, an eventually increasing function. Within a step $H_d$ decreases in $n$, so every $n\le N$ has $H_d(n)\le H_d(n_d(p_d(n)))\le p_N/6+C$ (respectively $p_N/4+C$), while the root of the step $p_N$, which is at most $N$, has $H_d\ge p_N/6-C$ (respectively $p_N/4-C$). Since every bounded $H$ gives a bounded count and every sequence with $H\to\infty$ obeys the equivalent, $\max_{n\le N}G_d(n)\le(1+o(1))f_d(p_N/6+C)$ and $\ge(1+o(1))f_d(p_N/6-C)$ (with $p_N/4$ for squares), and the ratio of these two bounds tends to $1$. So the maximum is asymptotic to the root count at $p_N$. Substituting $p_N=\sqrt{12N}+O(1)$, respectively $\sqrt{8N}+O(1)$, into Corollary~\ref{cor:roots} and using $\sqrt{p+O(1)}=\sqrt p+o(1)$ gives the stated equivalents: $\frac{3\sqrt2}4(12N)^{-3/4}=\frac{3^{1/4}}8N^{-3/4}$ and $\pi\sqrt{2\sqrt{12N}/3}=(2\pi/3^{1/4})N^{1/4}$; $\frac{4\sqrt2}9(8N)^{-3/4}=\frac{2^{1/4}}9N^{-3/4}$ and $\frac{2\sqrt2\pi}3(8N)^{1/4}=\frac{2^{9/4}\pi}3N^{1/4}$.
+\end{proof}
+
+\begin{remark}
+Each corner product is an eta quotient, so $G_d(n)$ is a finite sum of coefficients of modular forms of weight $-3$ and $-2$ (up to powers of $q$), and the circle method would give an expansion with smaller error terms. Theorem~\ref{thm:rare} in Section~\ref{sec:sym} (added in version~2) proves, with an exponentially small relative error, the two-term expansion
+\[
+G_d(n)\approx C_d\,X^{-3/2}e^{2\sqrt{\mathcal A_dX}}\Big(1-\frac3{2\sqrt{\mathcal A_dX}}+\frac3{4\mathcal A_dX}\Big),
+\]
+with $X=H_6-\tfrac14$, $\mathcal A_6=\pi^2$, $C_6=1/(8\sqrt3)$ and $X=H_4-\tfrac13$, $\mathcal A_4=8\pi^2/9$, $C_4=1/(9\sqrt2)$, which version~1 of this paper reported only as a numerical observation (Computational observation~\ref{obs:asym}).
+\end{remark}
+
+\section{Symmetries of minimizers}\label{sec:sym}
+
+So far animals were counted up to translation. Here we count them up to rotations and reflections, and we determine how often a minimizer has a nontrivial symmetry.
+
+\subsection{Groups, envelopes and corners}
+Let $d\in\{4,6\}$ and let $D_d$ be the group of order $2d$ of linear maps of the grid that permute the neighbour vectors. On the hexagonal grid write $c=(c_1,c_2,c_3)=(x,y,-x-y)$; the neighbour vectors are the permutations of $(1,-1,0)$, so $D_6$ consists of the maps $c\mapsto\sigma(c_{\pi(1)},c_{\pi(2)},c_{\pi(3)})$ with $\pi$ a permutation and $\sigma\in\{\pm1\}$ a common sign. On the square grid use $u=x+y$, $v=x-y$; then $D_4$ consists of the signed permutations of $(u,v)$. An element $g$ \emph{fixes} a translation class if $g(S)$ is a translate of $S$; the centre or axis need not pass through a cell. For a subgroup $\Delta\le D_d$ let $\mathrm{Fix}_d(\Delta,n)$ be the number of translation classes of $n$-cell minimizers fixed by every element of $\Delta$, and let $E_d(\Delta,n)$ be the number whose stabilizer is exactly $\Delta$.
+
+The envelope of a minimizer is determined by the minimizer (it is spanned by its extreme lines), so a symmetry of a minimizer maps its envelope to a translate of itself. On the hexagonal grid the translation class of an envelope with width sum $p$ is determined by its three widths $(A,B,C)$, the numbers of values of $c_1$, $c_2$ and $c_3$, and by $z=(l-r)/2$ (Lemma~\ref{lem:hexenv}). The sum of the minima and maxima of the three coordinates over $E$ equals $(A-1)+(B-1)-(A+B-2-r)-l=-2z$, and it does not change under translation. Hence $(\pi,\sigma)$ maps the envelope to a translate of itself exactly when $\pi$ preserves the triple of widths $(A,B,C)$ (as a function of the coordinate index) and $\sigma z=z$. On the square grid the translation class of $R(W,K,\epsilon)$ is determined by $(W,K,\epsilon)$; a signed permutation preserves it exactly when it preserves the pair of widths and the total change of the normalised parity is even, where reversing an axis of length $L$ changes the parity by $L-1$ modulo $2$.
+
+\emph{Formal corners.} On the hexagonal grid the six sides of an envelope are the lines on which some $c_a$ attains its minimum or its maximum over $E$, and going around $E$ minima and maxima alternate. Label the vertex where the side $\{c_a=\min\}$ meets the side $\{c_b=\max\}$ by the ordered pair $(a,b)$, $a\ne b$. On the square grid label the four corners of the rectangle by $(i,j)\in\{0,1\}^2$ according to whether $u$ and $v$ attain their minimum or maximum there. An element of $D_d$ that preserves the envelope permutes the formal corners. At each corner the removed cells form an order ideal in the two gap coordinates of that corner (a Young diagram on the hexagonal grid, Lemma~\ref{lem:hexcuts}; a checkerboard ideal on the square grid, Lemma~\ref{lem:sqcuts}). A group element maps the ideal at a corner to the ideal at the image corner, either keeping the order of the two gap coordinates or exchanging them; on the hexagonal grid it exchanges them exactly when $\sigma=-1$ (minima and maxima are interchanged), and on the square grid exactly when it interchanges $u$ and $v$. The stabilizer in $D_d$ of a formal corner has order two, and its nontrivial element fixes the corner and exchanges its two gap coordinates (it transposes the ideal).
+
+Besides $P$, $F_0$, $F_1$ we use the products
+\begin{equation}\label{eq:S}
+S(q)=\prod_{j\ \mathrm{odd}}(1+q^j),\qquad S_0(q)=\prod_{j\ \mathrm{odd}}(1+q^j+q^{2j}),\qquad S_1(q)=\prod_{j\ \mathrm{even},\,j\ge2}(1+q^j+q^{2j}).
+\end{equation}
+The number of self-conjugate partitions of $m$ is $[q^m]S(q)$ (a self-conjugate diagram is a set of nested diagonal hooks with distinct odd sizes).
+
+\begin{lemma}[self-conjugate checkerboard ideals]\label{lem:selfconj}
+For $e\in\{0,1\}$ the number of checkerboard ideals of $\Pi_e$ with $m$ cells that are invariant under the transposition $(i,j)\mapsto(j,i)$ is $[q^m]S_e(q)$.
+\end{lemma}
+
+\begin{proof}
+We use the notation of the proof of Lemma~\ref{lem:corner}: retained and opposite cells, forced and allowed opposite cells, with $|F|+|\mathrm{Allowed}|=2m+e$ for an ideal $I$ with $m$ cells. Let $I$ be transposition invariant. The diagrams $\lambda$ with $I(\lambda)=I$ are $I\cup F\cup O$ with $O$ any set of optional (allowed, unforced) cells, and such a $\lambda$ is self-conjugate exactly when $O$ is transposition invariant. The optional cells off the diagonal come in transposed pairs. The diagonal cells $(i,i)$ have even coordinate sum. If $e=0$ they are retained, so no optional cell lies on the diagonal. If $e=1$ they are opposite, and exactly one of them is optional: the cells $(i,i+1)$ of $I$ form an initial segment $i=0,\dots,j-1$ (with $(i,i+1)\in I$ also $(i-1,i)\in I$), so $(i,i)$ is forced for $i<j$, $(j,j)$ is allowed and not forced, and $(i,i)$ is not allowed for $i>j$.
+
+Let $\tau=e^{\pi i/3}$, so $\tau+\tau^{-1}=1$ and $1+\tau^2=\tau$. Weight retained cells by $q/\tau$ and opposite cells by $\tau$. The self-conjugate completions of $I$ have total weight
+\[
+(q/\tau)^m\,\tau^{|F|}\,(1+\tau^2)^{(|\mathrm{Allowed}|-|F|-e)/2}(1+\tau)^e=q^m\,\tau^{-m+(|F|+|\mathrm{Allowed}|-e)/2}(1+\tau)^e=q^m(1+\tau)^e .
+\]
+Summing over $I$, $(1+\tau)^e$ times the generating function of invariant ideals equals the sum of $(q/\tau)^{\#\mathrm{ret}}\tau^{\#\mathrm{opp}}$ over all self-conjugate diagrams. A self-conjugate diagram is the union of diagonal hooks whose arm lengths $a$ form an arbitrary finite set of distinct nonnegative integers; the hook of arm $a$ has $1+2\lfloor a/2\rfloor$ cells of even coordinate sum and $2\lceil a/2\rceil$ of odd. For $e=0$ the hooks with arms $2j$ and $2j+1$ have weights $q^{2j+1}/\tau$ and $\tau q^{2j+1}$, and $(1+q^{2j+1}/\tau)(1+\tau q^{2j+1})=1+q^{2j+1}+q^{4j+2}$. For $e=1$ the arm $0$ gives the factor $1+\tau$, and the arms $2j+1$ and $2j+2$ have weights $q^{2j+2}/\tau$ and $\tau q^{2j+2}$, giving $1+q^{2j+2}+q^{4j+4}$. Dividing by $(1+\tau)^e$ gives $S_0$ and $S_1$.
+\end{proof}
+
+\begin{theorem}[symmetric minimizers]\label{thm:sym}
+Let $d\in\{4,6\}$, $n\ge2$ and $\Delta\le D_d$. Then $\mathrm{Fix}_d(\Delta,n)$ is the sum, over the envelopes $E$ of Theorem~\ref{thm:hex} (if $d=6$) or Theorem~\ref{thm:square} (if $d=4$) whose translation class is preserved by every element of $\Delta$, of
+\[
+[q^k]\prod_{\text{orbits }O}\Phi_O\big(q^{|O|}\big),\qquad k=|E|-n,
+\]
+where the product runs over the orbits of $\Delta$ on the formal corners of $E$ and, for a corner $\kappa\in O$ of type $e$ ($e=0$ allowed, $e=1$ not, on the square grid),
+\[
+\Phi_O=\begin{cases}P & (d=6),\\ F_e & (d=4)\end{cases}\ \text{ if the stabilizer of $\kappa$ in $\Delta$ is trivial,}\qquad
+\Phi_O=\begin{cases}S & (d=6),\\ S_e & (d=4)\end{cases}\ \text{ otherwise.}
+\]
+For $k=0$ the term is $1$. Moreover $E_d(\Delta,n)=\mathrm{Fix}_d(\Delta,n)-\sum_{\Delta'\supsetneq\Delta}E_d(\Delta',n)$, the number of classes up to rotation is $\frac1d\sum_{g}\mathrm{Fix}_d(\langle g\rangle,n)$ over the $d$ rotations $g$, and the number up to all motions is $\frac1{2d}\sum_{g\in D_d}\mathrm{Fix}_d(\langle g\rangle,n)$.
+\end{theorem}
+
+\begin{proof}
+For $k=0$ the only minimizer with envelope $E$ is $E$ itself. Let $k\ge1$; then all sides of $E$ have length at least $k\ge1$ (Lemma~\ref{lem:hexenv} and the discussion before Lemma~\ref{lem:sqcuts}), so the $d$ formal corners are distinct. By Lemmas~\ref{lem:hexcuts} and~\ref{lem:sqcuts} the minimizers with envelope $E$ correspond bijectively to families $(D_\kappa)$ of ideals, one at each corner, of total size $k$, and the ideals are recovered from the set. If $g\in\Delta$ fixes the class of $S$, it maps $E$ to a translate of $E$, so it preserves the class of $E$, and it maps $D_\kappa$ to $D_{g\kappa}$ (transposed if $g$ exchanges the gap coordinates at $\kappa$). Conversely, if the class of $E$ is $\Delta$-invariant, choose one corner in each orbit and an ideal there invariant under the stabilizer of that corner, and transport it to the other corners of the orbit; this is well defined because the stabilizer fixes the chosen ideal, and it gives a $\Delta$-invariant family. By Lemmas~\ref{lem:hexcuts} and~\ref{lem:sqcuts} every family of ideals with the right total size fits, so these families are exactly the $\Delta$-invariant minimizers. An orbit $O$ with chosen ideal of size $m$ removes $|O|m$ cells, and the stabilizer of a corner is trivial or is the transposition. The number of choices at an orbit is therefore counted by $P$ or $F_e$ (Lemma~\ref{lem:corner}) in the first case, and by $S$ (self-conjugate partitions) or $S_e$ (Lemma~\ref{lem:selfconj}) in the second, evaluated at $q^{|O|}$; corners in one orbit have the same type because $\Delta$ preserves the envelope. This proves the formula for $\mathrm{Fix}_d$. A class with stabilizer exactly $\Delta'$ is fixed by $\Delta$ if and only if $\Delta\le\Delta'$, which gives the inversion. The last two formulas are Burnside's lemma: a class whose orbit under a group has size $o$ has a stabilizer of order $|{\rm group}|/o$.
+\end{proof}
+
+For example, on the hexagonal grid the half-turn ($\pi=\mathrm{id}$, $\sigma=-1$) requires $z=0$, hence $p$ odd, and pairs the six corners into three orbits of size two, with product $P(q^2)^3$. A reflection $(\pi,\sigma)$ with $\pi$ a transposition and $\sigma=-1$ requires two equal widths and $z=0$; it fixes two corners and transposes their ideals, and pairs the other four, with product $S(q)^2P(q^2)^2$. On the square grid a diagonal reflection requires $W=K$; its two fixed corners have a common type $e$ and the other two corners have type $e'\equiv e+W-1\pmod 2$, with product $S_e(q)^2F_{e'}(q^2)$. Table~\ref{tab:free} lists the resulting counts for small $n$; they agree with direct enumeration (Computational result~\ref{cr:symcensus}).
+
+\begin{table}[!ht]
+\caption{Numbers of minimum-perimeter animals with $n$ cells, $n=1,\dots,30$, counted with a nontrivial symmetry ($J$, among the translation classes of Table~\ref{tab:values}), up to rotation, and up to rotation and reflection, from Theorem~\ref{thm:sym}. Computed by \texttt{verify/symmetry\_census.py}; for $n\le14$ and $n=22$ (hexagonal) and $n\le16$ (square) they agree with direct enumeration of the shapes; the program also checks hexagonal $n=45$ and $49$.}\label{tab:free}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{10.6cm}@{}}
+\toprule
+hexagonal, $J$ & 1, 3, 2, 3, 6, 14, 1, 6, 15, 3, 0, 2, 15, 3, 6, 6, 15, 14, 1, 6, 6, 39, 15, 3, 20, 0, 2, 39, 15, 3 \\
+hexagonal, rotation & 1, 1, 1, 1, 1, 4, 1, 1, 5, 1, 4, 1, 5, 1, 7, 1, 15, 4, 1, 7, 1, 27, 5, 1, 22, 4, 1, 27, 5, 1 \\
+hexagonal, all motions & 1, 1, 1, 1, 1, 3, 1, 1, 4, 1, 2, 1, 4, 1, 4, 1, 9, 3, 1, 4, 1, 16, 4, 1, 13, 2, 1, 16, 4, 1 \\ \midrule
+square, $J$ & 1, 2, 4, 9, 1, 4, 6, 4, 4, 4, 12, 9, 1, 4, 4, 34, 6, 4, 12, 4, 4, 46, 12, 9, 1, 12, 4, 4, 40, 34 \\
+square, rotation & 1, 1, 1, 4, 1, 1, 6, 2, 7, 1, 14, 4, 1, 7, 1, 30, 6, 2, 31, 7, 1, 56, 14, 4, 1, 31, 7, 1, 100, 30 \\
+square, all motions & 1, 1, 1, 3, 1, 1, 4, 2, 4, 1, 9, 3, 1, 4, 1, 18, 4, 2, 17, 4, 1, 32, 9, 3, 1, 17, 4, 1, 54, 18 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{How rare is a symmetry?}
+Let $G=G_d(n)$ and let $J=J_d(n)$ be the number of translation classes fixed by some nonidentity element of $D_d$. Put
+\begin{center}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+cells & $X$ & $\mathcal A$ & $C_G$ & $D_J$ \\ \midrule
+hexagonal & $H_6-\tfrac14$ & $\pi^2$ & $\dfrac1{8\sqrt3}$ & $\dfrac3{4\sqrt3}$ ($p$ even), $\dfrac7{4\sqrt3}$ ($p$, $n$ odd), $\dfrac9{4\sqrt3}$ ($p$ odd, $n$ even)\\[2mm]
+square & $H_4-\tfrac13$ & $\dfrac{8\pi^2}9$ & $\dfrac1{9\sqrt2}$ & $\dfrac13$ ($p$ odd), $\dfrac56$ ($p$ even, $n$ odd), $\dfrac{25}{18}$ ($p$, $n$ even)\\
+\bottomrule
+\end{tabular}
+\end{center}
+with $p=p_d(n)$, and let $R=\sqrt{\mathcal AX}$.
+
+\begin{theorem}[symmetric minimizers are rare]\label{thm:rare}
+There is $c>0$ such that, as $H_d(n)\to\infty$ along any sequence of sizes,
+\begin{align*}
+G&=C_G\,X^{-3/2}e^{2R}\Big(1-\frac3{2R}+\frac3{4R^2}+O(e^{-cR})\Big),\\
+J&=D_J\,X^{-1}e^{R}\Big(1-\frac1R+O(e^{-cR})\Big).
+\end{align*}
+Consequently the probability that a uniformly random minimizer has a nontrivial symmetry is asymptotic to $(D_J/C_G)\sqrt{H}e^{-\sqrt{\mathcal AH}}$, $H=H_d(n)$; given that it has one, its stabilizer has order two with probability tending to $1$; and the number of minimizers up to all motions is $\big(G+J+O(e^{(2/3+o(1))\sqrt{\mathcal AH}})\big)/(2d)$.
+\end{theorem}
+
+The first formula proves the two-term expansion that was only observed numerically in the remark after Corollary~\ref{cor:shape}, with an exponentially small relative error. The estimates use no fixed residue of $n$ or $p$; the parities enter only through $D_J$.
+
+\begin{proof}
+\emph{Step 1: the corner products.} Write $q=e^{-s}$ with $s=t+i\theta$, $t>0$. The transformation law of Dedekind's eta function~\cite[eq.~27.14.14]{DLMF}, $\eta(-1/\tau)=(-i\tau)^{1/2}\eta(\tau)$ for $\mathrm{Im}\,\tau>0$, applied with $\tau=is/(2\pi)$ gives
+\[
+P(e^{-s})=\sqrt{s/(2\pi)}\;e^{\pi^2/(6s)-s/24}\,P(e^{-4\pi^2/s})
+\]
+for $\mathrm{Re}\,s>0$, with the principal branch. In the sector $|\theta|\le t$ we have $\mathrm{Re}(1/s)\ge1/(2t)$, so $P(e^{-4\pi^2/s})=1+O(e^{-\delta/t})$, and the same holds with $s$ replaced by a fixed positive multiple. Since $B(q)=P(q)/P(q^2)$, $S(q)=B(q)/B(q^2)$, $S_0(q)=B(q)/B(q^3)$, $S_1(q)=P(q^2)/P(q^6)$, $F_0(q)=P(q)B(q^2)B(q^3)/B(q^6)$ and $F_1(q)=P(q^4)B(q)^2B(q^6)$, each corner product $\Phi$ satisfies in this sector
+\begin{equation}\label{eq:corner-asym}
+\Phi(e^{-s})=c_0\,s^{\nu}\,e^{a/s+bs}\big(1+O(e^{-\delta/t})\big)
+\end{equation}
+with the constants of Table~\ref{tab:cornerconst}, obtained by multiplying the formula for $P$.
+
+\begin{table}[!ht]
+\caption{Constants in~\eqref{eq:corner-asym}.}\label{tab:cornerconst}
+\small
+\begin{tabular}{@{}lllll@{}}
+\toprule
+$\Phi$ & $c_0$ & $\nu$ & $a/\pi^2$ & $b$ \\ \midrule
+$P$ & $1/\sqrt{2\pi}$ & $1/2$ & $1/6$ & $-1/24$ \\
+$S$ & $1$ & $0$ & $1/24$ & $-1/24$ \\
+$F_0$ & $1/(2\sqrt\pi)$ & $1/2$ & $2/9$ & $-1/12$ \\
+$F_1$ & $1/(2\sqrt\pi)$ & $1/2$ & $2/9$ & $1/6$ \\
+$S_0$ & $1$ & $0$ & $1/18$ & $-1/12$ \\
+$S_1$ & $1/\sqrt3$ & $0$ & $1/18$ & $1/6$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Step 2: the common shift.} In an orbit of size $j$ the argument is $q^j$, so the term $bs$ is counted once for every corner, whether or not transposition is imposed. On the hexagonal grid the six corners contribute $6\cdot(-\tfrac1{24})s=-\tfrac14s$. On the square grid put $x=W-p/2$ and $\chi=(-1)^\epsilon[W(p-W)\text{ odd}]$, so that $k=H-x^2/2-(1-\chi)/2$ (proof of Theorem~\ref{thm:asym}). If both widths are odd, all four corners have type $\epsilon$ and $4b-(1-\chi)/2$ equals $-\tfrac13$ for $\epsilon=0$ and $\tfrac23-1=-\tfrac13$ for $\epsilon=1$; otherwise there are two corners of each type and $2(-\tfrac1{12})+2\cdot\tfrac16-\tfrac12=-\tfrac13$. In all cases the coefficient to extract is the one of $e^{-s(H-\text{shift})}$ with the shift $\tfrac14$ or $\tfrac13$, which is why $X$ appears.
+
+\emph{Step 3: sum over envelopes.} Fix a subgroup $\Delta$. Its terms in Theorem~\ref{thm:sym} are coefficients $[q^{k}]U$ with $k=H-Q-\delta_0$, where $U$ is the corner product, $Q$ is a nonnegative quadratic form in the envelope parameters ($u^2+uv+v^2+z^2$ restricted by the equalities that $\Delta$ forces on hexagonal envelopes; $x^2/2$ or $0$ on square envelopes) and $\delta_0$ is a bounded parity correction. Split the envelope parameters into finitely many cosets of lattices on which $U$ and $\delta_0$ are constant and on which all $k$ lie in $\varsigma \Z$, where $\varsigma \in\{1,2\}$ is the span of $U$ (the gcd of the exponents it can have); cosets incompatible with the span contribute nothing and are discarded before integrating. Terms with $k<0$ vanish, and envelopes outside the admissible range of Theorems~\ref{thm:hex} and~\ref{thm:square} have $k<0$ for large $p$, so each coset sum may be extended over the whole coset. A coset contributes exactly
+\begin{equation}\label{eq:circle}
+\frac \varsigma {2\pi}\int_{-\pi/\varsigma }^{\pi/\varsigma }e^{s(H-\delta_0)}\,U(e^{-s})\sum_{\text{coset}}e^{-sQ}\,d\theta .
+\end{equation}
+By Poisson summation, on a coset of dimension $r$ the Gaussian sum equals the integral of $e^{-sQ}$ divided by the covolume, $\propto s^{-r/2}$, with relative error $O(e^{-\delta/t})$ for $|\theta|\le t$; there are finitely many lattices and shifts modulo translation.
+
+On the outer range $t\le|\theta|\le\pi/\varsigma $ we bound the modulus. Taking absolute values in the envelope sum costs at most a power of $1/t$. A full family $P(q^\varsigma )$ or $B(q^\varsigma )$ in $U$ gives $|U(e^{-s})|\le U(e^{-t})e^{-c_1/t}$ for $t\le|\theta|\le\pi/\varsigma $ by the estimate in the proof of Lemma~\ref{lem:coef} (applied to the variable $q^\varsigma $). The products of span one whose only full families have even arguments ($S(q)^2P(q^2)^2$, $S_0(q)^2F_{e'}(q^2)$, $S_1(q)^2F_{e'}(q^2)$ and the like) have, by the same estimate, small values except on arcs within $O(t)$ of $\theta=\pm\pi$; we use the same bound outside arcs of length $t$ around $\pm\pi$. There the odd factors of $S$ or $S_0$ take over: for odd $j\le1/(4t)$ the angle $j\theta$ is within $1/4$ of an odd multiple of $\pi$, so each normalised factor $(1+q^j)/(1+|q|^j)$ or $(1+q^j+q^{2j})/(1+|q|^j+|q|^{2j})$ has modulus at most a constant $\rho<1$, and there are of order $1/t$ such factors; the remaining factors have nonnegative coefficients. The products $S_1(q)^2F_{e'}(q^2)$ have span two, and in the variable $q^2$ they contain a full family ($P(q^2)$ in $F_0(q^2)$, $B(q^2)$ in $F_1(q^2)$), so the full-family bound applies on $t\le|\theta|\le\pi/2$; the same holds for the other products of span two. In every case the outer range contributes a relative error $O(e^{-c/t})$.
+
+On the central range we combine~\eqref{eq:corner-asym} with the Gaussian sum, and the integrand becomes $c_1s^{\nu}e^{Xs+\mathcal A_0/s}$ (including the multiplier $\varsigma $, without the factor $1/(2\pi)$), with $\nu=\frac32$ for the identity and $\nu=\frac12$ for the involutions below. With $t=\sqrt{\mathcal A_0/X}$ and $T=\sqrt{\mathcal A_0X}$,
+\begin{equation}\label{eq:saddle}
+\frac1{2\pi}\int_{-t}^{t}c_1s^\nu e^{Xs+\mathcal A_0/s}d\theta=\frac{c_1\mathcal A_0^{\nu/2+1/4}e^{2T}}{2\sqrt\pi X^{\nu/2+3/4}}\big(P_\nu(T)+O(e^{-cT})\big),
+\end{equation}
+where $P_{1/2}(T)=1-\frac1{2T}$ and $P_{3/2}(T)=1-\frac3{2T}+\frac3{4T^2}$.
+To see this put $s=tw$; the integral is a multiple of $\int w^\nu e^{T(w+1/w)}dw$ over the segment from $1-i$ to $1+i$. Deform it to the arc $w=e^{i\varphi}$, $|\varphi|\le\pi/4$, and two radial segments, on which $\mathrm{Re}(w+1/w)\le3/2$. On the arc the even part of the integrand is $\cos((\nu+1)\varphi)e^{2T\cos\varphi}$; with $v=2\sin(\varphi/2)$ we get $2T\cos\varphi=2T-Tv^2$ and $\cos((\nu+1)\varphi)\,d\varphi=(1-v^2)\,dv$ for $\nu=\frac12$ and $(1-3v^2+v^4)\,dv$ for $\nu=\frac32$. Extending the $v$-integral to $\R$ costs $O(e^{-cT})$, and the Gaussian moments $\int v^2e^{-Tv^2}=\frac{\sqrt\pi}{2}T^{-3/2}$, $\int v^4e^{-Tv^2}=\frac{3\sqrt\pi}{4}T^{-5/2}$ give~\eqref{eq:saddle}.
+
+\emph{Step 4: the hexagonal constants.} For the identity, $U=P^6$, $\varsigma =1$, $\mathcal A_0=\pi^2$, $c_0^6=(2\pi)^{-3}$, $s^{3}$, and the Gaussian sum over $\Gamma_p$ is $\int e^{-sQ}=2\pi^{3/2}/(\sqrt3s^{3/2})$ (determinant $3/4$). Then~\eqref{eq:saddle} gives $G=\frac1{8\sqrt3}X^{-3/2}e^{2R}(P_{3/2}(R)+O(e^{-cR}))$. Every involution has $\mathcal A_0=\pi^2/4$ (three paired corners give $3\cdot\pi^2/12$; two transposed and two paired corners give $2\pi^2/24+2\pi^2/12$), so $T=R/2$ and $e^{2T}=e^R$; we measure its contribution in units of $e^{R}(1-1/R)/(4\sqrt3X)$.
+\begin{itemize}
+\item A reflection with $\sigma=+1$ ($\pi$ a transposition) requires two equal widths; with $u=v$, $Q=3u^2+z^2$, the product is $P(q^2)^3$ with $\varsigma =2$, and the Gaussian integral is $\pi/(\sqrt3 s)$. Exactly half of the envelopes have even capacity minus $n$: for odd $p$ the parity of the capacity is that of $W-z$ ($W$ the common width), and for even $p$ that of $W-p/2$, with $z$ a half-integer and $z=j+\frac12$ entering through the even number $j(j+1)$. Each of the three such reflections contributes one unit.
+\item A reflection with $\sigma=-1$ also requires $z=0$, hence $p$ odd; $Q=3u^2$, the product $S(q)^2P(q^2)^2$ has span one, and the integral is $\sqrt{\pi/(3s)}$. Each of the three contributes one unit when $p$ is odd.
+\item The half-turn requires $z=0$, hence $p$ odd; the product is $P(q^2)^3$ and the integral is $2\pi/(\sqrt3 s)$. The capacity is the product of the two widths minus $l(l+1)$ and is odd only when both widths are odd; the admissible fraction is $\frac14$ for odd $n$ and $\frac34$ for even $n$, giving one or three units.
+\item The rotations of order three and six fix no envelope with $k>0$ unless all widths are equal, and are handled in Step 6.
+\end{itemize}
+Summing: $3$ units for even $p$, $3+3+1=7$ for odd $p$ and odd $n$, and $3+3+3=9$ for odd $p$ and even $n$. These are the hexagonal values of $D_J$.
+
+\emph{Step 5: the square constants.} For the identity $\mathcal A_0=8\pi^2/9$, the span is one, $c_0^4=1/(16\pi^2)$ with $s^2$, and the two values of $\epsilon$ together give the Gaussian sum $2\sqrt{2\pi/s}$; this yields $C_G=\frac1{9\sqrt2}$. Each involution has $\mathcal A_0=2\pi^2/9$; we measure in units of $e^R(1-1/R)/(3X)$. Two paired corners $F_e(q^2)F_{e'}(q^2)$ have prefactor $s/(2\pi)$ and span two; before selecting widths and parities the Gaussian sum is $\sqrt{2\pi/s}$ per $\epsilon$, so that one unit corresponds to density one per integer width after counting both values of $\epsilon$.
+\begin{itemize}
+\item A reflection reversing one axis requires that axis to have odd width. For odd $p$ the other width is even and the capacity is the product of the widths divided by two; its parity selects one in four values of the reversed width, with both $\epsilon$ allowed. For even $p$ both widths are odd and exactly one $\epsilon$ works at each odd width. The two axis reflections together give one unit in both cases.
+\item The half-turn requires $p$ even. Two odd widths give density $\frac12$; two even widths have even capacity and add density one if $n$ is even. This gives $\frac12$ or $\frac32$ units.
+\item A diagonal reflection requires $p$ even and $W=p/2$. Its product $S_e(q)^2F_{e'}(q^2)$ has prefactor $\sqrt{s/(2\pi)}$ for $e=0$ and span one, giving half a unit; for $e=1$ the prefactor is one third as large and the span is two, and the capacity $\lfloor W^2/2\rfloor$ is even, so this adds one third of a unit when $n$ is even. Each of the two diagonal reflections therefore gives $\frac12$ unit, or $\frac12+\frac13$ units when $n$ is even, after summing over $\epsilon$.
+\end{itemize}
+Summing: $1$ unit for odd $p$; $1+\frac12+2\cdot\frac12=\frac52$ for even $p$ and odd $n$; $1+\frac32+2\cdot\frac56=\frac{25}6$ for even $p$ and even $n$. In units of $e^R(1-1/R)/X$ these are $\frac13$, $\frac56$ and $\frac{25}{18}$.
+
+\emph{Step 6: intersections and larger stabilizers.} Let $\Delta$ have order $b$. The stabilizer of a formal corner in $D_d$ has order two, so a corner orbit of $\Delta$ has size $b$ or $b/2$. In the first case its factor contributes $a_0/b$ to the exponent $a$ in~\eqref{eq:corner-asym}, where $a_0=\mathcal A/d$ is the contribution of one unrestricted corner; in the second case the transposition factor contributes $(a_0/4)/(b/2)$. Either way each corner contributes $a_0/b^2$, so $\mathrm{Fix}_d(\Delta,n)\le\exp(2\sqrt{\mathcal AH}/b+O(\log H))$, by evaluating at the real point $t=\sqrt{\mathcal A/H}/b$, using nonnegative coefficients and the polynomial number of envelopes. Two distinct involutions generate a subgroup of order at least four, and any other nontrivial subgroup has order at least three. Hence $J$ equals the sum of the involution counts up to $O(e^{(2/3+o(1))\sqrt{\mathcal AH}})$, which is $O(e^{-cR})$ relative to $e^R/X$; the same bound controls classes with stabilizer of order at least three in Burnside's formula. This proves the two expansions and the last statement. The probability is $J/G=(D_J/C_G)X^{1/2}e^{-R}(1+o(1))$, and $R=\sqrt{\mathcal AH}+O(H^{-1/2})$.
+\end{proof}
+
+\section{The largest regular hexagon inside a random polyhex minimizer}\label{sec:inradius}
+
+A \emph{regular hexagon of radius} $r\ge0$ is a lattice translate of $\{(x,y)\in\Z^2:\max(|x|,|y|,|x+y|)\le r\}$; it has $1+3r(r+1)$ cells. For a polyhex $S$ let $\varrho (S)$ be the largest $r$ such that $S$ contains a regular hexagon of radius $r$. Davoli, Piovano and Stefanelli~\cite[Theorems~1.2 and~1.3]{DPS17} proved, for the polyhexes of minimum edge perimeter (equivalently, by Proposition~\ref{prop:edge}, of minimum site perimeter), the sharp worst-case bound $n-1-3\varrho (\varrho +1)\le K_tn^{3/4}+o(n^{3/4})$ with $K_t=2/3^{1/4}$ for every minimizer. Here we determine the law of $\varrho $ for a uniformly random minimizer. The calculation is related to the study of the size of the Durfee square of a random partition by Canfield, Corteel and Savage~\cite{CCS98}; here there are six partitions with a common total and the centre of the hexagon moves freely.
+
+\begin{theorem}[largest regular hexagon]\label{thm:inradius}
+Choose an $n$-cell polyhex of minimum perimeter uniformly at random among the $G_6(n)$ translation classes, let $p=p_6(n)$, $H=H_6(n)$ and $\varrho =\varrho (S)$, and let $H\to\infty$ along any sequence of sizes. Put $\omega =\log2/\pi$ and $r_0=(p-3)/6$. Let $(U,V,Z)$ have the density $\frac{\sqrt3}2e^{-\pi Q}$ of Corollary~\ref{cor:shape}, let $\Xi =(\Xi _0,\dots,\Xi _5)$ be an independent centred Gaussian vector with
+\[
+\mathrm{Cov}(\Xi _i,\Xi _j)=\frac1\pi\Big(\mathbf 1_{i=j}-\frac{2\log^22}{\pi^2}\Big),
+\]
+put $\mathcal V=(\tfrac U2,-\tfrac{U+V}2+Z,\tfrac V2,\tfrac U2,-\tfrac{U+V}2-Z,\tfrac V2)$ and $B_i=\Xi _i-\mathcal V_i-\mathcal V_{i+1}$ (indices modulo $6$). Then
+\[
+\frac{r_0-\varrho -\omega \sqrt H}{H^{1/4}}\ \Longrightarrow\ \max\Big\{\frac{B_0+B_3}4,\frac{B_1+B_4}4,\frac{B_2+B_5}4,\frac{B_0+B_2+B_4}6,\frac{B_1+B_3+B_5}6\Big\}
+\]
+in distribution. In particular $(r_0-\varrho )/\sqrt H\to \omega $ and $\big(n-1-3\varrho (\varrho +1)\big)/(p\sqrt H)\to \omega $ in probability.
+\end{theorem}
+
+The covariance matrix is positive definite because $12\log^22<\pi^2$. The last statement follows from the first by expanding about $r_0$, since $1+3r_0(r_0+1)=(p^2+3)/12$, $6r_0+3=p$ and $H<p/6$. At the roots, $H=p/6+O(1)$ and $p=\sqrt{12n}+O(1)$, so the number of cells outside the largest regular hexagon is $(\omega \,12^{3/4}/\sqrt6+o(1))\,n^{3/4}\approx0.581\,n^{3/4}$ in probability, against the worst case $K_tn^{3/4}\approx1.520\,n^{3/4}$ of~\cite{DPS17}. None of these limits applies when $H$ stays bounded (for example $\varrho =r_0$ is forced when $n=1+3j(j+1)$).
+
+\subsection{Six partitions with a common total}
+By Theorem~\ref{thm:hex} and Lemma~\ref{lem:hexcuts}, conditionally on its envelope, a uniform minimizer is given by six independent-looking partitions $\lambda^{(0)},\dots,\lambda^{(5)}$ of total size $h=H-Q(X)$, uniform among the ordered sextuples of total $h$; the partition $\lambda^{(i)}$ is the cut at the corner between sides $i$ and $i+1$, in the cyclic order of the linear forms $f=(x,\,x+y,\,y,\,-x,\,-x-y,\,-y)$. For $t>0$ let $N_{ij}$ ($0\le i<6$, $j\ge1$) be independent geometric variables with $\Pr(N_{ij}=m)=(1-e^{-tj})e^{-tjm}$ (the number of parts of size $j$ in $\lambda^{(i)}$), and $T=\sum_{i,j}jN_{ij}$. Conditioned on $T=h$ they give exactly the uniform law on sextuples of total $h$. We take $t=\pi/\sqrt h$; then (proof of Lemma~\ref{lem:coef} with $Z=P^6$) $\E T=h+O(\sqrt h)$, $\Var T=2\pi^2/t^3+O(t^{-2})$ and $\Pr(T=h)\sim t^{3/2}/(2\pi^{3/2})$.
+
+\begin{lemma}[conditioning on the total]\label{lem:condition}
+Fix $c'>0$. There is $K(c')$ such that for every event $\mathcal E$ depending only on the variables $N_{ij}$ with $j>c'/t$, $\Pr(\mathcal E\mid T=h)\le K(c')\Pr(\mathcal E)$ for all large $h$.
+\end{lemma}
+
+\begin{proof}
+Let $T'=\sum_{j\le c'/t}jN_{0j}$ be the contribution of the small parts of the first partition; $T-T'$ and $\mathcal E$ depend only on the other variables. The estimate in the proof of Lemma~\ref{lem:coef} uses only the parts $j\le m=\lfloor1/t\rfloor$; with $m=\lfloor c'/t\rfloor$ it gives $|\E e^{i\theta T'}|\le\exp(-c_3t^{-1}\min(\theta^2/t^2,1))$ for $|\theta|\le\pi$ and small $t$, with $c_3$ depending on $c'$. Fourier inversion gives $\sup_k\Pr(T'=k)\le\frac1{2\pi}\int|\E e^{i\theta T'}|d\theta=O(t^{3/2})$. Conditioning on all variables other than those in $T'$, $\Pr(\mathcal E,T=h)\le\Pr(\mathcal E)\sup_k\Pr(T'=k)$, and dividing by $\Pr(T=h)\asymp t^{3/2}$ gives the claim.
+\end{proof}
+
+\subsection{The heights of the six cuts}
+For $a\ge0$ let $Y_i(a+1)=\sum_{j\ge a+1}N_{ij}$, the number of parts of $\lambda^{(i)}$ of size at least $a+1$. In the gap coordinates $(a,b)$ of corner $i$ (the gaps to sides $i$ and $i+1$) the cut is $\{(a,b):b<Y_i(a+1)\}$. Write $l=\log2$, $M=l/t=\omega \sqrt h$, $a_0=\lfloor M\rfloor$, and let $\E$ denote unconditioned expectation. With $F(x)=-\log(1-e^{-x})$ we have, for fixed $b_0>0$ and uniformly in $a\ge b_0/t$, $\E Y_i(a+1)=t^{-1}F(ta)+O_{b_0}(1)$ by comparing the sum of $1/(e^{tj}-1)$ with an integral. Note $F(l)=l$, $F'(l)=-1$, and $\min_{x>0}(x+F(x))=2l$, attained at $x=l$.
+
+\begin{lemma}\label{lem:heights}
+Let $\Xi _i(h)=(Y_i(a_0+1)-\E Y_i(a_0+1))/h^{1/4}$. Conditionally on $T=h$, the vector $(\Xi _0(h),\dots,\Xi _5(h))$ converges in distribution to $\Xi $ as $h\to\infty$. Moreover, conditionally on $T=h$, simultaneously for the six partitions:
+\begin{enumerate}
+\item for each fixed $K$, uniformly over the integers $a\ge0$ with $|a-M|\le Kh^{1/4}$, $Y_i(a+1)=2M-a+h^{1/4}(\Xi _i(h)+o_P(1))$;
+\item $\inf_{a\ge0}\big(a+Y_i(a+1)\big)\ge2M-O_P(h^{1/4})$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Without conditioning, the six centred heights $\sqrt t(Y_i(a_0+1)-\E Y_i(a_0+1))$ and the centred total $t^{3/2}(T-\E T)$ have a joint Gaussian limit: the height covariance is the identity, the variance of the total is $2\pi^2$ and each cross-covariance is $2l$, because the Riemann sums converge to
+\[
+\int_l^\infty\frac{e^{-x}}{(1-e^{-x})^2}dx=1,\qquad\int_l^\infty\frac{xe^{-x}}{(1-e^{-x})^2}dx=2l
+\]
+(integrate by parts for the second), and the sums of third absolute moments of the summands of any fixed linear combination tend to zero (for the heights they are $O(t^{3/2}\sum_{j>a_0}e^{-tj})=O(\sqrt t)$). Now Fourier-invert in the integer total, inserting the unimodular character of the heights: the parts $j\le\lfloor l/(8t)\rfloor$ do not enter the heights, are independent of them, and by themselves give the integrable central majorant and the negligible outer integral of Lemma~\ref{lem:coef}. So the conditional characteristic function of the heights converges to the ratio of the joint Gaussian characteristic function integrated over the frequency of the total and the same integral at zero height frequency. Completing the square gives the conditional covariance $I-\frac{(2l)^2}{2\pi^2}\mathbf1\mathbf1^{\mathsf T}$ for $\sqrt t\,(Y-\E Y)$, and $\sqrt t\,h^{1/4}=\sqrt\pi$ gives the covariance of $\Xi $.
+
+For (1), Taylor-expand the mean at $a_0$: $\E Y_i(a+1)-\E Y_i(a_0+1)=-(a-a_0)+O(1)$ on the window, since $F'(l)=-1$ and the quadratic term divided by $t$ is bounded there; $\E Y_i(a_0+1)=2M-a_0+O(1)$ since $F(l)=l$. The centred difference between the heights at $a$ and at $a_0$ is a sum of at most $O_K(h^{1/4})$ consecutive independent centred counts with bounded variances, so by Kolmogorov's maximal inequality its supremum over the window is $O_P(h^{1/8})=o_P(h^{1/4})$ before conditioning, and Lemma~\ref{lem:condition} with $c'=l/8$ transfers this to the conditional law.
+
+For (2), the counts with $j\ge\lceil M/4\rceil$ in one partition have total variance $O(1/t)$, so by the maximal inequality applied to their partial sums all centred tails $Y_i(a+1)-\E Y_i(a+1)$ with $a\ge\lceil M/4\rceil$ are $O_P(t^{-1/2})=O_P(h^{1/4})$ uniformly, also conditionally by Lemma~\ref{lem:condition}. For these $a$ the mean bound and $x+F(x)\ge2l$ give the claim. For smaller $a$ use monotonicity, $a+Y_i(a+1)\ge Y_i(\lceil M/4\rceil)$, and $F(l/4)>2l$.
+\end{proof}
+
+Return to random envelopes. By the proof of Corollary~\ref{cor:shape}, $X/H^{1/4}$ converges in law to $(U,V,Z)$, so $h/H\to1$ and $M=\omega \sqrt H+O_P(1)$. The conditional limits depend on the envelope only through $h$; factoring joint characteristic functions by conditioning on the envelope shows that $\Xi (h)$ and $X/H^{1/4}$ converge jointly to independent $\Xi $ and $(U,V,Z)$. Both estimates of Lemma~\ref{lem:heights} then hold with $M$ replaced by $\omega \sqrt H$ and $h^{1/4}$ by $H^{1/4}$, using a slightly larger fixed window.
+
+\subsection{Fitting the hexagon}
+Let $o=((A-1)/2,(B-1)/2)$. A direct computation from the parameters of Lemma~\ref{lem:hexenv} shows that the maxima over $E$ of the six forms $f_i$, measured from $f_i(o)$, are $r_0+a^*_i$ with
+\[
+a^*=\big(\tfrac u2,\ -\tfrac{u+v}2+z,\ \tfrac v2,\ \tfrac u2,\ -\tfrac{u+v}2-z,\ \tfrac v2\big),
+\]
+so $a^*/H^{1/4}\to\mathcal V$ in law, $\sum_ia^*_i=0$ and $\sum_if_i=0$. A regular hexagon of radius $r$ centred at the lattice point $o+s$ has the integer gaps $g_i=r_0-r+a^*_i-f_i(s)$ to the six sides of $E$. It lies in $S$ if and only if
+\begin{equation}\label{eq:fit}
+g_i\ge0\quad\text{and}\quad g_{i+1}\ge Y_i(g_i+1)\qquad(i=0,\dots,5).
+\end{equation}
+Indeed, the hexagon meets the two consecutive inner supports at a vertex with gap coordinates $(g_i,g_{i+1})$ for corner $i$, and every other cell of the hexagon has both gaps at least as large; the removed cells are exactly the union of the six cuts (Lemma~\ref{lem:hexcuts}), and each cut is a down-set. This includes $r=0$.
+
+Put $b=H^{1/4}$, $m=(r_0-r-\omega \sqrt H)/b$ and $\mathsf v=s/b$. \emph{Upper bound on the optimal $m$.} At a lattice point nearest to $o$ take $r=\lfloor r_0-\omega \sqrt H-Kb\rfloor$. For a prescribed failure probability, a fixed large $K$ makes~\eqref{eq:fit} hold with the complementary probability for all large $H$: the scaled offsets $a^*/b$ and $\Xi (h)$ are tight, Lemma~\ref{lem:heights}(1) holds on the fixed enlarged window, and $2K$ dominates the six required sums with a margin; also $r>0$ since $H<p/6$. \emph{Lower bound.} Lemma~\ref{lem:heights}(2) forces $g_i+g_{i+1}\ge2\omega \sqrt H-O_P(b)$ for all feasible choices simultaneously. Summing over $i$ and using $\sum a^*_i=\sum f_i=0$ gives $12(r_0-r)\ge12\omega \sqrt H-O_P(b)$, a lower bound on the optimal $m$. Rearranging bounds every $(f_i+f_{i+1})(\mathsf v)$ from above in probability at any optimum; these six forms come in three opposite pairs spanning the dual plane, so every optimal shift $\mathsf v$ is tight.
+
+\subsection{Passing to the optimum}
+Write $L_i=f_i+f_{i+1}$ and $b_i=\Xi _i(h)-(a^*_i+a^*_{i+1})/b$. On each compact set of $(m,\mathsf v)$, Lemma~\ref{lem:heights}(1) reduces~\eqref{eq:fit} uniformly to $2m\ge b_i+L_i(\mathsf v)+o_P(1)$, $i=0,\dots,5$; the conditions $g_i\ge0$ hold automatically there with probability tending to one, since $\omega \sqrt H$ dominates $b$. Hence the optimal $m$ is $\frac12\min_{\mathsf v\in\R^2}\max_i(b_i+L_i(\mathsf v))+o_P(1)$: the lower bound uses the tight integer optimum; for the upper bound, the continuous minimizers are tight (as $\max_iL_i(\mathsf v)\ge c_4|\mathsf v|$), and adding a fixed positive slack to $m$, rounding the centre to a lattice point and the radius down changes the constraints by $O(1/b)$, after which they hold with probability tending to one; let the slack tend to zero. The objective is Lipschitz in $(b_i)$.
+
+To evaluate $\min_{\mathsf v}\max_i(b_i+L_i(\mathsf v))$, put $\xi=L_0(\mathsf v)$, $\zeta=L_2(\mathsf v)$; these range over $\R^2$, $L_1=\xi+\zeta$, and $L_{i+3}=-L_i$. A level $\ell$ is feasible exactly when $\xi\in[b_3-\ell,\ell-b_0]$, $\zeta\in[b_5-\ell,\ell-b_2]$ and $\xi+\zeta\in[b_4-\ell,\ell-b_1]$ have a common solution, that is, when the three intervals are nonempty ($2\ell\ge b_i+b_{i+3}$) and the sum of the first two meets the third ($3\ell\ge b_0+b_2+b_4$ and $3\ell\ge b_1+b_3+b_5$). Dividing the least feasible level by two and passing to the joint limit ($b_i\Rightarrow B_i$; the coordinate $Z$ enters only through a shift of the centre and cancels from these five expressions) proves the theorem.
+
+\section{Verification}\label{sec:verify}
+
+The theorems are proved on paper. The archive contains independent finite checks, written in Python~3 (standard library) and C. All counts are exact integers. Theorem~\ref{thm:inradius} has no finite check.
+
+\begin{compresult}[census]\label{cr:census}
+An exhaustive enumeration (Redelmeier's method~\cite{Red81}) of all 239,119,557 fixed polyhexes with at most 14 cells and all 141,787,644 fixed polyominoes with at most 16 cells records, for each $n$, the joint histogram of site perimeter and number of bonds. The totals equal the known numbers of fixed animals, the minima are $p_6(n)+3$ and $p_4(n)+2$, the numbers of minimizers equal Theorems~\ref{thm:hex} and~\ref{thm:square}, and on the hexagonal grid the site-perimeter minimizers are exactly the bond maximizers (Proposition~\ref{prop:edge}). At these sizes the envelope deficits are at most 1 (hexagonal) and 2 (square), so the census tests only small corner cuts.
+\end{compresult}
+
+\begin{compresult}[without corner structure]\label{cr:cuts}
+For the first two sizes of every step, hexagonal $10\le p\le30$ (up to $n=72$) and square $8\le p\le22$ (up to $n=57$), a program lists every envelope with width sum $p$, removes every subset of $|E|-n$ cells, and counts the connected sets that touch all support lines and have the minimum site perimeter. The counts equal Theorems~\ref{thm:hex} and~\ref{thm:square} at all 72 sizes; the largest envelope deficits among these sizes are 4 (hexagonal) and 5 (square). A separate longer run at the hexagonal size $n=103$ ($p=36$), which has envelopes of deficit 5, returns 6544, equal to Theorem~\ref{thm:hex}. This uses Lemmas~\ref{lem:hexcost} and~\ref{lem:sqcost} (every minimizer lies in such an envelope) but not the corner decomposition.
+\end{compresult}
+
+\begin{observation}\label{obs:asym}
+For roots with $H$ up to about $400$ the ratio of $G_d(n)$ to the equivalent in Theorem~\ref{thm:asym} increases towards $1$ (for example 0.9395 for hexagons at $p=2400$ and 0.9290 for squares at $p=1600$), and the two-term expansion in the remark has relative error below $10^{-15}$ once $H\ge150$ ($5.4\times10^{-28}$ at $p=2400$, hexagonal). This is a numerical observation, not a proof.
+\end{observation}
+
+\begin{compresult}[symmetries]\label{cr:symcensus}
+A second exhaustive enumeration (Redelmeier's method, program \texttt{minimizers.c}) lists the coordinates of all 122 polyhex minimizers with at most 14 cells and all 279 polyomino minimizers with at most 16 cells (and asserts that no animal has a smaller site perimeter). For each shape every element of $D_d$ is applied to the cells directly. For every $n$ the histogram of exact stabilizers, the number of classes up to rotation and the number up to all motions equal Theorem~\ref{thm:sym}. The same comparison is made for all hexagonal minimizers with $22$, $45$ and $49$ cells, listed directly as the connected subsets of minimum site perimeter of lattice hexagons with the minimum site perimeter and at most six more cells (their numbers, $147$, $556$ and $621$, equal Theorem~\ref{thm:hex}); among $n\le30$, $n=45$ and $n=49$, a reflection-invariant envelope can carry a cut of at least two cells at a corner fixed by the reflection exactly at $n=17$, $22$, $28$ and $49$, which is where $S$ and $P$ differ ($S_2=0$, $P_2=2$); counting such corners by $P$ instead of $S$ changes the hexagonal counts exactly at these $n$, so of the directly listed sizes $n=22$ and $49$ test this case and $n\le14$ and $n=45$ do not. Order ideals of the quadrant and of both checkerboard posets are enumerated up to $18$ cells (1,597, 6,123 and 6,626 ideals); their numbers and the numbers of transposition-invariant ones equal the coefficients of $P$, $S$, $F_0$, $S_0$, $F_1$ and $S_1$. At $28$ larger sizes up to $n=975$ the total of Theorem~\ref{thm:sym} equals Theorems~\ref{thm:hex} and~\ref{thm:square}. At the census sizes the deficits are small (see Computational result~\ref{cr:census}), so larger transposed cuts are covered by the ideal enumeration, the proofs and the following observation.
+\end{compresult}
+
+\begin{observation}\label{obs:sym}
+We take each grid, each value $H_0\in\{50,300,1800\}$, each $p\in\{dH_0,dH_0+1\}$ and each parity of $n$, and the smallest $n$ with $p_d(n)=p$ and that parity ($24$ sizes, the largest being $n=9,720,002$). The exact $G$ and $J$ from Theorem~\ref{thm:sym}, compared in $120$-digit arithmetic with the expansions of Theorem~\ref{thm:rare}, have relative errors that fall from between $10^{-1.5}$ and $10^{-4.5}$ ($J$, $H_0=50$) to between $10^{-10.4}$ and $10^{-28.1}$ ($J$, $H_0=1800$), and below $10^{-54}$ for $G$ at $H_0=1800$. Exchanging two of the parity constants $D_J$, or dropping the shift in $X$, makes the error at $H_0=1800$ of order one. This tests the constants; it is not a proof.
+\end{observation}
+
+Further checks: the two parametrisations of Theorem~\ref{thm:hex} (by $\Gamma_p$ and by $(A,B,l,r)$) agree for $n\le80$; every contributing envelope has side lengths at least its deficit, and $2k<\min(W,K)$ for squares, for $n\le200$; the counts are constant along inflation chains for $p\ge9$ (hexagonal) and $p\ge7$ (square) up to $n=200$, as~\cite{BBS22} proves; the corner counts of Lemma~\ref{lem:corner} agree with a direct enumeration of checkerboard ideals up to size $14$; the coefficients of $P$, $P^6$, $F_0$ and $F_1$ used by the scripts agree to $q^{60}$ with an independent computation (pentagonal recurrence and Euler transforms of the eta quotients); a second enumeration by set growth (not Redelmeier's method) confirms the counts for $n\le9$ (hexagonal) and $n\le10$ (square). The stress file rejects 9 deliberate corruptions of the formulas (for example exchanging the two corner types, using five instead of six partitions, or patching coefficients in \texttt{formulas.py} in memory), and every script refuses to run with Python assertions disabled. A second stress file for the symmetry counts checks the six corner series against direct partition counts to $q^{200}$, checks Burnside's lemma over cyclic subgroups against the inversion over the subgroup lattice for $n\le60$, checks that the regular hexagons and the square-grid diamonds have one class with full symmetry, and rejects 18 corruptions (eight of the shape lists, one coefficient of each corner series, counting transposed corners by the unrestricted series, and three changes of the constants of Theorem~\ref{thm:rare}).
+
+To reproduce, unpack the archive and run in \texttt{verify/}:
+\begin{verbatim}
+python3 -B -I counts.py
+python3 -B -I census.py
+python3 -B -I cuts.py
+python3 -B -I cuts.py --long
+python3 -B -I asymptotics.py
+python3 -B -I stress.py
+python3 -B -I symmetry_census.py
+python3 -B -I symmetry_asymptotics.py
+python3 -B -I symmetry_stress.py
+\end{verbatim}
+\texttt{census.py}, \texttt{cuts.py}, \texttt{symmetry\_census.py} and \texttt{symmetry\_stress.py} compile the C sources with the system compiler (\texttt{cc}). On an Apple M5 Max laptop (arm64, shared with other jobs), Python 3.9.6, one thread the runs take about 4 s, 5 s, 15 s, 8 min (long run), 3 s, 7 s, 10 s, 13 s and 27 s. The expected output is in \texttt{logs/}. The scripts check the formulas at finitely many sizes; they do not check the proofs or the asymptotic statements.
+
+\section{Scope and limits}\label{sec:scope}
+\begin{itemize}
+\item The proofs are on paper and have been read by AI referees; they have not been peer reviewed. The finite checks in Section~\ref{sec:verify} reach envelope deficits of at most 5 (hexagonal) and 5 (square); larger configurations of cuts are covered only by the proofs.
+\item Theorem~\ref{thm:square} concerns site perimeter. For edge perimeter on the square grid the minimizers are different (Kurz~\cite{Kur08}) and the asymptotics of that count are not treated here.
+\item Theorems~\ref{thm:hex}--\ref{thm:asym} count animals up to translation; Theorem~\ref{thm:sym} gives the counts up to rotation and reflection. Theorem~\ref{thm:inradius} is proved on paper only and has no finite check; it concerns the uniform distribution on translation classes, and nothing here models physical sampling of clusters. For the square grid we did not study the analogue of Theorem~\ref{thm:inradius} (the largest diagonal square inside a minimizer).
+\item Theorem~\ref{thm:rare} gives the constants of the expansions and an exponentially small error with an unspecified constant $c>0$; the finite comparison in Computational observation~\ref{obs:sym} is not part of the proof.
+\item We did not read the full texts of~\cite{BBS23}, \cite{Sie08} or Harary and Harborth~\cite{HH76}; for~\cite{HH76} we rely on the description in~\cite{Kur26}. For the minimum site perimeters we rely on~\cite{FS10,Sie08} as quoted in~\cite{BBS22}; our Lemmas~\ref{lem:hexcost}--\ref{lem:hexcuts} and~\ref{lem:sqcost}--\ref{lem:sqcuts} reprove both minima.
+\item We use the inflation bijection and the characterisation of roots from~\cite{BBS22}; our formulas are consistent with them (Section~\ref{sec:verify}) but we do not reprove them.
+\end{itemize}
+
+\section*{AI disclosure}
+Text and code were produced with substantial help from AI systems; the author directed the work.
+
+\begingroup\raggedright
+\begin{thebibliography}{99}
+\bibitem{BBS19} G.~Barequet and G.~Ben-Shachar, Properties of minimal-perimeter polyominoes (multimedia exposition), in: \emph{35th International Symposium on Computational Geometry (SoCG 2019)}, LIPIcs~129, paper~64, 2019. doi:10.4230/LIPIcs.SoCG.2019.64
+\bibitem{BBS20} G.~Barequet and G.~Ben-Shachar, On minimal-perimeter lattice animals, in: \emph{36th European Workshop on Computational Geometry (EuroCG 2020)}, paper~49, 2020. \url{https://www1.pub.informatik.uni-wuerzburg.de/eurocg2020/data/uploads/papers/eurocg20_paper_49.pdf}
+\bibitem{BBS22} G.~Barequet and G.~Ben-Shachar, Minimum-perimeter lattice animals and the constant-isomer conjecture, \emph{Electron. J. Combin.} \textbf{29}(3) (2022), \#P3.45. doi:10.37236/10770. arXiv:2205.07025v1
+\bibitem{BBS23} G.~Barequet and G.~Ben-Shachar, Algorithms for counting minimum-perimeter lattice animals, \emph{Algorithmica} \textbf{85} (2023), 75--99. doi:10.1007/s00453-022-01008-9
+\bibitem{BGS23} L.~Bertsch, Á.~Gyenge and B.~Szendrői, Euler characteristics of affine ADE Nakajima quiver varieties via collapsing fibers, \emph{J. Lond. Math. Soc.} \textbf{111} (2025), e70074. arXiv:2310.14361v4
+\bibitem{CCS98} E.~R.~Canfield, S.~Corteel and C.~D.~Savage, Durfee polynomials, \emph{Electron. J. Combin.} \textbf{5} (1998), \#R32. doi:10.37236/1370
+\bibitem{DPS17} E.~Davoli, P.~Piovano and U.~Stefanelli, Sharp $N^{3/4}$ law for the minimizers of the edge-isoperimetric problem on the triangular lattice, \emph{J. Nonlinear Sci.} \textbf{27} (2017), 627--660. doi:10.1007/s00332-016-9346-1. Theorem numbers as in the preprint \url{https://cvgmt.sns.it/document/3801/}
+\bibitem{DLMF} NIST Digital Library of Mathematical Functions, \S27.14(iv), eqs.~27.14.12 and~27.14.14, \url{https://dlmf.nist.gov/27.14}, accessed 2026-12-15.
+\bibitem{FS10} G.~Fülep and N.~Sieben, Polyiamonds and polyhexes with minimum site-perimeter and achievement games, \emph{Electron. J. Combin.} \textbf{17}(1) (2010), \#R65. doi:10.37236/337
+\bibitem{GLMS21} R.~Gupta, I.~Levcovitz, A.~Margolis and E.~Stark, Planar lattice subsets with minimal vertex boundary, \emph{Electron. J. Combin.} \textbf{28}(3) (2021), \#P3.57. doi:10.37236/10055. arXiv:2009.12122v1
+\bibitem{GBL05} D.~Gouyou-Beauchamps and P.~Leroux, Enumeration of symmetry classes of convex polyominoes on the honeycomb lattice, \emph{Theoret. Comput. Sci.} \textbf{346} (2005), 307--334. arXiv:math/0403168v1
+\bibitem{GNS18} Á.~Gyenge, A.~Némethi and B.~Szendrői, Euler characteristics of Hilbert schemes of points on simple surface singularities, arXiv:1512.06848v3
+\bibitem{HH76} F.~Harary and H.~Harborth, Extremal animals, \emph{J. Combin. Inform. System Sci.} \textbf{1} (1976), 1--8.
+\bibitem{Kur08} S.~Kurz, Counting polyominoes with minimum perimeter, \emph{Ars Combin.} \textbf{88} (2008), 161--174. arXiv:math/0506428v2
+\bibitem{Kur26} S.~Kurz, Polyominoes with maximum convex hull: a diploma thesis and beyond, arXiv:2612.18485v1 (2026).
+\bibitem{LRR98} P.~Leroux, E.~Rassart and A.~Robitaille, Enumeration of symmetry classes of convex polyominoes in the square lattice, \emph{Adv. in Appl. Math.} \textbf{21} (1998), 343--380. doi:10.1006/aama.1998.0601
+\bibitem{OEIS} OEIS Foundation, The On-Line Encyclopedia of Integer Sequences, entries A053993 and A201077 (accessed 2026-12-15) and A003105, A000726, A338210 and A338211 (accessed 2026-12-24), \url{https://oeis.org}.
+\bibitem{Pol26} jhparkerb/polyplets, files \texttt{results/perimeter.md} (last changed 2026-11-21) and \texttt{paper/L6-perimeter-gradings.tex} (draft dated August 2026), machine-written, public repository, commit 92c508e, \url{https://github.com/jhparkerb/polyplets/tree/92c508e}, accessed 2026-12-15.
+\bibitem{Red81} D.~H.~Redelmeier, Counting polyominoes: yet another attack, \emph{Discrete Math.} \textbf{36} (1981), 191--203. doi:10.1016/0012-365X(81)90237-5
+\bibitem{Sie08} N.~Sieben, Polyominoes with minimum site-perimeter and full set achievement games, \emph{European J. Combin.} \textbf{29} (2008), 108--117. doi:10.1016/j.ejc.2006.12.008
+\bibitem{Uts26} H.~Utsunomiya, edge-perimeter-polyhex-growth, public repository, \url{https://github.com/deficit-structure-lab/edge-perimeter-polyhex-growth}, accessed 2026-12-15.
+\end{thebibliography}
+\endgroup
+
+\end{document}

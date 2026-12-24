@@ -1,0 +1,9 @@
+# cd ../verify && python3 -B -I stress.py  (fresh unzip, 2026-12-24T17:50+0800, arm64, Python 3.9.6)
+[1] independent recount: 612 spiral shell counts agree with verify.shell (exact)
+[2] boundary cases: d=1 counts oscillate; radii 1/n break (U1); n^(1/(d-1)) and floor(n^(1/d)) break (R2); floor(n^(1/d)) ball counts differ from floor(R^d)
+[3] mutations: 7/7 corruptions rejected: M1 sparser index class (verify.check_reserve); M2 grid spacing doubled (verify.check_grid); M3 grids dropped (verify.check_grid); M4 weakened (U2) constant; M5 strengthened (U3) constant; M6 figure point off its circle; M7 figure index reused
+[4] python -O refused by verify.py and stress.py
+ALL STRESS CHECKS SUCCEEDED
+real 2.03
+user 1.93
+sys 0.05

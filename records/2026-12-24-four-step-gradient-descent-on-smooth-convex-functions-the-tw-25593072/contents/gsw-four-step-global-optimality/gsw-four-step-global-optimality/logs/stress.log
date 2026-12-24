@@ -1,0 +1,18 @@
+# python3 -B stress.py  (fresh unzip, Python 3.12.13, Apple clang version 21.0.0 (clang-2100.5.3.3), Apple M5 Max, single process, numpy/cvxpy present)
+A. constants: theta_4 isolated to 2^-120; U_1D < C_4 < q*; C_4 = 0.031169778960346; h_A = (1.601231825852, 1.414213562373, 3.005144052529, 1.500000000000); |h_A-h_B|_inf - 2 rho = 0.030768 > 0
+A2. exact identities in Q(theta_4): 2C_4 = 1/(1+2 sum h_A) = prod (h_A,m - 1)^2; h_A, h_B are the s-join/f-join constructions (empty . ([empty . empty] or reversed)) . (empty . empty) with rate 2C_4
+B. exterior: 1516 schedules with max h_m >= 4096 (incl. 16 boundary cases): rate >= 1/10 > q* each
+C. pointwise: 5200 schedules in [0,4096]^4, every one covered; leaf hits {'bulk': 5207, 'rank5': 1233, 'collarA': 427, 'collarB': 418}; smallest margins over q*: bulk 7.980e-05, rank-5 2.046e-06
+C2. cone certificates: 90 points h = h* + tau rho (u + eta) in random cones (tau down to 1e-6, eta on cube faces): Q0, Q1 positive definite (Lemma 8), all 30 inequalities (2.1) > 0 (smallest 1.45e-12), value > C_4; the stored correction term phi is used
+D. Theorem 2: 3000 random piecewise-quadratic functions + 798 quadratic/Huber functions at h_1D: largest ratio 0.0311683984 <= U_1D = 0.0311695
+E. numerical PEP SDP: Phi(h_A) - C_4 = 1.2e-09, Phi(h_B) - C_4 = 5.1e-09; 240 other schedules all above C_4 (smallest (Phi-C_4)/r at sup-distance r from a twin 4.902e-03; smallest gap on [0,4]^4 8.723e-03)
+F1. pointwise-check mutations: lowered objective, broken Gram matrix, quadratic at its root, exterior bound inside the cube, large-step Huber: all rejected
+    drop_bulk_leaf: exit 1: [V2-C++20] VERIFICATION FAILED: Global [0,4096]^4: exact volume mismatch
+    rank5_objective: exit 1: [V2-C++20] VERIFICATION FAILED: Rank5 box obj < q_star
+    drop_collar_cone: exit 1: [V2-C++20] VERIFICATION FAILED: N4_B face: exact volume mismatch
+    lower_U_1D: exit 1: [V2-C++20] VERIFICATION FAILED: TheoremB SOS+RLT cell: Sylvester leading minor 2 <= 0
+F2. certificate-file mutations: C++ verifier exit codes {'drop_bulk_leaf': 1, 'rank5_objective': 1, 'drop_collar_cone': 1, 'lower_U_1D': 1}: all rejected
+stress: all checks passed in 98.0 s
+real 98.29
+user 60.72
+sys 1.26
