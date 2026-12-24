@@ -1,0 +1,43 @@
+$ lake env lean --run AuditAxioms.lean
+Axiom audit (Lean 4.34.1)
+  ChiLean.fin_coloring_of_kernel_parts -> axioms: [Classical.choice, Quot.sound, propext]
+  ChiLean.kernel5_header_ok -> axioms: []
+  ChiLean.kernel5_verts_ok -> axioms: []
+  ChiLean.kernel5_halfspaces_ok -> axioms: []
+  ChiLean.kernel5_sublattice_ok -> axioms: [propext]
+  ChiLean.chi_R5_le_124_kernel -> axioms: [Classical.choice, Quot.sound, propext]
+  ChiLean.chromaticNumber_R5_le_124_kernel -> axioms: [Classical.choice, Quot.sound, propext]
+  ChiLean.kernel6_header_ok -> axioms: []
+  ChiLean.kernel6_verts_ok -> axioms: [propext]
+  ChiLean.kernel6_halfspaces_ok -> axioms: [propext]
+  ChiLean.kernel6_sublattice_ok -> axioms: [propext]
+  ChiLean.chi_R6_le_320_kernel -> axioms: [Classical.choice, Quot.sound, propext]
+  ChiLean.chromaticNumber_R6_le_320_kernel -> axioms: [Classical.choice, Quot.sound, propext]
+  ChiLean.kernel7_header_ok -> axioms: []
+  ChiLean.kernel7_verts_ok -> axioms: [propext]
+  ChiLean.kernel7_halfspaces_ok -> axioms: [propext]
+  ChiLean.kernel7_sublattice_ok -> axioms: [propext]
+  ChiLean.chi_R7_le_832_kernel -> axioms: [Classical.choice, Quot.sound, propext]
+  ChiLean.chromaticNumber_R7_le_832_kernel -> axioms: [Classical.choice, Quot.sound, propext]
+  ChiLean.Upstream.dim_five_upper -> axioms: [Classical.choice, Quot.sound, propext]
+  ChiLean.Upstream.dim_six_upper -> axioms: [Classical.choice, Quot.sound, propext]
+  ChiLean.Upstream.dim_seven_upper -> axioms: [Classical.choice, Quot.sound, propext]
+  ChiLean.tamper5_drop_sep_rejected -> axioms: [propext]
+  ChiLean.tamper5_drop_root_vertex_rejected -> axioms: []
+  ChiLean.tamper5_bad_modulus_rejected -> axioms: [propext]
+  ChiLean.tamper5_small_box_rejected -> axioms: []
+  ChiLean.tamper5_wrong_k_rejected -> axioms: []
+Statements of the main theorems, as stored in the environment:
+  ChiLean.chi_R5_le_124_kernel : Exists fun f => ∀ (p q : EuclideanSpace Real (Fin 5)), Eq ((PiLp.instDist 2 fun x => Real).dist p q) 1 → Ne (f p) (f q)
+  ChiLean.chromaticNumber_R5_le_124_kernel : instLEENat.le (ChiLean.unitDistGraph 5).chromaticNumber 124
+  ChiLean.chi_R6_le_320_kernel : Exists fun f => ∀ (p q : EuclideanSpace Real (Fin 6)), Eq ((PiLp.instDist 2 fun x => Real).dist p q) 1 → Ne (f p) (f q)
+  ChiLean.chromaticNumber_R6_le_320_kernel : instLEENat.le (ChiLean.unitDistGraph 6).chromaticNumber 320
+  ChiLean.chi_R7_le_832_kernel : Exists fun f => ∀ (p q : EuclideanSpace Real (Fin 7)), Eq ((PiLp.instDist 2 fun x => Real).dist p q) 1 → Ne (f p) (f q)
+  ChiLean.chromaticNumber_R7_le_832_kernel : instLEENat.le (ChiLean.unitDistGraph 7).chromaticNumber 832
+  ChiLean.Upstream.dim_seven_upper : (ChiLean.Upstream.unitDistanceGraph 7).Colorable 832
+AUDIT OK: all targets present; only propext, Classical.choice, Quot.sound
+# audit exit 0; wall 15 s
+
+$ lake build --no-build ChiLean.Kernel5 ChiLean.Kernel6 ChiLean.Kernel7 ChiLean.UpstreamBridge ChiLean.KernelTamper5  (after run 3)
+All targets up-to-date (9164 jobs).
+# exit code 0

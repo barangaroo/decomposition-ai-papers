@@ -4,7 +4,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25594953.svg)](https://doi.org/10.5281/zenodo.25594953)
 
-- **Read:** [cubic-border-rank-n-plus-one.pdf](cubic-border-rank-n-plus-one.pdf) · [web page](https://decomposition.ai/papers/cubic-border-rank-n-plus-one/) · [Zenodo record](https://zenodo.org/records/25594953)
+- **Read:** [cubic-border-rank-n-plus-one.pdf](cubic-border-rank-n-plus-one.pdf) · [web page](https://decomposition.ai/papers/cubic-comon-low-rank-border-rank/) · [Zenodo record](https://zenodo.org/records/25594953)
 - **Cite:** [doi:10.5281/zenodo.25594953](https://doi.org/10.5281/zenodo.25594953) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
 - **Field:** Tensor Rank and Algebraic Complexity · Tensor Rank
@@ -36,7 +36,7 @@ Byte-identical to Zenodo (MD5 checked).
 ## How to cite
 
 ```bibtex
-@misc{pullagurla_cubic_border_rank_n_plus_one,
+@misc{pullagurla_cubic_comon_low_rank_border_rank,
   author       = {Pullagurla, Aditya Reddy},
   title        = {Ordinary and symmetric border rank agree for cubics in n variables of border rank n+1 with a noncommuting nonsingular polar},
   year         = {2026},

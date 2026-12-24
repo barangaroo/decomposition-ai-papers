@@ -31,6 +31,7 @@ Topics include: computer-assisted proof, lean 4, tensor rank, formal verificatio
 
 - [The chromatic number of ℝ²⁸ is at most 529·7¹²](records/2026-12-24-the-chromatic-number-of-is-at-most-529-7-25601811) (2026-12-24, [doi:10.5281/zenodo.25601811](https://doi.org/10.5281/zenodo.25601811))
 - [Zero-error codes for odd-cycle channels: smaller upper bounds for cycles of length 2ᵈ+1 and for powers of the nine-cycle](records/2026-12-24-zero-error-codes-for-odd-cycle-channels-smaller-upper-bounds-25601809) (2026-12-24, [doi:10.5281/zenodo.25601809](https://doi.org/10.5281/zenodo.25601809))
+- [Kernel-checked Lean 4 proofs that the chromatic numbers of ℝ⁵, ℝ⁶ and ℝ⁷ are at most 124, 320 and 832](records/2026-12-24-kernel-checked-lean-4-proofs-that-the-chromatic-numbers-of-a-25601808) (2026-12-24, [doi:10.5281/zenodo.25601808](https://doi.org/10.5281/zenodo.25601808))
 - [Eight least-squares updates from a structured start with prescribed ties fit perturbed rank-r tensors exactly at the least exact width 2r−1, r≥16](records/2026-12-24-eight-least-squares-updates-from-a-structured-start-with-pre-25598124) (2026-12-24, [doi:10.5281/zenodo.25598124](https://doi.org/10.5281/zenodo.25598124))
 - [Nonzero permanents in characteristic p: an independent proof of special cases of results of Jafari and Moghaddamzadeh](records/2026-12-24-nonzero-permanents-in-characteristic-p-an-independent-proof-25597835) (2026-12-24, [doi:10.5281/zenodo.25597835](https://doi.org/10.5281/zenodo.25597835))
 - [Explicit upper bounds for Hadwiger's covering problem in dimensions 5 to 15 and 20 (Lean 4 verified)](records/2026-12-24-explicit-upper-bounds-for-hadwiger-s-covering-problem-in-dim-25597824) (2026-12-24, [doi:10.5281/zenodo.25597824](https://doi.org/10.5281/zenodo.25597824))
@@ -53,7 +54,6 @@ Topics include: computer-assisted proof, lean 4, tensor rank, formal verificatio
 - [An independent set of size 325 in the fourth strong power of the 9-cycle, one more than the product construction](records/2026-12-24-an-independent-set-of-size-325-in-the-fourth-strong-power-of-25592477) (2026-12-24, [doi:10.5281/zenodo.25592477](https://doi.org/10.5281/zenodo.25592477))
 - [Bodies of constant width in ℝ⁵ have X-ray number at most 12 and illumination number at most 21 (computer-assisted)](records/2026-12-24-bodies-of-constant-width-in-have-x-ray-number-at-most-12-and-25592447) (2026-12-24, [doi:10.5281/zenodo.25592447](https://doi.org/10.5281/zenodo.25592447))
 - [Ordinary and symmetric border rank agree for every complex cubic form in at most six variables (computer-assisted)](records/2026-12-24-ordinary-and-symmetric-border-rank-agree-for-every-complex-c-25591833) (2026-12-24, [doi:10.5281/zenodo.25591833](https://doi.org/10.5281/zenodo.25591833))
-- [Only finitely many Stokes-wave instability bands have vanishing leading-order size at each finite depth: unconditional for algebraic e²ʰ, otherwise assuming Schanuel's conjecture](records/2026-12-24-only-finitely-many-stokes-wave-instability-bands-have-vanish-25589909) (2026-12-24, [doi:10.5281/zenodo.25589909](https://doi.org/10.5281/zenodo.25589909))
 
 [All 224 papers →](INDEX.md)
 
