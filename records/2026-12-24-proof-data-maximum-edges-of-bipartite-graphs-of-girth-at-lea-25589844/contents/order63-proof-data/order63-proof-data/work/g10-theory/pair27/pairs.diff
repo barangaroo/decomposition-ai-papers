@@ -1,0 +1,16 @@
+--- /dev/fd/63	2026-12-23 18:28:06.296617717 +0000
++++ /tmp/claude-0/s/178926247526/scratchpad/pp/research/campaign/g10-plan/pairs.py	2026-12-23 17:29:06.445937837 +0000
+@@ -143,6 +143,13 @@
+             if i not in inball: inball[i] = {u for q in c.cf[i][1] for u in s_members(q)}
+             for t in inball[i]: hit[t] = hit.get(t, 0) + 1
+         best = None
++        if os.environ.get('FIRST_IDX'):                       # root indices to refute first (order only)
++            L_ = [i for i in json.load(open(os.environ['FIRST_IDX'])) if i in own.get(c.cf[i][0], ()) and done.get(i, 0) < tl and i not in run]
++            if L_: return sorted(L_, key=lambda i: (done.get(i, 0), f(i)))
++        first = [t for x in filter(None, os.environ.get('FIRST', '').split(';')) for t in own if c.ty[t][1] == tuple(map(int, x.split(',')))]
++        for t in first:                                      # types named in FIRST="3,3,3;2,3,4" go first (order only)
++            L_ = [i for i in own[t] if done.get(i, 0) < tl and i not in run]
++            if L_: return sorted(L_, key=lambda i: (done.get(i, 0), f(i)))
+         for t, L_ in own.items():
+             if any(done.get(i, 0) >= tl for i in L_): continue
+             y = (hit.get(t, 0) - len(L_)) / len(L_)

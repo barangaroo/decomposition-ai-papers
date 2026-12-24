@@ -1,4 +1,4 @@
-# All 210 papers by field
+# All 212 papers by field
 
 Grouped by field, then by topic, newest first. Every row links to the files here, the DOI and the web page.
 
@@ -6,13 +6,14 @@ Grouped by field, then by topic, newest first. Every row links to the files here
 - [Geometry, Lattices and Coverings](#geometry-lattices-and-coverings) (49)
 - [Combinatorics](#combinatorics) (26)
 - [Algebra and Representation Theory](#algebra-and-representation-theory) (22)
-- [Quantum Information and Physics](#quantum-information-and-physics) (21)
+- [Quantum Information and Physics](#quantum-information-and-physics) (22)
 - [Analysis and Spectral Geometry](#analysis-and-spectral-geometry) (12)
 - [Formal Verification](#formal-verification) (9)
 - [Number Theory](#number-theory) (8)
 - [Optimization and Machine Learning](#optimization-and-machine-learning) (5)
 - [Probability and Stochastic Geometry](#probability-and-stochastic-geometry) (4)
 - [Algorithms and Data Structures](#algorithms-and-data-structures) (1)
+- [Other](#other) (1)
 
 ## Tensor Rank and Algebraic Complexity
 
@@ -300,10 +301,11 @@ Grouped by field, then by topic, newest first. Every row links to the files here
 | 2026-12-14 | [Sandwiched Norm Multiplicativity, ℤ₂-Covariant Rényi Capacities, and Strong-Converse Exponents for Rank-One-Reset Channels, with Schur-Weighted Schatten Compression and a Scalar 3×3 Support-Graph Classification (computer-assisted)](records/2026-12-14-sandwiched-norm-multiplicativity-covariant-r-nyi-capacities-25184702) | [10.5281/zenodo.25184702](https://doi.org/10.5281/zenodo.25184702) | [page](https://decomposition.ai/papers/rank-one-reset-block-compression/) |
 | 2026-12-14 | [Catalytic Stabilizer-to-Code Spectral Reductions and Gaussian Cut Formulas Beyond Abelian Codes: Stabilizer States, Modular Group-Algebra Families, and Non-Abelian Subgroup-Code Families (computer-assisted)](records/2026-12-14-catalytic-stabilizer-to-code-spectral-reductions-and-gaussia-25179605) | [10.5281/zenodo.25179605](https://doi.org/10.5281/zenodo.25179605) | [page](https://decomposition.ai/papers/gaussian-cut-stabilizers-groups/) |
 
-### Mathematical Physics (4)
+### Mathematical Physics (5)
 
 | Published | Title | DOI | Web |
 |---|---|---|---|
+| 2026-12-24 | [Only finitely many Stokes-wave instability bands have vanishing leading-order size at each finite depth: unconditional for algebraic e²ʰ, otherwise assuming Schanuel's conjecture](records/2026-12-24-only-finitely-many-stokes-wave-instability-bands-have-vanish-25589909) | [10.5281/zenodo.25589909](https://doi.org/10.5281/zenodo.25589909) | [page](https://decomposition.ai/papers/water-waves-finite-depth-exceptions/) |
 | 2026-12-23 | [Sharp disk thresholds for unbounded four-wave resonance closure in a square periodic tank, with conditional finite-depth and mixed-dispersion results](records/2026-12-23-sharp-disk-thresholds-for-unbounded-four-wave-resonance-clos-25570138) | [10.5281/zenodo.25570138](https://doi.org/10.5281/zenodo.25570138) | [page](https://decomposition.ai/papers/four-wave-resonance-disk-thresholds/) |
 | 2026-12-21 | [Coulomb-interacting counterexamples to the total-current Hohenberg–Kohn conjecture for N ≥ 2 spinless and even N ≥ 4 spin-½ electrons without Zeeman term](records/2026-12-21-coulomb-interacting-counterexamples-to-the-total-current-hoh-25497362) | [10.5281/zenodo.25497362](https://doi.org/10.5281/zenodo.25497362) | [page](https://decomposition.ai/papers/cdft-hk-coulomb-all-n/) |
 | 2026-12-21 | [Same density, zero current, different magnetic fields: total-current Hohenberg–Kohn counterexamples for noninteracting spinless fermions, N divisible by 2, 3, 5 or 7](records/2026-12-21-same-density-zero-current-different-magnetic-fields-total-cu-25495722) | [10.5281/zenodo.25495722](https://doi.org/10.5281/zenodo.25495722) | [page](https://decomposition.ai/papers/cdft-hohenberg-kohn-counterexamples/) |
@@ -420,3 +422,11 @@ Grouped by field, then by topic, newest first. Every row links to the files here
 | Published | Title | DOI | Web |
 |---|---|---|---|
 | 2026-12-16 | [Deterministic dictionaries in polynomial space have constant amortized time only for short or very long keys (cell-probe lower bounds verified in Lean)](records/2026-12-16-deterministic-dictionaries-in-polynomial-space-have-constant-25279391) | [10.5281/zenodo.25279391](https://doi.org/10.5281/zenodo.25279391) | [page](https://decomposition.ai/papers/deterministic-dictionaries-polynomial-space/) |
+
+## Other
+
+### Other (1)
+
+| Published | Title | DOI | Web |
+|---|---|---|---|
+| 2026-12-24 | [Proof data: maximum edges of bipartite graphs of girth at least 8 and 10 on 63 and 64 vertices (computer-assisted)](records/2026-12-24-proof-data-maximum-edges-of-bipartite-graphs-of-girth-at-lea-25589844) | [10.5281/zenodo.25589844](https://doi.org/10.5281/zenodo.25589844) | [page](https://decomposition.ai/papers/proof-data-maximum-edges-of-bipartite-graphs-of-girth-at-lea/) |
