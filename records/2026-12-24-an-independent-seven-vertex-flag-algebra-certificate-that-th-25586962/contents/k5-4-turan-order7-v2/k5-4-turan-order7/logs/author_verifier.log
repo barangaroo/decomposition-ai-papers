@@ -1,0 +1,21 @@
+# cd ../. && set -o pipefail; python3 -B verify/independent_cleanroom_verifier.py data/K54_turan_order7_certificate.json verify/verify_k54_exact.cpp | sed -E 's/=[0-9]+ms/=<ms>/g'  (fresh unzip, 2026-12-24T04:22Z, arm64)
+=== INDEPENDENT CLEAN-ROOM VERIFIER FOR ORDER-7 pi(K_5^(4)) ===
+Certificate: K54_turan_order7_certificate.json
+C++17 Core:  verify_k54_exact.cpp
+[PASS] Stage 1: Static zero-float audit + -Wall -Wextra -Werror build + 0 libm symbols
+[PASS] Stage 2: Strict integer-only JSON schema (bound = 698880/1000000 = 0.69888000 < 751/1020, 162 integer PSD factors across 7 blocks)
+[PASS] Stage 3: Exhaustive __int128 scan across all 3,908,438 canonical 7-graphs (19,199,206,747 raw, orbit_sum exact; enum=<ms>, scan=<ms>)
+       n_violators=0, max_phi_int=1761177179900458, min_phi_int=1108152284776344, worst_mask=29778432840, max_slack_int=420099542000000, parity_half_sum_128=127202856649918560 (>= 0)
+[PASS] Stage 4: Pure-Python 5,040-permutation Fraction cross-check on 8 7-graphs (incl. worst_mask + 3 S_7 permutations + empty + single-edge + parity-1/2 + 4-partite): 0 discrepancy
+       [MUTATION REJECTED] M1_giraud_11_16: rc=1, viol=226, status=FAIL
+       [MUTATION REJECTED] M2_sharp_minus_1: rc=1, viol=1, status=FAIL
+       [MUTATION REJECTED] M3_drop_56_block_5: rc=1, viol=15, status=FAIL
+       [MUTATION REJECTED] M4_drop_35_block: rc=1, viol=306, status=FAIL
+       [MUTATION REJECTED] M5_corrupt_psd_factor: rc=1, viol=56, status=FAIL
+       [MUTATION REJECTED] M6_inject_float_literal: rc=1, viol=REJECTED, status=PARSE/CHECK_FAIL
+[PASS] Stage 5: All 6/6 adversarial mutations rejected
+
+ALL VERIFICATION CHECKS PASSED in 16.52s: pi(K_5^(4)) <= 698880/1000000 = 0.69888000
+real 16.59
+user 95.33
+sys 0.59

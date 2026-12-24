@@ -1,0 +1,30 @@
+% Figure 1 of "Exact ranks of direct sums of two counterexamples to Comon's conjecture".
+% Schematic: the 17 grid vectors of the 25-variable tensor U (Section 2), arranged by their indices (i,j).
+% Positions show only the indices, not coordinates.  Compile with:  tectonic figure1.tex  (gives figure1.pdf)
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath}
+\begin{document}
+\begin{tikzpicture}[x=1.05cm,y=1.05cm,font=\small]
+  % sector a: index (i,j) at (i-3, j-3), lower left; sector b: index (i,j) at (3-i, 3-j), upper right.
+  \foreach \k in {0,1,2} {
+    \draw[densely dashed,gray] (-2,-\k) -- (0,-\k);
+    \draw[densely dashed,gray] (-\k,-2) -- (-\k,0);
+    \draw[gray] (0,\k) -- (2,\k);
+    \draw[gray] (\k,0) -- (\k,2);
+  }
+  \foreach \x/\y in {-2/-2,-1/-2,0/-2,-2/-1,-1/-1,0/-1,-2/0,-1/0}
+    { \fill[white] (\x,\y) circle (0.13); \draw[thick] (\x,\y) circle (0.13); }
+  \foreach \x/\y in {2/2,1/2,0/2,2/1,1/1,0/1,2/0,1/0}
+    { \fill (\x,\y) +(-0.12,-0.12) rectangle +(0.12,0.12); }
+  \fill[white] (0,0) circle (0.21); \draw[very thick] (0,0) circle (0.21); \fill (0,0) circle (0.07);
+  \node[anchor=north west] at (0.18,-0.12) {$w$ (shared corner)};
+  % index labels, sector a
+  \node[below] at (-2,-2.2) {$i=1$}; \node[below] at (-1,-2.2) {$i=2$}; \node[below] at (0,-2.2) {$i=3$};
+  \node[left] at (-2.2,-2) {$j=1$}; \node[left] at (-2.2,-1) {$j=2$}; \node[left] at (-2.2,0) {$j=3$};
+  % index labels, sector b
+  \node[above] at (2,2.2) {$i=1$}; \node[above] at (1,2.2) {$i=2$}; \node[above] at (0,2.2) {$i=3$};
+  \node[right] at (2.2,2) {$j=1$}; \node[right] at (2.2,1) {$j=2$}; \node[right] at (2.2,0) {$j=3$};
+  \node[align=left,anchor=west] at (-4.6,1.4) {$\circ$ sector $a$: $w+l_i+n_j$\\ \quad in $\langle w,d,a,g,h\rangle$};
+  \node[align=left,anchor=west] at (1.0,-1.4) {\rule{5pt}{5pt} sector $b$: $w+l_i+n_j$\\ \quad in $\langle w,d,b,p,q\rangle$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,25 @@
+# /usr/bin/python3 test_polytopes_4d.py (Python 3.9.6, numpy 2.0.2, scipy 1.13.1; optional float audit, not replayed)
+=== Literature Baseline Verification ===
+  theta(A_4*) = 1.765528508
+  W0=16.000000, W1=16.000000, W2_BH=13.836774, W3=8.377580, W4=4.934802
+  ABP (2025) exact value = 72.078584  => floor = 72 (Theorem 1: H_4^s <= 72)
+  Optimized Rogers-Zong  = 238.671743  => floor = 238 (H_4^s <= 238)
+
+=== Structured 4D Centrally Symmetric Polytopes (Exact John's Position, c0=161/289) ===
+  4-cube C^4          : R=2.00000, verts=  16, worst_illum=-0.08463, cone_slack=-0.00000
+  16-cell             : R=2.00000, verts=   8, worst_illum=-0.07305, cone_slack=+0.84530
+  24-cell             : R=1.41421, verts=  24, worst_illum=-0.22513, cone_slack=N/A (R<=sqrt3)
+  Oct_3 x [-1,1]      : R=2.00000, verts=  12, worst_illum=-0.07745, cone_slack=-0.00000
+  P_4 x P_6           : R=1.82574, verts=  24, worst_illum=-0.07692, cone_slack=+0.12610
+  P_6 x P_6           : R=1.63299, verts=  36, worst_illum=-0.17944, cone_slack=N/A (R<=sqrt3)
+  P_6 x P_8           : R=1.58269, verts=  48, worst_illum=-0.20551, cone_slack=N/A (R<=sqrt3)
+  P_8 x P_8           : R=1.53073, verts=  64, worst_illum=-0.27060, cone_slack=N/A (R<=sqrt3)
+  Dodec_3 x [-1,1]    : R=1.60736, verts=  40, worst_illum=-0.14687, cone_slack=N/A (R<=sqrt3)
+
+=== 200 Random Exact John-Position Centrally Symmetric 4-Polytopes ===
+  Tested 200 exact John-position polytopes (10736 total vertices):
+  R range: [1.53391, 1.99247], count with R > sqrt(3): 153
+  Worst vertex illumination margin (must be < 0): -0.127650
+  Worst Lemma 3 residual (must be <= 0):          -2.876688e-01
+
+[PASS] All concrete polytope audits passed in 0.66s.

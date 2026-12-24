@@ -1,0 +1,168 @@
+REFEREE LOG — independent re-check of certified_cells.csv (fam 4: C4-free; fam 46: girth >= 8)
+Date (UTC): 2026-12-23. Referee scripts in this directory:
+  referee_encode.py  own CNF encoder (no pysat; Sinz sequential counter written from scratch,
+                     fully-defined lex prefix-equality vars, 6-cycles enumerated as edge sets)
+  referee_checks.py  soundness checks (a),(b),(c) + NEW-cell certificate graphs
+  referee_run.py     encoder validation and LRAT re-derivations (CaDiCaL --lrat=true, cake_lpr)
+Binaries: 601d873c26b9061c6f35a5a39d59a18ed175010e
+
+################ 1. SOUNDNESS ################
+== (a) doubly lexical ordering ==
+Claim: every 0/1 matrix has row and column permutations making rows lex non-increasing (col 0 most significant) AND columns lex non-increasing (row 0 most significant).
+Proof (potential argument): let P(M) = row-major reading of M as a binary string.
+  * Sorting rows decreasingly is the lex-max of P over row permutations, so P weakly increases.
+  * Sorting columns decreasingly (row 0 most significant) is the lex-max of P over column
+    permutations: greedily row 0 puts its 1s first; among columns tied on rows 0..r-1 the
+    sort maximises row r, which is exactly the greedy lex-max of P. So P weakly increases.
+  * P determines M, so a step that changes M strictly increases P. Finitely many values,
+    hence alternation terminates at a matrix that is fixed by both sorts = doubly ordered.
+  This is Lubiw's doubly lexical ordering after reversing both row and column order
+  (her "non-decreasing, last entry most significant" becomes "non-increasing, first most
+  significant" under the 180-degree rotation), so the claimed orientation is achievable.
+  The forbidden structures (C4, C6), the number of ones and the multisets of row/column
+  degrees are invariant under row/column permutation, so the ordering loses no solutions.
+  exhaustive m,n<=4: 74954 matrices, failures=0, max alternation rounds=4
+  random 20000 matrices up to 12x12: failures=0, max rounds=8
+  brute-force orbit search on 3000 random <=4x4 matrices: orbits without doubly-ordered member=0
+== (b) degree pruning ==
+Argument: suppose X is m x n, forbidden-free, with >= E ones, and some row has degree d.
+Deleting that row leaves an (m-1) x n forbidden-free matrix (both properties are hereditary
+under deleting rows/columns) with >= E-d ones. If V(m-1,n) is a true upper bound then
+E-d <= V(m-1,n), i.e. d >= E - V(m-1,n). Same for columns with V(m,n-1); V(a,b)=V(b,a)
+since C4 and C6 are transpose-invariant. The constraint is permutation-invariant, so it
+composes with (a). Requires only that dependencies are true upper bounds -> (c).
+  423 rows: rowdeg/coldeg == max(unsat_at - dep, 0) checked on 784 dependencies -> OK
+== (c) chain consistency ==
+  784 dependency references checked; missing=0 mismatched=0
+  empty dependency while neighbour is in CSV (harmless, weaker CNF): 0 []
+  well-founded: every dependency is a cell with m+n one smaller (by construction).
+== certificate graphs for NEW cells ==
+  fam 46 6x12 value 21: N=18 edges=21 first-6-vertices-are-rows=True sides-(m,n)-realisable=True C4=False C6=False -> OK
+  fam 46 8x11 value 23: N=19 edges=23 first-8-vertices-are-rows=True sides-(m,n)-realisable=True C4=False C6=False -> OK
+  fam 46 7x14 value 26: N=21 edges=26 first-7-vertices-are-rows=True sides-(m,n)-realisable=True C4=False C6=False -> OK
+  fam 46 8x13 value 26: N=21 edges=26 first-8-vertices-are-rows=True sides-(m,n)-realisable=True C4=False C6=False -> OK
+  fam 46 8x14 value 28: N=22 edges=28 first-8-vertices-are-rows=True sides-(m,n)-realisable=True C4=False C6=False -> OK
+  fam 46 9x13 value 28: N=22 edges=28 first-9-vertices-are-rows=True sides-(m,n)-realisable=True C4=False C6=False -> OK
+  fam 46 10x12 value 28: N=22 edges=28 first-10-vertices-are-rows=True sides-(m,n)-realisable=True C4=False C6=False -> OK
+  fam 46 9x15 value 31: N=24 edges=31 first-9-vertices-are-rows=True sides-(m,n)-realisable=True C4=False C6=False -> OK
+  fam 46 10x14 value 31: N=24 edges=31 first-10-vertices-are-rows=True sides-(m,n)-realisable=True C4=False C6=False -> OK
+  fam 46 8x17 value 33: N=25 edges=33 first-8-vertices-are-rows=True sides-(m,n)-realisable=True C4=False C6=False -> OK
+  fam 46 9x16 value 33: N=25 edges=33 first-9-vertices-are-rows=True sides-(m,n)-realisable=True C4=False C6=False -> OK
+  fam 46 10x15 value 33: N=25 edges=33 first-10-vertices-are-rows=True sides-(m,n)-realisable=True C4=False C6=False -> OK
+  fam 46 11x14 value 33: N=25 edges=33 first-11-vertices-are-rows=True sides-(m,n)-realisable=True C4=False C6=False -> OK
+  fam 46 11x15 value 35: N=26 edges=35 first-11-vertices-are-rows=True sides-(m,n)-realisable=True C4=False C6=False -> OK
+  fam 46 12x15 value 37: N=27 edges=37 first-12-vertices-are-rows=True sides-(m,n)-realisable=True C4=False C6=False -> OK
+  fam 46 12x16 value 39: N=28 edges=39 first-12-vertices-are-rows=True sides-(m,n)-realisable=True C4=False C6=False -> OK
+  fam 46 13x15 value 39: N=28 edges=39 first-13-vertices-are-rows=True sides-(m,n)-realisable=True C4=False C6=False -> OK
+SUMMARY checks: (a)=PASS (b,c)=PASS certs=PASS
+
+Remarks on the project encoder encode.py (read, not reused):
+  * lex_ge defines e only one way (prev & a_t==b_t -> e). e occurs negatively only as a guard,
+    so a model can always take e at its minimal value; the encoding is equivalent to lex >=. Sound.
+  * Its 6-cycle clause set equals the referee's (distinct clauses compared on 3x3, 4x5, 5x6:
+    6 / 240 / 1200, identical).
+  * Degree bounds are clamped with max(.,0); rowdeg>n or coldeg>m gives an empty clause (correct).
+
+################ 2a. ENCODER VALIDATION ################
+== encoder validation ==
+  fam 4 1x1: brute=1 sat_nolex=1 sat_lex=1 ok
+  fam 4 1x2: brute=2 sat_nolex=2 sat_lex=2 ok
+  fam 4 1x3: brute=3 sat_nolex=3 sat_lex=3 ok
+  fam 4 1x4: brute=4 sat_nolex=4 sat_lex=4 ok
+  fam 4 2x2: brute=3 sat_nolex=3 sat_lex=3 ok
+  fam 4 2x3: brute=4 sat_nolex=4 sat_lex=4 ok
+  fam 4 2x4: brute=5 sat_nolex=5 sat_lex=5 ok
+  fam 4 3x3: brute=6 sat_nolex=6 sat_lex=6 ok
+  fam 4 3x4: brute=7 sat_nolex=7 sat_lex=7 ok
+  fam 4 4x4: brute=9 sat_nolex=9 sat_lex=9 ok
+  fam 46 1x1: brute=1 sat_nolex=1 sat_lex=1 ok
+  fam 46 1x2: brute=2 sat_nolex=2 sat_lex=2 ok
+  fam 46 1x3: brute=3 sat_nolex=3 sat_lex=3 ok
+  fam 46 1x4: brute=4 sat_nolex=4 sat_lex=4 ok
+  fam 46 2x2: brute=3 sat_nolex=3 sat_lex=3 ok
+  fam 46 2x3: brute=4 sat_nolex=4 sat_lex=4 ok
+  fam 46 2x4: brute=5 sat_nolex=5 sat_lex=5 ok
+  fam 46 3x3: brute=5 sat_nolex=5 sat_lex=5 ok
+  fam 46 3x4: brute=6 sat_nolex=6 sat_lex=6 ok
+  fam 46 4x4: brute=8 sat_nolex=8 sat_lex=8 ok
+  fam 4 3x5: nolex=8 lex=8 lex+deg=8 csv=8 ok
+  fam 4 4x5: nolex=10 lex=10 lex+deg=10 csv=10 ok
+  fam 4 4x6: nolex=12 lex=12 lex+deg=12 csv=12 ok
+  fam 4 5x5: nolex=12 lex=12 lex+deg=12 csv=12 ok
+  fam 4 5x6: nolex=14 lex=14 lex+deg=14 csv=14 ok
+  fam 4 5x7: nolex=15 lex=15 lex+deg=15 csv=15 ok
+  fam 4 6x6: nolex=16 lex=16 lex+deg=16 csv=16 ok
+  fam 4 6x7: nolex=18 lex=18 lex+deg=18 csv=18 ok
+  fam 46 3x5: nolex=7 lex=7 lex+deg=7 csv=7 ok
+  fam 46 4x5: nolex=9 lex=9 lex+deg=9 csv=9 ok
+  fam 46 4x6: nolex=10 lex=10 lex+deg=10 csv=10 ok
+  fam 46 5x5: nolex=10 lex=10 lex+deg=10 csv=10 ok
+  fam 46 5x6: nolex=12 lex=12 lex+deg=12 csv=12 ok
+  fam 46 5x7: nolex=13 lex=13 lex+deg=13 csv=13 ok
+  fam 46 6x6: nolex=13 lex=13 lex+deg=13 csv=13 ok
+VALIDATION mismatches=0
+
+################ 2b. RE-DERIVATIONS (referee encoder, same rowdeg/coldeg as CSV) ################
+status/cake_lpr = UNSAT at unsat_at; SAT@value = referee encoder at E=value with degree bounds
+recomputed for E=value (value - dep), model decoded and checked for C4/C6/lex/degree/count.
+Proof files were deleted after checking; SHA-256 of referee CNF and proof recorded.
+tag	fam	m	n	value	unsat_at	rowdeg	coldeg	status	solve_s	cake_lpr	check_s	proof_bytes	cnf_sha	proof_sha	SAT@value	model_ok
+OTHER	4	2	2	3	4	0	0	UNSATISFIABLE	0.1	s VERIFIED UNSAT	0.0	9	1eeec45d541e0c04551155e8f62c8829a768baef71f544b338e179c5f78620ef	b3fce1e4a9d9f799e89b2c32e8512274c433bb63bb758ccb36ee11fd63a28dee	SATISFIABLE	True
+OTHER	4	2	11	12	13	0	2	UNSATISFIABLE	0.1	s VERIFIED UNSAT	0.0	436	47477d3a7e797658322e3381db88c1d4ee4feafe4fba30d113f5c36761148205	8269fe5847fd4dd0279973e2fb790cd36c83579001aed9c6b3a6f8c0f88c1ca1	SATISFIABLE	True
+OTHER	46	5	5	10	11	2	2	UNSATISFIABLE	0.1	s VERIFIED UNSAT	0.0	3930	8949449aa68bbaabc4039322ed28f125580f24ca16a8f90d46fd0884f4f5de9d	8dca97320088cf3d31cac28766091be09a57c358b11f33757a5b395e2d7e95f3	SATISFIABLE	True
+OTHER	4	3	14	17	18	3	2	UNSATISFIABLE	0.1	s VERIFIED UNSAT	0.0	1976	216b7144dc121c38c022d62161c73edc10feca8322a0b08ce90b7b7183c899c8	35621c91fe39e92b0da1377d05888b320a335eeec690c0720d7b2cfcca5f01c9	SATISFIABLE	True
+OTHER	46	2	26	27	28	0	2	UNSATISFIABLE	0.0	s VERIFIED UNSAT	0.0	2566	e75e2147aeb1fd3214de2cd8a76b62ec128cc3fc2ff537722c86f13d1cd9bb79	c2167b856fa835eda97e7b43507a6d7a5cd0a69e43c9dee8fd140ca5e0ff0bfe	SATISFIABLE	True
+OTHER	46	2	23	24	25	0	2	UNSATISFIABLE	0.0	s VERIFIED UNSAT	0.0	1996	15aa39b00334c3ab83854fabb2b21e87bd872c77bd0f4cab8835b3bdf98e9740	ea0dcc9f84c8c693674a9281b4b5b04c0ee7aa66457666fb27ccefd2985e71a0	SATISFIABLE	True
+OTHER	4	3	18	21	22	3	2	UNSATISFIABLE	0.0	s VERIFIED UNSAT	0.0	2508	370310176ff80f092819cbd94a74b006fa9bfa10d7abfb42728d2b6b53d63f28	3443f442eedb7c7794af164fdf2102b666ef61297c04f8beaec925839bdebdbb	SATISFIABLE	True
+OTHER	4	2	27	28	29	0	2	UNSATISFIABLE	0.0	s VERIFIED UNSAT	0.0	2772	e64300182697d7f0ae33535808cf8fb68949a882d3e83117975169a62a3582d1	a519d59538ba8b05f9675d663a291646f52a3fb99a9d34e905366a9587b6f7af	SATISFIABLE	True
+OTHER	4	8	9	26	27	3	3	UNSATISFIABLE	0.0	s VERIFIED UNSAT	0.0	90403	2e7faa2d032736fa06a4603c705313a370d12eb14e7c18e765d66a422492a993	1310df30f0ea53d9a5a19d086ed2a816df5cc70eb1da2879bf86b1208817bad9	SATISFIABLE	True
+OTHER	46	6	9	18	19	4	3	UNSATISFIABLE	0.0	s VERIFIED UNSAT	0.0	10810	c56d1cfc7a1e81f70eb9fc1b2d01ed9f707c3cb2cf5b45fe6443e1b15df85e62	bce90edb6b607ebd5ee068b7e0cd15729564ce515ec0c5e25653d7707b20ec32	SATISFIABLE	True
+OTHER	4	4	20	26	27	4	2	UNSATISFIABLE	0.0	s VERIFIED UNSAT	0.0	5486	fc3cce027af63b89d8c7951f5cfa2ae5b687c95a95cbb3266c4ede635ef30ffd	82b7ea8bbd612dcef5cceee6ff273b8e9e524dbee0b28dd7437f080719f284c2	SATISFIABLE	True
+NEW	46	6	12	21	22	4	2	UNSATISFIABLE	0.0	s VERIFIED UNSAT	0.1	29277	36d67c5801656ff39e3fe4703c403258b860bcaacc291af09a5b6243088a8863	fc213c31a530a21ed730f8e5da7e78834cf04d23c544d692fb0f394efeac2225	SATISFIABLE	True
+OTHER	46	5	15	21	22	3	2	UNSATISFIABLE	0.1	s VERIFIED UNSAT	0.1	17878	07c6c5b60984433d09216321b7dbad180d8b6ac6bd4991774a929c070610e4fe	f9594ebf85a176781895c5b0cf8ef53106aaa5f67e9ca37fad69c9b5568cff0a	SATISFIABLE	True
+OTHER	46	7	10	20	21	2	2	UNSATISFIABLE	0.1	s VERIFIED UNSAT	0.1	283472	83f2aa13f69b8430aa5ede3b6e6a2e20e1810adc4c243921661a6eb7311793d5	88b0459cdcc9ab86931acb483a985cf98abc2004eedefd9d90b0e12a414672eb	SATISFIABLE	True
+OTHER	4	10	10	34	35	4	4	UNSATISFIABLE	0.0	s VERIFIED UNSAT	0.0	22773	0ba6643c15870daa837843802f1b361d632a6ddffc283fa099fc974240d07271	5d17536878a12737f846e7308e23f39df7c28f1800146026158080ee22f3f463	SATISFIABLE	True
+OTHER	46	9	9	22	23	3	3	UNSATISFIABLE	0.0	s VERIFIED UNSAT	0.1	32202	098b0e62b9d44cbbd15c43313b362df6b458f919040cc88cc3b6188605e79181	ce252fb0d7ca9dcc3a104fc80f7c444285546948594373d9cdb0b43483cc17c6	SATISFIABLE	True
+NEW	46	7	14	26	27	4	2	UNSATISFIABLE	0.1	s VERIFIED UNSAT	0.2	75021	80e5b5cfc5d22caff9f6fdd2228628f4d9202bdf73223e84d8b6b39bbe2ecdb0	3f91490947ea731fb04f9340ed84b6b7365cf597e3851088c80a68d26d08dcac	SATISFIABLE	True
+OTHER	4	4	27	33	34	4	2	UNSATISFIABLE	0.0	s VERIFIED UNSAT	0.1	7686	923d7e2b805d9bebf5b9c6cda0baae2bbcfeb35748c3502a047ef85a890c4821	05340732c013b27cbf885c8f3f22211548ef6b1f538e0ce4a42bd8e8611bf66d	SATISFIABLE	True
+NEW	46	8	11	23	24	2	2	UNSATISFIABLE	0.6	s VERIFIED UNSAT	0.3	1665489	704be3532d0131fb84ff2181d691c2ece68deb01cf57d8e939a669aa23151851	7fc9a7a3c97958e1dad8c30c92ce147168c6f73fedb6445f1ea220d21169d5c2	SATISFIABLE	True
+NEW	46	8	13	26	27	2	2	UNSATISFIABLE	0.3	s VERIFIED UNSAT	0.4	1101997	3ff4a7e6810d88cf42b38310d2492656302174d25e5c25c0606e6801b63bee8c	cf4e0362dc51d05e52d0cf5240226de7311cc88542c2f68d4a85d79ff6d5e79a	SATISFIABLE	True
+NEW	46	8	14	28	29	3	3	UNSATISFIABLE	0.1	s VERIFIED UNSAT	0.4	34563	2ffec38314c047021c0698fb16dfb47001478f8ad3808ea4525b468181f12f2b	eccd34f10b50e75b191f9e1a8a89cb7d5d7c47d0bd4561c99f7239c1d6a750ed	SATISFIABLE	True
+OTHER	46	8	16	32	33	5	3	UNSATISFIABLE	0.3	s VERIFIED UNSAT	0.5	46269	6139584cc98ee8af2be250485010b808e6cc4a1fc57ca56b7bd473cf8aff40a9	72daf6bdc08a1da66fa098060984c495a78d5a3c56051dd41b9112cd445440b7	SATISFIABLE	True
+NEW	46	9	13	28	29	3	2	UNSATISFIABLE	0.8	s VERIFIED UNSAT	0.6	2296259	59d6e034cf4b004bed93626a9c7c02ebcdeda8ee840b9621b21ce7af35db4520	ebe1728946860daaab65c7edda1bbe32613f4b4777ce511590a95c0ca97733bd	SATISFIABLE	True
+OTHER	46	10	10	25	26	2	2	UNSATISFIABLE	5.4	s VERIFIED UNSAT	1.2	11635603	234db4e5d1388f012e2cbbf21317039e5740791a8077cf1df7d662a49e57404b	82c5d17b24cbd5acbba13e31cf2269de6d8e1800b8edc1aaa003b2164eafb4a2	SATISFIABLE	True
+NEW	46	8	17	33	34	5	2	UNSATISFIABLE	0.3	s VERIFIED UNSAT	0.9	1052917	f7ee8efa9686603a9a1ad79b177a7fcda13e0832c881d3ee15433a5717d6b93d	3a4ac2c1ed8be279df5602b316922bbb30300378b5f1c588337e93a668863dd4	SATISFIABLE	True
+OTHER	4	11	13	44	45	5	3	UNSATISFIABLE	0.1	s VERIFIED UNSAT	0.1	207353	63d3b9e3cecefb349e6ed7fe3a9e6280cb75111b2f91f8b67d54b76cfdc1f702	ceb869e2411d8564f2fe68e7c22bb575fb445a0f5d4a1127aa660907210810ad	SATISFIABLE	True
+NEW	46	9	15	31	32	2	2	UNSATISFIABLE	4.0	s VERIFIED UNSAT	1.6	6280065	cfda285314e10743e89cf9e047ebe68117f252abba35543a35c7f89fb2e71740	433a2bc06842a03aab89bb7edb6be493452823ec93f025e9ab14d8ac46955c01	SATISFIABLE	True
+NEW	46	9	16	33	34	2	3	UNSATISFIABLE	0.3	s VERIFIED UNSAT	0.9	1091288	1660f5144e1a795af432981d7e909baf9aeb41b94edf48c86d55b1f5890ab213	7c207d5cb6b56c48e1962ae3382d55a77e0503a9d8d31e24e564471ba4d0453e	SATISFIABLE	True
+OTHER	4	12	12	45	46	4	4	UNSATISFIABLE	0.0	s VERIFIED UNSAT	0.1	90479	0df5f738b4b5b35cde2884aa409371bfbf4b52a6ac5e4f846284ff63b8573947	f765955b54b6a3082a51a409177a6680d9388a72ccb3f5ec21bab6c170062d22	SATISFIABLE	True
+OTHER	46	6	24	33	34	4	2	UNSATISFIABLE	0.2	s VERIFIED UNSAT	0.7	61366	7bcbc6ad74784062a800f49a59c2091496529546fea90b0d01875cd0af683e5f	9a2584b9f25298c53cad29c5f95e787b5220cb53c678632d67158435ed9fda9d	SATISFIABLE	True
+NEW	46	10	12	28	29	2	2	UNSATISFIABLE	18.8	s VERIFIED UNSAT	4.6	48232626	755c76b259bfeb4e1ff59d8e9a92765d8715173d6a9fb2ba40440d92ce77dd4c	eca239d0867246ca11f6f0e4e9b258e2a1f57ff7962822cc4fd0b135fe6edc08	SATISFIABLE	True
+NEW	46	10	15	33	34	3	3	UNSATISFIABLE	0.5	s VERIFIED UNSAT	0.8	1314312	4f094ae49e01d5b20d68b8b17c7760ab67aed3a63acf0b8e588b399d08b0dae4	1a99d1f7fa327e113fe5f0e2cfde48bc232a99b7b49aa04bee173ec2de93414c	SATISFIABLE	True
+OTHER	4	10	16	46	47	5	3	UNSATISFIABLE	0.0	s VERIFIED UNSAT	0.1	78016	ef0a97d89fa4a7f802f9fdb91799af7b7c604eefd32b0bdfb61357905483f209	e26d0aaef8c6929f41e7fd72db5777dc7acebc04c8560cc64c345374753d8ac0	SATISFIABLE	True
+OTHER	46	12	13	34	35	3	3	UNSATISFIABLE	0.5	s VERIFIED UNSAT	1.4	1500697	c807dee8a07a258d1fc4a99e38ef10ea2a0ae90d1bbcb535b97081786f29ec48	8382f43afb218fa48dc5f8323f9766edbc978ac20f0b7f031a72c70788b1da23	SATISFIABLE	True
+NEW	46	11	14	33	34	3	2	UNSATISFIABLE	6.5	s VERIFIED UNSAT	1.5	9724988	3d3be99e4a0768c9c035a1e1785317ee003bfac286acd084180db0b26da84805	302eecb9af5e5883d3a86ce079f820065805f5340e7ebe0a0882fdac25aaab60	SATISFIABLE	True
+OTHER	4	13	14	53	54	5	2	UNSATISFIABLE	0.1	s VERIFIED UNSAT	0.1	231849	bcb600ece50d03374d74d4592330dd72ab7a269e283c99005f333f43b1588cc2	fe7668fea61eee25ea5adb894188dbf85b97c4e711da89f58fcd39d1c9f74339	SATISFIABLE	True
+NEW	46	11	15	35	36	3	3	UNSATISFIABLE	0.5	s VERIFIED UNSAT	1.3	69490	4291994c37d07df05b1b1a45a5e99484ae9cbd54d35f266fc3dd85627e6773e2	430f1126f6f82efca67185f1dd2e4e2bcd9f45a05435ed6264c2ac709d8df3b9	SATISFIABLE	True
+NEW	46	10	14	31	32	2	2	UNSATISFIABLE	39.1	s VERIFIED UNSAT	7.9	95337315	8cba4f733be06771dfd1f21ea36acb88bd8c11500c3a28f894d108bdbd83a532	3168a38e878b817c8fefa209a56b43d89e2dc8d278cf8bc724cadf70c791fb2c	SATISFIABLE	True
+NEW	46	12	16	39	40	4	3	UNSATISFIABLE	0.7	s VERIFIED UNSAT	2.6	61965	c4d98afac1861de9b0656086a2439d13e0c172ba3b9d4152dd2a86ff6c7004ff	1b8d4eed23cfe18d775d91c9d8ab6c2f79db4d4604fb73e152c6f01de7ed6e91	SATISFIABLE	True
+NEW	46	12	15	37	38	3	2	UNSATISFIABLE	25.8	s VERIFIED UNSAT	4.1	39803800	395967d3c4c01a5db9318e1105089b250869003d681bf15b4ae7246b7a03da95	3af54e9b7ac537fb5655d6abb9a03789ac7bb45a7560430bf79e0686f79f7b52	SATISFIABLE	True
+OTHER	4	13	16	57	58	5	3	UNSATISFIABLE	0.3	s VERIFIED UNSAT	0.1	437510	d567aa320546319069290ba15259bee64f247ad9e9e0aba483b10fd04808e295	ec33ecf88937c5b5fca488737ff09a46cbc254d8a4e2d04c72f95d8276315b3a	SATISFIABLE	True
+NEW	46	13	15	39	40	3	2	UNSATISFIABLE	21.2	s VERIFIED UNSAT	4.2	34151763	0cf2948000944ae388ee9c4d6c42cfd06898d8e56369e504b40d4150f426a337	6bbdc611149bf419d6da3dc9b108dd8b5f9b1ab393d30e7fc7af9c4ac0c1dc7d	SATISFIABLE	True
+OTHER	46	14	15	42	43	4	3	UNSATISFIABLE	0.9	s VERIFIED UNSAT	2.5	3322279	bf8ec0a106f372fde19a5ed190a4f50a9e91c63c8837fc8916131da3f306a98e	3e9e2abd95610ebdeffb6c28f1522e9a194580db8b4553c9c8b970510e74548f	SATISFIABLE	True
+OTHER	46	10	22	44	45	3	3	UNSATISFIABLE	0.9	s VERIFIED UNSAT	2.6	2976983	fdaf980ee1c9b4eb5468a72f20385a4353d4c371b0b01d493f84b5183b4abdc0	6892ac6fb5f4c46899647bca56d810bf9a317729edf3acbdb8a62f11af56fdc7	SATISFIABLE	True
+OTHER	46	13	14	38	39	3	3	UNSATISFIABLE	1.2	s VERIFIED UNSAT	1.8	2070541	f0d7bbb57005dc1bb8f3c80e81acbc9f940f533c649f30c2ba8890b80d7d7b4c	268289941e0054df9e9f8a7ca2eea2ce0f244313c25c70f71792048b8e19ce77	SATISFIABLE	True
+OTHER	4	15	15	61	62	4	4	UNSATISFIABLE	1.1	s VERIFIED UNSAT	0.3	3651031	ffdf59fb5fadd1736af5f1839f2553bb9c280a24aef43f4638c362d59322773e	7a9b3886d9726a7f2300a3e2adc84dce47c7dcb7a949d883788c74ed7a16a9b9	SATISFIABLE	True
+OTHER	4	14	17	63	64	5	0	UNSATISFIABLE	0.3	s VERIFIED UNSAT	0.2	619319	c836e56e98e83d15b88a11a63f4f413722d4434635958ddebd9946f343ea9160	3dc379073a9f5b06143d6976f58f0b9dc0a4b53b7fd7eecbdfdb92348a18aee3	SATISFIABLE	True
+OTHER	46	15	15	45	46	4	4	UNSATISFIABLE	1.0	s VERIFIED UNSAT	2.9	4176940	019dfa230b3c1f33234d73c2f8204025bf39a37c50daa68bc84ce84bced487ca	653f9ce1b629cb1c09de9037210bb55d8c974f6c936ba3fca07f1bf26387e19a	SATISFIABLE	True
+OTHER	4	14	15	58	59	4	3	UNSATISFIABLE	17.5	s VERIFIED UNSAT	3.9	61293183	2b4d86575ae131e2aaa71c316562ef5ed849274f298d1d37f08b27777f7aee5f	b0b155c1832f9cd6d9db4921518ce4d003f4edcb807289ed02eaa85a14391a74	SATISFIABLE	True
+OTHER	46	14	14	40	41	3	3	UNSATISFIABLE	0.9	s VERIFIED UNSAT	2.2	2791518	c178121d1c6921e8954eebc18c789768e076187b9bb9ed0a89abdfe22599f106	e0cf355efe743fcfc4e1d7a39d950ec289d019a5de91772ce52c6cad46db9eba	SATISFIABLE	True
+OTHER	4	15	16	64	65	0	4	UNSATISFIABLE	6.6	s VERIFIED UNSAT	1.2	19720903	ecbb2eda023c5837c4bbd7b57cd3cb62a7940fd7b257f34df738f1fab0cf91ff	7c833359b60ce9309fdff757e5c820fb4f7b0b2f159b17b8600eeb939a42a63f	SATISFIABLE	True
+PROVE passed=51 failed=0 (NEW=17, OTHER=34)
+
+################ VERDICT ################
+(a) Doubly lexical ordering in the claimed orientation is always achievable: SOUND.
+(b) Degree pruning d >= E - V(m-1,n) (and columns with V(m,n-1)): SOUND given (c).
+(c) All 784 dependency references point to CSV rows with exactly that value; none missing: CONSISTENT.
+Re-derivations: 51/51 UNSAT re-proved and cake_lpr 's VERIFIED UNSAT' (17 NEW + 34 other),
+all 51 SAT at value. NEW-cell certificates: 17/17 have value edges, no C4, no C6, sides (m,n).

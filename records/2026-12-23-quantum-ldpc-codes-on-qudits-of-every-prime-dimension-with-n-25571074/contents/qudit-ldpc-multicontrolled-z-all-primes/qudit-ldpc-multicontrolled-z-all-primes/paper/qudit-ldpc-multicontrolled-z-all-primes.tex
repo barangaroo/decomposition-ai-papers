@@ -1,0 +1,521 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amssymb,amsthm,mathtools,booktabs,array,tikz,xurl,hyperref}
+\usetikzlibrary{arrows.meta,positioning,fit}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem*{definition}{Definition}
+\newtheorem*{hypothesis}{Hypothesis $\mathrm{PE}(p,s)$}
+\newtheorem*{remark}{Remark}
+\newcommand{\F}{F}
+\newcommand{\Fp}{\mathbb{F}_p}
+\newcommand{\RS}{\mathrm{RS}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\CZ}[1]{\mathrm{C}^{#1}\mathrm{Z}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\GR}{\mathrm{GR}}
+
+\title[Addressable multi-controlled-$Z$ gates on qudit LDPC codes]{Quantum LDPC codes on qudits of every prime dimension with near-linear distance and addressable transversal multi-controlled-Z gates, assuming unrefereed Tan--Zhu work}
+\author{Aditya Reddy Pullagurla}
+\address{decomposition.ai}
+\date{23 December 2026. Preprint, not peer reviewed. Conditional record: the main theorems assume the unrefereed results listed in Section~\ref{sec:inputs}. DOI: 10.5281/zenodo.25571074}
+
+\raggedbottom
+\emergencystretch=2.5em
+\begin{document}
+
+\begin{abstract}
+Tan and Zhu (arXiv:2611.23762v1) construct triples of qubit quantum LDPC codes of length $N$ with distance $\Omega_\eps(N/\log^2N)$ and at least $N^{1-\eps}$ individually addressable logical CCZ gates realised by one fixed transversal layer of physical CCZ gates, assuming a uniform product-expansion property of Reed--Solomon codes on coprime-degree subfield grids (their Assumption~1.1) whose proof is deferred to an unrefereed manuscript of the same authors. We extend the construction to qudits of every prime dimension $p$ and to the $s$-qudit gate $\CZ{s-1}_p\colon|x_1,\dots,x_s\rangle\mapsto e^{2\pi i x_1\cdots x_s/p}|x_1,\dots,x_s\rangle$ for every $s\ge3$: for every prime $p$, every $s\ge3$ and every $0<\eps<1$ there are $s$-tuples of $\Fp$-qudit CSS codes with stabilizer weight and qudit degree $O(1)$, $X$- and $Z$-distances $\Omega(N/(\log N)^{s-1})$, and at least $N^{1-\eps}$ matched $s$-tuples of logical qudits on which any chosen subset of logical $\CZ{s-1}_p$ gates is applied by a subset of one fixed depth-one layer of physical $\CZ{s-1}_p$ gates, when the other logical qudits start in $|0\rangle$ (Theorem~\ref{thm:main}). For $s=3$ the codes give $\mathrm{CCZ}_p$ magic state distillation under ideal Clifford operations with overhead exponent at most $\eps(1+o(1))$ (Corollary~\ref{cor:distill}). We also prove that product expansion transfers from the residue field to codes over a finite chain ring with constant $((1+\varrho^{-1})^r-1)^{-1}$ (Theorem~\ref{thm:chainring}, unconditional), and, conditionally, obtain the same code parameters on $\mathbb{Z}/p^r\mathbb{Z}$-qudits (Theorem~\ref{thm:rings}). The proof follows Tan and Zhu step by step; we list every step where the characteristic two or the number three enters and replace it. The main replacements are these: the occupancy condition with $\log3$ fails for odd $p$ and is replaced by one with $\log2$, Koszul signs are inserted in the cubical complexes and cup products, the normalisations $|H|^{-1}$ and $|K|^{-1}$ are kept, and pairwise coprime field degrees are chosen by a primorial progression. \emph{This is a conditional record.} Theorems~\ref{thm:main} and~\ref{thm:rings} and their corollaries assume (I1) product expansion in characteristic $p$, which holds if the statements and proofs of the unrefereed Tan--Zhu product-expansion manuscript outside its Lemma~4.1 and Theorem~4.9 are correct over an algebraically closed field of characteristic $p$ (Corollary~3(2) of doi:10.5281/zenodo.25461804); (I2) the correctness of the unchanged steps of the unrefereed preprint arXiv:2611.23762v1; and (I3) the distance results of Dinur, Lin and Vidick (arXiv:2402.07476v3), proved there in characteristic two, with the signs supplied here. The closest earlier constructions on qudits of every prime-power dimension (Golowich, Tamo and Zhu, arXiv:2609.27801v1) have distance $n^{(1-\eps)/r}$. Exact computations test the sign, normalisation and arithmetic identities on finite instances. Preprint, not peer reviewed.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+A transversal non-Clifford gate on a quantum code is implemented by a constant-depth layer of physical gates, so errors spread little and the gate needs no distillation of its own. Tan and Zhu~\cite{TZ} construct, for every $0<\eps<1$, triples of qubit CSS codes of length $N$ with stabilizers of bounded weight, distances $\Omega_\eps(N/\log^2N)$ and at least $N^{1-\eps}$ logical CCZ gates on matched triples of logical qubits, implemented by one fixed transversal layer of physical CCZ gates in which any subset of the logical gates can be switched on by switching on a subset of the physical gates~\cite[Theorem~1.2]{TZ}. The codes are balanced products of three abelian covers of a common bipartite expander of fixed degree, with Reed--Solomon local codes over a field of characteristic two, and the logical gates come from a cup product of cocycles built from multiplicative characters. The theorem assumes~\cite[Assumption~1.1]{TZ}: uniform product expansion of Reed--Solomon codes on subsets of subfields $\mathbb{F}_{P^{m_i}}$ of pairwise coprime degrees, $P$ a power of two. Its proof is deferred to a manuscript of Tan and Zhu~\cite{UPE}, which is unrefereed and not on arXiv; that manuscript proves it for two factors and, for three or more factors, assuming a cylinder-gluing statement~\cite[Theorem~1.4]{UPE}.
+
+This paper asks whether the construction works on qudits of odd prime dimension $p$ and for the multi-controlled gate $\CZ{s-1}_p$ with $s\ge4$ factors. Section~\ref{sec:proof} goes through the proof of~\cite{TZ} and finds that the characteristic two and the number three enter in a small number of places, listed in Table~\ref{tab:map}. In one place the published argument does not carry over as written: for odd $p$ the group order $M=p^{fm}-1$ is even, and the occupancy condition~\cite[(39)]{TZ}, which uses $\log3$, no longer bounds the exceptional sets (Proposition~\ref{prop:occupancy}). Replacing $\log3$ by $\log2$, inserting Koszul signs, keeping the normalisations by $|H|^{-1}$ and $|K|^{-1}$, choosing the field degrees by a primorial progression and replacing the $\mathbb{F}_2$-trace by the $\Fp$-trace gives Theorem~\ref{thm:main}. The input product expansion in characteristic $p$ is supplied by our earlier record~\cite{V2}, conditionally on~\cite{UPE}.
+
+\begin{figure}[t]
+\centering
+% Figure 1: TikZ source written by figures/make_fig1.py
+\begin{tikzpicture}[x=4.05cm,y=1.75cm,font=\scriptsize,
+  box/.style={draw,align=center,rounded corners=2pt,inner sep=2.5pt,text width=3.35cm},
+  chg/.style={box,fill=black!12,line width=0.7pt},
+  inp/.style={box,dashed},
+  arr/.style={-{Latex[length=1.6mm]},black!70}]
+\node[inp] (pe) at (0,0) {Hypothesis PE$(p,s)$\\(input; Prop.~\ref{prop:pe-input})};
+\node[chg] (occ) at (1,0) {simple expanding covers\\TZ L.~3.23--3.25\\$\to$ Prop.~\ref{prop:occupancy}};
+\node[chg] (mod) at (2,0) {coprime degrees\\TZ (14) $\to$ Lem.~\ref{lem:moduli}};
+\node[box] (rob) at (0,-1) {local robustness\\DLV L.~5.13, P.~5.14};
+\node[chg] (frob) at (2,-1) {polynomial\\representatives, TZ L.~3.32\\$\to$ Lem.~\ref{lem:frobenius}};
+\node[chg] (rank) at (3,-1) {dual functionals\\TZ L.~4.31 $\to$ Lem.~\ref{lem:rank}};
+\node[chg] (dist) at (0,-2) {distance $N/(\log N)^{s-1}$\\TZ T.~5.3 $\to$ Lem.~\ref{lem:dlv}};
+\node[chg] (sel) at (2,-2) {accepted characters\\TZ L.~3.34 ($2stD$ shifts)};
+\node[chg] (sign) at (1,-3) {cocycles, cup product\\TZ \S4 $\to$ Lem.~\ref{lem:signs}};
+\node[chg] (four) at (2,-3) {Fourier, quotient by $K$\\TZ L.~4.24, 4.28\\$\to$ Lem.~\ref{lem:fourier}};
+\node[box] (sub) at (2,-4) {$s$-linear form, subrank\\TZ T.~4.27, eq.~\eqref{eq:subrank}};
+\node[chg] (trace) at (1,-4) {$\mathbb{F}_p$-qudits, gate layer\\TZ \S6 $\to$ Lem.~\ref{lem:trace}};
+\node[box] (main) at (0,-4) {Theorem~\ref{thm:main}};
+\draw[arr] (pe) -- (rob);
+\draw[arr] (rob) -- (dist);
+\draw[arr] (occ) -- (dist);
+\draw[arr] (occ) -- (rank);
+\draw[arr] (mod) -- (frob);
+\draw[arr] (frob) -- (sel);
+\draw[arr] (sel) -- (sign);
+\draw[arr] (sel) -- (four);
+\draw[arr] (sign) -- (sub);
+\draw[arr] (four) -- (sub);
+\draw[arr] (rank) |- (sub);
+\draw[arr] (sub) -- (trace);
+\draw[arr] (trace) -- (main);
+\draw[arr] (dist) -- (main);
+\end{tikzpicture}
+
+\caption{Proof map of Theorem~\ref{thm:main} (schematic). Each box is a step of the proof of~\cite[Theorem~1.2]{TZ}, with the statement of~\cite{TZ} it corresponds to. Shaded boxes with solid borders are changed here, with the lemma that makes the change; white boxes are used as written in~\cite{TZ}. The dashed box is the conditional input Hypothesis $\mathrm{PE}(p,s)$ (Section~\ref{sec:inputs}). Arrows show which step feeds which.}
+\label{fig:map}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\begin{tabular}{>{\raggedright}p{2.5cm}>{\raggedright}p{3.3cm}>{\raggedright}p{2.8cm}>{\raggedright}p{2.4cm}>{\raggedright\arraybackslash}p{3.0cm}}
+\toprule
+Source & qudit dimension, gate & distance & logical gates & status\\
+\midrule
+Golowich--Lin \cite{GL} & every prime power $q$; $\CZ{r-1}$, every $r\ge2$ & $N^{1/r}/\mathrm{polylog}N$; weight $\mathrm{polylog}N$ & $N^{1-\eps}$ disjoint tuples & STOC 2025\\
+Golowich--Tamo--Zhu \cite{GTZ} & every prime power $q$; $\CZ{r-1}$, every $r\ge3$ & $n^{(1-\eps)/r}$ (subsystem); weight $O(1)$ & $n^{1-\eps}$, addressable & preprint\\
+Li--Li--Liu \cite{LLL} & characteristic $2$; multi-controlled $Z$ & $\tilde\Theta(N)$, rate $\Theta(1)$ & nontrivial logical gate & preprint\\
+Li--Li--Han--Liu \cite{LLHL} & characteristic $2$; CCZ proved, general case stated as straightforward & $\Theta(N)$ & $\Theta(N)$, addressable & preprint; one step questioned in~\cite[note added]{TZ}\\
+Tan--Zhu \cite{TZ} & qubits; CCZ & $\Omega(N/\log^2N)$ & $N^{1-\eps}$, addressable & preprint; assumes \cite[Assumption~1.1]{TZ}\\
+\midrule
+Theorem~\ref{thm:main} & every prime $p$; $\CZ{s-1}_p$, every $s\ge3$ & $\Omega(N/(\log N)^{s-1})$ & $N^{1-\eps}$, addressable & conditional (Section~\ref{sec:inputs})\\
+Theorem~\ref{thm:rings} & $\mathbb{Z}/p^r\mathbb{Z}$, every $p$, $r$; $\CZ{s-1}_{p^r}$ & $\Omega(N/(\log N)^{s-1})$ & $N^{1-\eps}$, addressable & conditional (Section~\ref{sec:inputs})\\
+\bottomrule
+\end{tabular}
+\caption{Quantum LDPC codes with transversal multi-controlled-$Z$ gates, stabilizer weight $O(1)$ unless stated. $N$ (or $n$) is the block length; ``addressable'' means that any subset of the logical gates is applied by a subset of one fixed physical layer. Entries are as stated in the abstracts and main theorems of the cited works (arXiv versions in the references). Non-LDPC codes with addressable transversal $\CZ{m-1}$ gates on qudits, such as those of Gu\'emard~\cite{Gue} and Gasnier--Gu\'emard~\cite{GG}, are not listed.}
+\label{tab:known}
+\end{table}
+
+\textbf{Relation to earlier work.} Table~\ref{tab:known} lists the constructions of quantum LDPC codes with transversal multi-controlled-$Z$ gates that we found. Golowich, Tamo and Zhu~\cite{GTZ} treat every prime-power alphabet and every $r\ge3$, with addressable gates and constant stabilizer weight, at polynomial distance $n^{(1-\eps)/r}$; their codes are subsystem codes, and this is the distance of the protected subsystem. Li, Li, Han and Liu~\cite{LLHL} report linear distance and linearly many addressable multi-controlled-$Z$ gates over fields of characteristic two; they prove the CCZ case and state that the general case is a straightforward generalisation. Tan and Zhu~\cite{TZ} remark on a step of~\cite{LLHL} (their Proposition~3.1 and Lemmas~3.6--3.7) that they say requires further justification. We did not check~\cite{LLHL}. We found no earlier statement of near-linear distance with addressable transversal $\CZ{s-1}$ gates on qudits of odd prime dimension, or with $s\ge4$ in odd characteristic. We searched arXiv, OpenAlex, Semantic Scholar, zbMATH Open, Zenodo, GitHub and TheoremSearch on 23 December 2026 (queries in the archived search log), including the works citing~\cite{TZ}, \cite{LLHL} and~\cite{GL}; this is not a claim of priority.
+
+\textbf{What the theorems assume.} The proofs here are modifications of the proof in~\cite{TZ}, not independent proofs: every step of~\cite{TZ} not listed in Table~\ref{tab:map} is used as written. Section~\ref{sec:inputs} states the inputs. Two are unrefereed: the manuscript~\cite{UPE} (input (I1), through Hypothesis $\mathrm{PE}(p,s)$) and the preprint~\cite{TZ} itself (input (I2)); the third, (I3), is the work of Dinur, Lin and Vidick~\cite{DLV}, which we adapt to odd characteristic. The record is therefore conditional, as its title says.
+
+\textbf{Organisation.} Section~\ref{sec:results} defines the objects, states the inputs and the results. Section~\ref{sec:proof} proves Theorem~\ref{thm:main}, Section~\ref{sec:cor} the corollaries, Section~\ref{sec:rings} the chain-ring results. Section~\ref{sec:verify} describes the computations and Section~\ref{sec:scope} the limits.
+
+\section{Setting, inputs and results}\label{sec:results}
+
+\subsection{Codes and gates}
+Let $p$ be a prime and $\omega_p=e^{2\pi i/p}$. An $\Fp$-qudit has basis $\{|x\rangle:x\in\Fp\}$, with $X|x\rangle=|x+1\rangle$ and $Z|x\rangle=\omega_p^x|x\rangle$. A CSS code on $N$ qudits is given by $\Fp$-subspaces $C_X,C_Z\subseteq\Fp^N$ with $C_X\perp C_Z$; its $X$-distance $D_X$ is the least weight of a vector in $C_Z^\perp\setminus C_X$, its $Z$-distance $D_Z$ the least weight of a vector in $C_X^\perp\setminus C_Z$, and it encodes $\mathcal{K}=\dim C_Z^\perp-\dim C_X$ qudits. For $s\ge2$ the $s$-qudit gate $\CZ{s-1}_p$ acts by
+\[
+\CZ{s-1}_p|x_1,\dots,x_s\rangle=\omega_p^{x_1x_2\cdots x_s}|x_1,\dots,x_s\rangle .
+\]
+It is diagonal and, for $s\ge3$, not in the Clifford group. Given $s$ codes (blocks) on $N$ qudits each, a \emph{transversal layer} is a set of $\CZ{s-1}_p$ gates, each acting on one qudit of each block, with every qudit in at most one gate; it has depth one.
+
+For finite sets $S_1,\dots,S_s$ and linear codes $C_i\subseteq\F^{S_i}$ over a field (later, a ring) $\F$, a tuple $(C_i)_{i\in J}$ is \emph{$\varrho$-product expanding}~\cite[(1)]{TZ} if every $A\in\sum_{i\in J}C_i\otimes\F^{S_{J\setminus i}}$ can be written $A=\sum_{i\in J}A_i$ with every direction-$i$ line of $A_i$ in $C_i$ and $\varrho\sum_{i\in J}|S_i|\,|A_i|_i\le|A|$, where $|A_i|_i$ counts the nonzero direction-$i$ lines of $A_i$ and $|A|$ the nonzero entries of $A$. For $S\subseteq\F$ and $1\le k\le|S|$, $\RS(S,k)$ is the code of evaluations on $S$ of polynomials of degree less than $k$.
+
+\subsection{The inputs}\label{sec:inputs}
+The theorems below assume three inputs. We state each with its source, version and status, and say where it is used.
+
+\begin{hypothesis}
+For every power $P$ of $p$ and every $0<\nu<1/2$ there is $\varrho=\varrho(P,\nu,s)>0$ with the following property. Let $m_1,\dots,m_s$ be pairwise coprime positive integers, let $S_i\subseteq\mathbb{F}_{P^{m_i}}$ have a common size $n\ge1$, let $\F$ be a finite field containing these subfields, let $\nu n\le k_i\le(1-\nu)n$ be integers and let $D_i$ be invertible diagonal matrices over $\F$. Then every nonempty subtuple of $(D_1\RS(S_1,k_1),\dots,D_s\RS(S_s,k_s))$ over $\F$ is $\varrho$-product expanding.
+\end{hypothesis}
+
+For $p=2$ and $s=3$ this is~\cite[Assumption~1.1]{TZ} together with the remark after it on duals and rescalings.
+
+\textbf{Input (I1): the product-expansion manuscript~\cite{UPE}.} S.~J.~S.~Tan and G.~Zhu, \emph{Uniform product expansion of Reed--Solomon codes on coprime-degree subfield grids}, manuscript, November 2026, file \texttt{Uniform\_product\_expansion.pdf}, commit \texttt{5e07f3a} of the authors' public repository; unrefereed, not on arXiv. The statement assumed is the hypothesis of~\cite[Corollary~3(2)]{V2}, quoted verbatim: \emph{the statements and proofs of~\cite{UPE} outside its Lemma~4.1 and Theorem~4.9 are correct over an algebraically closed field of characteristic $p$.} (Lemma~4.1 of~\cite{UPE} is in its \S4.2; it uses characteristic two and is replaced in~\cite{V2} by a lemma valid in every characteristic. Theorem~4.9 of~\cite{UPE} is its cylinder-gluing statement, replaced in~\cite{V2} by Theorem~1(2) there.) By Proposition~\ref{prop:pe-input} below, (I1) implies Hypothesis $\mathrm{PE}(p,s)$ for every $s\ge2$. Used only through Hypothesis $\mathrm{PE}(p,s)$, in Lemma~\ref{lem:dlv}.
+
+\textbf{Input (I2): the proof of~\cite[Theorems~1.2--1.4]{TZ}.} S.~J.~S.~Tan and G.~Zhu, arXiv:2611.23762v1 (18 November 2026); unrefereed. The statement assumed is: \emph{the proofs of~\cite[Theorems~1.2, 1.3 and~1.4]{TZ} are correct for $P$ a power of two and three factors, given~\cite[Assumption~1.1]{TZ}.} We read Sections~1--6 and Appendices~A, B and~D of~\cite{TZ}; Appendix~C restates the Fourier decomposition in Dirac notation and was only skimmed. Every step of those proofs that is not listed in Table~\ref{tab:map} uses neither the characteristic nor the number of factors beyond what the table records, and is used here as written (with $3$ replaced by $s$ in index sets). Used throughout Section~\ref{sec:proof}.
+
+\textbf{Input (I3): Dinur, Lin and Vidick~\cite{DLV}}, version~3 of 4 September 2025: Lemma~5.13, Proposition~5.14, Proposition~7.1 with Claims~7.4--7.6, and Proposition~8.1 with Claims~8.3, 8.7, 8.8 and Lemma~8.4. These are stated and proved over fields of characteristic two; footnote~7 of~\cite[\S3.2]{DLV} says that the construction applies over arbitrary fields and footnote~8 of~\cite[\S3.3]{DLV} that other characteristics need signs in the coboundary maps. Lemma~\ref{lem:dlv} supplies the signs and checks the steps that change. Used in Lemma~\ref{lem:dlv}, through~\cite[Theorem~5.3]{TZ}.
+
+Other results enter only through~\cite{TZ}, unchanged and characteristic-free in the form used there: the bipartite Ramanujan graphs of Marcus, Spielman and Srivastava, a character-sum bound of Wan, Hoeffding's inequality, the Sipser--Spielman bound in the form of~\cite[Lemma~3.31]{GL} and the distillation framework of Bravyi and Haah; we cite them as cited in~\cite{TZ} and did not reread them.
+
+
+\subsection{Results}
+
+\begin{theorem}[Qudits of prime dimension, $s$ factors; conditional]\label{thm:main}
+Let $p$ be a prime, $P$ a power of $p$, $s\ge3$ and $0<\eps<1$. Assume Hypothesis $\mathrm{PE}(p,s)$ and the inputs (I2) and (I3). Then there are $c,w>0$, depending on $s,P,\eps$, and an infinite family of $s$-tuples of $\Fp$-qudit CSS codes, each block of length $N\to\infty$, such that for every block $h\in\{1,\dots,s\}$:
+\begin{enumerate}
+\item every stabilizer generator has weight at most $w$, and every qudit lies in at most $w$ generators;
+\item $\mathcal{K}_h\ge N^{1-\eps}$ and $D_{X,h},D_{Z,h}\ge c\,N/(\log N)^{s-1}$;
+\item there are fixed logical bases, a set of $s_{\mathrm{rk}}\ge N^{1-\eps}$ disjoint matched $s$-tuples of logical qudits (one qudit from each block) and a fixed transversal layer $\mathcal{L}$ of physical $\CZ{s-1}_p$ gates such that, for every subset $I$ of the matched tuples, applying a subset $\mathcal{L}_I\subseteq\mathcal{L}$ applies the logical $\CZ{s-1}_p$ gate to each tuple in $I$ and acts as the identity on the other matched tuples, provided every logical qudit outside the matched tuples is in the state $|0\rangle$.
+\end{enumerate}
+\end{theorem}
+
+For $p=2$, $s=3$ and $P$ a power of two this is~\cite[Theorem~1.2]{TZ}, with the same proof.
+
+\begin{corollary}[Magic state fountain; conditional]\label{cor:fountain}
+Under the hypotheses of Theorem~\ref{thm:main}, with ideal logical stabilizer state preparation and ideal physical gates, initialising the selected logical qudits of each block in $|+\rangle=p^{-1/2}\sum_{x\in\Fp}|x\rangle$ and the others in $|0\rangle$ and applying $\mathcal{L}$ prepares $s_{\mathrm{rk}}\ge N^{1-\eps}$ encoded copies of $\CZ{s-1}_p|+\rangle^{\otimes s}$ in codes with $X$- and $Z$-distances $\Omega(N/(\log N)^{s-1})$.
+\end{corollary}
+
+\begin{corollary}[Distillation for $s=3$; conditional]\label{cor:distill}
+Let $s=3$ and assume the hypotheses of Theorem~\ref{thm:main}. With ideal $\Fp$-Clifford operations and independent noisy input states $\mathrm{CCZ}_p|{+}{+}{+}\rangle$ of infidelity at most $\delta$ below a threshold that may depend on the code, the codes give $\mathrm{CCZ}_p$ magic state distillation with error suppression of order $D_{\mathrm{dist}}=\min_hD_{Z,h}=\Omega(N/\log^2N)$ per round: conditional on acceptance, the joint output infidelity is $O_N(\delta^{D_{\mathrm{dist}}})$ as $\delta\to0$, and an accepted round produces $s_{\mathrm{rk}}\ge N^{1-\eps}$ states from at most $N$ noisy inputs. Iterating gives overhead exponent $\gamma\le\eps(1+o(1))$ as $N\to\infty$.
+\end{corollary}
+
+For $p=2$ this is~\cite[Theorem~1.3]{TZ}. For $s\ge4$ the argument of Corollary~\ref{cor:distill} does not apply; see the remark after its proof.
+
+The next two results replace the field $\F$ by a ring. A finite commutative ring $R$ is a \emph{chain ring} if its ideals form a chain; then its maximal ideal is principal, $(\pi)$, with $\pi^r=0\ne\pi^{r-1}$ for some $r\ge1$, and $R/(\pi)$ is a finite field. Examples are $\mathbb{Z}/p^r\mathbb{Z}$ and the Galois rings $\GR(p^r,d)$.
+
+\begin{theorem}[Product expansion over chain rings]\label{thm:chainring}
+Let $R$ be a finite chain ring with maximal ideal $(\pi)$, $\pi^r=0$, and residue field $\bar R=R/(\pi)$. Let $C_i\subseteq R^{S_i}$ $(i=1,\dots,s)$ be $R$-linear codes, each a direct summand of $R^{S_i}$ with a free complement, and let $\bar C_i\subseteq\bar R^{S_i}$ be their reductions. If every nonempty subtuple of $(\bar C_i)_i$ is $\varrho$-product expanding over $\bar R$, then every nonempty subtuple of $(C_i)_i$ is $\varrho_r$-product expanding over $R$, where
+\[
+\varrho_r=\frac{1}{(1+\varrho^{-1})^r-1}.
+\]
+\end{theorem}
+
+Here $\varrho_1=\varrho$, and $\varrho_r$ does not depend on the lengths $|S_i|$ or on $|R|$. Some loss in $r$ occurs: for $C_1=C_2=\mathrm{span}\{(1,1,1)\}$ the best constant is $5/9$ over $\mathbb{F}_2$, while over $\mathbb{Z}/4\mathbb{Z}$ the word $\bigl(\begin{smallmatrix}0&2&3\\1&3&0\\2&0&1\end{smallmatrix}\bigr)$ of weight $6$ needs at least $4$ lines, so the best constant there is at most $1/2$ (exhaustive check, Section~\ref{sec:verify}).
+
+Let $\omega_{p^r}=e^{2\pi i/p^r}$. A $\mathbb{Z}/p^r\mathbb{Z}$-qudit has basis $\{|x\rangle:x\in\mathbb{Z}/p^r\mathbb{Z}\}$ and $\CZ{s-1}_{p^r}|x_1,\dots,x_s\rangle=\omega_{p^r}^{x_1\cdots x_s}|x_1,\dots,x_s\rangle$. A CSS code is a pair of submodules $C_X,C_Z\subseteq(\mathbb{Z}/p^r\mathbb{Z})^N$ with $C_X\perp C_Z$; its logical group is $C_Z^\perp/C_X$, and its distances are defined as over $\Fp$.
+
+\begin{theorem}[Qudits of dimension $p^r$; conditional]\label{thm:rings}
+Let $p$ be a prime, $r\ge1$, $P$ a power of $p$, $s\ge3$ and $0<\eps<1$. Assume Hypothesis $\mathrm{PE}(p,s)$ and the inputs (I2) and (I3). Then there are $c,w>0$ and an infinite family of $s$-tuples of $\mathbb{Z}/p^r\mathbb{Z}$-qudit CSS codes of block length $N\to\infty$ with properties (1)--(3) of Theorem~\ref{thm:main}, read as follows: $\CZ{s-1}_{p^r}$ replaces $\CZ{s-1}_p$; the distances are taken over all nonzero logical classes (including those of order less than $p^r$); $\mathcal{K}_h$ is the largest $K$ such that the logical group $C_Z^\perp/C_X$ of block $h$ has a direct summand isomorphic to $(\mathbb{Z}/p^r\mathbb{Z})^K$; and ``every logical qudit outside the matched tuples is in $|0\rangle$'' is replaced by ``the logical class of each block lies in the summand $\iota_h\bigl((\mathbb{Z}/p^r\mathbb{Z})^{\mathcal{S}}\bigr)$ of Lemma~\ref{lem:split}(4)''. For $r=1$ this is Theorem~\ref{thm:main}.
+\end{theorem}
+
+The product-expansion input comes from our earlier record.
+
+\begin{proposition}[Input (I1) implies Hypothesis $\mathrm{PE}(p,s)$]\label{prop:pe-input}
+Assume (I1) for the prime $p$. Then Hypothesis $\mathrm{PE}(p,s)$ holds for every $s\ge2$, with $\varrho(P,\nu,s)=\frac1s\bigl(\nu/\kappa_s(P)\bigr)^s$, where $\kappa_1=2$, $\kappa_2(P)=2P+3$ and $\kappa_m(P)=\sum_{k=1}^{m-1}\binom{m-1}{k-1}\kappa_k(P)+2(m-1)$ for $m\ge3$.
+\end{proposition}
+
+\begin{proof}
+This is~\cite[Corollary~3(2)]{V2} with $r=s$, $n_i=n$, $R_0=1$, $\beta=\nu$ and $h_i=n-k_i$: the hypotheses $\nu n\le k_i\le(1-\nu)n$ give $\beta n\le h_i\le n$, and $D_i\RS(S_i,k_i)=D_i\RS(S_i,n_i-h_i)$. Corollary~3(2) of~\cite{V2} states that if the statements and proofs of~\cite{UPE} outside its Lemma~4.1 and Theorem~4.9 are correct over an algebraically closed field of characteristic $p$, then every nonempty subtuple of $(C_i)_{i\le r}$ is $\varrho$-product expanding with $\varrho=\frac1r(\beta/(\kappa_r(P)R_0))^r$. This hypothesis is (I1) word for word. (The proof in~\cite{V2} reads the statements of~\cite[\S\S4.4--4.6]{UPE} that it uses; we do not claim that a smaller part of~\cite{UPE} suffices.)
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
+
+\subsection{The construction and the map of changes}
+We follow~\cite{TZ} and use its notation, with $s$ in place of $3$ in all index sets. We recall the construction briefly. Fix $P$, $s$ and $\eps$. Choose pairwise coprime $m_1,\dots,m_s$ (Lemma~\ref{lem:moduli}), put $m=\prod_im_i$, $\F=\mathbb{F}_{P^m}$, $q=P^m$, $M=q-1$ and $K_i=\mathbb{F}_{P^{m_i}}\subset\F$. Let $\Gamma_0$ be a $d_0$-regular bipartite Ramanujan-type graph on $2t$ vertices $V=V_-\sqcup V_+$ and $H=(\mathbb{Z}/M\mathbb{Z})^t$, identified with $(\F^\times)^t$, so $Q=|H|=M^t$. For each direction $i$ the graph $\Gamma_i$ is an $H$-cover of $\Gamma_0$ with $n$ parallel copies of each base edge coloured by $S_i\subseteq K_i$, $|S_i|=n=d_0\lfloor P^{r_0}/d_0\rfloor$ for a large integer $r_0$, with voltages $g_{i,v}(c)=\prod_\ell(c-a_{i,\pm,\ell})^{L_{i,v,\ell}}$ given by $D$ affine factors with random slopes $L_{i,v,\ell}\in H$~\cite[Definitions~3.1--3.3]{TZ}. The local codes are generalised Reed--Solomon codes of length $n$ and dimension $k=\lfloor n/(2s+1)\rfloor$ on $S_i$~\cite[Definition~3.5]{TZ}. A space $\mathcal{V}$ of functions on $H$ spanned by accepted characters $\chi_\alpha$, $\alpha\in\mathcal{A}$, gives common codewords of the $s$ Tanner codes~\cite[Definition~3.33, Proposition~3.35]{TZ}, hence graph cocycles~\cite[Lemma~4.2]{TZ}. The code blocks are the balanced products $\mathcal{C}_h$ ($h\in[s]$) of the $s$ graph complexes over $K=\{(h_1,\dots,h_s)\in H^s:h_1\cdots h_s=1\}$, with the coefficient systems $\mathcal{F}_{i,\{h\}}$ of~\cite[Definition~4.11]{TZ}, whose local codes are rescaled Reed--Solomon codes of dimension $k$~\cite[Definition~4.6]{TZ}; their cup product, evaluated against a normalised functional $\Lambda$ on the marked cube, gives an $s$-linear form $T_I$ on $H^1(\mathcal{C}_1)\times\cdots\times H^1(\mathcal{C}_s)$~\cite[Definition~4.21]{TZ}. Restricting scalars to $\Fp$ and repeating coordinates turns $T_I$ into a layer of physical gates~\cite[\S6]{TZ}. The constants $d_0$ and $D$ are fixed first, then $r_0$, and then $t\to\infty$ (\S\ref{sec:assembly}); $N=\Theta(t^sQ)$, so $t=\Theta(\log N)$.
+
+Table~\ref{tab:map} lists every step of~\cite{TZ} that uses $p=2$ or $s=3$, and Figure~\ref{fig:map} shows how the steps depend on each other.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{>{\raggedright}p{3.2cm}>{\raggedright}p{4.4cm}>{\raggedright}p{4.6cm}p{1.6cm}}
+\toprule
+Step of \cite{TZ} & use of $p=2$ or $s=3$ & replacement & here\\
+\midrule
+(14), Lemma~3.18 & $m_i=r,r+1,r+2$, $r$ odd & primorial progression $m_i=r+(i-1)L_s$ & Lemma~\ref{lem:moduli}\\
+(39), Lemmas~3.23, 3.24 & every divisor $o>1$ of $M$ has $o\ge3$ ($M$ odd) & $M$ even for odd $p$: condition with $\log2$, bound $2^{-t}$ & Prop.~\ref{prop:occupancy}\\
+Def.~3.30, Lemmas~3.31, 3.32 & $P=2^f$; cutoff $\ell_0=\lceil\log_P(100DP^3m)\rceil$; $k=\lfloor n/7\rfloor$ & Frobenius in characteristic $p$; cutoff with $P^{1+(s-1)L_s}$; $k=\lfloor n/(2s+1)\rfloor$ & Lemma~\ref{lem:frobenius}\\
+Lemma~3.34 & $6tD$ shifts & $2stD$ shifts & \S\ref{sec:assembly}\\
+\S2, \S4 (coboundaries, cup products, Lemmas~4.17, 4.25) & no signs & Koszul signs; staircase sign $+1$ & Lemma~\ref{lem:signs}\\
+Lemmas~3.28, 4.24, 4.28; Remark~4.5, (107); $\tau\pi^*=\mathrm{id}$ after (111); (153) & $|H|=Q$ and $|K|=Q^2$ odd, so $Q\equiv1$, $|K|\equiv1$ in $\F$ & keep $Q^{-1}$, $|K|^{-1}$; $Q\equiv(-1)^t$; $\tau\pi^*=|K|\,\mathrm{id}$ & Lemma~\ref{lem:fourier}\\
+Lemma~4.2 & endpoint values agree, ``sum is zero in characteristic two'' & signed coboundary: their difference is zero & Lemma~\ref{lem:signs}\\
+Prop.~4.18, Lemma~4.31 & $u=3k-2$, $\beta\le1/14$ & $u=s(k-1)+1$, $\beta\le\frac{1}{2(2s+1)}$ & Lemma~\ref{lem:rank}\\
+Theorem~5.3, Prop.~5.8 & three directions; unsigned local views & $s$ directions; signed local views & Lemma~\ref{lem:dlv}\\
+Def.~6.1--Cor.~6.7 & $\mathbb{F}_2$-trace, CCZ, $\tau_{\mathrm{occ}}=6n^2k^4$ & $\Fp$-trace, $\CZ{s-1}_p$, $\tau_{\mathrm{occ}}=s!\,n^{s-1}k^{(s-1)^2}$ & Lemma~\ref{lem:trace}\\
+Theorem~1.3 & binary CCZ twirl & $\mathrm{CCZ}_p$ twirl and teleportation & \S\ref{sec:cor}\\
+\bottomrule
+\end{tabular}
+\caption{Every step of the proof of~\cite[Theorems~1.2--1.4]{TZ} that uses the characteristic two or three factors, with its replacement and the place where the replacement is proved. Numbers in the first column are those of~\cite{TZ} (arXiv:2611.23762v1). All other steps are used as written (input (I2)).}
+\label{tab:map}
+\end{table}
+
+\subsection{Field degrees}
+
+\begin{lemma}[Pairwise coprime degrees]\label{lem:moduli}
+Let $s\ge3$, $L_s=\prod_{\ell<s,\ \ell\text{ prime}}\ell$, and $r\equiv1\pmod{L_s}$. Then $m_i=r+(i-1)L_s$, $1\le i\le s$, are pairwise coprime, and $r\le m_i\le r+(s-1)L_s$.
+\end{lemma}
+
+\begin{proof}
+Let a prime $\ell$ divide $m_i$ and $m_j$, $i<j$. Then $\ell\mid m_j-m_i=(j-i)L_s$. If $\ell\mid L_s$, then $\ell<s$ and $m_i\equiv r\equiv1\pmod\ell$, a contradiction. Otherwise $\ell\mid j-i$, so $\ell\le j-i<s$ and $\ell\mid L_s$, again a contradiction.
+\end{proof}
+
+For $s=3$ this gives $m_i=r,r+2,r+4$ with $r$ odd instead of $r,r+1,r+2$; only the bound $m_i\le r+(s-1)L_s$ is used later. The proof of~\cite[Lemma~3.18]{TZ} (existence of roots) uses only that $m/m_i>1$ and that $|K_i|\to\infty$; it applies to $s$ fields.
+
+\subsection{Exceptional vertices when $M$ is even}
+
+In the proof of~\cite[Lemma~3.23]{TZ}, an index $\alpha\in(\mathbb{Z}/M\mathbb{Z})^t\setminus\{0\}$ of additive order $o>1$ contributes a term whose logarithm is at most $t\bigl((1-2D\delta)\log o+2h(\delta)\bigr)+O(1)$, where $h(x)=-x\log x-(1-x)\log(1-x)$, and $o$ runs over the divisors $o>1$ of $M$~\cite[(61), (62)]{TZ}. Since $M$ is odd when $p=2$, \cite{TZ} uses $o\ge3$ and requires $(2D\delta-1)\log3>2h(\delta)$~\cite[(39)]{TZ}.
+
+\begin{proposition}[The occupancy condition for odd $p$]\label{prop:occupancy}
+\begin{enumerate}
+\item For every odd prime $p$ and $f,m\ge1$, $M=p^{fm}-1$ is even, so the divisor $o=2$ occurs.
+\item Condition~\cite[(39)]{TZ} does not imply $(1-2D\delta)\log2+2h(\delta)<0$: for $D=8$ and $\delta=1/10$, $(2D\delta-1)\log3>2h(\delta)>(2D\delta-1)\log2$.
+\item If $(2D\delta-1)\log2>2h(\delta)$, then $(1-2D\delta)\log o+2h(\delta)<0$ for every $o\ge2$, and the conclusions of~\cite[Lemma~3.23]{TZ} hold for every $P$ and $s$ directions; for $D=10$, $\delta=1/10$ the condition holds.
+\item In the proof of~\cite[Lemma~3.24]{TZ} the element $\rho\ne1$ has order at least $2$, and the probability that one of the $s$ covers is not simple is at most $s\,d_0t\binom{b}{2}2^{-t}=o_t(1)$, $b=n/d_0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) $p^{fm}$ is odd. (2) At $\delta=1/10$, $2h(\delta)=\frac15\log(10^{10}/9^9)$ and $2D\delta-1=3/5$ for $D=8$; multiplying by $5$ and exponentiating, the two inequalities read $3^3\cdot9^9>10^{10}>2^3\cdot9^9$, that is $10{,}460{,}353{,}203>10^{10}>3{,}099{,}363{,}912$. (3) The first claim follows from $\log o\ge\log2$ and $1-2D\delta<0$. With it, each summand in~\cite[(61)]{TZ} decays exponentially in $t$, the number of divisors of $M$ is fixed as $t$ grows, and the union over $s$ directions multiplies the bound by $s$; the rest of the proof of~\cite[Lemma~3.23]{TZ} is unchanged. At $D=10$ the condition reads $2^5\cdot9^9>10^{10}$, and $2^5\cdot9^9=12{,}397{,}455{,}648$. (4) In~\cite[(63)]{TZ}, $\rho\ne1$ lies in a cyclic group of order dividing $M$, so its order is at least $2$, and the $t$ coordinates of $\rho^{L}$ agree with a fixed element with probability at most $2^{-t}$; the union bound runs over $s$ directions and $d_0t\binom b2$ pairs of parallel edges.
+\end{proof}
+
+So $D$ is chosen with $(2D\delta-1)\log2>2h(\delta)$ in place of~\cite[(39)]{TZ}. This also covers $p=2$.
+
+\subsection{Polynomial representatives}
+
+Let $\ell_0=\bigl\lceil\log_P\bigl(20(2s+1)DP^{1+(s-1)L_s}m\bigr)\bigr\rceil$ and, when $\ell_0<r$, let $J=\{j\in\{0,\dots,m-1\}:j\bmod m_i<m_i-\ell_0\text{ for all }i\}$ and $E=\{\sum_{j\in J}e_jP^j:0\le e_j\le P-1\}$, as in~\cite[Definition~3.30]{TZ}.
+
+\begin{lemma}[Polynomial representatives in characteristic $p$]\label{lem:frobenius}
+Let $P^r\ge2d_0$ and $n\ge(2s+1)(2s+2)$. For every $i$, all $e_1,\dots,e_D\in E$ and all $a_1,\dots,a_D\in\F$, the polynomial
+\[
+f(U)=\prod_{\ell=1}^D\prod_{j\in J}\bigl(U^{P^{j\bmod m_i}}-a_\ell^{P^j}\bigr)^{e_{\ell,j}},\qquad e_\ell=\sum_{j\in J}e_{\ell,j}P^j,
+\]
+satisfies $f(c)=\prod_\ell(c-a_\ell)^{e_\ell}$ for all $c\in K_i$ and $\deg f<n/(20(2s+1))<k$. Moreover $|J|\ge m(1-s\ell_0/r)$, so $\eps_E:=1-\log_M|E|\le s\ell_0/r\to0$ as $r\to\infty$.
+\end{lemma}
+
+\begin{proof}
+In characteristic $p$, $x\mapsto x^{P^j}$ is additive since $P^j$ is a power of $p$, so $(c-a_\ell)^{P^j}=c^{P^j}-a_\ell^{P^j}$, and $c^{P^j}=c^{P^{j\bmod m_i}}$ for $c\in K_i$; this gives the identity. For each residue $d<m_i-\ell_0$ there are $m/m_i$ indices $j\in J$ with $j\bmod m_i=d$, each contributing degree at most $(P-1)P^d$. Hence $\deg f\le D\frac{m}{m_i}(P^{m_i-\ell_0}-1)<DmP^{r+(s-1)L_s-\ell_0}\le P^r/(20(2s+1)P)$ by Lemma~\ref{lem:moduli} and the choice of $\ell_0$. With $n\ge P^r/2$ (from $P^r\ge2d_0$) and $P\ge2$, $\deg f<n/(20(2s+1))$, and $k=\lfloor n/(2s+1)\rfloor\ge n/(2s+2)>n/(20(2s+1))$. For the last claim, each modulus excludes $\ell_0$ residues, each hit by $m/m_i\le m/r$ indices, so $|J|\ge m-s\ell_0m/r$; then $|E|=P^{|J|}\ge q^{1-s\ell_0/r}>M^{1-s\ell_0/r}$.
+\end{proof}
+
+This replaces~\cite[Lemmas~3.31, 3.32]{TZ}; the rest of~\cite[\S3.5]{TZ} is unchanged.
+
+\subsection{Signs}\label{sec:signs}
+
+Orient each edge $e$ of each $\Gamma_i$ from its endpoint $v_-(e)\in V_-$ to $v_+(e)\in V_+$ and put $\sigma(v_\pm(e),e)=\pm1$. A face of $\Gamma_1\times\cdots\times\Gamma_s$ is $f=(f_1,\dots,f_s)$ with each $f_i$ a vertex or an edge of $\Gamma_i$; $I(f)$ is the set of directions where $f_i$ is an edge. If $f'$ is obtained from $f$ by replacing the vertex $f_i$ ($i\notin I(f)$) by an edge $e_i$ incident to it, put
+\[
+\varepsilon(f,f')=(-1)^{|\{j\in I(f):j<i\}|}\,\sigma(f_i,e_i)\in\{\pm1\}.
+\]
+Define coboundaries with these signs: $(\delta x)(f')=\sum_{f\prec f'}\varepsilon(f,f')\,\mathrm{res}_{f\to f'}x(f)$, with the restriction maps of~\cite[\S4]{TZ}, and cup products by $(a\times b)\smile(a'\times b')=(-1)^{|b||a'|}(a\smile a')\times(b\smile b')$ on external products, with the graph cup product $(a^0\smile b^1)_e=a_{v_-}b_e$, $(a^1\smile b^0)_e=a_eb_{v_+}$, $(a^0\smile b^0)_v=a_vb_v$, $a^1\smile b^1=0$ for each oriented edge $e\colon v_-\to v_+$.
+
+\begin{lemma}[Signs]\label{lem:signs}
+Over every commutative ring:
+\begin{enumerate}
+\item $\delta\circ\delta=0$ on every product of graph complexes with these signs, also when the restriction maps depend on the vertex;
+\item the graph cup product satisfies the Leibniz rule $\delta(a\smile b)=\delta a\smile b+(-1)^{|a|}a\smile\delta b$ and is associative, and so is the external cup product;
+\item if $\Phi_h$ is a $1$-cochain on $\Gamma_h$ supported on edges and viewed in direction $h$ with degree $0$ in the other directions, then on the marked cube $(b_1,\dots,b_s)$ the product $\Phi_1\smile\cdots\smile\Phi_s$ has sign $+1$: it equals $\prod_h\Phi_h(b_h)$;
+\item if $\lambda_i$ are functionals with $\lambda_i\circ\delta^0_i=0$ and $\Lambda=\bigotimes_i\lambda_i$ on the top degree, then $\Lambda\circ\delta=0$ on degree $s-1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) For a face $f$ and two directions $i<j\notin I(f)$, the two paths from $f$ to the face $f''$ activating both differ only in the order. Activating $i$ first gives the sign $(-1)^{a_i}\sigma_i\cdot(-1)^{a_j+1}\sigma_j$, where $a_i=|\{l\in I(f):l<i\}|$ and the $+1$ counts $i$ itself, which precedes $j$; activating $j$ first gives $(-1)^{a_j}\sigma_j\cdot(-1)^{a_i}\sigma_i$. The two signs are opposite, and the composite restriction maps agree because restrictions in different directions act on different tensor factors. Hence the two contributions to $\delta\delta x(f'')$ cancel. (2) On an edge, $a_{v_+}b_{v_+}-a_{v_-}b_{v_-}=(a_{v_+}-a_{v_-})b_{v_+}+a_{v_-}(b_{v_+}-b_{v_-})$, which is the Leibniz rule in degree $0$; in the other degrees both sides vanish or reduce to this identity. Associativity is checked on the four degree patterns of three cochains on an edge. For external products, the sign $(-1)^{|b||a'|}$ is the Koszul rule of the tensor product of graded algebras, for which the Leibniz rule with the signed differential of (1) is standard. (3) Build the product from the left. The partial product $\Phi_1\smile\cdots\smile\Phi_{h-1}$ has degree $0$ in directions $h,\dots,s$, and $\Phi_h$ has degree $0$ in directions $1,\dots,h-1$; every sign $(-1)^{|b||a'|}$ that arises pairs a degree-$0$ factor with another factor, so it is $+1$. On the marked cube the graph cup products evaluate to the products of the values. (4) A pure $(s-1)$-cochain $u_1\otimes\cdots\otimes u_s$ of degree $0$ in direction $i$ and $1$ elsewhere has $\delta u$ in top degree equal to $\pm u_1\otimes\cdots\otimes\delta_iu_i\otimes\cdots\otimes u_s$, whose $\Lambda$-value contains the factor $\lambda_i(\delta_iu_i)=0$; extend linearly.
+\end{proof}
+
+In~\cite{TZ} the signs are absent because $-1=1$ in characteristic two. With Lemma~\ref{lem:signs}, the proofs of~\cite[Lemmas~4.14, 4.16, 4.17, 4.25 and Proposition~4.22]{TZ} hold for $s$ factors in every characteristic: they use only the Leibniz rule, the support of the cup product on the marked cube and the vanishing $\Lambda\circ\delta=0$. In particular, for $G_1,\dots,G_s\in\mathcal{V}$ the cup product of the cocycles $\Phi_h(G_h)$ evaluated by $\Lambda$ on the marked cube is $\sum_{w}G_1(w)\cdots G_s(w)$ over the sheets $w$ selected by $I$, as in~\cite[Lemma~4.25]{TZ}. In the proof of~\cite[Lemma~4.2]{TZ} both endpoints of an edge give the same value, so the signed graph coboundary $(\delta^0c)_e=\mathrm{res}(c_{v_+})-\mathrm{res}(c_{v_-})$ vanishes; this replaces ``their sum is zero in characteristic two''.
+
+\subsection{Normalisations}\label{sec:fourier}
+
+Let $\zeta$ generate $\F^\times$ and $\chi_\alpha(x)=\zeta^{\alpha\cdot x}$ for $\alpha,x\in H=(\mathbb{Z}/M\mathbb{Z})^t$.
+
+\begin{lemma}[Fourier transform of the group algebra in characteristic $p$]\label{lem:fourier}
+Let $Q=|H|=M^t$. Then $Q\equiv(-1)^t\pmod p$ is a unit of $\F$, and:
+\begin{enumerate}
+\item $\sum_{x\in H}\chi_\alpha(x)\chi_\beta(x)^{-1}=Q\,\mathbf{1}_{\alpha=\beta}$;
+\item $e_\alpha=Q^{-1}\sum_{x\in H}\chi_\alpha(x)^{-1}[x]$ are orthogonal idempotents of $\F[H]$ with $\sum_\alpha e_\alpha=1$ and $[g]e_\alpha=\chi_\alpha(g)e_\alpha$, and $[\chi_\alpha]:=\sum_x\chi_\alpha(x)[x]=Q\,e_{-\alpha}$;
+\item $[\chi_\alpha]^s=Q^{s-1}[\chi_\alpha]=|K|\,[\chi_\alpha]$, where $|K|=Q^{s-1}\equiv(-1)^{t(s-1)}\pmod p$;
+\item for the quotient by $K$, with $\pi^*$ the sum over the $K$-orbit and $\tau$ the norm map, $\tau\circ\pi^*=|K|\cdot\mathrm{id}$, so averaging is inverted by $|K|^{-1}\tau$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+$M=p^{fm}-1\equiv-1\pmod p$. (1) For $\alpha\ne\beta$ pick $x_0$ with $\chi_{\alpha-\beta}(x_0)\ne1$; multiplying the sum by $\chi_{\alpha-\beta}(x_0)$ permutes its terms, so the sum is $0$. (2) follows from (1) as for any finite abelian group whose order is a unit, and $[\chi_\alpha]=Qe_{-\alpha}$ is the definition of $e_{-\alpha}$. (3) $[\chi_\alpha]^2=Q^2e_{-\alpha}^2=Q[\chi_\alpha]$ and induction. (4) $\tau\pi^*$ sums the $|K|$ translates of a $K$-invariant element.
+\end{proof}
+
+In~\cite[Lemmas~3.28, 4.24, 4.28, Remark~4.5, (107), the step $\tau\pi^*=\mathrm{id}$ after (111), and (153)]{TZ}, $Q$ and $|K|$ are odd and equal $1$ in $\F$, and are dropped; Lemma~\ref{lem:fourier} shows that the characters still form a basis~\cite[Lemma~3.28]{TZ} because $Q$ is a unit, and that $\tau\pi^*=|K|\,\mathrm{id}$, so averaging is inverted by $|K|^{-1}\tau$ in~\cite[Remark~4.5]{TZ}. For odd $p$, $Q$ and $|K|$ can equal $-1$ (for example $t$ odd and $s$ even gives $|K|\equiv-1$). Keeping $Q^{-1}$ in $e_\alpha$ and $|K|^{-1}$ in the transfer of the evaluation pairing~\cite[Lemma~4.24]{TZ}, the factors cancel as in (3), and~\cite[Lemma~4.25 and Theorem~4.27]{TZ} hold with $s$ factors: for an information set $\mathcal{S}\subseteq H$ of $\mathcal{V}$ with interpolation basis $(F_z)_{z\in\mathcal{S}}$~\cite[Definition~4.26]{TZ},
+\begin{equation}\label{eq:subrank}
+T_I\bigl(\Phi_1(F_{z_1}),\dots,\Phi_s(F_{z_s})\bigr)=\sum_{w\in I}F_{z_1}(w)\cdots F_{z_s}(w)=\mathbf{1}_{z_1=\cdots=z_s\in I},
+\end{equation}
+so the classes $[\Phi_h(F_z)]$, $z\in\mathcal{S}$, are linearly independent in $H^1(\mathcal{C}_h)$ and $T_I$ is well defined on cohomology by Lemma~\ref{lem:signs}(4).
+
+\subsection{Rank of the dual functionals}
+
+\begin{lemma}[Deleted-row rank with $s$ factors]\label{lem:rank}
+Let $u=s(k-1)+1$ with $k=\lfloor n/(2s+1)\rfloor$, and let $0\le\beta\le\frac{1}{2(2s+1)}$. Then $u<n/2$, $n/2-u\ge n/(2(2s+1))$, and $\kappa_{\mathrm r}=1-u/n-\beta\ge1/2$. Consequently the union bound $s\,M^t\,2^{tn+1}q^2\vartheta^{\lceil2t\kappa_{\mathrm r}\rceil}$, which is~\cite[(170)]{TZ} (proof of Proposition~4.18, from Lemma~4.31) taken over the $s$ directions and the $M^t$ Fourier indices, tends to $0$ as $t\to\infty$ once $r$ is large enough, and~\cite[Condition~4.29 and Proposition~4.30]{TZ} hold for $s$ directions.
+\end{lemma}
+
+\begin{proof}
+$u\le sk\le sn/(2s+1)<n/2$, and $n/2-u\ge n/2-sn/(2s+1)=n/(2(2s+1))$; then $\kappa_{\mathrm r}\ge1-\frac{s}{2s+1}-\frac{1}{2(2s+1)}=\frac12$. With $\vartheta=q^{-(n/2-u)}(q/(q-1))^{n/2}$ as in~\cite[(166)]{TZ}, the logarithm of the bound divided by $t$ tends, as $t\to\infty$, to at most $\log M+n\log2+2\kappa_{\mathrm r}\log\vartheta\le\log q+n\log2-\frac{n}{2(2s+1)}\log q+\frac n2\log\frac{q}{q-1}$, which is negative once $n>4(2s+1)$ and $\log q>4(2s+1)(\log 2+1)$, true for large $r$ since $n\ge P^r/2$ and $q\ge P^r$.
+\end{proof}
+
+The tensor product of $s$ local Reed--Solomon codes of dimension $k$ multiplies into $\RS(S_i,u)$ with $u=s(k-1)+1$, which is why $u$ replaces $3k-2$ in the target coefficient system of the cup product~\cite[Definition~4.11]{TZ}.
+
+\subsection{Distance}
+
+\begin{lemma}[Distance with $s$ factors in every characteristic]\label{lem:dlv}
+Suppose the covers $\Gamma_1,\dots,\Gamma_s$ are simple and connected with all nontrivial normalised biadjacency singular values at most $\xi$, and that for every block $h$ and every base vertex tuple the local tuples and their duals, with all nonempty subtuples, are $\varrho$-product expanding. Then there is $\kappa=\kappa(\varrho,s)\in(0,1]$, independent of $t,n,Q,\F$, such that if $\xi\le\kappa^s/(2s^22^{s^2+3s})$, then every block CSS code over $\F$ of length $N_0=k^{s-1}|B(1)|$ has smaller distance
+\[
+d_{\mathrm{fld}}\ge\frac{\kappa^s}{2^{2s-1}s^{s+2}2^{s^2+5s}}\cdot\frac{N_0}{t^{s-1}n^{2s+1}}.
+\]
+\end{lemma}
+
+For $s=3$ the constants are $\kappa^3/(18\cdot2^{18})$ and $\kappa^3/(7776\cdot2^{24})$, those of~\cite[(173), (174)]{TZ}, since $2^5\cdot3^5=7776$.
+
+\begin{proof}
+We follow the proof of~\cite[Theorem~5.3 and Proposition~5.8]{TZ} with $s$ factors and the signs of \S\ref{sec:signs}.
+
+\emph{Local robustness.} By~\cite[Lemma~5.13]{DLV} the local complexes are $\kappa$-robust with $\kappa$ depending only on $\varrho$ and $s$. Its proof, and that of the collective robustness~\cite[Proposition~5.14]{DLV}, uses exactness of the local complexes, which holds for tensor products of codes over any field, the triangle inequality for block weights and a random linear combination with coefficients in $\F^M$; none uses the characteristic. Signs change no weights.
+
+\emph{Cosystolic distance.} The face walks on the auxiliary complex $Y$ of~\cite[Definition~5.6]{TZ}, which for $s$ factors is a disjoint union of $2^s$ copies of the quotient $B$ with $|Y(j)|=2^s|B(j)|$ and $|B(j)|=\binom sj2^{s-j}t^sn^jQ$, have components of relative size $r_*=1/(2^st^{s-1})$. As in~\cite[Lemma~5.7]{TZ}, the walk in direction $i$ is the bipartite double cover of the graph of direction-$i$ moves: a move in direction $i$ fixes the other $s-1$ base vertices, of which there are $(2t)^{s-1}$ tuples, so each component of the move graph is a fraction $1/(2t)^{s-1}$ of the cells; that graph is bipartite (its edges join the two sides of $\Gamma_i$), so its double cover splits each component into two, which gives the extra factor $1/2$. For $s=3$ this is $r_*=1/(8t^2)$ of~\cite[Lemma~5.7]{TZ}. \cite[Proposition~7.1]{DLV}, through Claims~7.4--7.6, uses the cocycle equation only through cancellation of nonzero entries, which holds in any abelian group, and gives cosystolic distance at least $\frac{1-\xi C_1}{C_2}r_*|Y(j)|$ with $C_1=s^22^{s^2+3s}/\prod\kappa_{\cdot,\cdot}\le s^22^{s^2+3s}/\kappa^s$ and $C_2\le s^22^{s^2+5s}n^s/\kappa^s$, the products having at most $s$ factors, each at least $\kappa$. The hypothesis on $\xi$ gives $1-\xi C_1\ge1/2$.
+
+\emph{Systolic distance.} \cite[Proposition~8.1]{DLV} gives $\mu_{\mathrm{syst}}(1)\ge(2ns)^{-s}\mu_{\mathrm{cosyst,dual}}(s-1)$. Its proof works with the bicomplex $T^{q,j}=\bigoplus_{f\in Y(q)}\bigoplus_{u\succeq f,\,u\in Y(j)}\mathcal{F}_u^\vee$ with maps $\partial_L$ (along $u$) and $\Delta_j$ (along $f$). With the signs of \S\ref{sec:signs} we define $(\partial_Ly)(f)[u]=\sum_{w\succ u}\varepsilon(u,w)\,\mathrm{res}^{\mathsf T}_{u\to w}\,y(f)[w]$ and $(\Delta_jy)(f')[u]=\sum_{f\prec f'}\varepsilon(f,f')\,y(f)[u]$. By Lemma~\ref{lem:signs}(1), $\partial_L^2=0$, $\Delta_j^2=0$ and $\partial_L\Delta_j=\Delta_{j-1}\partial_L$ (the two sign factors act on different coordinates and commute). For fixed $f$, multiplying the summand at $u$ by $\eta_f(u)=(-1)^{|\{(a,b)\in I(f)\times(I(u)\setminus I(f)):a<b\}|}$ turns the local complex at $f$ into the Koszul tensor product of the local parity checks, which is exact below the top degree; this replaces the exactness used in~\cite[Claim~8.3 and Lemma~8.4]{DLV}. The map $E\colon C^q(Y;\mathcal{F}^\perp)\to T^{q,s}$ built from the dual local codes satisfies $\partial_LE=0$ and $\Delta_sE=E\delta^\perp$. In~\cite[Claims~8.7 and~8.8]{DLV} two elements with the same image are added to obtain an element of the kernel; in characteristic $p\ne2$ they must be subtracted: $\tilde z=z-w$ in Claim~8.7, so that $\Delta(\tilde z)=0$ (the printed subscript $\Delta_{k+r+1}$ in Claim~8.7 of~\cite{DLV} should read $\Delta_{k+r}$; this does not affect the argument), and $\tilde z=z-E(w)$ in Claim~8.8, using $\Delta_sE(w)=E(\delta^\perp w)$. The weight estimates, including $|z|\le2^{2s}n^s|y|$ in~\cite[Lemma~8.4]{DLV}, are unchanged.
+
+\emph{Counting.} Since $N_0=k^{s-1}|B(1)|\le s2^{s-1}t^sn^sQ$ and $|B(s-1)|=2s\,t^sn^{s-1}Q$,
+\[
+\mu^B_{\mathrm{syst}}(1)\ge\frac{1}{(2ns)^s}\cdot\frac{r_*|Y(s-1)|}{2C_2}=\frac{s\,t\,n^{s-1}Q}{(2ns)^sC_2}\ge\frac{N_0}{(2ns)^s2^{s-1}n\,C_2\,t^{s-1}},
+\]
+and the cosystolic bound $\frac{r_*|Y(1)|}{2C_2}=\frac{s2^{s-2}tnQ}{C_2}\ge\frac{N_0}{2n^{s-1}C_2t^{s-1}}$ is larger. Inserting $C_2\le s^22^{s^2+5s}n^s/\kappa^s$ gives the stated bound. As in~\cite[Proposition~5.8]{TZ}, the minimum-weight representative of a nonzero class is locally minimal, so the bound holds for the full code.
+\end{proof}
+
+Since $N_0=\Theta(t^sQ)$, $Q=M^t$ and $M$, $n$ are fixed as $t$ grows, $t=\Theta(\log N_0)$ and $d_{\mathrm{fld}}=\Omega(N_0/(\log N_0)^{s-1})$. The exponent $s-1$ comes from $r_*$; neither a better product-expansion constant nor a different choice of the coprime degrees changes it.
+
+\subsection{From $\F$-codes to $\Fp$-qudits}
+
+Let $\mu=[\F:\Fp]=fm$. The trace $\Tr=\Tr_{\F/\Fp}$ is surjective and the pairing $(a,b)\mapsto\Tr(ab)$ is nondegenerate. Choose an $\Fp$-basis $(\theta_j)$ of $\F$ with $\theta_1=1$, its dual basis $(\theta^*_j)$ with $\Tr(\theta_i\theta_j^*)=\mathbf 1_{i=j}$, and put $\gamma=\theta^*_1$ and $\varphi(a)=\Tr(\gamma a)$, so $\varphi(1)=1$. (For $p$ odd, $\Tr(1)=\mu\bmod p$ may be $0$, so $\gamma=1$ cannot be used in general.)
+
+\begin{lemma}[Trace encoding and the gate layer]\label{lem:trace}
+Expanding $X$-type vectors in $(\theta_j)$ and $Z$-type vectors in $(\theta^*_j)$ turns each block code over $\F$ of length $N_0$ into an $\Fp$-qudit CSS code of length $\mu N_0$ with the same distances and $\mu$ times as many logical qudits. Writing each $x_h$ in these coordinates, $\varphi(T_I(x_1,\dots,x_s))$ is a polynomial over $\Fp$ in the physical coordinates in which each monomial contains one coordinate from each block and each coordinate occurs in at most $(p-1)\mu^{s-1}\tau_{\mathrm{occ}}$ monomials counted with multiplicity, $\tau_{\mathrm{occ}}=s!\,n^{s-1}k^{(s-1)^2}$. Repeating every physical qudit $R_{\mathrm{rep}}=(p-1)\mu^{s-1}\tau_{\mathrm{occ}}$ times, with $X$-checks on all copies, $Z$-checks on the first copy and the repetition checks $Z_aZ_{a+1}^{-1}$, gives codes with the same distances, check weight multiplied by at most $R_{\mathrm{rep}}$ and qudit degree increased by at most $2$, on which a depth-one layer of $\CZ{s-1}_p$ gates multiplies each computational basis state $|x_1,\dots,x_s\rangle$ of the code blocks by $\omega_p^{\varphi(T_I(x_1,\dots,x_s))}$.
+\end{lemma}
+
+\begin{proof}
+The trace pairing identifies $\F^{N_0}$ with $\Fp^{\mu N_0}$ so that $\Tr\langle x,y\rangle$ is the standard pairing of the coordinate vectors; orthogonal complements correspond, and a vector is nonzero at a coordinate of $\F^{N_0}$ if and only if one of its $\mu$ coordinates there is nonzero, so weights do not drop and distances are preserved~\cite[Proposition~6.2]{TZ}. A physical $1$-cell lies in $n^{s-1}$ cubes; each cube contributes $s!$ staircase terms of the cup product, and each other input has at most $k^{s-1}$ scalar entries there, so each $\F$-coordinate occurs in at most $\tau_{\mathrm{occ}}$ monomials of $T_I$~\cite[Proposition~4.22]{TZ}. Expanding a monomial $c\prod_hx_h(e_h)$ gives coefficients $\Tr(\gamma c\theta_{j_1}\cdots\theta_{j_s})\in\Fp$; fixing the index of one factor leaves $\mu^{s-1}$ choices, and a coefficient $a\in\{1,\dots,p-1\}$ is realised by $a$ gates $\CZ{s-1}_p$. With $R_{\mathrm{rep}}$ copies of each qudit every gate gets its own copies, so each qudit is in at most one gate. The repetition construction is~\cite[Lemma~6.5]{TZ} over $\Fp$: commutation holds since $X$ acts identically on all copies of a coordinate and $Z_aZ_{a+1}^{-1}$ sees opposite exponents; an $X$-error commuting with the repetition checks is constant on the copies, so its weight does not drop; a $Z$-error is equivalent modulo repetition checks to one supported on first copies, of no larger weight.
+\end{proof}
+
+\subsection{Assembly}\label{sec:assembly}
+The parameters are chosen in the order of~\cite[proof of Theorem~1.2, (194)]{TZ}: $\varrho\to\kappa\to(\lambda_0,\delta,\eta)\to(d_0,D)\to r\to t$. Fix $P$, $s$ and $\eps$, and put $\nu=\frac1{2s+2}$. Once $n\ge(2s+1)(2s+2)$, the local codes and their duals are rescaled Reed--Solomon codes of dimensions $k$ and $n-k$ with $\nu n\le k\le(1-\nu)n$, so Hypothesis $\mathrm{PE}(p,s)$ gives $\varrho>0$, independent of everything chosen later; Lemma~\ref{lem:dlv} gives $\kappa=\kappa(\varrho,s)$. Choose positive $\lambda_0,\delta,\eta$ with
+\[
+\lambda_0\le\frac{1}{2(2s+1)},\qquad\lambda_0+\delta+\eta\le\frac{\kappa^s}{2s^22^{s^2+3s}},
+\]
+the first for Lemma~\ref{lem:rank} (with $\beta=\lambda_0$), the second for Lemma~\ref{lem:dlv} (with $\xi=\lambda_0+\delta+\eta$). Next choose $d_0$ with $2\sqrt{d_0-1}/d_0\le\lambda_0$~\cite[(38)]{TZ} and $D$ with $(2D\delta-1)\log2>2h(\delta)$ (Proposition~\ref{prop:occupancy}); neither depends on a field degree. Then take $r$ (hence $r_0$, $n$, $k$, $m_i$, $\F$) large enough for Lemmas~\ref{lem:frobenius} and~\ref{lem:rank}, for~\cite[Lemmas~3.18 and~3.20]{TZ} (the latter with the chosen $\eta$) and for $2sD\eps_E<\eps/2$; finally let $t\to\infty$. The proof of~\cite[Lemma~3.34]{TZ} with $2stD$ independent uniform shifts (one per direction, base vertex and affine factor) gives $|\mathcal{A}|\ge M^t(|E|/M)^{2stD}\ge Q^{1-2sD\eps_E}$. With probability $1-o_t(1)$ the covers are simple and connected with all nontrivial normalised singular values at most $\lambda_0+\delta+\eta$ (Proposition~\ref{prop:occupancy}, \cite[Lemma~3.25]{TZ}), and the dual functionals exist (Lemma~\ref{lem:rank}). Lemma~\ref{lem:dlv} gives distance $\Omega(N_0/(\log N_0)^{s-1})$ for each block over $\F$; Lemma~\ref{lem:trace} turns the blocks into $\Fp$-qudit codes of length $N=R_{\mathrm{rep}}\mu N_0=\Theta(t^sQ)$ with bounded check weight and degree, distance $\Omega(N/(\log N)^{s-1})$ and $\mathcal{K}_h\ge\mu|\mathcal{S}|\ge|\mathcal{A}|\ge Q^{1-2sD\eps_E}\ge N^{1-\eps}$ for large $t$.
+
+For the gates, fix the logical bases containing the classes $[\Phi_h(F_z)]$, $z\in\mathcal{S}$ (expanded in the coordinate $\theta_1=1$), and let the matched tuples be indexed by $\mathcal{S}$, $s_{\mathrm{rk}}=|\mathcal{S}|$. A computational basis state of block $h$ in which all logical qudits outside the matched tuples are $0$ is represented by $x_h=\sum_{z\in\mathcal{S}}a_{h,z}\Phi_h(F_z)+\delta^0v_h$ with $a_{h,z}\in\Fp$. By~\eqref{eq:subrank} and Lemma~\ref{lem:signs}(4),
+\[
+\varphi(T_I(x_1,\dots,x_s))=\varphi\Bigl(\sum_{w\in I}a_{1,w}\cdots a_{s,w}\Bigr)=\sum_{w\in I}a_{1,w}\cdots a_{s,w},
+\]
+since $\varphi$ is the identity on $\Fp$. By Lemma~\ref{lem:trace} the layer $\mathcal{L}_I$ realising $\varphi\circ T_I$ multiplies this state by $\omega_p^{\sum_{w\in I}a_{1,w}\cdots a_{s,w}}$, which is the logical $\bigotimes_{w\in I}\CZ{s-1}_p$. Since $T_I=\sum_{w\in I}T_{\{w\}}$ and the occurrence bound of Lemma~\ref{lem:trace} holds for every $I$ simultaneously, the layers $\mathcal{L}_I$ are subsets of one fixed layer $\mathcal{L}=\bigcup_I\mathcal{L}_I$ in which each qudit is in at most one gate, as in~\cite[Corollary~6.7]{TZ}. This proves Theorem~\ref{thm:main}. \qed
+
+\section{Proofs of the corollaries}\label{sec:cor}
+
+\begin{proof}[Proof of Corollary~\ref{cor:fountain}]
+Apply $\mathcal{L}=\mathcal{L}_{\mathcal{S}}$ to the stated product state. By Theorem~\ref{thm:main}(3) the result is $\bigotimes_{w\in\mathcal{S}}\CZ{s-1}_p|+\rangle^{\otimes s}$ on the matched tuples, still encoded in the same codes, as in~\cite[Theorem~1.4]{TZ}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:distill}]
+We follow the proof of~\cite[Theorem~1.3]{TZ}, which uses the Bravyi--Haah framework, and indicate the two changes.
+
+\emph{Twirling.} Let $S_1=X_1\mathrm{CZ}_{2,3}$, $S_2=X_2\mathrm{CZ}_{1,3}$, $S_3=X_3\mathrm{CZ}_{1,2}$, where $X_j$ is the shift on qudit $j$ and $\mathrm{CZ}_{a,b}|x\rangle=\omega_p^{x_ax_b}|x\rangle$; then $S_j=\mathrm{CCZ}_pX_j\mathrm{CCZ}_p^\dagger$. These are Clifford, commute pairwise, satisfy $S_j^p=I$ and fix $|\mathrm{CCZ}_p\rangle=\mathrm{CCZ}_p|{+}{+}{+}\rangle$, and on $Z_1^{z_1}Z_2^{z_2}Z_3^{z_3}|\mathrm{CCZ}_p\rangle$ they act by $\omega_p^{-z_1},\omega_p^{-z_2},\omega_p^{-z_3}$. These $p^3$ states form an orthonormal basis with distinct eigenvalue triples, so averaging over $S_1^{a_1}S_2^{a_2}S_3^{a_3}$ turns any noisy input into a mixture of them with weight at most $\delta$ off $z=0$.
+
+\emph{Teleportation.} Each physical gate of the layer (with coefficient $a\in\{1,\dots,p-1\}$ realised by $a$ unpowered gates, Lemma~\ref{lem:trace}) is implemented by teleportation through one twirled input: apply $\mathrm{CX}^{-1}$ from data qudit $x_j$ to input qudit $a_j$, measure $a_j$ with outcome $m_j=a_j-x_j$, and apply
+\[
+\mathrm{CZ}_{2,3}^{-m_1}\mathrm{CZ}_{1,3}^{-m_2}\mathrm{CZ}_{1,2}^{-m_3}Z_1^{-m_2m_3}Z_2^{-m_1m_3}Z_3^{-m_1m_2},
+\]
+a Clifford, up to the global phase $\omega_p^{-m_1m_2m_3}$; this is correct because $(x_1+m_1)(x_2+m_2)(x_3+m_3)-x_1x_2x_3$ has degree at most $2$ in $x$. A faulty input $Z_1^{z_1}Z_2^{z_2}Z_3^{z_3}|\mathrm{CCZ}_p\rangle$ propagates through $\mathrm{CX}^{-1}$ to $Z^{z_j}$ on the data qudits, one per block. The layer has at most $N$ gates, since each qudit is in at most one, so at most $N$ inputs are used. The remaining steps of the proof of~\cite[Theorem~1.3]{TZ} --- postselection on trivial syndromes detects every error pattern with fewer than $D_{\mathrm{dist}}$ faulty inputs, ideal Clifford decoding, the yield $s_{\mathrm{rk}}\ge N^{1-\eps}$, and iteration --- do not depend on $p$, and give $\gamma\le\log(N/s_{\mathrm{rk}})/\log D_{\mathrm{dist}}\le\eps(1+o(1))$.
+\end{proof}
+
+\begin{remark}
+For $s\ge4$ the teleportation correction contains the term $\omega_p^{m_1x_2x_3x_4}$, which is the non-Clifford gate $\mathrm{CCZ}_p^{m_1}$ on three data qudits. So the proof above does not give distillation of $\CZ{s-1}_p$ states for $s\ge4$ under ideal Clifford operations; Corollary~\ref{cor:fountain} still applies.
+\end{remark}
+
+\section{Chain rings}\label{sec:rings}
+
+\subsection{Proof of Theorem~\ref{thm:chainring}}
+Write $\mathcal{B}(R)=\sum_iC_i\otimes R^{S_{-i}}$ for the space of sums of line codewords and $\mathcal{B}(\bar R)$ for the same over $\bar R$; it suffices to treat the whole tuple, since every subtuple satisfies the same hypothesis.
+
+\emph{Step 1: a direct-sum decomposition.} Write $R^{S_i}=C_i\oplus U_i$ with $U_i$ free. Expanding $\bigotimes_i(C_i\oplus U_i)$ shows that $R^S=\mathcal{B}(R)\oplus W$ with $W=\bigotimes_iU_i$ free. If $0\le t'\le r-1$ and $\pi^{t'}x\in\mathcal{B}(R)$, write $x=b+w$ with $b\in\mathcal{B}(R)$, $w\in W$; then $\pi^{t'}w\in\mathcal{B}(R)\cap W=0$, so every coordinate of $w$ in a basis of $W$ lies in $\mathrm{Ann}(\pi^{t'})=(\pi^{r-t'})\subseteq(\pi)$. Hence $\bar x=\bar b\in\mathcal{B}(\bar R)$.
+
+\emph{Step 2: peeling.} Let $x\in\mathcal{B}(R)$ and $x_0=x$. For $t'=0,1,\dots,r-1$, given $x_{t'}$ with $\pi^{t'}x_{t'}\in\mathcal{B}(R)$, Step~1 gives $\bar x_{t'}\in\mathcal{B}(\bar R)$; write $\bar x_{t'}=\sum_i\bar y_{t',i}$ with $\sum_i|S_i|\,|\bar y_{t',i}|_i\le\varrho^{-1}|\bar x_{t'}|$. Lift each nonzero line of $\bar y_{t',i}$ to a line codeword of $C_i$ (zero lines to zero) to get $y_{t',i}$ with $|y_{t',i}|_i=|\bar y_{t',i}|_i$ and $|y_{t',i}|\le|S_i|\,|\bar y_{t',i}|_i$. Then $z=x_{t'}-\sum_iy_{t',i}$ has all entries in $(\pi)$; choose $x_{t'+1}$ with $\pi x_{t'+1}=z$ and $x_{t'+1}(v)=0$ where $z(v)=0$. So $\pi^{t'+1}x_{t'+1}=\pi^{t'}z\in\mathcal{B}(R)$ and $|x_{t'+1}|\le|x_{t'}|+\varrho^{-1}|\bar x_{t'}|\le(1+\varrho^{-1})|x_{t'}|$. By induction $|\bar x_{t'}|\le|x_{t'}|\le(1+\varrho^{-1})^{t'}|x|$. Since $\pi^r=0$, telescoping gives $x=\sum_{t'<r}\pi^{t'}(x_{t'}-\pi x_{t'+1})=\sum_iA_i$ with $A_i=\sum_{t'<r}\pi^{t'}y_{t',i}$, and
+\[
+\sum_i|S_i|\,|A_i|_i\le\sum_{t'<r}\varrho^{-1}|\bar x_{t'}|\le\varrho^{-1}\sum_{t'<r}(1+\varrho^{-1})^{t'}|x|=\bigl((1+\varrho^{-1})^r-1\bigr)|x|.\qquad\qed
+\]
+
+\subsection{Proof of Theorem~\ref{thm:rings}}
+Let $R=\GR(p^r,fm)$, the Galois ring with residue field $\F=\mathbb{F}_{P^m}$, $R_i=\GR(p^r,fm_i)\subseteq R$, and let $T\subset R$ be the Teichm\"uller set: $0$ and the cyclic group $\mu_M$ of order $M$, which reduces bijectively onto $\F$. Lift every object of the construction: evaluation sets $S_i\subseteq T\cap R_i$ (Teichm\"uller lifts of the sets over $K_i$), palette elements and characters $\chi_\alpha(x)=g^{\alpha\cdot x}$ with $g$ generating $\mu_M$. Since Teichm\"uller lifting is multiplicative, the covers $\Gamma_i$ are the same graphs as over $\F$, so their simplicity and expansion are inherited. Four lemmas replace the field-specific steps.
+
+\begin{lemma}[Generalised Reed--Solomon codes over $R$]\label{lem:grs-ring}
+Let $S\subseteq T$ have $|S|=n$, $1\le k<n$, and $D$ invertible diagonal. Then $C=D\RS_R(S,k)$ is a free direct summand of $R^S$ of rank $k$, and $C^\perp=D^{-1}\mathrm{diag}(v)\RS_R(S,n-k)$ with $v_c=\prod_{c'\ne c}(c-c')^{-1}$, also a free direct summand, reducing to $\bar C^\perp$.
+\end{lemma}
+
+\begin{proof}
+Distinct elements of $T$ have distinct reductions, so their differences are units and every maximal minor of the Vandermonde matrix is a unit; hence the encoding map is split injective. Lagrange interpolation, valid over any commutative ring when the differences of nodes are units, gives $\sum_{c\in S}v_cc^d=\mathbf 1_{d=n-1}$ for $0\le d\le n-1$, so the stated module is orthogonal to $C$; it is a free direct summand of rank $n-k$ by the same minor argument, and comparing orders ($R^S=C\oplus U$ gives $|C^\perp|=|R|^{n-k}$) shows equality.
+\end{proof}
+
+\begin{lemma}[Ring binomial congruence]\label{lem:ringbinom}
+In a commutative ring with $p^r=0$, if $x\equiv y\pmod p$ then $x^{p^{r-1}}=y^{p^{r-1}}$.
+\end{lemma}
+
+\begin{proof}
+If $x=y+p^jz$ with $j\ge1$, then $x^p=y^p+\sum_{\nu=1}^{p-1}\binom p\nu p^{j\nu}y^{p-\nu}z^\nu+p^{jp}z^p\equiv y^p\pmod{p^{j+1}}$, since $p\mid\binom p\nu$ for $0<\nu<p$ and $jp\ge j+1$. Apply this $r-1$ times starting from $j=1$.
+\end{proof}
+
+\begin{lemma}[Teichm\"uller digit selection]\label{lem:teich}
+Let $E_r=\{p^{r-1}e\bmod M:e\in E\}$, with $E$ and $J$ as in Lemma~\ref{lem:frobenius} but with $\ell_0=\lceil\log_P(20(2s+1)p^{r-1}DP^{1+(s-1)L_s}m)\rceil$. Then $|E_r|=|E|$, and for $c\in T\cap R_i$, $a_\ell\in T\setminus R_i$ and $e_\ell\in E$, the polynomial $f(U)=\prod_\ell\prod_{j\in J}(U^{P^{j\bmod m_i}}-a_\ell^{P^j})^{p^{r-1}e_{\ell,j}}\in R[U]$ satisfies $f(c)=\prod_\ell\tau(\bar c-\bar a_\ell)^{p^{r-1}e_\ell}$, where $\tau$ is the Teichm\"uller lift, and $\deg f<n/(20(2s+1))<k$.
+\end{lemma}
+
+\begin{proof}
+$\gcd(p,M)=1$, so multiplication by $p^{r-1}$ permutes $\mathbb{Z}/M\mathbb{Z}$. Modulo $p$, $(c-a_\ell)^{P^j}\equiv c^{P^{j\bmod m_i}}-a_\ell^{P^j}$ and $\tau(\bar c-\bar a_\ell)\equiv c-a_\ell$; by Lemma~\ref{lem:ringbinom} both congruences become equalities after raising to the power $p^{r-1}$, and $\tau(\bar c-\bar a_\ell)^{P^j}$ is again Teichm\"uller. The degree bound is that of Lemma~\ref{lem:frobenius} multiplied by $p^{r-1}$, which the larger $\ell_0$ absorbs.
+\end{proof}
+
+The exponents $(c-a)^{P^j}$ are not additive in $R$ for $r\ge2$, which is why the factor $p^{r-1}$ is needed. Characters are selected from $E_r$; the count of~\cite[Lemma~3.34]{TZ} is unchanged since $|E_r|=|E|$.
+
+\begin{lemma}[Fourier transform, dual functionals and splitting over $R$]\label{lem:split}
+\begin{enumerate}
+\item The statements of Lemma~\ref{lem:fourier} hold in $R[H]$, with $Q,|K|\in R^\times$.
+\item The deleted-row matrices of Lemma~\ref{lem:rank}, drawn with halfedge multipliers in $\mu_M$, have with probability $1-o_t(1)$ a square submatrix that is invertible over $R$, which yields $R[H]$-linear functionals $\lambda_i$ with $\lambda_i\circ\delta^0_i=0$ and $\lambda_i(\bar b_i)=1$.
+\item For the information set $\mathcal{S}$, the evaluation matrix $(\chi_\alpha(w))_{\alpha\in\mathcal{A},w\in\mathcal{S}}$ is invertible over $R$, giving an interpolation basis $(F_z)$ with $F_z(w)=\mathbf 1_{z=w}$, and~\eqref{eq:subrank} holds over $R$.
+\item Consequently $\iota_h\colon R^{\mathcal{S}}\to H^1(\mathcal{C}_h(R))$, $(a_z)\mapsto[\sum_za_z\Phi_h(F_z)]$, and
+\[\pi_h([x])_w=T_{\{w\}}\bigl([\Phi_1(F_w)],\dots,[x],\dots,[\Phi_s(F_w)]\bigr)\]
+(with $[x]$ in position $h$) satisfy $\pi_h\iota_h=\mathrm{id}$, so $H^1(\mathcal{C}_h(R))=\iota_h(R^{\mathcal{S}})\oplus\ker\pi_h$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) $Q\equiv(-1)^t\pmod p$; for $\alpha\ne0$ choose $h_0$ with $\bar\chi_\alpha(h_0)\ne1$, so $\chi_\alpha(h_0)-1$ is a unit and $\sum_x\chi_\alpha(x)=0$; the rest is formal. (2) Reducing modulo $p$ gives the matrices of Lemma~\ref{lem:rank} over $\F$ with uniform multipliers in $\F^\times$, so a square submatrix is invertible modulo $p$, hence over $R$; the formula $\hat\lambda^{\mathsf T}=(1,-r^{\mathsf T}M^{-1})$ in the coordinates of the deleted row and of the chosen submatrix gives $\hat\lambda^{\mathsf T}A=0$. (3) The reduced characters are distinct, hence linearly independent over $\F$, so some $|\mathcal{A}|$ columns are invertible modulo $p$. The computation of~\eqref{eq:subrank} uses Lemma~\ref{lem:signs}, which holds over $R$. (4) Take $I=\{w\}$ in~\eqref{eq:subrank}.
+\end{proof}
+
+\emph{Distance over $R$.} By Lemma~\ref{lem:grs-ring} the local codes and duals are free direct summands, and by Hypothesis $\mathrm{PE}(p,s)$ their reductions are $\varrho$-product expanding; Theorem~\ref{thm:chainring} makes them $\varrho_r$-product expanding over $R$. The proof of Lemma~\ref{lem:dlv} goes through over $R$ with two changes. Exactness of the local complexes holds because a tensor product of split exact complexes of free modules is split exact. In~\cite[Proposition~5.14]{DLV} the random combination is drawn from $(\mathbb{Z}/p^r\mathbb{Z})^M$; for a face $f$ outside the exceptional set of~\cite[Claim~5.17]{DLV}, the map $\alpha\mapsto\hat y_\alpha(f)$ is additive (\cite[Claim~5.17, (31)]{DLV}, whose proof, via Claim~5.18, uses only the triangle inequality and exactness), and if it is nonzero its kernel is a proper subgroup of the $p$-group $(\mathbb{Z}/p^r\mathbb{Z})^M$, of index at least $p$. So $\Pr_\alpha[\hat y_\alpha(f)\ne0]\ge1-1/p\ge1/2$, which is the probability bound the proof needs; it covers entries of every order, including torsion. The minus signs of Lemma~\ref{lem:dlv} and the contracting homotopies of the cube complexes are defined over $\mathbb{Z}$. Hence the bound of Lemma~\ref{lem:dlv} holds over $R$ for all nonzero classes, free or torsion.
+
+\emph{Qudits and gates.} Let $R_0=\mathbb{Z}/p^r\mathbb{Z}$ and $\mu=fm$. Lift an $\Fp$-basis of $\F$ containing $1$ to an $R_0$-basis $(\theta_j)$ of $R$ with $\theta_1=1$ (Nakayama). With $\sigma$ the lift of Frobenius, $\Tr_{R/R_0}=\sum_{j<\mu}\sigma^j$ has Gram matrix $(\Tr(\theta_a\theta_b))$ invertible modulo $p$, hence over $R_0$, giving a dual basis $(\theta^*_j)$ and $\varphi(a)=\Tr(\theta^*_1a)$ with $\varphi(1)=1$. The proof of Lemma~\ref{lem:trace} applies with $R_0$ in place of $\Fp$; a coefficient $a\in R_0\setminus\{0\}$ is realised by $a\le p^r-1$ unpowered gates $\CZ{s-1}_{p^r}$, so $R_{\mathrm{rep}}=(p^r-1)\mu^{s-1}\tau_{\mathrm{occ}}$ copies suffice, and an $X$-error commuting with the repetition checks is constant on the copies modulo $p^r$. The trace pairing identifies the logical group $C_Z^\perp/C_X$ of block $h$ with $H^1(\mathcal{C}_h(R))$ viewed as an $R_0$-module (repetition does not change it), so by Lemma~\ref{lem:split}(4) it has the direct summand $\iota_h(R^{\mathcal{S}})\cong R_0^{\mu|\mathcal{S}|}$ and $\mathcal{K}_h\ge\mu|\mathcal{S}|\ge N^{1-\eps}$. For gates, take code states whose logical class lies in $\iota_h(R_0^{\mathcal{S}})$, represented by $x_h=\sum_za_{h,z}\Phi_h(F_z)+\delta^0v_h$ with $a_{h,z}\in R_0$; the phase computation of \S\ref{sec:assembly} then applies verbatim, with~\eqref{eq:subrank} over $R$ (Lemma~\ref{lem:split}(3)) and $\varphi$ the identity on $R_0$. This proves Theorem~\ref{thm:rings}. \qed
+
+\section{Verification}\label{sec:verify}
+
+The proofs are on paper. The archive contains five Python programs that test, on finite instances and in exact arithmetic (integers, rationals, $\mathrm{GF}(p^d)$, $\mathbb{Z}/p^r\mathbb{Z}$ and $\GR(p^r,d)$), the identities on which the changes rest. They do not check the asymptotic statements or the steps of~\cite{TZ} that are used unchanged.
+\begin{itemize}
+\item \texttt{verify/check\_fields.py} checks Lemma~\ref{lem:signs} (the sign identity on all two-step intervals of the $s$-cube, $\delta^2=0$ with vertex-dependent local codes, the graded Leibniz rule for all degree pairs, the staircase sign, $\Lambda\circ\delta=0$ on a product of directed cycles with a control that must fail, the local-view identities and the subtraction in~\cite[Claim~8.8]{DLV}) for $p\in\{3,5\}$, $s\in\{3,4\}$; Lemma~\ref{lem:fourier} in $\mathrm{GF}(9)$ and $\mathrm{GF}(5)$ with $Q\equiv-1$ and $|K|\equiv-1$; the trace bases and the phase expansion of Lemma~\ref{lem:trace}; the $\mathrm{CCZ}_3$ twirl and teleportation of Corollary~\ref{cor:distill} and the cubic term for $s=4$; Proposition~\ref{prop:occupancy} by the integer inequalities in its proof; Lemma~\ref{lem:moduli} for $s\le6$; the counting constants of Lemma~\ref{lem:dlv} for $s=3,\dots,6$; and $\kappa_s(P)$ of Proposition~\ref{prop:pe-input}.
+\item \texttt{verify/check\_rings.py} checks Theorem~\ref{thm:chainring} by peeling on small codes over $\mathbb{Z}/4\mathbb{Z}$, $\mathbb{Z}/8\mathbb{Z}$, $\mathbb{Z}/9\mathbb{Z}$, with the word of ratio $2>9/5$ over $\mathbb{Z}/4\mathbb{Z}$ found by exhaustive search; Lemmas~\ref{lem:grs-ring}--\ref{lem:split} in $\GR(4,2)$, $\GR(9,2)$, $\GR(4,6)$, $\GR(8,6)$, $\GR(9,6)$; the probability bound $1-1/p$ exhaustively; and the $\mathrm{CCZ}_{p^r}$ stabilizers for $p^r=4,8,9$.
+\item \texttt{verify/stress\_fields.py} and \texttt{verify/stress\_rings.py} were written separately with their own arithmetic and recompute the main identities on other instances: non-scalar Reed--Solomon local codes $\RS(3,2)$ and $\RS(4,2)$ for $p=3,5,7$ with all pairs $(q,j)$ of the local-view bicomplex, the $\mathrm{CCZ}_p$ twirl for $p=3,5,7$, $\mathrm{GF}(27)$ where $\Tr(1)=0$, and the occupancy inequalities by rational arithmetic.
+\item \texttt{verify/stress.py} runs both and the 10 mutations of the two check programs (dropped Koszul signs in the coboundary, in the cup product and over a ring; $Q=1$ assumed in $\F[H]$ and in $\GR(9,2)$; $\log3$ used for even $M$, over a field and over a ring; the bound $\varrho_r=\varrho$ in place of Theorem~\ref{thm:chainring}; a strict bound above $1-1/p$ for the averaging probability; the factor $p^{r-1}$ dropped in Lemma~\ref{lem:teich}); each must be rejected by an assertion, and the number rejected is asserted. Three of them (the two $\log3$ mutations and the strict probability bound) assert a false inequality directly; the other seven change a computation.
+\end{itemize}
+Every program refuses to run under \texttt{python -O}. Commands (run in \texttt{verify/}) and run times:
+\begin{center}
+\small
+\begin{tabular}{ll}
+\toprule
+command & time\\
+\midrule
+\texttt{python3 check\_fields.py} & 3.0 s\\
+\texttt{python3 check\_rings.py} & 0.1 s\\
+\texttt{python3 stress.py} & 2.4 s\\
+\bottomrule
+\end{tabular}
+\end{center}
+The expected last lines are, in this order:
+\begin{center}\small
+\texttt{check\_fields: all assertions passed}\\
+\texttt{check\_rings: all assertions passed}\\
+\texttt{stress: 10 mutations rejected; independent recomputations agree}
+\end{center}
+Times are from the archived logs (Python 3.15.3, Apple M5 Max).
+
+\section{Scope and limits}\label{sec:scope}
+\begin{itemize}
+\item \emph{Conditional.} Theorems~\ref{thm:main} and~\ref{thm:rings} and Corollaries~\ref{cor:fountain} and~\ref{cor:distill} assume Hypothesis $\mathrm{PE}(p,s)$, which we know only conditionally on the unrefereed manuscript~\cite{UPE} (input (I1): the statements and proofs of~\cite{UPE} outside its Lemma~4.1 and Theorem~4.9 are correct over an algebraically closed field of characteristic $p$; Proposition~\ref{prop:pe-input}); they also assume that the unchanged steps of the unrefereed preprint~\cite{TZ} are correct (input (I2)), and the results of~\cite{DLV} listed as input (I3), adapted here to odd characteristic and to Galois rings. We read~\cite{TZ} section by section and found no error in the steps used, but this is not a proof of those steps. Theorem~\ref{thm:chainring}, Proposition~\ref{prop:occupancy} and Lemmas~\ref{lem:moduli}, \ref{lem:frobenius}, \ref{lem:signs}, \ref{lem:fourier}, \ref{lem:grs-ring} and~\ref{lem:ringbinom} are unconditional statements.
+\item \emph{Delta proof.} The proofs list only the changes to~\cite{TZ} and~\cite{DLV}; a reader must have both at hand. The adaptation of~\cite[\S\S5, 7, 8]{DLV} to signs (Lemma~\ref{lem:dlv}) and to Galois rings (Section~\ref{sec:rings}) was checked by reading and by the finite computations, not formalised.
+\item \emph{Sources not reread.} The theorems of Marcus--Spielman--Srivastava, Wan, Hoeffding, Sipser--Spielman (via~\cite{GL}) and Bravyi--Haah enter through~\cite{TZ} and were not reread. The result of~\cite{LLHL} was not checked.
+\item \emph{Not covered.} The losses $(\log N)^{-(s-1)}$ in distance and $N^{-\eps}$ in yield remain: the first comes from $r_*=1/(2^st^{s-1})$ with $t=\Theta(\log N)$, the second from the digit cutoff and from the bound $|\mathcal{S}|\le Q$ on one marked cube, while $N=\Theta(t^sQ)$. Logical qudits outside the matched tuples must start in $|0\rangle$. Distillation is shown only for $s=3$. The constants $c,w$ are not computed.
+\item \emph{Checked by AI referees, not peer reviewed.}
+\end{itemize}
+
+\section*{AI disclosure}
+Text and code were produced with substantial help from AI systems; the author directed the work.
+
+\begin{thebibliography}{99}
+\bibitem{DLV} I.~Dinur, T.-C.~Lin and T.~Vidick, Expansion of higher-dimensional cubical complexes with application to quantum locally testable codes, preprint (2024, version~3 2025). arXiv:2402.07476v3.
+\bibitem{GG} J.~Gasnier and V.~Gu\'emard, Quantum group codes for non-Clifford logic: enhanced decoding, addressability and parallelizability, preprint (2026). arXiv:2606.27211.
+\bibitem{GL} L.~Golowich and T.-C.~Lin, Quantum LDPC codes with transversal non-Clifford gates via products of algebraic codes, Proc.\ STOC 2025, doi:10.1145/3717823.3718139. arXiv:2410.14662v1.
+\bibitem{GTZ} L.~Golowich, I.~Tamo and G.~Zhu, Improved transversal non-Clifford gates from cup products, preprint (2026). arXiv:2609.27801v1.
+\bibitem{Gue} V.~Gu\'emard, Good quantum codes with addressable and parallelizable transversal non-Clifford gates, preprint (2025). arXiv:2510.19809.
+\bibitem{LLHL} Y.~Li, Z.~Li, Z.~Han and Z.-W.~Liu, Parallelizable and addressable transversal non-Clifford gates on good quantum LDPC codes, preprint (2026). arXiv:2609.26691v3.
+\bibitem{LLL} Y.~Li, Z.~Li and Z.-W.~Liu, Transversal non-Clifford gates on almost-good quantum LDPC and quantum locally testable codes, preprint (2026). arXiv:2604.01874v2.
+\bibitem{V2} A.~R.~Pullagurla, Gluing low-degree polynomials along coordinate cylinders and disjoint affine flats: a sharp bound for cylinders, an explicit bound for flats, version~2, preprint (2026). doi:10.5281/zenodo.25461804.
+\bibitem{TZ} S.~J.~S.~Tan and G.~Zhu, Addressable transversal CCZ gates on almost good quantum LDPC codes and nearly optimal magic state protocols, preprint (2026). arXiv:2611.23762v1.
+\bibitem{UPE} S.~J.~S.~Tan and G.~Zhu, Uniform product expansion of Reed--Solomon codes on coprime-degree subfield grids, manuscript, November 2026. File \texttt{Uniform\_product\_expansion.pdf} in the repository \url{https://github.com/guanyuzhu2014/Uniform-product-expansion---theory-and-Lean-certification}, commit 5e07f3a, SHA-256 \texttt{3c8574171222a6f30c50bd5f40b662c6}\allowbreak\texttt{16021cad213ef4a72f858e578c068fcb}. Cited in~\cite{TZ} as a manuscript in preparation; not on arXiv on 23 December 2026.
+\end{thebibliography}
+
+\end{document}

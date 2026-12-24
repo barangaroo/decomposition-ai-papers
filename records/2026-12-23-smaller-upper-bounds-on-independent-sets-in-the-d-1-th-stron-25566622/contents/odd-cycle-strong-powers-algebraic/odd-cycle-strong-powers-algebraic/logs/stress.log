@@ -1,0 +1,48 @@
+# python3 -B stress.py  (fresh unzip, 2026-12-23T14:25Z, Apple M5 Max, Python 3.15.3)
+[S1] independent recomputation of the table
+  C_9^4: M_exact=3, tau_d=1, Delta*=13 (full scan), bound=358
+  C_17^5: M_exact=11, tau_d=3, Delta*=59 (full scan), bound=41731
+  C_25^4: M_exact=15, tau_d=6, Delta*=113 (full scan), bound=23381
+  C_33^6: M_exact=21, tau_d=19, Delta*=601 (full scan), bound=19567396
+  C_41^4: M_exact=33, tau_d=16, Delta*=329 (full scan), bound=172138
+  C_49^5: M_exact=35, tau_d=13, Delta*=625 (full scan), bound=8646889
+  C_57^4: M_exact=38, tau_d=14, Delta*=563 (full scan), bound=647894
+  C_65^7: M_exact=50, tau_d=467, Delta*=27717 (bisection + checks), bound=37709431454
+  C_73^4: M_exact=61, tau_d=30, Delta*=1023 (full scan), bound=1750065
+  C_81^5: M_exact=54, tau_d=32, Delta*=2439 (full scan), bound=107615583
+  C_89^4: M_exact=81, tau_d=40, Delta*=1513 (full scan), bound=3876573
+  C_97^6: M_exact=81, tau_d=1727, Delta*=140689 (bisection + checks), bound=12880940041
+  C_113^5: M_exact=101, tau_d=195, Delta*=18579 (bisection + checks), bound=570656474
+  C_129^8: M_exact=86, tau_d=47327, Delta*=5581921 (bisection + checks), bound=297233648454544
+  C_145^5: M_exact=116, tau_d=94, Delta*=12605 (bisection + checks), bound=1989221510
+  C_161^6: M_exact=138, tau_d=1217, Delta*=179511 (bisection + checks), bound=270438952247
+  C_193^7: M_exact=173, tau_d=331775, Delta*=53644033 (bisection + checks), bound=77523784001857
+[S2] boundary cases
+  all 17 bounds lie in [product lower bound, (k p^d - 3)/2); (9), (15) and closed form <= Delta* on 24 pairs
+[S3] Theorem 1 on random independent sets near a maximum one
+  C_17^3: 6 random sets with deficit <= 5 (>= 3 not contained in the maximum set); all full slices on one hyperplane
+  C_25^3: 6 random sets with deficit <= 6 (>= 3 not contained in the maximum set); all full slices on one hyperplane
+  C_17^4: 3 random sets with deficit <= 3; all full 3-dimensional slices on one hyperplane
+[S4] Theorem 2(1): compatible triples of slice hyperplanes
+  (d,k)=(3,1): 8 hole hyperplanes per slice, 0 compatible triples
+  (d,k)=(3,3): 24 hole hyperplanes per slice, 0 compatible triples
+  (d,k)=(3,5): 24 hole hyperplanes per slice, 0 compatible triples
+  (d,k)=(4,1): 48 hole hyperplanes per slice, 0 compatible triples
+  (d,k)=(4,3): 192 hole hyperplanes per slice, 0 compatible triples
+  (d,k)=(5,1): 384 hole hyperplanes per slice, 0 compatible triples
+  (d,k)=(3,7): 24 hole hyperplanes per slice, 0 compatible triples
+  (d,k)=(3,2) even k: 48 compatible triples (the odd-k hypothesis is needed)
+  (d,k)=(3,4) even k: 192 compatible triples (the odd-k hypothesis is needed)
+  (d,k)=(4,2) even k: 384 compatible triples (the odd-k hypothesis is needed)
+[S5] mutations that must be caught
+  caught: even k=(3,2): 48 compatible triples
+  caught: even k=(3,4): 192 compatible triples
+  caught: even k=(4,2): 384 compatible triples
+  caught: table value 41731 -> 41730
+  caught: odd k dropped: (13) would exclude an explicit set of size 4913 in C_17^4
+  caught: corrupted hyperplane rejected
+  caught: Lemma 2(2) is sharp: |F| = p - M_exact(p) with mu != 0, for all 17 moduli
+stress.py: all assertions held (7 mutations caught) in 7.1s
+real 7.12
+user 7.03
+sys 0.03

@@ -1,0 +1,194 @@
+# python3 -B multishift.py  (fresh unzip, 2026-12-23T23:19+0800, Python 3.15.3, Apple M5 Max)
+thm15: r = 3 over GF(2^12) (1 other zeros), r = 4 (4 exponent profiles, 40 random points), r = 2 over GF(3^6) (1 other zeros), r = 1, X_0 | F
+thm16: 3 cases (one with a = (1, 2, 6), tau = 32), the iff for b_0, b_1, b_2; Corollary 17 at 3 other zeros
+constants: e_m = [1, 4, 15, 64, 325, 1956, 13699]; 105 grids for Theorem 19; 90 cases for Theorem 20; C(4, tau; 2) < C_Pas(4, tau; 2) for tau = 2^k exactly when 32 <= tau <= 2^16
+thm21: k=2(s=8):bests=[10, 9, 9]; k=3(s=12):bests=[21, 20, 20]; k=4(s=16):bests=[36, 35, 35]; k=5(s=20):bests=[55, 54, 54]; k=6(s=24):bests=[78, 77, 77]; witness with e = -585; equality in (1) for k = 2..6, p = 2, 3
+{
+ "thm15": {
+  "r3_other_zeros": 1,
+  "r4_profiles": 4,
+  "p3_other_zeros": 1
+ },
+ "thm16": {
+  "cases": 3,
+  "iff": 3,
+  "cor17_other_zeros": 3
+ },
+ "constants": {
+  "e_m": {
+   "4": 4,
+   "5": 15,
+   "6": 64,
+   "7": 325,
+   "8": 1956
+  },
+  "gj26_exponent": {
+   "4": 7,
+   "5": 31,
+   "6": 165,
+   "7": 1031,
+   "8": 7423
+  },
+  "n_thm19_grids": 105,
+  "n_thm20_cases": 90,
+  "three": [
+   {
+    "tau": 4,
+    "Csh3": 1512,
+    "Cgj4": "5.973\\cdot10^{20}",
+    "Cnew3": "1{,}104",
+    "Cpas3": "336",
+    "Cgj4_log10": 20.78
+   },
+   {
+    "tau": 8,
+    "Csh3": 3024,
+    "Cgj4": "7.601\\cdot10^{22}",
+    "Cnew3": "25{,}248",
+    "Cpas3": "6{,}432",
+    "Cgj4_log10": 22.88
+   },
+   {
+    "tau": 16,
+    "Csh3": 6048,
+    "Cgj4": "9.700\\cdot10^{24}",
+    "Cnew3": "3.147\\cdot10^{6}",
+    "Cpas3": "787{,}008",
+    "Cgj4_log10": 24.99
+   },
+   {
+    "tau": 32,
+    "Csh3": 12096,
+    "Cgj4": "1.240\\cdot10^{27}",
+    "Cnew3": "1.771\\cdot10^{21}",
+    "Cpas3": "4.427\\cdot10^{20}",
+    "Cgj4_log10": 27.09
+   },
+   {
+    "tau": 64,
+    "Csh3": 24192,
+    "Cgj4": "1.586\\cdot10^{29}",
+    "Cnew3": "3.542\\cdot10^{21}",
+    "Cpas3": "8.854\\cdot10^{20}",
+    "Cgj4_log10": 29.2
+   }
+  ],
+  "fig2a": {
+   "tau_log2": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "Csh3": [
+    "0.5024",
+    "0.5417",
+    "0.5777",
+    "0.6109",
+    "0.6418",
+    "0.6707",
+    "0.6977",
+    "0.7232",
+    "0.7472"
+   ],
+   "Cgj4": [
+    "1.3176",
+    "1.3595",
+    "1.3977",
+    "1.4329",
+    "1.4654",
+    "1.4956",
+    "1.5239",
+    "1.5505",
+    "1.5755"
+   ],
+   "Cpas3": [
+    "0.4025",
+    "0.5807",
+    "0.7706",
+    "1.3148",
+    "1.3211",
+    "2.1127",
+    "2.4088",
+    "2.8822",
+    "2.8823"
+   ]
+  },
+  "highdim": [
+   {
+    "t": 4,
+    "tau": 8,
+    "exp_gj": 7,
+    "exp_sh": 4,
+    "Cgj": "7.601\\cdot10^{22}",
+    "Csh": "1.933\\cdot10^{12}",
+    "Cpas": "38{,}560",
+    "Csh_log10": 12.29
+   },
+   {
+    "t": 5,
+    "tau": 16,
+    "exp_gj": 31,
+    "exp_sh": 15,
+    "Cgj": "3.550\\cdot10^{118}",
+    "Csh": "9.919\\cdot10^{47}",
+    "Cpas": "3.410\\cdot10^{7}",
+    "Csh_log10": 48.0
+   },
+   {
+    "t": 6,
+    "tau": 32,
+    "exp_gj": 165,
+    "exp_sh": 64,
+    "Cgj": "6.871\\cdot10^{709}",
+    "Csh": "2.489\\cdot10^{223}",
+    "Cpas": "1.660\\cdot10^{23}",
+    "Csh_log10": 223.4
+   },
+   {
+    "t": 7,
+    "tau": 64,
+    "exp_gj": 1031,
+    "exp_sh": 325,
+    "Cgj": "1.772\\cdot10^{4901}",
+    "Csh": "1.724\\cdot10^{1245}",
+    "Cpas": "3.353\\cdot10^{24}",
+    "Csh_log10": 1245.24
+   },
+   {
+    "t": 8,
+    "tau": 128,
+    "exp_gj": 7423,
+    "exp_sh": 1956,
+    "Cgj": "4.027\\cdot10^{38541}",
+    "Csh": "2.313\\cdot10^{8180}",
+    "Cpas": "1.818\\cdot10^{134}",
+    "Csh_log10": 8180.36
+   }
+  ],
+  "cross": {
+   "tau": 32,
+   "kmax": 16
+  }
+ },
+ "thm21": {
+  "details": [
+   "k=2(s=8):bests=[10, 9, 9]",
+   "k=3(s=12):bests=[21, 20, 20]",
+   "k=4(s=16):bests=[36, 35, 35]",
+   "k=5(s=20):bests=[55, 54, 54]",
+   "k=6(s=24):bests=[78, 77, 77]"
+  ],
+  "neg_e": -585,
+  "kmax": 6
+ }
+}
+all assertions held: Theorems 15, 16 and 21, Corollary 17, the inequalities of Theorems 19 and 20 and Tables 4 and 5 on every tested case
+real 0.81
+user 0.78
+sys 0.01

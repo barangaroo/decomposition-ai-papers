@@ -1,0 +1,17 @@
+# cd ../verify && python3 -B check.py  (fresh unzip, 2026-12-23T16:06Z, arm64)
+Theorem 1: identity (1.1) over Z and the sum-of-squares identity hold for all 20 parameter triples (d, M, V); window sizes match (2.2).
+Theorem 4: ternary entries, row counts 1/2, nnz N^2+N and N(2d-3), identity (1.1) for d = 2..7 (d=2:N=1,P=6 d=3:N=3,P=13 d=4:N=6,P=24 d=5:N=10,P=41 d=6:N=15,P=67 d=7:N=21,P=106); N^2 > 6P exactly for d >= 12 on 2 <= d < 40.
+Theorem 3(1): 4-wire identity with 8 distinct cuts holds over Z for all 256 (n=2) and 6561 (n=3) pairs.
+Table 1 (log2 of each bound):
+  N=2^16: this paper P 24.803, SOS 25.803 (d=15, M=8); single species P 31.146, SOS 32.146 (h=83); two-cut split 25.264 (d=15, M=8); geometric-mean sum 27.295 (d=26, M=5)
+  N=2^32: this paper P 48.293, SOS 49.293 (d=24, M=17); single species P 54.836, SOS 55.836 (h=244); two-cut split 48.643 (d=35, M=12); geometric-mean sum 51.265 (d=35, M=12)
+  N=2^64: this paper P 94.035, SOS 95.035 (d=39, M=37); single species P 101.459, SOS 102.459 (h=803); two-cut split 94.680 (d=44, M=33); geometric-mean sum 97.910 (d=44, M=33)
+  N=2^64: cumulative single-species count 8*913*Q(1591) = 2^112.806; ratios: single-species SOS / this paper SOS = 171.6, two-cut split / this paper P = 1.56
+Table 2 (log2 of per-cut rank from n = 2^16):
+  D=2: single species 30.146 (h=83); this paper 24.437 (d=15, M=8); ratio 52.3
+  D=4: single species 51.203 (h=222); this paper 36.821 (d=23, M=11); ratio 21362.2
+  D=8: single species 81.970 (h=543); this paper 54.531 (d=29, M=18); ratio 181879104.0
+[EXACT_VERIFICATION_OK]
+real 5.77
+user 5.69
+sys 0.03

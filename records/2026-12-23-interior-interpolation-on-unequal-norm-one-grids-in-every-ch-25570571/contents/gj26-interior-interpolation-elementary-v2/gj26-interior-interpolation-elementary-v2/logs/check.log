@@ -1,0 +1,390 @@
+# python3 -B check.py  (fresh unzip, 2026-12-23T23:19+0800, Python 3.15.3, Apple M5 Max)
+constants: 6688 inequalities (A), (B) and monotonicity held; table rows t = 4..8 computed exactly
+thm1: 50 cases (p = 2, 3, 5; r = 1..4), 500 planted zeros; conclusions (1)-(4) held
+dual: 3275 pairings vanish (p = 2, 3, 5)
+union: 30 unions of boxes interpolate with the summed degree vector
+inner: Proposition 5 conclusion held in 44 cases at H = kappa^P_2 d, d = 1 (p = 2, a = (3,4), H = 7; p = 3, a = (2,3), H = 9); least working redundancy at most 3 on these cases; control at h = (1,1) fails
+interior: lower bound D_min = p^a = sqrt(tau) exact in 3 cases; 3 small closed sets interpolated (illustration only, not a test of Theorem 2)
+crt: Proposition 8 lower bound attained with equality for k = 2..7
+app: Lemma 10 checked on 97 codes; Lemma 13(ii) on 16 closures
+{
+ "constants": {
+  "n_inequalities": 6688,
+  "kU_2": {
+   "1": 10,
+   "2": 10,
+   "3": 10
+  },
+  "kP": {
+   "2": [
+    2,
+    7,
+    20,
+    89,
+    514,
+    3707
+   ],
+   "3": [
+    2,
+    9,
+    24,
+    107,
+    618,
+    4457
+   ],
+   "5": [
+    2,
+    13,
+    32,
+    143,
+    826,
+    5957
+   ]
+  },
+  "kU": {
+   "2": [
+    2,
+    10,
+    84,
+    1350,
+    43208,
+    2765322
+   ],
+   "3": [
+    2,
+    10,
+    84,
+    1350,
+    43208,
+    2765322
+   ],
+   "5": [
+    2,
+    13,
+    108,
+    1734,
+    55496,
+    3551754
+   ]
+  },
+  "table": [
+   {
+    "t": 4,
+    "tau": 8,
+    "D": 6,
+    "Kpp_log10": 1.81,
+    "Kpp_sci": [
+     "64",
+     0
+    ],
+    "C_gj26_sci": [
+     "7.601",
+     22
+    ],
+    "C_gj26_log10": "22.88",
+    "C_new": 538816,
+    "C_new_sci": [
+     "5.388",
+     5
+    ],
+    "C_new_log10": "5.73",
+    "C_pascal": 38560,
+    "C_pascal_sci": [
+     "3.856",
+     4
+    ],
+    "C_pascal_log10": "4.59",
+    "ratio_log10": "17.1",
+    "ratio_pascal_log10": "18.3",
+    "gj26_tau_exponent": 7,
+    "p_m": 3,
+    "C_gj26_mod": 376803317,
+    "C_new_mod": 538816,
+    "C_pascal_mod": 38560
+   },
+   {
+    "t": 5,
+    "tau": 16,
+    "D": 12,
+    "Kpp_log10": 3.61,
+    "Kpp_sci": [
+     "4096",
+     0
+    ],
+    "C_gj26_sci": [
+     "3.550",
+     118
+    ],
+    "C_gj26_log10": "118.55",
+    "C_new": null,
+    "C_new_sci": [
+     "2.686",
+     9
+    ],
+    "C_new_log10": "9.43",
+    "C_pascal": null,
+    "C_pascal_sci": [
+     "3.410",
+     7
+    ],
+    "C_pascal_log10": "7.53",
+    "ratio_log10": "109.1",
+    "ratio_pascal_log10": "111.0",
+    "gj26_tau_exponent": 31,
+    "p_m": 10,
+    "C_gj26_mod": 868063662,
+    "C_new_mod": 685517426,
+    "C_pascal_mod": 34103200
+   },
+   {
+    "t": 6,
+    "tau": 32,
+    "D": 60,
+    "Kpp_log10": 18.06,
+    "Kpp_sci": [
+     "1.153",
+     18
+    ],
+    "C_gj26_sci": [
+     "6.871",
+     709
+    ],
+    "C_gj26_log10": "709.84",
+    "C_new": null,
+    "C_new_sci": [
+     "1.161",
+     26
+    ],
+    "C_new_log10": "26.06",
+    "C_pascal": null,
+    "C_pascal_sci": [
+     "1.660",
+     23
+    ],
+    "C_pascal_log10": "23.22",
+    "ratio_log10": "683.8",
+    "ratio_pascal_log10": "686.6",
+    "gj26_tau_exponent": 165,
+    "p_m": 41,
+    "C_gj26_mod": 827236695,
+    "C_new_mod": 856169399,
+    "C_pascal_mod": 96459057
+   },
+   {
+    "t": 7,
+    "tau": 64,
+    "D": 60,
+    "Kpp_log10": 18.06,
+    "Kpp_sci": [
+     "1.153",
+     18
+    ],
+    "C_gj26_sci": [
+     "1.772",
+     4901
+    ],
+    "C_gj26_log10": "4901.25",
+    "C_new": null,
+    "C_new_sci": [
+     "3.466",
+     28
+    ],
+    "C_new_log10": "28.54",
+    "C_pascal": null,
+    "C_pascal_sci": [
+     "3.353",
+     24
+    ],
+    "C_pascal_log10": "24.53",
+    "ratio_log10": "4872.7",
+    "ratio_pascal_log10": "4876.7",
+    "gj26_tau_exponent": 1031,
+    "p_m": 206,
+    "C_gj26_mod": 778568583,
+    "C_new_mod": 42597421,
+    "C_pascal_mod": 172215808
+   },
+   {
+    "t": 8,
+    "tau": 128,
+    "D": 420,
+    "Kpp_log10": 126.43,
+    "Kpp_sci": [
+     "2.708",
+     126
+    ],
+    "C_gj26_sci": [
+     "4.027",
+     38541
+    ],
+    "C_gj26_log10": "38541.60",
+    "C_new": null,
+    "C_new_sci": [
+     "4.763",
+     139
+    ],
+    "C_new_log10": "139.68",
+    "C_pascal": null,
+    "C_pascal_sci": [
+     "1.818",
+     134
+    ],
+    "C_pascal_log10": "134.26",
+    "ratio_log10": "38401.9",
+    "ratio_pascal_log10": "38407.3",
+    "gj26_tau_exponent": 7423,
+    "p_m": 1237,
+    "C_gj26_mod": 96373607,
+    "C_new_mod": 890532640,
+    "C_pascal_mod": 677653073
+   }
+  ],
+  "rho": {
+   "gj26_log10": "-102.96",
+   "new_log10": "-23.53",
+   "pascal_log10": "-18.95",
+   "gain_log10": "79.4",
+   "gain_pascal_log10": "84.0"
+  },
+  "n_c2_checks": 81,
+  "n_divisibility_checks": 1008
+ },
+ "thm1": {
+  "n_cases": 50,
+  "n_zeros": 500
+ },
+ "dual": {
+  "n_pairings": 3275
+ },
+ "union": {
+  "n_unions": 30
+ },
+ "inner": {
+  "cases": [
+   {
+    "p": 2,
+    "a": [
+     3,
+     4
+    ],
+    "H": 7,
+    "n": 26,
+    "least_max": 2,
+    "least_min": 1
+   },
+   {
+    "p": 3,
+    "a": [
+     2,
+     3
+    ],
+    "H": 9,
+    "n": 18,
+    "least_max": 3,
+    "least_min": 1
+   }
+  ],
+  "control_points": 2
+ },
+ "interior": {
+  "lower": [
+   {
+    "p": 2,
+    "a": 1,
+    "tau": 4,
+    "D_min": 2
+   },
+   {
+    "p": 2,
+    "a": 2,
+    "tau": 16,
+    "D_min": 4
+   },
+   {
+    "p": 3,
+    "a": 1,
+    "tau": 9,
+    "D_min": 3
+   }
+  ],
+  "closed": 3
+ },
+ "crt": {
+  "rows": [
+   {
+    "k": 2,
+    "a": [
+     40,
+     45,
+     48
+    ],
+    "s": 8,
+    "W": 10,
+    "worst": 14
+   },
+   {
+    "k": 3,
+    "a": [
+     168,
+     175,
+     180
+    ],
+    "s": 12,
+    "W": 21,
+    "worst": 28
+   },
+   {
+    "k": 4,
+    "a": [
+     432,
+     441,
+     448
+    ],
+    "s": 16,
+    "W": 36,
+    "worst": 48
+   },
+   {
+    "k": 5,
+    "a": [
+     880,
+     891,
+     900
+    ],
+    "s": 20,
+    "W": 55,
+    "worst": 74
+   },
+   {
+    "k": 6,
+    "a": [
+     1560,
+     1573,
+     1584
+    ],
+    "s": 24,
+    "W": 78,
+    "worst": null
+   },
+   {
+    "k": 7,
+    "a": [
+     2520,
+     2535,
+     2548
+    ],
+    "s": 28,
+    "W": 105,
+    "worst": null
+   }
+  ]
+ },
+ "app": {
+  "n_parity": 97,
+  "n_closure": 16
+ }
+}
+all assertions held: Theorem 1, Lemmas 3, 4, 9, 10 and 13(ii), Proposition 5 at H = kappa^P_2 d, Theorem 7(b), Proposition 8 and Table 2 on every tested case
+real 5.88
+user 5.79
+sys 0.03

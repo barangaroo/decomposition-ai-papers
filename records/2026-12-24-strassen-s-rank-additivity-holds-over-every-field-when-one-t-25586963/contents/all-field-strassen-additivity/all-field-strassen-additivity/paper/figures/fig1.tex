@@ -1,0 +1,37 @@
+\tikzset{st/.style={draw, rounded corners=2pt, align=center, inner sep=2.5pt, font=\scriptsize, minimum width=2.9cm},
+  old/.style={st, dashed, text=black!70},
+  dep/.style={-{Stealth[length=4pt]}, semithick},
+  olddep/.style={-{Stealth[length=4pt]}, semithick, dashed, black!60}}
+\node[st] (P2) at (3.40,6.00) {Prop.~2\\ $a\times b\times 2$ pencils};
+\node[st] (L45) at (6.80,6.00) {Lemmas 4a--5d\\ (Lean)};
+\node[st] (L316) at (0.00,6.00) {[4, Lemma 3.16]\\ (no digestion)};
+\node[st] (L10) at (10.60,6.00) {Lemmas 10a--10c\\ (Lean)};
+\node[st] (T3) at (0.00,4.30) {Thm.~3\\ $(1,2)$-hook additivity};
+\node[st] (T6) at (5.00,4.30) {Thm.~6\\ $R\le a+3$ on $a\times3\times3$};
+\node[st] (T10) at (10.60,4.30) {Thm.~10\\ $R_{\mathbb F_2}(\mathbb F_2[x]/(x^4))=8$};
+\node[st] (T71) at (3.00,2.60) {Thm.~7(1)\\ $a\times3\times3$ additivity};
+\node[st] (ROD) at (6.20,2.60) {[14, Thm.~3]\\ gap bound, no digestion};
+\node[st] (L9) at (8.90,2.60) {Lemmas 9a--9d\\ arithmetic (Lean)};
+\node[st] (T72) at (0.60,0.90) {Thm.~7(2)\\ rank $\le 6$ additivity};
+\node[st] (T9) at (6.00,0.90) {Thm.~9\\ excess, rank and $d$ criteria};
+\node[st] (C11) at (10.20,0.90) {Cor.~11\\ ranks 16, 15, 14; $M_{\langle2,2,2\rangle}$};
+\node[old] (OLD1) at (6.00,-0.70) {v1, step 3: one-element digestion\\ {[15, Cor.~6.3.5]}, removed};
+\node[old] (OLD2) at (0.60,-0.70) {v1: [4, Thm.~4.17] (via Lemma 4.15),\\ removed};
+\draw[dep] (P2) -- (T6);
+\draw[dep] (L45) -- (T6);
+\draw[dep] (P2) -- (T3);
+\draw[dep] (L316) -- (T3);
+\draw[dep] (T6) -- (T71);
+\draw[dep] (P2) -- (T71);
+\draw[dep] (T6) -- (ROD);
+\draw[dep] (L10) -- (T10);
+\draw[dep] (ROD) -- (T9);
+\draw[dep] (T71) -- (T9);
+\draw[dep] (L9) -- (T9);
+\draw[dep] (ROD) -- (T72);
+\draw[dep] (T71) -- (T72);
+\draw[dep] (T3) -- (T72);
+\draw[dep] (T9) -- (C11);
+\draw[dep] (T10) -- (C11);
+\draw[olddep] (OLD1) -- (T9);
+\draw[olddep] (OLD2) -- (T72);

@@ -1,0 +1,248 @@
+$ python3 -I check_bip8.py
+bipartite-girth8 checker (stdlib only)
+
+Self-tests:
+  Heawood graph: girth 6 both methods                            pass
+  Heawood graph: balanced (7,7)                                  pass
+  W(2) incidence graph (Tutte-Coxeter): 30 vertices, 45 edges, girth 8 pass
+  C8: girth 8, balanced (4,4)                                    pass
+  C7: not bipartite                                              pass
+  K_{1,3}: bipartite but no (2,2) split                          pass
+  2 x K_{1,3}: (4,4) split found by subset sum over components   pass
+  graph6 round trip on W(3)                                      pass
+  graph6 decoder rejects nonzero padding                         pass
+
+Part A: certificates
+  PASS certs/bip8_n18_e54.g6                  order=36 edges=54 bipartite=True (18,18)-split=True comps=1 deg=3..3 girth_bfs=8 girth_edge=8 8-cycle=ok sha256=b0f8bac62817529a
+  PASS certs/bip8_n20_e62.g6                  order=40 edges=62 bipartite=True (20,20)-split=True comps=1 deg=2..4 girth_bfs=8 girth_edge=8 8-cycle=ok sha256=13a44feab2bc88f7
+  PASS certs/bip8_n27_e91.g6                  order=54 edges=91 bipartite=True (27,27)-split=True comps=1 deg=2..4 girth_bfs=8 girth_edge=8 8-cycle=ok sha256=37562354d2213c94
+  PASS certs/bip8_n36_e136.g6                 order=72 edges=136 bipartite=True (36,36)-split=True comps=1 deg=3..4 girth_bfs=8 girth_edge=8 8-cycle=ok sha256=ae7682d2d658fd10
+  PASS certs/bip8_n42_e166.g6                 order=84 edges=166 bipartite=True (42,42)-split=True comps=1 deg=2..5 girth_bfs=8 girth_edge=8 8-cycle=ok sha256=b6018988b6245ad3
+  PASS certs/bip8_n43_e169.g6                 order=86 edges=169 bipartite=True (43,43)-split=True comps=1 deg=2..5 girth_bfs=8 girth_edge=8 8-cycle=ok sha256=d74b9c31b9187bdc
+  PASS certs/bip8_n44_e173.g6                 order=88 edges=173 bipartite=True (44,44)-split=True comps=1 deg=2..5 girth_bfs=8 girth_edge=8 8-cycle=ok sha256=280aa7d00f2a1ee1
+  PASS certs/bip8_n45_e177.g6                 order=90 edges=177 bipartite=True (45,45)-split=True comps=1 deg=2..5 girth_bfs=8 girth_edge=8 8-cycle=ok sha256=ce01ab3bda098597
+  PASS certs/bip8_n46_e182.g6                 order=92 edges=182 bipartite=True (46,46)-split=True comps=1 deg=2..5 girth_bfs=8 girth_edge=8 8-cycle=ok sha256=b5a6c8bbd7f1899f
+  PASS certs/bip8_n47_e186.g6                 order=94 edges=186 bipartite=True (47,47)-split=True comps=1 deg=2..5 girth_bfs=8 girth_edge=8 8-cycle=ok sha256=5ad86eabd539653d
+  PASS certs/bip8_n48_e192.g6                 order=96 edges=192 bipartite=True (48,48)-split=True comps=1 deg=3..5 girth_bfs=8 girth_edge=8 8-cycle=ok sha256=6e7cba29559fe22e
+  PASS certs/bip8_n49_e196.g6                 order=98 edges=196 bipartite=True (49,49)-split=True comps=1 deg=2..5 girth_bfs=8 girth_edge=8 8-cycle=ok sha256=3036c975dba77cdb
+  PASS certs/bip8_n50_e202.g6                 order=100 edges=202 bipartite=True (50,50)-split=True comps=1 deg=2..5 girth_bfs=8 girth_edge=8 8-cycle=ok sha256=370eb285f9c31135
+  PASS certs/bip8_n51_e207.g6                 order=102 edges=207 bipartite=True (51,51)-split=True comps=1 deg=2..5 girth_bfs=8 girth_edge=8 8-cycle=ok sha256=3de0404a97c76fb6
+  PASS certs/bip8_n52_e212.g6                 order=104 edges=212 bipartite=True (52,52)-split=True comps=1 deg=2..5 girth_bfs=8 girth_edge=8 8-cycle=ok sha256=1f74b44f6ce960da
+  PASS certs/bip8_n53_e217.g6                 order=106 edges=217 bipartite=True (53,53)-split=True comps=1 deg=2..5 girth_bfs=8 girth_edge=8 8-cycle=ok sha256=0b3990e83956834b
+  PASS certs/bip8_n56_e232.g6                 order=112 edges=232 bipartite=True (56,56)-split=True comps=1 deg=3..5 girth_bfs=8 girth_edge=8 8-cycle=ok sha256=72b667eab30ebc64
+  PASS certs/bip8_n57_e238.g6                 order=114 edges=238 bipartite=True (57,57)-split=True comps=1 deg=2..5 girth_bfs=8 girth_edge=8 8-cycle=ok sha256=8a54fb384a30249e
+  PASS certs/bip8_n58_e244.g6                 order=116 edges=244 bipartite=True (58,58)-split=True comps=1 deg=3..5 girth_bfs=8 girth_edge=8 8-cycle=ok sha256=98e6b996921f0380
+  PASS certs/bip8_n60_e256.g6                 order=120 edges=256 bipartite=True (60,60)-split=True comps=1 deg=3..5 girth_bfs=8 girth_edge=8 8-cycle=ok sha256=f23ec5286a3592c8
+  PASS certs/bip8_n70_e320.g6                 order=140 edges=320 bipartite=True (70,70)-split=True comps=1 deg=4..5 girth_bfs=8 girth_edge=8 8-cycle=ok sha256=602e200b14eb96a5
+  PASS certs/bip8_n80_e385.g6                 order=160 edges=385 bipartite=True (80,80)-split=True comps=1 deg=4..5 girth_bfs=8 girth_edge=8 8-cycle=ok sha256=27fba11d9c328833
+  PASS certs/bip8_n87_e431.g6                 order=174 edges=431 bipartite=True (87,87)-split=True comps=1 deg=2..6 girth_bfs=8 girth_edge=8 8-cycle=ok sha256=edf18eb095795dbb
+  PASS certs/bip8_n88_e434.g6                 order=176 edges=434 bipartite=True (88,88)-split=True comps=1 deg=2..6 girth_bfs=8 girth_edge=8 8-cycle=ok sha256=2d8b832aa2271b31
+  PASS certs/bip8_n89_e438.g6                 order=178 edges=438 bipartite=True (89,89)-split=True comps=1 deg=2..6 girth_bfs=8 girth_edge=8 8-cycle=ok sha256=0ae97ec041e21cd6
+  PASS certs/bip8_n90_e442.g6                 order=180 edges=442 bipartite=True (90,90)-split=True comps=1 deg=2..6 girth_bfs=8 girth_edge=8 8-cycle=ok sha256=ec483000e3f82450
+  PASS certs/bip8_n91_e446.g6                 order=182 edges=446 bipartite=True (91,91)-split=True comps=1 deg=3..6 girth_bfs=8 girth_edge=8 8-cycle=ok sha256=d6dfc7aa3a616b22
+  PASS certs/bip8_n92_e450.g6                 order=184 edges=450 bipartite=True (92,92)-split=True comps=1 deg=2..6 girth_bfs=8 girth_edge=8 8-cycle=ok sha256=559c23386ee47209
+  PASS certs/bip8_n93_e455.g6                 order=186 edges=455 bipartite=True (93,93)-split=True comps=1 deg=3..6 girth_bfs=8 girth_edge=8 8-cycle=ok sha256=55cdbb546fae52d2
+  PASS certs/bip8_n94_e460.g6                 order=188 edges=460 bipartite=True (94,94)-split=True comps=1 deg=3..6 girth_bfs=8 girth_edge=8 8-cycle=ok sha256=c256f634efa5bedc
+  PASS certs/bip8_n95_e464.g6                 order=190 edges=464 bipartite=True (95,95)-split=True comps=1 deg=2..6 girth_bfs=8 girth_edge=8 8-cycle=ok sha256=41e24218593dd3c9
+  PASS certs/bip8_n96_e468.g6                 order=192 edges=468 bipartite=True (96,96)-split=True comps=1 deg=2..6 girth_bfs=8 girth_edge=8 8-cycle=ok sha256=c4a4769a4c0e2ab0
+  PASS certs/bip8_n97_e473.g6                 order=194 edges=473 bipartite=True (97,97)-split=True comps=1 deg=4..5 girth_bfs=8 girth_edge=8 8-cycle=ok sha256=d9048bd638e9146d
+  PASS certs/bip8_n98_e480.g6                 order=196 edges=480 bipartite=True (98,98)-split=True comps=1 deg=4..5 girth_bfs=8 girth_edge=8 8-cycle=ok sha256=101e0a7ddd8bd414
+  PASS certs/bip8_n99_e488.g6                 order=198 edges=488 bipartite=True (99,99)-split=True comps=1 deg=4..5 girth_bfs=8 girth_edge=8 8-cycle=ok sha256=3fe50878be5ea58d
+  PASS certs/bip8_n100_e496.g6                order=200 edges=496 bipartite=True (100,100)-split=True comps=1 deg=4..5 girth_bfs=8 girth_edge=8 8-cycle=ok sha256=1f3c55ced3b93823
+  PASS certs/bip8_n101_e505.g6                order=202 edges=505 bipartite=True (101,101)-split=True comps=1 deg=5..5 girth_bfs=8 girth_edge=8 8-cycle=ok sha256=3b9550bfcaee505b
+  PASS certs/bip8_n102_e509.g6                order=204 edges=509 bipartite=True (102,102)-split=True comps=1 deg=3..6 girth_bfs=8 girth_edge=8 8-cycle=ok sha256=efc073ecf3a330f1
+  PASS certs/bip8_n103_e514.g6                order=206 edges=514 bipartite=True (103,103)-split=True comps=1 deg=3..6 girth_bfs=8 girth_edge=8 8-cycle=ok sha256=942571f559245f0e
+  PASS certs/bip8_n104_e520.g6                order=208 edges=520 bipartite=True (104,104)-split=True comps=1 deg=3..6 girth_bfs=8 girth_edge=8 8-cycle=ok sha256=7edcd021daa73cdb
+  PASS certs/bip8_n105_e526.g6                order=210 edges=526 bipartite=True (105,105)-split=True comps=1 deg=3..6 girth_bfs=8 girth_edge=8 8-cycle=ok sha256=7705bcef56dec47d
+  PASS certs/bip8_n115_e593.g6                order=230 edges=593 bipartite=True (115,115)-split=True comps=1 deg=4..6 girth_bfs=8 girth_edge=8 8-cycle=ok sha256=2a52e2a00609f19f
+  PASS certs/bip8_n117_e608.g6                order=234 edges=608 bipartite=True (117,117)-split=True comps=1 deg=4..6 girth_bfs=8 girth_edge=8 8-cycle=ok sha256=a07e29e6c713ba3f
+  PASS certs/bip8_n120_e629.g6                order=240 edges=629 bipartite=True (120,120)-split=True comps=1 deg=4..6 girth_bfs=8 girth_edge=8 8-cycle=ok sha256=2d59e920d444efb1
+  PASS certs/bip8_n125_e668.g6                order=250 edges=668 bipartite=True (125,125)-split=True comps=1 deg=4..6 girth_bfs=8 girth_edge=8 8-cycle=ok sha256=090bb10389dae6c0
+  PASS certs/bip8_n140_e789.g6                order=280 edges=789 bipartite=True (140,140)-split=True comps=1 deg=4..6 girth_bfs=8 girth_edge=8 8-cycle=ok sha256=7442b1bceb83d443
+  PASS certs/superseded/bip8_n96_e466.g6      order=192 edges=466 bipartite=True (96,96)-split=True comps=1 deg=1..6 girth_bfs=8 girth_edge=8 8-cycle=ok sha256=615b0fb57f1915f9
+  PASS certs/superseded/bip8_n97_e472.g6      order=194 edges=472 bipartite=True (97,97)-split=True comps=1 deg=4..5 girth_bfs=8 girth_edge=8 8-cycle=ok sha256=3b431d9a2edbaeb5
+  46 main certificates valid
+
+Part B: exact values from Afzaly-McKay b46 lists (conditional on completeness)
+  b46_n36e55.s6 graph 0: order=36 edges=55 bipartite=True girth=8 achievable part sizes=[16] (n,n) possible=False
+  n=18: sha256 ok; list of 1 extremal graph(s) on 36 vertices has no (n,n) split -> ex(18,18) <= 54; certificate has 54 -> ex(18,18) = 54  [CONDITIONAL on completeness]
+  b46_n40e63.s6 graph 0: order=40 edges=63 bipartite=True girth=8 achievable part sizes=[19] (n,n) possible=False
+  n=20: sha256 ok; list of 1 extremal graph(s) on 40 vertices has no (n,n) split -> ex(20,20) <= 62; certificate has 62 -> ex(20,20) = 62  [CONDITIONAL on completeness]
+  b46_n54e92.s6 graph 0: order=54 edges=92 bipartite=True girth=8 achievable part sizes=[23] (n,n) possible=False
+  b46_n54e92.s6 graph 1: order=54 edges=92 bipartite=True girth=8 achievable part sizes=[26] (n,n) possible=False
+  n=27: sha256 ok; list of 2 extremal graph(s) on 54 vertices has no (n,n) split -> ex(27,27) <= 91; certificate has 91 -> ex(27,27) = 91  [CONDITIONAL on completeness]
+
+Part C: what the other certificates give (pendant/add step and greedy pair deletion)
+  n= 18 claimed=  54  best from other rows=  54 (n=27 cert minus 9 pairs) IMPLIED
+  n= 20 claimed=  62  best from other rows=  62 (n=42 cert minus 22 pairs) IMPLIED
+  n= 27 claimed=  91  best from other rows=  91 (n=45 cert minus 18 pairs) IMPLIED
+  n= 36 claimed= 136  best from other rows= 135 (n=42 cert minus 6 pairs) 
+  n= 42 claimed= 166  best from other rows= 165 (n=43 cert minus 1 pairs) 
+  n= 43 claimed= 169  best from other rows= 169 (n=42 cert + added pair (+3)) IMPLIED
+  n= 44 claimed= 173  best from other rows= 172 (n=43 cert + added pair (+3)) 
+  n= 45 claimed= 177  best from other rows= 177 (n=46 cert minus 1 pairs) IMPLIED
+  n= 46 claimed= 182  best from other rows= 181 (n=45 cert + added pair (+4)) 
+  n= 47 claimed= 186  best from other rows= 186 (n=48 cert minus 1 pairs) IMPLIED
+  n= 48 claimed= 192  best from other rows= 191 (n=49 cert minus 1 pairs) 
+  n= 49 claimed= 196  best from other rows= 196 (n=48 cert + added pair (+4)) IMPLIED
+  n= 50 claimed= 202  best from other rows= 201 (n=51 cert minus 1 pairs) 
+  n= 51 claimed= 207  best from other rows= 207 (n=50 cert + added pair (+5)) IMPLIED
+  n= 52 claimed= 212  best from other rows= 212 (n=51 cert + added pair (+5)) IMPLIED
+  n= 53 claimed= 217  best from other rows= 216 (n=52 cert + added pair (+4)) 
+  n= 56 claimed= 232  best from other rows= 232 (n=57 cert minus 1 pairs) IMPLIED
+  n= 57 claimed= 238  best from other rows= 238 (n=58 cert minus 1 pairs) IMPLIED
+  n= 58 claimed= 244  best from other rows= 244 (n=57 cert + added pair (+6)) IMPLIED
+  n= 60 claimed= 256  best from other rows= 254 (n=70 cert minus 10 pairs) 
+  n= 70 claimed= 320  best from other rows= 320 (n=80 cert minus 10 pairs) IMPLIED
+  n= 80 claimed= 385  best from other rows= 385 (n=87 cert minus 7 pairs) IMPLIED
+  n= 87 claimed= 431  best from other rows= 429 (n=88 cert minus 1 pairs) 
+  n= 88 claimed= 434  best from other rows= 434 (n=87 cert + added pair (+3)) IMPLIED
+  n= 89 claimed= 438  best from other rows= 438 (n=88 cert + added pair (+4)) IMPLIED
+  n= 90 claimed= 442  best from other rows= 441 (n=89 cert + added pair (+3)) 
+  n= 91 claimed= 446  best from other rows= 446 (n=90 cert + added pair (+4)) IMPLIED
+  n= 92 claimed= 450  best from other rows= 450 (n=91 cert + added pair (+4)) IMPLIED
+  n= 93 claimed= 455  best from other rows= 455 (n=94 cert minus 1 pairs) IMPLIED
+  n= 94 claimed= 460  best from other rows= 459 (n=93 cert + added pair (+4)) 
+  n= 95 claimed= 464  best from other rows= 464 (n=94 cert + added pair (+4)) IMPLIED
+  n= 96 claimed= 468  best from other rows= 468 (n=95 cert + added pair (+4)) IMPLIED
+  n= 97 claimed= 473  best from other rows= 473 (n=101 cert minus 4 pairs) IMPLIED
+  n= 98 claimed= 480  best from other rows= 480 (n=97 cert + added pair (+7)) IMPLIED
+  n= 99 claimed= 488  best from other rows= 488 (n=98 cert + added pair (+8)) IMPLIED
+  n=100 claimed= 496  best from other rows= 496 (n=99 cert + added pair (+8)) IMPLIED
+  n=101 claimed= 505  best from other rows= 505 (n=100 cert + added pair (+9)) IMPLIED
+  n=102 claimed= 509  best from other rows= 509 (n=101 cert + added pair (+4)) IMPLIED
+  n=103 claimed= 514  best from other rows= 514 (n=102 cert + added pair (+5)) IMPLIED
+  n=104 claimed= 520  best from other rows= 520 (n=103 cert + added pair (+6)) IMPLIED
+  n=105 claimed= 526  best from other rows= 526 (n=104 cert + added pair (+6)) IMPLIED
+  n=115 claimed= 593  best from other rows= 593 (n=117 cert minus 2 pairs) IMPLIED
+  n=117 claimed= 608  best from other rows= 606 (n=120 cert minus 3 pairs) 
+  n=120 claimed= 629  best from other rows= 628 (n=125 cert minus 5 pairs) 
+  n=125 claimed= 668  best from other rows= 665 (n=140 cert minus 15 pairs) 
+  n=140 claimed= 789  best from other rows=   - () 
+  superseded bip8_n96_e466.g6: 466 < current n=96 certificate 468
+  superseded bip8_n97_e472.g6: 472 < current n=97 certificate 473
+
+Part D: trivial baselines from the generalized quadrangle W(q)
+  W(3): 40 points, 40 lines, (q+1)-regular, girth 8: True
+  W(4): 85 points, 85 lines, (q+1)-regular, girth 8: True
+  W(5): 156 points, 156 lines, (q+1)-regular, girth 8: True
+  D1: W(q) deletion witnesses (reference/wq_deletions.txt)
+    n= 18: 18 points + 18 lines of W(3) span 54 incidences (claimed 54) ok
+    n= 20: 20 points + 20 lines of W(3) span 62 incidences (claimed 62) ok
+    n= 27: 27 points + 27 lines of W(3) span 91 incidences (claimed 91) ok
+    n= 36: 36 points + 36 lines of W(3) span 136 incidences (claimed 136) ok
+    n= 56: 56 points + 56 lines of W(4) span 232 incidences (claimed 232) ok
+    n= 57: 57 points + 57 lines of W(4) span 238 incidences (claimed 238) ok
+    n= 58: 58 points + 58 lines of W(4) span 244 incidences (claimed 244) ok
+    n= 60: 60 points + 60 lines of W(4) span 256 incidences (claimed 256) ok
+    n= 70: 70 points + 70 lines of W(4) span 320 incidences (claimed 320) ok
+    n= 80: 80 points + 80 lines of W(4) span 385 incidences (claimed 385) ok
+    n=115: 115 points + 115 lines of W(5) span 593 incidences (claimed 593) ok
+    n=117: 117 points + 117 lines of W(5) span 608 incidences (claimed 608) ok
+    n=120: 120 points + 120 lines of W(5) span 629 incidences (claimed 629) ok
+    n=125: 125 points + 125 lines of W(5) span 668 incidences (claimed 668) ok
+    n=140: 140 points + 140 lines of W(5) span 789 incidences (claimed 789) ok
+  D2: W(q) + added vertex pairs (greedy chain)
+    W(3) chain: 41:162 42:165 43:168 44:171 45:175 46:179 47:182 48:186 49:190 50:194 51:198 52:202 53:206 54:211 55:216 56:220 57:225 58:229 59:234 60:238
+    W(4) chain: 86:427 87:430 88:433 89:436 90:440 91:444 92:447 93:451 94:455 95:459 96:463 97:468 98:473 99:477 100:481 101:486 102:490 103:494 104:498 105:502 106:506 107:510 108:515 109:520 110:525
+  D3: W(q) deletion search (seeded tabu search; a lower bound on the deletion baseline)
+    n= 18 claimed=  54  found=  54 (q=3) REACHED
+    n= 20 claimed=  62  found=  62 (q=3) REACHED
+    n= 27 claimed=  91  found=  91 (q=3) REACHED
+    n= 36 claimed= 136  found= 136 (q=3) REACHED
+    n= 42 claimed= 166  found= 157 (q=4) margin +9
+    n= 43 claimed= 169  found= 162 (q=4) margin +7
+    n= 44 claimed= 173  found= 167 (q=4) margin +6
+    n= 45 claimed= 177  found= 173 (q=4) margin +4
+    n= 46 claimed= 182  found= 178 (q=4) margin +4
+    n= 47 claimed= 186  found= 183 (q=4) margin +3
+    n= 48 claimed= 192  found= 188 (q=4) margin +4
+    n= 49 claimed= 196  found= 194 (q=4) margin +2
+    n= 50 claimed= 202  found= 200 (q=4) margin +2
+    n= 51 claimed= 207  found= 205 (q=4) margin +2
+    n= 52 claimed= 212  found= 210 (q=4) margin +2
+    n= 53 claimed= 217  found= 215 (q=4) margin +2
+    n= 56 claimed= 232  found= 232 (q=4) REACHED
+    n= 57 claimed= 238  found= 238 (q=4) REACHED
+    n= 58 claimed= 244  found= 244 (q=4) REACHED
+    n= 60 claimed= 256  found= 256 (q=4) REACHED
+    n= 70 claimed= 320  found= 320 (q=4) REACHED
+    n= 80 claimed= 385  found= 385 (q=4) REACHED
+    n= 87 claimed= 431  found= 400 (q=5) margin +31
+    n= 88 claimed= 434  found= 409 (q=5) margin +25
+    n= 89 claimed= 438  found= 413 (q=5) margin +25
+    n= 90 claimed= 442  found= 420 (q=5) margin +22
+    n= 91 claimed= 446  found= 426 (q=5) margin +20
+    n= 92 claimed= 450  found= 433 (q=5) margin +17
+    n= 93 claimed= 455  found= 439 (q=5) margin +16
+    n= 94 claimed= 460  found= 449 (q=5) margin +11
+    n= 95 claimed= 464  found= 456 (q=5) margin +8
+    n= 96 claimed= 468  found= 464 (q=5) margin +4
+    n= 97 claimed= 473  found= 470 (q=5) margin +3
+    n= 98 claimed= 480  found= 476 (q=5) margin +4
+    n= 99 claimed= 488  found= 483 (q=5) margin +5
+    n=100 claimed= 496  found= 490 (q=5) margin +6
+    n=101 claimed= 505  found= 493 (q=5) margin +12
+    n=102 claimed= 509  found= 503 (q=5) margin +6
+    n=103 claimed= 514  found= 509 (q=5) margin +5
+    n=104 claimed= 520  found= 516 (q=5) margin +4
+    n=105 claimed= 526  found= 524 (q=5) margin +2
+    n=115 claimed= 593  found= 593 (q=5) REACHED
+    n=117 claimed= 608  found= 607 (q=5) margin +1
+    n=120 claimed= 629  found= 629 (q=5) REACHED
+    n=125 claimed= 668  found= 668 (q=5) REACHED
+    n=140 claimed= 789  found= 789 (q=5) REACHED
+
+Part E: records.csv consistency
+  n= 18 54   EXACT-CONDITIONAL              ok
+  n= 20 62   EXACT-CONDITIONAL              ok
+  n= 27 91   EXACT-CONDITIONAL              ok
+  n= 36 136  NEW-WEAK                       ok
+  n= 42 166  NEW-STRONG                     ok
+  n= 43 169  NEW-STRONG                     ok
+  n= 44 173  NEW-STRONG                     ok
+  n= 45 177  NEW-STRONG                     ok
+  n= 46 182  NEW-STRONG                     ok
+  n= 47 186  NEW-STRONG                     ok
+  n= 48 192  NEW-STRONG                     ok
+  n= 49 196  NEW-STRONG                     ok
+  n= 50 202  NEW-STRONG                     ok
+  n= 51 207  NEW-STRONG                     ok
+  n= 52 212  NEW-STRONG                     ok
+  n= 53 217  NEW-STRONG                     ok
+  n= 56 232  NEW-WEAK                       ok
+  n= 57 238  NEW-WEAK                       ok
+  n= 58 244  NEW-WEAK                       ok
+  n= 60 256  NEW-WEAK                       ok
+  n= 70 320  NEW-WEAK                       ok
+  n= 80 385  NEW-WEAK                       ok
+  n= 87 431  NEW-STRONG                     ok
+  n= 88 434  NEW-STRONG                     ok
+  n= 89 438  NEW-STRONG                     ok
+  n= 90 442  NEW-STRONG                     ok
+  n= 91 446  NEW-STRONG                     ok
+  n= 92 450  NEW-STRONG                     ok
+  n= 93 455  NEW-STRONG                     ok
+  n= 94 460  NEW-STRONG                     ok
+  n= 95 464  NEW-STRONG                     ok
+  n= 96 468  NEW-STRONG                     ok
+  n= 97 473  NEW-STRONG                     ok
+  n= 98 480  NEW-STRONG                     ok
+  n= 99 488  NEW-STRONG                     ok
+  n=100 496  NEW-STRONG                     ok
+  n=101 505  NEW-STRONG                     ok
+  n=102 509  NEW-STRONG                     ok
+  n=103 514  NEW-STRONG                     ok
+  n=104 520  NEW-STRONG                     ok
+  n=105 526  NEW-STRONG                     ok
+  n=115 593  NEW-WEAK                       ok
+  n=117 608  NEW-WEAK                       ok
+  n=120 629  NEW-WEAK                       ok
+  n=125 668  NEW-WEAK                       ok
+  n=140 789  NEW-WEAK                       ok
+
+ALL CHECKS PASSED
+
+real	0m33.368s
+user	0m21.246s
+sys	0m0.052s

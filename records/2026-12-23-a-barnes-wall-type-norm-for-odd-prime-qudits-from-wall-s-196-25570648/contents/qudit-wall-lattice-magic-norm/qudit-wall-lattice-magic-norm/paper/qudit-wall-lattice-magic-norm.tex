@@ -1,0 +1,247 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amssymb,amsthm,mathtools,booktabs,array,tikz,xurl,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem*{definition}{Definition}
+\newtheorem*{remark}{Remark}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\newcommand{\CCZ}{\mathrm{CCZ}}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Nm}{N}
+
+\title[A Barnes--Wall-type norm for odd-prime qudits]{A Barnes--Wall-type norm for odd-prime qudits from Wall's 1962 lattices, with exact values and a controlled-Clifford gate lower bound}
+\author{Aditya Reddy Pullagurla}
+\address{decomposition.ai}
+\date{23 December 2026. DOI: 10.5281/zenodo.25570648. Preprint, not peer reviewed.}
+
+\raggedbottom
+\hbadness=10000
+\begin{document}
+\sloppy
+
+\begin{abstract}
+\sloppy
+Let $p$ be an odd prime, $\zeta=e^{2\pi i/p}$ and $g_p=\sum_{x\in\F_p}\zeta^{x^2}$. In 1962 G.~E.~Wall studied the $\Z[\zeta]$-lattice spanned by the vectors $g_p^{\,n-r}\sum_{x\in C}\zeta^{f(x)}e_x$, where $C$ is an $r$-dimensional affine subspace of $\F_p^n$ and $f$ has degree at most $2$; with the trace form it is a real lattice of dimension $(p-1)p^n$. He described it by $(1-\zeta)$-adic digits and showed that its minimal vectors are exactly these generators up to sign. Up to the factor $g_p^n$ the generators are the $n$-qudit stabilizer states; at $p=3$ this identification and a stabilizer-rank bound drawn from it were given by J.~Prajapati in 2026. Following Kalra and Sinha's Barnes--Wall norm for qubits, we define $\cN^{(p)}(\phi)$ as the least trace norm of a lattice vector proportional to $\phi$, and prove: $\cN^{(p)}\ge1$ with equality exactly on stabilizer states, and it is Clifford invariant; $\cN^{(p)}(\phi_1\otimes\phi_2)\le\frac{p-1}{2}\cN^{(p)}(\phi_1)\cN^{(p)}(\phi_2)$, with the factor $\frac{p-1}{2}$ removable for $p=3$ or when $\phi_1$ has a Galois-balanced minimiser, while for $p=5$ the vector $v=2\ket0+(\zeta+\zeta^{-1})\ket1$ has $\cN^{(5)}(v)=11/2$ and $\cN^{(5)}(v\otimes v)=63/2>121/4$ (the qubit norm is multiplicative); for a measurement of one qudit in a stabilizer basis, the post-measurement vectors satisfy $\sum_b\cN^{(p)}(\phi_b)\le p\,\cN^{(p)}(\phi)$, and on two qutrits in the state $\ket{S}^{\otimes2}$, $\ket S=(\ket1-\ket2)/\sqrt2$, both possible outcomes raise $\cN^{(3)}$ from $4/3$ to $2$; a controlled-Clifford gate multiplies $\cN^{(p)}$ by at most $p$, and $\cN^{(p)}(\ket{\CCZ_p}^{\otimes m})=p^m$ for all odd $p$ and $m\ge1$, so a Clifford circuit with controlled-Clifford gates, clean ancillas and one-qudit stabilizer-basis measurements whose outcomes are, on every run, deterministic or of full support needs at least $m$ controlled-Clifford gates to prepare $\ket{\CCZ_p}^{\otimes m}$, and $m$ gates suffice (for circuits whose only non-Clifford gates are $\CCZ_p$, an odd-prime version of the stabilizer nullity of Beverland, Campbell, Howard and Kliuchnikov would plausibly give the same count; the bound for controlled-Clifford gates $C(U)$ with arbitrary Clifford $U$ is what is added here); for qutrits $\cN^{(3)}(\ket{N}^{\otimes n})=2^n$ for the Norrell state and $\cN^{(3)}(\ket S^{\otimes n})=2^n/3^{\lfloor n/2\rfloor}$; and an approximate version satisfies $\cN^{(p)}_{\delta+\delta_0}\le\frac{p+1}{12}(1+\delta_0^{-1})^2\chi^{(p)}_\delta$, by rounding in the lattice $A_{p-1}^*$. The finite values are computed twice, by a PARI/gp lattice computation and by exact Python arithmetic, and stress-tested by an independent reconstruction of the lattices and 7 mutations. Wall's results, Prajapati's identification and the extent-versus-rank bounds that the lattice gives are not claimed here; for $p\ge5$ those extent bounds are weaker than bounds already posted by others.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and prior work}\label{sec:intro}
+
+\textbf{Wall's lattices.} Barnes and Wall constructed lattices in dimension $2^n$, and Wall \cite{Wal62} determined their minimal vectors and then replaced $2$ by an odd prime $p$, obtaining positive forms in $(p-1)p^n$ variables. For $p$ odd he defined the principal lattice $\Lambda^{(1)}\subset\Z[\zeta]^{p^n}$ as the dual of a second lattice $\Lambda^{(2)}$ modulo $g_p^n$, and proved \cite[p.~210]{Wal62} that $\Lambda^{(1)}$ is the integral span of the vectors $|C_r;f|=g_p^{\,n-r}[C_r;f]$, $[C_r;f]=\sum_{\beta\in C_r}\zeta^{f(\beta)}e_\beta$ \cite[(4.1.1)]{Wal62}, where $C_r$ runs over the $r$-dimensional cosets in $\F_p^n$, $f$ over functions of degree at most $2$ on $C_r$, and $g_p=\sum_{i=0}^{p-1}\zeta^{i^2}$ is the Gauss sum, which Wall denotes $\theta$ \cite[(2.2.4)]{Wal62}. He showed that $\Lambda^{(1)}$ is the set of integral vectors whose $\Pi$-adic digits $Q_i$, $\Pi=\zeta-1$, have degree at most $2i$ \cite[(4.1.4), (4.1.5)]{Wal62}; he introduced the real metric $x*y=\operatorname{tr}\sum_\alpha\bar x_\alpha y_\alpha$ \cite[(4.2.5)]{Wal62}, for which $\Lambda^{(1)}$ is a lattice in dimension $(p-1)p^n$; and he proved that its minimal vector pairs are the vectors $\pm|C_r;f|$ \cite[Theorem~4.3.1]{Wal62}.
+
+\textbf{Stabilizer states.} We have $|C_r;f|=g_p^n\cdot g_p^{-r}\sum_{x\in C_r}\zeta^{f(x)}\ket x$, and $g_p^{-r}\sum_{x\in C_r}\zeta^{f(x)}\ket x$ is an $n$-qudit stabilizer state, normalised at every Galois embedding. Hence $g_p^{-n}\Lambda^{(1)}$ is the $\Z[\zeta]$-span $\cB^{(p)}_n$ of the stabilizer states, and its minimal vectors (for the trace form) are the stabilizer states times $\pm\zeta^c$. For qubits the analogous facts for the Barnes--Wall lattices are due to Kliuchnikov and Schönnenbeck \cite{KS24}, who also computed the qutrit and ququint lattices in a few small cases and remarked that the qutrit analogue lacks their tensor-product structure \cite[Appendix~A, Section~5]{KS24}. For $p=3$, Prajapati \cite{Pra26} identified Wall's lattice with the span of phase-adjusted qutrit stabilizer states, used Wall's minimum to bound the stabilizer fidelity of a state of stabilizer rank $k$ from below, and deduced that the stabilizer rank of $\ket S^{\otimes t}$ grows at least like $t/\log t$.
+
+\textbf{The Barnes--Wall norm.} Kalra and Sinha \cite{KaS26} defined, for $n$-qubit states, the Barnes--Wall norm $\cN(\phi)=\min\{\|c\phi\|_2^2: c\phi\in BW_n\}$ \cite[Definition~34]{KaS26} and an approximate variant \cite[Definition~35]{KaS26}, proved that $\cN\ge1$ with equality only for stabilizer states, that $\cN$ is multiplicative under tensor products and behaves well under Pauli measurements \cite[Theorem~39]{KaS26}, that $\cN_{\delta+\delta_0}\le 2k/\delta_0^2$ when the approximate stabilizer rank is at most $k$ \cite[Theorem~42]{KaS26}, and that $\cN\le2^m$ for a state prepared with $m$ controlled-$S$ gates \cite[Theorem~43]{KaS26}. Their Problem~59 asks for a generalisation to $\Z[e^{i\pi/4}]$, where the Euclidean length is useless because the ring is dense in $\C$. For $\Z[\zeta_p]$ the same obstacle occurs once $p\ge5$; the trace form, as in Wall's metric, removes it.
+
+\textbf{This note.} We define $\cN^{(p)}$ with Wall's lattice and the trace form and work out its properties (Section~\ref{sec:results}): faithfulness and Clifford invariance (Proposition~\ref{prop:basic}), tensor products (Proposition~\ref{prop:basic} and Proposition~\ref{prop:p5}), measurements (Theorem~\ref{thm:meas} and Proposition~\ref{prop:partial}), controlled-Clifford gates and the exact value on $\ket{\CCZ_p}^{\otimes m}$ (Theorem~\ref{thm:ccz}), exact qutrit values (Theorem~\ref{thm:qutrit}), and an approximate version (Theorem~\ref{thm:approx}). Table~\ref{tab:known} compares these with the qubit statements of \cite{KaS26}, and Figure~\ref{fig:values} shows the exact values.
+
+\textbf{What is not claimed.} The lattice, its digit description and its minimal vectors are Wall's \cite{Wal62}; the identification with qutrit stabilizer states is Prajapati's \cite{Pra26}. The lattice also gives extent-versus-rank bounds by the argument of \cite{KaS26,Pra26}: if $\psi=\sum_{j\le k}c_j\ket{s_j}$ with linearly independent stabilizer states, then $\|c\|_1^2\le k^{O(pk)}$. Since the stabilizer extent $\xi(\psi)$ is at most $\|c\|_1^2$, this bounds $\xi$ by $k^{O(pk)}$ for states of stabilizer rank $k$. For $p\ge5$ this is weaker than what follows from the recursion of Ma and Liu for every prime \cite[Theorem~6.3(1)]{ML26}, which bounds the largest stabilizer extent of a state of stabilizer rank at most $k$; unrolling the recursion (with its parameter $s_0$ of order $2\log_p(2k)$) gives a bound exponential in $k$. Also, the resulting lower bounds of order $n/\log n$ on approximate stabilizer rank are weaker than their $\Omega(n^2/\log_pn)$ bounds \cite[Proposition~7.2]{ML26} and than Zhong's exponential bounds under stated hypotheses \cite{Zho26} (both unrefereed records); for qubits Sinha and Lovitz \cite{SL26} improved the extent bound to $2^{O(\sqrt{k\log k})}$. We do not claim any of these bounds.
+
+\textbf{Comparison with stabilizer nullity.} For qubits, Beverland, Campbell, Howard and Kliuchnikov define the stabilizer nullity $\nu(\psi)=n-\log_2|\mathrm{Stab}\,\psi|$, where $\mathrm{Stab}\,\psi$ is the group of Pauli operators fixing $\psi$, and show that it is invariant under Clifford unitaries, does not increase under Pauli measurements and is additive under tensor products \cite[Definition~2.2, Proposition~2.3]{BCHK20}; they also compute $\nu(\ket{\CCZ})=3$. We did not find an odd-prime version in the literature. Put $\nu(\psi)=n-\log_p|\mathrm{Stab}\,\psi|$ for odd $p$. The state $\ket{\CCZ_p}$ has trivial Pauli stabilizer group (checked for $p=3,5,7$ by \texttt{check\_values.py}), so $\nu=3$ on it. A gate that is diagonal in the computational basis and acts on $3$ qudits fixes every element of $\mathrm{Stab}\,\psi$ that acts on those qudits by a power of $Z$; these elements form a subgroup of index at most $p^3$, so the gate raises $\nu$ by at most $3$. If $\nu$ also has the other properties above for odd $p$ (we expect so, but have not checked), circuits whose only non-Clifford gates are $\CCZ_p$ need $t\ge m$ to prepare $\ket{\CCZ_p}^{\otimes m}$, and for them Theorem~\ref{thm:ccz}(c) is plausibly not new. What it adds is the bound for controlled-Clifford gates $C(U)$ with $U$ any Clifford operation on any number of qudits (the same counting lets $\nu$ rise by up to twice the number of qudits on which a non-diagonal gate acts), and, for $\ket N^{\otimes n}$, the count $\lceil n\log_32\rceil$ of Theorem~\ref{thm:qutrit}, where the counting above gives at most $t\ge n/3$ for diagonal three-qudit gates ($\nu(\ket N^{\otimes n})\le n$). Mana \cite{VMGE14} is another odd-prime monotone; we have not compared with it.
+
+\textbf{Search.} We searched arXiv, OpenAlex (including the works citing \cite{KaS26} and \cite{Wal62}), TheoremSearch, zbMATH Open, Zenodo, GitHub (repositories and code) and the web on 23 December 2026 for qudit versions of the Barnes--Wall norm, lattice norms on qudit states, and exact values of magic measures on $\ket{\CCZ_p}^{\otimes m}$, $\ket N^{\otimes n}$ and $\ket S^{\otimes n}$ (queries and hits in the archived log; the arXiv channel of our search tool was rate-limited on every query and the arXiv searches were repeated by hand; zbMATH Open failed on one of seven queries; the citation services returned no usable list of works citing Kalra and Sinha, and we checked the four citing works listed on the journal page instead). We found no earlier statement of the results of Section~\ref{sec:results}. This is not a claim of priority.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\input{figures/fig1.tex}
+\end{tikzpicture}
+\caption{Exact values of $\log_3\cN^{(3)}$ against the number of qutrits: $\ket N^{\otimes n}$ (circles, solid), $\ket S^{\otimes n}$ (squares, dashed) and $\ket{\CCZ_3}^{\otimes m}$ on $3m$ qutrits (triangles). By Theorem~\ref{thm:ccz}, a value $t$ means that at least $\lceil t\rceil$ controlled-Clifford gates are needed (for the circuits described there); for $\ket{\CCZ_3}^{\otimes m}$ this is tight. Values from Theorems~\ref{thm:ccz} and~\ref{thm:qutrit}; those for $n\le3$ are also computed by \texttt{verify/check\_lattice.gp}. Drawn by \texttt{paper/figures/make\_fig1.py}.}
+\label{fig:values}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Lattice norms on stabilizer-state lattices. Statements were read in the sources (Section~\ref{sec:scope}).}
+\label{tab:known}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{2.1cm}>{\raggedright\arraybackslash}p{9.2cm}@{}}
+\toprule
+Source & Setting & Statement \\
+\midrule
+\cite{KS24} & qubits, $\Q(\zeta_{2^m})$, $m\ge2$ & minimal vectors of the Barnes--Wall lattice are stabilizer states \\
+\cite{Wal62} & odd $p$ & $\Lambda^{(1)}$ is the span of the vectors $|C_r;f|$ (p.~210); digit description (4.1.5); minimal vector pairs $\pm|C_r;f|$ (Theorem~4.3.1) \\
+\cite{Pra26} & $p=3$ & Wall's lattice is the span of phase-adjusted qutrit stabilizer states; rank of $\ket S^{\otimes t}$ is $\Omega(t/\log t)$ \\
+\cite{KaS26} & qubits & $\cN\ge1$, equality only for stabilizer states; $\cN(\phi\otimes\psi)=\cN(\phi)\cN(\psi)$; Pauli measurement properties (Thm.~39); $\cN_{\delta+\delta_0}\le2k/\delta_0^2$ (Thm.~42); $\cN\le2^m$ after $m$ controlled-$S$ gates (Thm.~43) \\
+\midrule
+This note & odd $p$ & $\cN^{(p)}\ge1$, equality exactly on stabilizer states (Prop.~\ref{prop:basic}); $\cN^{(p)}(\phi_1\otimes\phi_2)\le\frac{p-1}2\cN^{(p)}(\phi_1)\cN^{(p)}(\phi_2)$, not sub-multiplicative for $p=5$ (Prop.~\ref{prop:p5}); $\sum_b\cN^{(p)}(\phi_b)\le p\cN^{(p)}(\phi)$ (Thm.~\ref{thm:meas}), both outcomes can increase $\cN^{(3)}$ (Prop.~\ref{prop:partial}); $\cN^{(p)}\le p^t$ after $t$ controlled-Clifford gates, $\cN^{(p)}(\ket{\CCZ_p}^{\otimes m})=p^m$ (Thm.~\ref{thm:ccz}); $\cN^{(3)}(\ket N^{\otimes n})=2^n$, $\cN^{(3)}(\ket S^{\otimes n})=2^n/3^{\lfloor n/2\rfloor}$ (Thm.~\ref{thm:qutrit}); $\cN^{(p)}_{\delta+\delta_0}\le\frac{p+1}{12}(1+\delta_0^{-1})^2k$ (Thm.~\ref{thm:approx}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Setting and the results of Wall used here}\label{sec:setting}
+
+Fix an odd prime $p$, $\zeta=e^{2\pi i/p}$, $K=\Q(\zeta)$, $\cO=\Z[\zeta]$, $\theta=1-\zeta$ and $\Pi=\zeta-1=-\theta$ (so $(\theta)$ is the prime of $\cO$ above $p$, $\Nm_{K/\Q}(\theta)=p$, $\cO/(\theta)=\F_p$), and $g=g_p=\sum_{x\in\F_p}\zeta^{x^2}$. Then $g^2=\bigl(\tfrac{-1}{p}\bigr)p$, $|\sigma(g)|^2=p$ for every embedding $\sigma$ of $K$, and $(g)=(\theta)^{(p-1)/2}$. Let $\sigma_1=\mathrm{id},\dots,\sigma_m$, $m=(p-1)/2$, represent the embeddings up to complex conjugation, and for $v\in K^{p^n}$ put
+\[
+\|v\|_\Phi^2=\frac1m\sum_{a=1}^m\|\sigma_a(v)\|_2^2=\frac1{p-1}\Tr_{K/\Q}\Bigl(\sum_x v_x\bar v_x\Bigr).
+\]
+This is Wall's metric \cite[(4.2.5)]{Wal62} divided by $p-1$. For $p=3$, $\|v\|_\Phi=\|v\|_2$.
+
+A \emph{Gauss-normalised stabilizer state} is $\ket{\tilde s(t,U,q)}=g^{-\dim U}\sum_{x\in t+U}\zeta^{q(x)}\ket x$ with $U\le\F_p^n$ a subspace, $t\in\F_p^n$ and $\deg q\le2$; every $n$-qudit stabilizer state is a multiple of one of these, and $\|\sigma_a\ket{\tilde s}\|_2=1$ for every $a$. Let $\cS_n^{(p)}$ be the set of these vectors up to the factors $\pm\zeta^c$, and $\cB_n^{(p)}$ their $\cO$-span. Since Wall's generators are $|C_r;f|=g^n\ket{\tilde s}$, $\cB_n^{(p)}=g^{-n}\Lambda^{(1)}$ in the notation of \cite{Wal62}. The Clifford group, generated by $F=g^{-1}(\zeta^{ab})_{a,b}$, $P=\operatorname{diag}(\zeta^{a^2})$, the Pauli operators and the SUM gate, maps $\pm\zeta^c\cS_n^{(p)}$ onto itself and acts isometrically for $\|\cdot\|_\Phi$; so $\cB_n^{(p)}$ is Clifford invariant. We use the following results of Wall, translated by $\Lambda^{(1)}=g^n\cB^{(p)}_n$ and $g=\pm\text{unit}\cdot\theta^{(p-1)/2}$.
+
+\begin{theorem}[Wall]\label{thm:wall-min}
+\cite[Theorem~4.3.1]{Wal62}. Every nonzero $v\in\cB_n^{(p)}$ has $\|v\|_\Phi\ge1$, with equality if and only if $v=\pm\zeta^c\ket{\tilde s}$ for a Gauss-normalised stabilizer state $\ket{\tilde s}$.
+\end{theorem}
+
+\begin{lemma}[Wall]\label{lem:wall-digits}
+\cite[(4.1.4), (4.1.5)]{Wal62}, one inclusion. Let $v\in\cB_n^{(p)}$ and $k\ge1$ with $w=\theta^kv\in\cO^{p^n}$, and let $\bar w:\F_p^n\to\F_p$ be its reduction modulo $\theta$. Then $\bar w$ is a polynomial function of degree at most $n(p-1)-2k$ (so $\bar w=0$ if $2k>n(p-1)$).
+\end{lemma}
+
+\begin{proof}[Translation]
+$x=g^nv\in\Lambda^{(1)}$ and $x=u\,\Pi^{i_0}w$ with $u$ a unit and $i_0=\frac{n(p-1)}2-k$. If $\bar w\neq0$, the lowest nonzero $\Pi$-adic digit of $x$ is $Q_{i_0}=\bar u\,\bar w$, and \cite[(4.1.4), (4.1.5)]{Wal62} give $\deg Q_{i_0}\le2i_0$; integrality of $x$ forces $i_0\ge0$.
+\end{proof}
+
+\begin{lemma}\label{lem:int}
+For all $u,v\in\cB_n^{(p)}$, $g^n\langle u|v\rangle\in\cO$. Moreover $\cB_{n_1}^{(p)}\otimes\cB_{n_2}^{(p)}\subseteq\cB_{n_1+n_2}^{(p)}$, and $\cO^{p^n}\subseteq\cB_n^{(p)}$.
+\end{lemma}
+
+\begin{proof}
+It suffices to take $u=\ket{\tilde s_1}$, $v=\ket{\tilde s_2}$. There is a Clifford $C$ with $C\ket{\tilde s_1}=\epsilon\ket{0^n}$, $\epsilon=\pm\zeta^c$: the permutation $\ket x\mapsto\ket{Ax+c}$ for a suitable $A\in GL_n(\F_p)$, $c\in\F_p^n$ (a Clifford operation, since it maps Pauli operators to Pauli operators) moves the coset $t+U$ to $\{x_{r+1}=\dots=x_n=0\}$, a diagonal Clifford ($\zeta^{q(x)}$ with $\deg q\le2$ is a product of powers of $P$, $Z$ and controlled-$Z$) removes the phase, and $F^{-1}$ on the first $r$ qudits maps $g^{-r}\sum_{x\in\F_p^r}\ket x$ to $\ket{0^r}$. Clifford gates preserve inner products; write $C\ket{\tilde s_2}=\epsilon'\ket{\tilde s(t',U',q')}$. Then $g^n\langle\tilde s_1|\tilde s_2\rangle=\bar\epsilon\epsilon'g^{n-\dim U'}\zeta^{q'(0)}\mathbf 1[0\in t'+U']\in\cO$. Tensor products of Gauss-normalised stabilizer states are Gauss-normalised stabilizer states, and $\ket x=\ket{\tilde s(x,0,0)}$.
+\end{proof}
+
+\section{Results}\label{sec:results}
+
+\begin{definition}
+For nonzero $\phi\in(\C^p)^{\otimes n}$ let $\cN^{(p)}(\phi)=\inf\{\|v\|_\Phi^2: 0\neq v\in\cB_n^{(p)}\cap\C^\times\phi\}\in[1,\infty]$. It is finite exactly when $\phi\in\C^\times K^{p^n}$, and then the infimum is attained, since $\cB_n^{(p)}$ is discrete for $\|\cdot\|_\Phi$. For a unit vector $\phi$ and $\delta\in[0,1)$ let $\cN^{(p)}_\delta(\phi)=\inf\{\|v\|_\Phi^2:0\neq v\in\cB_n^{(p)},\ \exists c\in\C^\times\ \|c^{-1}v-\phi\|_2\le\delta\}$. Call $v\in K^{p^n}$ \emph{Galois-balanced} if $\|\sigma_a(v)\|_2$ does not depend on $a$; for $p=3$ every vector is, and so are all stabilizer states.
+\end{definition}
+
+\begin{proposition}\label{prop:basic}
+(1) $\cN^{(p)}(\phi)\ge1$, with equality if and only if $\phi$ is a multiple of a stabilizer state; $\cN^{(p)}(C\phi)=\cN^{(p)}(\phi)$ for every Clifford $C$.
+(2) $\cN^{(p)}(\phi_1\otimes\phi_2)\le\frac{p-1}2\cN^{(p)}(\phi_1)\cN^{(p)}(\phi_2)$; if $p=3$, or if $\phi_1$ has a Galois-balanced minimiser, then $\cN^{(p)}(\phi_1\otimes\phi_2)\le\cN^{(p)}(\phi_1)\cN^{(p)}(\phi_2)$. In particular $\cN^{(p)}(\phi\otimes\ket0)=\cN^{(p)}(\phi)$.
+\end{proposition}
+
+\begin{proof}
+(1) is Theorem~\ref{thm:wall-min} and Clifford invariance of $\cB_n^{(p)}$ and $\|\cdot\|_\Phi$. (2) Let $v_i$ attain $\cN^{(p)}(\phi_i)$; $v_1\otimes v_2\in\cB^{(p)}$ by Lemma~\ref{lem:int}. With $A_a=\|\sigma_a v_1\|_2^2$, $B_a=\|\sigma_a v_2\|_2^2$, $\|v_1\otimes v_2\|_\Phi^2=\frac1m\sum_aA_aB_a\le\frac1m(\sum_aA_a)(\sum_aB_a)=m\|v_1\|_\Phi^2\|v_2\|_\Phi^2$, and if $A_a$ is constant the middle term equals $\|v_1\|_\Phi^2\|v_2\|_\Phi^2$. For $\phi\otimes\ket0$, the reverse inequality is Theorem~\ref{thm:meas}(b) below.
+\end{proof}
+
+\begin{theorem}\label{thm:meas}
+Let $\phi\in\C^\times K^{p^{n+1}}$ and measure the first qudit in one of the $p+1$ stabilizer bases; let $\phi_b$ ($b\in\F_p$) be the unnormalised post-measurement vectors and $s=|\{b:\phi_b\neq0\}|$.
+(a) $\sum_{b:\phi_b\ne0}\cN^{(p)}(\phi_b)\le p\,\cN^{(p)}(\phi)$; hence some outcome has $\cN^{(p)}(\phi_b)\le\frac ps\cN^{(p)}(\phi)$, and if $s=p$ some outcome has $\cN^{(p)}(\phi_b)\le\cN^{(p)}(\phi)$.
+(b) If $s=1$, with outcome $b_0$, then $\cN^{(p)}(\phi_{b_0})=\cN^{(p)}(\phi)$.
+\end{theorem}
+
+\begin{proof}
+By Clifford invariance we may measure in the computational basis. Let $v=\sum_b\ket b\otimes v_b\in\cB_{n+1}^{(p)}$ attain $\cN^{(p)}(\phi)$. Fixing the first coordinate of a generator $\ket{\tilde s(t,U,q)}$ gives either one nonzero slice, which is a generator of $\cB^{(p)}_n$ (if $U$ lies in $\{x_1=0\}$), or $p$ slices in $g^{-1}\cB_n^{(p)}$ (otherwise, since the dimension drops by one); so $gv_b\in\cB_n^{(p)}\cap\C^\times\phi_b$. As $|\sigma(g)|^2=p$,
+$\sum_{b:\phi_b\ne0}\cN^{(p)}(\phi_b)\le\sum_b\|gv_b\|_\Phi^2=p\|v\|_\Phi^2$. For (b), $v=\ket{b_0}\otimes v_{b_0}$ and $(F\otimes I)v=\sum_bg^{-1}\zeta^{bb_0}\ket b\otimes v_{b_0}\in\cB^{(p)}_{n+1}$; its slices lie in $g^{-1}\cB_n^{(p)}$, so $v_{b_0}\in\cB_n^{(p)}$ and $\cN^{(p)}(\phi_{b_0})\le\|v_{b_0}\|_\Phi^2=\cN^{(p)}(\phi)$. Conversely $\ket{b_0}\otimes(\cdot)$ maps $\cB^{(p)}_n$ into $\cB^{(p)}_{n+1}$ isometrically (Lemma~\ref{lem:int}).
+\end{proof}
+
+\begin{theorem}\label{thm:ccz}
+Let $\ket{\CCZ_p}=g^{-3}\sum_{x,y,z\in\F_p}\zeta^{xyz}\ket{x,y,z}$.
+(a) For a controlled-Clifford gate $C(U):\ket z\otimes\ket\psi\mapsto\ket z\otimes U^z\ket\psi$ with $U$ Clifford on the other qudits (for example $\CCZ_p$, whose $U$ is the controlled-$Z$ gate, or the qudit Toffoli gate, whose $U$ is SUM), $\cN^{(p)}(C(U)\phi)\le p\,\cN^{(p)}(\phi)$.
+(b) $\cN^{(p)}(\ket{\CCZ_p}^{\otimes m})=p^m$ for every odd prime $p$ and every $m\ge1$.
+(c) Consider a circuit that starts from $\ket{0^N}$ and uses Clifford gates, $t$ controlled-Clifford gates, ancillas in $\ket0$ and one-qudit measurements in stabilizer bases whose outcomes are, on every run, deterministic ($s=1$) or of full support ($s=p$), with outcome-dependent later gates. If on every run it outputs $\phi$ (on some qudits, the others in $\ket0$ or discarded after a deterministic measurement), then $t\ge\log_p\cN^{(p)}(\phi)$. For $\ket{\CCZ_p}^{\otimes m}$ this gives $t\ge m$, and $m$ gates $\CCZ_p$ applied to $\ket{+}^{\otimes3m}$ prepare it.
+\end{theorem}
+
+\begin{proof}
+(a) Write $v=\sum_z\ket z\otimes v_z$ for a minimiser; as in Theorem~\ref{thm:meas}, $gv_z\in\cB^{(p)}$. Then $gC(U)v=\sum_z\ket z\otimes U^z(gv_z)\in\cB^{(p)}$, and since every $\sigma_a(U^z)$ is unitary, $\|gC(U)v\|_\Phi^2=p\|v\|_\Phi^2$.
+
+(b) Upper bound: $g\ket{\CCZ_p}=\sum_z\ket z\otimes g^{-2}\sum_{x,y}\zeta^{zxy}\ket{x,y}$, and each slice is a Gauss-normalised two-qudit stabilizer state; so $g\ket{\CCZ_p}\in\cB_3^{(p)}$, it is Galois-balanced with $\|\sigma_a(g\ket{\CCZ_p})\|_2^2=p$, and $(g\ket{\CCZ_p})^{\otimes m}\in\cB^{(p)}_{3m}$ has $\|\cdot\|_\Phi^2=p^m$. Lower bound: let $v=\alpha\ket{\CCZ_p}^{\otimes m}\in\cB^{(p)}_{3m}$, $\alpha\in K^\times$. Pairing with $\ket{0^{3m}}$ in Lemma~\ref{lem:int} gives $\alpha=g^{3m}\langle0^{3m}|v\rangle\in\cO$. Pairing with $\ket{\tilde s(0,\F_p^{3m},0)}=g^{-3m}\sum_x\ket x$ gives $\pm g^{-3m}\alpha G_p^m\in\cO$ with $G_p=\sum_{x,y,z}\zeta^{xyz}$. The slice $z=0$ contributes $p^2$ and each slice $z\ne0$ contributes $p$ (only $x=0$ survives the sum over $y$), so $G_p=p(2p-1)$ and $v_\theta(G_p)=p-1$. Hence $v_\theta(\alpha)\ge3m\frac{p-1}2-m(p-1)=m\frac{p-1}2$, so $\beta=\alpha/g^m\in\cO\setminus\{0\}$. By the arithmetic--geometric mean inequality over the $p-1$ embeddings, $\|v\|_\Phi^2=p^m\cdot\frac1{p-1}\sum_\sigma|\sigma(\beta)|^2\ge p^m|\Nm_{K/\Q}(\beta)|^{2/(p-1)}\ge p^m$.
+
+(c) Start with $\cN^{(p)}(\ket{0^N})=1$. Clifford gates and adding ancillas in $\ket0$ do not change $\cN^{(p)}$ (Proposition~\ref{prop:basic}), each controlled-Clifford gate multiplies it by at most $p$ by (a), and a deterministic or full-support measurement has an outcome that does not increase it (Theorem~\ref{thm:meas}). Following such outcomes gives a run on which $\cN^{(p)}(\text{output})\le p^t$; removing qudits in $\ket0$ does not change $\cN^{(p)}$ by Theorem~\ref{thm:meas}(b). The construction for $\ket{\CCZ_p}^{\otimes m}$ is immediate.
+\end{proof}
+
+\begin{theorem}\label{thm:qutrit}
+Let $\ket N=(-\ket0+2\ket1-\ket2)/\sqrt6$ and $\ket S=(\ket1-\ket2)/\sqrt2$ in $\C^3$ (the Norrell and Strange states of \cite[Section~IV]{VMGE14}). For every $n\ge1$, $\cN^{(3)}(\ket N^{\otimes n})=2^n$ and $\cN^{(3)}(\ket S^{\otimes n})=2^n/3^{\lfloor n/2\rfloor}$. Hence the circuits of Theorem~\ref{thm:ccz}(c) need at least $\lceil n\log_32\rceil$ controlled-Clifford gates to prepare $\ket N^{\otimes n}$, and $\cN^{(3)}$ is strictly sub-multiplicative on $\ket S\otimes\ket S$ ($4/3<4$).
+\end{theorem}
+
+\begin{proof}
+For $p=3$, $\cO=\Z[\omega]$ is a principal ideal domain, $\theta\bar\theta=3$, and $\|v\|_\Phi=\|v\|_2$. Since $Z^2F(-\ket0+2\ket1-\ket2)=-g(\ket1+\ket2)$, $\ket N$ is Clifford equivalent to $\ket1+\ket2$; let $u_N=(\ket1+\ket2)^{\otimes n}\in\cO^{3^n}\subseteq\cB_n^{(3)}$, $\|u_N\|_2^2=2^n$. If $\alpha u_N\in\cB^{(3)}_n$ then $\alpha\in g^{-n}\cO$ (the coordinate at $1^n$ is $1$ and $\cB^{(3)}_n\subseteq g^{-n}\cO^{3^n}$), so $\alpha=\beta\theta^{-k}$ with $\theta\nmid\beta$ and $k\le n$. If $k\ge1$, the reduction of $\theta^k\alpha u_N$ is $\bar\beta\prod_ix_i^2$, of degree $2n>2n-2k$, contradicting Lemma~\ref{lem:wall-digits}. So $\alpha\in\cO\setminus\{0\}$ and $\|\alpha u_N\|_2^2\ge2^n$.
+
+For $\ket S$ let $u_S=(\ket1-\ket2)^{\otimes n}$. With $\ket{\Phi^\pm}=g^{-1}\sum_x\ket{x,\pm x}\in\cS_2^{(3)}$, $\ket{\Phi^+}-\ket{\Phi^-}=g^{-1}(\ket1-\ket2)^{\otimes2}$, so $(\ket{\Phi^+}-\ket{\Phi^-})^{\otimes\lfloor n/2\rfloor}\otimes(\ket1-\ket2)^{\otimes(n\bmod2)}=g^{-\lfloor n/2\rfloor}u_S\in\cB_n^{(3)}$, of squared norm $2^n/3^{\lfloor n/2\rfloor}$. (Two-term stabilizer decompositions of $\ket S^{\otimes2}$ are known: Labib and Russo \cite[Theorem~2]{LR26} give one with two other stabilizer states.) Conversely, if $\alpha u_S\in\cB_n^{(3)}$ with $\alpha=\beta\theta^{-k}$, $\theta\nmid\beta$, $k\ge1$, then the reduction of $u_S$ is $\prod_ix_i$, of degree $n$, so Lemma~\ref{lem:wall-digits} gives $n\le2n-2k$, $k\le\lfloor n/2\rfloor$, and $|\alpha|^2\ge3^{-\lfloor n/2\rfloor}$.
+\end{proof}
+
+\begin{proposition}\label{prop:partial}
+Measuring one qutrit of $\ket S\otimes\ket S$ in the computational basis gives outcome $0$ with probability $0$ and outcomes $1,2$ with probability $1/2$ each, with post-measurement states $\pm\ket S$. So $s=2$, both outcomes have $\cN^{(3)}=2>4/3=\cN^{(3)}(\ket S^{\otimes2})$, and the bound $\sum_b\cN^{(3)}(\phi_b)=4=3\cdot\frac43$ of Theorem~\ref{thm:meas}(a) is attained. In particular the inequality $\cN(\phi)\ge\mathbb E[\cN(\psi)]$, stated for qubit Pauli measurements in \cite[Theorem~39(vi)]{KaS26}, fails for this qutrit measurement ($\mathbb E=2>4/3$).
+\end{proposition}
+
+\begin{proof}
+Theorem~\ref{thm:qutrit} with $n=1,2$, and the slices of $(\ket1-\ket2)^{\otimes2}$.
+\end{proof}
+
+\begin{proposition}\label{prop:p5}
+Let $p=5$, $\alpha=\zeta+\zeta^{-1}$ (a unit) and $v=2\ket0+\alpha\ket1\in\cO^5$. Then $\cN^{(5)}(v)=11/2$ and $\cN^{(5)}(v\otimes v)=63/2>121/4=\cN^{(5)}(v)^2$.
+\end{proposition}
+
+\begin{proof}
+Let $\lambda\in K^\times$ with $\lambda v\in\cB_1^{(5)}\subseteq g^{-1}\cO^5$. The coordinate $\lambda\alpha$ gives $\lambda\in\theta^{-2}\cO$. If $k=-v_\theta(\lambda)\ge1$, the reduction of $\theta^k\lambda v$ is $c\,(2,2,0,0,0)$ with $c\neq0$ (since $\alpha\equiv2$), whose coordinate sum $4c$ is nonzero; but by Lemma~\ref{lem:wall-digits} it has degree at most $4-2k\le2$, and a function $\F_5\to\F_5$ of degree at most $3$ has coordinate sum $0$. So $\lambda\in\cO$. The same argument for $v\otimes v$ (coordinate $\alpha^2$ at $(1,1)$, coordinate sum $16c\neq0$, degree at most $8-2k\le6<8$, and a function on $\F_5^2$ of degree less than $8$ sums to $0$) gives $\lambda\in\cO$. At the two embeddings, $|\sigma_{1,2}(\alpha)|^2=(3\mp\sqrt5)/2$, so $\|\sigma_{1,2}v\|^2=(11\mp\sqrt5)/2$ and $\|\sigma_{1,2}(v\otimes v)\|^2=(63\mp11\sqrt5)/2$, with products $29$ and $29^2$. The units are $\pm\zeta^c\alpha^r$; $\|\alpha^rv\|_\Phi^2$ is a strictly convex function of $r$ with values $7,11/2,19/2$ at $r=-1,0,1$, and $\|\alpha^r(v\otimes v)\|_\Phi^2$ takes the values $67/2,63/2,61$; so the minima over units are $11/2$ and $63/2$. A non-unit $\lambda\in\cO$ has $|\Nm(\lambda)|\ge5$ (the rational primes $2,3$ are inert, of norm $16,81$, $5$ is ramified, and every other prime ideal has norm at least $11$), so by the arithmetic--geometric mean inequality $\|\lambda v\|_\Phi^2\ge\sqrt{5\cdot29}>11/2$ and $\|\lambda(v\otimes v)\|_\Phi^2\ge29\sqrt5>63/2$.
+\end{proof}
+
+\begin{lemma}\label{lem:round}
+For every $y\in\C^m\cong\R^{p-1}$ there are $a_0,\dots,a_{p-1}\in\cO$ and weights $\lambda_j\ge0$, $\sum\lambda_j=1$, with $\sum_j\lambda_j\Phi(a_j)=y$ and $\sum_j\lambda_j\|\Phi(a_j)-y\|^2\le\frac{p+1}{12}$, where $\Phi(a)=m^{-1/2}(\sigma_1(a),\dots,\sigma_m(a))$.
+\end{lemma}
+
+\begin{proof}
+The Gram matrix $\langle\Phi(\zeta^r),\Phi(\zeta^s)\rangle=\frac1{p-1}\Tr\zeta^{s-r}$ ($0\le r,s\le p-2$) equals $\frac p{p-1}$ times that of $e_r-\frac1p\mathbf1$ in $A_{p-1}^*$, so $\Phi(\cO)\cong\sqrt{p/(p-1)}\,A_{p-1}^*$, where $A^*_{p-1}$ is the projection of $\Z^p$ to $H=\{\sum_iy_i=0\}$. Let $y\in H$, $\mu=\lfloor y\rfloor$, $f=y-\mu\in[0,1)^p$, and order the coordinates so that $f_{\pi(0)}\le\dots\le f_{\pi(p-1)}$. For $j=0,\dots,p-1$ let $v^{(j)}$ be the projection to $H$ of $\mu+\sum_{r\ge p-j}e_{\pi(r)}$, and put $\lambda_0=1-f_{\pi(p-1)}+f_{\pi(0)}$, $\lambda_j=f_{\pi(p-j)}-f_{\pi(p-j-1)}$ ($j\ge1$). Then $\lambda_j\ge0$, $\sum_j\lambda_j=1$, and coordinate $\pi(r)$ of $\sum_j\lambda_j(\mu+\sum_{r'\ge p-j}e_{\pi(r')})$ is $\mu_{\pi(r)}+f_{\pi(r)}-f_{\pi(0)}$, so after projection $\sum_j\lambda_jv^{(j)}=y$. Let $c_0$ be the projection of $\mu+\sum_r\frac{2r+1}{2p}e_{\pi(r)}$. The coordinates of $v^{(j)}-c_0$ are, up to order, the numbers $\frac{2s-(p-1)}{2p}$, $s=0,\dots,p-1$ (adding $1$ on the top $j$ coordinates and recentring is a cyclic shift of these values), so $\|v^{(j)}-c_0\|^2=\sum_s\bigl(\frac{2s-(p-1)}{2p}\bigr)^2=\frac{p^2-1}{12p}=:R^2$ for every $j$. Hence $\sum_j\lambda_j\|v^{(j)}-y\|^2=\sum_j\lambda_j\|v^{(j)}-c_0\|^2-\|y-c_0\|^2\le R^2$. Scaling by $\frac p{p-1}$ gives $\frac{p+1}{12}$.
+\end{proof}
+
+\begin{theorem}\label{thm:approx}
+For every unit $\phi\in(\C^p)^{\otimes n}$, $\delta\ge0$ and $\delta_0>0$ with $\delta+\delta_0<1$: $\cN^{(p)}_{\delta+\delta_0}(\phi)\le\frac{p+1}{12}\bigl(1+\delta_0^{-1}\bigr)^2\chi_\delta^{(p)}(\phi)$, where $\chi^{(p)}_\delta(\phi)$ is the least $k$ such that some unit vector within $\delta$ of $\phi$ is a combination of $k$ stabilizer states.
+\end{theorem}
+
+\begin{proof}
+Let $\psi=\sum_{j\le k}c_j\ket{\tilde s_j}$ be a unit vector with $\|\psi-\phi\|\le\delta$, $k=\chi_\delta^{(p)}(\phi)$. Put $t=\sqrt{m\frac{p+1}{12}k}/\delta_0$ and round each $Y_j=(tc_j/\sqrt m,0,\dots,0)\in\C^m$ independently by Lemma~\ref{lem:round} to a random $A_j\in\cO$ with $\mathbb E\Phi(A_j)=Y_j$. For $V=\sum_jA_j\ket{\tilde s_j}\in\cB^{(p)}_n$ and $T=m^{-1/2}(t\psi,0,\dots,0)$, independence, zero mean and $\|\sigma_a\ket{\tilde s_j}\|=1$ give $\mathbb E\|\Phi(V)-T\|^2=\sum_j\mathbb E\|\Phi(A_j)-Y_j\|^2\le\frac{p+1}{12}k$ (here $\Phi$ is applied coordinatewise). Fix $v$ with $\|\Phi(v)-T\|\le\sqrt{\frac{p+1}{12}k}$. The first block gives $\|t^{-1}v-\psi\|\le\delta_0$, so $\|t^{-1}v-\phi\|\le\delta+\delta_0<1$ and $v\ne0$, and $\|v\|_\Phi\le\|T\|+\sqrt{\frac{p+1}{12}k}=\sqrt{\frac{p+1}{12}k}\,(\delta_0^{-1}+1)$.
+\end{proof}
+
+For $p=3$ the constant is $\frac13$, compared with $2$ in \cite[Theorem~42]{KaS26} for qubits, where Kalra and Sinha round in $\Z[i]$ and use a scaling variant of $\cN_\delta$.
+
+\section{Verification}\label{sec:verify}
+The archive contains two programs that compute the finite statements by different routes and a stress file (Python~3 with the standard library, and PARI/gp; the Python files refuse to run under \texttt{python3 -O}):
+\begin{verbatim}
+cd verify
+python3 check_values.py
+gp -q check_lattice.gp
+python3 stress.py
+\end{verbatim}
+On an Apple M5 Max laptop (one core; Python 3.15, PARI/gp 2.19.1) they take about 0.4 s, 25 s and 3 s. Their last lines, printed only after every assertion holds, are quoted in the archive README. The programs do not check the proofs.
+
+\texttt{check\_lattice.gp} builds $\cB_n^{(p)}$ as the smallest lattice containing $\cO^{p^n}$ and invariant under the gates $F$, $P$ and SUM, in integer coordinates and Hermite normal form. It asserts Theorem~\ref{thm:wall-min} in the normalisation used here for $(p,n)=(3,1),(5,1),(7,1),(3,2)$ (minimum $1$ and kissing numbers $72$, $300$, $784$, $2160$, equal to $2p\,|\cS_n^{(p)}|$) and that no nonzero vector of $\cB^{(3)}_3$ is shorter than $1$; the values $\cN^{(3)}(\ket N^{\otimes n})=2^n$ and $\cN^{(3)}(\ket S^{\otimes n})=2^n/3^{\lfloor n/2\rfloor}$ for $n\le3$ and $\cN^{(3)}(\ket{\CCZ_3})=3$, by finding the largest $k$ with $\theta^{-k}u$ in the lattice; and, for Proposition~\ref{prop:p5}, that $v\in\cB^{(5)}_1$, $\theta^{-1}v\notin\cB^{(5)}_1$, $v\otimes v\in\cB^{(5)}_2$, $\theta^{-1}(v\otimes v)\notin\cB^{(5)}_2$, and that the minimum of $\lambda\mapsto\|\lambda v\|_\Phi^2$ over $\cO\setminus\{0\}$ is $11/2$, and $63/2$ for $v\otimes v$ (\texttt{qfminim} on an integral quadratic form).
+
+\texttt{check\_values.py} works in $\Z[x]/(x^p-1)$ and with fractions. It asserts $g_p^2=(\frac{-1}p)p$ and $G_p=p(2p-1)$ for $p\le13$; that $g_p\ket{\CCZ_p}$ is Galois-balanced with squared norm $p$ for $p=3,5,7$; the Clifford equivalence and Bell-difference identities and the upper-bound vectors of Theorem~\ref{thm:qutrit} for $n\le6$; the degree conditions used in the lower bounds (Lemma~\ref{lem:wall-digits}) for $\ket N^{\otimes n}$, $\ket S^{\otimes n}$ ($n\le4$) and for Proposition~\ref{prop:p5}; the unit orbit, the products $29$, $29^2$, the non-unit bounds and the smallest norm $5$ of a prime ideal of $\Z[\zeta_5]$; the rounding of Lemma~\ref{lem:round} on $40$ rational points for each $p\in\{3,5,7,11\}$; the slices in Proposition~\ref{prop:partial}, computed from the tensor product; and that no non-identity Pauli operator fixes $\ket{\CCZ_p}$ up to a phase for $p=3,5,7$.
+
+\texttt{stress.py} imports neither program. It rebuilds $\cB^{(p)}_n$ for $(p,n)=(3,1),(3,2),(5,1),(5,2)$ from an explicit enumeration of all stabilizer states (cosets and quadratic phases; it asserts the count $p^n\prod_j(p^j+1)$, e.g.\ $3900$ for $(5,2)$) instead of Clifford gates, by Gaussian elimination modulo $p$, and recomputes the exponents $k$ for $u_N$, $u_S$ ($n\le2$) and the four memberships of Proposition~\ref{prop:p5}. It checks boundary cases (equality in Lemma~\ref{lem:round} at the deep hole for $p\in\{3,5,7,11\}$; the ratio $126/121\le2$ in Proposition~\ref{prop:basic}(2) for the example of Proposition~\ref{prop:p5}), and it requires 7 altered claims to fail an assertion (three memberships that would lower a norm, a wrong exponent $k$, a wrong $G_p$, the rounding of Lemma~\ref{lem:round} at the deep hole checked against a bound smaller by $1\%$, and a stabilizer list with one state removed).
+
+\section{Scope and limits}\label{sec:scope}
+\begin{itemize}
+\item The proofs are on paper and were read by AI referees, not by specialists; the paper is not peer reviewed. Nothing is formalised in a proof assistant. The programs test finite cases.
+\item Theorem~\ref{thm:wall-min} and Lemma~\ref{lem:wall-digits} are Wall's \cite{Wal62}, which we read in the scanned journal version (pages 199--222; the definitions on pages 201 and 209--211, the metric on page 215, Theorem~4.3.1 on page 219). Our translation to the normalisation of this note is the short argument given; \texttt{check\_lattice.gp} confirms the minimal vectors in the cases listed in Section~\ref{sec:verify}.
+\item $\cN^{(p)}$ is not monotone under all stabilizer operations: Proposition~\ref{prop:partial} shows that measurements whose outcomes have partial support can increase it on every outcome, and Proposition~\ref{prop:p5} shows that for $p=5$ it is not sub-multiplicative. The gate-count bound of Theorem~\ref{thm:ccz}(c) is stated only for the circuits described there. It is defined on states with amplitude ratios in $\Q(\zeta_p)$; it is infinite otherwise.
+\item For circuits whose only non-Clifford gates are $\CCZ_p$, the bound $t\ge m$ of Theorem~\ref{thm:ccz}(c) is plausibly also given by an odd-prime stabilizer nullity (Section~\ref{sec:intro}); we have not checked that argument in full. We have not compared with mana \cite{VMGE14} or other qudit monotones.
+\item Extent-versus-rank and subspace-counting bounds obtained from $\cB_n^{(p)}$ are not claimed (Section~\ref{sec:intro}). \cite{Pra26}, \cite{ML26} and \cite{Zho26} are unrefereed; we read the README, theorem notes and manuscript source of \cite{Pra26} (commit 72798a4c7c) and the PDFs of \cite{ML26} (Theorem~6.3, Proposition~7.2) and \cite[Paper~1]{Zho26}. We read \cite{KaS26} in arXiv v3, \cite{KS24} in arXiv v2 (Appendix~A, Section~5), \cite{BCHK20} in arXiv v2 (Section~2.1), \cite{VMGE14} in arXiv (Section~IV), \cite{LR26} in arXiv v1 (Theorem~2), and \cite{SL26} in its abstract.
+\item Search on 23 December 2026: the arXiv channel of the search tool was rate-limited (HTTP 429) on all seven queries, and eight arXiv queries were run by hand; zbMATH Open returned a server error on one of seven queries; the OpenAlex and Semantic Scholar citation services were rate-limited, so the works citing Kalra and Sinha were taken from the journal page (four works, checked by title). Queries, hits and verdicts are in the archived search log.
+\end{itemize}
+
+\section{AI disclosure}
+Text and code were produced with substantial help from AI systems; the author directed the work.
+
+\begingroup\raggedright
+\begin{thebibliography}{99}
+\bibitem{BCHK20} M.~Beverland, E.~Campbell, M.~Howard and V.~Kliuchnikov, Lower bounds on the non-Clifford resources for quantum computations, \emph{Quantum Sci. Technol.} 5 (2020), 035009. doi:10.1088/2058-9565/ab8963, arXiv:1904.01124v2.
+\bibitem{KaS26} A.~R.~Kalra and P.~Sinha, Stabilizer ranks, Barnes Wall lattices and magic monotones, \emph{Quantum} 10 (2026), 2179. doi:10.22331/q-2026-07-29-2179, arXiv:2503.04101v3.
+\bibitem{KS24} V.~Kliuchnikov and S.~Schönnenbeck, Stabilizer operators and Barnes--Wall lattices, preprint, arXiv:2404.17677v2 (2024).
+\bibitem{LR26} F.~Labib and V.~Russo, Stabilizer rank bounds for magic-state orbits, preprint, arXiv:2605.28586v1 (2026).
+\bibitem{ML26} Y.~Ma and B.~Liu, Exact stabilizer ranks of $\ket T^{\otimes5}$, $\ket T^{\otimes6}$, and prime-qudit magic states: zero-computer rigidity, Frobenius--Pigeonhole bounds, and triple-prime certificates, Zenodo record, 20 December 2026. doi:10.5281/zenodo.25472746.
+\bibitem{Pra26} J.~Prajapati, Exact stabilizer fidelity and a linear-over-log rank lower bound for the qutrit Strange state, software repository, commit 72798a4c7c, 16 August 2026 (version 0.2.0 in its citation file; no release tag). \url{https://github.com/infinityscroll/strange-stabilizer-rank}.
+\bibitem{SL26} P.~Sinha and B.~Lovitz, Improved bounds on stabilizer extent and Clifford rank, preprint, arXiv:2610.06819 (2026).
+\bibitem{VMGE14} V.~Veitch, S.~A.~H.~Mousavian, D.~Gottesman and J.~Emerson, The resource theory of stabilizer quantum computation, \emph{New J. Phys.} 16 (2014), 013009. doi:10.1088/1367-2630/16/1/013009, arXiv:1307.7171.
+\bibitem{Wal62} G.~E.~Wall, On the Clifford collineation, transform and similarity groups (IV): an application to quadratic forms, \emph{Nagoya Math. J.} 21 (1962), 199--222. doi:10.1017/S0027763000023837.
+\bibitem{Zho26} X.~Z.~Zhong, Stabilizer rank and exact magic-state conversion, Zenodo record, version 1.3.0, 17 December 2026. doi:10.5281/zenodo.25335759.
+\end{thebibliography}
+\endgroup
+
+\end{document}

@@ -1,0 +1,21 @@
+# python3 -B cleanroom_check.py  (fresh unzip, 2026-12-23T14:25Z, Apple M5 Max, Python 3.15.3)
+=== [1] Clean-Room Audit of Lemma 1 (all even M=2..500) & Lemma 2 ===
+  [OK] Lemma 1: 4863 pairs across all even M=2..500 (1952 hits, incl. 0 at M=2 mod 4): 100% b=a*c and 2a|b.
+  [OK] Lemma 2: Verified E(p) inversion/negation closure and M_exact >= M_lb >= p/3 across 63 moduli (brute-forced p<=161).
+=== [2] Corollary 1 constant term under coordinate negation; inequality (p-1)/4 > p/9 ===
+  [OK] Negating x2 (a2=2) and translating by gamma_0*e1 (gamma_0=3) gives constant {5}, i.e. shifted by a2 (base vertex v'_j = -v_j - 1).
+  [OK] Translating by (gamma_0 - sum_{J_-} a_j)*e1, as in the proof of Corollary 1, gives constant {3} == {3}.
+  [OK] floor((p-2)/4)+1 = (p-1)/4 > p/9 for the primes 17, 97, 113, 193, 241, 257 (and is < p/4, so the weaker form p/9 is the one used).
+=== [3] Clean-Room Concrete Stability (C_9^3, C_17^3, C_25^3) & Lemma 3 / Thm 2(1) ===
+  [OK] Concrete C_17^3 non-subset delta=5 (=tau_3(17)) perturbation: full 2D slices [15, 11, 10]/17 all match H(T) identically.
+  [OK] Lemma 3 & Thm 2(1) independently verified across 7 odd (d,k) pairs incl. composite p=57 ((3,7)): 0 compatible 3-axis triples.
+=== [4] Clean-Room Audit of ALL 17 Main Rows + 10 Iterated Rows (Brute-Force Star + 50-digit Decimal Lovasz) ===
+  [OK] ALL 17/17 main table rows match 100% digit-for-digit (incl. brute-force star on p=161, 193 & 50-digit Decimal Lovasz!).
+  [OK] ALL 10/10 iterated higher-power rows match 100% digit-for-digit against 50-digit Decimal Lovasz floors.
+=== [5] Non-vacuity checks (5 asserted; M4 is an explanatory note) ===
+  [OK] 5/5 asserted non-vacuity checks hold (M4 is a note without an assertion).
+
+Clean-room audit completed in 2.35s.
+real 2.38
+user 2.34
+sys 0.01

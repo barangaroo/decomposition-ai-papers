@@ -1,0 +1,10 @@
+1 clean, empty cache                                 audit.py run 1 times; accepted: [(23, 32, 93, {(6, 11): 20, (19, 25): 69, (21, 26): 76, (23, 28): 84, (23, 31): 92})]; defects [] 
+2 clean again                                        audit.py run 0 times; accepted: [(23, 32, 93, {(6, 11): 20, (19, 25): 69, (21, 26): 76, (23, 28): 84, (23, 31): 92})]; defects [] 
+3 each of the 12 files audit.py reads changed in turn: cached PASS kept for none
+4 audit.py replaced by one that always passes        audit.py run 1 times; accepted: [(23, 32, 93, {(6, 11): 20, (19, 25): 69, (21, 26): 76, (23, 28): 84, (23, 31): 92})]; defects [] (only the pin can notice this)
+5 cache refilled                                     audit.py run 1 times; accepted: [(23, 32, 93, {(6, 11): 20, (19, 25): 69, (21, 26): 76, (23, 28): 84, (23, 31): 92})]; defects [] 
+6 (23,32) files renamed as a proof of (26,29)<=93    audit.py run 0 times; accepted: [(26, 29, 93, {(6, 11): 20, (19, 25): 69, (21, 26): 76, (23, 28): 84, (23, 31): 92})]; defects [] 
+7 the same as a proof of the FALSE bound (23,32)<=92 audit.py run 0 times; accepted: [(23, 32, 92, {(6, 11): 20, (19, 25): 69, (21, 26): 76, (23, 28): 84, (23, 31): 92})]; defects [] 
+8 attack 6 with the cache off (--hashes all)         audit.py run 1 times; accepted: []; defects ["('g8-hard', 26, 29, 'audit.py:   PROBLEM ((3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4,"] 
+9 extra column ex: audit uses the true inputs, chain is told +5 audit.py run 1 times; accepted: [(23, 32, 93, {(6, 11): 25, (19, 25): 74, (21, 26): 81, (23, 28): 89, (23, 31): 97})]; defects [] 
+10 one input weakened by 1 (column ex_at_most)       audit.py run 1 times; accepted: []; defects ["('g8-hard', 23, 32, 'audit.py:   PROBLEM ((4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4,"] 

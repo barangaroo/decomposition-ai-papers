@@ -1,0 +1,68 @@
+# bash reproduce.sh  (fresh unzip, 2026-12-23T14:25Z, Apple M5 Max, Python 3.15.3)
+=== Static scan of verify/algebra_exact.py ===
+Static scan: no float literals, no float/trig names, imports limited to fractions, itertools, math, sys.
+=== Running verify/algebra_exact.py ===
+================================================================================
+EXACT ZERO-FLOAT VERIFICATION SUITE: ODD-CYCLE INDUCTIVE STABILITY BOUNDS
+================================================================================
+[CHECK 1] Even-Divisor Ratio Lemma (M = 4..400, step 4; p = 2M + 1)
+  PASS: 3029 ordered even-divisor pairs checked; 1471 ratio-in-E hits, 100% satisfy b = a*c and 2a | b.
+[CHECK 2] Affine Miss-Count Lemma M_exact(p) >= M_lb(p) >= p/3 (all p = 4l+1 in [9..201])
+  PASS: Exhaustively verified min_actual == M_exact(p) >= M_lb(p) >= p/3 across all 49 moduli p = 4l+1 in [9..201].
+[CHECK 3] 2-Adic Valuation Bijection, 3-Axis Incompatibility (odd k), & Even-k Sharpness
+  Odd (d=3, k=1, p=9): |T1|=8, 2-adic bijection=EXACT, compatible 3-axis triples=0.
+  Odd (d=3, k=3, p=25): |T1|=24, 2-adic bijection=EXACT, compatible 3-axis triples=0.
+  Odd (d=3, k=5, p=41): |T1|=24, 2-adic bijection=EXACT, compatible 3-axis triples=0.
+  Odd (d=3, k=9, p=73): |T1|=48, 2-adic bijection=EXACT, compatible 3-axis triples=0.
+  Odd (d=3, k=15, p=121): |T1|=72, 2-adic bijection=EXACT, compatible 3-axis triples=0.
+  Odd (d=4, k=1, p=17): |T1|=48, 2-adic bijection=EXACT, compatible 3-axis triples=0.
+  Odd (d=4, k=3, p=49): |T1|=192, 2-adic bijection=EXACT, compatible 3-axis triples=0.
+  Odd (d=5, k=1, p=33): |T1|=384, 2-adic bijection=EXACT, compatible 3-axis triples=0.
+  Even sharpness (d=3, k=2, p=17): |S|=4913 = (k/2)*p^d, 0 conflicts, ALL 4 axes have 17/17 max windows (size 578); 16 templates break 2-adic bijection.
+  Even sharpness (d=3, k=4, p=33): |S|=71874 = (k/2)*p^d, 0 conflicts, ALL 4 axes have 33/33 max windows (size 4356); 40 templates break 2-adic bijection.
+[CHECK 4] Concrete Finite Stability Verification on C_9^3 and C_25^3 (Non-Subset Perturbation)
+  PASS: C_9^3 min_deg(V\T -> T)=3; C_25^3 non-subset delta=6 (= tau_3(25)) perturbation (|A|=1869, |A\T|=6) has full 2D slice counts [23, 19, 14]/25 ALL matching H(T) identically.
+[CHECK 5] Exact Star Bounds, Closed-Form Inequalities, Exact Fraction Lovasz, & Iterated Higher Powers
+  PASS: Verified closed-form inequalities & D_star_ex >= D_star_lb >= D_cf_lb across 60 pairs (d=3..8, odd k=1..19).
+
+  Graph    (d,k)     p M_ex   L   tau_d |       D_cf     D_star |             LB_prod             Thm2_UB           Baumert-1              Lovasz |     vs B-1
+  ---------------------------------------------------------------------------------------------------------------------------------------------------------------
+  C_9^4    (3,1 )   9    3   -       1 |         11         13 |                 324                 358                 363                 361 |          5
+  C_17^5    (4,1 )  17   11   3       3 |         47         59 |              39,304              41,731              41,759              42,498 |         28
+  C_25^4    (3,3 )  25   15   -       6 |         73        113 |              22,500              23,381              23,436              24,029 |         55
+  C_33^6    (5,1 )  33   21   4      19 |        455        601 |          18,974,736          19,567,396          19,567,695          19,906,000 |        299
+  C_41^4    (3,5 )  41   33   -      16 |        193        329 |             168,100             172,138             172,301             175,574 |        163
+  C_49^5    (4,3 )  49   35   6      13 |        473        625 |           8,470,728           8,646,889           8,647,200           8,782,056 |        311
+  C_57^4    (3,7 )  57   38   -      14 |        373        563 |             636,804             647,894             648,174             657,747 |        280
+  C_65^7    (6,1 )  65   50   8     467 |     20,915     27,717 |      37,129,300,000      37,709,431,454      37,709,445,311      38,142,303,694 |     13,857
+  C_73^4    (3,9 )  73   61   -      30 |        611      1,023 |           1,726,596           1,750,065           1,750,575           1,771,604 |        510
+  C_81^5    (4,5 )  81   54  10      32 |      1,839      2,439 |         106,288,200         107,615,583         107,616,801         108,757,228 |      1,218
+  C_89^4    (3,11)  89   81   -      40 |        909      1,513 |           3,833,764           3,876,573           3,877,328           3,916,505 |        755
+  C_97^6    (5,3 )  97   81  23   1,727 |    115,237    140,689 |      12,748,216,464      12,880,940,041      12,881,010,384      12,994,718,930 |     70,343
+  C_113^5    (4,7 ) 113  101  27     195 |     15,227     18,579 |         565,615,624         570,656,474         570,665,762         575,204,854 |      9,288
+  C_129^8    (7,1 ) 129   86  16  47,327 |  4,197,403  5,581,921 | 294,929,514,414,144 297,233,648,454,544 297,233,651,245,503 299,200,611,539,768 |  2,790,959
+  C_145^5    (4,9 ) 145  116  18      94 |      9,471     12,605 |       1,975,509,000       1,989,221,510       1,989,227,811       2,001,866,737 |      6,301
+  C_161^6    (5,5 ) 161  138  20   1,217 |    134,819    179,511 |     268,759,296,400     270,438,952,247     270,439,042,001     271,973,890,407 |     89,754
+  C_193^7    (6,3 ) 193  173  47 331,775 | 44,022,529 53,644,033 |  77,122,133,047,584  77,523,784,001,857  77,523,810,823,872  77,891,452,395,616 | 26,822,015
+
+  PASS: All 17 table rows certified strictly below Baumert-1 and Lovasz (exact Fraction); analytical Lovasz inequality verified.
+
+  Iterated higher-power bounds alpha(C_p^m) <= floor(p/2 * alpha(C_p^{m-1})):
+    C_17^6: Thm2_iter=354,713 < Baumert_iter=354,951 < Lovasz=358,131 (gain vs B_iter: 238)
+    C_17^7: Thm2_iter=3,015,060 < Baumert_iter=3,017,083 < Lovasz=3,017,978 (gain vs B_iter: 2,023)
+    C_25^5: Thm2_iter=292,262 < Baumert_iter=292,950 < Lovasz=299,183 (gain vs B_iter: 688)
+    C_25^6: Thm2_iter=3,653,275 < Baumert_iter=3,661,875 < Lovasz=3,724,991 (gain vs B_iter: 8,600)
+    C_33^7: Thm2_iter=322,862,034 < Baumert_iter=322,866,967 < Lovasz=327,703,693 (gain vs B_iter: 4,933)
+    C_33^8: Thm2_iter=5,327,223,561 < Baumert_iter=5,327,304,955 < Lovasz=5,394,841,249 (gain vs B_iter: 81,394)
+    C_41^5: Thm2_iter=3,528,829 < Baumert_iter=3,532,170 < Lovasz=3,593,987 (gain vs B_iter: 3,341)
+    C_41^6: Thm2_iter=72,340,994 < Baumert_iter=72,409,485 < Lovasz=73,568,485 (gain vs B_iter: 68,491)
+    C_49^6: Thm2_iter=211,848,780 < Baumert_iter=211,856,400 < Lovasz=214,939,117 (gain vs B_iter: 7,620)
+    C_49^7: Thm2_iter=5,190,295,110 < Baumert_iter=5,190,481,800 < Lovasz=5,260,593,018 (gain vs B_iter: 186,690)
+[CHECK 6] Non-Vacuity / Mutation Tests (confirming assertions catch broken hypotheses)
+  PASS: All 4 mutation tests triggered as expected (wrong modulus p!=2M+1, M(9)=3 exact ceiling, even-k has 48 compatible 3-axis triples, conflict detector active).
+================================================================================
+ALL 6 VERIFICATION CHECKS PASSED (0 FLOATS, 0 FAILURES).
+================================================================================
+real 6.17
+user 6.08
+sys 0.03

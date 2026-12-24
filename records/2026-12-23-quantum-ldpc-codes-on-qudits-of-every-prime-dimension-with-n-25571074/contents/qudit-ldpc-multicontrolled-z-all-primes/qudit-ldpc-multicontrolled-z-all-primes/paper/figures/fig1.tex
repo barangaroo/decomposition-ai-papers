@@ -1,0 +1,33 @@
+\begin{tikzpicture}[x=4.05cm,y=1.75cm,font=\scriptsize,
+  box/.style={draw,align=center,rounded corners=2pt,inner sep=2.5pt,text width=3.35cm},
+  chg/.style={box,fill=black!12,line width=0.7pt},
+  inp/.style={box,dashed},
+  arr/.style={-{Latex[length=1.6mm]},black!70}]
+\node[inp] (pe) at (0,0) {Hypothesis PE$(p,s)$\\(input; Prop.~\ref{prop:pe-input})};
+\node[chg] (occ) at (1,0) {simple expanding covers\\TZ L.~3.23--3.25\\$\to$ Prop.~\ref{prop:occupancy}};
+\node[chg] (mod) at (2,0) {coprime degrees\\TZ (14) $\to$ Lem.~\ref{lem:moduli}};
+\node[box] (rob) at (0,-1) {local robustness\\DLV L.~5.13, P.~5.14};
+\node[chg] (frob) at (2,-1) {polynomial\\representatives, TZ L.~3.32\\$\to$ Lem.~\ref{lem:frobenius}};
+\node[chg] (rank) at (3,-1) {dual functionals\\TZ L.~4.31 $\to$ Lem.~\ref{lem:rank}};
+\node[chg] (dist) at (0,-2) {distance $N/(\log N)^{s-1}$\\TZ T.~5.3 $\to$ Lem.~\ref{lem:dlv}};
+\node[chg] (sel) at (2,-2) {accepted characters\\TZ L.~3.34 ($2stD$ shifts)};
+\node[chg] (sign) at (1,-3) {cocycles, cup product\\TZ \S4 $\to$ Lem.~\ref{lem:signs}};
+\node[chg] (four) at (2,-3) {Fourier, quotient by $K$\\TZ L.~4.24, 4.28\\$\to$ Lem.~\ref{lem:fourier}};
+\node[box] (sub) at (2,-4) {$s$-linear form, subrank\\TZ T.~4.27, eq.~\eqref{eq:subrank}};
+\node[chg] (trace) at (1,-4) {$\mathbb{F}_p$-qudits, gate layer\\TZ \S6 $\to$ Lem.~\ref{lem:trace}};
+\node[box] (main) at (0,-4) {Theorem~\ref{thm:main}};
+\draw[arr] (pe) -- (rob);
+\draw[arr] (rob) -- (dist);
+\draw[arr] (occ) -- (dist);
+\draw[arr] (occ) -- (rank);
+\draw[arr] (mod) -- (frob);
+\draw[arr] (frob) -- (sel);
+\draw[arr] (sel) -- (sign);
+\draw[arr] (sel) -- (four);
+\draw[arr] (sign) -- (sub);
+\draw[arr] (four) -- (sub);
+\draw[arr] (rank) |- (sub);
+\draw[arr] (sub) -- (trace);
+\draw[arr] (trace) -- (main);
+\draw[arr] (dist) -- (main);
+\end{tikzpicture}

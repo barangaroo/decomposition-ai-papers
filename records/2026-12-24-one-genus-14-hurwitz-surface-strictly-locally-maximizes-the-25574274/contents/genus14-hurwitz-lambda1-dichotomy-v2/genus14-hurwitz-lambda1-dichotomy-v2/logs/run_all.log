@@ -1,0 +1,231 @@
+# cd ../. && PY=/usr/bin/python3 bash verify/run_all.sh  (fresh unzip, 2026-12-23T16:49Z, arm64)
+interpreter: 3.9.6 numpy 2.0.2 sympy 1.14.0 mpmath 1.3.0
+=== 1. Build the integer-only C99 certifier ===
+=== 2. Static checks: no floating-point types or libm in the C certifier ===
+source scan: 0 matches for float|double|math.h|fenv.h
+symbol scan: 0 libm symbols
+=== 2a. Self-test of the per-cell quadrature rule of the C certifier (all four terms, including the mixed term) ===
+CELL_RULE_SELF_TEST term c00: matches the exact rational
+CELL_RULE_SELF_TEST term c20: matches the exact rational
+CELL_RULE_SELF_TEST term c02: matches the exact rational
+CELL_RULE_SELF_TEST term c11 (mixed): matches the exact rational
+CELL_RULE_SELF_TEST passed: 4 terms of the per-cell rule match the exact rationals for N = 36
+CELL_RULE_SELF_TEST term c00: matches the exact rational
+CELL_RULE_SELF_TEST term c20: matches the exact rational
+CELL_RULE_SELF_TEST term c02: matches the exact rational
+CELL_RULE_SELF_TEST term c11 (mixed): matches the exact rational
+CELL_RULE_SELF_TEST passed: 4 terms of the per-cell rule match the exact rationals for N = 6
+=== 2b. Representation stability certificate (exact representation within 1e-12 of the closed-form matrices) ===
+=== Representation stability certificate (genus 14: PGL_2(F_13) for X^(1), PSL_2(F_13) for X^(3)) ===
+  [rep 13+   ] d=13 |G|=2184 L=32 eta<=1.60e-31 delta_e<=9.29e-22 gamma<=5.13e-30 delta<=2.97e-20 B<=4.16e-19 closed-form<=2.61e-23 => ||sigma'-A||<=4.16e-19 <= omega=1e-18
+  [rep 13-   ] d=13 |G|=2184 L=32 eta<=1.60e-31 delta_e<=9.29e-22 gamma<=5.13e-30 delta<=2.97e-20 B<=4.16e-19 closed-form<=2.61e-23 => ||sigma'-A||<=4.16e-19 <= omega=1e-18
+  [rep 14_k1 ] d=14 |G|=2184 L=32 eta<=1.83e-31 delta_e<=5.71e-16 gamma<=5.87e-30 delta<=1.83e-14 B<=2.56e-13 closed-form<=1.77e-18 => ||sigma'-A||<=2.56e-13 <= omega=1e-12
+  [rep 14_k2 ] d=14 |G|=2184 L=32 eta<=1.94e-31 delta_e<=6.98e-16 gamma<=6.21e-30 delta<=2.23e-14 B<=3.13e-13 closed-form<=2.10e-18 => ||sigma'-A||<=3.13e-13 <= omega=1e-12
+  [rep 14_k3 ] d=14 |G|=2184 L=32 eta<=1.51e-31 delta_e<=2.47e-20 gamma<=4.83e-30 delta<=7.92e-19 B<=1.11e-17 closed-form<=3.41e-22 => ||sigma'-A||<=1.11e-17 <= omega=1e-16
+  [rep 14_k4 ] d=14 |G|=2184 L=32 eta<=1.83e-31 delta_e<=6.98e-16 gamma<=5.87e-30 delta<=2.23e-14 B<=3.13e-13 closed-form<=2.10e-18 => ||sigma'-A||<=3.13e-13 <= omega=1e-12
+  [rep 14_k5 ] d=14 |G|=2184 L=32 eta<=1.73e-31 delta_e<=5.71e-16 gamma<=5.52e-30 delta<=1.83e-14 B<=2.56e-13 closed-form<=1.77e-18 => ||sigma'-A||<=2.56e-13 <= omega=1e-12
+  [rep 12_c1 ] d=12 |G|=2184 L=32 eta<=1.48e-31 delta_e<=3.13e-17 gamma<=4.73e-30 delta<=1.00e-15 B<=1.40e-14 closed-form<=1.53e-19 => ||sigma'-A||<=1.40e-14 <= omega=1e-13
+  [rep 12_c2 ] d=12 |G|=2184 L=32 eta<=1.48e-31 delta_e<=4.81e-17 gamma<=4.73e-30 delta<=1.54e-15 B<=2.16e-14 closed-form<=2.13e-19 => ||sigma'-A||<=2.16e-14 <= omega=1e-13
+  [rep 12_c3 ] d=12 |G|=2184 L=32 eta<=1.57e-31 delta_e<=2.95e-17 gamma<=5.03e-30 delta<=9.43e-16 B<=1.32e-14 closed-form<=1.42e-19 => ||sigma'-A||<=1.32e-14 <= omega=1e-13
+  [rep 12_c4 ] d=12 |G|=2184 L=32 eta<=1.48e-31 delta_e<=2.95e-17 gamma<=4.73e-30 delta<=9.43e-16 B<=1.32e-14 closed-form<=1.42e-19 => ||sigma'-A||<=1.32e-14 <= omega=1e-13
+  [rep 12_c5 ] d=12 |G|=2184 L=32 eta<=1.57e-31 delta_e<=4.81e-17 gamma<=5.03e-30 delta<=1.54e-15 B<=2.16e-14 closed-form<=2.13e-19 => ||sigma'-A||<=2.16e-14 <= omega=1e-13
+  [rep 12_c6 ] d=12 |G|=2184 L=32 eta<=1.48e-31 delta_e<=3.13e-17 gamma<=4.73e-30 delta<=1.00e-15 B<=1.40e-14 closed-form<=1.53e-19 => ||sigma'-A||<=1.40e-14 <= omega=1e-13
+  [rep 7_a(psl)] d= 7 |G|=1092 L=22 eta<=8.09e-32 delta_e<=9.49e-24 gamma<=1.78e-30 delta<=2.09e-22 B<=2.92e-21 closed-form<=1.24e-24 => ||sigma'-A||<=2.93e-21 <= omega=1e-20
+  [rep 7_b(psl)] d= 7 |G|=1092 L=22 eta<=7.55e-32 delta_e<=2.44e-24 gamma<=1.66e-30 delta<=5.38e-23 B<=7.53e-22 closed-form<=3.56e-25 => ||sigma'-A||<=7.53e-22 <= omega=1e-20
+  [rep 13(psl)] d=13 |G|=1092 L=22 eta<=1.60e-31 delta_e<=6.44e-25 gamma<=3.53e-30 delta<=1.42e-23 B<=1.98e-22 closed-form<=8.58e-26 => ||sigma'-A||<=1.98e-22 <= omega=1e-21
+  [rep 14_1(psl)] d=14 |G|=1092 L=22 eta<=1.83e-31 delta_e<=9.91e-21 gamma<=4.03e-30 delta<=2.18e-19 B<=3.05e-18 closed-form<=7.93e-22 => ||sigma'-A||<=3.05e-18 <= omega=1e-17
+  [rep 14_2(psl)] d=14 |G|=1092 L=22 eta<=1.83e-31 delta_e<=6.20e-21 gamma<=4.03e-30 delta<=1.36e-19 B<=1.91e-18 closed-form<=4.96e-22 => ||sigma'-A||<=1.91e-18 <= omega=1e-17
+  [rep 12_1(psl)] d=12 |G|=1092 L=22 eta<=1.66e-31 delta_e<=1.28e-21 gamma<=3.66e-30 delta<=2.82e-20 B<=3.95e-19 closed-form<=1.15e-22 => ||sigma'-A||<=3.95e-19 <= omega=1e-18
+  [rep 12_2(psl)] d=12 |G|=1092 L=22 eta<=1.57e-31 delta_e<=1.60e-21 gamma<=3.46e-30 delta<=3.51e-20 B<=4.92e-19 closed-form<=1.42e-22 => ||sigma'-A||<=4.92e-19 <= omega=1e-18
+  [rep 12_3(psl)] d=12 |G|=1092 L=22 eta<=1.48e-31 delta_e<=8.82e-22 gamma<=3.25e-30 delta<=1.94e-20 B<=2.72e-19 closed-form<=8.38e-23 => ||sigma'-A||<=2.72e-19 <= omega=1e-18
+  [X^(3) representations d^- ] obtained from d by the sign of the C_2 factor of PSL_2(F_13) x C_2 (exact)
+REPRESENTATION STABILITY CERTIFIED: every generator and Bruhat-block interval widened by omega = 1e-12 encloses the corresponding matrix of an exact orthogonal representation (56.4s)
+=== 3. Main verifier (inputs of Theorems 1-5) + 12 mutation tests ===
+==========================================================================
+FIRST HURWITZ TRIPLET DICHOTOMY AT GENUS 14 (78D TEICHMULLER SPACE T_14)
+Rigorous SymPy + mpmath.iv (dps=35) + Pure-Integer __int128 C99 Verifier
+==========================================================================
+  [PASS] C99 source has 0 float/double/math.h tokens; clang -Werror clean; 0 libm symbols.
+
+=== THEOREM 1: EXACT ARITHMETIC, SYSTOLES, CLOSED-FORM REPS, CG & GEOMETRY ===
+  [PASS] Thm 1A (Hurwitz O_H, mod-p_r M_2(F_13), BFS & systoles): 64-assoc, Sylvester minors, SL_2(2184)/PGL(2184)/PSL(1092) BFS, torsion-free box [8, 17, 9]; X1 min trace 3+14eta+7eta^2 -> ell_sys >= 6.887905 (r_inj >= 3.443952); X3 min trace 3+11eta+5eta^2 -> ell_sys >= 6.393315 (r_inj >= 3.196657).
+  [PASS] Thm 1B (Closed-form reps & Eichler): 15 PGL & 9 PSL irreps exact (FS=+1, <1e-22); X1 T_14 = 53D 1st-order + 25D 2nd-order; X3 Sym^2_0(7_a-) = 13+ + 14_1+ (27D iso), 12_3+ x 7_a- = 7 mult-free channels (all orth to 1+, 7_a-).
+  [PASS] Thm 1C (Bruhat CG tensors in mpmath.iv, widened by TENSOR_WIDEN): 4+13 (X1) and 2+7 (X3) G-invariant to <1e-6 (interval enclosures); 84x84 Parseval completeness sum_e C_e C_e^T = I_84 to <1e-6 PASS.
+  [PASS] Thm 1D (SymPy Brioschi curvature): K(g_tilde_t) = -(1 - t^2 |mu|^2)^{-1} EXACT.
+  [PASS] Thm 1E (7-gon 1-ring & 1+/- bounds): d_ring2 >= 1.732202 > 1.573034 >= 2*R_out; lam(1+) >= 2.165211, lam(1-) >= 119.8836.
+  [PASS] D_7 exact projection & 2^56 C99 input written (17.66s).
+  [PASS] CELL_RULE_SELF_TEST passed: 4 terms of the per-cell rule match the exact rationals for N = 36
+
+=== PURE-INTEGER C99 CORE COMPLETE (98.31s, 14060 L_+ Jet3 boxes, 36x36 Jet2 quad) ===
+  [PASS] Independent Python mpmath.iv cross-check: 24/24 sample integrands overlap & agree (<1e-5)!
+  Phase A: max_tau0 <= 0.0912982 < 0.10, min_tau_other >= 0.1786578 > 0.14
+           sum|grad0 chi| <= 22.1074, sum|lap0 chi| <= 783.5408, sum|gradE chi| <= 46.0857, sum||D2E chi|| <= 3384.3761
+
+=== THEOREM 2A / 3A / 4 (SURFACE 1: X_14^(1), eta=7, PGL_2(F_13), 78D T_14) ===
+  X1 eig 12_c1  (d=12): lam in [0.9097654, 0.9106422], eps <= 4.3833e-4, beta <= 0.910302
+  X1 eig 12_c5  (d=12): lam in [1.5881607, 1.5895723], eps <= 7.0578e-4, beta <= 1.589089
+  X1 eig 14_k2  (d=14): lam in [3.1532455, 3.1569216], eps <= 1.8380e-3, beta <= 3.155828
+  X1 eig 12_c3  (d=12): lam in [3.7850730, 3.7887682], eps <= 1.8476e-3, beta <= 3.787815
+  X1 eig 14_k3  (d=14): lam in [4.1993585, 4.2029002], eps <= 1.7708e-3, beta <= 4.202182
+  X1 eig 13-    (d=13): lam in [6.4819212, 6.4883012], eps <= 3.1900e-3, beta <= 6.487921
+  X1 eig 14_k1  (d=14): lam in [7.8315506, 7.8449952], eps <= 6.7223e-3, beta <= 7.842635
+  X1 eig 14_k4  (d=14): lam in [7.8412491, 7.8549084], eps <= 6.8297e-3, beta <= 7.852580
+  [PASS] Thm 2A (X1 heat trace @ t=1.20): Z_ub <= 7.459439, rem <= 0.654567 -> lam_other(d>=12) >= 2.42390, lam_other(all) >= 2.16521 > lam_2 >= 1.588160 > lam_1!
+         Exact m_1(X1) = 12 (12_c1), lam_1 in [0.9097654, 0.9106422], d_gap >= 0.677956.
+         X1 eigenfunction bounds: Delta_0 <= 9.1444e-4, Delta_1 <= 8.2496e-4
+  X1 QD  13-    (d=13): ||mu - mu0||_inf <= 3.1757e-5, ||mu||_inf <= 0.284420
+  X1 QD  14_k2  (d=14): ||mu - mu0||_inf <= 8.4462e-5, ||mu||_inf <= 0.294558
+  X1 QD  14_k4  (d=14): ||mu - mu0||_inf <= 8.4462e-5, ||mu||_inf <= 0.294558
+  X1 QD  12_c5  (d=12): ||mu - mu0||_inf <= 3.2915e-5, ||mu||_inf <= 0.272498
+  X1 QD  13+    (d=13): ||mu - mu0||_inf <= 3.1757e-5, ||mu||_inf <= 0.284420
+  X1 QD  12_c2  (d=12): ||mu - mu0||_inf <= 3.2915e-5, ||mu||_inf <= 0.272498
+  [Theorem 4A] X1 53D first-order conical splitting constants:
+    13-   : |c_AB| in [0.1410506, 0.1598471]  (E_ent <= 9.5327e-4)
+    14_k2 : |c_AB| in [0.1482880, 0.1571677]  (E_ent <= 1.0811e-3)
+    14_k4 : |c_AB| in [0.2632986, 0.2725145]  (E_ent <= 1.0811e-3)
+    12_c5 : |c_AB| in [0.0660977, 0.0744002]  (E_ent <= 9.1784e-4)
+  [PASS] Thm 4A: 53D linear cone lambda_min(M(v)) <= -0.0057530 ||v||_2 < 0!
+  [Theorem 4B] X1 25D second-order parabolic traces:
+    13+   : T1 <= +0.0111684, |T2| <= 1.2493e-5, Tres <= -0.0117691 ==> tau <= -0.0005882 < 0!
+    12_c2 : T1 <= +0.0111683, |T2| <= 1.2430e-5, Tres <= -0.0118925 ==> tau <= -0.0007118 < 0!
+  [PASS] Thm 4 (X_14^(1)): first-order cone on Q1 and negative second-order traces on Q2 certified.
+
+=== THEOREM 2B / 3B / 5 (SURFACE 3: X_14^(3), eta=10, PSL_2(F_13) x C_2, 78D T_14) ===
+  X3 eig 7_a-   (d= 7): lam in [0.7467653, 0.7473788], eps <= 3.0669e-4, beta <= 0.747144
+  X3 eig 14_1+  (d=14): lam in [1.4164533, 1.4178661], eps <= 7.0631e-4, beta <= 1.417353
+  [PASS] Thm 2B (X3 heat trace @ t=1.15): Z_ub <= 7.994112, rem <= 1.288936 -> lam_other(d>=7) >= 1.47138, lam_other(all) >= 1.47138 > lam_2 >= 1.416453 > lam_1!
+         Exact m_1(X3) = 7 (7_a-), lam_1 in [0.7467653, 0.7473788], d_gap >= 0.669381, d_gap(PDE channels) >= 0.724006.
+         X3 eigenfunction bounds: Delta_0 <= 6.4803e-4, Delta_1 <= 5.5247e-4 (proj_H1 <= 5.4528e-4)
+  X3 QD  13+    (d=13): ||mu - mu0||_inf <= 3.0419e-5, ||mu||_inf <= 0.285353
+  X3 QD  14_1+  (d=14): ||mu - mu0||_inf <= 3.2147e-5, ||mu||_inf <= 0.294705
+  X3 QD  12_3+  (d=12): ||mu - mu0||_inf <= 3.0687e-5, ||mu||_inf <= 0.272131
+  [Theorem 5A] X3 27D first-order isomorphism constants:
+    13+   : |c_AB| in [0.1661929, 0.1731550] > 0
+    14_1+ : |c_AB| in [0.0519945, 0.0548510] > 0
+  [PASS] Thm 5A: M: Q_1st (13+ + 14_1+) -> Sym^2_0(7_a-) is a certified 27D linear isomorphism!
+  [Theorem 5B] X3 7-channel multiplicity-free complementary variational PDE bounds:
+    ch 7_b-  (d= 7): -<f0,psi0>/84 = -0.0007155, ||r_loc||_inf <= 1.6289e-4, ||D_psi||_inf <= 9.8568e-9, r_ch_L2 <= 2.7507e-3
+    ch 13-   (d=13): -<f0,psi0>/84 = -0.0000343, ||r_loc||_inf <= 3.9290e-4, ||D_psi||_inf <= 1.3433e-8, r_ch_L2 <= 5.3280e-3
+    ch 14_1- (d=14): -<f0,psi0>/84 = -0.0000065, ||r_loc||_inf <= 1.9277e-4, ||D_psi||_inf <= 1.3940e-8, r_ch_L2 <= 2.9199e-3
+    ch 14_2- (d=14): -<f0,psi0>/84 = -0.0011149, ||r_loc||_inf <= 2.0067e-4, ||D_psi||_inf <= 1.3940e-8, r_ch_L2 <= 3.3128e-3
+    ch 12_1- (d=12): -<f0,psi0>/84 = -0.0009239, ||r_loc||_inf <= 1.9579e-4, ||D_psi||_inf <= 1.2906e-8, r_ch_L2 <= 3.3290e-3
+    ch 12_2- (d=12): -<f0,psi0>/84 = -0.0042329, ||r_loc||_inf <= 1.9848e-4, ||D_psi||_inf <= 1.2906e-8, r_ch_L2 <= 3.4487e-3
+    ch 12_3- (d=12): -<f0,psi0>/84 = -0.0001901, ||r_loc||_inf <= 1.7335e-4, ||D_psi||_inf <= 1.2906e-8, r_ch_L2 <= 2.6931e-3
+  Complementary variational error budget (divided by 84):
+    main <f0,psi0>/84       <= 0.0072178
+    f_glue*psi + f0*dpsi/84 <= 8.1530e-5
+    2|r_pert(psi)|/84       <= 1.9825e-5
+    |<r_PDE,psi>|/84        <= 2.2040e-4
+    ||r||^2_{A^-1}/84       <= 2.2083e-5
+  ==> X3 T1 >= +0.0091300, |T2| <= 8.0541e-6, Tres >= -0.0075616
+  ==> X3 CERTIFIED tau(12_3+) >= +0.0015604 > 0!!
+  [PASS] Thm 5 (X_14^(3)): first-order isomorphism on Q_1st and positive second-order trace on 12_3+ certified.
+
+=== RUNNING 12 TARGETED NON-VACUOUS ADVERSARIAL MUTATION TESTS ===
+  [CAUGHT] 01_D7_X1_phi1_corrupt          -> AssertionError: D7 equivariance assertion
+  [CAUGHT] 02_D7_X1_Q13m_corrupt          -> AssertionError: D7 equivariance assertion
+  [CAUGHT] 03_D7_X3_pde_7bm_corrupt       -> AssertionError: D7 equivariance assertion
+  [CAUGHT] 04_C99_Py_crosscheck_corrupt   -> AssertionError: Disjoint sample (9,9)[5]: C=[0.03638955159970534702917888125739409588277, 0.036389552
+  [CAUGHT] 05_Thm2A_X1_shrink_rinj        -> AssertionError: theorem assertion
+  [CAUGHT] 06_Thm2A_X1_inflate_D_phi1     -> AssertionError: theorem assertion
+  [CAUGHT] 07_Thm4A_X1_zero_cAB_12c5      -> AssertionError: X1 1st-order 12_c5 not bounded away from 0: [0.0, 0.004092190172029253075197303497858
+  [CAUGHT] 08_Thm4B_X1_zero_gamma_13p     -> AssertionError: X1 tau(13+) not strictly negative: [0.01118087868948368525865777901389730402909, 0.01
+  [CAUGHT] 09_Thm4B_X1_flip_gamma_12c2    -> AssertionError: X1 tau(12_c2) not strictly negative: [0.04776886694719577862426443099548652641113, 0.
+  [CAUGHT] 10_Thm2B_X3_shrink_rinj        -> AssertionError: theorem assertion
+  [CAUGHT] 11_Thm5A_X3_zero_iso_141p      -> AssertionError: X3 1st-order 14_1+ not nonzero: [0.0, 0.001402492205327134252781788949862449367209]
+  [CAUGHT] 12_Thm5B_X3_inflate_pde_res    -> AssertionError: X3 tau(12_3+) not strictly positive: [-0.0004622847035405955059657655408482332271042,
+  [PASS] 12/12 targeted non-vacuous adversarial mutations REJECTED!
+
+ALL THEOREMS (1-5) + CROSS-CHECKS + MUTATIONS VERIFIED IN 257.43s!
+main verifier wall time: 257 s
+=== 3b. Regression pins on the printed constants (they depend on the mixed term of the per-cell rule of the C certifier; a regression check, not a proof of the rule) ===
+  [PIN OK] X1 eig 12_c1  (d=12): lam in [0.9097654, 0.9106422], eps <= 4.3833e-4, beta <= 0.910302
+  [PIN OK] X1 eig 12_c5  (d=12): lam in [1.5881607, 1.5895723], eps <= 7.0578e-4, beta <= 1.589089
+  [PIN OK] X1 eig 14_k2  (d=14): lam in [3.1532455, 3.1569216], eps <= 1.8380e-3, beta <= 3.155828
+  [PIN OK] X1 eig 12_c3  (d=12): lam in [3.7850730, 3.7887682], eps <= 1.8476e-3, beta <= 3.787815
+  [PIN OK] X1 eig 14_k3  (d=14): lam in [4.1993585, 4.2029002], eps <= 1.7708e-3, beta <= 4.202182
+  [PIN OK] X1 eig 13-    (d=13): lam in [6.4819212, 6.4883012], eps <= 3.1900e-3, beta <= 6.487921
+  [PIN OK] X1 eig 14_k1  (d=14): lam in [7.8315506, 7.8449952], eps <= 6.7223e-3, beta <= 7.842635
+  [PIN OK] X1 eig 14_k4  (d=14): lam in [7.8412491, 7.8549084], eps <= 6.8297e-3, beta <= 7.852580
+  [PIN OK] Exact m_1(X1) = 12 (12_c1), lam_1 in [0.9097654, 0.9106422], d_gap >= 0.677956.
+  [PIN OK] X1 eigenfunction bounds: Delta_0 <= 9.1444e-4, Delta_1 <= 8.2496e-4
+  [PIN OK] X1 QD  13-    (d=13): ||mu - mu0||_inf <= 3.1757e-5, ||mu||_inf <= 0.284420
+  [PIN OK] X1 QD  14_k2  (d=14): ||mu - mu0||_inf <= 8.4462e-5, ||mu||_inf <= 0.294558
+  [PIN OK] X1 QD  14_k4  (d=14): ||mu - mu0||_inf <= 8.4462e-5, ||mu||_inf <= 0.294558
+  [PIN OK] X1 QD  12_c5  (d=12): ||mu - mu0||_inf <= 3.2915e-5, ||mu||_inf <= 0.272498
+  [PIN OK] X1 QD  13+    (d=13): ||mu - mu0||_inf <= 3.1757e-5, ||mu||_inf <= 0.284420
+  [PIN OK] X1 QD  12_c2  (d=12): ||mu - mu0||_inf <= 3.2915e-5, ||mu||_inf <= 0.272498
+  [PIN OK] 13-   : |c_AB| in [0.1410506, 0.1598471]  (E_ent <= 9.5327e-4)
+  [PIN OK] 14_k2 : |c_AB| in [0.1482880, 0.1571677]  (E_ent <= 1.0811e-3)
+  [PIN OK] 14_k4 : |c_AB| in [0.2632986, 0.2725145]  (E_ent <= 1.0811e-3)
+  [PIN OK] 12_c5 : |c_AB| in [0.0660977, 0.0744002]  (E_ent <= 9.1784e-4)
+  [PIN OK] [PASS] Thm 4A: 53D linear cone lambda_min(M(v)) <= -0.0057530 ||v||_2 < 0!
+  [PIN OK] 13+   : T1 <= +0.0111684, |T2| <= 1.2493e-5, Tres <= -0.0117691 ==> tau <= -0.0005882 < 0!
+  [PIN OK] 12_c2 : T1 <= +0.0111683, |T2| <= 1.2430e-5, Tres <= -0.0118925 ==> tau <= -0.0007118 < 0!
+  [PIN OK] X3 eig 7_a-   (d= 7): lam in [0.7467653, 0.7473788], eps <= 3.0669e-4, beta <= 0.747144
+  [PIN OK] X3 eig 14_1+  (d=14): lam in [1.4164533, 1.4178661], eps <= 7.0631e-4, beta <= 1.417353
+  [PIN OK] Exact m_1(X3) = 7 (7_a-), lam_1 in [0.7467653, 0.7473788], d_gap >= 0.669381, d_gap(PDE channels) >= 0.724006.
+  [PIN OK] X3 eigenfunction bounds: Delta_0 <= 6.4803e-4, Delta_1 <= 5.5247e-4 (proj_H1 <= 5.4528e-4)
+  [PIN OK] X3 QD  13+    (d=13): ||mu - mu0||_inf <= 3.0419e-5, ||mu||_inf <= 0.285353
+  [PIN OK] X3 QD  14_1+  (d=14): ||mu - mu0||_inf <= 3.2147e-5, ||mu||_inf <= 0.294705
+  [PIN OK] X3 QD  12_3+  (d=12): ||mu - mu0||_inf <= 3.0687e-5, ||mu||_inf <= 0.272131
+  [PIN OK] 13+   : |c_AB| in [0.1661929, 0.1731550] > 0
+  [PIN OK] 14_1+ : |c_AB| in [0.0519945, 0.0548510] > 0
+  [PIN OK] main <f0,psi0>/84       <= 0.0072178
+  [PIN OK] f_glue*psi + f0*dpsi/84 <= 8.1530e-5
+  [PIN OK] 2|r_pert(psi)|/84       <= 1.9825e-5
+  [PIN OK] |<r_PDE,psi>|/84        <= 2.2040e-4
+  [PIN OK] ||r||^2_{A^-1}/84       <= 2.2083e-5
+  [PIN OK] ==> X3 T1 >= +0.0091300, |T2| <= 8.0541e-6, Tres >= -0.0075616
+  [PIN OK] ==> X3 CERTIFIED tau(12_3+) >= +0.0015604 > 0!!
+  [PIN OK] [PASS] Thm 2A (X1 heat trace @ t=1.20): Z_ub <= 7.459439, rem <= 0.654567 -> lam_other(d>=12) >= 2.42390, lam_other(all) >= 2.16521 > lam_2 >= 1.588160 > lam_1!
+  [PIN OK] [PASS] Thm 2B (X3 heat trace @ t=1.15): Z_ub <= 7.994112, rem <= 1.288936 -> lam_other(d>=7) >= 1.47138, lam_other(all) >= 1.47138 > lam_2 >= 1.416453 > lam_1!
+REGRESSION PINS PASSED: 41 printed lines equal the version 2 output
+=== 4. Second, independently written checker (algebra, systoles, group theory, 1+/- bounds, heat trace) ===
+=== PART 1: SYMBOLIC O_H, MOD-p_r ISO, TORSION-FREENESS & SYSTOLES ===
+  [OK] O_H associativity (64 triples), S^2=T_7^7=(ST_7)^3=-I, nrd=1, Sylvester minors = (4, 4 - 4*eta, 4*eta**2 - 8*eta + 4).
+  [OK] r= 7 (xi=3 mod 13): O_H / p_r O_H ~= M_2(F_13) (rank 4, 16/16 products exact), <S,T_7> = SL_2(F_13) (|G|=2184).
+  [OK] r= 8 (xi=6 mod 13): O_H / p_r O_H ~= M_2(F_13) (rank 4, 16/16 products exact), <S,T_7> = SL_2(F_13) (|G|=2184).
+  [OK] r=10 (xi=5 mod 13): O_H / p_r O_H ~= M_2(F_13) (rank 4, 16/16 products exact), <S,T_7> = SL_2(F_13) (|G|=2184).
+  [OK] Exact inverse-Vandermonde box bounds for |t1|<=35, |t2|,|t3|<=2: |a|<=7, |b|<=16, |c|<=8.
+  [OK] Unique Hensel lifts of roots mod 169 (Z[eta]/p_r^2 ~= Z/169Z): {7: 163, 8: 34, 10: 140}
+  [OK] r= 7: 0 non-central elliptic/parabolic elements (TORSION-FREE PROVED!); min trace = -3+-14*eta+-7*eta^2 -> ell_sys in [[6.887905935453075441848989545136061381093872739781117389, 6.887905935453075441848989545136061381093872739781117389], [6.887905935453075441848989545136061381093872739781160154, 6.887905935453075441848989545136061381093872739781160154]]
+  [OK] r= 8: 0 non-central elliptic/parabolic elements (TORSION-FREE PROVED!); min trace = -3+-8*eta+-4*eta^2 -> ell_sys in [[5.903919373245493235870562467259481183794748062669533773, 5.903919373245493235870562467259481183794748062669533773], [5.903919373245493235870562467259481183794748062669565846, 5.903919373245493235870562467259481183794748062669565846]]
+  [OK] r=10: 0 non-central elliptic/parabolic elements (TORSION-FREE PROVED!); min trace = -3+-11*eta+-5*eta^2 -> ell_sys in [[6.393315042351152367335755305088767300639944189554103425, 6.393315042351152367335755305088767300639944189554103425], [6.393315042351152367335755305088767300639944189554135498, 6.393315042351152367335755305088767300639944189554135498]]
+
+=== PART 2: INDEPENDENT PGL_2(F_13)/PSL_2(F_13), GENS & EICHLER ===
+  [OK] X1 (r=7): (2,3,7) relations exact, tr^2/det(r2*r1)=9==r+2 mod 13, <r1,r2,r3> has size 2184, <r1r3, r2r1> = PSL_2(F_13) (size 1092).
+  [OK] X3 (r=10): (2,3,7) relations exact, tr^2/det(r2*r1)=12==r+2 mod 13, <r1,r2,r3> has size 1092, <r1r3, r2r1> = PSL_2(F_13) (size 1092).
+  [OK] Independent Atiyah-Bott / Eichler trace check on PSL_2(F_13): 78 + 546 + 0 - 624 = 0 EXACT!
+  [OK] Exact Eichler decomposition of 78D T_X14 over PSL_2(F_13): {'13': 2, '14_1': 2, '12_1': 2}
+  [OK] Exact Sym^2_0(7_a) over PSL_2(F_13): {'13': 1, '14_1': 1} (dim 27)
+  [OK] Exact 12_k x 7_a over PSL_2(F_13): {'7_b': 1, '13': 1, '14_1': 1, '14_2': 1, '12_1': 1, '12_2': 1, '12_3': 1} (dim 84, 7 mult-free channels, NO 1 or 7_a!)
+  [OK] Exact Sym^2_0(12_1) over PSL_2(F_13): {'13': 1, '14_1': 2, '12_1': 1, '12_2': 1, '12_3': 1} (dim 77)
+
+=== PART 3: CURVATURE, 1-RING, 1+/- BOUNDS & HEAT TRACE (dps=50) ===
+  [OK] SymPy Brioschi curvature identity K(g_tilde_t) = 16/(a0**2*t**2 + b0**2*t**2 - 16) == -(1 - t^2 |mu|^2)^(-1) EXACT.
+  [OK] 1-ring isolation: d_ring2 >= [1.807599781848086495603451386014116116767098723944134105, 1.807599781848086495603451386014116116767098723944134105] > [1.573033025360011103074896903560790172234908807382952625, 1.573033025360011103074896903560790172234908807382952625] >= 2*R_out.
+  [OK] Elementary triangle bounds: lam(1+) >= [2.165211258549476673465224229608668438011577310357397147, 2.165211258549476673465224229608668438011577310357397147], lam(1-) >= [118.3462441608154035514555564259355114486815285307766531, 118.3462441608154035514555564259355114486815285307766531] (Fermi) / [119.8836371813890842637178015546631335797389368700206491, 119.8836371813890842637178015546631335797389368700206491] (Euclidean Wirtinger).
+  [OK] Independent heat trace (dps=50): Z_X1(1.20) <= [7.452761783448745314759940827512588136514662222295142192, 7.452761783448745314759940827512588136514662222295142192], Z_X3(1.15) <= [7.986566833496963740984606417337010443967057155515393538, 7.986566833496963740984606417337010443967057155515393538].
+
+=== PART 4: CERTIFICATE INSPECTION ===
+  [OK] X1 res_channels verified disjoint from 12_c1 and duplicate-free: {'13+': ['12_c5', '14_k2', '12_c3', '14_k3', '13-', '14_k1', '14_k4'], '12_c2': ['12_c5', '14_k2', '14_k3', '13-', '14_k1', '14_k4']}
+  [OK] X3 pde_channels (7): ['7_b-', '13-', '14_1-', '14_2-', '12_1-', '12_2-', '12_3-']
+
+ALL INDEPENDENT CLEAN-ROOM CHECKS COMPLETED.
+second checker wall time: 2 s
+=== 5. SHA-256 of verified inputs ===
+05fc26184e3684479cf447be3aae6b40017e46bda6c42e2d7c1f394764d32ac7  verify/certify_hurwitz14_core.c
+7cd68f05e7b66986bb90e1a4d42a10d0e8f0d8aa3f354a4a05841ae898a0f33e  verify/hurwitz14_reps.py
+d159ae3de6db19758290fc38f3b2989ab82377890a213829f9fb2e9655e56bd5  verify/verify_hurwitz14_dichotomy.py
+95d4e30b22b03209c643b1a302188437c563619bc4bf911d9803c5a70f8627ae  verify/certify_reps_hurwitz14.py
+cb28b2b1a3f75945d6590d89619e42dc67dbdea09486bacf3b966efcc16418cc  verify/rep_stability_hurwitz14.py
+b2fc19a46429f179deef0d4a6aa5639c8fdc7a054f43f038c1ad321a26b840c0  verify/check_constants_hurwitz14.py
+a632dc889257995aca79b35abfe0f889fccefe7d5aebbb51a02ec15a1b5d7f6d  verify/run_all.sh
+3c9bbd3245a69fcaba18a991bd5d885ebea00ba4fe6aba645bb72142b8c826de  verify/stress.py
+5264e60d86ebae6eacbf82ebace2aab9b102a19a0a887b8f995b90d879e55dde  verify/cleanroom/cleanroom_hurwitz14.py
+c3bc97f5523d43d9ad4f39bd0b3662adec4f60461e9191c240fe955d4f8ae937  data/hurwitz14_certificates.json
+ALL STEPS EXITED 0
+real 318.43
+user 1486.30
+sys 4.97

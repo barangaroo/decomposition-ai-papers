@@ -1,0 +1,289 @@
+INDEPENDENT VERIFICATION of exact_table.csv  (ex(m,n;{C4,C6}), bipartite girth >= 8)
+Date (UTC): 2026-12-22
+Script: verification/independent_check.py (written from scratch; own graph6 + sparse6 decoders, BFS girth,
+        2-colouring + subset-sum over all component flips; archive read in memory, not extracted)
+Command: python3 -I -B independent_check.py ../exact_table.csv <fresh>/b46_all.tar.gz <fresh>/extremal.html <scratchpad lit2>/b46_all.tar.gz
+Fresh downloads (this run): https://users.cecs.anu.edu.au/~bdm/data/extremal/b46_all.tar.gz and
+        https://users.cecs.anu.edu.au/~bdm/data/extremal.html
+
+Extra cross-check (scratch, not part of the script): my sparse6 decoder + girth vs networkx 3.7 on all 922 graphs
+in the archive: 0 mismatches; my graph6 decoder + girth vs networkx on all 182 certs: 0 mismatches.
+Girth unit tests: C8=8, C6=6, Heawood=6, Tutte-Coxeter=8, Petersen=5, tree=acyclic; component-flip test OK.
+
+Prior-art spot check (brief web search): Neuwirth, "The size of bipartite graphs with girth eight",
+arXiv math/0102210 (2001) gives the cubic bound e^3-(v+w)e^2+2vwe-v^2w^2<=0 and e<=v+floor(w^2/4) when
+v>=floor(w^2/4); no table of exact values. Every table value satisfies both (checked below). Searches for a
+published table of ex(m,n;{C4,C6}) (Balbuena / Garcia-Vazquez et al., Hoory) found none; no contradiction found.
+Note: Hoory's and Balbuena et al.'s papers were not read in full (core.ac.uk returned 403).
+=====================================================================================================
+archive /tmp/claude-0/s/929936469962/scratchpad/indepv_12220/dl/b46_all.tar.gz sha256 0d704770e72e1f1674605b6dc50aec0ea2e4efcb92bf2d08503333708e4e8c8b
+second copy /tmp/claude-0/s/929936469962/scratchpad/lit2/dl/b46_all.tar.gz sha256 0d704770e72e1f1674605b6dc50aec0ea2e4efcb92bf2d08503333708e4e8c8b -> IDENTICAL
+
+Page b46 section description: These are the extremal bipartite graphs of girth at least 8. ALL
+Page legend (verbatim, tags stripped):
+  If neither ne nor ng is preceded by "≥", it means that we have the Turan number exactly and all the extremal graphs. If ne is not preceded by "≥" but ng is preceded by "≥", it means that we have the Turan number exactly but possibly there are more extremal graphs. In this case, the file name contains the word "some". If the values of both ne and ng are preceded by "≥", it means that we are giving all the graphs we can find on the largest number of edges we can find, but we didn't prove that that more edges are impossible. In this case, the file name contains the word "maybe". In all cases where we didn't prove that all the extremal graphs are present, we are confident that we have them all and would like to know of any exceptions.
+
+Per-order b46 data (archive file vs page vs decoded graphs):
+  N= 4 E=  3 mark=-     graphs=   2 page(ne=3, ng=2) components/graph=[1]  min-side sizes achievable=[1, 2]
+  N= 5 E=  4 mark=-     graphs=   3 page(ne=4, ng=3) components/graph=[1]  min-side sizes achievable=[1, 2]
+  N= 6 E=  5 mark=-     graphs=   6 page(ne=5, ng=6) components/graph=[1]  min-side sizes achievable=[1, 2, 3]
+  N= 7 E=  6 mark=-     graphs=  11 page(ne=6, ng=11) components/graph=[1]  min-side sizes achievable=[1, 2, 3]
+  N= 8 E=  8 mark=-     graphs=   1 page(ne=8, ng=1) components/graph=[1]  min-side sizes achievable=[4]
+  N= 9 E=  9 mark=-     graphs=   1 page(ne=9, ng=1) components/graph=[1]  min-side sizes achievable=[4]
+  N=10 E= 10 mark=-     graphs=   7 page(ne=10, ng=7) components/graph=[1]  min-side sizes achievable=[4, 5]
+  N=11 E= 12 mark=-     graphs=   1 page(ne=12, ng=1) components/graph=[1]  min-side sizes achievable=[5]
+  N=12 E= 13 mark=-     graphs=   4 page(ne=13, ng=4) components/graph=[1]  min-side sizes achievable=[5, 6]
+  N=13 E= 14 mark=-     graphs=  22 page(ne=14, ng=22) components/graph=[1]  min-side sizes achievable=[5, 6]
+  N=14 E= 16 mark=-     graphs=   4 page(ne=16, ng=4) components/graph=[1]  min-side sizes achievable=[6, 7]
+  N=15 E= 18 mark=-     graphs=   1 page(ne=18, ng=1) components/graph=[1]  min-side sizes achievable=[6]
+  N=16 E= 19 mark=-     graphs=   5 page(ne=19, ng=5) components/graph=[1]  min-side sizes achievable=[6, 7, 8]
+  N=17 E= 20 mark=-     graphs=  47 page(ne=20, ng=47) components/graph=[1]  min-side sizes achievable=[6, 7, 8]
+  N=18 E= 22 mark=-     graphs=   6 page(ne=22, ng=6) components/graph=[1]  min-side sizes achievable=[7, 8, 9]
+  N=19 E= 24 mark=-     graphs=   2 page(ne=24, ng=2) components/graph=[1]  min-side sizes achievable=[7, 9]
+  N=20 E= 25 mark=-     graphs=  27 page(ne=25, ng=27) components/graph=[1]  min-side sizes achievable=[7, 8, 9, 10]
+  N=21 E= 27 mark=-     graphs=   2 page(ne=27, ng=2) components/graph=[1]  min-side sizes achievable=[9, 10]
+  N=22 E= 29 mark=-     graphs=   1 page(ne=29, ng=1) components/graph=[1]  min-side sizes achievable=[11]
+  N=23 E= 30 mark=-     graphs=  33 page(ne=30, ng=33) components/graph=[1]  min-side sizes achievable=[8, 9, 10, 11]
+  N=24 E= 32 mark=-     graphs=   6 page(ne=32, ng=6) components/graph=[1]  min-side sizes achievable=[8, 11, 12]
+  N=25 E= 34 mark=-     graphs=   2 page(ne=34, ng=2) components/graph=[1]  min-side sizes achievable=[12]
+  N=26 E= 36 mark=-     graphs=   2 page(ne=36, ng=2) components/graph=[1]  min-side sizes achievable=[12, 13]
+  N=27 E= 38 mark=-     graphs=   1 page(ne=38, ng=1) components/graph=[1]  min-side sizes achievable=[13]
+  N=28 E= 40 mark=-     graphs=   1 page(ne=40, ng=1) components/graph=[1]  min-side sizes achievable=[14]
+  N=29 E= 42 mark=-     graphs=   1 page(ne=42, ng=1) components/graph=[1]  min-side sizes achievable=[14]
+  N=30 E= 45 mark=-     graphs=   1 page(ne=45, ng=1) components/graph=[1]  min-side sizes achievable=[15]
+  N=31 E= 46 mark=-     graphs=   2 page(ne=46, ng=2) components/graph=[1]  min-side sizes achievable=[15]
+  N=32 E= 47 mark=-     graphs=  27 page(ne=47, ng=27) components/graph=[1]  min-side sizes achievable=[15, 16]
+  N=33 E= 49 mark=-     graphs=   4 page(ne=49, ng=4) components/graph=[1]  min-side sizes achievable=[16]
+  N=34 E= 51 mark=-     graphs=   5 page(ne=51, ng=5) components/graph=[1]  min-side sizes achievable=[16, 17]
+  N=35 E= 53 mark=-     graphs=   1 page(ne=53, ng=1) components/graph=[1]  min-side sizes achievable=[16]
+  N=36 E= 55 mark=-     graphs=   1 page(ne=55, ng=1) components/graph=[1]  min-side sizes achievable=[16]
+  N=37 E= 56 mark=-     graphs=  68 page(ne=56, ng=68) components/graph=[1]  min-side sizes achievable=[16, 17, 18]
+  N=38 E= 58 mark=-     graphs=  27 page(ne=58, ng=27) components/graph=[1]  min-side sizes achievable=[17, 18, 19]
+  N=39 E= 60 mark=-     graphs=  26 page(ne=60, ng=26) components/graph=[1]  min-side sizes achievable=[17, 18, 19]
+  N=40 E= 63 mark=-     graphs=   1 page(ne=63, ng=1) components/graph=[1]  min-side sizes achievable=[19]
+  N=41 E= 64 mark=-     graphs=  65 page(ne=64, ng=65) components/graph=[1]  min-side sizes achievable=[17, 19, 20]
+  N=42 E= 66 mark=-     graphs=  35 page(ne=66, ng=35) components/graph=[1]  min-side sizes achievable=[19, 20, 21]
+  N=43 E= 68 mark=-     graphs=  32 page(ne=68, ng=32) components/graph=[1]  min-side sizes achievable=[19, 20, 21]
+  N=44 E= 70 mark=-     graphs=  21 page(ne=70, ng=21) components/graph=[1]  min-side sizes achievable=[20, 21, 22]
+  N=45 E= 72 mark=-     graphs=  36 page(ne=72, ng=36) components/graph=[1]  min-side sizes achievable=[20, 21, 22]
+  N=46 E= 75 mark=-     graphs=   3 page(ne=75, ng=3) components/graph=[1]  min-side sizes achievable=[21, 23]
+  N=47 E= 77 mark=-     graphs=   1 page(ne=77, ng=1) components/graph=[1]  min-side sizes achievable=[23]
+  N=48 E= 80 mark=-     graphs=   1 page(ne=80, ng=1) components/graph=[1]  min-side sizes achievable=[24]
+  N=49 E= 81 mark=-     graphs=   6 page(ne=81, ng=6) components/graph=[1]  min-side sizes achievable=[22, 24]
+  N=50 E= 83 mark=-     graphs=   2 page(ne=83, ng=2) components/graph=[1]  min-side sizes achievable=[22, 25]
+  N=51 E= 85 mark=-     graphs=   4 page(ne=85, ng=4) components/graph=[1]  min-side sizes achievable=[22, 25]
+  N=52 E= 87 mark=-     graphs=  26 page(ne=87, ng=26) components/graph=[1]  min-side sizes achievable=[22, 23, 24, 25, 26]
+  N=53 E= 90 mark=-     graphs=   1 page(ne=90, ng=1) components/graph=[1]  min-side sizes achievable=[23]
+  N=54 E= 92 mark=-     graphs=   2 page(ne=92, ng=2) components/graph=[1]  min-side sizes achievable=[23, 26]
+  N=55 E= 94 mark=-     graphs=   5 page(ne=94, ng=5) components/graph=[1]  min-side sizes achievable=[24, 27]
+  N=56 E= 96 mark=-     graphs=   9 page(ne=96, ng=9) components/graph=[1]  min-side sizes achievable=[24, 25, 27, 28]
+  N=57 E= 98 mark=-     graphs=  37 page(ne=98, ng=37) components/graph=[1]  min-side sizes achievable=[24, 25, 26, 27, 28]
+  N=58 E=100 mark=some  graphs= 135 page(ne=100, ng>=135) components/graph=[1]  min-side sizes achievable=[24, 25, 26, 27, 28, 29]
+  N=59 E=103 mark=some  graphs=   2 page(ne=103, ng>=2) components/graph=[1]  min-side sizes achievable=[28, 29]
+  N=60 E=105 mark=-     graphs=  27 page(ne=105, ng=27) components/graph=[1]  min-side sizes achievable=[25, 27, 28, 29, 30]
+  N=61 E=108 mark=-     graphs=   3 page(ne=108, ng=3) components/graph=[1]  min-side sizes achievable=[25, 28, 30]
+  N=62 E=110 mark=some  graphs=   9 page(ne=110, ng>=9) components/graph=[1]  min-side sizes achievable=[25, 29, 30, 31]
+  N=63 E=112 mark=maybe graphs=  93 page(ne>=112, ng>=93) components/graph=[1]  min-side sizes achievable=[25, 28, 29, 30, 31]
+  N=64 E=115 mark=maybe graphs=   5 page(ne>=115, ng>=5) components/graph=[1]  min-side sizes achievable=[30, 31, 32]
+
+Table rows: 182
+  (6,11)   N=17 ex= 20 E(N)= 20 mark=-     girth(cert)=8  case (a): 3/47 listed graphs admit sides (6,11), e.g. #19  -> PASS
+  (7,10)   N=17 ex= 20 E(N)= 20 mark=-     girth(cert)=8  case (a): 12/47 listed graphs admit sides (7,10), e.g. #0  -> PASS
+  (8,9)    N=17 ex= 20 E(N)= 20 mark=-     girth(cert)=8  case (a): 32/47 listed graphs admit sides (8,9), e.g. #2  -> PASS
+  (6,12)   N=18 ex= 21 E(N)= 22 mark=-     girth(cert)=8  case (b): complete list (6 graphs), none admits a side of size 6 -> ex<=21, cert attains 21  -> PASS
+  (7,11)   N=18 ex= 22 E(N)= 22 mark=-     girth(cert)=8  case (a): 1/6 listed graphs admit sides (7,11), e.g. #5  -> PASS
+  (8,10)   N=18 ex= 22 E(N)= 22 mark=-     girth(cert)=8  case (a): 3/6 listed graphs admit sides (8,10), e.g. #0  -> PASS
+  (9,9)    N=18 ex= 22 E(N)= 22 mark=-     girth(cert)=8  case (a): 2/6 listed graphs admit sides (9,9), e.g. #1  -> PASS
+  (7,12)   N=19 ex= 24 E(N)= 24 mark=-     girth(cert)=8  case (a): 1/2 listed graphs admit sides (7,12), e.g. #0  -> PASS
+  (8,11)   N=19 ex= 23 E(N)= 24 mark=-     girth(cert)=8  case (b): complete list (2 graphs), none admits a side of size 8 -> ex<=23, cert attains 23  -> PASS
+  (9,10)   N=19 ex= 24 E(N)= 24 mark=-     girth(cert)=8  case (a): 1/2 listed graphs admit sides (9,10), e.g. #1  -> PASS
+  (7,13)   N=20 ex= 25 E(N)= 25 mark=-     girth(cert)=8  case (a): 2/27 listed graphs admit sides (7,13), e.g. #0  -> PASS
+  (8,12)   N=20 ex= 25 E(N)= 25 mark=-     girth(cert)=8  case (a): 3/27 listed graphs admit sides (8,12), e.g. #1  -> PASS
+  (9,11)   N=20 ex= 25 E(N)= 25 mark=-     girth(cert)=8  case (a): 11/27 listed graphs admit sides (9,11), e.g. #4  -> PASS
+  (10,10)  N=20 ex= 25 E(N)= 25 mark=-     girth(cert)=8  case (a): 11/27 listed graphs admit sides (10,10), e.g. #3  -> PASS
+  (7,14)   N=21 ex= 26 E(N)= 27 mark=-     girth(cert)=8  case (b): complete list (2 graphs), none admits a side of size 7 -> ex<=26, cert attains 26  -> PASS
+  (8,13)   N=21 ex= 26 E(N)= 27 mark=-     girth(cert)=8  case (b): complete list (2 graphs), none admits a side of size 8 -> ex<=26, cert attains 26  -> PASS
+  (9,12)   N=21 ex= 27 E(N)= 27 mark=-     girth(cert)=8  case (a): 1/2 listed graphs admit sides (9,12), e.g. #1  -> PASS
+  (10,11)  N=21 ex= 27 E(N)= 27 mark=-     girth(cert)=8  case (a): 1/2 listed graphs admit sides (10,11), e.g. #0  -> PASS
+  (8,14)   N=22 ex= 28 E(N)= 29 mark=-     girth(cert)=8  case (b): complete list (1 graphs), none admits a side of size 8 -> ex<=28, cert attains 28  -> PASS
+  (9,13)   N=22 ex= 28 E(N)= 29 mark=-     girth(cert)=8  case (b): complete list (1 graphs), none admits a side of size 9 -> ex<=28, cert attains 28  -> PASS
+  (10,12)  N=22 ex= 28 E(N)= 29 mark=-     girth(cert)=8  case (b): complete list (1 graphs), none admits a side of size 10 -> ex<=28, cert attains 28  -> PASS
+  (11,11)  N=22 ex= 29 E(N)= 29 mark=-     girth(cert)=8  case (a): 1/1 listed graphs admit sides (11,11), e.g. #0  -> PASS
+  (8,15)   N=23 ex= 30 E(N)= 30 mark=-     girth(cert)=8  case (a): 2/33 listed graphs admit sides (8,15), e.g. #19  -> PASS
+  (9,14)   N=23 ex= 30 E(N)= 30 mark=-     girth(cert)=8  case (a): 1/33 listed graphs admit sides (9,14), e.g. #18  -> PASS
+  (10,13)  N=23 ex= 30 E(N)= 30 mark=-     girth(cert)=8  case (a): 7/33 listed graphs admit sides (10,13), e.g. #4  -> PASS
+  (11,12)  N=23 ex= 30 E(N)= 30 mark=-     girth(cert)=8  case (a): 23/33 listed graphs admit sides (11,12), e.g. #0  -> PASS
+  (8,16)   N=24 ex= 32 E(N)= 32 mark=-     girth(cert)=8  case (a): 1/6 listed graphs admit sides (8,16), e.g. #1  -> PASS
+  (9,15)   N=24 ex= 31 E(N)= 32 mark=-     girth(cert)=8  case (b): complete list (6 graphs), none admits a side of size 9 -> ex<=31, cert attains 31  -> PASS
+  (10,14)  N=24 ex= 31 E(N)= 32 mark=-     girth(cert)=8  case (b): complete list (6 graphs), none admits a side of size 10 -> ex<=31, cert attains 31  -> PASS
+  (11,13)  N=24 ex= 32 E(N)= 32 mark=-     girth(cert)=8  case (a): 2/6 listed graphs admit sides (11,13), e.g. #0  -> PASS
+  (12,12)  N=24 ex= 32 E(N)= 32 mark=-     girth(cert)=8  case (a): 3/6 listed graphs admit sides (12,12), e.g. #2  -> PASS
+  (8,17)   N=25 ex= 33 E(N)= 34 mark=-     girth(cert)=8  case (b): complete list (2 graphs), none admits a side of size 8 -> ex<=33, cert attains 33  -> PASS
+  (9,16)   N=25 ex= 33 E(N)= 34 mark=-     girth(cert)=8  case (b): complete list (2 graphs), none admits a side of size 9 -> ex<=33, cert attains 33  -> PASS
+  (10,15)  N=25 ex= 33 E(N)= 34 mark=-     girth(cert)=8  case (b): complete list (2 graphs), none admits a side of size 10 -> ex<=33, cert attains 33  -> PASS
+  (11,14)  N=25 ex= 33 E(N)= 34 mark=-     girth(cert)=8  case (b): complete list (2 graphs), none admits a side of size 11 -> ex<=33, cert attains 33  -> PASS
+  (12,13)  N=25 ex= 34 E(N)= 34 mark=-     girth(cert)=8  case (a): 2/2 listed graphs admit sides (12,13), e.g. #0  -> PASS
+  (11,15)  N=26 ex= 35 E(N)= 36 mark=-     girth(cert)=8  case (b): complete list (2 graphs), none admits a side of size 11 -> ex<=35, cert attains 35  -> PASS
+  (12,14)  N=26 ex= 36 E(N)= 36 mark=-     girth(cert)=8  case (a): 1/2 listed graphs admit sides (12,14), e.g. #1  -> PASS
+  (13,13)  N=26 ex= 36 E(N)= 36 mark=-     girth(cert)=8  case (a): 1/2 listed graphs admit sides (13,13), e.g. #0  -> PASS
+  (12,15)  N=27 ex= 37 E(N)= 38 mark=-     girth(cert)=8  case (b): complete list (1 graphs), none admits a side of size 12 -> ex<=37, cert attains 37  -> PASS
+  (13,14)  N=27 ex= 38 E(N)= 38 mark=-     girth(cert)=8  case (a): 1/1 listed graphs admit sides (13,14), e.g. #0  -> PASS
+  (12,16)  N=28 ex= 39 E(N)= 40 mark=-     girth(cert)=8  case (b): complete list (1 graphs), none admits a side of size 12 -> ex<=39, cert attains 39  -> PASS
+  (13,15)  N=28 ex= 39 E(N)= 40 mark=-     girth(cert)=8  case (b): complete list (1 graphs), none admits a side of size 13 -> ex<=39, cert attains 39  -> PASS
+  (14,14)  N=28 ex= 40 E(N)= 40 mark=-     girth(cert)=8  case (a): 1/1 listed graphs admit sides (14,14), e.g. #0  -> PASS
+  (14,15)  N=29 ex= 42 E(N)= 42 mark=-     girth(cert)=8  case (a): 1/1 listed graphs admit sides (14,15), e.g. #0  -> PASS
+  (15,15)  N=30 ex= 45 E(N)= 45 mark=-     girth(cert)=8  case (a): 1/1 listed graphs admit sides (15,15), e.g. #0  -> PASS
+  (15,16)  N=31 ex= 46 E(N)= 46 mark=-     girth(cert)=8  case (a): 2/2 listed graphs admit sides (15,16), e.g. #0  -> PASS
+  (14,18)  N=32 ex= 46 E(N)= 47 mark=-     girth(cert)=8  case (b): complete list (27 graphs), none admits a side of size 14 -> ex<=46, cert attains 46  -> PASS
+  (15,17)  N=32 ex= 47 E(N)= 47 mark=-     girth(cert)=8  case (a): 12/27 listed graphs admit sides (15,17), e.g. #2  -> PASS
+  (16,16)  N=32 ex= 47 E(N)= 47 mark=-     girth(cert)=8  case (a): 15/27 listed graphs admit sides (16,16), e.g. #0  -> PASS
+  (14,19)  N=33 ex= 48 E(N)= 49 mark=-     girth(cert)=8  case (b): complete list (4 graphs), none admits a side of size 14 -> ex<=48, cert attains 48  -> PASS
+  (15,18)  N=33 ex= 48 E(N)= 49 mark=-     girth(cert)=8  case (b): complete list (4 graphs), none admits a side of size 15 -> ex<=48, cert attains 48  -> PASS
+  (16,17)  N=33 ex= 49 E(N)= 49 mark=-     girth(cert)=8  case (a): 4/4 listed graphs admit sides (16,17), e.g. #0  -> PASS
+  (15,19)  N=34 ex= 50 E(N)= 51 mark=-     girth(cert)=8  case (b): complete list (5 graphs), none admits a side of size 15 -> ex<=50, cert attains 50  -> PASS
+  (16,18)  N=34 ex= 51 E(N)= 51 mark=-     girth(cert)=8  case (a): 4/5 listed graphs admit sides (16,18), e.g. #0  -> PASS
+  (17,17)  N=34 ex= 51 E(N)= 51 mark=-     girth(cert)=8  case (a): 1/5 listed graphs admit sides (17,17), e.g. #4  -> PASS
+  (15,20)  N=35 ex= 52 E(N)= 53 mark=-     girth(cert)=8  case (b): complete list (1 graphs), none admits a side of size 15 -> ex<=52, cert attains 52  -> PASS
+  (16,19)  N=35 ex= 53 E(N)= 53 mark=-     girth(cert)=8  case (a): 1/1 listed graphs admit sides (16,19), e.g. #0  -> PASS
+  (17,18)  N=35 ex= 52 E(N)= 53 mark=-     girth(cert)=8  case (b): complete list (1 graphs), none admits a side of size 17 -> ex<=52, cert attains 52  -> PASS
+  (16,20)  N=36 ex= 55 E(N)= 55 mark=-     girth(cert)=8  case (a): 1/1 listed graphs admit sides (16,20), e.g. #0  -> PASS
+  (17,19)  N=36 ex= 54 E(N)= 55 mark=-     girth(cert)=8  case (b): complete list (1 graphs), none admits a side of size 17 -> ex<=54, cert attains 54  -> PASS
+  (18,18)  N=36 ex= 54 E(N)= 55 mark=-     girth(cert)=8  case (b): complete list (1 graphs), none admits a side of size 18 -> ex<=54, cert attains 54  -> PASS
+  (15,22)  N=37 ex= 55 E(N)= 56 mark=-     girth(cert)=8  case (b): complete list (68 graphs), none admits a side of size 15 -> ex<=55, cert attains 55  -> PASS
+  (16,21)  N=37 ex= 56 E(N)= 56 mark=-     girth(cert)=8  case (a): 5/68 listed graphs admit sides (16,21), e.g. #0  -> PASS
+  (17,20)  N=37 ex= 56 E(N)= 56 mark=-     girth(cert)=8  case (a): 42/68 listed graphs admit sides (17,20), e.g. #1  -> PASS
+  (18,19)  N=37 ex= 56 E(N)= 56 mark=-     girth(cert)=8  case (a): 21/68 listed graphs admit sides (18,19), e.g. #5  -> PASS
+  (15,23)  N=38 ex= 57 E(N)= 58 mark=-     girth(cert)=8  case (b): complete list (27 graphs), none admits a side of size 15 -> ex<=57, cert attains 57  -> PASS
+  (16,22)  N=38 ex= 57 E(N)= 58 mark=-     girth(cert)=8  case (b): complete list (27 graphs), none admits a side of size 16 -> ex<=57, cert attains 57  -> PASS
+  (17,21)  N=38 ex= 58 E(N)= 58 mark=-     girth(cert)=8  case (a): 6/27 listed graphs admit sides (17,21), e.g. #20  -> PASS
+  (18,20)  N=38 ex= 58 E(N)= 58 mark=-     girth(cert)=8  case (a): 17/27 listed graphs admit sides (18,20), e.g. #0  -> PASS
+  (19,19)  N=38 ex= 58 E(N)= 58 mark=-     girth(cert)=8  case (a): 4/27 listed graphs admit sides (19,19), e.g. #2  -> PASS
+  (16,23)  N=39 ex= 59 E(N)= 60 mark=-     girth(cert)=8  case (b): complete list (26 graphs), none admits a side of size 16 -> ex<=59, cert attains 59  -> PASS
+  (17,22)  N=39 ex= 60 E(N)= 60 mark=-     girth(cert)=8  case (a): 3/26 listed graphs admit sides (17,22), e.g. #21  -> PASS
+  (18,21)  N=39 ex= 60 E(N)= 60 mark=-     girth(cert)=8  case (a): 11/26 listed graphs admit sides (18,21), e.g. #8  -> PASS
+  (19,20)  N=39 ex= 60 E(N)= 60 mark=-     girth(cert)=8  case (a): 12/26 listed graphs admit sides (19,20), e.g. #0  -> PASS
+  (17,23)  N=40 ex= 62 E(N)= 63 mark=-     girth(cert)=8  case (b): complete list (1 graphs), none admits a side of size 17 -> ex<=62, cert attains 62  -> PASS
+  (18,22)  N=40 ex= 62 E(N)= 63 mark=-     girth(cert)=8  case (b): complete list (1 graphs), none admits a side of size 18 -> ex<=62, cert attains 62  -> PASS
+  (19,21)  N=40 ex= 63 E(N)= 63 mark=-     girth(cert)=8  case (a): 1/1 listed graphs admit sides (19,21), e.g. #0  -> PASS
+  (20,20)  N=40 ex= 62 E(N)= 63 mark=-     girth(cert)=8  case (b): complete list (1 graphs), none admits a side of size 20 -> ex<=62, cert attains 62  -> PASS
+  (17,24)  N=41 ex= 64 E(N)= 64 mark=-     girth(cert)=8  case (a): 1/65 listed graphs admit sides (17,24), e.g. #57  -> PASS
+  (18,23)  N=41 ex= 63 E(N)= 64 mark=-     girth(cert)=8  case (b): complete list (65 graphs), none admits a side of size 18 -> ex<=63, cert attains 63  -> PASS
+  (19,22)  N=41 ex= 64 E(N)= 64 mark=-     girth(cert)=8  case (a): 25/65 listed graphs admit sides (19,22), e.g. #1  -> PASS
+  (20,21)  N=41 ex= 64 E(N)= 64 mark=-     girth(cert)=8  case (a): 39/65 listed graphs admit sides (20,21), e.g. #0  -> PASS
+  (17,25)  N=42 ex= 65 E(N)= 66 mark=-     girth(cert)=8  case (b): complete list (35 graphs), none admits a side of size 17 -> ex<=65, cert attains 65  -> PASS
+  (18,24)  N=42 ex= 65 E(N)= 66 mark=-     girth(cert)=8  case (b): complete list (35 graphs), none admits a side of size 18 -> ex<=65, cert attains 65  -> PASS
+  (19,23)  N=42 ex= 66 E(N)= 66 mark=-     girth(cert)=8  case (a): 6/35 listed graphs admit sides (19,23), e.g. #22  -> PASS
+  (20,22)  N=42 ex= 66 E(N)= 66 mark=-     girth(cert)=8  case (a): 19/35 listed graphs admit sides (20,22), e.g. #0  -> PASS
+  (21,21)  N=42 ex= 66 E(N)= 66 mark=-     girth(cert)=8  case (a): 10/35 listed graphs admit sides (21,21), e.g. #3  -> PASS
+  (18,25)  N=43 ex= 67 E(N)= 68 mark=-     girth(cert)=8  case (b): complete list (32 graphs), none admits a side of size 18 -> ex<=67, cert attains 67  -> PASS
+  (19,24)  N=43 ex= 68 E(N)= 68 mark=-     girth(cert)=8  case (a): 2/32 listed graphs admit sides (19,24), e.g. #24  -> PASS
+  (20,23)  N=43 ex= 68 E(N)= 68 mark=-     girth(cert)=8  case (a): 17/32 listed graphs admit sides (20,23), e.g. #0  -> PASS
+  (21,22)  N=43 ex= 68 E(N)= 68 mark=-     girth(cert)=8  case (a): 13/32 listed graphs admit sides (21,22), e.g. #8  -> PASS
+  (18,26)  N=44 ex= 69 E(N)= 70 mark=-     girth(cert)=8  case (b): complete list (21 graphs), none admits a side of size 18 -> ex<=69, cert attains 69  -> PASS
+  (19,25)  N=44 ex= 69 E(N)= 70 mark=-     girth(cert)=8  case (b): complete list (21 graphs), none admits a side of size 19 -> ex<=69, cert attains 69  -> PASS
+  (20,24)  N=44 ex= 70 E(N)= 70 mark=-     girth(cert)=8  case (a): 12/21 listed graphs admit sides (20,24), e.g. #1  -> PASS
+  (21,23)  N=44 ex= 70 E(N)= 70 mark=-     girth(cert)=8  case (a): 2/21 listed graphs admit sides (21,23), e.g. #5  -> PASS
+  (22,22)  N=44 ex= 70 E(N)= 70 mark=-     girth(cert)=8  case (a): 7/21 listed graphs admit sides (22,22), e.g. #0  -> PASS
+  (18,27)  N=45 ex= 71 E(N)= 72 mark=-     girth(cert)=8  case (b): complete list (36 graphs), none admits a side of size 18 -> ex<=71, cert attains 71  -> PASS
+  (19,26)  N=45 ex= 71 E(N)= 72 mark=-     girth(cert)=8  case (b): complete list (36 graphs), none admits a side of size 19 -> ex<=71, cert attains 71  -> PASS
+  (20,25)  N=45 ex= 72 E(N)= 72 mark=-     girth(cert)=8  case (a): 11/36 listed graphs admit sides (20,25), e.g. #10  -> PASS
+  (21,24)  N=45 ex= 72 E(N)= 72 mark=-     girth(cert)=8  case (a): 13/36 listed graphs admit sides (21,24), e.g. #1  -> PASS
+  (22,23)  N=45 ex= 72 E(N)= 72 mark=-     girth(cert)=8  case (a): 12/36 listed graphs admit sides (22,23), e.g. #0  -> PASS
+  (20,26)  N=46 ex= 74 E(N)= 75 mark=-     girth(cert)=8  case (b): complete list (3 graphs), none admits a side of size 20 -> ex<=74, cert attains 74  -> PASS
+  (21,25)  N=46 ex= 75 E(N)= 75 mark=-     girth(cert)=8  case (a): 1/3 listed graphs admit sides (21,25), e.g. #2  -> PASS
+  (22,24)  N=46 ex= 74 E(N)= 75 mark=-     girth(cert)=8  case (b): complete list (3 graphs), none admits a side of size 22 -> ex<=74, cert attains 74  -> PASS
+  (23,23)  N=46 ex= 75 E(N)= 75 mark=-     girth(cert)=8  case (a): 2/3 listed graphs admit sides (23,23), e.g. #0  -> PASS
+  (20,27)  N=47 ex= 76 E(N)= 77 mark=-     girth(cert)=8  case (b): complete list (1 graphs), none admits a side of size 20 -> ex<=76, cert attains 76  -> PASS
+  (21,26)  N=47 ex= 76 E(N)= 77 mark=-     girth(cert)=8  case (b): complete list (1 graphs), none admits a side of size 21 -> ex<=76, cert attains 76  -> PASS
+  (22,25)  N=47 ex= 76 E(N)= 77 mark=-     girth(cert)=8  case (b): complete list (1 graphs), none admits a side of size 22 -> ex<=76, cert attains 76  -> PASS
+  (23,24)  N=47 ex= 77 E(N)= 77 mark=-     girth(cert)=8  case (a): 1/1 listed graphs admit sides (23,24), e.g. #0  -> PASS
+  (24,24)  N=48 ex= 80 E(N)= 80 mark=-     girth(cert)=8  case (a): 1/1 listed graphs admit sides (24,24), e.g. #0  -> PASS
+  (21,28)  N=49 ex= 80 E(N)= 81 mark=-     girth(cert)=8  case (b): complete list (6 graphs), none admits a side of size 21 -> ex<=80, cert attains 80  -> PASS
+  (22,27)  N=49 ex= 81 E(N)= 81 mark=-     girth(cert)=8  case (a): 1/6 listed graphs admit sides (22,27), e.g. #5  -> PASS
+  (23,26)  N=49 ex= 80 E(N)= 81 mark=-     girth(cert)=8  case (b): complete list (6 graphs), none admits a side of size 23 -> ex<=80, cert attains 80  -> PASS
+  (24,25)  N=49 ex= 81 E(N)= 81 mark=-     girth(cert)=8  case (a): 5/6 listed graphs admit sides (24,25), e.g. #0  -> PASS
+  (21,29)  N=50 ex= 82 E(N)= 83 mark=-     girth(cert)=8  case (b): complete list (2 graphs), none admits a side of size 21 -> ex<=82, cert attains 82  -> PASS
+  (22,28)  N=50 ex= 83 E(N)= 83 mark=-     girth(cert)=8  case (a): 1/2 listed graphs admit sides (22,28), e.g. #0  -> PASS
+  (23,27)  N=50 ex= 82 E(N)= 83 mark=-     girth(cert)=8  case (b): complete list (2 graphs), none admits a side of size 23 -> ex<=82, cert attains 82  -> PASS
+  (24,26)  N=50 ex= 82 E(N)= 83 mark=-     girth(cert)=8  case (b): complete list (2 graphs), none admits a side of size 24 -> ex<=82, cert attains 82  -> PASS
+  (25,25)  N=50 ex= 83 E(N)= 83 mark=-     girth(cert)=8  case (a): 1/2 listed graphs admit sides (25,25), e.g. #1  -> PASS
+  (21,30)  N=51 ex= 84 E(N)= 85 mark=-     girth(cert)=8  case (b): complete list (4 graphs), none admits a side of size 21 -> ex<=84, cert attains 84  -> PASS
+  (22,29)  N=51 ex= 85 E(N)= 85 mark=-     girth(cert)=8  case (a): 3/4 listed graphs admit sides (22,29), e.g. #0  -> PASS
+  (23,28)  N=51 ex= 84 E(N)= 85 mark=-     girth(cert)=8  case (b): complete list (4 graphs), none admits a side of size 23 -> ex<=84, cert attains 84  -> PASS
+  (24,27)  N=51 ex= 84 E(N)= 85 mark=-     girth(cert)=8  case (b): complete list (4 graphs), none admits a side of size 24 -> ex<=84, cert attains 84  -> PASS
+  (25,26)  N=51 ex= 85 E(N)= 85 mark=-     girth(cert)=8  case (a): 1/4 listed graphs admit sides (25,26), e.g. #3  -> PASS
+  (22,30)  N=52 ex= 87 E(N)= 87 mark=-     girth(cert)=8  case (a): 3/26 listed graphs admit sides (22,30), e.g. #4  -> PASS
+  (23,29)  N=52 ex= 87 E(N)= 87 mark=-     girth(cert)=8  case (a): 10/26 listed graphs admit sides (23,29), e.g. #0  -> PASS
+  (24,28)  N=52 ex= 87 E(N)= 87 mark=-     girth(cert)=8  case (a): 7/26 listed graphs admit sides (24,28), e.g. #7  -> PASS
+  (25,27)  N=52 ex= 87 E(N)= 87 mark=-     girth(cert)=8  case (a): 5/26 listed graphs admit sides (25,27), e.g. #3  -> PASS
+  (26,26)  N=52 ex= 87 E(N)= 87 mark=-     girth(cert)=8  case (a): 1/26 listed graphs admit sides (26,26), e.g. #2  -> PASS
+  (22,31)  N=53 ex= 89 E(N)= 90 mark=-     girth(cert)=8  case (b): complete list (1 graphs), none admits a side of size 22 -> ex<=89, cert attains 89  -> PASS
+  (23,30)  N=53 ex= 90 E(N)= 90 mark=-     girth(cert)=8  case (a): 1/1 listed graphs admit sides (23,30), e.g. #0  -> PASS
+  (24,29)  N=53 ex= 89 E(N)= 90 mark=-     girth(cert)=8  case (b): complete list (1 graphs), none admits a side of size 24 -> ex<=89, cert attains 89  -> PASS
+  (25,28)  N=53 ex= 89 E(N)= 90 mark=-     girth(cert)=8  case (b): complete list (1 graphs), none admits a side of size 25 -> ex<=89, cert attains 89  -> PASS
+  (26,27)  N=53 ex= 89 E(N)= 90 mark=-     girth(cert)=8  case (b): complete list (1 graphs), none admits a side of size 26 -> ex<=89, cert attains 89  -> PASS
+  (22,32)  N=54 ex= 91 E(N)= 92 mark=-     girth(cert)=8  case (b): complete list (2 graphs), none admits a side of size 22 -> ex<=91, cert attains 91  -> PASS
+  (23,31)  N=54 ex= 92 E(N)= 92 mark=-     girth(cert)=8  case (a): 1/2 listed graphs admit sides (23,31), e.g. #0  -> PASS
+  (24,30)  N=54 ex= 91 E(N)= 92 mark=-     girth(cert)=8  case (b): complete list (2 graphs), none admits a side of size 24 -> ex<=91, cert attains 91  -> PASS
+  (25,29)  N=54 ex= 91 E(N)= 92 mark=-     girth(cert)=8  case (b): complete list (2 graphs), none admits a side of size 25 -> ex<=91, cert attains 91  -> PASS
+  (26,28)  N=54 ex= 92 E(N)= 92 mark=-     girth(cert)=8  case (a): 1/2 listed graphs admit sides (26,28), e.g. #1  -> PASS
+  (27,27)  N=54 ex= 91 E(N)= 92 mark=-     girth(cert)=8  case (b): complete list (2 graphs), none admits a side of size 27 -> ex<=91, cert attains 91  -> PASS
+  (22,33)  N=55 ex= 93 E(N)= 94 mark=-     girth(cert)=8  case (b): complete list (5 graphs), none admits a side of size 22 -> ex<=93, cert attains 93  -> PASS
+  (23,32)  N=55 ex= 93 E(N)= 94 mark=-     girth(cert)=8  case (b): complete list (5 graphs), none admits a side of size 23 -> ex<=93, cert attains 93  -> PASS
+  (24,31)  N=55 ex= 94 E(N)= 94 mark=-     girth(cert)=8  case (a): 4/5 listed graphs admit sides (24,31), e.g. #0  -> PASS
+  (25,30)  N=55 ex= 93 E(N)= 94 mark=-     girth(cert)=8  case (b): complete list (5 graphs), none admits a side of size 25 -> ex<=93, cert attains 93  -> PASS
+  (26,29)  N=55 ex= 93 E(N)= 94 mark=-     girth(cert)=8  case (b): complete list (5 graphs), none admits a side of size 26 -> ex<=93, cert attains 93  -> PASS
+  (27,28)  N=55 ex= 94 E(N)= 94 mark=-     girth(cert)=8  case (a): 1/5 listed graphs admit sides (27,28), e.g. #2  -> PASS
+  (23,33)  N=56 ex= 95 E(N)= 96 mark=-     girth(cert)=8  case (b): complete list (9 graphs), none admits a side of size 23 -> ex<=95, cert attains 95  -> PASS
+  (24,32)  N=56 ex= 96 E(N)= 96 mark=-     girth(cert)=8  case (a): 2/9 listed graphs admit sides (24,32), e.g. #7  -> PASS
+  (25,31)  N=56 ex= 96 E(N)= 96 mark=-     girth(cert)=8  case (a): 3/9 listed graphs admit sides (25,31), e.g. #1  -> PASS
+  (26,30)  N=56 ex= 95 E(N)= 96 mark=-     girth(cert)=8  case (b): complete list (9 graphs), none admits a side of size 26 -> ex<=95, cert attains 95  -> PASS
+  (27,29)  N=56 ex= 96 E(N)= 96 mark=-     girth(cert)=8  case (a): 2/9 listed graphs admit sides (27,29), e.g. #0  -> PASS
+  (28,28)  N=56 ex= 96 E(N)= 96 mark=-     girth(cert)=8  case (a): 2/9 listed graphs admit sides (28,28), e.g. #2  -> PASS
+  (23,34)  N=57 ex= 97 E(N)= 98 mark=-     girth(cert)=8  case (b): complete list (37 graphs), none admits a side of size 23 -> ex<=97, cert attains 97  -> PASS
+  (24,33)  N=57 ex= 98 E(N)= 98 mark=-     girth(cert)=8  case (a): 3/37 listed graphs admit sides (24,33), e.g. #7  -> PASS
+  (25,32)  N=57 ex= 98 E(N)= 98 mark=-     girth(cert)=8  case (a): 1/37 listed graphs admit sides (25,32), e.g. #8  -> PASS
+  (26,31)  N=57 ex= 98 E(N)= 98 mark=-     girth(cert)=8  case (a): 3/37 listed graphs admit sides (26,31), e.g. #11  -> PASS
+  (27,30)  N=57 ex= 98 E(N)= 98 mark=-     girth(cert)=8  case (a): 4/37 listed graphs admit sides (27,30), e.g. #4  -> PASS
+  (28,29)  N=57 ex= 98 E(N)= 98 mark=-     girth(cert)=8  case (a): 26/37 listed graphs admit sides (28,29), e.g. #0  -> PASS
+  (24,34)  N=58 ex=100 E(N)=100 mark=some  girth(cert)=8  case (a): 7/135 listed graphs admit sides (24,34), e.g. #69  -> PASS
+  (25,33)  N=58 ex=100 E(N)=100 mark=some  girth(cert)=8  case (a): 2/135 listed graphs admit sides (25,33), e.g. #77  -> PASS
+  (26,32)  N=58 ex=100 E(N)=100 mark=some  girth(cert)=8  case (a): 2/135 listed graphs admit sides (26,32), e.g. #76  -> PASS
+  (27,31)  N=58 ex=100 E(N)=100 mark=some  girth(cert)=8  case (a): 3/135 listed graphs admit sides (27,31), e.g. #46  -> PASS
+  (28,30)  N=58 ex=100 E(N)=100 mark=some  girth(cert)=8  case (a): 56/135 listed graphs admit sides (28,30), e.g. #0  -> PASS
+  (29,29)  N=58 ex=100 E(N)=100 mark=some  girth(cert)=8  case (a): 65/135 listed graphs admit sides (29,29), e.g. #3  -> PASS
+  (28,31)  N=59 ex=103 E(N)=103 mark=some  girth(cert)=8  case (a): 1/2 listed graphs admit sides (28,31), e.g. #0  -> PASS
+  (29,30)  N=59 ex=103 E(N)=103 mark=some  girth(cert)=8  case (a): 1/2 listed graphs admit sides (29,30), e.g. #1  -> PASS
+  (24,36)  N=60 ex=104 E(N)=105 mark=-     girth(cert)=8  case (b): complete list (27 graphs), none admits a side of size 24 -> ex<=104, cert attains 104  -> PASS
+  (25,35)  N=60 ex=105 E(N)=105 mark=-     girth(cert)=8  case (a): 3/27 listed graphs admit sides (25,35), e.g. #24  -> PASS
+  (26,34)  N=60 ex=104 E(N)=105 mark=-     girth(cert)=8  case (b): complete list (27 graphs), none admits a side of size 26 -> ex<=104, cert attains 104  -> PASS
+  (27,33)  N=60 ex=105 E(N)=105 mark=-     girth(cert)=8  case (a): 1/27 listed graphs admit sides (27,33), e.g. #21  -> PASS
+  (28,32)  N=60 ex=105 E(N)=105 mark=-     girth(cert)=8  case (a): 1/27 listed graphs admit sides (28,32), e.g. #18  -> PASS
+  (29,31)  N=60 ex=105 E(N)=105 mark=-     girth(cert)=8  case (a): 10/27 listed graphs admit sides (29,31), e.g. #3  -> PASS
+  (30,30)  N=60 ex=105 E(N)=105 mark=-     girth(cert)=8  case (a): 12/27 listed graphs admit sides (30,30), e.g. #0  -> PASS
+  (25,36)  N=61 ex=108 E(N)=108 mark=-     girth(cert)=8  case (a): 1/3 listed graphs admit sides (25,36), e.g. #2  -> PASS
+  (28,33)  N=61 ex=108 E(N)=108 mark=-     girth(cert)=8  case (a): 1/3 listed graphs admit sides (28,33), e.g. #1  -> PASS
+  (29,32)  N=61 ex=107 E(N)=108 mark=-     girth(cert)=8  case (b): complete list (3 graphs), none admits a side of size 29 -> ex<=107, cert attains 107  -> PASS
+  (30,31)  N=61 ex=108 E(N)=108 mark=-     girth(cert)=8  case (a): 1/3 listed graphs admit sides (30,31), e.g. #0  -> PASS
+  (25,37)  N=62 ex=110 E(N)=110 mark=some  girth(cert)=8  case (a): 1/9 listed graphs admit sides (25,37), e.g. #8  -> PASS
+  (29,33)  N=62 ex=110 E(N)=110 mark=some  girth(cert)=8  case (a): 1/9 listed graphs admit sides (29,33), e.g. #7  -> PASS
+  (30,32)  N=62 ex=110 E(N)=110 mark=some  girth(cert)=8  case (a): 4/9 listed graphs admit sides (30,32), e.g. #1  -> PASS
+  (31,31)  N=62 ex=110 E(N)=110 mark=some  girth(cert)=8  case (a): 3/9 listed graphs admit sides (31,31), e.g. #0  -> PASS
+
+Case counts by my own classification: (a) read-off 111, (b) complete-list-minus-one 71
+
+Coverage of 3<=m<=n, m+n<=62:
+  orders present in table: 17..62
+  absent, N<17 (outside table range): listed graph has these sides (would be case a): 17 pairs: (3,3) (3,4) (4,4) (4,5) (4,6) (5,5) (5,6) (5,7) (6,6) (5,8) (6,7) (6,8) (7,7) (6,9) (6,10) (7,9) (8,8)
+  absent, N<17 (outside table range): complete list, no graph with these sides (would be case b, needs cert with E-1): 19 pairs: (3,5) (3,6) (3,7) (3,8) (4,7) (3,9) (4,8) (3,10) (4,9) (3,11) (4,10) (5,9) (3,12) (4,11) (5,10) (7,8) (3,13) (4,12) (5,11)
+  absent, complete list, no graph with these sides (would be case b, needs cert with E-1): 552 pairs: (3,14) (4,13) (5,12) (3,15) (4,14) (5,13) (3,16) (4,15) (5,14) (6,13) (3,17) (4,16) (5,15) (6,14) (3,18) (4,17) (5,16) (6,15) (3,19) (4,18) (5,17) (6,16) (7,15) (3,20) (4,19) (5,18) (6,17) (7,16) (3,21) (4,20) (5,19) (6,18) (7,17) (3,22) (4,21) (5,20) (6,19) (7,18) (3,23) (4,22) (5,21) (6,20) (7,19) (8,18) (9,17) (10,16) (3,24) (4,23) (5,22) (6,21) (7,20) (8,19) (9,18) (10,17) (11,16) (3,25) (4,24) (5,23) (6,22) (7,21) (8,20) (9,19) (10,18) (11,17) (3,26) (4,25) (5,24) (6,23) (7,22) (8,21) (9,20) (10,19) (11,18) (12,17) (13,16) (3,27) (4,26) (5,25) (6,24) (7,23) (8,22) (9,21) (10,20) (11,19) (12,18) (13,17) (14,16) (3,28) (4,27) (5,26) (6,25) (7,24) (8,23) (9,22) (10,21) (11,20) (12,19) (13,18) (14,17) (3,29) (4,28) (5,27) (6,26) (7,25) (8,24) (9,23) (10,22) (11,21) (12,20) (13,19) (3,30) (4,29) (5,28) (6,27) (7,26) (8,25) (9,24) (10,23) (11,22) (12,21) (13,20) (3,31) (4,30) (5,29) (6,28) (7,27) (8,26) (9,25) (10,24) (11,23) (12,22) (13,21) (14,20) (3,32) (4,31) (5,30) (6,29) (7,28) (8,27) (9,26) (10,25) (11,24) (12,23) (13,22) (14,21) (3,33) (4,32) (5,31) (6,30) (7,29) (8,28) (9,27) (10,26) (11,25) (12,24) (13,23) (14,22) (15,21) (3,34) (4,33) (5,32) (6,31) (7,30) (8,29) (9,28) (10,27) (11,26) (12,25) (13,24) (14,23) (3,35) (4,34) (5,33) (6,32) (7,31) (8,30) (9,29) (10,28) (11,27) (12,26) (13,25) (14,24) (3,36) (4,35) (5,34) (6,33) (7,32) (8,31) (9,30) (10,29) (11,28) (12,27) (13,26) (14,25) (15,24) (3,37) (4,36) (5,35) (6,34) (7,33) (8,32) (9,31) (10,30) (11,29) (12,28) (13,27) (14,26) (15,25) (16,24) (3,38) (4,37) (5,36) (6,35) (7,34) (8,33) (9,32) (10,31) (11,30) (12,29) (13,28) (14,27) (15,26) (16,25) (3,39) (4,38) (5,37) (6,36) (7,35) (8,34) (9,33) (10,32) (11,31) (12,30) (13,29) (14,28) (15,27) (16,26) (3,40) (4,39) (5,38) (6,37) (7,36) (8,35) (9,34) (10,33) (11,32) (12,31) (13,30) (14,29) (15,28) (16,27) (17,26) (3,41) (4,40) (5,39) (6,38) (7,37) (8,36) (9,35) (10,34) (11,33) (12,32) (13,31) (14,30) (15,29) (16,28) (17,27) (3,42) (4,41) (5,40) (6,39) (7,38) (8,37) (9,36) (10,35) (11,34) (12,33) (13,32) (14,31) (15,30) (16,29) (17,28) (3,43) (4,42) (5,41) (6,40) (7,39) (8,38) (9,37) (10,36) (11,35) (12,34) (13,33) (14,32) (15,31) (16,30) (17,29) (18,28) (19,27) (3,44) (4,43) (5,42) (6,41) (7,40) (8,39) (9,38) (10,37) (11,36) (12,35) (13,34) (14,33) (15,32) (16,31) (17,30) (18,29) (19,28) (3,45) (4,44) (5,43) (6,42) (7,41) (8,40) (9,39) (10,38) (11,37) (12,36) (13,35) (14,34) (15,33) (16,32) (17,31) (18,30) (19,29) (20,28) (21,27) (22,26) (23,25) (3,46) (4,45) (5,44) (6,43) (7,42) (8,41) (9,40) (10,39) (11,38) (12,37) (13,36) (14,35) (15,34) (16,33) (17,32) (18,31) (19,30) (20,29) (3,47) (4,46) (5,45) (6,44) (7,43) (8,42) (9,41) (10,40) (11,39) (12,38) (13,37) (14,36) (15,35) (16,34) (17,33) (18,32) (19,31) (20,30) (3,48) (4,47) (5,46) (6,45) (7,44) (8,43) (9,42) (10,41) (11,40) (12,39) (13,38) (14,37) (15,36) (16,35) (17,34) (18,33) (19,32) (20,31) (3,49) (4,48) (5,47) (6,46) (7,45) (8,44) (9,43) (10,42) (11,41) (12,40) (13,39) (14,38) (15,37) (16,36) (17,35) (18,34) (19,33) (20,32) (21,31) (3,50) (4,49) (5,48) (6,47) (7,46) (8,45) (9,44) (10,43) (11,42) (12,41) (13,40) (14,39) (15,38) (16,37) (17,36) (18,35) (19,34) (20,33) (21,32) (3,51) (4,50) (5,49) (6,48) (7,47) (8,46) (9,45) (10,44) (11,43) (12,42) (13,41) (14,40) (15,39) (16,38) (17,37) (18,36) (19,35) (20,34) (21,33) (3,52) (4,51) (5,50) (6,49) (7,48) (8,47) (9,46) (10,45) (11,44) (12,43) (13,42) (14,41) (15,40) (16,39) (17,38) (18,37) (19,36) (20,35) (21,34) (3,53) (4,52) (5,51) (6,50) (7,49) (8,48) (9,47) (10,46) (11,45) (12,44) (13,43) (14,42) (15,41) (16,40) (17,39) (18,38) (19,37) (20,36) (21,35) (22,34) (3,54) (4,53) (5,52) (6,51) (7,50) (8,49) (9,48) (10,47) (11,46) (12,45) (13,44) (14,43) (15,42) (16,41) (17,40) (18,39) (19,38) (20,37) (21,36) (22,35) (3,57) (4,56) (5,55) (6,54) (7,53) (8,52) (9,51) (10,50) (11,49) (12,48) (13,47) (14,46) (15,45) (16,44) (17,43) (18,42) (19,41) (20,40) (21,39) (22,38) (23,37) (3,58) (4,57) (5,56) (6,55) (7,54) (8,53) (9,52) (10,51) (11,50) (12,49) (13,48) (14,47) (15,46) (16,45) (17,44) (18,43) (19,42) (20,41) (21,40) (22,39) (23,38) (24,37) (26,35) (27,34)
+  absent, list marked some and no listed graph has these sides (not decidable this way): 71 pairs: (3,55) (4,54) (5,53) (6,52) (7,51) (8,50) (9,49) (10,48) (11,47) (12,46) (13,45) (14,44) (15,43) (16,42) (17,41) (18,40) (19,39) (20,38) (21,37) (22,36) (23,35) (3,56) (4,55) (5,54) (6,53) (7,52) (8,51) (9,50) (10,49) (11,48) (12,47) (13,46) (14,45) (15,44) (16,43) (17,42) (18,41) (19,40) (20,39) (21,38) (22,37) (23,36) (24,35) (25,34) (26,33) (27,32) (3,59) (4,58) (5,57) (6,56) (7,55) (8,54) (9,53) (10,52) (11,51) (12,50) (13,49) (14,48) (15,47) (16,46) (17,45) (18,44) (19,43) (20,42) (21,41) (22,40) (23,39) (24,38) (26,36) (27,35) (28,34)
+
+Consistency with Neuwirth (2001, arXiv math/0102210) Thm 1: for C4,C6-free bipartite with parts v,w,
+  (i) e^3-(v+w)e^2+2vwe-v^2w^2 <= 0;  (ii) if v >= floor(w^2/4) then e <= v+floor(w^2/4).
+  all 182 rows satisfy (i) and (ii) where applicable; rows where Neuwirth (i) alone would also allow ex+1: 171
+
+Monotonicity sanity (ex(m,n) < ex(m,n+1) <= ex(m,n)+m, and same in m) among rows present:
+  312 adjacent pairs checked
+
+SUMMARY: rows 182, PASS 182, FAIL 0, total failed checks 0

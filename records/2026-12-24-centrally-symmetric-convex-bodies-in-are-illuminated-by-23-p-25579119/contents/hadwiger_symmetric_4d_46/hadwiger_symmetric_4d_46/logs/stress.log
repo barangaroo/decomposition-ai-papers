@@ -1,0 +1,19 @@
+# cd ../verify && python3 -B stress.py  (fresh unzip, 2026-12-23T20:25Z, arm64)
+A. symmetry group of V_ico and V_dod rebuilt from edge frames: order 120; contains the three reflections of Lemma 4; |U_46| = 46 (0.15s)
+B. independent certifier (scale 5*2^50, target 99/100): 42781 boxes, polar cap 1503, test points 1/2/3: 9334/28541/3403, largest bound 0.989999 < 1, volume exact (1.90s)
+C. pointwise recomputation from explicit 4D vectors: 14985 grid points with r' >= 1 (324 with r' < 1 skipped); largest min(mu_1, mu_2, mu_3) = 0.977926 at (R, eta, p, q) = (2, 0, 0.625, 0); Lemma 2 matches polar maximum at 80 points (0.81s)
+D. cube attains equality in Lemma 3 at R = 2 on 4 vertices; P(37/20) < 0 < P(19/10) and the cone does not cut below 37/20; base case R = 1 checked
+E. mutation 1 rejected: main verifier: c0 = 160/289 (not a unit vector)
+E. mutation 2 rejected: main verifier: denominator 290
+E. mutation 3 rejected: main verifier: icosahedral direction reflected (alpha < 0)
+E. mutation 4 rejected: main verifier: split check at R = 19/10 instead of 37/20
+E. mutation 5 rejected: group: icosahedron with phi replaced by 8/5
+E. mutation 6 rejected: certifier: one accepted box dropped
+E. mutation 7 rejected: certifier: target 972/1000, below the sampled maximum, near its argmax
+E. mutation 8 rejected: Lemma 3 with the constant k(2) raised by 1 percent, on the cube
+E. mutation 9 rejected: Lemma 2 without the factor 1/R
+E. mutation 10 rejected: test point 1 with tau_1 halved
+stress checks done: 10 mutations rejected (5.3s)
+real 5.29
+user 5.23
+sys 0.02

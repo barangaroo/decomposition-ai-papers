@@ -1,0 +1,46 @@
+\begin{scope}
+\draw[densely dashed, gray] (0.00,2.20) -- (-0.70,1.10);
+\draw[densely dashed, gray] (0.00,2.20) -- (0.00,0.00);
+\draw[thick] (0.00,2.20) -- (3.20,2.20);
+\draw[thick] (0.00,2.20) -- (3.90,1.10);
+\draw[thick] (0.00,2.20) -- (3.20,0.00);
+\draw[densely dotted, thick] (0.00,2.20) -- (1.60,-1.60);
+\draw[densely dashed, gray] (-0.70,1.10) -- (0.00,0.00);
+\draw[thick] (-0.70,1.10) -- (3.20,2.20);
+\draw[thick] (-0.70,1.10) -- (3.90,1.10);
+\draw[thick] (-0.70,1.10) -- (3.20,0.00);
+\draw[densely dotted, thick] (-0.70,1.10) -- (1.60,-1.60);
+\draw[thick] (0.00,0.00) -- (3.20,2.20);
+\draw[thick] (0.00,0.00) -- (3.90,1.10);
+\draw[thick] (0.00,0.00) -- (3.20,0.00);
+\draw[densely dotted, thick] (0.00,0.00) -- (1.60,-1.60);
+\draw[densely dashed, gray] (3.20,2.20) -- (3.90,1.10);
+\draw[densely dashed, gray] (3.20,2.20) -- (3.20,0.00);
+\draw[densely dotted, thick] (3.20,2.20) -- (1.60,-1.60);
+\draw[densely dashed, gray] (3.90,1.10) -- (3.20,0.00);
+\draw[densely dotted, thick] (3.90,1.10) -- (1.60,-1.60);
+\draw[densely dotted, thick] (3.20,0.00) -- (1.60,-1.60);
+\node[draw, fill=white, circle, inner sep=2.2pt] at (0.00,2.20) {};
+\node[draw, fill=white, circle, inner sep=2.2pt] at (-0.70,1.10) {};
+\node[draw, fill=white, circle, inner sep=2.2pt] at (0.00,0.00) {};
+\node[draw, fill=white, rectangle, inner sep=2.2pt] at (3.20,2.20) {};
+\node[draw, fill=white, rectangle, inner sep=2.2pt] at (3.90,1.10) {};
+\node[draw, fill=white, rectangle, inner sep=2.2pt] at (3.20,0.00) {};
+\node[draw, fill=white, diamond, inner sep=2.2pt] at (1.60,-1.60) {};
+\node[align=center] at (-0.4,3.0) {party $A$ (3 vertices)};
+\node[align=center] at (3.6,3.0) {party $B$ (3 vertices)};
+\node[align=center] at (1.6,-2.2) {party $D$ (1 vertex)};
+\node[align=left, anchor=west] at (-1.2,-3.1) {solid: 9 edges $A$--$B$;\ dotted: 3+3 edges at $D$;};
+\node[align=left, anchor=west] at (-1.2,-3.6) {dashed: 3+3 edges inside a party (contracted).};
+\node at (1.6,-4.3) {(a)};
+\end{scope}
+\begin{scope}
+\draw[->, gray] (7.20,0.00) -- (12.00,0.00);
+\draw[->, gray] (9.60,-0.40) -- (9.60,2.60);
+\draw[->, thick] (9.60,0.00) -- (11.50,0.00) node[below right, font=\footnotesize] {$AB$: $(1,0)$, weight $3\lambda$};
+\draw[->, thick] (9.60,0.00) -- (9.60,1.90) node[above, font=\footnotesize] {$DC$: $(0,1)$, weight $b$};
+\draw[->, densely dotted, very thick] (9.60,0.00) -- (11.22,0.99) node[right, font=\footnotesize] {$DB$: $v_+$, weight $1+\lambda$};
+\draw[->, densely dashed, very thick] (9.60,0.00) -- (7.98,0.99) node[left, font=\footnotesize] {$DA$: $v_-$, weight $1+\lambda$};
+\node[font=\footnotesize, align=center] at (9.60,-1.20) {$v_\pm=(\pm 3\lambda,b)/\rho$, $\rho=\sqrt{9\lambda^2+b^2}$;\\ each cut sum has length $\rho+1+\lambda>2p+1=23$};
+\node at (9.60,-4.3) {(b)};
+\end{scope}

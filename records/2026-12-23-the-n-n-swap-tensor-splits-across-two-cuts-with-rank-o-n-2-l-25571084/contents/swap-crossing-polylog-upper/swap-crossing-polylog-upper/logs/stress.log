@@ -1,0 +1,10 @@
+# cd ../verify && python3 -B stress.py  (fresh unzip, 2026-12-23T16:06Z, arm64)
+matrix recursion: operator identity (3.2) and identity (1.1) over Z, F_2 and F_101 for 14 triples, including V = 0, V < M, V > M and d = 1
+Theorem 4 part 1: A_E2 = A_E4 R, B_E2 = -B_E4 R, I - R R^T an involutive permutation with C(d,4)+d fixed points, d = 2..5: [(4, 2), (9, 3), (17, 5), (30, 10)]
+shell dimensions by brute force (d <= 4, E <= 9) and by convolution agree; all 25 Table 1 and Table 2 values recomputed
+mutations rejected: 5/5
+sanity (floating point, not a proof): max |q(m)/q(m-1) e^-t - 1| d/t^2 = 1.80; P/(N^sqrt2 (ln N)^(sqrt2-1/2)) at N = 2^64, 2^128, 2^256: 0.359 0.331 0.321 (constant in (2.6): 0.302836)
+[STRESS_OK]
+real 8.64
+user 8.55
+sys 0.03

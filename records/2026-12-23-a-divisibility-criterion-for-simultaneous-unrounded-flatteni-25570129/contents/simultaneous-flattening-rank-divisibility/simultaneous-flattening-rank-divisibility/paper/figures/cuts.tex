@@ -1,0 +1,20 @@
+% Exact drawing for two labels of size 7. Edges join the two copies.
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\small},
+party/.style={circle,draw=ink,fill=white,inner sep=1pt,minimum size=6.5mm},
+edge/.style={line width=1.3pt,draw=ink},split/.style={dashed,draw=water,line width=0.8pt}]
+\foreach \shift/\first/\second/\which/\result in {0/3/4/13\mid24/H,6.25/4/3/14\mid23/H^{\Gamma_{\{2\}}}} {
+  \begin{scope}[xshift=\shift cm]
+  \fill[water!10,rounded corners=3pt] (-2.05,-0.92) rectangle (-0.10,0.92);
+  \fill[ink!9,rounded corners=3pt] (0.10,-0.92) rectangle (2.05,0.92);
+  \draw[split] (0,-0.92)--(0,0.92);
+  \draw[edge] (-1.35,0.44)--(1.35,0.44);
+  \draw[edge,double=white,double distance=1.6pt,line width=1pt] (-1.35,-0.44)--(1.35,-0.44);
+  \node[party] at (-1.35,0.44) {1};
+  \node[party] at (1.35,0.44) {2};
+  \node[party] at (-1.35,-0.44) {\first};
+  \node[party] at (1.35,-0.44) {\second};
+  \node at (0,1.22) {$\which$};
+  \node at (0,-1.28) {$\operatorname{rank}(\result)=17$};
+  \end{scope}
+}
+\end{tikzpicture}

@@ -1,0 +1,11 @@
+# python3 -B check_rings.py  (fresh unzip, 2026-12-23T23:17+0800, Python 3.15.3, Apple M5 Max)
+base case r = 1: rho_1 = rho, Frobenius digit identity in GF(64), CCZ_2 stabilizers checked
+thm:chainring: peeling bound checked over Z/4Z (rho_1 = 5/9, largest peeled ratio 5/2), Z/9Z (rho_1 = 1/2), Z/8Z (rho_1 = 5/9); tightness witness ratio 2 > 9/5 over Z/4Z
+lem:dlv-ring: min Pr[alpha . v != 0] = 1 - 1/p over (Z/p^rZ)^2 for p^r in {4, 8, 9}; lem:grs-ring: GRS duals over GR(4,2), GR(9,2); lem:signs: diamond, delta^2 = 0, Claim 8.8 sign over Z/4Z, Z/8Z, Z/9Z
+lem:ringbinom: checked exhaustively for p^r in {4, 8, 9, 27}; lem:teich: digit identity in GR(4,6), GR(8,6), GR(9,6); lem:fourier and lem:split checked over GR(4,2), GR(9,2)
+lem:trace: trace-dual bases over GR(4,2), GR(8,2), GR(9,2); thm:rings: CCZ_{p^r} stabilizers with 64, 512, 729 eigenvalue triples, teleportation identity, cubic term at s = 4, repetition checks
+prop:occupancy: 2^3 * 9^9 < 10^10 < 3^3 * 9^9 for even M = 728; lem:moduli: s in {3, 4, 5, 6}; thm:chainring: kappa_3(2) = 20, kappa_4(2) = 89, kappa_6(2) = 3707, rho_1 = 1/12288000 for P = 2
+check_rings: all assertions passed
+real 0.14
+user 0.13
+sys 0.00

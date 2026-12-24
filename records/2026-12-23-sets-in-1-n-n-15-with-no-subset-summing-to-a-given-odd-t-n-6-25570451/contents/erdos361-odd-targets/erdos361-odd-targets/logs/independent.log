@@ -1,0 +1,39 @@
+# python3 independent_check.py  (fresh unzip, 2026-12-23T23:25+0800, arm64, Python 3.15.3, Apple clang version 21.0.0 (clang-2100.5.3.3))
+== 1. F_bb vs F_brute, all N<=15, N<t<=3N/2+2 ==
+mismatches: 0
+== 2. exact F(N,t), odd N<=31, odd t, N<t<=(3N-1)/2 ==
+N=3: 
+N=5: u=2:F=3
+N=7: u=2:F=4
+N=9: u=2:F=5 u=4:F=5
+N=11: u=2:F=6 u=4:F=6
+N=13: u=2:F=7 u=4:F=7 u=6:F=6
+N=15: u=2:F=8 u=4:F=8 u=6:F=7
+N=17: u=2:F=9 u=4:F=9 u=6:F=8 u=8:F=8
+N=19: u=2:F=10 u=4:F=10 u=6:F=9 u=8:F=9
+N=21: u=2:F=11 u=4:F=11 u=6:F=10 u=8:F=10 u=10:F=10
+N=23: u=2:F=12 u=4:F=12 u=6:F=11 u=8:F=11 u=10:F=11
+N=25: u=2:F=13 u=4:F=13 u=6:F=12 u=8:F=12 u=10:F=12 u=12:F=12
+N=27: u=2:F=14 u=4:F=14 u=6:F=13 u=8:F=13 u=10:F=13 u=12:F=13
+N=29: u=2:F=15 u=4:F=15 u=6:F=14 u=8:F=14 u=10:F=14 u=12:F=14 u=14:F=14
+N=31: u=2:F=16 u=4:F=16 u=6:F=15 u=8:F=15 u=10:F=15 u=12:F=15 u=14:F=15
+Theorem O failures: 0
+== 3. sharpness sets A2 (t=N+2), A4 (t=N+4), odd 5<=N<=201 ==
+sharpness failures: 0
+== 4. Lemma U, all L with (S1),(S3), 3<=h<=16 ==
+Lemma U exceptions found: [(4, [2, 4, 5, 7])]  unexpected: 0
+== 5. Corollary hypotheses => Theorem E / Theorem O ranges (exact Fractions) ==
+corollary arithmetic: checked 670000 pairs, failures 0
+== 6. direct f_c(n)=F(floor(cn),n) for odd n<=NMAX ==
+c=7/10 n0=20: 1= 3= 5(2) 7(3) 9= 11(4) 13(5) 15= 17(6) 19= 21= 23= 25= 27= 29= 31= 33= 35= 37= 39= 41= 43= 45=
+c=18/25 n0=15: 1= 3= 5(2) 7(3) 9= 11(4) 13(5) 15= 17= 19= 21= 23= 25= 27= 29= 31= 33= 35= 37= 39= 41= 43= 45=
+c=3/4 n0=17: 1= 3= 5(2) 7(3) 9= 11= 13(5) 15(6) 17= 19= 21= 23= 25= 27= 29= 31= 33= 35= 37= 39= 41= 43= 45=
+c=4/5 n0=21: 1= 3= 5= 7(3) 9(4) 11= 13= 15= 17(7) 19(8) 21= 23= 25= 27= 29= 31= 33= 35= 37= 39= 41= 43= 45=
+c=17/20 n0=27: 1= 3= 5= 7(3) 9(4) 11(5) 13(6) 15= 17= 19= 21(9) 23(10) 25(11) 27= 29= 31= 33= 35= 37= 39= 41= 43= 45=
+c=9/10 n0=41: 1= 3= 5= 7= 9= 11(5) 13(6) 15(7) 17(8) 19(9) 21= 23= 25= 27= 29= 31(14) 33(15) 35(16) 37(17) 39(18) 41= 43= 45=
+c=1 n0=1: 1= 3= 5= 7= 9= 11= 13= 15= 17= 19= 21= 23= 25= 27= 29= 31= 33= 35= 37= 39= 41= 43= 45=
+corollary direct failures (n>=n0): 0
+independent check passed: odd N <= 31, Lemma U, sharpness, Cor. 4
+real 17.77
+user 17.50
+sys 0.10
