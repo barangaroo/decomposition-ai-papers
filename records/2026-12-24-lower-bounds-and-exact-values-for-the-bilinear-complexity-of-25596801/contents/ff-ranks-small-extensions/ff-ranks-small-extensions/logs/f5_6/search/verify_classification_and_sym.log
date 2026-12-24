@@ -1,0 +1,55 @@
+================================================================================
+INDEPENDENT PURE-PYTHON 3 STDLIB AUDIT — TARGET A: [12, 6, >=6]_5 CLASSIFICATION
+Zero floats, zero third-party packages, zero shared C++ code.
+================================================================================
+[PASS] 1. Symbolic integer Griesmer/NMDS proof:
+          g_5(6, 7) = 13 > 12 => d(C) = 6.
+          For w=1..5: g_5(7-w, 6) = 13-w > 12-w => d(C^perp) = 6 (automatic NMDS).
+          Pigeonhole on |F_5^*|=4 < 5 => no two distinct B, B' in S_6 intersect in 5 coords
+          => exact orbit-stabilizer constant 6! * 6! * 4 = 2,073,600.
+
+[PASS] 2. Candidate rows & S_5 x F_5^* row-1 orbits:
+          Valid candidate rows = 1,620 | Exact orbits = 10 (sum = 1620)
+          orb 0: r1=(1, 0, 1, 1, 2, 2)  size=120
+          orb 1: r1=(1, 0, 1, 1, 2, 3)  size=240
+          orb 2: r1=(1, 0, 1, 1, 2, 4)  size=240
+          orb 3: r1=(1, 0, 1, 1, 3, 4)  size=240
+          orb 4: r1=(1, 0, 1, 1, 4, 4)  size=60
+          orb 5: r1=(1, 0, 1, 2, 3, 4)  size=120
+          orb 6: r1=(1, 1, 1, 2, 2, 3)  size=120
+          orb 7: r1=(1, 1, 1, 2, 2, 4)  size=120
+          orb 8: r1=(1, 1, 1, 2, 3, 4)  size=240
+          orb 9: r1=(1, 1, 1, 2, 4, 4)  size=120
+
+[PASS] 3. Parsed classes.json and classes_31.txt (31 classes, exact EOF).
+
+[STEP] 4. Independently auditing all 31 classes M_0..M_30:
+          ALL 31/31 classes PASSED exact independent audit.
+          - Distinct weight enumerators: 9 (A_6 in [368, 376, 380, 384, 388, 392, 400, 408, 440])
+          - |S_6| range: [92, 110]
+          - |S_6 cap S_6^c| range: [6, 110] (ALL >= 6 => 0/31 self-intersecting.)
+          - |ProjDiagAut| = 1 and |PAut_mon| = |Aut(S_6)| on 31/31 classes
+          - Monomially self-dual: 31/31 (all 31 dual witnesses verified exact)
+          - Diagonally self-dual (dim W=11, S_6=S_6^c): EXACTLY 3 classes -> ['M_16', 'M_25', 'M_30']
+          - Strictly Euclidean self-dual: UNIQUE class -> ['M_30'] (scaling witness lambda=[1, 2, 2, 1, 1, 2, 1, 2, 1, 2, 2, 1])
+          - Exact Orbit-Stabilizer closure:
+              sum |N(M_i)|      = 882,213,120 (exact match to 882,213,120)
+              sum DistinctCodes = 8,842,988,696,371,200 (exact match to 8,842,988,696,371,200)
+              sum raw solutions = 239,752 (exact match to 239,752)
+
+[STEP] 5. Verifying pairwise monomial non-equivalence of all 31*30/2 = 465 pairs:
+[PASS] 5. All 465 pairs strictly non-equivalent (3 pairs shared (wdist,|S6^S6c|,|PAut|) and passed full S6/diag isomorphism test with 0 maps).
+
+================================================================================
+INDEPENDENTLY VERIFIED THEOREM (SYMMETRIC TENSOR RANK OVER F_5):
+  For EVERY 6-dimensional division algebra D / F_5:
+    R_{F_5}^{sym}(D) >= 13.
+  In particular, since F_{5^6} admits a symmetric Chudnovsky-type rank-13
+  algorithm (known range [12, 13]):
+    R_{F_5}^{sym}(F_{5^6}) = 13 EXACT.
+  Proof: Any symmetric rank-12 bilinear algorithm for D uses C_1 = C_2 (a [12,6,6]_5
+  linear code). Every [12,6,6]_5 code lies in one of M_0..M_30, and every M_i has
+  |S_6(M_i) cap S_6(M_i)^c| >= 6 > 0, so C_1 = C_2 is NEVER mutually intersecting
+  (there exist x, y != 0 with disjoint weight-6 supports, giving x * y = 0).
+================================================================================
+Completed in 11.92 s.

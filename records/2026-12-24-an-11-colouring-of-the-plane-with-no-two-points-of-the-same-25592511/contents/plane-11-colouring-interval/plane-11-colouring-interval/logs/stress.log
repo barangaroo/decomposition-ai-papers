@@ -1,0 +1,11 @@
+# cd ../verify && python3 stress.py  (fresh unzip, 2026-12-24T08:12Z, arm64)
+1. python -O refused by all three checkers
+2. checkers A, B, C agree exactly: d*^2 ~ 3.018009456269945
+3. square grids: d*^2 = 1/2 (4 colours) and 2 (9 colours) from all three checkers
+4. basis change, translation and scaling leave d*^2 unchanged (checkers A and C)
+5. 11 mutations rejected (checkers A and C; first two also by B)
+6. sampling: 1500 points, largest same-cell distance 0.962011, smallest same-colour distance across cells 1.770782
+stress: all checks passed (41 assertion groups)
+real 79.58
+user 65.23
+sys 0.45

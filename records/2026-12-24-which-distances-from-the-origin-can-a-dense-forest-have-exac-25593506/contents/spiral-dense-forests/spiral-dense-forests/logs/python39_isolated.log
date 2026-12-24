@@ -1,0 +1,43 @@
+# /usr/bin/python3 -B -I verify.py (Python 3.9.6)
+[1] spiral radii: counts floor(R^d) and shell bounds hold, d=2..6, r<=60 (5040 exact checks)
+[2] index-class lemma: classes disjoint, window bound holds for k<=8 (699040 exact checks)
+[3] grid lemma: 3000 random rational segments, d=2..4, each within sqrt(d-1)a/2 of the grids (exact)
+[4] thin-shell lemma, sanity check (floating point, not a proof): count/prediction d=2 r=1000: 1.0027; d=2 r=4000: 1.0027; d=2 r=16000: 0.9994; d=3 r=100: 1.0063; d=3 r=200: 1.0042; d=3 r=400: 1.0017
+[5] Figure 1(b): 2148 grid points and 1452 filled points, all on their circles, each n used once
+ALL CHECKS SUCCEEDED
+real 2.31
+user 2.26
+sys 0.02
+# /usr/bin/python3 -B -I stress.py (Python 3.9.6)
+[1] independent recount: 612 spiral shell counts agree with verify.shell (exact)
+[2] boundary cases: d=1 counts oscillate; radii 1/n break (U1); n^(1/(d-1)) and floor(n^(1/d)) break (R2); floor(n^(1/d)) ball counts differ from floor(R^d)
+[3] mutations: 7/7 corruptions rejected: M1 sparser index class (verify.check_reserve); M2 grid spacing doubled (verify.check_grid); M3 grids dropped (verify.check_grid); M4 weakened (U2) constant; M5 strengthened (U3) constant; M6 figure point off its circle; M7 figure index reused
+[4] python -O refused by verify.py and stress.py
+ALL STRESS CHECKS SUCCEEDED
+real 1.67
+user 1.60
+sys 0.03
+# /usr/bin/python3 -B -I rates.py (Python 3.9.6)
+[1] exponent identities hold for d=2..12 (154 exact checks); Table 2 rows:
+    d=2: rods r^-1/3 (log r)^2/3; all boxes r^-1/3 (log r)^2/3
+    d=3: rods r^-1/5 (log r)^2/5; all boxes r^-1/2 (log r)^1/2
+    d=4: rods r^-1/7 (log r)^2/7; all boxes r^-3/5 (log r)^2/5
+    d=5: rods r^-1/9 (log r)^2/9; all boxes r^-2/3 (log r)^1/3
+    d=6: rods r^-1/11 (log r)^2/11; all boxes r^-5/7 (log r)^2/7
+[2] power-cost criterion: exponent sign agrees with the threshold at 9020 rational points
+[3] empty-shell box lies in the vacant shell: 1974 random rational parameter sets (exact)
+[4] box geometry lemma (a)-(c) and derivative bounds: 1466 random rational boxes, d=2..4 (exact)
+[5] elementary constants: 1728 exact checks
+ALL RATE CHECKS SUCCEEDED
+real 3.12
+user 3.04
+sys 0.02
+# /usr/bin/python3 -B -I rates_stress.py (Python 3.9.6)
+[1] independent recomputation: box radius extremes agree with world-coordinate enumeration on 600 random boxes (exact)
+[2] boundary cases: empty-shell multiset (d=2, g(r)=r^(-1/2)) meets both class inequalities at 400 random shells incl. dyadic seams; box inside the vacant shell at 56 extreme parameter sets
+[3] mutations: 7/7 corruptions rejected: R1 box radial side 4t; R2 Delta<=U/2; R3 w<=Delta/2; R4 b_k exponent 1/(2d-k+1); R5 power-cost threshold k/(2g)-d-k/2; R6 upper-tail constant 1/2; R7 lower-tail constant 2/3
+[4] python -O refused by rates.py and rates_stress.py
+ALL RATE STRESS CHECKS SUCCEEDED
+real 2.75
+user 2.66
+sys 0.05

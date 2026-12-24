@@ -1,0 +1,9 @@
+# The 12 unit vectors L_12 in R^5 (one per line through the origin).
+# z1 = 19/40, r1 = sqrt(1 - z1^2) = sqrt(1239)/40.
+# First block: 8 vectors in R^3 x {0}^2 with dihedral symmetry D_7d.
+p    = (0, 0, 1, 0, 0)
+v_j  = (r1*cos(2*pi*j/7), r1*sin(2*pi*j/7), z1, 0, 0),   j = 0, 1, ..., 6
+# Second block: 4 vectors in {0}^3 x R^2 (the lines of a regular octagon).
+o_k  = (0, 0, 0, cos(k*pi/4), sin(k*pi/4)),               k = 0, 1, 2, 3
+# No certificate data is stored: cert/certify_cw5_x12.c and both Python
+# verifiers recompute every bound from these definitions.

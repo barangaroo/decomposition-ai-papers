@@ -1,26 +1,32 @@
-# All 212 papers by field
+# All 224 papers by field
 
 Grouped by field, then by topic, newest first. Every row links to the files here, the DOI and the web page.
 
-- [Tensor Rank and Algebraic Complexity](#tensor-rank-and-algebraic-complexity) (53)
-- [Geometry, Lattices and Coverings](#geometry-lattices-and-coverings) (49)
-- [Combinatorics](#combinatorics) (26)
+- [Tensor Rank and Algebraic Complexity](#tensor-rank-and-algebraic-complexity) (58)
+- [Geometry, Lattices and Coverings](#geometry-lattices-and-coverings) (52)
+- [Combinatorics](#combinatorics) (29)
 - [Algebra and Representation Theory](#algebra-and-representation-theory) (22)
 - [Quantum Information and Physics](#quantum-information-and-physics) (22)
 - [Analysis and Spectral Geometry](#analysis-and-spectral-geometry) (12)
 - [Formal Verification](#formal-verification) (9)
 - [Number Theory](#number-theory) (8)
-- [Optimization and Machine Learning](#optimization-and-machine-learning) (5)
-- [Probability and Stochastic Geometry](#probability-and-stochastic-geometry) (4)
+- [Optimization and Machine Learning](#optimization-and-machine-learning) (6)
+- [Probability and Stochastic Geometry](#probability-and-stochastic-geometry) (5)
 - [Algorithms and Data Structures](#algorithms-and-data-structures) (1)
-- [Other](#other) (1)
 
 ## Tensor Rank and Algebraic Complexity
 
-### Tensor Rank (44)
+### Tensor Rank (49)
 
 | Published | Title | DOI | Web |
 |---|---|---|---|
+| 2026-12-24 | [Eight least-squares updates from a structured start with prescribed ties fit perturbed rank-r tensors exactly at the least exact width 2r−1, r≥16](records/2026-12-24-eight-least-squares-updates-from-a-structured-start-with-pre-25598124) | [10.5281/zenodo.25598124](https://doi.org/10.5281/zenodo.25598124) | [page](https://decomposition.ai/papers/als-eight-updates-minimal-width/) |
+| 2026-12-24 | [Limits of finite exact tensor fitting by alternating least squares: fixed full-rank starts, and three or four updates at width 2r−1](records/2026-12-24-limits-of-finite-exact-tensor-fitting-by-alternating-least-s-25596808) | [10.5281/zenodo.25596808](https://doi.org/10.5281/zenodo.25596808) | [page](https://decomposition.ai/papers/als-exact-fitting-limits/) |
+| 2026-12-24 | [Lower bounds and exact values for the bilinear complexity of multiplication in small extensions of finite fields](records/2026-12-24-lower-bounds-and-exact-values-for-the-bilinear-complexity-of-25596801) | [10.5281/zenodo.25596801](https://doi.org/10.5281/zenodo.25596801) | [page](https://decomposition.ai/papers/ff-ranks-small-extensions/) |
+| 2026-12-24 | [Over every field of characteristic two, the weighted symmetric rank of an order-three symmetric tensor can exceed its rank by any amount](records/2026-12-24-over-every-field-of-characteristic-two-the-weighted-symmetri-25594955) | [10.5281/zenodo.25594955](https://doi.org/10.5281/zenodo.25594955) | [page](https://decomposition.ai/papers/determinant-blocks-char2/) |
+| 2026-12-24 | [Ordinary and symmetric border rank agree for cubics in n variables of border rank n+1 with a noncommuting nonsingular polar](records/2026-12-24-ordinary-and-symmetric-border-rank-agree-for-cubics-in-n-var-25594953) | [10.5281/zenodo.25594953](https://doi.org/10.5281/zenodo.25594953) | [page](https://decomposition.ai/papers/cubic-border-rank-n-plus-one/) |
+| 2026-12-24 | [Infinite average condition number of tensor rank decompositions: binary, three-way with a side at most three, and some large formats (partial results)](records/2026-12-24-infinite-average-condition-number-of-tensor-rank-decompositi-25593538) | [10.5281/zenodo.25593538](https://doi.org/10.5281/zenodo.25593538) | [page](https://decomposition.ai/papers/tensor-decomposition-infinite-mean-condition/) |
+| 2026-12-24 | [Ordinary and symmetric border rank agree for every complex cubic form in at most six variables (computer-assisted)](records/2026-12-24-ordinary-and-symmetric-border-rank-agree-for-every-complex-c-25591833) | [10.5281/zenodo.25591833](https://doi.org/10.5281/zenodo.25591833) | [page](https://decomposition.ai/papers/border-comon-cubics-six-variables/) |
 | 2026-12-24 | [Over ℂ, a decomposition of n×n matrix multiplication with a transitive finite cyclic group of sandwich symmetries has at least n³ terms](records/2026-12-24-over-a-decomposition-of-n-n-matrix-multiplication-with-a-tra-25587923) | [10.5281/zenodo.25587923](https://doi.org/10.5281/zenodo.25587923) | [page](https://decomposition.ai/papers/mm-transitive-abelian-symmetry/) |
 | 2026-12-24 | [Strassen's rank additivity holds over every field when one tensor has rank at most eight, with exact binary ranks and Waring thresholds](records/2026-12-24-strassen-s-rank-additivity-holds-over-every-field-when-one-t-25586963) | [10.5281/zenodo.25586963](https://doi.org/10.5281/zenodo.25586963) | [page](https://decomposition.ai/papers/all-field-strassen-additivity/) |
 | 2026-12-24 | [Exact ranks of direct sums of two counterexamples to Comon's conjecture](records/2026-12-24-exact-ranks-of-direct-sums-of-two-counterexamples-to-comon-s-25574273) | [10.5281/zenodo.25574273](https://doi.org/10.5281/zenodo.25574273) | [page](https://decomposition.ai/papers/smaller-comon/) |
@@ -28,7 +34,6 @@ Grouped by field, then by topic, newest first. Every row links to the files here
 | 2026-12-23 | [A disjoint power can leave both border ranks unchanged in every order at least four (Lean 4 verified)](records/2026-12-23-a-disjoint-power-can-leave-both-border-ranks-unchanged-in-ev-25573116) | [10.5281/zenodo.25573116](https://doi.org/10.5281/zenodo.25573116) | [page](https://decomposition.ai/papers/disjoint-powers/) |
 | 2026-12-23 | [A real tensor whose border rank stays unchanged after adding a rank-one summand](records/2026-12-23-a-real-tensor-whose-border-rank-stays-unchanged-after-adding-25573114) | [10.5281/zenodo.25573114](https://doi.org/10.5281/zenodo.25573114) | [page](https://decomposition.ai/papers/real-rank-one-addition/) |
 | 2026-12-23 | [Adding a disjoint cube can leave both border ranks unchanged (computer-assisted)](records/2026-12-23-adding-a-disjoint-cube-can-leave-both-border-ranks-unchanged-25573112) | [10.5281/zenodo.25573112](https://doi.org/10.5281/zenodo.25573112) | [page](https://decomposition.ai/papers/disjoint-cube/) |
-| 2026-12-23 | [Infinite average condition number of tensor rank decomposition for binary tensors and three-way tensors with a side at most three (partial results)](records/2026-12-23-infinite-average-condition-number-of-tensor-rank-decompositi-25571839) | [10.5281/zenodo.25571839](https://doi.org/10.5281/zenodo.25571839) | [page](https://decomposition.ai/papers/tensor-decomposition-infinite-mean-condition/) |
 | 2026-12-23 | [Removing a rank-one slice along a minimum cover need not lower the rank of a tensor direct sum; deletion-free bounds on savings](records/2026-12-23-removing-a-rank-one-slice-along-a-minimum-cover-need-not-low-25571820) | [10.5281/zenodo.25571820](https://doi.org/10.5281/zenodo.25571820) | [page](https://decomposition.ai/papers/rank-one-deletion-direct-sums/) |
 | 2026-12-23 | [Assuming OpenAI preprints, splitting the swap of kᴺ⊗kᴺ across two cuts needs total border rank above 2N for N ≥ 1,765,918](records/2026-12-23-assuming-openai-preprints-splitting-the-swap-of-k-k-across-t-25571086) | [10.5281/zenodo.25571086](https://doi.org/10.5281/zenodo.25571086) | [page](https://decomposition.ai/papers/swap-crossing-superlinear-conditional/) |
 | 2026-12-23 | [The N × N swap tensor splits across two cuts with rank O(N^√2 (ln N)^(√2−1/2)) over every field](records/2026-12-23-the-n-n-swap-tensor-splits-across-two-cuts-with-rank-o-n-2-l-25571084) | [10.5281/zenodo.25571084](https://doi.org/10.5281/zenodo.25571084) | [page](https://decomposition.ai/papers/swap-crossing-polylog-upper/) |
@@ -61,7 +66,6 @@ Grouped by field, then by topic, newest first. Every row links to the files here
 | 2026-11-26 | [New upper bounds for the bilinear complexity of truncated polynomial multiplication over 𝔽₃](records/2026-11-26-new-upper-bounds-for-the-bilinear-complexity-of-truncated-po-24561897) | [10.5281/zenodo.24561897](https://doi.org/10.5281/zenodo.24561897) | [page](https://decomposition.ai/papers/f3-truncated-polynomial-ranks/) |
 | 2026-11-26 | [Exact bilinear complexity of ℤ[ζ₁₂], 𝔽₂[x]/(x⁶ − 1) and (ℤ/4ℤ)[x]/(x⁶ ± 1)](records/2026-11-26-exact-bilinear-complexity-of-x-x-1-and-4-x-x-1-24561113) | [10.5281/zenodo.24561113](https://doi.org/10.5281/zenodo.24561113) | [page](https://decomposition.ai/papers/cyclotomic-x6-phi12-exact-ranks/) |
 | 2026-11-26 | [Every six-dimensional division algebra over 𝔽₃ has bilinear rank at least 14](records/2026-11-26-every-six-dimensional-division-algebra-over-has-bilinear-ran-24561056) | [10.5281/zenodo.24561056](https://doi.org/10.5281/zenodo.24561056) | [page](https://decomposition.ai/papers/f3-6-division-algebra-rank-lb14/) |
-| 2026-11-26 | [Exact and improved bilinear ranks of small finite-field extensions: μ₄(5) = 11, μ₅(6) = 13, μ₂(7) ≥ 19, μ₄(7) ≥ 16, μ₂(8) ≥ 22](records/2026-11-26-exact-and-improved-bilinear-ranks-of-small-finite-field-exte-24553239) | [10.5281/zenodo.24553239](https://doi.org/10.5281/zenodo.24553239) | [page](https://decomposition.ai/papers/ff-ranks-small-extensions/) |
 | 2026-11-25 | [Tensor rank of the seven-dimensional cross product and of the split octonions](records/2026-11-25-tensor-rank-of-the-seven-dimensional-cross-product-and-of-th-24530921) | [10.5281/zenodo.24530921](https://doi.org/10.5281/zenodo.24530921) | [page](https://decomposition.ai/papers/g2-cross-product-octonions/) |
 | 2026-11-25 | [Tensor rank of the algebras 𝔽[x₁, …, xₙ]/(x₁ᵈ, …, xₙᵈ) and of Kronecker powers of the W-state](records/2026-11-25-tensor-rank-of-the-algebras-x-x-x-x-and-of-kronecker-powers-24530819) | [10.5281/zenodo.24530819](https://doi.org/10.5281/zenodo.24530819) | [page](https://decomposition.ai/papers/zuiddam-w-state-ranks/) |
 | 2026-11-25 | [Lower bounds for the tensor rank of multiplication in GF(2⁸), GF(3⁶) and GF(4⁶)](records/2026-11-25-lower-bounds-for-the-tensor-rank-of-multiplication-in-gf-2-g-24528655) | [10.5281/zenodo.24528655](https://doi.org/10.5281/zenodo.24528655) | [page](https://decomposition.ai/papers/finite-field-rank-lower-bounds/) |
@@ -110,26 +114,27 @@ Grouped by field, then by topic, newest first. Every row links to the files here
 
 | Published | Title | DOI | Web |
 |---|---|---|---|
+| 2026-12-24 | [Explicit upper bounds for Hadwiger's covering problem in dimensions 5 to 15 and 20 (Lean 4 verified)](records/2026-12-24-explicit-upper-bounds-for-hadwiger-s-covering-problem-in-dim-25597824) | [10.5281/zenodo.25597824](https://doi.org/10.5281/zenodo.25597824) | [page](https://decomposition.ai/papers/hadwiger-high-dim-bounds/) |
+| 2026-12-24 | [Bodies of constant width in ℝ⁵ have X-ray number at most 12 and illumination number at most 21 (computer-assisted)](records/2026-12-24-bodies-of-constant-width-in-have-x-ray-number-at-most-12-and-25592447) | [10.5281/zenodo.25592447](https://doi.org/10.5281/zenodo.25592447) | [page](https://decomposition.ai/papers/constant-width-5d-illumination/) |
 | 2026-12-24 | [Centrally symmetric convex bodies in ℝ⁴ are illuminated by 23 pairs of opposite directions (Lean 4 verified)](records/2026-12-24-centrally-symmetric-convex-bodies-in-are-illuminated-by-23-p-25579119) | [10.5281/zenodo.25579119](https://doi.org/10.5281/zenodo.25579119) | [page](https://decomposition.ai/papers/hadwiger-symmetric-4d-46/) |
 | 2026-12-23 | [Constant-width bodies in dimensions 7 and 8 are X-rayed by 45 and 106 lines and illuminated by 90 and 212 directions (computer-assisted)](records/2026-12-23-constant-width-bodies-in-dimensions-7-and-8-are-x-rayed-by-4-25544766) | [10.5281/zenodo.25544766](https://doi.org/10.5281/zenodo.25544766) | [page](https://decomposition.ai/papers/constant-width-7d-8d-xray-illumination/) |
 | 2026-12-06 | [Notes on Hadwiger's illumination problem: c(K) ≤ 7 for non-parallelepipeds K ⊂ ℝ³ with (4/5)Q₃ ⊆ A(K)+b ⊆ Q₃ or (9/10)Q₃ ⊆ A(½(K−K)) ⊆ Q₃ (Lean 4 verified), and bounds for bodies with a parallelotope line projection or smooth parallel sections](records/2026-12-06-notes-on-hadwiger-s-illumination-problem-c-k-7-for-non-paral-24829822) | [10.5281/zenodo.24829822](https://doi.org/10.5281/zenodo.24829822) | [page](https://decomposition.ai/papers/hadwiger-illumination-notes/) |
 | 2026-12-05 | [Hadwiger's covering problem for centrally symmetric bodies in ℝ³: parallelepipeds need 8 smaller homothets, every other body needs at most 6 (Lean 4 verified), with an application to six smaller balls in three-dimensional normed spaces](records/2026-12-05-hadwiger-s-covering-problem-for-centrally-symmetric-bodies-i-24877834) | [10.5281/zenodo.24877834](https://doi.org/10.5281/zenodo.24877834) | [page](https://decomposition.ai/papers/three-pairs-symmetric-3d/) |
 | 2026-12-05 | [Three-arc covers of shadow boundaries of constant-width bodies in three dimensions](records/2026-12-05-three-arc-covers-of-shadow-boundaries-of-constant-width-bodi-24853617) | [10.5281/zenodo.24853617](https://doi.org/10.5281/zenodo.24853617) | [page](https://decomposition.ai/papers/shadow-boundary-borsuk/) |
-| 2026-12-04 | [Bodies of constant width in ℝ⁵ have X-ray number at most 12 and illumination number at most 24 (computer-assisted)](records/2026-12-04-bodies-of-constant-width-in-have-x-ray-number-at-most-12-and-24834848) | [10.5281/zenodo.24834848](https://doi.org/10.5281/zenodo.24834848) | [page](https://decomposition.ai/papers/constant-width-5d-illumination/) |
 | 2026-12-04 | [Bodies of constant width in ℝ⁴ have X-ray number 4 and illumination number at most 8 (computer-assisted)](records/2026-12-04-bodies-of-constant-width-in-have-x-ray-number-4-and-illumina-24805997) | [10.5281/zenodo.24805997](https://doi.org/10.5281/zenodo.24805997) | [page](https://decomposition.ai/papers/constant-width-4d-xray-illumination/) |
-| 2026-12-03 | [Explicit upper bounds for Hadwiger's covering problem in dimensions 5 to 15 and 20 (Lean 4 verified)](records/2026-12-03-explicit-upper-bounds-for-hadwiger-s-covering-problem-in-dim-24768593) | [10.5281/zenodo.24768593](https://doi.org/10.5281/zenodo.24768593) | [page](https://decomposition.ai/papers/hadwiger-high-dim-bounds/) |
 | 2026-12-03 | [Bodies of constant width in ℝ³ can be illuminated by four directions](records/2026-12-03-bodies-of-constant-width-in-can-be-illuminated-by-four-direc-24763919) | [10.5281/zenodo.24763919](https://doi.org/10.5281/zenodo.24763919) | [page](https://decomposition.ai/papers/constant-width-3d-illumination/) |
 | 2026-12-03 | [Non-parallelepiped polytopes in ℝ³ with at most 10 vertices are illuminated by 7 directions (Lean 4 verified)](records/2026-12-03-non-parallelepiped-polytopes-in-with-at-most-10-vertices-are-24763732) | [10.5281/zenodo.24763732](https://doi.org/10.5281/zenodo.24763732) | [page](https://decomposition.ai/papers/hadwiger-3d-few-vertices-7/) |
 | 2026-12-02 | [An explicit near-cube radius for Hadwiger's covering problem: c(K) ≤ 2ⁿ − 1 when (1 − 1/(8n))[−1,1]ⁿ ⊆ T(K) ⊆ [−1,1]ⁿ and K is not a parallelotope (Lean 4 verified)](records/2026-12-02-an-explicit-near-cube-radius-for-hadwiger-s-covering-problem-24763703) | [10.5281/zenodo.24763703](https://doi.org/10.5281/zenodo.24763703) | [page](https://decomposition.ai/papers/hadwiger-near-cube-explicit/) |
 | 2026-12-02 | [The six-ball puffed cube K_R ⊂ ℝ³ has illumination number 4](records/2026-12-02-the-six-ball-puffed-cube-k-r-has-illumination-number-4-24734118) | [10.5281/zenodo.24734118](https://doi.org/10.5281/zenodo.24734118) | [page](https://decomposition.ai/papers/illumination-3d-puffed-cube/) |
 | 2026-11-27 | [Centrally symmetric 3-polytopes with at most 12 vertices are illuminated by three pairs of opposite directions](records/2026-11-27-centrally-symmetric-3-polytopes-with-at-most-12-vertices-are-24587488) | [10.5281/zenodo.24587488](https://doi.org/10.5281/zenodo.24587488) | [page](https://decomposition.ai/papers/hadwiger-symmetric-3d-v12/) |
 
-### Discrete Geometry (11)
+### Discrete Geometry (12)
 
 | Published | Title | DOI | Web |
 |---|---|---|---|
+| 2026-12-24 | [Four-dimensional sets of diameter one with squared circumradius between 0.3655 and 0.3665 split into five pieces of smaller diameter (computer-assisted)](records/2026-12-24-four-dimensional-sets-of-diameter-one-with-squared-circumrad-25596676) | [10.5281/zenodo.25596676](https://doi.org/10.5281/zenodo.25596676) | [page](https://decomposition.ai/papers/borsuk-4d-circumradius-band/) |
+| 2026-12-24 | [Which distances from the origin can a dense forest have? Exact criteria, and the shell resolution each visibility rate needs](records/2026-12-24-which-distances-from-the-origin-can-a-dense-forest-have-exac-25593506) | [10.5281/zenodo.25593506](https://doi.org/10.5281/zenodo.25593506) | [page](https://decomposition.ai/papers/spiral-dense-forests/) |
 | 2026-12-23 | [Four-dimensional sets of diameter one lying close to a plane split into five smaller pieces: partial cases of Borsuk's problem (computer-assisted)](records/2026-12-23-four-dimensional-sets-of-diameter-one-lying-close-to-a-plane-25570324) | [10.5281/zenodo.25570324](https://doi.org/10.5281/zenodo.25570324) | [page](https://decomposition.ai/papers/borsuk-4d-near-plane/) |
-| 2026-12-15 | [Which distances from the origin can a dense forest have? An exact criterion in all dimensions d ≥ 2](records/2026-12-15-which-distances-from-the-origin-can-a-dense-forest-have-an-e-25229758) | [10.5281/zenodo.25229758](https://doi.org/10.5281/zenodo.25229758) | [page](https://decomposition.ai/papers/spiral-dense-forests/) |
 | 2026-12-06 | [Single-orbit spherical 7-designs on S⁶ (1,092 points) and S⁸ (2,448 points) and multi-orbit 9-designs from real Weil representations of PSL₂(𝔽ₚ) (computer-assisted)](records/2026-12-06-single-orbit-spherical-7-designs-on-s-1-092-points-and-s-2-4-24889422) | [10.5281/zenodo.24889422](https://doi.org/10.5281/zenodo.24889422) | [page](https://decomposition.ai/papers/weil-single-orbit-7designs-s6-s8/) |
 | 2026-12-06 | [Covering spheres by sets with nonnegative inner products: K(6,0) ≤ 54 from E₆*, and K(m,0) ≤ 2ᵐ⁻¹ + 2m² for m ≥ 9](records/2026-12-06-covering-spheres-by-sets-with-nonnegative-inner-products-k-6-24883851) | [10.5281/zenodo.24883851](https://doi.org/10.5281/zenodo.24883851) | [page](https://decomposition.ai/papers/nonobtuse-spherical-partitions/) |
 | 2026-12-06 | [The packing–covering constant of D⁺ₙ for 8 ≤ n ≤ 12, with γ(D⁺₉) = √(17/8), and whole-cell colourings of E₈ need at least 2401 colours](records/2026-12-06-the-packing-covering-constant-of-d-for-8-n-12-with-d-17-8-an-24877826) | [10.5281/zenodo.24877826](https://doi.org/10.5281/zenodo.24877826) | [page](https://decomposition.ai/papers/exact-dn-plus-and-e8-barriers/) |
@@ -140,10 +145,11 @@ Grouped by field, then by topic, newest first. Every row links to the files here
 | 2026-12-02 | [Exponential rate for spherical polars and constant-width illumination: base C_* < 1.204](records/2026-12-02-exponential-rate-for-spherical-polars-and-constant-width-ill-24733815) | [10.5281/zenodo.24733815](https://doi.org/10.5281/zenodo.24733815) | [page](https://decomposition.ai/papers/borsuk-polar-rate/) |
 | 2026-11-28 | [A note on the Bondarenko–Mitin spherical 7-designs for primes p < 29](records/2026-11-28-a-note-on-the-bondarenko-mitin-spherical-7-designs-for-prime-24625972) | [10.5281/zenodo.24625972](https://doi.org/10.5281/zenodo.24625972) | [page](https://decomposition.ai/papers/weil-7designs-small-primes/) |
 
-### Chromatic Number (9)
+### Chromatic Number (10)
 
 | Published | Title | DOI | Web |
 |---|---|---|---|
+| 2026-12-24 | [The chromatic number of ℝ²⁸ is at most 529·7¹²](records/2026-12-24-the-chromatic-number-of-is-at-most-529-7-25601811) | [10.5281/zenodo.25601811](https://doi.org/10.5281/zenodo.25601811) | [page](https://decomposition.ai/papers/chromatic-r28-hurwitz-staggered/) |
 | 2026-12-16 | [Improved upper bounds on Euclidean chromatic numbers and forbidden-interval colorings in dimensions 9, 10 and 12 (computer-assisted)](records/2026-12-16-improved-upper-bounds-on-euclidean-chromatic-numbers-and-for-25280297) | [10.5281/zenodo.25280297](https://doi.org/10.5281/zenodo.25280297) | [page](https://decomposition.ai/papers/chi-rn-updates-2026-12/) |
 | 2026-12-05 | [Kernel-checked Lean 4 proofs of χ(ℝ⁵) ≤ 124 and χ(ℝ⁶) ≤ 320 without native_decide (Lean 4 verified)](records/2026-12-05-kernel-checked-lean-4-proofs-of-124-and-320-without-native-d-24864393) | [10.5281/zenodo.24864393](https://doi.org/10.5281/zenodo.24864393) | [page](https://decomposition.ai/papers/chi-r5-r6-kernel-lean/) |
 | 2026-12-05 | [Sublattice colourings of the Leech and E₈ Voronoi cells avoiding one distance need 7¹² and 7⁴ colours, and χ(ℝ²⁹) ≤ 3125·7¹²](records/2026-12-05-sublattice-colourings-of-the-leech-and-e-voronoi-cells-avoid-24864359) | [10.5281/zenodo.24864359](https://doi.org/10.5281/zenodo.24864359) | [page](https://decomposition.ai/papers/leech-e8-cell-colourings/) |
@@ -154,24 +160,26 @@ Grouped by field, then by topic, newest first. Every row links to the files here
 | 2026-11-25 | [The chromatic number of ℝ⁶ is at most 320](records/2026-11-25-the-chromatic-number-of-is-at-most-320-24521608) | [10.5281/zenodo.24521608](https://doi.org/10.5281/zenodo.24521608) | [page](https://decomposition.ai/papers/chi-r6-320/) |
 | 2026-11-25 | [The chromatic number of ℝ⁵ is at most 124](records/2026-11-25-the-chromatic-number-of-is-at-most-124-24521413) | [10.5281/zenodo.24521413](https://doi.org/10.5281/zenodo.24521413) | [page](https://decomposition.ai/papers/chi-r5-124/) |
 
+### Forbidden Intervals (2)
+
+| Published | Title | DOI | Web |
+|---|---|---|---|
+| 2026-12-24 | [An 11-colouring of the plane with no two points of the same colour at distance between 1 and 1.73724](records/2026-12-24-an-11-colouring-of-the-plane-with-no-two-points-of-the-same-25592511) | [10.5281/zenodo.25592511](https://doi.org/10.5281/zenodo.25592511) | [page](https://decomposition.ai/papers/plane-11-colouring-interval/) |
+| 2026-11-25 | [Colorings of ℝᵈ, d = 4, …, 7, avoiding a forbidden interval of distances](records/2026-11-25-colorings-of-d-4-7-avoiding-a-forbidden-interval-of-distance-24526911) | [10.5281/zenodo.24526911](https://doi.org/10.5281/zenodo.24526911) | [page](https://decomposition.ai/papers/forbidden-interval-colorings-4-7/) |
+
 ### Convex Geometry (1)
 
 | Published | Title | DOI | Web |
 |---|---|---|---|
 | 2026-12-14 | [Fixed-Dimension Perspective-Cone Reduction and Equality Cases of the General Functional Mahler Inequality](records/2026-12-14-fixed-dimension-perspective-cone-reduction-and-equality-case-25183924) | [10.5281/zenodo.25183924](https://doi.org/10.5281/zenodo.25183924) | [page](https://decomposition.ai/papers/functional-mahler-equality/) |
 
-### Forbidden Intervals (1)
-
-| Published | Title | DOI | Web |
-|---|---|---|---|
-| 2026-11-25 | [Colorings of ℝᵈ, d = 4, …, 7, avoiding a forbidden interval of distances](records/2026-11-25-colorings-of-d-4-7-avoiding-a-forbidden-interval-of-distance-24526911) | [10.5281/zenodo.24526911](https://doi.org/10.5281/zenodo.24526911) | [page](https://decomposition.ai/papers/forbidden-interval-colorings-4-7/) |
-
 ## Combinatorics
 
-### Additive Combinatorics (8)
+### Additive Combinatorics (9)
 
 | Published | Title | DOI | Web |
 |---|---|---|---|
+| 2026-12-24 | [Four generating differences in ℤ², no three parallel: the Motzkin density equals the character bound when this bound is at most 3/8](records/2026-12-24-four-generating-differences-in-no-three-parallel-the-motzkin-25596806) | [10.5281/zenodo.25596806](https://doi.org/10.5281/zenodo.25596806) | [page](https://decomposition.ai/papers/four-differences-three-eighths/) |
 | 2026-12-23 | [Every sequence of length 4k+8 in C₄³ has k disjoint nonempty zero-sum subsequences, sharp for all k ≥ 2 (Lean 4 verified)](records/2026-12-23-every-sequence-of-length-4k-8-in-c-has-k-disjoint-nonempty-z-25573870) | [10.5281/zenodo.25573870](https://doi.org/10.5281/zenodo.25573870) | [page](https://decomposition.ai/papers/generalized-davenport-c4-cube/) |
 | 2026-12-23 | [Sets in {1,…,N}, N≥15, with no subset summing to a given odd t∈[N+6,2N−1] have at most ⌊N/2⌋ elements (Lean-verified)](records/2026-12-23-sets-in-1-n-n-15-with-no-subset-summing-to-a-given-odd-t-n-6-25570451) | [10.5281/zenodo.25570451](https://doi.org/10.5281/zenodo.25570451) | [page](https://decomposition.ai/papers/erdos361-odd-targets/) |
 | 2026-12-23 | [An explicit cosine-product bound on the correlation of polynomials over any finite field with non-uniform phases and coprime modular counting](records/2026-12-23-an-explicit-cosine-product-bound-on-the-correlation-of-polyn-25553419) | [10.5281/zenodo.25553419](https://doi.org/10.5281/zenodo.25553419) | [page](https://decomposition.ai/papers/fp-modular-counting-correlation/) |
@@ -181,10 +189,11 @@ Grouped by field, then by topic, newest first. Every row links to the files here
 | 2026-12-12 | [A full-rank lattice in ℤ³ for which no parity class of a fundamental parallelepiped contains a set of optimal Motzkin density (84 versus 86 of 216 vertices; computer-assisted), and the rank-one case](records/2026-12-12-a-full-rank-lattice-in-for-which-no-parity-class-of-a-fundam-25116991) | [10.5281/zenodo.25116991](https://doi.org/10.5281/zenodo.25116991) | [page](https://decomposition.ai/papers/motzkin-greedy-parity/) |
 | 2026-12-11 | [The Motzkin density of at most three missing differences generating an infinite subgroup of a compact abelian group equals the character bound κ (discrete core formalized in Lean 4)](records/2026-12-11-the-motzkin-density-of-at-most-three-missing-differences-gen-25078174) | [10.5281/zenodo.25078174](https://doi.org/10.5281/zenodo.25078174) | [page](https://decomposition.ai/papers/motzkin-three-differences-compact-abelian/) |
 
-### Extremal Combinatorics (7)
+### Extremal Combinatorics (8)
 
 | Published | Title | DOI | Web |
 |---|---|---|---|
+| 2026-12-24 | [Proof data: maximum edges of bipartite graphs of girth at least 8 and 10 on 63 and 64 vertices (computer-assisted)](records/2026-12-24-proof-data-maximum-edges-of-bipartite-graphs-of-girth-at-lea-25589844) | [10.5281/zenodo.25589844](https://doi.org/10.5281/zenodo.25589844) | [page](https://decomposition.ai/papers/proof-data-maximum-edges-of-bipartite-graphs-of-girth-at-lea/) |
 | 2026-12-24 | [An independent seven-vertex flag-algebra certificate that the Turán density of the complete 4-graph on five vertices is below 0.69888 (computer-assisted)](records/2026-12-24-an-independent-seven-vertex-flag-algebra-certificate-that-th-25586962) | [10.5281/zenodo.25586962](https://doi.org/10.5281/zenodo.25586962) | [page](https://decomposition.ai/papers/k5-4-turan-order7/) |
 | 2026-12-24 | [New bounds and exact values in extremal graph theory, Ramsey theory and combinatorial design (computer-assisted)](records/2026-12-24-new-bounds-and-exact-values-in-extremal-graph-theory-ramsey-25586944) | [10.5281/zenodo.25586944](https://doi.org/10.5281/zenodo.25586944) | [page](https://decomposition.ai/papers/new-bounds-and-exact-values/) |
 | 2026-12-14 | [Disproof of Ryser's Conjecture for Linear Intersecting r-Partite Hypergraphs in Every Prime Characteristic and Dual P₃-Free Cluster-Colored Complete Graphs with Clique-Cover Number r (Lean 4 Verified)](records/2026-12-14-disproof-of-ryser-s-conjecture-for-linear-intersecting-r-par-25184607) | [10.5281/zenodo.25184607](https://doi.org/10.5281/zenodo.25184607) | [page](https://decomposition.ai/papers/linear-ryser-all-primes-lean4/) |
@@ -193,21 +202,22 @@ Grouped by field, then by topic, newest first. Every row links to the files here
 | 2026-12-06 | [Polynomial prime thresholds for generalized Alon–Jaeger–Tarsi matrix choosability via elimination of Nₖ-type sets](records/2026-12-06-polynomial-prime-thresholds-for-generalized-alon-jaeger-tars-24887229) | [10.5281/zenodo.24887229](https://doi.org/10.5281/zenodo.24887229) | [page](https://decomposition.ai/papers/ajt-polynomial-thresholds/) |
 | 2026-12-05 | [Odd independence in leaper graphs and grid tori, and powers of rectangular bishop graphs](records/2026-12-05-odd-independence-in-leaper-graphs-and-grid-tori-and-powers-o-24864369) | [10.5281/zenodo.24864369](https://doi.org/10.5281/zenodo.24864369) | [page](https://decomposition.ai/papers/odd-independence-leapers-bishop-powers/) |
 
-### Graphs and Networks (5)
+### Graphs and Networks (6)
 
 | Published | Title | DOI | Web |
 |---|---|---|---|
+| 2026-12-24 | [Zero-error codes for odd-cycle channels: smaller upper bounds for cycles of length 2ᵈ+1 and for powers of the nine-cycle](records/2026-12-24-zero-error-codes-for-odd-cycle-channels-smaller-upper-bounds-25601809) | [10.5281/zenodo.25601809](https://doi.org/10.5281/zenodo.25601809) | [page](https://decomposition.ai/papers/odd-cycles-2d1-strong-power-bounds/) |
+| 2026-12-24 | [Stars minimize total pairwise resistance on six or more nodes for cost exponents up to log(6/5)/log(10/7), a sharp uniform bound](records/2026-12-24-stars-minimize-total-pairwise-resistance-on-six-or-more-node-25593502) | [10.5281/zenodo.25593502](https://doi.org/10.5281/zenodo.25593502) | [page](https://decomposition.ai/papers/resistance-optimal-stars/) |
+| 2026-12-24 | [An independent set of size 325 in the fourth strong power of the 9-cycle, one more than the product construction](records/2026-12-24-an-independent-set-of-size-325-in-the-fourth-strong-power-of-25592477) | [10.5281/zenodo.25592477](https://doi.org/10.5281/zenodo.25592477) | [page](https://decomposition.ai/papers/c9-fourth-power-325/) |
 | 2026-12-23 | [Smaller upper bounds on independent sets in the (d+1)-th strong power of the cycle of length k·2ᵈ+1, k odd](records/2026-12-23-smaller-upper-bounds-on-independent-sets-in-the-d-1-th-stron-25566622) | [10.5281/zenodo.25566622](https://doi.org/10.5281/zenodo.25566622) | [page](https://decomposition.ai/papers/odd-cycle-strong-powers-algebraic/) |
-| 2026-12-23 | [Zero-error codes for odd-cycle channels: smaller upper bounds for cycles of length 2ᵈ+1 and for powers of the nine-cycle](records/2026-12-23-zero-error-codes-for-odd-cycle-channels-smaller-upper-bounds-25557889) | [10.5281/zenodo.25557889](https://doi.org/10.5281/zenodo.25557889) | [page](https://decomposition.ai/papers/odd-cycles-2d1-strong-power-bounds/) |
 | 2026-12-23 | [Limits of two-layer semidefinite bounds for independent sets in strong powers of the 7-cycle, with exact tests for the 9-cycle (computer-assisted)](records/2026-12-23-limits-of-two-layer-semidefinite-bounds-for-independent-sets-25557883) | [10.5281/zenodo.25557883](https://doi.org/10.5281/zenodo.25557883) | [page](https://decomposition.ai/papers/odd-cycle-two-layer-sdp-barriers/) |
 | 2026-12-17 | [Largest odd independent sets in even-dimensional hypercubes times odd cycles and in 4×n and 4×4×n tori](records/2026-12-17-largest-odd-independent-sets-in-even-dimensional-hypercubes-25298169) | [10.5281/zenodo.25298169](https://doi.org/10.5281/zenodo.25298169) | [page](https://decomposition.ai/papers/odd-independence-cube-cycle/) |
-| 2026-12-15 | [Stars minimize total pairwise resistance when conductance costs grow at most like a square root; four- and five-node rings can win](records/2026-12-15-stars-minimize-total-pairwise-resistance-when-conductance-co-25234163) | [10.5281/zenodo.25234163](https://doi.org/10.5281/zenodo.25234163) | [page](https://decomposition.ai/papers/resistance-optimal-stars/) |
 
 ### Symbolic Combinatorics (4)
 
 | Published | Title | DOI | Web |
 |---|---|---|---|
-| 2026-12-15 | [How many lattice animals have minimum site perimeter? Exact counts for every size and their subexponential growth on hexagonal and square grids](records/2026-12-15-how-many-lattice-animals-have-minimum-site-perimeter-exact-c-25238135) | [10.5281/zenodo.25238135](https://doi.org/10.5281/zenodo.25238135) | [page](https://decomposition.ai/papers/min-perimeter-animal-counts/) |
+| 2026-12-24 | [How many lattice animals have minimum site perimeter? Exact counts, symmetries and subexponential growth on hexagonal and square grids](records/2026-12-24-how-many-lattice-animals-have-minimum-site-perimeter-exact-c-25593509) | [10.5281/zenodo.25593509](https://doi.org/10.5281/zenodo.25593509) | [page](https://decomposition.ai/papers/min-perimeter-animal-counts/) |
 | 2026-12-11 | [Conjecture 17 of Koutschan, Krattenthaler and Schlosser as a corollary of the proof of their Theorem 15: the recurrence for the polynomial factor in their Theorem 16 (computer-assisted)](records/2026-12-11-conjecture-17-of-koutschan-krattenthaler-and-schlosser-as-a-25077355) | [10.5281/zenodo.25077355](https://doi.org/10.5281/zenodo.25077355) | [page](https://decomposition.ai/papers/kks-conjecture-17-polynomial-recurrence/) |
 | 2026-12-11 | [The four-step binomial determinant products (10.5)–(10.7) of Koutschan, Krattenthaler and Schlosser, by octahedral harmonics (computer-assisted)](records/2026-12-11-the-four-step-binomial-determinant-products-10-5-10-7-of-kou-25077353) | [10.5281/zenodo.25077353](https://doi.org/10.5281/zenodo.25077353) | [page](https://decomposition.ai/papers/kks-four-step-determinant-products/) |
 | 2026-12-11 | [Product formulas for three families of shifted binomial determinants: Conjecture 13 of Koutschan, Krattenthaler and Schlosser in the range n ≥ max(1, x) (computer-assisted)](records/2026-12-11-product-formulas-for-three-families-of-shifted-binomial-dete-25077351) | [10.5281/zenodo.25077351](https://doi.org/10.5281/zenodo.25077351) | [page](https://decomposition.ai/papers/kks-conjecture-13-shifted-binomial-determinants/) |
@@ -225,13 +235,13 @@ Grouped by field, then by topic, newest first. Every row links to the files here
 
 | Published | Title | DOI | Web |
 |---|---|---|---|
+| 2026-12-24 | [Nonzero permanents in characteristic p: an independent proof of special cases of results of Jafari and Moghaddamzadeh](records/2026-12-24-nonzero-permanents-in-characteristic-p-an-independent-proof-25597835) | [10.5281/zenodo.25597835](https://doi.org/10.5281/zenodo.25597835) | [page](https://decomposition.ai/papers/kahn-tarsi-char-p/) |
+| 2026-12-24 | [Smooth hypersurfaces with n+2 monomials in (n+1)-dimensional toric varieties: Chow motives built from a Fermat-curve Jacobian, and conditional Hodge and Tate conjectures](records/2026-12-24-smooth-hypersurfaces-with-n-2-monomials-in-n-1-dimensional-t-25596849) | [10.5281/zenodo.25596849](https://doi.org/10.5281/zenodo.25596849) | [page](https://decomposition.ai/papers/toric-delsarte-hodge-tate/) |
+| 2026-12-24 | [A complex Hadamard matrix of order 15 with defect 16 is isolated: an exact computer-assisted proof](records/2026-12-24-a-complex-hadamard-matrix-of-order-15-with-defect-16-is-isol-25592971) | [10.5281/zenodo.25592971](https://doi.org/10.5281/zenodo.25592971) | [page](https://decomposition.ai/papers/hadamard-15-isolated/) |
 | 2026-12-23 | [The ninth secant variety of cubic fourfolds: a complete intersection, and a negative answer to a question of Jelisiejew (computer-assisted)](records/2026-12-23-the-ninth-secant-variety-of-cubic-fourfolds-a-complete-inter-25570298) | [10.5281/zenodo.25570298](https://doi.org/10.5281/zenodo.25570298) | [page](https://decomposition.ai/papers/ninth-secant-jelisiejew/) |
-| 2026-12-21 | [Nonzero permanents in characteristic p: a sufficient condition for the Wu–Yang theorem, with a uniform proof of small cases of Kahn's conjecture](records/2026-12-21-nonzero-permanents-in-characteristic-p-a-sufficient-conditio-25461795) | [10.5281/zenodo.25461795](https://doi.org/10.5281/zenodo.25461795) | [page](https://decomposition.ai/papers/kahn-tarsi-char-p/) |
 | 2026-12-06 | [The Weak Lefschetz Property in Characteristic Zero for Codimension-Three Artinian Gorenstein Algebras of Socle Degree at Most Eight and Arbitrary-Sperner Slope-Two Peaks](records/2026-12-06-the-weak-lefschetz-property-in-characteristic-zero-for-codim-24908681) | [10.5281/zenodo.24908681](https://doi.org/10.5281/zenodo.24908681) | [page](https://decomposition.ai/papers/wlp-codim3-gorenstein-socle8/) |
-| 2026-12-06 | [Toric–Fermat transversality, Chow-motivic closure, and conditional Hodge, Tate and standard conjectures for smooth toric–Delsarte hypersurfaces](records/2026-12-06-toric-fermat-transversality-chow-motivic-closure-and-conditi-24885484) | [10.5281/zenodo.24885484](https://doi.org/10.5281/zenodo.24885484) | [page](https://decomposition.ai/papers/toric-delsarte-hodge-tate/) |
 | 2026-12-06 | [Kleppe's degenerate-splitting question for complex cubics in five and eight variables (computer-assisted)](records/2026-12-06-kleppe-s-degenerate-splitting-question-for-complex-cubics-in-24883849) | [10.5281/zenodo.24883849](https://doi.org/10.5281/zenodo.24883849) | [page](https://decomposition.ai/papers/kleppe-additive-splitting-six-cases/) |
 | 2026-12-06 | [Polystability of rank-two tensor products and slope bounds for low-rank subbundles of exterior powers of Hermitian vector bundles](records/2026-12-06-polystability-of-rank-two-tensor-products-and-slope-bounds-f-24883810) | [10.5281/zenodo.24883810](https://doi.org/10.5281/zenodo.24883810) | [page](https://decomposition.ai/papers/bost-polystability-rank-two/) |
-| 2026-12-05 | [Ordinary and symmetric border rank of complex cubics one above the flattening bound](records/2026-12-05-ordinary-and-symmetric-border-rank-of-complex-cubics-one-abo-24864382) | [10.5281/zenodo.24864382](https://doi.org/10.5281/zenodo.24864382) | [page](https://decomposition.ai/papers/cubic-comon-low-rank-border-rank/) |
 
 ### Polynomial Interpolation & Codes (6)
 
@@ -389,11 +399,12 @@ Grouped by field, then by topic, newest first. Every row links to the files here
 
 ## Optimization and Machine Learning
 
-### Optimization & Dynamics (3)
+### Optimization & Dynamics (4)
 
 | Published | Title | DOI | Web |
 |---|---|---|---|
-| 2026-11-28 | [Complete EFX₀ allocations for four additive agents: a Lean 4 formalization for at most seven goods, of the four-distinct-favourites lemma for at most nine goods, and profiles with exactly four EFX₀ allocations for 5 ≤ m ≤ 10](records/2026-11-28-complete-efx-allocations-for-four-additive-agents-a-lean-4-f-24615834) | [10.5281/zenodo.24615834](https://doi.org/10.5281/zenodo.24615834) | [page](https://decomposition.ai/papers/efx0-4agents-lean/) |
+| 2026-12-24 | [The least number of complete EFX₀ allocations for five additive agents and seven goods is five; four-agent Lean 4 proofs](records/2026-12-24-the-least-number-of-complete-efx-allocations-for-five-additi-25596804) | [10.5281/zenodo.25596804](https://doi.org/10.5281/zenodo.25596804) | [page](https://decomposition.ai/papers/efx0-4agents-lean/) |
+| 2026-12-24 | [Four-step gradient descent on smooth convex functions: the two Grimmer–Shu–Wang schedules are the only worst-case optimal nonnegative step sizes (computer-assisted)](records/2026-12-24-four-step-gradient-descent-on-smooth-convex-functions-the-tw-25593072) | [10.5281/zenodo.25593072](https://doi.org/10.5281/zenodo.25593072) | [page](https://decomposition.ai/papers/gsw-four-step-global-optimality/) |
 | 2026-11-27 | [Exact invariant-polytope certificates for irrational joint spectral radii, with a Lean 4 soundness theorem](records/2026-11-27-exact-invariant-polytope-certificates-for-irrational-joint-s-24586862) | [10.5281/zenodo.24586862](https://doi.org/10.5281/zenodo.24586862) | [page](https://decomposition.ai/papers/jsr-exact-barabanov-certificates/) |
 | 2026-11-27 | [Strict local optimality of the Grimmer–Shu–Wang stepsize schedules for gradient descent with N = 3, 4, 5 steps: a computer-assisted proof](records/2026-11-27-strict-local-optimality-of-the-grimmer-shu-wang-stepsize-sch-24586801) | [10.5281/zenodo.24586801](https://doi.org/10.5281/zenodo.24586801) | [page](https://decomposition.ai/papers/gd-obsf-local-optimality/) |
 
@@ -406,10 +417,11 @@ Grouped by field, then by topic, newest first. Every row links to the files here
 
 ## Probability and Stochastic Geometry
 
-### Random Topology (4)
+### Random Topology (5)
 
 | Published | Title | DOI | Web |
 |---|---|---|---|
+| 2026-12-24 | [How many compact windows of diameter below 1 determine component density for Poisson convex grains of diameter ≤ 1? The Borsuk number](records/2026-12-24-how-many-compact-windows-of-diameter-below-1-determine-compo-25596810) | [10.5281/zenodo.25596810](https://doi.org/10.5281/zenodo.25596810) | [page](https://decomposition.ai/papers/poisson-grains-window-identification/) |
 | 2026-12-16 | [Why the shortest persistent holes in a random point cloud can come in groups](records/2026-12-16-why-the-shortest-persistent-holes-in-a-random-point-cloud-ca-25263013) | [10.5281/zenodo.25263013](https://doi.org/10.5281/zenodo.25263013) | [page](https://decomposition.ai/papers/shortest-intervals/) |
 | 2026-12-16 | [How large can persistent holes be when correlations match a Poisson process through fixed order?](records/2026-12-16-how-large-can-persistent-holes-be-when-correlations-match-a-25263003) | [10.5281/zenodo.25263003](https://doi.org/10.5281/zenodo.25263003) | [page](https://decomposition.ai/papers/poisson-correlations/) |
 | 2026-12-16 | [How often do holes in random point clouds persist across scales?](records/2026-12-16-how-often-do-holes-in-random-point-clouds-persist-across-sca-25262995) | [10.5281/zenodo.25262995](https://doi.org/10.5281/zenodo.25262995) | [page](https://decomposition.ai/papers/persistence-tails/) |
@@ -422,11 +434,3 @@ Grouped by field, then by topic, newest first. Every row links to the files here
 | Published | Title | DOI | Web |
 |---|---|---|---|
 | 2026-12-16 | [Deterministic dictionaries in polynomial space have constant amortized time only for short or very long keys (cell-probe lower bounds verified in Lean)](records/2026-12-16-deterministic-dictionaries-in-polynomial-space-have-constant-25279391) | [10.5281/zenodo.25279391](https://doi.org/10.5281/zenodo.25279391) | [page](https://decomposition.ai/papers/deterministic-dictionaries-polynomial-space/) |
-
-## Other
-
-### Other (1)
-
-| Published | Title | DOI | Web |
-|---|---|---|---|
-| 2026-12-24 | [Proof data: maximum edges of bipartite graphs of girth at least 8 and 10 on 63 and 64 vertices (computer-assisted)](records/2026-12-24-proof-data-maximum-edges-of-bipartite-graphs-of-girth-at-lea-25589844) | [10.5281/zenodo.25589844](https://doi.org/10.5281/zenodo.25589844) | [page](https://decomposition.ai/papers/proof-data-maximum-edges-of-bipartite-graphs-of-girth-at-lea/) |

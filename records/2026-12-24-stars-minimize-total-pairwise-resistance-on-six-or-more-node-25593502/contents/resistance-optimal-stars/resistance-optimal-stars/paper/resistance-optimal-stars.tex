@@ -1,0 +1,826 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,tabularx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\raggedbottom
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\R}{\mathbb{R}}
+
+\input{figures/fig1_data.tex}
+
+\title[Stars minimize total pairwise resistance up to a sharp cost exponent]{Stars minimize total pairwise resistance on six or more nodes for cost exponents up to $\log(6/5)/\log(10/7)$, a sharp uniform bound}
+\author{Aditya Reddy Pullagurla}
+\address{decomposition.ai}
+\date{2026-12-24. Version 2. doi:10.5281/zenodo.25593502. Preprint, not peer reviewed.}
+
+\begin{document}
+
+\begin{abstract}
+Give each pair of $n$ nodes a conductance $w\ge0$ at cost $w^{\alpha}$, with total cost one, and measure the network by the sum of the effective resistances between all pairs of nodes (its Kirchhoff index). Let $\alpha_6=\log(6/5)/\log(10/7)\approx0.51117$. For every $n\ge7$ and every $0<\alpha\le\alpha_6$ the unique minimizers are the stars with equal conductances, and the minimum is $(n-1)^{2+1/\alpha}$. For $n=6$ the same holds for $\alpha<\alpha_6$; at $\alpha=\alpha_6$ the six-node cycle with equal conductances ties with the star, and for every $\alpha>\alpha_6$ it beats the star. So $\alpha_6$ is the largest exponent for which stars are optimal at every size from six on; the sharpness comes from six nodes, and for a fixed $n\ge7$ the largest such exponent is not determined. For $n=3$ the star is the unique minimizer for $\alpha\le45/88$, and for $n=4,5,6$ and $\alpha\le45/88$ there is exactly one transition between the equal cycle and the equal star, at $\alpha=\log(4/3)/\log(9/5)$, $\log(5/4)/\log(8/5)$ and $\alpha_6$. Version~1 of this preprint proved these statements for $\alpha\le\frac12$; version~2 adds the range $\frac12<\alpha\le\alpha_6$ (and $\le45/88$ for $n\le6$). Tovar et al.\ compared the star with uniformly weighted competitors and searched numerically; their public code states that the star is the best spanning tree, and they described certifying global optimality below $\alpha=1$ as open. The proof reduces a counterexample to a single two-connected network on at least seven nodes and excludes it by an explicit lower bound for the trace of the inverse Laplacian, built from test vectors at the nodes of degree at least three and along paths of at most ten edges. Four finite steps are computer-assisted and checked in exact arithmetic, each by two independent programs: polynomial inequalities for networks with four to six nodes, in two versions, and an inequality for paths, checked on $13{,}477$ cells for $\alpha\le\frac12$ and on $13{,}801$ cells for the new range. The proofs were read by AI referees and have not been peer reviewed.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The question}
+Let $n\ge3$ and let the $n$ nodes $1,\dots,n$ be pairwise joinable. A \emph{network} assigns a conductance $w_e\ge0$ to each of the $\binom n2$ pairs $e$, all links having the same length. The links with $w_e>0$ form its \emph{support}, which must be connected. For a cost exponent $0<\alpha<1$ the budget is
+\begin{equation}\label{eq:budget}
+\sum_e w_e^{\alpha}=1 .
+\end{equation}
+Write $R_{ij}$ for the effective resistance between nodes $i$ and $j$ and
+\[
+K(w)=\sum_{1\le i<j\le n}R_{ij}.
+\]
+In graph theory $K$ is the Kirchhoff index of the weighted graph; Ghosh, Boyd and Saberi call it the total effective resistance and minimize it for the linear budget $\alpha=1$, where the problem is convex \cite{GBS}. With a concave cost ($\alpha<1$) the problem is not convex. Strong links are cheap per unit of conductance, which favours concentrating the budget on few links. A spanning tree concentrates most, but it forces every pair to communicate through a unique path; a cycle uses one extra link and halves many paths. Which network wins?
+
+The \emph{equal star} has its $n-1$ links at a common centre, each of conductance $(n-1)^{-1/\alpha}$. The \emph{equal ring} is an $n$-cycle with all conductances $n^{-1/\alpha}$. With $\lambda=1/\alpha$ their values are
+\begin{equation}\label{eq:values}
+K_{\mathrm{star}}=(n-1)^{\lambda+2},\qquad K_{\mathrm{ring}}=\frac{n^{1+\lambda}(n^2-1)}{12}
+\end{equation}
+(Lemma~\ref{lem:trees} and \S\ref{sec:prelim}); the first is implicit in \cite[Eqs.~(9), (11)]{TVH}, and the code accompanying that paper states it with the tree lemma \cite{TVHcode}. Tovar, V\'azquez-Victorio, Hern\'andez-Lemus, Cervera and P\'erez-Calixto \cite{TVH} study this model, with $K$ divided by the number of pairs, and relate the shape of the optimal network to the convexity of the cost. They compare the equal star with the equal complete network \cite[Eqs.~(11)--(12)]{TVH}, which gives the first value in \eqref{eq:values}, and in multistart searches at twelve nodes the best network found for $\alpha\le0.55$ coincides with the star \cite[Fig.~1, Table~III]{TVH}. They state that certification of global optimality is not available \cite[p.~8]{TVH} and name an independent lower bound below $\alpha=1$ as a target \cite[\S XII]{TVH}. Equation~\eqref{eq:values} already shows that some care is needed: at $\alpha=\frac12$ the ring beats the star for $n=4$ ($80<81$) and $n=5$ ($250<256$), and at six nodes the ratio of the two values is $\frac{7}{10}(6/5)^{1/\alpha}$, which is below one for every $\alpha>\alpha_6$. We determine all minimizers for every $n$ when $\alpha\le\frac12$, and for every $n\ge6$ when $\alpha\le\alpha_6$.
+
+\subsection{Results}
+
+\begin{theorem}[stars]\label{thm:main}
+Let $\alpha_6=\log(6/5)/\log(10/7)$. Every network satisfying \eqref{eq:budget} with connected support has
+\[
+K(w)\ \ge\ (n-1)^{2+1/\alpha},
+\]
+with equality exactly for the $n$ equal stars, in each of the cases (a) $n\ge7$ and $0<\alpha\le\alpha_6$; (b) $n=6$ and $0<\alpha<\alpha_6$; (c) $n=3$ and $0<\alpha\le45/88$. For $n=6$ and $\alpha=\alpha_6$ the inequality holds with equality exactly for the equal stars and the equal rings. For $n=6$ and every $\alpha>\alpha_6$ the equal ring has $K<(n-1)^{2+1/\alpha}$.
+\end{theorem}
+
+\begin{theorem}[four, five and six nodes]\label{thm:small}
+Let $n\in\{4,5,6\}$, $0<\alpha\le\frac{45}{88}$ and $\lambda=1/\alpha$. Put
+\[
+L_4=\frac{\log(9/5)}{\log(4/3)}\approx 2.0432,\qquad L_5=\frac{\log(8/5)}{\log(5/4)}\approx 2.1063,\qquad L_6=\frac{\log(10/7)}{\log(6/5)}=\frac1{\alpha_6}\approx 1.9563 .
+\]
+If $\lambda<L_n$ the minimizers are exactly the equal rings and the minimum is $n^{1+\lambda}(n^2-1)/12$. If $\lambda>L_n$ they are exactly the equal stars, with minimum $(n-1)^{\lambda+2}$. At $\lambda=L_n$ they are exactly the equal rings and the equal stars.
+\end{theorem}
+
+The thresholds are where the two values in \eqref{eq:values} agree; they are what the uniform-competitor crossing formula of \cite[\texttt{ansatz.py}]{TVHcode} gives for the ring. $L_4$ and $L_5$ lie strictly between $2$ and $17/8$, and $88/45<L_6<2$. So for $n=6$ the theorem says that the equal ring is the unique minimizer for $\alpha_6<\alpha\le45/88$, and Theorem~\ref{thm:main}(b) is the case $\lambda>L_6$. The last sentence of Theorem~\ref{thm:main} is the computation of the ratio above, so the endpoint $\alpha_6$ cannot be raised in a statement that covers every $n\ge6$; for a fixed $n\ge7$ we do not determine the largest exponent at which stars stay optimal. Table~\ref{tab:minimizers} lists all minimizers and Figure~\ref{fig:one} shows the comparison behind them. For $n=3$ the ring never wins ($18>16$ at $\alpha=\frac12$). We also obtain an elementary statement for all $n$ and small $\alpha$ (Corollary~\ref{cor:tiny}): for $\alpha\le 1/(n-1)$ the equal stars are the unique minimizers.
+
+\emph{Version 2.} Version~1 of this preprint \cite{v1} proved Theorem~\ref{thm:main} for $\alpha\le\frac12$ (cases (a) to (c) with $\alpha\le\frac12$) and Theorem~\ref{thm:small} for $n=4,5$ and $\alpha\le\frac12$. Sections~\ref{sec:prelim} to~\ref{sec:trace} are that proof, unchanged except that the headings of the two final proofs and the last sentence of the second now state the range $\lambda\ge2$; they work at $\lambda=1/\alpha\ge2$. Version~2 adds Section~\ref{sec:threshold}, which treats $88/45\le\lambda\le2$: the small networks for $n\le6$, and, for $L_6\le\lambda\le2$, the reduction and the trace test for $n\ge7$, with a new finite path inequality. The figure, the tables and the verification section are extended accordingly.
+
+\begin{table}[t]
+\centering
+\caption{All minimizing networks, up to relabelling of the nodes, for $\lambda=1/\alpha\ge2$ (version~1) and for $88/45\le\lambda<2$ (added in version~2; for $n\ge7$ only $\lambda\ge L_6$ is covered). The last column is the minimum at $\alpha=\frac12$.}\label{tab:minimizers}
+\begin{tabular}{@{}llll@{}}
+\toprule
+nodes $n$ & exponent range & minimizers & minimum at $\alpha=\tfrac12$\\
+\midrule
+$3$ & all $\lambda\ge88/45$ & equal star & $16$\\
+$4$ & $88/45\le\lambda<L_4$ & equal ring & $80$\\
+$4$ & $\lambda=L_4$ & equal ring and equal star & ---\\
+$4$ & $\lambda>L_4$ & equal star & ---\\
+$5$ & $88/45\le\lambda<L_5$ & equal ring & $250$\\
+$5$ & $\lambda=L_5$ & equal ring and equal star & ---\\
+$5$ & $\lambda>L_5$ & equal star & ---\\
+$6$ & $88/45\le\lambda<L_6$ & equal ring & ---\\
+$6$ & $\lambda=L_6$ & equal ring and equal star & ---\\
+$6$ & $\lambda>L_6$ & equal star & $625$\\
+$\ge7$ & all $\lambda\ge L_6$ & equal star & $(n-1)^4$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\small]
+\tikzset{nd/.style={circle,fill=black,inner sep=1.4pt},ed/.style={line width=0.9pt}}
+% panel (a): five and six nodes
+\begin{scope}[shift={(0,0)}]
+\foreach \k in {0,...,3} \coordinate (s\k) at ({45+90*\k}:1.0);
+\coordinate (sc) at (0,0);
+\foreach \k in {0,...,3} \draw[ed] (sc)--(s\k);
+\foreach \k in {0,...,3} \node[nd] at (s\k) {};
+\node[nd] at (sc) {};
+\node[align=center] at (0,-1.6) {$n=5$ star\\ $K=256$};
+\end{scope}
+\begin{scope}[shift={(3.2,0)}]
+\foreach \k in {0,...,4} \coordinate (r\k) at ({90+72*\k}:1.0);
+\draw[ed] (r0)--(r1)--(r2)--(r3)--(r4)--cycle;
+\foreach \k in {0,...,4} \node[nd] at (r\k) {};
+\node[align=center] at (0,-1.6) {$n=5$ ring\\ $K=250$};
+\end{scope}
+\begin{scope}[shift={(6.4,0)}]
+\foreach \k in {0,...,4} \coordinate (t\k) at ({90+72*\k}:1.0);
+\coordinate (tc) at (0,0);
+\foreach \k in {0,...,4} \draw[ed] (tc)--(t\k);
+\foreach \k in {0,...,4} \node[nd] at (t\k) {};
+\node[nd] at (tc) {};
+\node[align=center] at (0,-1.6) {$n=6$ star\\ $K=625$};
+\end{scope}
+\begin{scope}[shift={(9.6,0)}]
+\foreach \k in {0,...,5} \coordinate (u\k) at ({90+60*\k}:1.0);
+\draw[ed] (u0)--(u1)--(u2)--(u3)--(u4)--(u5)--cycle;
+\foreach \k in {0,...,5} \node[nd] at (u\k) {};
+\node[align=center] at (0,-1.6) {$n=6$ ring\\ $K=630$};
+\end{scope}
+\node[anchor=west] at (-1.3,1.35) {(a)};
+% panel (b): ratio curves
+\begin{scope}[shift={(0.2,-8.9)}]
+\draw[->] (0,0)--(11.6,0) node[right] {$\lambda$};
+\draw[->] (0,0)--(0,5.8) node[above right] {$K_{\mathrm{ring}}/K_{\mathrm{star}}$};
+\foreach \x/\l in {0/1.9,2.2/2.0,4.4/2.1,6.6/2.2,8.8/2.3,11/2.4} {\draw (\x,0)--(\x,-0.1) node[below] {\l};}
+\foreach \y/\l in {0/0.95,1.5/1.00,3/1.05,4.5/1.10} {\draw (0,\y)--(-0.1,\y) node[left] {\l};}
+\draw[densely dashed,gray] (0,1.5)--(11.2,1.5);
+\draw[densely dotted,gray] (2.2,0)--(2.2,5.5);
+\draw[line width=0.9pt] plot coordinates {\figcurvea};
+\draw[line width=0.9pt,densely dotted] plot coordinates {\figcurveb};
+\draw[line width=0.6pt,dashed] plot coordinates {\figcurvec};
+\draw[line width=0.6pt,dash dot] plot coordinates {\figcurved};
+\begin{scope}[shift={(0.6,3.9)}]
+\draw[line width=0.9pt] (0,1.5)--(0.8,1.5) node[right] {$n=4$};
+\draw[line width=0.9pt,densely dotted] (0,1.0)--(0.8,1.0) node[right] {$n=5$};
+\draw[line width=0.6pt,dashed] (0,0.5)--(0.8,0.5) node[right] {$n=6$};
+\draw[line width=0.6pt,dash dot] (0,0)--(0.8,0) node[right] {$n=7$};
+\end{scope}
+\fill (\figLfour,1.5) circle (1.6pt);
+\fill (\figLfive,1.5) circle (1.6pt);
+\fill (\figLsix,1.5) circle (1.6pt);
+\draw (\figLfour,1.5)--(\figLfour,-0.55) node[below] {$L_4$};
+\draw (\figLfive,1.5)--(\figLfive,-0.55) node[below] {$L_5$};
+\draw (\figLsix,1.5)--(\figLsix,-0.55) node[below] {$L_6$};
+\node[anchor=west] at (-1.5,5.8) {(b)};
+\end{scope}
+\end{tikzpicture}
+\caption{(a) Equal stars and equal rings at $\alpha=\frac12$ with their total pairwise resistances from \eqref{eq:values}. The ring wins at five nodes and loses at six. (b) The ratio $K_{\mathrm{ring}}/K_{\mathrm{star}}$ of the two values in \eqref{eq:values} for $n=4,5,6,7$, evaluated in floating point for plotting. It increases with $\lambda$ and crosses $1$ at $L_4$, $L_5$ and, for $n=6$, at $L_6\approx1.9563$, just above $88/45\approx1.9556$. The dotted line marks $\lambda=2$ ($\alpha=\frac12$), the end of the range of version~1. Theorems~\ref{thm:main} and~\ref{thm:small} show that these two equal networks are the only candidates for $n\le6$ when $\lambda\ge88/45$: every other support and every unequal weighting does strictly worse. Data from \texttt{figures/make\_figs.py}.}\label{fig:one}
+\end{figure}
+
+\subsection{How the proof goes}\label{sec:outline}
+Figure~\ref{fig:map} shows the dependencies. Section~\ref{sec:prelim} collects the basic identities: $K=n\tr L^{+}$ for the weighted Laplacian $L$; the value on trees, which is minimized exactly by equal stars; a stationarity identity; and a deletion inequality saying that every link of an optimal network has leverage $t_e>1-\alpha+\alpha x_e$, where $x_e=w_e^{\alpha}$ is its share of the budget. Summing leverages bounds the number of links, and this alone proves the star result when $\alpha\le1/(n-1)$, in particular for $n=3$.
+
+Section~\ref{sec:small} treats $n\le6$. At $\alpha=\frac12$ the objective restricted to a fixed support is a ratio of spanning-forest polynomials, and two polynomial inequalities over all connected supports with at most $2n-4$ links decide the small cases (Proposition~\ref{prop:cones}); a computer expands them in every ordering of the shares and finds no negative coefficient. Convexity and entropy arguments carry the result from $\alpha=\frac12$ to all $\alpha\le\frac12$ and locate the single transition for $n=4,5$.
+
+Section~\ref{sec:blocks} rewrites the problem in terms of the currents that all pairs send through each link. Grouping the nodes beyond a block of the network gives a weighted version of the problem on the block, and the six-node result then handles every block with at most six nodes; a direct calculation handles every ring. A smallest counterexample is therefore a two-connected network on $n\ge7$ nodes, at $\alpha=\frac12$, in which every link carries a normalized current of norm strictly between $2^{-3/2}$ and $1$.
+
+Section~\ref{sec:trace} excludes this network at $\lambda=2$. The quantity $T=\tr L^{+}$ satisfies $T\ge\sum_i\bigl(2(Pv^i)_i-v^{i\top}Lv^i\bigr)$ for any test vectors $v^i$. We choose them at the nodes of degree at least three by a closed formula, and along the paths of degree-two nodes between them by an explicit finite family. A variance bound on the currents shows these paths have at most ten links. The resulting inequality for one path is a statement about finitely many real parameters in a box, and it is checked exactly on a partition of the box into $13{,}477$ cells, using that it is concave in each parameter separately.
+
+Section~\ref{sec:threshold} redoes these steps for $88/45\le\lambda<2$, where the reduction to $\lambda=2$ is not available and the deletion inequality gives only $t_e>43/88+x_e/2$. A lower bound for every link (Lemma~\ref{lem:everylink}) replaces $q_e>\frac12$. For $n\le6$ two new polynomial inequalities, for shares above $1/10$, give the small networks at these exponents (Proposition~\ref{prop:shares}); at six nodes the ring wins exactly when $\lambda<L_6$. For $n\ge7$ and $L_6\le\lambda\le2$ the reduction goes through at the same $\lambda$ (Proposition~\ref{prop:reduction2}), and the trace test is rerun with the diagonal entries of the test vectors scaled by $a$ and the targets by $b$, where $(a,b)=(23/25,43/50)$ for $n=7,8$ and $(1,1)$ for $n\ge9$, with a correction at nodes of degree three. The resulting path inequality is checked on $13{,}801$ cells (Proposition~\ref{prop:path2}). Table~\ref{tab:map2} lists the steps of Section~\ref{sec:threshold}.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\small,node distance=0.55cm and 0.7cm,
+  bx/.style={draw,rounded corners=2pt,align=center,inner sep=4pt,text width=3.3cm},
+  cx/.style={draw,rounded corners=2pt,align=center,inner sep=4pt,text width=3.3cm,dashed},
+  ar/.style={-{Stealth[length=2.2mm]},line width=0.6pt}]
+\node[bx] (pre) {Lemmas \ref{lem:trees}--\ref{lem:deletion}\\ trees, stationarity, deletion};
+\node[cx,right=of pre] (cones) {Proposition \ref{prop:cones}\\ polynomials, $n\le6$\\ (exact computation)};
+\node[bx,right=of cones] (small) {Theorem \ref{thm:small}; Theorem \ref{thm:main} for $n=3,6$};
+\node[bx,below=of pre] (flow) {Lemma \ref{lem:currents}\\ currents and allocation};
+\node[bx,below=of cones] (blocks) {Proposition \ref{prop:reduction}\\ blocks, rings, contraction};
+\node[bx,below=of small] (main) {Theorem \ref{thm:main} for $n\ge7$};
+\node[bx,below=of blocks] (trace) {Lemmas \ref{lem:terminal}, \ref{lem:paths}\\ trace test, paths $\le10$};
+\node[cx,below=of main] (path) {Proposition \ref{prop:path}\\ path inequality\\ (exact computation)};
+\draw[ar] (pre)--(cones);
+\draw[ar] (cones)--(small);
+\draw[ar] (pre)--(flow);
+\draw[ar] (flow)--(blocks);
+\draw[ar] (small)--(blocks);
+\draw[ar] (blocks)--(main);
+\draw[ar] (blocks)--(trace);
+\draw[ar] (trace)--(main);
+\draw[ar] (path)--(main);
+\draw[ar] (pre.south west) .. controls +(-0.6,-2.2) .. (trace.west);
+\end{tikzpicture}
+\caption{Schematic proof map for $\lambda\ge2$ (Sections~\ref{sec:prelim} to~\ref{sec:trace}). Dashed boxes are the two finite statements checked by exact computation (\S\ref{sec:verify}). Table~\ref{tab:map2} is the map of Section~\ref{sec:threshold}.}\label{fig:map}
+\end{figure}
+
+\subsection{Prior work}
+Table~\ref{tab:compare} places the results among the closest statements we found. Ghosh, Boyd and Saberi \cite{GBS} minimize the total effective resistance under the linear budget, a convex problem; on the complete graph with $\alpha\ge1$ the optimum is uniform by symmetry and convexity \cite[Eqs.~(8)--(9)]{TVH}. For a single source and sink a concave cost makes the optimum loopless \cite[\S X]{TVH}, but Tovar et al.\ point out that this argument does not reduce the all-pairs problem; indeed the rings at $n=4,5$ show that loops can win. Corson \cite{Corson} showed numerically that fluctuating loads create loops in optimal networks. Parameswaran, Ebrahimzadeh, Benigni, Witthaut and Ba\v{c}i\'c \cite{PEBWB} minimize a dissipation of the same trace form under a budget $\sum k_e^{\gamma}$, prove uniqueness of the symmetric optimum for $\gamma>1$, and find an exact threshold $\gamma_c=\log(3/2)/\log2$ for a six-node ring with alternating sources and sinks in the case $\mu=0$ of their load model; their loads are not all pairs. Lonardi, Facca, Putti and De Bacco \cite{LFPD} formulate multicommodity transport with a power budget, a framework containing ours, and study it numerically. The public code of Tovar et al.\ \cite{TVHcode} states that the star is the unique optimal spanning tree (our Lemma~\ref{lem:trees}) and gives the exponent at which a uniformly weighted competitor graph beats the star, as a certified upper bound on where trees can be optimal; it does not exclude networks with cycles. The version of \cite{TVH} accepted in \emph{Physical Review E} on 22 December 2026 \cite{TVHpre} reports, in its abstract, that the switch from the star to sparse regular competitors is abrupt and occurs at an exponent that grows with size, and that explicit competitors show that no tree can be optimal above $0.694$ at the sizes evaluated; we read only that abstract, as the full text was not yet available to us. We found no earlier proof of optimality over all networks for the all-pairs objective with $\alpha<1$ (search dated 2026-12-24).
+
+\begin{table}[t]
+\centering
+\caption{Comparison with the closest results we found. ``All-pairs'' means unit demand between every pair of nodes at once.}\label{tab:compare}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{4.3cm}@{}}
+\toprule
+source & setting & statement\\
+\midrule
+Ghosh, Boyd, Saberi \cite{GBS} & all-pairs, linear cost $\alpha=1$ & convex program\\
+Corson \cite{Corson} & one sink, fluctuating sources & loops appear (numerical)\\
+Parameswaran et al.\ \cite{PEBWB} & fixed sinks, correlated sources, cost $k^{\gamma}$ & exact threshold on a six-node ring; uniqueness for $\gamma>1$\\
+Tovar et al.\ \cite{TVH,TVHcode,TVHpre} & all-pairs, cost $w^{\alpha}$ & star optimal among trees; crossing with uniform competitors; star found numerically at $n=12$, $\alpha\le0.55$; certification open\\
+version 1 \cite{v1} & all-pairs, cost $w^{\alpha}$, $0<\alpha\le\frac12$ & all minimizers for every $n$: equal stars, except equal rings for $n=4,5$ below $L_n$\\
+this paper (version 2) & all-pairs, cost $w^{\alpha}$, $0<\alpha\le\alpha_6$ for $n\ge6$; $\alpha\le\frac{45}{88}$ for $n\le6$ & equal stars for all $n\ge7$; at $n=6$ the equal ring ties at $\alpha_6$ and wins above it; one ring--star transition for $n=4,5,6$\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Preliminaries}\label{sec:prelim}
+
+Throughout, $\lambda=1/\alpha\ge2$ unless stated otherwise, $d=n-1$, and $x_e=w_e^{\alpha}$ is the \emph{share} of pair $e$, so that $\sum_e x_e=1$ and $w_e=x_e^{\lambda}$. A minimizer exists: the shares range over a compact simplex, $K$ is continuous where the support is connected, and $K\to\infty$ as the support approaches a disconnected one, because the conductance across some cut tends to zero. We write $K_\lambda(x)$ for $K$ at conductances $x_e^{\lambda}$.
+
+\subsection{The Laplacian}
+Orient each pair $e=\{i,j\}$ and let $b_e=e_i-e_j$. The Laplacian is $L=\sum_e w_eb_eb_e^{\top}$, and $L^{+}$ is its pseudoinverse; on the zero-sum subspace $\one^{\perp}$ it inverts $L$, and $LL^{+}=P=I-\one\one^{\top}/n$. Since $R_{ij}=b^{\top}L^{+}b$ for $b=e_i-e_j$ and $\sum_{i<j}(e_i-e_j)(e_i-e_j)^{\top}=nP$,
+\begin{equation}\label{eq:trace}
+K=n\tr L^{+}.
+\end{equation}
+The \emph{leverage} of a link is $t_e=w_eb_e^{\top}L^{+}b_e$, and we put $M_e=n\,b_e^{\top}(L^{+})^2b_e$. Then $\sum_et_e=\tr(LL^{+})=n-1$, and $0<t_e\le1$ on the support, because $L-w_eb_eb_e^{\top}\succeq0$; $t_e=1$ exactly for bridges, by the matrix determinant lemma.
+
+\begin{lemma}[trees; stated in \cite{TVHcode}]\label{lem:trees}
+On a spanning tree, cutting a link $e$ splits the nodes into parts of sizes $a_e$ and $n-a_e$, and
+\[
+K=\sum_e\frac{a_e(n-a_e)}{x_e^{\lambda}},\qquad \min_{x}K=\Bigl(\sum_e\bigl(a_e(n-a_e)\bigr)^{1/(1+\lambda)}\Bigr)^{1+\lambda}.
+\]
+Every factor satisfies $a_e(n-a_e)\ge n-1$, with equality for all links exactly on stars. Hence the minimum over all trees and shares is $(n-1)^{\lambda+2}$, attained exactly at the equal stars.
+\end{lemma}
+
+\begin{proof}
+On a tree each pair is joined by a unique path, so $R_{ij}$ is the sum of $x_e^{-\lambda}$ over its links, and link $e$ lies on $a_e(n-a_e)$ paths. For positive constants $c_e$ the function $\sum c_ex_e^{-\lambda}$ on $\sum x_e=1$ is strictly convex, and its minimizer has $x_e\propto c_e^{1/(1+\lambda)}$, giving the stated value. Finally $a(n-a)\ge n-1$ for $1\le a\le n-1$ with equality iff $a\in\{1,n-1\}$, so equality on every link means every link has a leaf endpoint, which on a spanning tree with $n\ge3$ is a star.
+\end{proof}
+
+On the equal ring each link has resistance $n^{\lambda}$, and two nodes $k$ steps apart are joined by parallel paths of resistances $kn^{\lambda}$ and $(n-k)n^{\lambda}$, so $R=n^{\lambda}k(n-k)/n$. Summing over all pairs gives the second value in \eqref{eq:values}.
+
+\begin{lemma}[stationarity]\label{lem:stationary}
+At a minimizer, every link of the support satisfies $w_eM_e=x_eK$.
+\end{lemma}
+
+\begin{proof}
+On the open face of the simplex where the support is fixed, $K$ is smooth and $\partial K/\partial w_e=-M_e$ by \eqref{eq:trace}, so $\partial K/\partial x_e=-\lambda w_eM_e/x_e$. A minimizer on this face makes all these derivatives equal to a common multiplier $\mu$. Multiplying by $x_e$ and summing gives $\mu=-\lambda\sum_ew_eM_e=-\lambda n\tr(L(L^{+})^2)=-\lambda K$.
+\end{proof}
+
+\begin{lemma}[deletion]\label{lem:deletion}
+At a minimizer with $n\ge3$, every link of the support satisfies $0<x_e<1$ and
+\[
+t_e\ \ge\ 1-\frac{x_e}{(1-x_e)^{-\lambda}-1}\ >\ 1-\alpha+\alpha x_e .
+\]
+At $\lambda=2$ the middle term is $f(x_e)$ with $f(x)=1-(1-x)^2/(2-x)$, which is increasing and greater than $\frac12$ on $(0,1)$.
+\end{lemma}
+
+\begin{proof}
+A connected support on $n\ge3$ nodes has at least two links, so $0<x_e<1$. For a bridge $t_e=1$ and both inequalities hold. Otherwise delete $e$; by the Sherman--Morrison formula the new value is $K+w_eM_e/(1-t_e)$. Then give every remaining link the share $x_f/(1-x_e)$, which multiplies all conductances by $(1-x_e)^{-\lambda}$ and $K$ by $(1-x_e)^{\lambda}$. Minimality and Lemma~\ref{lem:stationary} give $(1-x_e)^{\lambda}\bigl(1+x_e/(1-t_e)\bigr)\ge1$, which rearranges to the first inequality. Bernoulli's inequality $(1-x)^{-\lambda}=(1+\frac{x}{1-x})^{\lambda}>1+\lambda\frac{x}{1-x}$ for $\lambda>1$ gives the second. At $\lambda=2$ the middle term simplifies to $f$; $f'(x)=(1-x)(3-x)/(2-x)^2>0$ and $f(x)>\frac12$ is equivalent to $x(3-2x)>0$.
+\end{proof}
+
+\begin{corollary}[few links]\label{cor:tiny}
+A minimizer with $m$ links satisfies $m<1+(n-2)/(1-\alpha)$. In particular, for every $n\ge3$ and $0<\alpha\le1/(n-1)$, the equal stars are the unique minimizers. At $\alpha=\frac12$ every minimizer has at most $2n-4$ links.
+\end{corollary}
+
+\begin{proof}
+Summing Lemma~\ref{lem:deletion} over the support gives $n-1>m(1-\alpha)+\alpha$. For $\alpha\le1/(n-1)$ this forces $m\le n-1$, so the support is a spanning tree and Lemma~\ref{lem:trees} applies.
+\end{proof}
+
+\subsection{Currents}
+For a network with positive conductances and each pair $\{i,j\}$, $i<j$, let one unit of current enter at $i$ and leave at $j$. Collect the currents through link $e$ (in its orientation) over all $\binom n2$ pairs into a vector $f_e\in\R^{\binom n2}$. A \emph{feasible current assignment} is any choice of vectors $f_e$ with the same divergences at every node, pair by pair. Thomson's principle states that for fixed conductances the electrical currents minimize $\sum_e\|f_e\|^2/w_e$ among feasible assignments, with minimum $K$. Optimizing the shares for fixed vectors as in Lemma~\ref{lem:trees} gives the following.
+
+\begin{lemma}[currents]\label{lem:currents}
+For any feasible current assignment with all $f_e\ne0$ on a connected support, put $F_e=f_e/\sqrt{n-1}$ and $q_e=\|F_e\|^{2/(\lambda+1)}$. Then at the shares $x_e=q_e/\sum_fq_f$,
+\[
+H(x):=\Bigl(\frac{K(x)}{n-1}\Bigr)^{1/(\lambda+1)}\ \le\ \sum_eq_e ,
+\]
+and for every positive allocation $x$ on the support, $H(x)\ge\sum_eq_e$ for its electrical assignment, whose vectors are nonzero (\S\ref{sec:blocks}.1). Hence the infimum of $H$ over positive shares on the support equals the infimum of $\sum_eq_e$ over feasible assignments with nonzero vectors. On an equal star every link carries $n-1$ unit currents, so $q_e=1$ and $H=n-1$.
+\end{lemma}
+
+Theorem~\ref{thm:main} is thus the statement $\sum_eq_e\ge n-1$ for every feasible assignment, with equality only for equal stars. If $x$ is a global minimizer, its electrical currents and the shares $x_e=q_e/\sum q$ are mutually optimal: otherwise reallocating the shares for the same currents, or rerouting the currents for the same shares, would lower $K$.
+
+\section{Networks with at most six nodes}\label{sec:small}
+
+\subsection{Two polynomial inequalities}
+For shares $y_e>0$ on a support with $\sum y_e=1$ write $K_2(y)$ for the value at conductances $y_e^2$, that is, at $\alpha=\frac12$.
+
+\begin{proposition}[exact computation]\label{prop:cones}
+Let $G$ be a connected simple graph on $n\in\{4,5,6\}$ nodes with $n\le m\le2n-4$ links, and let $C=80,250,625$ for $n=4,5,6$.
+\begin{enumerate}
+\item $K_2(y)\ge C$ for all positive shares $y$ on $G$, with equality exactly when $n\in\{4,5\}$ and $G$ is a ring with equal shares.
+\item If $n\in\{4,5\}$ and $\min_ey_e>1/8$, then $K_2(y)\ge C\bigl(1+(n\sum_ey_e^2-1)/8\bigr)$, with equality exactly on the equal rings.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Use variables $Y_e>0$, $T=\sum Y_e$ and $y=Y/T$. Let $\tau$ be the spanning-tree polynomial, with a term $\prod_{e\in F}Y_e^2$ for each spanning tree $F$, and let $N$ be the spanning two-forest polynomial, in which each term $\prod_{e\in F}Y_e^2$ is multiplied by $ab$ for the orders $a,b$ of the two components (isolated nodes count). By Cauchy--Binet, the coefficient of $s^{n-k}$ in $\det(sI+L)$ at conductances $Y_e^2$ is a sum over $k$ links of their Gram determinant times their weight product. Dependent columns (cycles) contribute zero, and for a forest the Gram determinant is the product of the component orders. So the coefficients of $s$ and $s^2$ are $n\tau$ and $N$, their ratio $N/(n\tau)$ is the sum of the inverse nonzero eigenvalues, and by \eqref{eq:trace} and homogeneity
+\[
+K_2(y)=T^2N/\tau .
+\]
+For (1), order the links so that $Y_1\ge\dots\ge Y_m$, substitute $Y_i=z_i+\dots+z_m$ with $z\ge0$, $z_m>0$, and expand $A=Y_1(T^2N-C\tau)$, homogeneous of degree $D=2n-1$. For (2) put $u_i=z_i+\dots+z_m$, $S=\sum u_i$ and $Y_i=S+(8-m)u_i$, so $T=8S$; every sorted $y$ with $\min y>1/8$ arises from $u_i=(8y_i-1)/(8-m)$. Expand
+\[
+B=8T^4N-C\,(7T^2+n\textstyle\sum_iY_i^2)\,\tau ,
+\]
+of degree $D=2n$. If all coefficients of $A$ (respectively $B$) are nonnegative for every ordering, the inequality holds, since $Y_1>0$ and $T>0$. For strictness, we require a positive coefficient of $z_m^D$ except on the rings of sizes $4$ and $5$; on these we require that coefficient to vanish and the coefficient of $z_i^2z_m^{D-2}$ to be positive for each $i<m$. Then any unequal vector, even with ties, has some $z_i>0$ with $i<m$ and gives strict inequality. The equal rings attain the values by \eqref{eq:values}.
+
+The computation in \S\ref{sec:verify} expands $A$ for all $390{,}267$ orderings of the links of all connected supports with $n\in\{4,5,6\}$ and $n\le m\le 2n-4$, and $B$ for the $1{,}467$ orderings with $n\in\{4,5\}$, up to simultaneous relabelling of the nodes. It finds no negative coefficient and the required positive ones, in two independent implementations of each.
+\end{proof}
+
+Multiplying by $Y_1$ is necessary: in $6{,}075$ of the $390{,}267$ orderings the polynomial $T^2N-C\tau$ itself has a negative coefficient.
+
+\subsection{A lower bound for the shares}
+
+\begin{lemma}\label{lem:share}
+Let $3\le n\le6$ and $\lambda\ge2$. At a minimizer every link of the support has $d\,x_e>7/12$.
+\end{lemma}
+
+\begin{proof}
+By Cauchy--Schwarz with $\|b_e\|^2=2$, $t_e^2\le w_e^2\,(b_e^{\top}L^{+}b_e)^2\le 2w_e^2\,b_e^{\top}(L^{+})^2b_e=\frac2n w_e^2M_e=\frac2nx_e^{\lambda+1}K$, by Lemma~\ref{lem:stationary}. The star is feasible, so $K\le d^{\lambda+2}$, hence $(dx_e)^{\lambda+1}\ge nt_e^2/(2d)\ge\frac35t_e^2$ for $2\le d\le5$. If $dx_e\le1$ then $(dx_e)^3\ge(dx_e)^{\lambda+1}\ge\frac35t_e^2$. Since $t_e>\frac12$ by Lemma~\ref{lem:deletion}, this first gives $(dx_e)^3>3/20>(21/40)^3$, so $x_e>21/200$; then, as $t_e\ge f(x_e)$ with $f$ increasing,
+\[
+(dx_e)^3\ \ge\ \tfrac35f(21/200)^2\ >\ (7/12)^3,
+\]
+the difference being $568829843/387830700000>0$. If $dx_e>1$ there is nothing to prove.
+\end{proof}
+
+\subsection{The ring side}
+Let $n\in\{4,5\}$ and $2\le\lambda\le L_n$, and let $x$ be a minimizer whose support is not a tree. Since $L_n<17/8$, Corollary~\ref{cor:tiny} gives $n\le m\le2n-4$. Put
+\[
+y_e=\frac{x_e^{\lambda/2}}{\sum_jx_j^{\lambda/2}},\qquad \sum_ey_e=1.
+\]
+The denominator is at most $1$, so by Lemma~\ref{lem:share}, $y_e\ge x_e^{\lambda/2}>(7/48)^{17/16}>1/8$; the last inequality is $7^{17}8^{16}>48^{17}$. Homogeneity of $K$ of degree $-1$ in the conductances gives $K_\lambda(x)=K_2(y)\bigl(\sum_ey_e^{2/\lambda}\bigr)^{\lambda}$. Jensen's inequality for the probability vector $y$, twice, gives
+\[
+K_\lambda(x)\ \ge\ K_2(y)\,e^{(\lambda-2)\mathcal H(y)}\ \ge\ K_2(y)\Bigl(\sum_ey_e^2\Bigr)^{-(\lambda-2)},\qquad \mathcal H(y)=-\sum_ey_e\log y_e .
+\]
+Put $C=80$ or $250$, $B=n\sum y_e^2$ and $\delta=\lambda-2\in[0,1/8)$. If $B\le1$, Proposition~\ref{prop:cones}(1) gives $K_\lambda(x)\ge CB^{-\delta}n^{\delta}\ge Cn^{\delta}$. If $B>1$, Proposition~\ref{prop:cones}(2) and concavity, $B^{\delta}\le1+\delta(B-1)$, give $K_2(y)\ge C(1+(B-1)/8)>CB^{\delta}$, so again $K_\lambda(x)>Cn^{\delta}$. Now $Cn^{\delta}=n^{1+\lambda}(n^2-1)/12$ is the value of the equal ring. Equality requires $B\le1$ and equality in Proposition~\ref{prop:cones}(1), that is, the equal ring. Together with Lemma~\ref{lem:trees}: for $2\le\lambda\le L_n$ every nontree has $K$ at least the equal-ring value, with equality only at equal rings; every tree has $K$ at least the star value; and by \eqref{eq:values} the ring value is below the star value exactly when $\lambda<L_n$, as $(n/(n-1))^{\lambda}$ is increasing.
+
+\subsection{The star side}
+
+\begin{lemma}\label{lem:entropy}
+Let $3\le n\le6$. If $x$ is a minimizer at some $\lambda\ge2$ and its support is not a tree, then $\mathcal H(x)>\log d$, and $\frac{\partial}{\partial\lambda}\log\bigl(K_\lambda(x)/d^{\lambda+2}\bigr)=\mathcal H(x)-\log d>0$ at that $\lambda$, with $x$ held fixed.
+\end{lemma}
+
+\begin{proof}
+The support has at least $d+1$ links, each with share greater than $7/(12d)$ by Lemma~\ref{lem:share}. The vector with one entry $5/12$ and $d$ entries $7/(12d)$ majorizes $x$: the $k\le d+1$ largest shares of $x$ sum to at most $1-(d+1-k)\cdot7/(12d)$. Schur concavity of $\mathcal H$ gives
+\[
+\mathcal H(x)-\log d\ \ge\ \log12-\tfrac5{12}\log(5d)-\tfrac7{12}\log7\ >\ 0,
+\]
+the last inequality being $12^{12}>25^5\cdot7^7$ at the worst case $d=5$. For the derivative, $\partial w_e/\partial\lambda=w_e\log x_e$, so $\partial_\lambda K=-\sum_ew_eM_e\log x_e=-K\sum_ex_e\log x_e$ by Lemma~\ref{lem:stationary}.
+\end{proof}
+
+Suppose the star is a minimizer at $\lambda_0\ge2$ and some nontree is a minimizer at $\lambda_1>\lambda_0$. Minimize $\rho(x,\lambda)=K_\lambda(x)/d^{\lambda+2}$ jointly over shares and $\lambda\in[\lambda_0,\lambda_1]$; the minimum exists by compactness, uniformly in $\lambda$ because $x_e^{\lambda}\le x_e^2$. If the minimum is below $1$, a joint minimizer $(x^*,\lambda^*)$ is a nontree (trees give $\rho\ge1$), has $\lambda^*>\lambda_0$, and $x^*$ minimizes $K_{\lambda^*}$. If the minimum is $1$, the nontree at $\lambda_1$ is a joint minimizer. In both cases Lemma~\ref{lem:entropy} says that decreasing $\lambda$ slightly with the shares fixed lowers $\rho$, a contradiction. Hence no nontree minimizes at any $\lambda>\lambda_0$, and the minimizers there are the equal stars by Lemma~\ref{lem:trees}.
+
+\begin{proof}[Proof of Theorems~\ref{thm:small} ($n=4,5$) and~\ref{thm:main} ($n=3,6$) for $\lambda\ge2$]
+For $n=3$ use Corollary~\ref{cor:tiny}, since $\alpha\le\frac12=1/(n-1)$. For $n=6$, Corollary~\ref{cor:tiny} and Proposition~\ref{prop:cones}(1) show that at $\lambda=2$ every nontree has $K>625=5^4$, so the equal stars are the unique minimizers at $\lambda_0=2$, and the star side gives all $\lambda\ge2$. For $n=4,5$, the ring side gives the minimizers for $\lambda\le L_n$; at $\lambda_0=L_n$ the equal star is among them, and the star side gives $\lambda>L_n$.
+\end{proof}
+
+\section{Reduction to one two-connected network}\label{sec:blocks}
+
+From now on $n\ge6$ and Theorem~\ref{thm:main} is known for six nodes and all $\lambda\ge2$.
+
+\subsection{Grouped labels}
+Let a connected network on $t\ge2$ nodes carry positive integer multiplicities $a_i$ with $\sum a_i=n$: node $i$ holds $a_i$ of the $n$ labels, and we demand one unit of current between every pair of labels at different nodes. Put
+\[
+K_a=\sum_{i<j}a_ia_jR_{ij},\qquad H_a=\Bigl(\frac{K_a}{n-1}\Bigr)^{1/(\lambda+1)},
+\]
+where the resistances are taken at given positive shares $x$ with $\sum_ex_e=1$; we write $K_a(x)$ and $H_a(x)$ when the shares matter, and no minimum over shares is used. The two formulations transfer in both directions, allocation by allocation. For positive shares $x$ the electrical assignment has nonzero vectors and $K_a(x)/(n-1)=\sum_e\|F_e\|^2/x_e^{\lambda}\ge(\sum_eq_e)^{\lambda+1}$ by H\"older's inequality, so $H_a(x)\ge\sum_eq_e$. Conversely, for a feasible assignment with nonzero vectors and shares $x_e\propto q_e$, Thomson's principle gives $H_a(x)\le\sum_eq_e$. So a lower bound on $H_a(x)$ for every positive allocation is the same as a lower bound on $\sum_eq_e$ for every feasible assignment with nonzero vectors, strict bounds included. Here $F_e$ collects the currents for the grouped demands, normalized by $\sqrt{n-1}$; an electrical assignment for positive conductances is nonzero on every link, since a link carries part of the current between its own endpoints.
+
+\subsection{Concentration of the extra labels}
+For fixed conductances, $R_{ij}=\|u_i-u_j\|^2$ with $u_i=(L^{+})^{1/2}e_i$, so $K_a=n\sum_ia_i\|u_i\|^2-\|\sum_ia_iu_i\|^2$ is concave in $a$ on $\sum a_i=n$. Its minimum over $a_i\ge1$ is at a vertex, with all $n-t$ extra labels at one node $v$:
+\begin{equation}\label{eq:concentrate}
+\frac{K_a}{n-1}\ \ge\ \min_v\frac{K_t+(n-t)S_v}{n-1},\qquad S_v=\sum_iR_{iv},
+\end{equation}
+where $K_t$ has one label per node. Ground $v$ and let $G$ be the inverse of the Laplacian with the row and column of $v$ removed. Then $S_v=\tr G$ and $K_t=t\tr G-\one^{\top}G\one$. The entries of $G$ are nonnegative (by the maximum principle for unit injection at one node and extraction at $v$), and $G_{ij}>0$ whenever $i\ne j$ are joined by a path avoiding $v$. Hence
+\begin{equation}\label{eq:grounded}
+(t-1)S_v-K_t=\one^{\top}G\one-\tr G\ \ge\ 0,
+\end{equation}
+with equality exactly for a star centred at $v$ (including a single link). The derivative of the right side of \eqref{eq:concentrate} in $n$ is $((t-1)S_v-K_t)/(n-1)^2\ge0$, so for $n\ge t$
+\begin{equation}\label{eq:monotone}
+\frac{K_a}{n-1}\ \ge\ \frac{K_t}{t-1},\quad\text{strictly if $n>t$ and the network is not a star.}
+\end{equation}
+
+\subsection{Small blocks}
+\begin{lemma}\label{lem:smallblock}
+Let a network on $t\le6$ nodes carry $n\ge6$ grouped labels. Then $H_a(x)\ge t-1$ for every positive allocation $x$, strictly if the network contains a cycle.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:concentrate} and the monotonicity just shown it suffices to bound $\min_v[K_t+(6-t)S_v]/5$. Attach $6-t$ leaves at $v$ to obtain a network on six nodes. With block share $\sigma$ and leaf shares $\rho_j$, its value is $[K_t+(6-t)S_v]\sigma^{-\lambda}+\sum_j5\rho_j^{-\lambda}$, at fixed relative shares inside the block. Minimizing over $\sigma+\sum\rho_j=1$ as in Lemma~\ref{lem:trees}, the six-node $H$ equals $\bigl([K_t+(6-t)S_v]/5\bigr)^{1/(\lambda+1)}+6-t$. By Theorem~\ref{thm:main} at six nodes this is at least $5$, strictly if the block has a cycle. Hence $([K_t+(6-t)S_v]/5)^{1/(\lambda+1)}\ge t-1$ for every $v$.
+\end{proof}
+
+This handles the four- and five-node rings without using that the star wins there: inside a larger network their cost is measured with extra labels, which is exactly a six-node network.
+
+\subsection{Assembly over blocks}
+A block is a maximal connected subgraph of the support without a cut vertex; bridges are two-node blocks. Given a block $B$, removing its links splits the network into disjoint pieces, one through each node of $B$; let $a^B$ record their sizes. Restricting any unit flow to $B$ gives a flow with divergences determined by the pieces of its two labels, and the electrical flow restricted to $B$ is electrical there. So the pair resistance is the sum of the resistances traversed in each block, $K=\sum_BK^B_{a^B}\sigma_B^{-\lambda}$ for block shares $\sigma_B$, and minimizing over these shares,
+\begin{equation}\label{eq:assembly}
+H\ \ge\ \sum_BH^B_{a^B}.
+\end{equation}
+Since $\sum_B(|B|-1)=n-1$, if every block has $H^B_{a^B}\ge|B|-1$ then $H\ge n-1$, strictly if some block inequality is strict. For a bridge $H^B=(a_1a_2/(n-1))^{1/(\lambda+1)}\ge1$, with equality iff one side is a leaf.
+
+\subsection{Rings}
+\begin{lemma}\label{lem:rings}
+For every $m\ge7$, every $\lambda\ge2$ and every grouped labelling with $n\ge m$, a ring on $m$ nodes has $H_a(x)>m-1$ for every positive allocation $x$; equivalently $\sum_eq_e>m-1$ for every feasible assignment with nonzero vectors.
+\end{lemma}
+
+\begin{proof}
+Induct on $m$. By \eqref{eq:monotone} it suffices to take $n=m$ with one label per node. Take any feasible assignment with all vectors nonzero. If some $q_e\ge1$, identify the endpoints of $e$ and drop $e$: the other vectors are feasible for an $(m-1)$-node ring carrying $m$ labels, whose cost exceeds $m-2$ by Lemma~\ref{lem:smallblock} (if $m-1=6$) or induction and \eqref{eq:monotone}. So the total exceeds $m-1$.
+
+Otherwise all $\|F_e\|<1$. Number the links around the ring. The difference $F_i-F_{i+j}$ is the normalized net demand of the $j$ nodes between them, so $\|F_i-F_{i+j}\|^2=j(m-j)/(m-1)$. Let $z$ be the mean of the $F_i$. Since $\sum_k\|F_i-F_k\|^2$ does not depend on $i$, all $\|F_i-z\|^2$ equal a common $A$, and averaging gives $A=(m+1)/12$. With $r=\|z\|$ the mean of $\|F_i\|^2$ is $A+r^2<1$, so $m\le10$, $A\ge2/3$ and $r<1/\sqrt3<3/5$. Put $u_i=\|F_i\|^{2/3}$. Then $1>u_i\ge(\sqrt A-r)^{2/3}\ge(4/5-r)^{2/3}\ge a:=5(1-r)/6$, the last step by concavity between $r=0$ and $r=3/5$. Hence
+\[
+\sum_i(1-u_i)\ \le\ \sum_i\frac{1-u_i^3}{1+a+a^2}\ =\ \frac{m(1-A-r^2)}{1+a+a^2}\ <\ 1,
+\]
+because $m(1-A)=m(11-m)/12\le7/3$ for $m\ge7$ and $36(1+a+a^2-7/3+7r^2)=277r^2-80r+7>0$, its discriminant $6400-7756$ being negative. Since $q_i\ge u_i$ when $\|F_i\|<1$ and $\lambda\ge2$, we get $\sum_iq_i>m-1$.
+\end{proof}
+
+\subsection{A smallest counterexample}
+
+\begin{proposition}\label{prop:reduction}
+Suppose Theorem~\ref{thm:main} fails for some $n\ge6$ and some $\lambda\ge2$. Let $n$ be the smallest such size. Then $n\ge7$ and at $\lambda=2$ there is a global minimizer whose support is two-connected, is not a ring, and whose electrical currents satisfy $\|F_e\|<1$ on every link.
+\end{proposition}
+
+\begin{proof}
+Theorem~\ref{thm:main} holds at six nodes, so $n\ge7$. Let a non-star network have $H\le n-1$; unequal weightings of a star are excluded by Lemma~\ref{lem:trees}. If its support has a cut vertex, then every block has fewer than $n$ nodes, so by Lemma~\ref{lem:smallblock}, minimality with \eqref{eq:monotone}, and Lemma~\ref{lem:rings}, every cyclic block satisfies its inequality strictly, and \eqref{eq:assembly} with the bridge case forces an equal star. So the support is two-connected, and by Lemma~\ref{lem:rings} it is not a ring.
+
+Take its electrical currents. If $q_e\ge1$ for some link, contract $e$, adding the demands at its endpoints, and merge any resulting parallel links by adding their vectors. For $p=2/(\lambda+1)<1$, the triangle inequality and strict subadditivity of $s\mapsto s^p$ show that merging two nonzero vectors strictly lowers their total cost, even if they cancel. The merged support stays connected, because every nonempty proper set of labels has nonzero net demand in some coordinate. It has $n-1\ge6$ nodes and $n$ labels, so by minimality and \eqref{eq:monotone} its cost is at least $n-2$; if there was no merger, it has more links than a tree, hence a cycle, and the inequality is strict. Either way the original cost exceeds $n-1$, a contradiction. So all $\|F_e\|<1$.
+
+Then changing $\lambda$ to $2$ with the same currents can only lower each $q_e=\|F_e\|^{2/(\lambda+1)}$, so by Lemma~\ref{lem:currents} the same support has $H\le n-1$ at $\lambda=2$. Take a global minimizer at $\lambda=2$. If its value is below the star value it is not a star; otherwise the support just found ties with the star and is itself a global minimizer. In both cases it is a non-star global minimizer at size $n$, and the arguments above apply to it.
+\end{proof}
+
+\section{Exclusion by a trace test}\label{sec:trace}
+
+Fix the network of Proposition~\ref{prop:reduction}: $n\ge7$, $\lambda=2$, two-connected, not a ring, and a global minimizer. Put $z=1/n$ and $s=\sum_eq_e$ with $q_e=\|F_e\|^{2/3}$. By Lemma~\ref{lem:currents} and global minimality, $s=H\le d$ and the shares are $q_e/s$. Rescale the conductances by $s^2$ to
+\[
+w_e=q_e^2,\qquad L=\sum_ew_eb_eb_e^{\top},\qquad T=\tr L^{+}=\frac{ds}{n}\le\frac{d^2}{n};
+\]
+the currents and leverages do not change. As $\sum_{i<j}(e_i-e_j)(e_i-e_j)^{\top}=nP$,
+\[
+q_e^3=\|F_e\|^2=\frac nd\,w_e^2\|L^{+}b_e\|^2\ \ge\ \frac n{2d}\,t_e^2>\frac18,
+\]
+using $t_e>\frac12$ from Lemma~\ref{lem:deletion}. With Proposition~\ref{prop:reduction},
+\begin{equation}\label{eq:qrange}
+\tfrac12<q_e<1\qquad\text{for every link.}
+\end{equation}
+For a node $i$ let $k_i$ be its degree, $D_i$ the sum of its incident $w_e$ and $Q_i$ the sum of its incident $q_e$. Since $\sum_iQ_i=2s$, the claim
+\begin{equation}\label{eq:target}
+T\ >\ \sum_i\bigl(3-4z+z^2-Q_i\bigr)\ =\ 3n-4+\tfrac1n-2s
+\end{equation}
+contradicts $T=ds/n$: the right side is at least $d^2/n$ exactly when $s\le d$. We prove \eqref{eq:target}.
+
+\subsection{The trace test}
+For any vectors $v^1,\dots,v^n\in\R^n$,
+\begin{equation}\label{eq:test}
+T\ \ge\ \sum_i\Bigl[2(Pv^i)_i-\sum_{e=\{j,k\}}w_e\bigl(v^i_j-v^i_k\bigr)^2\Bigr],
+\end{equation}
+because $(v-L^{+}e_i)^{\top}L(v-L^{+}e_i)\ge0$ expands, using $LL^{+}=P$, to $e_i^{\top}L^{+}e_i\ge2v^{\top}Pe_i-v^{\top}Lv$. In column $i$ we subtract the target $3-4z+z^2-Q_i$ and must show that the total is positive.
+
+\subsection{Terminals}
+Call a node of degree at least three a \emph{terminal}. In the column of a terminal $i$ put $v_i=1$, $v_j=(w_{ij}-z)/D_j$ at its neighbours $j$, and $0$ elsewhere. These entries are nonnegative since $w_{ij}>\frac14>z$. Dropping the cross terms $-2w\,v_jv_k\le0$ on links between two neighbours can only lower the energy bound, and a direct expansion shows the column contributes at least
+\[
+2(1-z)-D_i+\sum_{j\sim i}\frac{(w_{ij}-z)^2}{D_j}.
+\]
+Replace each $D_j$ by $D_i$ and keep the difference $(w_{ij}-z)^2(1/D_j-1/D_i)$. On a link between two terminals the two differences, one from each column, cancel. On a link from terminal $i$ to a node $j$ of degree two we keep
+\begin{equation}\label{eq:keep}
+(w-z)^2\Bigl(\frac1{D_j}-\frac1{D_i}\Bigr),
+\end{equation}
+writing $w=q^2$ for that link. After the replacement and the subtraction of the target, an expansion shows that the column of terminal $i$ contributes the sum over its links of
+\begin{equation}\label{eq:credit}
+c_i(q)=\frac{(1-q)\bigl((k_i-1)q-1\bigr)}{k_i}+\frac{(w-D_i/k_i)^2}{D_i}+\frac{z^2(1-w)}{D_i}.
+\end{equation}
+Indeed both sides equal $Q_i-1-D_i+\sum w^2/D_i+z^2(k_i/D_i-1)$ after summation.
+
+\begin{lemma}\label{lem:terminal}
+Each $c_i(q)$ is positive.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:qrange}, $1-q>0$ and $(k_i-1)q-1\ge0$ for $k_i\ge3$, the middle term is a square, and $z^2(1-w)/D_i>0$.
+\end{proof}
+
+If every node is a terminal this proves \eqref{eq:target}. Otherwise each terminal passes the terms \eqref{eq:keep} and \eqref{eq:credit} on its links to degree-two nodes to the path containing that link, and keeps the positive terms on its other links.
+
+\subsection{Paths}
+Every degree-two node lies on a unique maximal path whose interior nodes have degree two and whose two ends are terminals. The ends are distinct: a path returning to one terminal would make it a cut vertex, and a component that is a cycle would contradict connectivity, as the network is not a ring.
+
+\begin{lemma}\label{lem:paths}
+Such a path has at most $10$ links.
+\end{lemma}
+
+\begin{proof}
+Let the path have $l$ links, so $n\ge l+1$, and orient its links along it. Two of its currents $j$ steps apart differ by the normalized net demand of $j$ consecutive interior nodes, whose squared norm is $j(n-j)/(n-1)$. Since $\|F_i\|^2=q_i^3<1$,
+\[
+l\ >\ \sum_{i=1}^l\|F_i\|^2\ \ge\ \frac1l\sum_{j=1}^{l-1}(l-j)\frac{j(n-j)}{n-1}\ =\ \frac{(l^2-1)(2n-l)}{12(n-1)},
+\]
+the middle expression being the sum of squared deviations from the mean. The right side is nondecreasing in $n$ for $l\ge2$; at $n=l+1$ it equals $(l^2-1)(l+2)/(12l)$, which exceeds $l$ when $l\ge11$ because then $l^2(l-10)>l+2$.
+\end{proof}
+
+\subsection{The path inequality}
+Fix a path with nodes $0,1,\dots,l$, links $i=\{i-1,i\}$ with $w_i=q_i^2$, and $m=l-1$ interior nodes. Its interior nodes get $m$ columns in \eqref{eq:test}, which vanish outside the path and its two end terminals. A nonnegative $m\times m$ matrix $V$ gives the entries on the interior nodes; its row $V_j$ is a vector indexed by the $m$ columns. For the energy with zero boundary values we set $V_0=V_l=0$. At each end, let $q$ be the incident path value, $w=q^2$, $w'$ the next path weight, $v$ the nearest interior row, $y=1/k$ the reciprocal degree of the terminal and $x=D/k$ its average incident weight. The terminal's entries in these columns form the nonnegative row $y\tau$, where $\tau$ has $m$ entries; choose $\tau_0\ge0$ with $\tau_0^2+\|\tau\|^2\le1$ and a real $\beta$. Each end has its own data; when $l=2$ the two ends share the interior row and the roles of $w,w'$ interchange.
+
+Summing these $m$ columns of \eqref{eq:test}, subtracting their targets, and adding the terms \eqref{eq:keep} and \eqref{eq:credit} passed on by the two end terminals, the total is at least
+\begin{equation}\label{eq:score}
+\begin{aligned}
+&2\tr V-2z\sum_{i,j}V_{ij}-m(3-4z+z^2)+2\sum_{i=1}^lq_i-\sum_{i=1}^lw_i\|V_i-V_{i-1}\|^2\\
+&\quad+\sum_{\text{ends}}\Bigl\{-w+2\beta(w-z)-\beta^2(w+w')+y\bigl[-1-w+2\tau_0q\sqrt{2z-z^2}+2w\,\tau\cdot v-2z\textstyle\sum_j\tau_j\bigr]\Bigr\}.
+\end{aligned}
+\end{equation}
+To derive this, compare with zero boundary values. At each end the terminal entries change the energy by $-2yw\,\tau\cdot v+y^2D\|\tau\|^2$ (the second term collects the link to the path and the terminal's other links, on which the columns vanish; a further link joining the two ends only adds a favourable cross term), and they lower $2(Pv)$ by $2zy\sum_j\tau_j$. As $Dy^2=yx$, the correction is at least $y[2w\,\tau\cdot v-2z\sum_j\tau_j-x\|\tau\|^2]$. In \eqref{eq:keep}, $D_j=w+w'$ and $(w-z)^2/(w+w')\ge2\beta(w-z)-\beta^2(w+w')$. Expanding, \eqref{eq:credit} minus $(w-z)^2/D$ equals $q-w+y[x-1-w+(2z-z^2)w/x]$. With the correction, $x(1-\|\tau\|^2)+(2z-z^2)w/x\ge2\tau_0q\sqrt{2z-z^2}$ by the arithmetic--geometric mean inequality. The interior targets contribute $\sum_{i}q_i$ over interior incidences, and with the two end terms every $q_i$ is counted twice. This gives \eqref{eq:score}.
+
+\begin{proposition}[exact computation]\label{prop:path}
+For every $l\in\{2,\dots,10\}$, every $0\le z\le1/\max(7,l+1)$, every $q_1,\dots,q_l\in[\frac12,1]$ and both reciprocal degrees $y$ in $[0,\frac13]$, independently at the two ends, there are $V$, $\beta$, $\tau_0$ and $\tau$ as above making \eqref{eq:score} strictly positive.
+\end{proposition}
+
+\begin{proof}
+We use a finite partition of the box into closed rectangular cells and one choice of $V,\beta,\tau_0,\tau$ for each cell. For fixed choices, \eqref{eq:score} is affine in each $y$; in each $w_i=q_i^2$ it is affine plus a nonnegative multiple of $\sqrt{w_i}$, hence concave; and in $z$ it is concave, because the coefficient of $\sqrt{2z-z^2}$ is nonnegative and $2z-z^2$ is concave and nonnegative. A function concave in each coordinate separately attains its minimum over a box at a vertex, taking one coordinate at a time. Since $q\mapsto q^2$ maps the endpoints of each $q$-interval to those of the $w$-interval, it suffices to check strict positivity at the $2^{l+3}$ vertices of each cell. The computation in \S\ref{sec:verify} does this for $13{,}477$ cells, $17{,}250{,}496$ vertices counted with multiplicity, in two independent ways.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} for $n\ge7$ and $\lambda\ge2$]
+By Lemma~\ref{lem:paths}, $n\ge l+1$, $n\ge7$, $k\ge3$ and \eqref{eq:qrange}, the data of every path lie in the box of Proposition~\ref{prop:path}. The columns of different paths, and of terminals, are separate columns of \eqref{eq:test}, so they do not interact even at a shared terminal. Summing the positive contributions of Lemma~\ref{lem:terminal} and Proposition~\ref{prop:path} proves \eqref{eq:target}, which contradicts $T=ds/n$. Hence no counterexample as in Proposition~\ref{prop:reduction} exists, and Theorem~\ref{thm:main} holds for all $n\ge6$ and $\lambda\ge2$.
+\end{proof}
+
+\section{Exponents between \texorpdfstring{$\frac12$}{1/2} and \texorpdfstring{$\alpha_6$}{alpha6}}\label{sec:threshold}
+
+This section is new in version~2. Throughout it
+\[
+\lambda_0=\tfrac{88}{45}\ \le\ \lambda=\tfrac1\alpha\ \le\ 2,\qquad d=n-1,\qquad z=\tfrac1n,\qquad L_6=\frac{\log(10/7)}{\log(6/5)}=\frac1{\alpha_6}.
+\]
+Raising to integer powers, $(6/5)^{88}<(10/7)^{45}$ and $10/7<(6/5)^2$, so $\lambda_0<L_6<2$. Sections~\ref{sec:small} to~\ref{sec:trace} use $\lambda\ge2$ in Lemma~\ref{lem:share}, in the ring and star sides of Section~\ref{sec:small}, in Lemma~\ref{lem:rings}, in the final step of Proposition~\ref{prop:reduction}, which moves to $\lambda=2$, and through $t_e>\frac12$. We redo these steps. Everything in Section~\ref{sec:prelim} holds for every $\lambda>1$, except the last clause of Lemma~\ref{lem:deletion} and of Corollary~\ref{cor:tiny}, which are stated at $\lambda=2$; for $\frac12\le\alpha\le\frac{45}{88}$, Lemma~\ref{lem:deletion} gives
+\begin{equation}\label{eq:delete2}
+t_e\ >\ 1-\alpha+\alpha x_e\ \ge\ \tfrac{43}{88}+\tfrac12x_e .
+\end{equation}
+
+\subsection{Every link at a minimizer}
+Let $x$ be a global minimizer and take its electrical currents. As in Lemma~\ref{lem:currents} put $F_e=f_e/\sqrt d$, $q_e=\|F_e\|^{2/(\lambda+1)}$ and $s=\sum_eq_e$. By Lemma~\ref{lem:currents} and the remark after it, the shares are $x_e=q_e/s$ and $K=d\,s^{\lambda+1}$; the star is feasible, so $s\le d$. Rescale the conductances to
+\[
+w_e=q_e^{\lambda},\qquad r_e=\sqrt{w_e},\qquad L=\sum_ew_eb_eb_e^{\top},\qquad T=\tr L^{+}=\frac{ds}{n}.
+\]
+This multiplies all conductances by $s^{\lambda}$, so the currents and the leverages do not change. For $r\le1$ put
+\[
+h(r)=r-\frac{1-r^2}{88}.
+\]
+
+\begin{lemma}[every link]\label{lem:everylink}
+Let $n\ge3$ and $\lambda_0\le\lambda\le2$. At a global minimizer every link of the support satisfies $r_e>0.49+0.30z$, and $q_e\ge h(r_e)$ if $r_e\le1$.
+\end{lemma}
+
+\begin{proof}
+Summing the squared currents of link $e$ over all pairs, as in Section~\ref{sec:trace}, and using Cauchy--Schwarz with $\|b_e\|^2=2$,
+\[
+r_e^{2+2/\lambda}=q_e^{\lambda+1}=\|F_e\|^2=\frac nd\,w_e^2\|L^{+}b_e\|^2\ \ge\ \frac n{2d}\,t_e^2=\frac{t_e^2}{2(1-z)} .
+\]
+For $0<r\le1$, since $2/\lambda\le2/\lambda_0=45/44$,
+\[
+q=r^{2/\lambda}\ \ge\ r^{45/44}=r\,e^{(\log r)/44}\ \ge\ r\Bigl(1+\frac{\log r}{44}\Bigr)\ \ge\ r\Bigl(1+\frac{r-1/r}{88}\Bigr)=h(r),
+\]
+using $e^v\ge1+v$ and $\log r\ge(r-1/r)/2$ for $0<r\le1$ (the difference vanishes at $r=1$ and has derivative $-(1-r)^2/(2r^2)\le0$). If $r_e>1$ the first claim holds since $z\le\frac13$. If $r_e\le1$, then $r_e^3\ge r_e^{2+2/\lambda}$ as $\lambda\le2$, and \eqref{eq:delete2} gives $r_e^3>(43/88)^2/2>0.49^3$. Hence $q_e\ge h(r_e)>h(0.49)>42/88$, and $x_e=q_e/s>q_e/n>42z/88$ since $s\le d<n$. By \eqref{eq:delete2} again,
+\[
+r_e^3\ >\ \frac{(43+21z)^2}{2\cdot88^2(1-z)} .
+\]
+The polynomial $(43+21z)^2-2\cdot 88^2(1-z)(0.49+0.30z)^3$ has only positive coefficients, so the right side exceeds $(0.49+0.30z)^3$.
+\end{proof}
+
+\subsection{Networks with at most six nodes}
+
+\begin{proposition}[exact computation]\label{prop:shares}
+Let $(n,m,c)$ be one of $(5,6,253)$, $(6,6,630)$, $(6,7,635)$, $(6,8,639)$, and let $G$ be a connected simple graph on $n$ nodes with $m$ links. For all shares $y$ on $G$ with $\sum_ey_e=1$ and $\min_ey_e>1/10$,
+\[
+K_2(y)\ \ge\ c,
+\]
+with equality only when $G$ is the six-node ring and all shares are equal.
+\end{proposition}
+
+\begin{proof}
+As in the proof of Proposition~\ref{prop:cones}, with $T=\sum_eY_e$, the polynomial $P=T^2N-c\tau$ of degree $2n-2$ has the sign of $K_2(Y/T)-c$. Put $S=\sum_iu_i$ and $Y_i=S+(10-m)u_i$. Every admissible $y$ arises from $u_i=(10y_i-1)/(10-m)>0$, with $S=1$.
+
+Except for the six-node ring, start with the whole orthant $u\ge0$. A \emph{split} at a pair $i,j$ replaces a cone by the two cones obtained by the substitutions $u_i\mapsto u_i+u_j$ and $u_j\mapsto u_j+u_i$; every nonnegative input lies in one of them, since the larger coordinate is the smaller plus a nonnegative difference. Split until, in every final cone, all coefficients of $P$ are nonnegative and the coefficient of every pure power $u_i^{2n-2}$ is positive. Then $P>0$ at every nonzero nonnegative point of every final cone, including its faces, which gives strict inequality.
+
+For the six-node ring take each ordering of the coordinates of $u$ and replace the ordered coordinates by the tail sums of $v_1,\dots,v_6\ge0$, where $v_6>0$ is the smallest coordinate. All coefficients are nonnegative, the coefficient of $v_6^{10}$ is zero, and the coefficient of $v_i^2v_6^8$ is positive for every $i<6$. So $P=0$ requires $v_1=\dots=v_5=0$, that is, equal shares, where $K_2=630$ by \eqref{eq:values}.
+
+The computation in \S\ref{sec:verify} carries this out; Table~\ref{tab:shares} gives the counts. Twenty non-ring supports had a negative coefficient before subdivision. A negative coefficient in this representation does not by itself give a network violating the inequality.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{The computation for Proposition~\ref{prop:shares}. ``Graphs'' are the connected supports up to isomorphism, ``labelled'' the connected edge sets on the labelled nodes. The cone counts are those of the first program; for $n=m=6$ they include the $60$ orderings of the ring modulo its symmetries (the second program checks all $720$).}\label{tab:shares}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$n$ & $m$ & $c$ & graphs & labelled & cones checked & graphs needing a split\\
+\midrule
+5 & 6 & 253 & 5 & 205 & 40 & 5\\
+6 & 6 & 630 & 13 & 3660 & 118 & 11\\
+6 & 7 & 635 & 19 & 5700 & 93 & 4\\
+6 & 8 & 639 & 22 & 6165 & 22 & 0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{thm:small}, Theorem~\ref{thm:main}(c) and Theorem~\ref{thm:main} for $n=6$]
+For $\lambda\ge2$ this was proved in Section~\ref{sec:small} (for $n=6$, Theorem~\ref{thm:main} at $\lambda\ge2$ says that the equal stars are the unique minimizers, which is Theorem~\ref{thm:small} there since $L_6<2$). Let $3\le n\le6$, $\lambda_0\le\lambda\le2$, and let $x$ be a minimizer whose support is not a tree, with $m\ge n$ links. By Lemma~\ref{lem:everylink} with $z\ge\frac16$, $r_e>0.54$, so $q_e>0.53$: for $r_e\le1$ because $h(0.54)>0.53$, and trivially for $r_e>1$. Hence $x_e=q_e/s>0.53/d$. The support has at least $d$ links besides $e$, so $x_e<0.47$ for every $e$.
+
+\emph{A sharper deletion bound.} Put $v=x/(1-x)\le1$. The second derivative of $(1+v)^{\lambda}$ is $\lambda(\lambda-1)(1+v)^{\lambda-2}\ge\frac{88}{45}\cdot\frac{43}{45}\cdot2^{-2/45}>\frac74$, because $2^{-2/45}>\frac{24}{25}$. So $(1+v)^{\lambda}\ge1+\frac{88}{45}v+\frac78v^2$, and the first inequality of Lemma~\ref{lem:deletion} gives
+\[
+t_e\ \ge\ 1-\frac{(1-x_e)^2}{\frac{88}{45}(1-x_e)+\frac78x_e}\ \ge\ \frac{43}{88}+\frac23x_e ;
+\]
+after clearing the denominator the difference is $x_e(13661-26576x_e)/95040\ge0$ for $x_e<0.47$. Summing over the support, $d=\sum_et_e>\frac{43}{88}m+\frac23$. For $m=2n-3$ the right side exceeds $d$ for each $n=3,4,5,6$, so $m\le2n-4$. In particular for $n=3$ every minimizer is a tree, and Lemma~\ref{lem:trees} proves Theorem~\ref{thm:main}(c).
+
+\emph{Comparison with the ring.} Put $y_e=x_e^{\lambda/2}/\sum_jx_j^{\lambda/2}$. As $\lambda/2\le1$, concavity gives $\sum_jx_j^{\lambda/2}\le m^{1-\lambda/2}$, and $x_e^{\lambda/2}\ge x_e$, so
+\[
+y_e\ \ge\ x_e\,m^{\lambda/2-1}\ >\ \frac{0.53}{5}\,8^{-1/45}\ >\ \frac1{10},
+\]
+using $m\le8$, $d\le5$ and $(53/50)^{45}>8$. By homogeneity of degree $-1$ and convexity of $t\mapsto t^{2/\lambda}$,
+\begin{equation}\label{eq:homog}
+K_\lambda(x)=K_2(y)\Bigl(\sum_ey_e^{2/\lambda}\Bigr)^{\lambda}\ \ge\ K_2(y)\,m^{\lambda-2}.
+\end{equation}
+Let $C_n=n^3(n^2-1)/12$, so $C_4=80$, $C_5=250$, $C_6=630$ and $C_nn^{\lambda-2}$ is the value of the equal ring. If $m=n$, then $K_2(y)\ge C_n$ with equality only on the equal ring, by Proposition~\ref{prop:cones}(1) for $n=4,5$ and Proposition~\ref{prop:shares} for $n=6$; so $K_\lambda(x)\ge C_nn^{\lambda-2}$ with equality only there. If $m>n$, then $(n,m)$ is $(5,6)$, $(6,7)$ or $(6,8)$, Proposition~\ref{prop:shares} gives $K_2(y)\ge c$, and $c^{45}n^2>C_n^{45}m^2$ gives $c\,m^{\lambda-2}>C_nn^{\lambda-2}$, because $(m/n)^{2-\lambda}\le(m/n)^{2/45}$. So every nontree has $K$ at least the equal-ring value, with equality only at equal rings, and every tree has $K$ at least the equal-star value, with equality only at equal stars (Lemma~\ref{lem:trees}). By \eqref{eq:values} the ring value is below the star value exactly when $(n/(n-1))^{\lambda}<12(n-1)^2/(n(n^2-1))$, that is, when $\lambda<L_n$. This proves Theorem~\ref{thm:small} for $\lambda_0\le\lambda\le2$, and Theorem~\ref{thm:main} for $n=6$ and $\lambda\ge L_6$, including the tie at $\lambda=L_6$. The last sentence of Theorem~\ref{thm:main} is $\frac7{10}(6/5)^{\lambda}<1$ for $\lambda<L_6$.
+\end{proof}
+
+\subsection{Reduction for \texorpdfstring{$n\ge7$}{n>=7}}
+From now on $L_6\le\lambda\le2$. By the previous subsection, Theorem~\ref{thm:main} holds at six nodes for this $\lambda$, with the equal rings as additional minimizers when $\lambda=L_6$.
+
+\begin{lemma}[small blocks]\label{lem:smallblock2}
+Let $L_6\le\lambda\le2$, and let a network on $t\le6$ nodes carry $n\ge7$ grouped labels. Then $H_a(x)\ge t-1$ for every positive allocation $x$, strictly if the network contains a cycle.
+\end{lemma}
+
+\begin{proof}
+Follow the proof of Lemma~\ref{lem:smallblock}. If $t=6$, then $n>t$ and \eqref{eq:monotone} with the six-node theorem give the strict inequality for a network that is not a star. If $t<6$, attaching $6-t$ leaves to a cyclic network gives a six-node network with a leaf and a cycle, which is neither a star nor a ring, so the six-node theorem gives a strict inequality.
+\end{proof}
+
+\begin{lemma}[rings]\label{lem:rings2}
+For every $m\ge7$, every $L_6\le\lambda\le2$ and every grouped labelling with $n\ge m$, a ring on $m$ nodes has $H_a(x)>m-1$ for every positive allocation $x$.
+\end{lemma}
+
+\begin{proof}
+Follow the proof of Lemma~\ref{lem:rings}, using Lemma~\ref{lem:smallblock2} in place of Lemma~\ref{lem:smallblock} when $m-1=6$. In the case that all $\|F_i\|<1$ we again have $m\le10$, $A=(m+1)/12$, $u_i=\|F_i\|^{2/3}$ and $a=5(1-\rho)/6$ with $a\le u_i<1$, where $\rho<3/5$ is the norm of the mean of the $F_i$ (called $r$ there). Put $p=3/(1+\lambda_0)=135/133$. Since $3/(\lambda+1)\le p$ and $u_i<1$, $q_i=u_i^{3/(\lambda+1)}\ge u_i^{p}$, and by convexity $1-u^p\le p(1-u)$. Hence
+\[
+\sum_i(1-q_i)\ \le\ p\sum_i(1-u_i)\ \le\ \frac{p\,m(1-A-\rho^2)}{1+a+a^2}\ \le\ \frac{p(7/3-7\rho^2)}{1+a+a^2}\ <\ 1,
+\]
+because $m(1-A)\le7/3$ and $m\ge7$, and $1+a+a^2-p(7/3-7\rho^2)$ is a quadratic in $\rho$ with positive leading coefficient and discriminant $-145/4332$. So $\sum_iq_i>m-1$.
+\end{proof}
+
+\begin{proposition}\label{prop:reduction2}
+Let $L_6\le\lambda\le2$. Suppose that for some $n\ge7$ a network that is not an equal star has $K\le(n-1)^{\lambda+2}$, and let $n$ be the smallest such size. Then there is a global minimizer at size $n$ and this $\lambda$ that is not an equal star, whose support is two-connected and not a ring, and whose electrical currents satisfy $q_e<1$, equivalently $r_e<1$, on every link.
+\end{proposition}
+
+\begin{proof}
+The global minimum is at most the star value, so some global minimizer is not an equal star (if the minimum equals the star value, the given network is a global minimizer); by Lemma~\ref{lem:trees} it is not a star at all. Every cyclic block of size $t<n$ satisfies its block inequality strictly: by Lemma~\ref{lem:smallblock2} if $t\le6$, and by the minimality of $n$ with \eqref{eq:monotone} if $7\le t<n$. By \eqref{eq:assembly} and the bridge case, a support with a cut vertex is an equal star. So the support is two-connected, and by Lemma~\ref{lem:rings2} it is not a ring.
+
+If $q_e\ge1$ for some link, contract it and merge parallel links as in the proof of Proposition~\ref{prop:reduction}. The contracted network has $n-1\ge6$ nodes and $n$ labels, so its cost is at least $n-2$ by Lemma~\ref{lem:smallblock2} (if $n-1=6$) or by minimality and \eqref{eq:monotone}; if there was no merger it contains a cycle and the inequality is strict, and a merger lowers the cost strictly. Either way $s>n-1=d$, contradicting $s\le d$. So $q_e<1$ on every link. Unlike Proposition~\ref{prop:reduction}, we do not change $\lambda$.
+\end{proof}
+
+\subsection{The trace test with amplitudes}
+Fix the network of Proposition~\ref{prop:reduction2}. By Lemma~\ref{lem:everylink} every link has
+\begin{equation}\label{eq:rrange}
+0.49+0.30z\ <\ r_e\ <\ 1,\qquad q_e\ge h(r_e),\qquad \sum_eq_e=s\le d .
+\end{equation}
+Terminals, paths, $k$, $D$ and $Q$ are as in Section~\ref{sec:trace}; at a terminal put $y=1/k$ and $x=D/k$. By Lemma~\ref{lem:paths}, whose proof uses only $\|F_e\|<1$, every path has at most ten links, and its two ends are distinct terminals. Choose amplitudes
+\[
+(a,b)=\bigl(\tfrac{23}{25},\tfrac{43}{50}\bigr)\ \text{if }n\in\{7,8\},\qquad (a,b)=(1,1)\ \text{if }n\ge9,
+\]
+and put
+\[
+A=(1-z)^2+2b(1-z),\qquad P=2a(1-2z)-A+z^2=-1+2(a-1)(1-2z)-2(b-1)(1-z).
+\]
+Since $nA-2bd=n(1-z)^2=d^2/n$, the claim
+\begin{equation}\label{eq:target2}
+T\ >\ \sum_i\bigl(A-bQ_i\bigr)\ =\ nA-2bs
+\end{equation}
+gives $T>d^2/n$ because $s\le d$, which contradicts $T=ds/n\le d^2/n$. We prove \eqref{eq:target2} with the trace test \eqref{eq:test}, subtracting the target $A-bQ_i$ in column $i$.
+
+\emph{Terminal columns.} In the column of a terminal $i$ put $v_i=a$, $v_j=(aw_{ij}-z)/D_j$ at its neighbours and $0$ elsewhere; the entries are nonnegative since $aw>0.92\cdot0.49^2>z$. As in Section~\ref{sec:trace}, drop the cross terms on links between two neighbours, replace each $D_j$ by $D_i$ keeping the difference $(aw-z)^2(1/D_j-1/D_i)$, and note that these differences cancel on links between two terminals. The rest of the column, minus its target, is $b\,Q_i-a^2D_i+a^2\sum w^2/D_i+P+z^2(k_i/D_i-1)$, which is the sum over the links at $i$ of
+\begin{equation}\label{eq:credit2}
+c=b\,q-(1-y)a^2w+yP+\frac{a^2(w-x)^2+z^2(1-w)}{D}.
+\end{equation}
+On a link to a node of degree two the terminal passes $c$ and the difference to the path; on the other links (to terminals) it keeps $c$.
+
+\begin{lemma}\label{lem:terminal2}
+If $n\in\{7,8\}$, every term \eqref{eq:credit2} exceeds $0.0015$. If $n\ge9$ and $k\ge4$, every term \eqref{eq:credit2} is positive.
+\end{lemma}
+
+\begin{proof}
+For $n\in\{7,8\}$ use $q\ge h(r)$, drop the term $a^2(w-x)^2$, and use $1/D\ge y$, which holds as $w<1$. The resulting lower bound $b\,h(r)-(1-y)a^2r^2+yP+yz^2(1-r^2)$ is affine in $y$, concave in $r$ (its coefficient of $r^2$ is $b/88-(1-y)a^2-yz^2<0$) and nondecreasing in $z$ (as $\partial P/\partial z=2+2b-4a>0$). So it suffices to evaluate it at $z=\frac18$, $y\in\{0,\frac13\}$ and $r\in\{0.527,1\}$, which covers $r>0.49+0.30/8$; all four values exceed $0.0015$. For $n\ge9$ and $k\ge4$, $a=b=1$ and $P=-1$, so $c\ge h(r)-(1-y)r^2-y$, which decreases in $y$. At $y=\frac14$ the concave quadratic $h(r)-\frac34r^2-\frac14$ is positive at $r=0.49$ and zero at $r=1$, so it is positive for $0.49<r<1$.
+\end{proof}
+
+\begin{lemma}[degree three]\label{lem:degree3}
+Let $n\ge9$ and let $i$ be a terminal of degree three that keeps $m\ge1$ links. Then a change of the diagonal entry of column $i$ alone makes the kept total of this column positive, without changing what it passes to paths.
+\end{lemma}
+
+\begin{proof}
+Here $y=\frac13$, $D=3x$, and on a kept link $c\ge g(w)$ with
+\[
+g(w)=f(\sqrt w)+\frac{(w-x)^2+z^2(1-w)}{D},\qquad f(r)=h(r)-\tfrac23r^2-\tfrac13=\frac{(1-r)(173r-91)}{264}.
+\]
+\emph{Case $x\ge0.37$.} If $r\ge91/173$ then $f\ge0$ and $g>0$. Otherwise $w<(91/173)^2<x$, and $(w-x)^2/(3x)$ increases with $x$, so $g(w)$ is at least its value at $x=0.37$, $z=0$. That value exceeds $0.003$ at $w=0.49^2$ and increases in $w$ by the derivative bound below at $x=0.37$. So every kept term is positive.
+
+\emph{Derivative bound.} For $x\le0.37$, $w\ge0.49^2$ and $z\le\frac19$, using $1/(2r)\ge2-2r$,
+\[
+g'(w)=\frac1{2\sqrt w}+\frac{2w-z^2}{3x}-\frac{349}{264}\ \ge\ 2-2\sqrt w+\frac{2w-1/81}{1.11}-\frac{349}{264}\ >\ \frac1{10},
+\]
+the quadratic in $\sqrt w$ having its minimum at $\sqrt w=0.555$.
+
+\emph{Case $x<0.37$.} Raise the diagonal entry of column $i$ from $1$ to $1+\delta$ and leave the other entries unchanged. Since the neighbour entries are nonnegative and a neighbour $j$ of degree two has $D_j=w+w'\le1+w$, this adds at least
+\[
+2\delta\Bigl[1-z-D+\sum_{\text{passed}}\frac{w(w-z)}{1+w}\Bigr]-\delta^2D
+\]
+to the column, and $w(w-z)/(1+w)\ge w/2-0.09-z/2$ for $0\le w\le1$, as $\min_{w\ge0}(w^2/(1+w)-w/2)=\sqrt2-\frac32>-0.09$. Put $t_0=0.49+0.30z$ and $u=t_0^2$. Take $(\delta,\gamma)=(0.04,0.52)$, $(0.08,1.04)$, $(0.10,1.63)$ for $m=1,2,3$. Since $\delta\le\frac1{10}$, $g(w)\ge g(u)+\delta(w-u)$ on every kept link. Expanding $g(u)$ and collecting the terms linear in $w$, the kept total plus the added amount is at least
+\[
+\begin{aligned}
+&m\bigl(f(t_0)-\tfrac23u\bigr)+\delta\bigl[2-mu-2z-(3-m)(0.18+z)\bigr]\\
+&\qquad+\bigl(\tfrac m9-\delta-\delta^2\bigr)D+\frac{m\bigl(u^2+z^2(1-u)\bigr)}{D}.
+\end{aligned}
+\]
+In each case $\gamma^2\le4m(m/9-\delta-\delta^2)$ and $3u+z^2\le1$, so by the arithmetic--geometric mean inequality the last two terms are at least $\gamma(u+z^2)$. Multiplied by $66\cdot10^6$, $33\cdot10^6$ and $22\cdot10^6$, the resulting lower bounds are the quadratics
+\[
+\begin{gathered}
+29318700z^2-7097580z+577243,\qquad 29081100z^2-5233740z+418579,\\
+30640900z^2-1649060z+66601,
+\end{gathered}
+\]
+each with positive leading coefficient and negative discriminant. The change affects only column $i$, after the passed terms were fixed.
+\end{proof}
+
+\emph{Paths.} Fix a path with $l$ links and $m=l-1$ interior nodes, and use the notation of Section~\ref{sec:trace}: a nonnegative $m\times m$ matrix $V$ of interior rows with $V_0=V_l=0$ for the energy with zero boundary values, and at each end the incident path value $r$, $w=r^2$, the next path weight $w'$, the nearest interior row $v$, the reciprocal degree $y$ of the terminal, a nonnegative row $ya\tau$ for the terminal's entries, $\tau_0\ge0$ with $\tau_0^2+\|\tau\|^2\le1$, and a real $\beta$. Adding to the $m$ path columns minus their targets the terms \eqref{eq:credit2} and the differences passed on by the two end terminals, the total is at least
+\begin{equation}\label{eq:score2}
+\begin{aligned}
+&2\tr V-2z\sum_{i,j}V_{ij}-mA+2b\sum_{i=1}^lh(r_i)-\sum_{i=1}^lw_i\|V_i-V_{i-1}\|^2\\
+&\quad+\sum_{\text{ends}}\Bigl\{-a^2w+2\beta(aw-z)-\beta^2(w+w')\\
+&\qquad\qquad+y\bigl[P-a^2w+2a\tau_0r\sqrt{2az-z^2}+2aw\,\tau\cdot v-2az\textstyle\sum_j\tau_j\bigr]\Bigr\}.
+\end{aligned}
+\end{equation}
+To derive this, expand \eqref{eq:credit2} minus $(aw-z)^2/D$ as $bq-a^2w+y\bigl[P+a^2x-a^2w+(2az-z^2)w/x\bigr]$. The terminal entries change the column by at least $y\bigl[2aw\,\tau\cdot v-2az\sum_j\tau_j-a^2x\|\tau\|^2\bigr]$ compared with zero boundary values (a link between the two ends adds only a favourable cross term). Then use $a^2x(1-\|\tau\|^2)+(2az-z^2)w/x\ge2a\tau_0r\sqrt{2az-z^2}$ and $(aw-z)^2/(w+w')\ge2\beta(aw-z)-\beta^2(w+w')$. Every $q$ on the path is counted twice, once in an interior target and once in an interior target or a passed term, and $q\ge h(r)$.
+
+\begin{proposition}[exact computation]\label{prop:path2}
+In each of the following cases, and for both reciprocal degrees $y\in[0,\frac13]$ chosen independently at the two ends, there are $V$, $\beta$, $\tau_0$ and $\tau$ as above making \eqref{eq:score2} strictly positive:
+\begin{enumerate}
+\item $2\le l\le10$, $a=b=1$, $0\le z\le1/\max(9,l+1)$ and $r_1,\dots,r_l\in[0.49,1]$;
+\item $n\in\{7,8\}$, $2\le l<n$, $a=\frac{23}{25}$, $b=\frac{43}{50}$, $z=1/n$ and $r_1,\dots,r_l\in[0.527,1]$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For fixed trial data, \eqref{eq:score2} is affine in each $y$; in each $w_i$ it is affine plus a nonnegative multiple of $\sqrt{w_i}$; and in $z$ it is concave, since $2az-z^2$ is concave and nonnegative on the range and its square root has a nonnegative coefficient, and $-mA$ is concave in $z$. As in Proposition~\ref{prop:path} it suffices to check strict positivity at the vertices of each cell of a finite partition of the parameter box, with one choice of trial data per cell. The computation in \S\ref{sec:verify} does this for $13{,}801$ cells and $21{,}717{,}056$ vertices counted with multiplicity, in two independent ways; the box includes the limits $y=0$ and $z=0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(a) and (b)]
+For $\lambda\ge2$ see Sections~\ref{sec:small} to~\ref{sec:trace}; the case $n=6$ was proved above. Let $n\ge7$ and $L_6\le\lambda\le2$, and suppose the theorem fails. Take the network of Proposition~\ref{prop:reduction2}. By \eqref{eq:rrange}, Lemma~\ref{lem:paths}, $n\ge l+1$ and $k\ge3$, the data of each path lie in the box of Proposition~\ref{prop:path2}: in case (1) if $n\ge9$, in case (2) if $n\in\{7,8\}$, since then $r>0.49+0.30/8>0.527$. The terminal columns keep a nonnegative total by Lemmas~\ref{lem:terminal2} and~\ref{lem:degree3}, positive at every terminal that keeps a link, and every path contributes a positive amount by Proposition~\ref{prop:path2}. The network has a path or a terminal that keeps a link, so \eqref{eq:target2} holds, a contradiction.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{Proof map of Section~\ref{sec:threshold} ($88/45\le\lambda\le2$). Steps marked ``exact computation'' are checked by the archive (\S\ref{sec:verify}); the others are proved on paper.}\label{tab:map2}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.6cm}@{}}
+\toprule
+step & content & uses\\
+\midrule
+Lemma~\ref{lem:everylink} & $r_e>0.49+0.30z$, $q_e\ge h(r_e)$ & Lemmas~\ref{lem:deletion}, \ref{lem:currents}\\
+Proposition~\ref{prop:shares} & $K_2(y)\ge c$ for shares above $1/10$ (exact computation) & method of Proposition~\ref{prop:cones}\\
+Theorem~\ref{thm:small}; Theorem~\ref{thm:main} for $n=3,6$ & small networks, ring or star & Lemma~\ref{lem:everylink}, Propositions~\ref{prop:cones}(1), \ref{prop:shares}\\
+Lemmas~\ref{lem:smallblock2}, \ref{lem:rings2} & small blocks, rings ($\lambda\ge L_6$) & six-node theorem, \eqref{eq:monotone}\\
+Proposition~\ref{prop:reduction2} & smallest counterexample: two-connected, not a ring, $r_e<1$ & Lemmas~\ref{lem:smallblock2}, \ref{lem:rings2}, \eqref{eq:assembly}\\
+Lemmas~\ref{lem:terminal2}, \ref{lem:degree3} & terminal columns with amplitudes & \eqref{eq:test}, \eqref{eq:rrange}\\
+Proposition~\ref{prop:path2} & path inequality \eqref{eq:score2} (exact computation) & Lemma~\ref{lem:paths}\\
+Theorem~\ref{thm:main}(a), (b) & contradiction with $T=ds/n$ & all of the above\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Verification}\label{sec:verify}
+The archive replays every computation from source in about four minutes on an Apple M5 Max laptop. It needs Python with \texttt{numpy}, \texttt{networkx}, \texttt{joblib} and \texttt{python-flint}, and a C++17 compiler with 128-bit integers; it was tested with Python~3.12 and \texttt{python-flint}~0.9.0 (version~0.6.0 lacks an interface it uses).
+
+\emph{Small networks} (Proposition~\ref{prop:cones}). For $A$, one program enumerates nonisomorphic connected supports, expands $A$ over the integers in every ordering and checks coverage by orbit counting; a second, independent C++ program generates the ordered supports directly and computes every coefficient from Gram determinants and binomial counts, using 64-bit accumulators justified by explicit bounds. For $B$, a program expanding over the integers and a second one using exact determinants over the polynomial ring in \texttt{python-flint} agree. The counts of orderings are $15$, $222$, $1230$, $3660$, $39900$ and $345240$ for $(n,m)=(4,4),(5,5),(5,6),(6,6),(6,7),(6,8)$, totalling $390{,}267$, and $1{,}467$ for $B$. A stress file recomputes $K_2$ at 396 rational share vectors by exact matrix inversion, rejects 16 deliberate corruptions of coefficients, orders and logs, and confirms that every script refuses to run with Python assertions disabled.
+
+\emph{Paths} (Proposition~\ref{prop:path}). A search program proposes the partition and the trial data; both readers ignore how they were found. The first reader evaluates \eqref{eq:score} at every vertex of every cell in 128-bit integer arithmetic, with an integer lower bound for the square root and common denominators $458752$ for the box coordinates and $65536$ for the trial data. The second uses exact rationals and exact signs in $\mathbb Q(\sqrt{2z-z^2})$ to locate the minimizing vertex edge by edge. The partition has 13,477 cells, between $92$ (for $l=2$) and $3787$ (for $l=6$) per path length, and 17,250,496 vertices. A stress file compares \eqref{eq:score} with the trace test plus the passed-on terms at $126$ exact inputs and checks that both readers reject $24$ corrupted partitions. A control shows the trial family matters: restricting each column to the source and its two neighbours fails at $l=6$, $z=1/7$, all $q=4/5$, with best value $-3963/137200$; that input violates Lemma~\ref{lem:paths}'s variance condition, so it is not a network.
+
+\emph{Shares above $1/10$} (Proposition~\ref{prop:shares}, new in version~2). The first program takes the connected graphs from the graph atlas, checks the orbits against the counts of labelled connected supports, computes the coefficients of $P$ from every spanning tree and spanning two-forest, and records for each graph its tree of splits; at a split it chooses two indices sharing a monomial with a negative coefficient. The second program enumerates the connected edge sets on the labelled nodes directly, removes the label permutations of each representative (rejecting a missing representative or a nonempty remainder), transforms the linear forms by the recorded splits, and computes every coefficient, including the pure powers, from signed determinant expansions of the principal minors of the weighted Laplacian. For the six-node ring the first program uses the $60$ orderings modulo symmetry and the second all $720$. Both use arbitrary-precision integer polynomials in \texttt{python-flint}.
+
+\emph{Paths with amplitudes} (Proposition~\ref{prop:path2}, new in version~2). The box coordinates have denominator $458752$. For case~(1) the lower end $0.49$ of each $r$ is rounded down and $1/\max(9,l+1)$ up on that mesh, and the $z$-interval is split into four closed pieces; for case~(2) $z=1/n$ exactly and $0.527$ is rounded down. This gives $47$ root cells. The trial data have denominator $65536$. As for Proposition~\ref{prop:path}, a floating-point search proposes cells and trial data, and two readers check them: one in signed 128-bit integer arithmetic (all scaled quantities stay below $2^{115}$) with a lower integer square root, the other in exact rationals with exact signs in $\mathbb Q(\sqrt{2az-z^2})$. The partition has 13,801 cells ($108$, $689$, $1195$, $1821$, $2760$, $2421$, $2782$, $1252$, $773$ for $l=2,\dots,10$) and 21,717,056 vertices counted with multiplicity. A stress file compares \eqref{eq:score2} with the trace columns plus the passed-on terms at $197$ exact inputs, checks that both readers reject $65$ altered partitions and that the second program for Proposition~\ref{prop:shares} rejects $5$ broken inputs, rechecks the constants of Lemma~\ref{lem:degree3} and the exponent comparisons of the small-network proof, and confirms that all six Python scripts refuse to run with assertions disabled. A further script checks 656 exact numerical claims of Section~\ref{sec:threshold} (the polynomial of Lemma~\ref{lem:everylink}, the deletion identity, the ring discriminant, the four values of Lemma~\ref{lem:terminal2}, the constants and quadratics of Lemma~\ref{lem:degree3}, and others); where a claim is about an interval it checks spot values only and the proof is the analytic argument in the text. A control shows that the amplitudes matter: with $a=b=1$ at $n=7$, $l=3$, both $y=\frac13$, $x=\frac7{10}$ and $r=(\frac45,\frac23,\frac45)$, the column credits minus targets, with the two square estimates undone and the cost at $\lambda=L_6$ bounded above by $r^{50/49}\le r-r(1-r)/49$, have maximum $-23032820819/7219615057200$ over all real trial data of this form; this concerns the relaxed parameter box only, not a network. The checks for Section~\ref{sec:threshold} run in about twenty seconds.
+
+Expected output of the full replay (last lines of each of the three scripts):
+{\small
+\begin{verbatim}
+orders=390267 stability=1467 rational_inputs=396 rejected=16 opt_refusals=6
+SMALL SIZES: ALL CHECKS SUCCEEDED
+explicit vertices: tables 36 leaves 13477 vertices 17250496
+PATHS: ALL CHECKS SUCCEEDED
+supports 59 unreduced ring orders 720 other cones 213 elapsed <t>
+unit-trial upper bound -23032820819/7219615057200
+section 6 constants: 656 exact checks
+exact exponent comparisons and terminal discriminants checked
+trace recomputations 197 rejected paths 65
+rejected graph mutations 5
+optimization refusals 6
+THRESHOLD: ALL CHECKS SUCCEEDED
+\end{verbatim}}
+
+\section{Scope and limits}
+\begin{itemize}
+\item The model has equal link lengths, every pair of nodes available, one conductance per pair, and unit demand between every pair. Other demand patterns, lengths or embeddings are not treated.
+\item The results cover $0<\alpha\le\alpha_6$ for $n\ge6$, $0<\alpha\le\frac{45}{88}$ for $3\le n\le6$, and $0<\alpha\le\frac12$ for every $n$. For $n\ge7$ and $\alpha_6<\alpha<1$ we prove nothing beyond Corollary~\ref{cor:tiny}: the equal stars may stay optimal beyond $\alpha_6$ at a fixed $n\ge7$, and we do not determine where they stop. For $n=6$ and $\alpha_6<\alpha\le\frac{45}{88}$ the minimizer is the equal ring; for $n\le6$ and $\alpha>\frac{45}{88}$ we prove nothing. For $\alpha=1$ see \cite{GBS}.
+\item Propositions~\ref{prop:cones}, \ref{prop:path}, \ref{prop:shares} and~\ref{prop:path2} are finite statements checked by computer in exact arithmetic, each by two independent programs. The elementary numerical claims of Section~\ref{sec:threshold} are also checked by an exact script. No step is formalized in a proof assistant.
+\item The proofs were read by AI referees, not by human experts, and the paper has not been peer reviewed. This version as a whole, including Section~\ref{sec:threshold}, was read by a fresh-context AI referee before release; that reading is not a peer review.
+\item We searched for earlier proofs (\S1.4 and the archive's search record, dated 2026-12-24, which also summarizes the search of 2026-12-15) and found none; this does not exclude results we did not find. Of the journal version of \cite{TVH} \cite{TVHpre} we read only the abstract.
+\end{itemize}
+
+\section{AI disclosure}
+Text and code were produced with substantial help from AI systems; the author directed the work.
+
+\begin{thebibliography}{10}
+\bibitem{Corson} F.~Corson, Fluctuations and redundancy in optimal transport networks, \emph{Phys. Rev. Lett.} 104 (2010), 048703. doi:10.1103/PhysRevLett.104.048703. arXiv:0905.4947v1.
+\bibitem{GBS} A.~Ghosh, S.~Boyd and A.~Saberi, Minimizing effective resistance of a graph, \emph{SIAM Rev.} 50 (2008), 37--66. doi:10.1137/050645452.
+\bibitem{LFPD} A.~Lonardi, E.~Facca, M.~Putti and C.~De Bacco, Designing optimal networks for multicommodity transport problem, \emph{Phys. Rev. Research} 3 (2021), 043010. doi:10.1103/PhysRevResearch.3.043010. arXiv:2010.14377v2.
+\bibitem{PEBWB} A.~Parameswaran, P.~Ebrahimzadeh, A.~Benigni, D.~Witthaut and I.~Ba\v{c}i\'c, Symmetry breaking in minimum dissipation networks, preprint, arXiv:2505.24818v3, 2026.
+\bibitem{v1} A.~R.~Pullagurla, Stars minimize total pairwise resistance when conductance costs grow at most like a square root; four- and five-node rings can win, version~1, Zenodo, 2026. doi:10.5281/zenodo.25234163.
+\bibitem{TVH} H.~Tovar, G.~V\'azquez-Victorio, E.~Hern\'andez-Lemus, A.~Cervera and D.~P\'erez-Calixto, Cost convexity controls the architecture of resistance-optimal networks, preprint, arXiv:2610.03627v1, 2026; also Research Square preprint rs-11174611/v1, posted 2026-09-29, doi:10.21203/rs.3.rs-11174611/v1 (DOI from the Crossref and Research Square records, which list D.~P\'erez-Calixto as the only author).
+\bibitem{TVHcode} H.~Tovar, G.~V\'azquez-Victorio, E.~Hern\'andez-Lemus, A.~Cervera and D.~P\'erez-Calixto, \emph{cost-convexity}: code for ``Cost convexity controls the architecture of resistance-optimal networks'', version 2.0.0, released 2026-12-01, \url{https://github.com/Danpc11/cost-convexity}, file \texttt{costconvexity/ansatz.py}.
+\bibitem{TVHpre} H.~Tovar, G.~V\'azquez-Victorio, E.~Hern\'andez-Lemus, A.~Cervera and D.~P\'erez-Calixto, Cost convexity controls the architecture of resistance-optimal networks, \emph{Phys. Rev. E}, accepted 22 December 2026. doi:10.1103/dlx2-f1l4. Only the abstract on the journal's accepted-paper page was read.
+\end{thebibliography}
+
+\end{document}

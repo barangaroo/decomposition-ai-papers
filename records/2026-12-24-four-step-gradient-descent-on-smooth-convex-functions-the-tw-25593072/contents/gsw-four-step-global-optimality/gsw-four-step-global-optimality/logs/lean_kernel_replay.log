@@ -1,0 +1,15 @@
+# Replay of the Lean project through a newer kernel (2026-12-24)
+# The project was built on its own toolchain (Lean 4.34.1, Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612),
+# every theorem defined in it was exported with lean4export, and the export was replayed with
+# `lake check --from-export --paranoid` on Lean 4.37.0 and the checkers bundled with it.
+theorems defined in the project: 195
+theorems using only propext, Classical.choice, Quot.sound: 195 (exported)
+theorems depending on native evaluation: 0; on sorry: 0; on other axioms: 0
+export size: 227.1 MB
+Lean 4.37.0 kernel, default mode: success
+Lean 4.37.0 kernel, paranoid mode: success
+nanoda: success
+con-ron: success
+con-leche: success
+lean4lean: could not run ("unknown constant 'Decidable.intro'": it cannot load a library exported from the older version)
+result: accepted

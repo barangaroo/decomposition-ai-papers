@@ -7,7 +7,7 @@
 - **Read:** [web page](https://decomposition.ai/papers/proof-data-maximum-edges-of-bipartite-graphs-of-girth-at-lea/) · [Zenodo record](https://zenodo.org/records/25589844)
 - **Cite:** [doi:10.5281/zenodo.25589844](https://doi.org/10.5281/zenodo.25589844) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
-- **Field:** Other · Other
+- **Field:** Combinatorics · Extremal Combinatorics
 - **Keywords:** extremal graph theory, girth, bipartite graphs, computer-assisted proof
 
 ## Abstract

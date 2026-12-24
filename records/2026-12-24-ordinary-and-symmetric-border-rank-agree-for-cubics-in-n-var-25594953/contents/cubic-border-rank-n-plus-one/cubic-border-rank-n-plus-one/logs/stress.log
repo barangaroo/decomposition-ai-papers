@@ -1,0 +1,35 @@
+# python3 -B stress.py  (fresh unzip, 2026-12-24T17:24+0800, Python 3.15.3, Apple M5 Max)
+1. Example B recomputed by finite differences
+  ok: finite-difference polarization agrees with the tensor used by verify_noncommuting.py
+  ok: polar at (1,1,1,0) has determinant 1
+  ok: some commutator two-form is nonzero
+  ok: every two-form vanishes on the hyperplane z = 0, so dz is a common linear factor
+  ok: five other covectors are not common factors
+2. Step 6 recomputed from the products at s = 10^-3
+  ok: construction identities hold
+  ok: matrix-power evaluation equals the polynomial of verify_noncommuting.py at 20 points
+  ok: b L_x^3 e = F(x) at the same 20 points
+3. Step 0 on x1^3 + x2^3 + x3^3 + x4^3
+  ok: PQ = QP = I for four terms
+  ok: the normalized slices commute
+  ok: the operators L_x commute
+4. Mutation tests
+  ok: control: the unmutated family passes the convergence test
+  ok: mutation rejected: weight of z^3 changed by 1%
+  ok: mutation rejected: target coefficient of x1^3 doubled
+  ok: mutation rejected: sign of the commutator identity flipped
+  ok: mutation rejected: corrections b' -> b, a' -> e
+  ok: mutation rejected: reference point (0,0,0,1) with singular polar
+  ok: mutation rejected: reference point (1,1,1,0) where the form z vanishes
+  ok: mutation rejected: verify_noncommuting.py --mutate
+  ok: mutation rejected: verify_border_examples.py --mutate
+  ok: mutation rejected: verify_singular_hessian.py --mutate
+5. Refusal of python -O
+  ok: verify_noncommuting.py refuses python -O
+  ok: verify_border_examples.py refuses python -O
+  ok: verify_singular_hessian.py refuses python -O
+  ok: stress.py refuses python -O
+stress: all assertions held; independent recomputations agree; 9 mutations rejected.
+real 0.59
+user 0.47
+sys 0.08

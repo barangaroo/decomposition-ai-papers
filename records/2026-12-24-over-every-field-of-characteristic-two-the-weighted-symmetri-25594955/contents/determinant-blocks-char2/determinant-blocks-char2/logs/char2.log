@@ -1,0 +1,22 @@
+# python3 -B verify_char2.py  (fresh unzip, 2026-12-24T17:30+0800, Python 3.15.3, Apple M5 Max)
+1. Decompositions
+  ok: five products over F_2 give D (rank at most 5 over every field of characteristic two)
+  ok: the six cubes of (1,0,0), (0,1,0), (0,0,1), (1,1,1), (1,w,w^2), (1,w^2,w) sum to D over F_4
+  ok: 7 distinct binary cubes sum to D_1
+  ok: 13 distinct binary cubes sum to D_2
+  ok: 19 distinct binary cubes sum to D_3
+  ok: 25 distinct binary cubes sum to D_4
+2. Isotropy identity
+  ok: F_4, six cubes: H^[2] H^T = 0, rank H = rank H^[2] = 3, so N >= 2n is attained
+  ok: binary lists for k = 1..4: H^[2] H^T = 0 and H^[2] has rank 3k
+3. Equality case over F_4
+  ok: F_4 decomposition: C^[2] = C^perp (dimension 3 in F_4^6)
+  ok: C^[4] = C
+  ok: C has entries outside F_2 (the equality case needs F_4)
+4. Border rank
+  ok: (x+ty+tz)^3 + (x+ty)^3 + (x+tz)^3 + x^3 = t^2 D + t^3 E over F_2[t], coefficientwise
+  ok: folded Koszul flattening of D_k has rank 8k over F_2 for k = 1..4
+DONE: every assertion held
+real 0.04
+user 0.03
+sys 0.00

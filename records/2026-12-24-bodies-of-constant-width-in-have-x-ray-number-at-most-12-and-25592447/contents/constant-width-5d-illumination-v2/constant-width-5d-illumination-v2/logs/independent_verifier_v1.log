@@ -1,0 +1,26 @@
+# (cd verify && python3 -B independent_verifier.py)  (fresh unzip, 2026-12-24T07:56Z, arm64)
+=== Independent Clean-Room Python Verifier (stdlib Fraction + 40-digit Decimal) ===
+
+[1/6] Exact algebraic & polynomial identities...
+  OK: z_1=19/40, r_1^2=1239/1600, cos(pi/7) root, constant 25/128, monotonicity polynomial exact.
+[2/6] Explicit 12-line configuration L_12 = L_8^(3)(D_7d) (+) L_4^(2)(Oct) in R^5...
+  OK: 12 unit vectors in R^3 (+) R^2 verified, -v_4 azimuth = pi/7 exact.
+[3/6] Independent outward-rounded 40-digit Decimal certification (256x256 D_7d grid, M_a=1024)...
+  OK: c_1 >= 0.832023738, s_0 >= 0.382246992 >= 1911/5000 > 3/8 (B_0(W) = empty).
+[4/6] One-shot & 4-band inequality check P_cap(S^4, s) < 2 V_CB^(5)(s)...
+  OK (ONE-SHOT): P_cap_hi(2/5) = 0.000116207 < 2 V_CB_lo(1911/5000) = 0.000954582 (ratio <= 0.1218).
+  OK (4-BAND):   worst band ratio P_cap_hi(s_U) / 2 V_CB_lo(s_L) <= 0.0873 (< 1).
+[5/6] Exact Fraction checks of general-d Cauchy-Binet & block determinant theorem...
+  OK: Euclidean tangent-simplex bound sharpness exact for d=3..8; block determinant identity exact in k=3,4,5.
+[6/6] Concrete 5D Reuleaux simplex & Euclidean 5-ball X-ray witness check...
+  OK: unrotated L_12 strictly X-rays all 6 vertices of the 5D Reuleaux simplex (min_i max_j |<v_i, l_j>| = 0.882883 > sqrt(2/5) = 0.632456).
+
+=== Adversarial Mutation Tests (must ALL fail) ===
+  MUTATION A OK: z_1 = 3/5 rejected.
+  MUTATION B OK: 11-line D_7d + hexagon rejected.
+  MUTATION C OK: V_CB / 20 rejected.
+
+ALL INDEPENDENT CLEAN-ROOM VERIFICATION CHECKS AND 3/3 MUTATIONS PASSED!
+real 0.29
+user 0.28
+sys 0.01

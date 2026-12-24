@@ -1,0 +1,193 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,amsmath,amsthm,mathtools,booktabs,array,tikz}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Over every field of characteristic two, the weighted symmetric rank of an order-three symmetric tensor can exceed its rank by any amount},pdfauthor={Aditya Reddy Pullagurla}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\rk}{\operatorname{R}}
+
+\title[Rank and symmetric rank in characteristic two]{Over every field of characteristic two, the weighted symmetric rank of an order-three symmetric tensor can exceed its rank by any amount}
+\author{Aditya Reddy Pullagurla}
+\address{decomposition.ai (independent researcher), Sydney, Australia}
+\urladdr{https://orcid.org/0009-0005-2870-4637}
+\date{Version 1, 24 December 2026. Preprint, not peer reviewed. DOI: 10.5281/zenodo.25594955.}
+\subjclass[2020]{Primary 15A69; Secondary 14N07, 15A03}
+\keywords{Comon's conjecture, symmetric tensor rank, tensor rank, border rank, determinant tensor, characteristic two}
+
+\begin{document}
+
+\begin{abstract}
+In characteristic two the $3\times3$ determinant tensor $D=\sum_{\sigma\in S_3}e_{\sigma(1)}\otimes e_{\sigma(2)}\otimes e_{\sigma(3)}$ is a symmetric tensor of order three. Let $D_k$ be the direct sum of $k$ copies of $D$. Over every field $\F$ of characteristic two we prove that the weighted symmetric rank of $D_k$ (the least number of terms $\lambda h\otimes h\otimes h$ with sum $D_k$) is $6k$ if $\F$ contains $\F_4$ and $6k+1$ otherwise, while its rank is at most $5k$, with equality for $k=1$ by a theorem of Krishna and Makam. Over $\F_2$ the symmetric-rank values were known from work on $T$-counts of quantum circuits. Hence the difference between weighted symmetric rank and rank of order-three symmetric tensors is at least $k$ for $D_k$, so it is unbounded over every field of characteristic two; with the author's earlier construction in characteristic different from two, it is unbounded over every field. We do not claim that the rank of $D_k$ equals $5k$ for $k\ge2$: the published additivity criterion that would give it has a proof step that the author's later records found to fail as written. The lower bound $6k$ is Mazumder's isotropy argument written over an arbitrary field with weights, and the value $6k+1$ without $\F_4$ uses one more step: the row space of an extremal decomposition is fixed by the fourth-power map. Over an algebraically closed field of characteristic two we also record that the border rank and the symmetric border rank of $D_k$ both equal $4k$; the case $k=1$ follows from work of Liu, of Derksen and Makam, and of Krishna and Makam. Exact programs check the explicit decompositions and small cases by exhaustion; they are not needed for the proofs.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $\F$ be a field and $T\in(\F^n)^{\otimes3}$ a symmetric tensor. Its rank $\rk_\F(T)$ is the least number of products $a\otimes b\otimes c$ with sum $T$. Its (weighted) symmetric rank $\rk_{s,\F}(T)$ is the least $N$ with $T=\sum_{i=1}^N\lambda_ih_i^{\otimes3}$, $\lambda_i\in\F$, and $\infty$ if no such expression exists; this is the definition used by Shitov \cite[Section~6]{Sh18}. Every cube is a product, so $\rk_\F(T)\le\rk_{s,\F}(T)$, and Comon asked whether equality holds \cite{CGLM}. Shitov asked whether some field has the property that rank and symmetric rank agree for every symmetric tensor \cite[Problem~23]{Sh18}. We call $\rk_{s,\F}(T)-\rk_\F(T)$ the gap.
+
+Shitov introduced the symmetric adjoin method for constructing examples with a gap \cite{Sh18}; an error in the specific example of \cite{Sh18} was later recorded \cite{Dr}. Lovitz constructed a symmetric tensor in $27$ variables with rank $55$ and symmetric rank $56$ over $\mathbb Q,\mathbb R,\mathbb C$ \cite[Theorem~1.1]{Lo}. Li computed the ranks of two and three copies of it over $\mathbb R$ and $\mathbb C$ and asked for unbounded gaps \cite[Theorem~1.1, Open Problem~7.1]{Li}. In an earlier preprint \cite[Theorem~1]{Own} the author proved, over every field of characteristic different from two, that $r$ copies of a $25$-variable tensor and $s$ copies of Lovitz's tensor have rank $52r+55s$ and weighted symmetric rank $53r+56s$; so the gap is unbounded over every field of characteristic different from two. Lovitz's construction does not apply in characteristic two: it uses the value $-2$ of a selector form, which vanishes there. According to Table~1 of \cite{Lo}, Shitov \cite{Sh24} gives examples with a gap over every infinite field of characteristic different from $2$ and $3$. Over arbitrary fields, Zheng, Huang, Song and Xu \cite{ZHSX} state in their abstract a counterexample whose rank equals its order, so its gap is bounded in terms of the order.
+
+In characteristic two the determinant tensor
+\[
+D=\sum_{\sigma\in S_3}e_{\sigma(1)}\otimes e_{\sigma(2)}\otimes e_{\sigma(3)}\in(\F^3)^{\otimes3}
+\]
+is symmetric (the signs of the determinant disappear), and we write $D_k=D^{\oplus k}$ on $3k$ coordinates. Figure~\ref{fig:blocks} shows $D_k$ and the two decompositions of one block used below.
+
+\begin{theorem}\label{thm:char2}
+Let $\F$ be a field of characteristic two. For every $k\ge1$, $\rk_{s,\F}(D_k)=6k$ if $\F\supseteq\F_4$, while $\rk_{s,\F}(D_k)=6k+1$ otherwise. Moreover $\rk_\F(D_k)\le5k$, with equality for $k=1$.
+\end{theorem}
+
+\begin{corollary}\label{cor:every}
+Over every field of characteristic two the gap of order-three symmetric tensors is unbounded: $D_k$ has gap at least $k$, and at least $k+1$ if $\F\not\supseteq\F_4$. Together with \cite[Theorem~1]{Own}, the gap is unbounded over every field.
+\end{corollary}
+
+Over $\F_2$ the symmetric-rank part of Theorem~\ref{thm:char2} is known, and so the gap over $\F_2$ was already unbounded. The rank $5$ of $D$ over every field is due to Krishna and Makam \cite[Theorem~1.3]{KM}. Stavrou found symmetric rank $7$ for one block over $\F_2$ \cite[Section~5.1]{St}. Through the correspondence between $T$-counts and symmetric decompositions of signature tensors over $\F_2$ (the signature tensor of a layer of $k$ disjoint CCZ gates is $D_k$; see \cite[\S2.1.3 and Appendix~A]{Ma}), the value $6k+1$ is the $T$-count of $k$ disjoint CCZ gates, with the upper bound by Campbell and Howard \cite{CH}, as stated in \cite{Ma}, and the lower bound by Mazumder (\cite{Ma}: abstract; proofs in Appendices~B--C; the value $6m+1$ in Table~1). Song, Zheng and Huang \cite{SZH} study, according to its title, the symmetric rank and decompositions of symmetric tensors of dimension $n\le4$ over $\F_2$, which includes the dimension of $D$; we could read neither its abstract nor its full text. Our lower bound $6k$ is Mazumder's isotropy argument, which combines Campbell and Howard's self-orthogonality of the columns of the parity matrix with a flattening bound, written over an arbitrary field of characteristic two with weights. Over $\F_2$ the value $13$ for $k=2$ was also confirmed by exhaustive search in the author's \cite{OwnF2}. What is new in Theorem~\ref{thm:char2} is the value of the weighted symmetric rank over fields of characteristic two other than $\F_2$.
+
+\begin{remark}\label{rem:additivity}
+We do not claim $\rk_\F(D_k)=5k$ for $k\ge2$. It would follow from the criterion of Buczy\'nski, Postinghel and Rupniewski \cite[Theorem~4.17]{BPR} (rank is additive over any field when one summand is concise of rank at most two more than one of its dimensions), but the proof of that criterion uses their Lemma~4.15(i), and the author's records \cite[Theorem~1 and Corollary~2]{OwnDel} and \cite{OwnF2} state that the rank formula of that lemma fails as written. Rank additivity for $D_k$ would also follow from \cite[Theorem~3]{OwnDel} (additivity over every field when one summand has rank at most eight), a preprint of the author that has not been peer reviewed; we do not use it. None of the symmetric-rank statements uses additivity, and the gap bound $k$ in Corollary~\ref{cor:every} needs only $\rk_\F(D_k)\le5k$.
+\end{remark}
+
+Krishna and Makam asked \cite[Problem~3.7]{KM}: \emph{What is the border rank of $\det_3$ over an algebraically closed field of characteristic two?} They proved that it is at least $4$; Derksen and Makam \cite[Lemma~1.13]{DM} prove that the border rank of $\mathrm{perm}_3$ is at least $4$ with a method that holds in arbitrary characteristic. (Problem~3.7 and Theorem~1.3 are the numbers in the published version; in arXiv version~1 the problem is Problem~3.5 and the theorem is Theorem~1.3.) Liu proves $\underline{\rk}(\mathrm{per}_5)\le16$ over every field by a grid degeneration \cite[Section~1]{Liu}: the permanent is the coefficient of $z_1z_2z_3z_4$ in a product of affine linear forms modulo $z_i^2=0$, and deforming to $z_i^2=tz_i$ expresses it through evaluations on $\{0,t\}^4$. The same argument applies verbatim with two auxiliary variables and gives $\underline{\rk}(\mathrm{per}_3)\le4$ over every field. In characteristic two $\mathrm{per}_3=\det_3$, so this, together with the lower bound of Krishna and Makam, already answers the question: the border rank is $4$. We record the extension to $k$ copies.
+
+\begin{proposition}\label{prop:border}
+Over an algebraically closed field of characteristic two, the border rank and the symmetric border rank of $D_k$ both equal $4k$.
+\end{proposition}
+
+The degeneration is the one used for monomials over $\mathbb C$ by Landsberg and Teitler \cite[Section~11]{LT}. We claim no novelty for $k=1$. Table~\ref{tab:known} compares these statements with the results cited above.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=0.55cm,y=0.55cm,font=\small]
+\draw (0,0) rectangle (6,6);
+\foreach \i in {0,1,2} {\fill[gray!35] (2*\i,4-2*\i) rectangle (2*\i+2,6-2*\i); \node at (2*\i+1,5-2*\i) {$D$};}
+\node at (3,-0.7) {(a) $D_k$, $k=3$: block diagonal};
+\begin{scope}[xshift=4.8cm]
+\node[anchor=west] at (0,5.2) {(b) over $\F_4$, $\omega^2+\omega+1=0$:};
+\node[anchor=west] at (0,3.6) {$\begin{pmatrix}1&0&0&1&1&1\\0&1&0&1&\omega&\omega^2\\0&0&1&1&\omega^2&\omega\end{pmatrix}$};
+\node[anchor=west] at (0,1.9) {(c) over $\F_2$:};
+\node[anchor=west] at (0,0.4) {$\begin{pmatrix}1&0&0&1&1&0&1\\0&1&0&1&0&1&1\\0&0&1&0&1&1&1\end{pmatrix}$};
+\end{scope}
+\end{tikzpicture}
+\caption{(a) Schematic: $D_k$ has $k$ copies of the determinant tensor $D$ on disjoint sets of three coordinates. (b) Six vectors whose cubes sum to $D$ over $\F_4$. (c) Seven vectors (all nonzero vectors of $\F_2^3$) whose cubes sum to $D$ over every field of characteristic two. Both identities are checked by \texttt{verify/verify\_char2.py}; Section~\ref{sec:proof} explains how copies are combined.}
+\label{fig:blocks}
+\end{figure}
+
+\begin{table}[tbp]
+\centering
+\small
+\caption{Order-three symmetric tensors with rank smaller than weighted symmetric rank. Entries for other papers are as cited in the text, with the reading noted there; ``gap'' is $\rk_{s,\F}-\rk_\F$. The record \cite{Own} is a preprint of the author, not peer reviewed.}
+\label{tab:known}
+\begin{tabular}{@{}>{\raggedright}p{0.25\textwidth}>{\raggedright}p{0.26\textwidth}>{\raggedright\arraybackslash}p{0.39\textwidth}@{}}
+\toprule
+Source & Fields & Tensor and gap \\
+\midrule
+Lovitz \cite{Lo} & $\mathbb Q,\mathbb R,\mathbb C$ & $27$ variables: rank $55$, symmetric rank $56$ \\\addlinespace[2pt]
+Li \cite{Li} & $\mathbb R,\mathbb C$ & two and three copies of Lovitz's tensor: gaps $2,3$ \\\addlinespace[2pt]
+Shitov \cite{Sh24}, as listed in \cite[Table~1]{Lo} & infinite, characteristic $\ne2,3$ & a gap; size not stated \\\addlinespace[2pt]
+Zheng, Huang, Song, Xu \cite{ZHSX} & arbitrary (abstract) & a counterexample with rank equal to the order \\\addlinespace[2pt]
+\cite[Theorem~1]{Own} & characteristic $\ne2$ & $r$ and $s$ copies of two tensors: rank $52r+55s$, gap $r+s$ \\\addlinespace[2pt]
+\cite{KM,CH,Ma} & $\F_2$ & $D_k$: symmetric rank $6k+1$; rank $5$ for $k=1$ \\\addlinespace[2pt]
+\midrule
+Theorem~\ref{thm:char2} & characteristic $2$ & $D_k$: weighted symmetric rank $6k$ if $\F\supseteq\F_4$, else $6k+1$; rank $\le5k$ ($=5$ for $k=1$); gap $\ge k$ \\\addlinespace[2pt]
+Proposition~\ref{prop:border} & algebraically closed, characteristic $2$ & $D_k$: border rank $=$ symmetric border rank $=4k$ ($k=1$: \cite{KM,Liu,DM}) \\\addlinespace[2pt]
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{Prior-work search} On 24 December 2026 we searched arXiv, OpenAlex with Semantic Scholar and Crossref fallbacks (including the works citing \cite{KM}, \cite{Ma} and \cite{CH}), TheoremSearch, zbMATH Open, Zenodo, the Hexagon catalogue and public GitHub repositories and code for the symmetric rank of determinant tensors in characteristic two, Comon's conjecture in characteristic two, $T$-counts of CCZ layers, and the border rank of $\det_3$ in characteristic two. Several channels were rate limited (stated in the search log in the archive). Apart from the results cited above, which treat $\F_2$ or the case $k=1$ of Proposition~\ref{prop:border}, we found none of these statements. This is a search statement, not a claim of priority.
+
+\section{Proof of Theorem~\ref{thm:char2}}\label{sec:proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:char2}]
+\emph{Rank.} With $x_1,x_2,x_3$ the basis of one block,
+\begin{align*}
+D={}&(x_2+x_3)\otimes x_1\otimes x_2+(x_1+x_3)\otimes x_2\otimes x_1+x_2\otimes(x_1+x_3)\otimes(x_2+x_3)\\
+&+(x_1+x_2)\otimes x_3\otimes(x_1+x_2+x_3)+x_1\otimes(x_2+x_3)\otimes(x_1+x_3)
+\end{align*}
+in characteristic two (checked entrywise by \texttt{verify/verify\_char2.py}), so $\rk_\F(D)\le5$ and, block by block, $\rk_\F(D_k)\le5k$. Equality $\rk_\F(D)=5$ is \cite[Theorem~1.3]{KM}. See Remark~\ref{rem:additivity} for $k\ge2$.
+
+\emph{Upper bounds.} Let $U=\F_2^3$ in the first block. The entry of $\sum_{u\in U}u^{\otimes3}$ at indices with $r$ distinct values is $2^{3-r}$, which is odd only for $r=3$; so the cubes of the seven nonzero vectors sum to $D$. For any binary vector $p$ outside the coordinates of a new block, $\sum_{u\in U}(p+u)^{\otimes3}$ also equals the new block's $D$, since each mixed term involves a moment of $U$ of order at most two, and these are all even. Given a binary list for $D_{k-1}$, choose $p$ in it and add the cubes of $p+u$, $u\in U$: the cube of $p$ cancels and seven new distinct vectors appear. This gives $7+6(k-1)=6k+1$ cubes. If $\omega^2+\omega+1=0$ in $\F$, the six columns $(1,0,0),(0,1,0),(0,0,1),(1,1,1),(1,\omega,\omega^2),(1,\omega^2,\omega)$ have cubes summing to $D$: entries with a repeated index vanish, each row has four entries with cube $1$, the mixed-row sums reduce to $1+\omega+\omega^2=0$, and an entry with distinct indices is $1+\omega^3+\omega^3=1$. Juxtaposition gives $6k$.
+
+\emph{The bound $N\ge6k$.} Let $D_k=\sum_{i=1}^N\lambda_ih_i^{\otimes3}$ with $\lambda_i\ne0$ and $n=3k$, and let $\mathbf H$ be the $n\times N$ matrix with columns $h_i$. It has rank $n$, since a functional vanishing on all $h_i$ contracts $D_k$ to zero, and $D_k$ is concise. Let $\mathbf H^{[2]}$ square the entries. In characteristic two each minor of $\mathbf H^{[2]}$ is the square of the corresponding minor of $\mathbf H$, so $\mathbf H^{[2]}$ also has rank $n$. Entries of $D_k$ with two equal indices vanish, so $\mathbf H^{[2]}\operatorname{diag}(\lambda)\mathbf H^{\top}=0$. The row spaces of $\mathbf H^{[2]}\operatorname{diag}(\lambda)$ and $\mathbf H$ are orthogonal subspaces of $\F^N$ of dimension $n$ for the nondegenerate standard bilinear form, so $N\ge2n$. This is the isotropy argument of Mazumder (\cite{Ma}, Appendix~B), there stated over $\F_2$.
+
+\emph{Equality without $\F_4$.} Suppose $\F\not\supseteq\F_4$ and $N=2n$. Adjoin cube roots of the $\lambda_i$ one at a time; each step has degree $1$ or $3$ (a cubic without a root is irreducible), so the resulting field $K$ has odd degree over $\F$ and contains no root of $x^2+x+1$, which would generate a quadratic subextension. Absorb the roots into the columns and let $C\subseteq K^N$ be the row space of $\mathbf H$, and $C^{[2]}$ the span of entrywise squares of its vectors, which is the row space of $\mathbf H^{[2]}$. The argument above gives $C^{[2]}\subseteq C^\perp$, with equality by dimensions. Squaring preserves orthogonality ($u^{[2]}\cdot v^{[2]}=(u\cdot v)^2$) and, by minors, dimension, so $(C^\perp)^{[2]}=(C^{[2]})^\perp$, whence $C^{[4]}=C$. Raising the reduced row echelon basis of $C$ to the fourth power entrywise gives a reduced row echelon basis of $C^{[4]}=C$, so by uniqueness every entry satisfies $x^4=x$; in $K$ this forces $x\in\{0,1\}$. Then $C=C^{[2]}=C^\perp$, and for $c\in C$ we get $(\sum_ic_i)^2=c\cdot c=0$, so the all-ones vector lies in $C^\perp=C$. So some nonzero functional $f$ takes the value $1$ on every rescaled column. Contracting $D_k$ with $f$ gives $\mathbf H\mathbf H^{\top}=0$ by $C\subseteq C^\perp$, contradicting conciseness over $K$. Hence $N\ge6k+1$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:every}]
+By Theorem~\ref{thm:char2}, $\rk_{s,\F}(D_k)-\rk_\F(D_k)\ge6k-5k=k$, and $\ge k+1$ without $\F_4$. In characteristic different from two, \cite[Theorem~1]{Own} with $r=0$ gives $s$ copies of Lovitz's tensor with rank $55s$ and weighted symmetric rank $56s$, a gap of $s$.
+\end{proof}
+
+\section{Border rank: proof of Proposition~\ref{prop:border}}
+
+\begin{proof}[Proof of Proposition~\ref{prop:border}]
+For one block with basis $x,y,z$ and $t\ne0$,
+\[
+(x+ty+tz)^{\otimes3}+(x+ty)^{\otimes3}+(x+tz)^{\otimes3}+x^{\otimes3}=t^2D+t^3E,
+\]
+where by inclusion--exclusion only words using both $y$ and $z$ survive: the six permutations of $x,y,z$ with coefficient $t^2$ and the six mixed words in $y,z$ (forming $E$) with coefficient $t^3$. Substituting $t=\theta^3$ and dividing by $\theta^6$ writes $D+\theta^3E$ as a sum of four cubes for every $\theta\ne0$. Using the same parameter in all blocks gives symmetric border rank at most $4k$. For the lower bound, map all first-slot block bases onto one space $A\cong L^3$, where $L$ is the field; this does not increase border rank. For $T'\in A\otimes B\otimes C$ define $\Lambda_{T'}:A\otimes B^*\to\Lambda^2A\otimes C$ by $\Lambda_{a\otimes b\otimes c}(v\otimes g)=(v\wedge a)\otimes g(b)c$. A product gives rank at most two, so border rank is at least $\operatorname{rank}\Lambda_{T'}/2$. On one block, identifying $\Lambda^2A$ with the missing index, $\Lambda$ becomes $X\mapsto X^{\top}+(\operatorname{tr}X)I_3$ on $3\times3$ matrices, whose kernel is the scalar matrices as $3=1$; so its rank is $8$. Different blocks use disjoint coordinates of $B^*$ and $C$, so the rank is $8k$, and the border rank is at least $4k$. Since symmetric border rank is at least border rank, both equal $4k$. For $k=1$ the lower bound is \cite[Section~3]{KM} and \cite[Lemma~1.13]{DM}.
+\end{proof}
+
+\section{Verification and scope}
+
+The proofs of the symmetric-rank values, of $\rk_\F(D_k)\le5k$ and of Proposition~\ref{prop:border} are complete for every $k$ and use no computation; the equality $\rk_\F(D_k)=5k$ is claimed only for $k=1$ (Remark~\ref{rem:additivity}). The archive contains two Python programs using exact arithmetic over $\F_2$ and $\F_4$ and the standard library only; each fails with an assertion on any mismatch and refuses \texttt{python3 -O}. The first, \texttt{verify/verify\_char2.py}, checks the five-product decomposition of $D$, the six-cube identity over $\F_4$, the binary lists of $7,13,19,25$ cubes for $D_1,\dots,D_4$ built as in the proof, the identity $\mathbf H^{[2]}\operatorname{diag}(\lambda)\mathbf H^{\top}=0$ with $\operatorname{rank}\mathbf H^{[2]}=n$ for these decompositions, the relations $C^{[2]}=C^\perp$ and $C^{[4]}=C$ for the six-cube decomposition, the four-cube identity, and the folded flattening ranks $8,16,24,32$ (the rank of a $0/1$ matrix over $\F_2$ is its rank over every field of characteristic two). The second, \texttt{verify/stress.py}, recomputes by exhaustion with a separate implementation of $\F_4$ that the least number of weighted cubes summing to $D$ is $7$ over $\F_2$ and $6$ over $\F_4$, and, by running over all $2^{22}$ elements of the kernel of the cube map of $\F_2^6$, that the least number for $D_2$ over $\F_2$ is $13$; it checks three boundary cases and runs 7 mutation tests. Run \texttt{bash verify/run\_all.sh} from the archive root; on an Apple M5 Max laptop (macOS, Python 3.15, one thread) it takes about five seconds. The logs of a run from a fresh copy of the archive are in \texttt{logs/}. The programs check specific identities and small cases, not the general lower bounds.
+
+\emph{Scope.} Rank additivity for $D_k$ is not claimed (Remark~\ref{rem:additivity}). The lower bounds rest on the written proofs, which were checked by AI referees in an earlier version of this material and have not been peer reviewed. We did not read the full text of \cite{ZHSX} or the preprint \cite{Sh24}; they are described from the abstract of \cite{ZHSX} and from Table~1 of \cite{Lo}. We did not read \cite{CH}; its bound is used as stated in \cite{Ma}. We could not read \cite{SZH}. The reference \cite{Liu} has no DOI or arXiv identifier. Corollary~\ref{cor:every} for characteristic different from two rests on the author's preprint \cite{Own}.
+
+\section*{Use of AI tools}
+Text and code were produced with substantial help from AI systems (Google Gemini, Anthropic Claude and OpenAI ChatGPT); the author directed the work and takes responsibility for it.
+
+\hbadness=2000
+\begin{thebibliography}{99}
+
+\bibitem{BPR} J.~Buczy\'nski, E.~Postinghel, and F.~Rupniewski, \emph{On Strassen's rank additivity for small three-way tensors}, SIAM J. Matrix Anal. Appl. \textbf{41} (2020), no.~1, 106--133, doi:10.1137/19M1243099; arXiv:1902.06582v2.
+
+\bibitem{CH} E.~T. Campbell and M.~Howard, \emph{Unified framework for magic state distillation and multiqubit gate synthesis with reduced resource cost}, Phys. Rev. A \textbf{95} (2017), 022316, doi:10.1103/PhysRevA.95.022316; arXiv:1606.01904v5. Not read; used as stated in \cite{Ma}.
+
+\bibitem{CGLM} P.~Comon, G.~Golub, L.-H. Lim, and B.~Mourrain, \emph{Symmetric tensors and symmetric tensor rank}, SIAM J. Matrix Anal. Appl. \textbf{30} (2008), no.~3, 1254--1279, doi:10.1137/060661569.
+
+\bibitem{DM} H.~Derksen and V.~Makam, \emph{Explicit tensors of border rank at least $2d-2$ in $K^d\otimes K^d\otimes K^d$ in arbitrary characteristic}, arXiv:1709.06131v1 (2017).
+
+\bibitem{Dr} J.~Draisma, \emph{Erratum: A counterexample to Comon's conjecture}, SIAM J. Appl. Algebra Geom. \textbf{8} (2024), no.~1, 225, doi:10.1137/23M1623781.
+
+\bibitem{KM} S.~Krishna and V.~Makam, \emph{On the tensor rank of the $3\times3$ permanent and determinant}, Electron. J. Linear Algebra \textbf{37} (2021), 425--433, doi:10.13001/ela.2021.5107; arXiv:1801.00496v1.
+
+\bibitem{LT} J.~M. Landsberg and Z.~Teitler, \emph{On the ranks and border ranks of symmetric tensors}, Found. Comput. Math. \textbf{10} (2010), no.~3, 339--366, doi:10.1007/s10208-009-9055-3.
+
+\bibitem{Li} J.~Li, \emph{The Comon rank gap of a third-order symmetric tensor can exceed one}, arXiv:2610.01660v1 (2026).
+
+\bibitem{Liu} Y.~Liu, \emph{The border rank of the five-row permanent}, preprint hexagon:2611.01116v1 (26 November 2026), \url{https://hexagonmath.org/pdf/2611.01116v1}.
+
+\bibitem{Lo} B.~Lovitz, \emph{A $27\times27\times27$ counterexample to Comon's conjecture}, arXiv:2609.28292v1 (2026).
+
+\bibitem{Ma} A.~R. Mazumder, \emph{Exact $T$-counts of CCZ layers from an isotropy bound}, arXiv:2610.01024v3 (2026).
+
+\bibitem{OwnDel} A.~R. Pullagurla, \emph{Removing a rank-one slice along a minimum cover need not lower the rank of a tensor direct sum; deletion-free bounds on savings}, version~2, Zenodo (2026), doi:10.5281/zenodo.25571820.
+
+\bibitem{OwnF2} A.~R. Pullagurla, \emph{Strassen's rank additivity holds over every field when one tensor has rank at most eight, with exact binary ranks and Waring thresholds}, Zenodo (2026), doi:10.5281/zenodo.25586963.
+
+\bibitem{Own} A.~R. Pullagurla, \emph{Exact ranks of direct sums of two counterexamples to Comon's conjecture}, Zenodo (2026), doi:10.5281/zenodo.25574273.
+
+\bibitem{Sh18} Y.~Shitov, \emph{A counterexample to Comon's conjecture}, SIAM J. Appl. Algebra Geom. \textbf{2} (2018), no.~3, 428--443, doi:10.1137/17M1131970; arXiv:1705.08740v2.
+
+\bibitem{Sh24} Y.~Shitov, \emph{Higher rank substitutions for tensor decompositions. II. Comon's conjecture}, preprint (2024), doi:10.13140/RG.2.2.17574.13125.
+
+\bibitem{SZH} X.~Song, B.~Zheng, and R.~Huang, \emph{The symmetric rank and decomposition of $m$-order $n$-dimensional ($n=2,3,4$) symmetric tensors over the binary field}, Linear Algebra Appl. \textbf{653} (2022), 1--32, doi:10.1016/j.laa.2022.07.013. Not read.
+
+\bibitem{St} S.~Stavrou, \emph{Canonical forms of order-$k$ ($k=2,3,4$) symmetric tensors of format $3\times\cdots\times3$ over prime fields}, arXiv:1302.5005v2 (2013).
+
+\bibitem{ZHSX} B.~Zheng, R.~Huang, X.~Song, and J.~Xu, \emph{On Comon's conjecture over arbitrary fields}, Linear Algebra Appl. \textbf{587} (2020), 228--242, doi:10.1016/j.laa.2019.11.010.
+
+\end{thebibliography}
+
+\end{document}

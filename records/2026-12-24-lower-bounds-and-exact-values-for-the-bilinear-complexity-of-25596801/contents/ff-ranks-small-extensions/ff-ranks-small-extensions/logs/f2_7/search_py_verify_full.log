@@ -1,0 +1,122 @@
+============================================================================
+  TARGET C INDEPENDENT PYTHON 3 STDLIB VERIFIER (ZERO FLOATS, <=4 WORKERS)
+  THEOREM: R_{F_2}(D) >= 19 FOR ALL 7D DIVISION ALGEBRAS D / F_2
+============================================================================
+
+>>> Running Steps 1-2 (Algebraic Proof + Code Classification + Stabilizer Audit) [verify_step1_2_codes.py] ...
+=== STEP 1: Exact Symbolic-Integer Proof for Even [19, 7, >=8]_2 Codes ===
+  [OK] Griesmer g_2(7, 10) = 23 > 19 => every even [19, 7, >=8]_2 code E has d(E) = 8.
+  [OK] Residual codes kill A_10 = 0 (Hamming 640 > 512) and A_14 = 0 (dim 6 > len 5).
+  [OK] Weight-18 killed: subcode E_0={x:x_p=0} has dim>=6>1, yet 18-w not in {8,12,16,18} for w in {8,12,16}.
+  [OK] Therefore E is doubly even with nonzero weights ONLY in {8, 12, 16}.
+  [OK] A_16 <= 1 (two distinct wt-16 words differ in <= 6 < 8 coords).
+  [OK] Exhaustive MacWilliams integer solve over all feasible (A_8, A_12, A_16): UNIQUE solution.
+       W(E) = 1 + 78 y^8 + 48 y^12 + 1 y^16
+       Dual B_0..B_6 = [1, 0, 0, 1, 20, 120, 280] (B_1=B_2=0, B_3=1, B_4=20).
+  [OK] Corollary: B_1 = 0 for ALL even [19, 7, >=8]_2 codes => NO even [18, 7, >=8]_2
+       and NO [n, 7, >=7]_2 code exists for n <= 17 (zero-padding would force B_1 >= 1).
+  [OK] g_2(6, 8) = 17 > 16 => dim K = 5, W(K) = 1 + 30 y^8 + y^16, B_1(K)=B_2(K)=0
+       => 16 columns of G_K are all 16 distinct vectors in {1} x F_2^4 => K = RM(1, 4) uniquely.
+
+=== STEP 2: Lossless Classification of [19, 7, 8]_2 and [18, 7, 7]_2 Codes ===
+  [OK] Scanned all 2,048 cosets of RM(1, 4): 28 bent cosets, 336 ordered bent pairs (56 unordered 2D bent subspaces).
+  [OK] ALL 336/336 ordered bent pairs explicitly verified permutation-equivalent to UNIQUE E_0!
+  [OK] E_0 explicitly verified permutation-equivalent to 5x-shortened binary Golay code G_24!
+  [OK] |Aut(E_0)| = 5760, distinct even [19,7,8]_2 codes = 19!/5760 = 21118941043200
+       Exact match with combinatorial count C(19,3)*(16!/|AGL(4,2)|)*336 = 21118941043200!
+  [OK] Aut(E_0) has EXACTLY 2 coordinate orbits: AG(2,4)=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15] (size 16), T_3=[16, 17, 18] (size 3).
+  [OK] EXACTLY 2 [18,7,>=7]_2 classes (all have d=7):
+       C_A: |Aut|=1920, distinct=3334569638400, W={0: 1, 7: 32, 8: 46, 11: 32, 12: 16, 16: 1}
+            d^perp=4, B_4..B_8=[20, 80, 200, 192, 246]
+            RREF basis hex = ['0x35c09', '0x1c60a', '0x26a0c', '0x33a90', '0x16ca0', '0x2a6c0', '0xff00']
+       C_B: |Aut|=360, distinct=17784371404800, W={0: 1, 7: 33, 8: 45, 11: 30, 12: 18, 15: 1}
+            d^perp=3, B_3..B_8=[1, 15, 90, 190, 195, 255]
+            RREF basis hex = ['0x2cd01', '0x19b02', '0x32e04', '0x31d48', '0x1b650', '0x2d360', '0x7f80']
+       Orbit-stabilizer sum = 3334569638400 + 17784371404800 = 21118941043200 == 19!/5760 EXACT.
+  [OK] D_4(C_A^perp) = 20 lines of AG(2,4) on {0..15} (5 parallel classes of 4 tetrads);
+       D_3(C_B^perp) = {{15,16,17}} uniquely.
+  [OK] Uncovered pairs: C_A has 1 ({16,17}), C_B has 0.
+  [OK] Uncovered triples: C_A has 96 (2 orbits: size 80 rep {0,1,2}, size 16 rep {0,16,17});
+                          C_B has 46 (2 orbits: size 45 rep {0,1,15}, size 1 rep {15,16,17}).
+  [OK] All 153 pairs under Aut(C_A): 3 orbits (1: {16,17}, 32: {0,16}, 120: {0,1}).
+
+=== STEP 2B: Complete Group-Theoretic Audit of All 7 Branches (35 Sub-Branches) ===
+  [OK] Stab_CA(0,1,16,17) = Stab_CA(0,1,2,16) (order 4): fixes {0,1,2,3,16,17} pointwise,
+       acts REGULARLY on {4,5,6,7}, {8,9,10,11}, {12,13,14,15}!
+  [OK] Stab_CB(0,15,16,17) = Stab_CB(0,1,15,16) (order 4): fixes {0,1,2,15,16,17} pointwise,
+       acts REGULARLY on {3,4,5,6}, {7,8,9,10}, {11,12,13,14}!
+  [OK] ALL 7 branches (35 sub-branches) verified 100% lossless, exhaustive, and non-interfering.
+  [DONE] Steps 1 & 2 elapsed: 6488 ms
+<<< PASSED verify_step1_2_codes.py in 6522 ms
+
+>>> Running Step 3 (All 7 MI Branches / 35 Sub-Branches in Mode A & Mode B) [verify_step3_mi_pairs.py] ...
+=== STEP 3: Pure-Python Lossless Exhaustion of ALL 7 MI Branches (35 Sub-Branches) ===
+  [Mode A: with D3/D4 pruning] Exhausted 35/35 sub-branches on 4 workers in 22171 ms
+  [Mode B: NO D3/D4 pruning] Exhausted 35/35 sub-branches on 4 workers in 70082 ms
+  [OK] EXACT 35/35 sub-branch solution-set match between Mode A and Mode B.
+       (A,A)_Br0: raw_sols=576 (nodes_A=134840, nodes_B=298588)
+       (A,A)_Br1: raw_sols=0 (nodes_A=29364, nodes_B=247164)
+       (A,A)_Br2: raw_sols=0 (nodes_A=59902, nodes_B=317081)
+       (A,B)_Br0: raw_sols=0 (nodes_A=92450, nodes_B=343567)
+       (A,B)_Br1: raw_sols=0 (nodes_A=89893, nodes_B=300063)
+       (B,B)_Br0: raw_sols=0 (nodes_A=38177, nodes_B=331678)
+       (B,B)_Br1: raw_sols=0 (nodes_A=112633, nodes_B=672592)
+  [OK] (A,A)_Br0 raw sub-branch counts = [120, 168, 102, 102, 84] (sum=576)
+       Exact weighted orbit-stabilizer sum = 120 + 168 + 4*(102+102+84) = 1440!
+  [OK] Orbit 0: size=480 cosets, stab=4, self_transpose=True, rep_pi=[0, 1, 2, 3, 4, 5, 12, 13, 8, 9, 15, 14, 11, 10, 7, 6, 16, 17]
+  [OK] Orbit 1: size=480 cosets, stab=4, self_transpose=True, rep_pi=[0, 1, 2, 3, 4, 5, 12, 13, 14, 15, 9, 8, 7, 6, 11, 10, 16, 17]
+  [OK] Orbit 2: size=480 cosets, stab=4, self_transpose=True, rep_pi=[0, 1, 3, 4, 2, 9, 8, 11, 7, 12, 5, 6, 15, 14, 10, 13, 16, 17]
+  [OK] Total distinct MI cosets around C_A = 1440 (3 x 480 == 1,440 EXACT.)
+  [OK] Prescan-c's 3 orbit reps match our 3 canonical orbits 1-to-1 (indices [0, 1, 2]).
+  [DONE] Saved verified MI orbits to <search run>/target_c_f2_7/py_verify/verified_mi_orbits.json
+<<< PASSED verify_step3_mi_pairs.py in 115382 ms
+
+>>> Running Steps 4-5 (Route 1 3-Mode Intersection + Route 2 GF(2) Spread-Set) [verify_step4_5_exclusions.py] ...
+=== STEP 4: PROOF ROUTE 1 (Pure 3-Mode Support Intersection — Direct 127x127 Check) ===
+  [OK] Expanded and independently 127x127 MI-verified all 1440 MI cosets around C_A.
+  [OK] 3-Mode Orbit 0 (480 cosets): 0 / 1,440 compatible 3rd cosets
+  [OK] 3-Mode Orbit 1 (480 cosets): 0 / 1,440 compatible 3rd cosets
+  [OK] 3-Mode Orbit 2 (480 cosets): 0 / 1,440 compatible 3rd cosets
+  [STEP 4 PASS] ZERO pairwise-intersecting triples of [18, 7, >=7]_2 codes exist. (849 ms)
+
+=== STEP 5: PROOF ROUTE 2 (Direct GF(2) Spread-Set Exclusion — Single-Pivot-Set) ===
+  [OK] ALL 3 orbits (786,432/786,432 vectors): Gray-code det7 verified against direct G1 diag(w) G2^T.
+  [OK] Positive control: planted C_A recovered in BOTH exact-spec and unrestricted wt>=7 modes.
+  [OK] Alternate pivot cross-check on Orbit 0 (v_0 = pi_0(u_0) in W_7(G_2)): 0 sols in both modes.
+  [OK] Orbit 0: dimW=18, |I|=94592 (EXACT match 94592), 7D_sols(spec)=0 [nodes=21291, C++=21291], 7D_sols(wt>=7)=0 [nodes=119722, C++=119722] (7901 ms)
+  [OK] Orbit 1: dimW=18, |I|=95040 (EXACT match 95040), 7D_sols(spec)=0 [nodes=25676, C++=25676], 7D_sols(wt>=7)=0 [nodes=119103, C++=119103] (5156 ms)
+  [OK] Orbit 2: dimW=18, |I|=96256 (EXACT match 96256), 7D_sols(spec)=0 [nodes=25257, C++=25257], 7D_sols(wt>=7)=0 [nodes=135691, C++=135691] (5306 ms)
+  [STEP 5 PASS] 0 / 3 orbits admit any 7D subspace in I(G_1, G_2) U {0}! (8020 ms; total 9356 ms)
+  [DONE] Saved exclusion verification results to <search run>/target_c_f2_7/py_verify/verified_exclusions.json
+<<< PASSED verify_step4_5_exclusions.py in 9440 ms
+
+>>> Running Step 6 (Same-Field GF(2) Positive Controls: F_4, F_8, F_32) [verify_step6_positive_controls.py] ...
+=== POSITIVE CONTROL 1: F_{2^2}/F_2 at [3, 2, 2]_2 (rank 3) ===
+  Unique [3,2,2]_2 code, |I(G_1,G_1)|=4/8, Single-Pivot-Set found 1 2D subspaces (2 nodes).
+  [OK] F_{2^2}/F_2 [3,2,2]_2: rank=3, k=2, d>=k VERIFIED, 0 Schur/MI failures, 0/6 singular mult matrices, unital isotope == FIELD F_{2^2} (unit=3, comm=True, assoc=True, primitive_elems=2).
+
+=== POSITIVE CONTROL 2: F_{2^3}/F_2 at [6, 3, 3]_2 (rank 6) ===
+  Unique [6,3,3]_2 class: W={0: 1, 3: 4, 4: 3}, |Aut|=24.
+  2-mode MI search over S_6: 15 MI cosets in 3 Aut-orbit(s): [1, 6, 8].
+  MI Orbit 0 (size 1): 3-mode survivors=15/15, |I|=28/64, Single-Pivot-Set found 8 3D subspaces (20 nodes).
+  [OK] F_{2^3}/F_2 [6,3,3]_2 Orbit 0: rank=6, k=3, d>=k VERIFIED, 0 Schur/MI failures, 0/14 singular mult matrices, unital isotope == FIELD F_{2^3} (unit=7, comm=True, assoc=True, primitive_elems=6).
+  MI Orbit 1 (size 6): 3-mode survivors=10/15, |I|=28/64, Single-Pivot-Set found 0 3D subspaces (10 nodes).
+  MI Orbit 2 (size 8): 3-mode survivors=9/15, |I|=26/64, Single-Pivot-Set found 2 3D subspaces (12 nodes).
+  [OK] F_{2^3}/F_2 [6,3,3]_2 Orbit 2: rank=6, k=3, d>=k VERIFIED, 0 Schur/MI failures, 0/14 singular mult matrices, unital isotope == FIELD F_{2^3} (unit=7, comm=True, assoc=True, primitive_elems=6).
+
+=== POSITIVE CONTROL 3: F_{2^5}/F_2 at [13, 5, 5]_2 (rank 13) ===
+  Constructed symmetric [13, 5, 5]_2 factor code C_1=C_2: W={0: 1, 5: 6, 6: 12, 7: 4, 8: 3, 9: 6}, self-MI VERIFIED.
+  |I(G_1, G_1)| = 3520/8192; Single-Pivot-Set solver (pivoting on wt-5 u_0=0xc52) blindly recovered 200 valid 5D subspace(s) in 67 ms (3076 nodes).
+  [OK] F_{2^5}/F_2 [13,5,5]_2 (Montgomery): rank=13, k=5, d>=k VERIFIED, 0 Schur/MI failures, 0/62 singular mult matrices, unital isotope == FIELD F_{2^5} (unit=1, comm=True, assoc=True, primitive_elems=30).
+  [OK] 5D semifield [13,5,5]_2 (blind sol #0): rank=13, k=5, d>=k VERIFIED, 0 Schur/MI failures, 0/62 singular mult matrices, unital isotope == proper 5D binary SEMIFIELD (unit=13, comm=True, assoc=False).
+  [OK] F_{2^5}/F_2 [13,5,5]_2 (blind sol #46): rank=13, k=5, d>=k VERIFIED, 0 Schur/MI failures, 0/62 singular mult matrices, unital isotope == FIELD F_{2^5} (unit=23, comm=True, assoc=True, primitive_elems=30).
+  [OK] Blind Single-Pivot-Set summary on [13,5,5]_2: found_field=True, found_semifield=True.
+
+[STEP 6 PASS] ALL 3 same-field GF(2) positive controls (F_4, F_8, F_32) PASSED in 252 ms.
+<<< PASSED verify_step6_positive_controls.py in 284 ms
+
+============================================================================
+  ALL 6 INDEPENDENT PYTHON VERIFICATION STAGES PASSED IN 131630 ms.
+  DIGIT-FOR-DIGIT MATCH WITH C++20 VERIFIER. ZERO DISCREPANCIES.
+  THEOREM VERIFIED: R_{F_2}(D) >= 19 FOR EVERY 7D DIVISION ALGEBRA D / F_2.
+============================================================================

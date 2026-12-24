@@ -1,0 +1,142 @@
+# bash verify/run_all.sh (fresh unzip)
+== python3 -B verify_singular_hessian.py
+1. Terracini ranks
+  ok: four ternary cubes: differential rank 10 of 10
+  ok: five quaternary cubes: differential rank 20 of 20
+2. Five-term Perazzo degeneration
+  ok: the five binary cubes have a one-dimensional space of dependences
+  ok: every dependence coefficient is nonzero: ['-3', '6', '3', '-1', '1']
+  ok: 3 sum c_i L_i^2 H_i = P
+  ok: sum c_i L_i^3 = 0
+  ok: 7 variables: 3 cubes + one cubic in span(a,b,w1,w2) = P + g + u q1 + v q2 + O(eps)
+  ok: 6 variables: 3 cubes + one cubic in span(a,w1,w2) = P + alpha a^3 + u beta a^2 + v gamma a^2 + O(eps)
+3. Absorption of terms of degree >= 2 in (u, v)
+  ok: shift involves only a, b, u, v (invertible change of x, y, z)
+  ok: shift involves only a, b, u, v (invertible change of x, y, z)
+  ok: shift involves only a, b, u, v (invertible change of x, y, z)
+  ok: P + D = P(x+alpha, y+beta, z+gamma) + [part of D of degree <= 1 in u, v]
+  ok: remaining part has the shape g(a,b) + u q1 + v q2
+4. Four squares for sum x_i C_i(y) + D(y)
+  ok: the four squares are linearly independent
+  ok: the four squares are apolar to the pencil <y1^2-y3^2, y2^2-y3^2>
+  ok: 4 cubes + one ternary cubic in y = sum M_j l_j^2 + D(y) + O(eps)
+DONE: every assertion held
+== python3 -B verify_border_examples.py
+Example A, n = 4
+  ok: t_i(e) = 1 for every i
+  ok: PQ = I
+  ok: I - QP has rank one
+  ok: I - QP = k g
+  ok: P k = 0
+  ok: leading column map pi has rank 3 >= 3
+  ok: some commutator is nonzero
+  ok: the two-forms R(x, y) have no common linear factor
+  ok: q(x)(e) = 0 for every basis x
+  ok: B(e, pi(x)) = 0 for every basis x
+  ok: the bordered matrices D_x commute
+  ok: lambda(D_v^3 (e, 0)) = F(v) identically
+Example A, n = 6
+  ok: t_i(e) = 1 for every i
+  ok: PQ = I
+  ok: I - QP has rank one
+  ok: I - QP = k g
+  ok: P k = 0
+  ok: leading column map pi has rank 5 >= 3
+  ok: some commutator is nonzero
+  ok: the two-forms R(x, y) have no common linear factor
+  ok: q(x)(e) = 0 for every basis x
+  ok: B(e, pi(x)) = 0 for every basis x
+  ok: the bordered matrices D_x commute
+  ok: lambda(D_v^3 (e, 0)) = F(v) identically
+Example B: x1^3 + x2^3 + x3^3 + z^2 (x1 + x2 + x3)
+  ok: the polar at e is nonsingular (det = 1)
+  ok: some commutator is nonzero, so ordinary border rank >= 5
+  ok: the two-forms R(x, y) have the common factor dz, and only it
+  ok: H = {z = 0} is closed under the product
+  ok: x1^3 + x2^3 + x3^3 + ((z + s sigma)^3 - z^3)/(3s) = F + O(s): symmetric border rank <= 5
+DONE: every assertion held
+== python3 -B verify_noncommuting.py
+Example A, n = 4: exact five-term decomposition, no parameter
+  ok: every linear form is nonzero at e
+  ok: identities (a)-(e) hold
+  ok: b p_z = 0 and q_z e = 0, so b' = b and a' = e
+  ok: the contraction returns F exactly
+Example B: F = x1^3 + x2^3 + x3^3 + z^2 (x1 + x2 + x3), five-term family F_s
+  ok: T is the polarization of F
+  ok: the polar at e = (1,1,1,1) is nonsingular (det = 2/3)
+  ok: for z = (1,2,3,5) some commutator [L_y, L_z] is nonzero, y = basis vector 0
+  ok: that limiting commutator has rank two
+  ok: every linear form is nonzero at e
+  ok: s = 10^-1: PQ = I, Pk = 0, gQ = 0, gk = 1
+  ok: s = 10^-1: the bordered matrices D_x commute
+  ok: s = 10^-1: [M_x, M_y] = p_y q_x - p_x q_y
+  ok: s = 10^-1: b' p_z = 0 and q_z a' = 0 (b p_z = -54/221, q_z e = 0)
+  ok: s = 10^-1: block contraction = sum of five weighted cubes of the normalized forms
+    s = 10^-1: max |coefficient of G_s - F| = 5292400/30769223 (about 1.720e-01); |p|^2 |q|^2 = 7.081e+01
+  ok: s = 10^-2: PQ = I, Pk = 0, gQ = 0, gk = 1
+  ok: s = 10^-2: the bordered matrices D_x commute
+  ok: s = 10^-2: [M_x, M_y] = p_y q_x - p_x q_y
+  ok: s = 10^-2: b' p_z = 0 and q_z a' = 0 (b p_z = -54/20291, q_z e = 0)
+  ok: s = 10^-2: block contraction = sum of five weighted cubes of the normalized forms
+    s = 10^-2: max |coefficient of G_s - F| = 4620856000/234537680723 (about 1.970e-02); |p|^2 |q|^2 = 4.467e+01
+  ok: s = 10^-3: PQ = I, Pk = 0, gQ = 0, gk = 1
+  ok: s = 10^-3: the bordered matrices D_x commute
+  ok: s = 10^-3: [M_x, M_y] = p_y q_x - p_x q_y
+  ok: s = 10^-3: b' p_z = 0 and q_z a' = 0 (b p_z = -54/2002991, q_z e = 0)
+  ok: s = 10^-3: block contraction = sum of five weighted cubes of the normalized forms
+    s = 10^-3: max |coefficient of G_s - F| = 4558833760000/2282838889646723 (about 1.997e-03); |p|^2 |q|^2 = 4.316e+01
+  ok: s = 10^-4: PQ = I, Pk = 0, gQ = 0, gk = 1
+  ok: s = 10^-4: the bordered matrices D_x commute
+  ok: s = 10^-4: [M_x, M_y] = p_y q_x - p_x q_y
+  ok: s = 10^-4: b' p_z = 0 and q_z a' = 0 (b p_z = -54/200029991, q_z e = 0)
+  ok: s = 10^-4: block contraction = sum of five weighted cubes of the normalized forms
+    s = 10^-4: max |coefficient of G_s - F| = 4552682857600000/22766829088186406723 (about 2.000e-04); |p|^2 |q|^2 = 4.302e+01
+  ok: s = 10^-5: PQ = I, Pk = 0, gQ = 0, gk = 1
+  ok: s = 10^-5: the bordered matrices D_x commute
+  ok: s = 10^-5: [M_x, M_y] = p_y q_x - p_x q_y
+  ok: s = 10^-5: b' p_z = 0 and q_z a' = 0 (b p_z = -54/20000299991, q_z e = 0)
+  ok: s = 10^-5: block contraction = sum of five weighted cubes of the normalized forms
+    s = 10^-5: max |coefficient of G_s - F| = 4552068280576000000/227606828108810864006723 (about 2.000e-05); |p|^2 |q|^2 = 4.300e+01
+  ok: s = 10^-6: PQ = I, Pk = 0, gQ = 0, gk = 1
+  ok: s = 10^-6: the bordered matrices D_x commute
+  ok: s = 10^-6: [M_x, M_y] = p_y q_x - p_x q_y
+  ok: s = 10^-6: b' p_z = 0 and q_z a' = 0 (b p_z = -54/2000002999991, q_z e = 0)
+  ok: s = 10^-6: block contraction = sum of five weighted cubes of the normalized forms
+    s = 10^-6: max |coefficient of G_s - F| = 4552006828005760000000/2276006828010881008640006723 (about 2.000e-06); |p|^2 |q|^2 = 4.300e+01
+  ok: the coefficient error decreases strictly along s = 10^-1, ..., 10^-6
+  ok: the coefficient error at s = 10^-6 is below 10^-4
+  ok: the coefficient error is below 3s at each s = 10^-m
+DONE: every assertion held
+== python3 -B stress.py (mutation runs and -O refusal included)
+1. Example B recomputed by finite differences
+  ok: finite-difference polarization agrees with the tensor used by verify_noncommuting.py
+  ok: polar at (1,1,1,0) has determinant 1
+  ok: some commutator two-form is nonzero
+  ok: every two-form vanishes on the hyperplane z = 0, so dz is a common linear factor
+  ok: five other covectors are not common factors
+2. Step 6 recomputed from the products at s = 10^-3
+  ok: construction identities hold
+  ok: matrix-power evaluation equals the polynomial of verify_noncommuting.py at 20 points
+  ok: b L_x^3 e = F(x) at the same 20 points
+3. Step 0 on x1^3 + x2^3 + x3^3 + x4^3
+  ok: PQ = QP = I for four terms
+  ok: the normalized slices commute
+  ok: the operators L_x commute
+4. Mutation tests
+  ok: control: the unmutated family passes the convergence test
+  ok: mutation rejected: weight of z^3 changed by 1%
+  ok: mutation rejected: target coefficient of x1^3 doubled
+  ok: mutation rejected: sign of the commutator identity flipped
+  ok: mutation rejected: corrections b' -> b, a' -> e
+  ok: mutation rejected: reference point (0,0,0,1) with singular polar
+  ok: mutation rejected: reference point (1,1,1,0) where the form z vanishes
+  ok: mutation rejected: verify_noncommuting.py --mutate
+  ok: mutation rejected: verify_border_examples.py --mutate
+  ok: mutation rejected: verify_singular_hessian.py --mutate
+5. Refusal of python -O
+  ok: verify_noncommuting.py refuses python -O
+  ok: verify_border_examples.py refuses python -O
+  ok: verify_singular_hessian.py refuses python -O
+  ok: stress.py refuses python -O
+stress: all assertions held; independent recomputations agree; 9 mutations rejected.
+ALL PROGRAMS EXITED 0

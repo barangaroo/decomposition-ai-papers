@@ -1,0 +1,26 @@
+# (cd verify && python3 -B stress.py)  (fresh unzip, 2026-12-24T07:56Z, arm64)
+1. facet methods A and B agree: s_a = 10326077207677695382446455064869294145234191232169/27303782903975502326496637288617224793776935858728 (156 facets)
+2. base case: +-e_i give squared cutoff exactly 1/5 in both facet methods
+3. boundary: every 20-row subset has squared cutoff <= 0.1630 < 3/8
+4. base case: both hole programs return 0 for +-e_i at b = 1/6 < 1/5
+4b. nonzero base cases: e_1 at b = 1/4, exact 27/32, second program 0.9721; +-e_1 at b = 1/4, exact 11/16, second program 0.8093, first program 0.9825
+5. Monte Carlo (numerical only): hole(2/5) ~ 5.33e-05 +- 9.4e-06; certified bounds 8.604e-05 (B), 1.312e-04 (A)
+6. mutation 'cutoff claimed above its value': rejected
+6. mutation '20 rows': rejected
+6. mutation 'first hole program, halved budget': rejected
+6. mutation 'second hole program, level 3': rejected
+2. band [189/500, 191/500]: hole <= 14298456/13194139533312 < 1/900000; cap > 4.189955e-06 > 1/240000; ratio < 240000/900000
+2. band [191/500, 97/250]: hole <= 145354832/13194139533312 < 1/90000; cap > 2.289113e-05 > 1/45000; ratio < 45000/90000
+2. band [97/250, 197/500]: hole <= 677102408/13194139533312 < 1/19000; cap > 7.786892e-05 > 1/13000; ratio < 13000/19000
+6. mutation 'check21 band table: tangent radius 18/100 in band 4': rejected
+6. mutation 'check21 band table: band end 41/100 > 2/5': rejected
+6. mutation 'check21b: hole at 2/5 against the cap at 191/500': rejected
+6. mutation 'cap taken at s = 3/8': rejected
+6. mutation 'row norm above scale (second program)': rejected
+6. mutation 'row norm above scale (first program)': rejected
+6. mutation 'row norm above scale (input check)': rejected
+6. mutation 'signs of half the rows flipped': rejected
+all assertions held: 12/12 mutations rejected
+real 51.07
+user 50.35
+sys 0.32

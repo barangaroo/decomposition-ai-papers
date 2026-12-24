@@ -1,0 +1,79 @@
+== build
+c++ -std=c++20 -O3 -Wall -Wextra -pthread search/cpp/verify_f2_7_lb19_theorem.cpp -o build/verify_f2_7_lb19_theorem
+cc -O3 audit/mi_search.c -o build/mi_search
+== audit: MI-partner search on punctures [01 00] (background, 4 at a time, ~70 CPU-s each)
+== search C++: full end-to-end verifier (JOBS=4 threads)
+============================================================================
+  TARGET C VERIFIER: R_{F_2}(D) >= 19 FOR ALL 7D DIVISION ALGEBRAS D / F_2
+============================================================================
+[STEP 1 PASS] Exact algebraic weight enumerator W(E)=1+78y^8+48y^12+y^16, B_1=B_2=0, B_3=1, B_4=20, K=RM(1,4).
+[STEP 2 PASS] Unique [19,7,8]_2 E_0 (336/336 equiv, |Aut|=5,760); exact 2 [18,7,7]_2 classes:
+              C_A (|Aut|=1,920, distinct=3334569638400), C_B (|Aut|=360, distinct=17784371404800), sum=21118941043200.
+[STEP 3 PASS] Exhausted ALL 35 lossless sub-branches on 4 threads in BOTH modes:
+              Mode A (with D3/D4): 339 ms; Mode B (NO D3/D4): 1308 ms (EXACT MATCH.)
+              (A,A)_Br0: raw_sols=576 (nodes_A=134840, nodes_B=298588)
+              (A,A)_Br1: raw_sols=0 (nodes_A=29364, nodes_B=247164)
+              (A,A)_Br2: raw_sols=0 (nodes_A=59902, nodes_B=317081)
+              (A,B)_Br0: raw_sols=0 (nodes_A=92450, nodes_B=343567)
+              (A,B)_Br1: raw_sols=0 (nodes_A=89893, nodes_B=300063)
+              (B,B)_Br0: raw_sols=0 (nodes_A=38177, nodes_B=331678)
+              (B,B)_Br1: raw_sols=0 (nodes_A=112633, nodes_B=672592)
+              3-Mode Orbit 0 (480 cosets): 0 / 1440 compatible 3rd cosets
+              3-Mode Orbit 1 (480 cosets): 0 / 1440 compatible 3rd cosets
+              3-Mode Orbit 2 (480 cosets): 0 / 1440 compatible 3rd cosets
+[STEP 4 PASS] PROOF ROUTE 1 (3-Mode Support Intersection): 0 / 1,440 compatible 3rd cosets
+              for ALL 3 MI pair orbits (direct 127x127 check in 0 ms) =>
+              ZERO pairwise-intersecting triples of [18,7,>=7]_2 codes exist.
+              Orbit 0 (480 cosets, stab=4, dimW=18, |I|=94592): 7D_sols(spec)=0 [21291 nodes], 7D_sols(wt>=7)=0 [119722 nodes]
+              Orbit 1 (480 cosets, stab=4, dimW=18, |I|=95040): 7D_sols(spec)=0 [25676 nodes], 7D_sols(wt>=7)=0 [119103 nodes]
+              Orbit 2 (480 cosets, stab=4, dimW=18, |I|=96256): 7D_sols(spec)=0 [25257 nodes], 7D_sols(wt>=7)=0 [135691 nodes]
+[STEP 5 PASS] PROOF ROUTE 2 (GF(2) Spread-Set Exclusion): 0 / 3 orbits admit any 7D
+              subspace in I(G1, G2) U {0} (verified both spec & wt>=7, + positive control, 308 ms).
+============================================================================
+  ALL VERIFICATION STEPS PASSED WITH ZERO ERRORS IN 13755 ms.
+  THEOREM PROVED: R_{F_2}(D) >= 19 FOR ALL 7D DIVISION ALGEBRAS D / F_2.
+============================================================================
+PASS f2_7: C++ step 1: W(E)=1+78y^8+48y^12+y^16 forced, B1=B2=0, K=RM(1,4)
+PASS f2_7: C++ step 2: unique even [19,7,8]_2 (|Aut|=5760); exactly 2 classes of [18,7,7]_2; mass 18!/1920+18!/360=19!/5760=21118941043200
+PASS f2_7: C++ step 3: all 35 MI sub-branches exhausted, 2 modes agree; 576 raw sols only in (A,A)_Br0 -> 3 orbits, 1440 MI cosets
+PASS f2_7: C++ step 4 (Route 1): 0/1440 compatible third codes for each of 3 MI orbits => no pairwise-MI triple
+PASS f2_7: C++ step 5 (Route 2): 0 seven-dim subspaces in I(G1,G2) on all 3 orbits (planted-C_A positive control recovered)
+== search Python (stdlib): steps 1-2, 4-5, 6
+  [OK] Stab_CB(0,15,16,17) = Stab_CB(0,1,15,16) (order 4): fixes {0,1,2,15,16,17} pointwise,
+       acts REGULARLY on {3,4,5,6}, {7,8,9,10}, {11,12,13,14}!
+  [OK] ALL 7 branches (35 sub-branches) verified 100% lossless, exhaustive, and non-interfering.
+  [DONE] Steps 1 & 2 elapsed: 3738 ms
+PASS f2_7: Python steps 1-2: classification + mass formula (5760 / 1920 / 360) + 35-sub-branch stabilizer audit
+  [OK] Orbit 2: dimW=18, |I|=96256 (EXACT match 96256), 7D_sols(spec)=0 [nodes=25257, C++=25257], 7D_sols(wt>=7)=0 [nodes=135691, C++=135691] (3504 ms)
+  [STEP 5 PASS] 0 / 3 orbits admit any 7D subspace in I(G_1, G_2) U {0}! (5244 ms; total 6299 ms)
+  [DONE] Saved exclusion verification results to build/py/verified_exclusions.json
+PASS f2_7: Python steps 4-5: Route 1 (0/1440 x3) and Route 2 (0 subspaces x3, planted control OK), from data/f2_7/verified_mi_orbits.json
+
+[STEP 6 PASS] ALL 3 same-field GF(2) positive controls (F_4, F_8, F_32) PASSED in 155 ms.
+PASS f2_7: Python step 6 positive controls: F_4 (rank 3), F_8 (rank 6), F_32 (rank 13: 200 5D subspaces incl. field and a non-assoc. semifield)
+== search PySAT/CaDiCaL 1.9.5 cross-check of the 35 MI sub-branches (~30 CPU-s)
+ALL 35/35 SUB-BRANCHES INDEPENDENTLY VERIFIED BY CaDiCaL195 IN 40.37s.
+PASS f2_7: [needs PySAT] CaDiCaL 1.9.5 via pysat.solvers.Cadical195: 5/5 SAT in (A,A)_Br0, 30/30 UNSAT elsewhere
+== audit: regenerate inputs from the extended Golay code
+PASS f2_7: audit inputs regenerated identically; E0 = shortened G24, W=1+78y^8+48y^12+y^16; 3 C_A-type + 16 C_B-type punctures
+bent cosets: 28
+ordered admissible pairs: 336
+orbit size of first pair under <AGL(4,2), S3>: 336 of 336
+PASS f2_7: audit uniqueness of even [19,7,8]_2: 28 bent cosets, 336 pairs, one orbit under AGL(4,2)xS3
+PASS f2_7: audit positive control ctrl_f2_3: 15 MI partners, 147 MI triples, 24 division triples
+PASS f2_7: audit positive control ctrl_f2_4: 314 MI partners, 17454 MI triples, 940 division triples
+== audit: waiting for puncture searches
+C1: n=18 k=7 d(C1)=7
+search nodes=26022907  MI partner codes C2 (dim 7, d>=7): 1440
+C1 self-MI: 0
+  enumerator #0 (1440 codes): A0=1 A7=32 A8=46 A11=32 A12=16 A16=1
+ordered MI pairs (C2,C3) within partner set => pairwise-MI triples with C1: 0
+of which satisfy division condition (C3\0 subset of I(G1,G2)): 0
+PASS f2_7: audit symmetry-free search, C1 = puncture 01 of E0: 1440 MI partners, 0 MI triples, 0 division triples
+C1: n=18 k=7 d(C1)=7
+search nodes=24403236  MI partner codes C2 (dim 7, d>=7): 0
+C1 self-MI: 0
+ordered MI pairs (C2,C3) within partner set => pairwise-MI triples with C1: 0
+of which satisfy division condition (C3\0 subset of I(G1,G2)): 0
+PASS f2_7: audit symmetry-free search, C1 = puncture 00 of E0: 0 MI partners, 0 MI triples, 0 division triples
+== quick.sh f2_7 finished in 115 s wall (JOBS=4), failures: 0

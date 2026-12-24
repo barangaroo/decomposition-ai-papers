@@ -1,0 +1,80 @@
+# PYTHON=/usr/bin/python3 bash run_all.sh  (fresh unzip, 2026-12-24T21:59+0800)
+# hardware: an Apple M5 Max with Python 3.9.6, NumPy 2.0.2 and Apple clang 21.0.0
+
+== Family bound and comparison numbers (Theorem 1, Table I)
+d=3 p=9 lower=324 new=360 Baumert=363 floor(theta^(d+1))=361
+d=4 p=17 lower=39304 new=41752 Baumert=41759 floor(theta^(d+1))=42498
+d=5 p=33 lower=18974736 new=19567680 Baumert=19567695 floor(theta^(d+1))=19906000
+d=6 p=65 lower=37129300000 new=37709445280 Baumert=37709445311 floor(theta^(d+1))=38142303694
+d=7 p=129 lower=294929514414144 new=297233651245440 Baumert=297233651245503 floor(theta^(d+1))=299200611539768
+d=8 p=257 lower=9478548420034789504 new=9515573999800550272 Baumert=9515573999800550399 floor(theta^(d+1))=9549532842665857277
+C_9: floor(theta^4), floor(theta^5), floor(theta^6) = 361 1575 6870
+d=3 p=9: 72 templates, 144 compatible pairs on two axes, 0 compatible triples
+d=4 p=17: 816 templates, 1632 compatible pairs on two axes, 0 compatible triples
+all assertions hold; 37.6 s
+floor(theta(C_9)^4) = 361
+floor(theta(C_9)^5) = 1575
+floor(theta(C_9)^6) = 6870
+
+== Planar-slice certificates (Theorem 2): verifier 1, global part and all planar rows
+4 global and line checks passed; bound conditional on plane inequality 882358762021/2500000000 352.9435048084
+checked 73913875 planar rows; minimum nonempty exact slack 15983
+5 global and line checks passed; bound conditional on plane inequality 15479790808149/10000000000 1547.9790808149
+checked 73913875 planar rows; minimum nonempty exact slack 16011
+6 global and line checks passed; bound conditional on plane inequality 1356930740227/200000000 6784.653701135
+checked 73913875 planar rows; minimum nonempty exact slack 13994
+
+== Planar-slice certificates (Theorem 2): verifier 2, direct displacement enumeration and row-sequence census
+4 6561 882358762021/2500000000
+5 59049 15479790808149/10000000000
+6 531441 1356930740227/200000000
+trace of the ninth power of the row-compatibility matrix 22909432780
+labeled independent sets 22909432780, checked representatives 411346408
+minimum nonempty exact slack 15983
+minimum nonempty exact slack 16011
+trace of the ninth power of the row-compatibility matrix 22909432780
+labeled independent sets 22909432780, checked representatives 411346408
+minimum nonempty exact slack 13994
+
+== Planar-slice certificates: mutation test
+power 4: both mutants rejected by both verifiers
+power 5: both mutants rejected by both verifiers
+power 6: both mutants rejected by both verifiers
+
+== Translation-invariant codes (Theorem 3): primary replays
+747 total; 548 admissible free kernels
+Admissible labelled subgroups 757000 ; inadmissible 125090
+545 integer certificates; 3 remaining: 1-10-22 1-11-23 1-13-19
+Largest conditional upper 36099271527/1900000000 18.999616593157896
+75 used integral facets checked on all residue histograms
+1-10-22 180499296133/9500000000 18.99992590873684
+1-11-23 3609959559/190000000 18.99978715263158
+1-13-19 180485890979/9500000000 18.998514839894735
+(4, 1) 40 ternary torsion spaces; {'certified classes': 11, 'certified subgroups': 4160, 'looped classes': 3, 'looped subgroups': 520}
+(3, 2) 80 ternary torsion spaces; {'certified classes': 19, 'certified subgroups': 8320, 'looped classes': 5, 'looped subgroups': 1040}
+(3, 1, 1) 160 ternary torsion spaces; {'certified classes': 23, 'certified subgroups': 16640, 'looped classes': 5, 'looped subgroups': 2080}
+(2, 2, 1) 240 ternary torsion spaces; {'certified classes': 25, 'certified subgroups': 24960, 'looped classes': 5, 'looped subgroups': 3120}
+(2, 1, 1, 1) 160 ternary torsion spaces; {'certified classes': 18, 'certified subgroups': 16640, 'looped classes': 5, 'looped subgroups': 2080}
+{'certified classes': 96, 'certified subgroups': 70720, 'looped classes': 23, 'looped subgroups': 8840} axis-containing subgroups: 62010
+Largest exact mixed conditional bound 899196203/47500000 in 2111-12112-01 18.93044637894737
+Elementary full-support conditional bound: 2116534851/118750000 17.823451376842105
+
+== Translation-invariant codes (Theorem 3): independent replays
+Partition of 12341 charts, orbit classes Counter({True: 548, False: 199}) and labelled masses Counter({True: 757000, False: 125090})
+545 exact conjugate-field duals: maximum 36099271527/1900000000 10-13-41
+histogram dual 1-10-22 180499296133/9500000000
+histogram dual 1-11-23 3609959559/190000000
+histogram dual 1-13-19 180485890979/9500000000
+rejected mutant 0-0-22
+rejected mutant 1-10-22
+2220075 histograms 103854 pair profiles 968 valid inequalities 968 sharp
+Mixed ambient orbit counts: {'bounded orbits': 96, 'bounded subgroups': 70720, 'looped orbits': 23, 'looped subgroups': 8840}
+Mixed subgroups with coordinate torsion: 62010
+Largest mixed conditional bound: 899196203/47500000
+Elementary subgroups: 105 with coordinate torsion, 16 full-support.
+Elementary full-support conditional bound: 2116534851/118750000
+
+All checks completed without assertion failures.
+real 84.97
+user 81.13
+sys 1.99

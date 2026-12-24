@@ -1,0 +1,33 @@
+# (cd verify && uv run --no-project --quiet --with mpmath --with numpy python3 -B second_verifier.py)  (fresh unzip, 2026-12-24T07:56Z, arm64)
+=== Second verifier (50-digit mpmath.iv interval arithmetic) ===
+
+[1/6] Auditing full S^2 28-wedge symmetry and 3-witness lower bound...
+  OK: all 28 wedges match to 4.44e-16; 3-witness exact to 2.22e-16; sampled min g = 0.835034333.
+[2/6] Running 50-digit mpmath.iv certification on non-power-of-2 grid (300x300, M_a=1500)...
+  OK: c_1 >= 0.832128995, s_0 >= 0.382300393 >= 3823/10000 > 3/8
+  OK (ONE-SHOT): P_cap_hi(2/5) <= 0.000108753 < 0.000959887 <= 2 V_CB(s0_rat) (ratio <= 0.1133)
+  OK (8-BAND):   worst band ratio <= 0.0803 (< 1.0)
+[3/6] Direct 5D S^4 Monte Carlo cross-check (N = 2,000,000, zero factorization)...
+  OK: min_u max_j <u, l_j>^2 = 0.385608799 (> 0.382673); direct 5D P_cap(2/5) = 0.000071000 +/- 0.000005958 (142/2000000 hits) <= certified iv upper bound 0.000108753.
+[4/6] Auditing Theorem 2 (random non-regular simplices + strictness on the regular simplex)...
+  OK (d=4): verified 100 perturbed non-regular simplices against all Theorem 2 bounds.
+  OK (d=5): verified 100 perturbed non-regular simplices against all Theorem 2 bounds.
+  OK (d=6): verified 90 perturbed non-regular simplices against all Theorem 2 bounds.
+  Strictness check: At s=2/5 on the regular contact 4-simplex:
+    2 V_CB^(5)(2/5)       = 0.001371042 (constant Jacobian (3/5)^(5/2) = 0.278855)
+    Actual 2 sigma_tilde  = 0.003845037 (mean Jacobian = 0.782038)
+    Ratio actual / bound  = 2.8045 (STRICTLY > 1; equality holds ONLY in Vol_4(T)!)
+[5/6] Auditing C99 format_q60 upper-bound truncation vs outward rounding...
+  True exact c_1 ~= 0.832970753, true exact s_0 ~= 0.382727248 (at phi=0.448687, z=0.091250).
+  Since s = 0.38375 > s_0_true ~= 0.382727, true P_cap(S^4, 0.38375) is STRICTLY > 0!
+  So Band 1 P_hi must print as a positive number; the current certify_cw5_x12.c rounds upper bounds up (format_q60_ceil) and prints 0.000000001.
+[6/6] Running 4 clean-room adversarial mutation tests (must ALL fail)...
+  MUTATION 1 OK (z_1=3/5): s0_lb = [0.3433296744773920375362367346352432313636596741215770369, 0.3433296744773920375362367346352432313636596741215770369] <= 3/8!
+  MUTATION 2 OK (11-line D_7d+Hex): s0_lb = [0.3573478580612295550661044292023171867183812373040968408, 0.3573478580612295550661044292023171867183812373040968408] <= 3/8!
+  MUTATION 3 OK (z_1=1/3): s0_lb = [0.3569809955094755354061410470132346983408987090944065164, 0.3569809955094755354061410470132346983408987090944065164] <= 3/8!
+  MUTATION 4 OK (V_CB/20): One-shot failed: P=[0.0003370512934920319028818331642340905022724287400236323278, 0.0003370512934920319028818331642340905022724287400236323278] >= V=[0.00003822639941660144283783496676552040485583988274219272226, 0.00003822639941660144283783496676552040485583988274219272226]
+
+=== All second-verifier checks completed (exit 0) ===
+real 3.12
+user 3.04
+sys 0.05

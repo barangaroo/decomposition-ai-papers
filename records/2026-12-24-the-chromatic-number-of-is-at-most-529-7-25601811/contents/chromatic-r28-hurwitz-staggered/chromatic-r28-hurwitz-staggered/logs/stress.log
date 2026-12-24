@@ -1,0 +1,11 @@
+# cd ../verify && python3 stress.py  (fresh unzip, 2026-12-24T13:19Z, arm64)
+1. null-space Golay code: dimension 12, self-dual, weights {0:1, 8:759, 12:2576, 16:759, 24:1}
+2. syndromes: all 15 combinations lie in cosets of minimum weight exactly 4 (none meets a vector of weight <= 3)
+3. 1312 generators (octads, 4(e_i +- e_j), one odd vector) span covolume 8^12; W maps every one into the lattice
+4. exact distances to the 24-cell: dist(qu,2V)^2 = 13 for all 24 units, >= 30 for the 24 elements of norm 2, 70 for 2u
+5. 500 lattice vectors: W^2v + Wv + v = 0, v.Wv = -|v|^2/2, |Mv|^2 = 7|v|^2, |u|^2 = 21|v|^2, u.Mv = 12|v|^2
+6. 12 mutations rejected; check.py refuses -O and passes unmodified
+stress: independent recomputation agrees and all false inputs rejected
+real 131.30
+user 129.97
+sys 0.54

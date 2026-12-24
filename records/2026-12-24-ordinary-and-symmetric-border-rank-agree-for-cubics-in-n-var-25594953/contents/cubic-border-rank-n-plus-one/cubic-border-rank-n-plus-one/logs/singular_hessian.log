@@ -1,0 +1,25 @@
+# python3 -B verify_singular_hessian.py  (fresh unzip, 2026-12-24T17:24+0800, Python 3.15.3, Apple M5 Max)
+1. Terracini ranks
+  ok: four ternary cubes: differential rank 10 of 10
+  ok: five quaternary cubes: differential rank 20 of 20
+2. Five-term Perazzo degeneration
+  ok: the five binary cubes have a one-dimensional space of dependences
+  ok: every dependence coefficient is nonzero: ['-3', '6', '3', '-1', '1']
+  ok: 3 sum c_i L_i^2 H_i = P
+  ok: sum c_i L_i^3 = 0
+  ok: 7 variables: 3 cubes + one cubic in span(a,b,w1,w2) = P + g + u q1 + v q2 + O(eps)
+  ok: 6 variables: 3 cubes + one cubic in span(a,w1,w2) = P + alpha a^3 + u beta a^2 + v gamma a^2 + O(eps)
+3. Absorption of terms of degree >= 2 in (u, v)
+  ok: shift involves only a, b, u, v (invertible change of x, y, z)
+  ok: shift involves only a, b, u, v (invertible change of x, y, z)
+  ok: shift involves only a, b, u, v (invertible change of x, y, z)
+  ok: P + D = P(x+alpha, y+beta, z+gamma) + [part of D of degree <= 1 in u, v]
+  ok: remaining part has the shape g(a,b) + u q1 + v q2
+4. Four squares for sum x_i C_i(y) + D(y)
+  ok: the four squares are linearly independent
+  ok: the four squares are apolar to the pencil <y1^2-y3^2, y2^2-y3^2>
+  ok: 4 cubes + one ternary cubic in y = sum M_j l_j^2 + D(y) + O(eps)
+DONE: every assertion held
+real 0.05
+user 0.04
+sys 0.00

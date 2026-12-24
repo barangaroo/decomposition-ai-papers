@@ -1,0 +1,31 @@
+== build
++ c++ -std=c++20 -O3 -Wall -Wextra -pthread search/cpp/classify_and_orbits.cpp -o build/classify_and_orbits
++ c++ -std=c++20 -O3 -Wall -Wextra -pthread search/cpp/exhaustive_search.cpp -o build/exhaustive_search
++ cc -O2 -DQ=4 audit/pairs.c -o build/pairs4
++ cc -O2 -DQ=3 audit/pairs.c -o build/pairs3
++ cc -O2 -DQ=4 audit/classify.c -o build/classify4
++ set +x
+== search: classification and MI pair orbits (C++)
+PASS f4_5: C++ classification: 4 classes, 28318 unordered MI pair orbits, all assertions
+PASS f4_5: regenerated class list and orbit files are byte-identical to data/f4_5/search
+== search: exhaustive C3 search on every 20th orbit (C++), with self-tests and positive controls
+PASS f4_5: C++ self-tests, F_{4^3} and F_{4^4} positive controls, orbit file audit (561272 ordered MI cosets)
+PASS f4_5: C++ search on 1416 sampled orbits (all 10 class pairs): 0 survivors
+== search: Python stdlib verifiers
+PASS f4_5: Python positive controls (F_{4^3} at length 6, F_{4^4} at rank 8)
+PASS f4_5: Python independent classification: 4 monomial = 4 semilinear classes
+PASS f4_5: Python deep classification audit (exit 0)
+PASS f4_5: Python audit of the C++ class list and all MI pair orbits
+PASS f4_5: Python independent C3 search on every 100th orbit: 284 orbits, 0 survivors
+== auditor: own classification count (2 of 18 parts) and mass formula
+PASS f4_5: auditor classify4 count parts 0 and 17 reproduce the shipped logs
+PASS f4_5: mass formula over 4 classes = 48,637,480,320 systematic generator matrices = sum of the 18 count logs
+== auditor: F_3 positive control, planted test, one F_4 search job
+PASS f4_5: auditor search over F_3 finds all 1752 rank-10 solutions
+PASS f4_5: F_3 solution file byte-identical to the audited one
+PASS f4_5: independent Python check: all 1752 F_3 solutions are division algebras (spread_bad=0)
+PASS f4_5: planted-subspace test 20/20
+PASS f4_5: auditor F_4 search, pair (3,3) part 0/6: header counts and 0 solutions
+== auditor: summary of all 60 original job logs
+PASS f4_5: 60 auditor job logs: 55715 cases, 0 solutions, header counts match the search
+== f4_5: 0 failure(s)
