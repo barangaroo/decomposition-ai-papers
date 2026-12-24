@@ -1,0 +1,33 @@
+# cd ../verify && python3 -B stress.py  (fresh unzip, 2026-12-23T10:29Z, Apple M5 Max, Python 3.15.3, Apple clang version 21.0.0 (clang-2100.5.3.3))
+C_7 x C_7 by transfer matrix: 29 independent rows, 1796859 independent sets (empty set included), 244643043 labelled two-coloured boxes, 980 independent sets of size 10
+H_5: 60760 vertices, 123480 edges, 24 components; non-bipartite components of sizes [2352, 2352, 1225, 1225, 245, 245] with [48, 48, 25, 25, 5, 5] translation orbits, odd girth 21 in each
+orbit sizes |O_pi| equal brute-force counts over Z_7^3, Z_7^4, Z_9^3, Z_9^4; 16 allowed profiles in C_7^3
+Lemma 1 holds exactly for random maximal independent sets: C_7^3 (m=2, |S|=27), C_7^3 (m=2, |S|=24), C_9^3 (m=2, |S|=60), C_7^4 (m=2, |S|=80), C_7^4 (m=1, |S|=82), C_7^3 (m=1, |S|=27)
+Lovasz bounds floor(theta^n): C_7 n=3,4,5 -> 36, 121, 401; C_9 n=3..6 -> 82, 361, 1575, 6870; projection bounds 115 and 364
+Theorem 6 recomputed: sets of sizes [33, 33, 32, 32] independent, 17 slice equations exact, sum y = 100260199/3300000000 <= 7/230, 34 Fourier inequalities hold, objective 285104927299/2475000000 = 115.19391001... > 115
+barrier values exceed their thresholds; the Theorem 3 gap is 355370641/1000000000
+5 of 5 mutations of the recomputations rejected
+[VERIFIED] Static C++17 zero-float audit passed (0 float/double/cmath/transcendental calls).
+[REJECTED BY BOTH] T1 : Theorem 3: tighten dual c2_cap & U by -0.05*cap2  (V1 rc=1, V2 rc=1)
+[REJECTED BY BOTH] T2 : Theorem 3: flip sign in H_5 Z_7^2 integer vector  (V1 rc=1, V2 rc=1)
+[REJECTED BY BOTH] T3 : Theorem 3: perturb pure-integer Gram factor G2_int  (V1 rc=1, V2 rc=1)
+[REJECTED BY BOTH] T4 : Theorem 3: invalid cos(pi/7) upper bracket < true  (V1 rc=1, V2 rc=1)
+[REJECTED BY BOTH] T5 : Theorem 3: non-independent vertex in uncolored primal  (V1 rc=1, V2 rc=1)
+[REJECTED BY BOTH] T6 : Theorem 4: perturb f_weight (breaks exact Pascal)  (V1 rc=1, V2 rc=1)
+[REJECTED BY BOTH] T7 : Theorem 4: inject adjacent vertex in C_7^4 2D box  (V1 rc=1, V2 rc=1)
+[REJECTED BY BOTH] T8 : Theorem 5: forge certified_lower_bound on C_9^5  (V1 rc=1, V2 rc=1)
+[REJECTED BY BOTH] T9 : Theorem 5: PURE LDL^T failure (valid weaker r_lo)  (V1 rc=1, V2 rc=1)
+[REJECTED BY BOTH] T10: Theorem 6: inject conflicting vertex in C_7^3 set  (V1 rc=1, V2 rc=1)
+[REJECTED BY BOTH] T11: Theorem 4: inflate barrier target_cap to 35 > OBJ  (V1 rc=1, V2 rc=1)
+[REJECTED BY BOTH] T13: Theorem 4: delete C_7^5 instance from schedule  (V1 rc=1, V2 rc=1)
+[REJECTED BY BOTH] T14: Theorem 4: shift 1D box coordinate out of [0, 6]  (V1 rc=1, V2 rc=1)
+[REJECTED BY BOTH] T16: Theorem 3: trailing element in 1D uncolored profile  (V1 rc=1, V2 rc=1)
+[REJECTED BY BOTH] T17: Theorem 3: trailing element in 2D pt/profile  (V1 rc=1, V2 rc=1)
+[REJECTED BY BOTH] T18: Theorem 6: trailing element in 3D profile_3d  (V1 rc=1, V2 rc=1)
+[REJECTED BY BOTH] T12: Theorem 6: inject raw floating-point literal in JSON  (V1 rc=1, V2 rc=1)
+[REJECTED BY BOTH] T15: Theorem 6: append trailing non-JSON bytes to file  (V1 rc=1, V2 rc=1)
+18 of 18 certificate mutations rejected by both check.py and check_cpp
+stress.py: all assertions held (23 mutations rejected)
+real 140.38
+user 138.69
+sys 0.91

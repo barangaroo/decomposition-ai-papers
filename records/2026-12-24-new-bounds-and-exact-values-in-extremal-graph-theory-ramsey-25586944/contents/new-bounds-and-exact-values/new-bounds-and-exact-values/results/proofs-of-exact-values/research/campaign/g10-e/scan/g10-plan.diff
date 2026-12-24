@@ -1,0 +1,43 @@
+diff --git a/research/campaign/g10-plan/hybrid.py b/research/campaign/g10-plan/hybrid.py
+index c448bfc..e1672cf 100644
+--- a/research/campaign/g10-plan/hybrid.py
++++ b/research/campaign/g10-plan/hybrid.py
+@@ -90,15 +90,24 @@ def prove(work, jobs, tl, m, n, e, prof, maxsec=600, lponly=False):
+     U = bounds()
+     try: c = PCell(m, n, e, U, prof)
+     except L.TooBig as x: log('too big', x); return None
+-    dead, done, steps = set(), {}, []; cost = {}; f = lambda i: cost.get(i, 1 + c.cf[i][2])
++    cur = None; dead, done, steps = set(), {}, []; cost = {}; f = lambda i: cost.get(i, 1 + c.cf[i][2])
+     lv = c.live(dead); r = c.lp(lv, f); log(m, n, e, prof, 'types', len(c.ty), 'configs', len(c.cf), 'live', len(lv), r[0])
+     if lponly and r[0] == 'feas': return len(lv)
+     with (Pool(jobs) if r[0] == 'feas' else contextlib.nullcontext()) as P:
+         while r[0] == 'feas':
+             if time.time() - t0 > maxsec: log('time'); return None
+             S = [i for i in r[1] if done.get(i, 0) < tl]
++            # order only (idea: g10-theory ce63301): refute all roots of the row type that prunes most live configurations per refutation
++            by = {}
++            for i in lv: by.setdefault(c.cf[i][0], []).append(i)
++            ty = [t for t, v in by.items() if all(done.get(i, 0) < tl for i in v)]
++            if cur not in ty:
++                g = {t: (len(lv) - len(c.live(dead | set(by[t])))) / len(by[t]) for t in ty}; cur = max(g, key=g.get) if g else None
++                if g: log('next type', c.ty[cur][1], len(by[cur]), 'roots, yield %.1f' % g[cur])
++            hi = cur is not None
++            if hi: S = sorted(by[cur], key=lambda i: (done.get(i, 0), f(i)))[:6 * jobs]
+             if not S: log('stuck'); return None
+-            if len(S) < 2 * jobs: S += sorted((i for i in lv if i not in S and not done.get(i)), key=f)[:2 * jobs - len(S)]
++            if not hi and len(S) < 2 * jobs: S += sorted((i for i in lv if i not in S and not done.get(i)), key=f)[:2 * jobs - len(S)]
+             J = []
+             for i in S: done[i] = min(tl, 4 * done[i] if done.get(i) else 10); J.append((i, c.spec(i, lv), done[i], work))
+             st = dict(live=len(lv), refuted=[])
+diff --git a/research/campaign/g10-plan/plan.py b/research/campaign/g10-plan/plan.py
+index fbe38a7..5cd4757 100644
+--- a/research/campaign/g10-plan/plan.py
++++ b/research/campaign/g10-plan/plan.py
+@@ -39,6 +39,7 @@ def goals(nmax=45, override=None):
+     return U
+ 
+ 
++for _c in filter(None, os.environ.get('DROP', '').split(';')): TABLE.pop(tuple(map(int, _c.split(','))))
+ U = goals()
+ 
+ 

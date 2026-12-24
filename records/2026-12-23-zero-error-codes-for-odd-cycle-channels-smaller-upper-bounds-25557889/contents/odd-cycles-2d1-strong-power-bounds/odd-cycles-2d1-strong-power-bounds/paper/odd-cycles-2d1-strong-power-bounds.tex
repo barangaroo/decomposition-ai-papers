@@ -1,0 +1,391 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amssymb,amsthm,mathtools,booktabs,array,tikz,xurl,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\sprod}{\boxtimes}
+
+\title[Zero-error codes for odd-cycle channels]{Zero-error codes for odd-cycle channels: smaller upper bounds for cycles of length $2^d+1$ and for powers of the nine-cycle}
+\author{Aditya Reddy Pullagurla}
+\address{decomposition.ai}
+\date{23 December 2026. Preprint, not peer reviewed. DOI: 10.5281/zenodo.25557889. A version of this paper was submitted to IEEE Transactions on Information Theory on 5 December 2026. This work has been submitted to the IEEE for possible publication. Copyright may be transferred without notice, after which this version may no longer be accessible.}
+
+\raggedbottom
+\hbadness=10000
+\vbadness=10000
+\begin{document}
+\sloppy
+
+\begin{abstract}
+The independence number of the $n$-th strong power of a graph is the largest size of a zero-error code of length $n$ for a channel with that confusability graph. For the cycle $C_p$ of length $p=2^d+1$ the $d$-th power is well understood, and for the next power the known upper bounds are the Lov\'asz theta bound and a bound stated by Baumert and coauthors in 1971, one less than the elementary slicing bound. We prove $\alpha(C_p^{\sprod(d+1)})\le(p^d-p)/2$ for every $d\ge3$, which is $2^{d-1}-1$ below the 1971 bound; for $d\ge4$ the Lov\'asz bound is weaker than both. The proof uses the classification of maximum independent sets of $C_p^{\sprod d}$ due to Bohman, Holzman and Natarajan and shows that three coordinate directions cannot all carry maximum slices. For the nine-cycle we give exact rational dual certificates for a linear programme that combines the nonnegativity of the Fourier transform of the autocorrelation with every independent configuration on one- and two-dimensional slices. They prove $\alpha(C_9^{\sprod4})\le352$, $\alpha(C_9^{\sprod5})\le1547$ and $\alpha(C_9^{\sprod6})\le6784$ (computer-assisted). The previous published upper bounds are the integer parts $361$, $1575$ and $6870$ of the Lov\'asz bounds; for the fourth power an unpublished bound of $350$ has been announced, which is stronger than $352$. The best known codes have $324$, $1458$ and $6561$ words. We also prove that an independent set of $C_9^{\sprod5}$ invariant under at least $81$ translations has at most $1458$ words. Every certificate is checked by two independent exact verifiers, and a stress file recomputes the linear identities of the method on concrete codes and rejects 39 corrupted certificates and data files.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and prior work}
+
+Let $C_p$ be the cycle on $\Z_p$, $p$ odd, and let $C_p^{\sprod n}$ be its $n$-th strong power: two distinct words $u,v\in\Z_p^n$ are adjacent (confusable) when $u_i-v_i\in\{-1,0,1\}$ for every $i$. An independent set of $C_p^{\sprod n}$ is a zero-error code of length $n$ for a channel whose confusability graph is $C_p$, and $\Theta(C_p)=\lim_n\alpha(C_p^{\sprod n})^{1/n}$ is its Shannon capacity \cite{shannon1956}. Equivalently, $\alpha(C_p^{\sprod n})$ is the largest number of cubes of side two that can be packed in the $n$-dimensional torus of side $p$ \cite{baumert1971}. Lov\'asz \cite{lovasz1979} proved $\Theta(C_5)=\sqrt5$; for odd $p\ge 7$ the capacity is unknown. Recent work on lower bounds for $\Theta(C_p)$ includes \cite{mathew2017,polak2019,deboer2024,buys2026,itty2026}; program search with large language models recovered the best known lower bounds for $\alpha(C_9^{\sprod d})$, $3\le d\le7$ \cite{romeraparedes2024}, as stated in \cite[p.~3]{itty2026}. On the upper side, the Lov\'asz number
+\[
+\vartheta(C_p)=\frac{p\cos(\pi/p)}{1+\cos(\pi/p)}
+\]
+gives $\alpha(C_p^{\sprod n})\le\lfloor\vartheta(C_p)^n\rfloor$, and Bohman, Holzman and Natarajan remark that, apart from this and the elementary slicing bound, there are ``essentially no'' upper bounds on $\alpha(C_p^{\sprod n})$ that use the structure of odd cycles \cite[p.~2]{bhn2013}.
+
+This paper concerns the cycles $C_{2^d+1}$, whose $d$-th powers are well understood. Baumert \emph{et al.}~\cite[Thm.~3]{baumert1971} and, independently, Hales~\cite{hales1973} (as stated in \cite[p.~3]{bhn2013}) showed $\alpha(C_{k2^d+1}^{\sprod d})=k(k2^d+1)^{d-1}$; for $p=2^d+1$ this is $p^{d-1}$. Bohman, Holzman and Natarajan \cite{bhn2009} classified all maximum independent sets of $C_{k2^d+1}^{\sprod d}$. For the next power, slicing on one coordinate gives \cite[Lemma~2]{baumert1971}
+\begin{equation}\label{eq:slice}
+\alpha(C_p^{\sprod n})\le\big\lfloor \tfrac p2\,\alpha(C_p^{\sprod (n-1)})\big\rfloor ,
+\end{equation}
+that is $\alpha(C_p^{\sprod(d+1)})\le (p^d-1)/2$ for $p=2^d+1$. Baumert \emph{et al.} proved that $\alpha(C_{13}^{\sprod 3})$ does not attain \eqref{eq:slice} and stated that the argument generalizes to $\alpha(C_p^{\sprod n})\le\lfloor p^{n-1}(p-1)/2^n\rfloor-1$ whenever $p\equiv 2^{n-1}+1\pmod{2^n}$ and $n\ge3$ \cite[p.~106]{baumert1971}. With $n=d+1$ and $p=2^d+1$ this reads
+\begin{equation}\label{eq:baumert}
+\alpha\big(C_{2^d+1}^{\sprod(d+1)}\big)\le \frac{p^d-3}{2}.
+\end{equation}
+Bohman, Holzman and Natarajan describe this bound as proved \cite[p.~2]{bhn2013}; we say ``stated'' because \cite{baumert1971} gives the argument only for $C_{13}^{\sprod3}$. For $C_9^{\sprod4}$ the table of \cite{baumert1971} lists the range $324$--$363$ \cite[Fig.~1e]{baumert1971}. The table of Mathew and \"Osterg\aa rd \cite[Table~1]{mathew2017} gives $324\le\alpha(C_9^{\sprod4})\le361$ and $1458\le\alpha(C_9^{\sprod5})\le1575$, where both upper bounds are $\lfloor\vartheta(C_9)^n\rfloor$. Bohman, Holzman and Natarajan mention an unpublished proof of $\alpha(C_9^{\sprod4})\le350$ via stability results for $C_9^{\sprod2}$ and $C_9^{\sprod3}$ \cite[p.~2]{bhn2009}, \cite[p.~4]{bhn2013}, and they conjecture $\Theta(C_9)=81^{1/3}$ \cite[p.~4]{bhn2013}. The same page refers to an ``original, much longer version'' of \cite{bhn2013} on the first author's home page for the stability results behind its Theorem~2, and \cite[p.~3]{bhn2013} cites Natarajan's thesis \cite{natarajan} for a proof that $\alpha(C_{8n+5}^{\sprod3})$ takes the value conjectured by Baumert \emph{et al.} when $2n+1$ is prime. We could not consult either (Section~\ref{sec:scope}), so we do not know whether they contain the proof of the bound $350$. An unrefereed record of Borovikov \cite{borovikov2026} conjectures more generally that $\Theta(C_{2^d+1})$ is attained at the $d$-th power; it contains no upper bound on $\alpha$. For another cycle, an unrefereed record proves $\alpha(C_7^{\sprod4})\le112$ by a computer-assisted case analysis \cite{anon2026}; it contains no statement about $C_9$.
+
+\subsection{Results}\label{sec:results}
+
+\begin{theorem}\label{thm:family}
+For every integer $d\ge3$ and $p=2^d+1$,
+\[
+\alpha\big(C_p^{\sprod(d+1)}\big)\le\frac{p^d-p}{2}=\frac{p^d-3}{2}-\big(2^{d-1}-1\big).
+\]
+\end{theorem}
+
+The bound is $2^{d-1}-1$ below \eqref{eq:baumert}. For $d=3$ it gives $\alpha(C_9^{\sprod4})\le360$, one below $\lfloor\vartheta(C_9)^4\rfloor=361$; Theorem~\ref{thm:c9} improves this case to $352$. For $d\ge4$, Proposition~\ref{prop:lovasz} shows that $\vartheta(C_p)^{d+1}>p^d/2$, so the Lov\'asz bound is weaker than \eqref{eq:slice}, \eqref{eq:baumert} and Theorem~\ref{thm:family}. Table~\ref{tab:family} lists the values for $3\le d\le6$.
+
+\begin{theorem}\label{thm:c9}
+$\alpha(C_9^{\sprod4})\le352$, $\alpha(C_9^{\sprod5})\le1547$ and $\alpha(C_9^{\sprod6})\le6784$.
+\end{theorem}
+
+The previous published upper bounds are $\lfloor\vartheta(C_9)^n\rfloor=361$, $1575$ and $6870$ for $n=4,5,6$; the product constructions give $324=18^2$, $1458=81\cdot18$ and $6561=81^2$ \cite[Cor.~3]{baumert1971}. For $n=4$ the bound $352$ is two above the unpublished bound $350$. The proof is a linear-programming bound with exact rational dual certificates (Section~\ref{sec:lp}). A code in $C_9^{\sprod6}$ with more than $6561$ words would give $\Theta(C_9)>81^{1/3}$; Theorem~\ref{thm:c9} leaves the range $6562$--$6784$ open. For the fifth power, a code of at least $1517$ words would do the same, since $1516^3<81^5<1517^3$. Figure~\ref{fig:main} shows the bounds side by side and Table~\ref{tab:known} lists their sources.
+
+\begin{theorem}\label{thm:sym}
+Let $S$ be an independent set of $C_9^{\sprod5}$ whose group of translation symmetries $\{g\in\Z_9^5: S+g=S\}$ has order at least $81$. Then $|S|\le1458$, and equality is attained.
+\end{theorem}
+
+\begin{corollary}\label{cor:sym}
+An independent set of $C_9^{\sprod5}$ with more than $1458$ words has at most $27$ translation symmetries. An independent set of $C_9^{\sprod6}$ with at least $243$ translation symmetries has at most $6561$ words.
+\end{corollary}
+
+\begin{proof}
+The first statement is Theorem~\ref{thm:sym}, since the translation group of $S$ is a subgroup of the $3$-group $\Z_9^5$, so its order is a power of $3$. For the second, an invariant set is a union of cosets of its translation group $H$, so $|H|$ divides $|S|$; if $|H|\ge243$ then $243$ divides $|S|$, and $|S|\le6784<28\cdot243$ by Theorem~\ref{thm:c9}, so $|S|\le27\cdot243=6561$.
+\end{proof}
+
+Theorems~\ref{thm:c9} and~\ref{thm:sym} are computer-assisted. The certificates and two independent exact verifiers for each are in the archive that accompanies this paper (Section~\ref{sec:verify}). The proof of Theorem~\ref{thm:family} is by hand; the archive also checks its finite instances $d=3,4$. Table~\ref{tab:map} shows which results feed which.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\input{figures/fig1.tex}
+\end{tikzpicture}
+\caption{(a) The $18$-word independent set $\{(x,2x+c):x\in\Z_9,\ c\in\{0,4\}\}$ of $C_9^{\sprod2}$ (dots) on the $9\times9$ torus; the shaded $3\times3$ block is the set of words confusable with the word $(4,8)$, and it contains no other dot. Independent sets of $C_9^{\sprod2}$ are the planar slices of Section~\ref{sec:lp}; the product of two copies of this set is the $324$-word code in $C_9^{\sprod4}$. (b) Bounds on $\alpha(C_9^{\sprod n})$ divided by the size of the best known code (dot, value above): Theorem~\ref{thm:c9} (thick bar, value below), the previous published bound $\lfloor\vartheta(C_9)^n\rfloor$ (cross) and, for $n=4$, the unpublished bound $350$ announced in \cite{bhn2009,bhn2013} (dotted bar). Drawn exactly by \texttt{paper/figures/make\_fig1.py}, which reads the bounds of Theorem~\ref{thm:c9} from the certificate files.}
+\label{fig:main}
+\end{figure}
+
+\begin{table}[tbp]
+\centering
+\caption{Upper bounds on $\alpha(C_9^{\sprod n})$, $n=4,5,6$, and the best known codes. Values were read in the sources cited; ``---'' means the source gives no value for that power.}
+\label{tab:known}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{6.2cm}rrr@{}}
+\toprule
+Source and method & $n=4$ & $n=5$ & $n=6$\\
+\midrule
+Best known codes (products; \cite[Cor.~3]{baumert1971}) & $324$ & $1458$ & $6561$\\
+Slicing bound \eqref{eq:slice}, applied repeatedly from $\alpha(C_9^{\sprod3})=81$ & $364$ & $1638$ & $7371$\\
+Baumert \emph{et al.} table \cite[Fig.~1e]{baumert1971} & $363$ & --- & ---\\
+Lov\'asz bound $\lfloor\vartheta(C_9)^n\rfloor$ \cite{lovasz1979}; \cite[Table~1]{mathew2017} for $n=4,5$ & $361$ & $1575$ & $6870$\\
+Unpublished, announced in \cite[p.~2]{bhn2009}, \cite[p.~4]{bhn2013} & $350$ & --- & ---\\
+\midrule
+Theorem~\ref{thm:family} ($d=3$; proof by hand) & $360$ & --- & ---\\
+Theorem~\ref{thm:c9} (exact dual certificates) & $352$ & $1547$ & $6784$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[tbp]
+\centering
+\caption{Bounds on $\alpha(C_p^{\sprod(d+1)})$ for $p=2^d+1$. The lower bound is the product $\alpha(C_p^{\sprod d})\,\alpha(C_p)=2^{d-1}p^{d-1}$. All entries are computed in exact arithmetic by \texttt{verify/family/family\_check.py}, which also covers $d=7,8$.}
+\label{tab:family}
+\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$d$ & $p$ & lower bound & Theorem~\ref{thm:family} & bound \eqref{eq:baumert} & $\lfloor\vartheta(C_p)^{d+1}\rfloor$\\
+\midrule
+3 & 9 & 324 & 360 & 363 & 361\\
+4 & 17 & 39\,304 & 41\,752 & 41\,759 & 42\,498\\
+5 & 33 & 18\,974\,736 & 19\,567\,680 & 19\,567\,695 & 19\,906\,000\\
+6 & 65 & 37\,129\,300\,000 & 37\,709\,445\,280 & 37\,709\,445\,311 & 38\,142\,303\,694\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[tbp]
+\centering
+\caption{Map of the proofs: which statements each result uses and where it is proved or checked.}
+\label{tab:map}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{6.4cm}>{\raggedright\arraybackslash}p{4.6cm}@{}}
+\toprule
+Result & Uses & Proved or checked in\\
+\midrule
+Lemma~\ref{lem:recover} & linear algebra over $\Z_p$ & Section~\ref{sec:family}\\
+Theorem~\ref{thm:family} & Lemma~\ref{lem:recover}; classification \cite[Lemma~1, Thm.~2]{bhn2009}; window identity \eqref{eq:window} & Section~\ref{sec:family}; finite cases $d=3,4$ in \texttt{family/}\\
+Proposition~\ref{prop:lovasz} & elementary estimates & Section~\ref{sec:family}; $d\le8$ in \texttt{family/}\\
+Lemma~\ref{lem:identities} & double counting over boxes & Section~\ref{sec:lp}; recomputed on five codes in \texttt{stress.py}\\
+Proposition~\ref{prop:dual} & Lemma~\ref{lem:identities}, $\hat f\ge0$ & Section~\ref{sec:lp}\\
+Theorem~\ref{thm:c9} & Proposition~\ref{prop:dual}; three certificates & Section~\ref{sec:lp}; two verifiers in \texttt{planar/}\\
+Theorem~\ref{thm:sym} & Theorem~\ref{thm:c9} ($n=4$); subgroup census; fixed-size inequalities; $645$ certificates & Section~\ref{sec:sym}; two verifiers in \texttt{symmetry/}\\
+Corollary~\ref{cor:sym} & Theorems~\ref{thm:c9} and~\ref{thm:sym} & Section~\ref{sec:results}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Prior work and scope}
+
+We searched arXiv, OpenAlex (including all works citing \cite{bhn2009,bhn2013,mathew2017}), Zenodo and the web on 4 and 5 December 2026 for upper bounds on $\alpha(C_9^{\sprod n})$, $n=4,5,6$, and on $\alpha(C_{2^d+1}^{\sprod(d+1)})$, and repeated the search on 23 December 2026 with a sweep of arXiv, OpenAlex (with the works citing \cite{bhn2009,bhn2013,mathew2017,itty2026}), TheoremSearch, zbMATH Open, Zenodo and GitHub (803 hits; zbMATH Open failed on all six of its queries and the automatic list of later works of the first author of the 2013 paper was rate-limited; we listed those later works by hand through Crossref; the log is in the archive). We did not consult the longer version of \cite{bhn2013} or the thesis \cite{natarajan} (Section~\ref{sec:scope}). Apart from the unpublished bound $\alpha(C_9^{\sprod4})\le350$ mentioned above, we found no upper bound below $\lfloor\vartheta(C_9)^n\rfloor$ for these powers and no improvement of \eqref{eq:baumert}. This is a report of our search and not a claim of priority. The method of Section~\ref{sec:lp} combines Delsarte-type Fourier inequalities, as in Schrijver's comparison of the Delsarte and Lov\'asz bounds \cite{schrijver1979}, with the slices of \cite[Sec.~2]{bhn2013} and with constraints for every feasible local configuration, in the spirit of exact subgraph constraints for the stable set problem \cite{gaar2020}; Hu, Tamo and Shayevitz \cite{hu2018} give another linear-programming variation for Shannon capacity. None of the results determines $\alpha(C_9^{\sprod n})$ for $n\ge4$ or $\Theta(C_9)$.
+
+\section{Notation}
+
+For $x\in\Z_p$ let $|x|=\min(x,p-x)$ with $x$ read in $\{0,\dots,p-1\}$. Two words are confusable when they differ and $|u_i-v_i|\le1$ for all $i$; write $U_n=\{-1,0,1\}^n\setminus\{0\}$. For a coordinate $u$ and $i\in\Z_p$, the \emph{window} $W^{(u)}_i(S)=\{x\in S:x_u\in\{i,i+1\}\}$ of a set $S\subseteq\Z_p^n$ projects injectively, by deleting coordinate $u$, onto an independent set of $C_p^{\sprod(n-1)}$ when $S$ is independent, because two words of $W^{(u)}_i$ with the same projection are confusable. More generally, if a set of coordinates is restricted to a product of pairs $\{i,i+1\}$, the remaining coordinates determine the word. Every word lies in exactly two windows of each coordinate, so
+\begin{equation}\label{eq:window}
+2|S|=\sum_{i\in\Z_p}\big|W_i^{(u)}(S)\big|.
+\end{equation}
+This is the proof of \eqref{eq:slice}.
+
+For $p=2^d+1$ we use the classification of Bohman, Holzman and Natarajan \cite{bhn2009}, which is phrased in terms of holes. A hole of an independent set $S$ is a maximal clique $v+\{0,1\}^d$ disjoint from $S$, and the hole set determines $S$ \cite[p.~3]{bhn2009}. For $k=1$ the only cyclic factorization is $(1,\dots,1)$, and \cite[Lemma~1]{bhn2009} gives a maximum independent set $S_{(1,\dots,1)}$ whose hole set is the subgroup $H=\{x\in\Z_p^d:x_1+2x_2+\dots+2^{d-1}x_d=0\}$. In the proof of that lemma the independent set $S'=H+T$ is constructed with $T=T_1\times\dots\times T_d$, $T_i=\{0\}$ here, so $S'=H$; its hole set is a translate of $H$, and $S_{(1,\dots,1)}$ is a translate of $S'$ \cite[pp.~4--5]{bhn2009}. Hence $S_{(1,\dots,1)}$ is a coset of $H$. By \cite[Thm.~2]{bhn2009} every maximum independent set of $C_p^{\sprod d}$ is the image of $S_{(1,\dots,1)}$ under an automorphism of the torus, generated by translations, negations and permutations of coordinates \cite[p.~3]{bhn2009}. Such automorphisms map cosets of $H$ to sets
+\begin{equation}\label{eq:template}
+T=\{x\in\Z_p^d: c_1x_1+\dots+c_dx_d=r\},\qquad \{|c_1|,\dots,|c_d|\}=\{1,2,\dots,2^{d-1}\}.
+\end{equation}
+We call such a set a \emph{template}. All $c_j$ are units because $p$ is odd, and the numbers $1,2,\dots,2^{d-1}$ are distinct values of $|\cdot|$ since they are at most $(p-1)/2$; equivalently $2^e\not\equiv\pm1\pmod p$ for $0<e<d$ (indeed $2$ has order $2d$ modulo $p$). We also use $\alpha(C_p^{\sprod(d-1)})=2p^{d-2}$, which is the case $k=2$ of the formula above, since $p=2\cdot2^{d-1}+1$.
+
+\section{The family bound}\label{sec:family}
+
+\begin{lemma}\label{lem:recover}
+Let $p\ge3$ be odd (prime or composite), $m\ge2$, and let $L(y)=\sum_{j=2}^{m}c_jy_j$ on $\Z_p^{m-1}$ with all $c_j$ units, and let $c_1$ be a unit and $r\in\Z_p$. The set $P=\{y\in\Z_p^{m-1}:L(y)\in\{r,r-c_1\}\}$ determines $\ker L$, hence every ratio $c_ic_j^{-1}$ with $i,j\ge2$, and it determines $|c_1c_j^{-1}|$ for every $j\ge2$.
+\end{lemma}
+
+\begin{proof}
+Let $v$ satisfy $P+v=P$ and put $\Delta=L(v)$. Since $L$ is onto, $\{r,r-c_1\}+\Delta=\{r,r-c_1\}$. Either $\Delta=0$, or $r+\Delta=r-c_1$ and $r-c_1+\Delta=r$; adding the last two gives $2\Delta=0$, so $\Delta=0$ as $p$ is odd. Since every element of $\ker L$ stabilizes $P$, the stabilizer of $P$ is exactly $\ker L$. Only the invertibility of $2$ and of the $c_j$ is used, so $p$ need not be prime: a linear form with unit coefficients is determined by its kernel up to a unit factor. For $i\ne j$ in $\{2,\dots,m\}$, $c_ic_j^{-1}$ is the unique $a$ with $e_i-ae_j\in\ker L$. Finally $c_j^{-1}L$ is determined by $\ker L$ and the normalization at $e_j$, and its image of $P$ is $\{c_j^{-1}r,\,c_j^{-1}r-c_1c_j^{-1}\}$, whose difference is $\pm c_1c_j^{-1}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:family}]
+Let $S\subseteq\Z_p^{d+1}$ be independent. Suppose that three coordinates, say $1,2,3$, each have a window of size $p^{d-1}=\alpha(C_p^{\sprod d})$. Translating each coordinate separately, we may assume these are $W^{(u)}_0$, $u=1,2,3$. Let $T_u\subseteq\Z_p^{\{1,\dots,d+1\}\setminus\{u\}}$ be the projection of $W^{(u)}_0$; it is a maximum independent set of $C_p^{\sprod d}$, hence a template:
+\begin{align*}
+T_1&:\ c_2x_2+c_3x_3+c_4x_4+\textstyle\sum_{j\ge5}c_jx_j=r_1,\\
+T_2&:\ b_1x_1+b_3x_3+b_4x_4+\textstyle\sum_{j\ge5}b_jx_j=r_2,\\
+T_3&:\ a_1x_1+a_2x_2+a_4x_4+\textstyle\sum_{j\ge5}a_jx_j=r_3,
+\end{align*}
+where coordinate $4$ exists because $d+1\ge4$, and $|c_2|\ne|c_3|$.
+
+Fix $u\ne v$ in $\{1,2,3\}$ and let $B=\{x\in S:x_u,x_v\in\{0,1\}\}$. Its projection $Q_{uv}$ deleting $x_u,x_v$ equals the projection of $T_u\cap\{x_v\in\{0,1\}\}$ deleting $x_v$, and also the projection of $T_v\cap\{x_u\in\{0,1\}\}$ deleting $x_u$. (For the cardinalities: the $p$ sets $\{x\in W_0^{(u)}:x_v\in\{j,j+1\}\}$ have at most $\alpha(C_p^{\sprod(d-1)})=2p^{d-2}$ elements each and their sizes sum to $2|W^{(u)}_0|=2p^{d-1}$, so $|Q_{uv}|=2p^{d-2}$; this is not needed below.) For $u=1$, $v=2$, the first description is the set $P$ of Lemma~\ref{lem:recover} for the template $T_1$ with the role of $c_1$ played by $c_2$ (the coefficient of the restricted coordinate) and with the free coordinates $3,4,\dots,d+1$. Applying the lemma with reference coordinate $4$ to both descriptions of $Q_{12}$, $Q_{13}$ and $Q_{23}$ gives
+\[
+|c_2c_4^{-1}|=|b_1b_4^{-1}|,\quad |c_3c_4^{-1}|=|a_1a_4^{-1}|,\quad b_1b_4^{-1}=a_1a_4^{-1}.
+\]
+In $Q_{23}$ coordinate $1$ is free in both descriptions, so the lemma gives the ratio itself. Therefore $|c_2c_4^{-1}|=|c_3c_4^{-1}|$, so $c_2=\pm c_3$, contradicting $|c_2|\ne|c_3|$.
+
+Hence at most two of the $d+1\ge4$ coordinates have a window of size $p^{d-1}$. Take a coordinate $u$ without one; every window has at most $p^{d-1}-1$ elements and \eqref{eq:window} gives $2|S|\le p(p^{d-1}-1)$, that is $|S|\le(p^d-p)/2$, which is an integer.
+\end{proof}
+
+For $d=3$ and $d=4$ the archive enumerates all $72$ and $816$ templates \eqref{eq:template} and confirms that no triple of templates on three coordinates satisfies the three projection identities, while $144$ and $1632$ pairs satisfy one identity. The argument needs uniqueness of the template: for $p=17$ and $d=3$ (that is, $k=2$) the coset $\{x\in\Z_{17}^4:x_1+2x_2+4x_3+8x_4=0\}$ has $17^3$ words and maximum windows on all four coordinates (checked in \texttt{stress.py}).
+
+\begin{proposition}\label{prop:lovasz}
+For $d\ge4$ and $p=2^d+1$, $\vartheta(C_p)^{d+1}>p^d/2$.
+\end{proposition}
+
+\begin{proof}
+From $2\cos\theta/(1+\cos\theta)=1-\tan^2(\theta/2)$ we get $\vartheta(C_p)^{d+1}=\tfrac{p^d}{2}\,(1+2^{-d})\,(1-t)^{d+1}$ with $t=\tan^2(\pi/(2p))$. For $p\ge17$, $u=\pi/(2p)<1/10$, so $\sin u<u$ and $\cos u>199/200$, which give $t<(200/199)^2\pi^2/(4p^2)<3/p^2<3/4^d$. By Bernoulli's inequality $(1+2^{-d})(1-t)^{d+1}>1+(4^d-3(d+1)(2^d+1))/8^d$. For $d=4$, $4^4=256>255=3\cdot5\cdot17$; passing from $d$ to $d+1$ multiplies $4^d$ by $4$ and $3(d+1)(2^d+1)$ by less than $\tfrac65\cdot2<4$.
+\end{proof}
+
+For $d=3$ the inequality fails: $\vartheta(C_9)^4\approx361.39<364.5=9^3/2$.
+
+\section{Linear-programming bounds for powers of the nine-cycle}\label{sec:lp}
+
+Let $n\ge3$, $p=9$, and let $S\subseteq\Z_9^n$ be independent with $|S|=m>0$. Let $\Gamma$ be the group of signed permutations of coordinates, which acts on $\Z_9^n$ by automorphisms of $C_9^{\sprod n}$. Define
+\[
+f(g)=\frac1{m|\Gamma|}\sum_{\gamma\in\Gamma}\big|\gamma S\cap(\gamma S+g)\big|,\qquad g\in\Z_9^n .
+\]
+Then $f\ge0$, $f(0)=1$, $f=0$ on $U_n$, $\sum_gf(g)=m$, and for every $q\in\Z_9^n$
+\[
+\hat f(q)=\sum_g f(g)\cos\frac{2\pi\,q\cdot g}{9}=\frac1{m|\Gamma|}\sum_{\gamma}\Big|\sum_{s\in\gamma S}e^{2\pi i\,q\cdot s/9}\Big|^2\ge0 .
+\]
+The \emph{profile} of $g$ is the nondecreasing rearrangement of $(|g_1|,\dots,|g_n|)$, a word in $\{0,\dots,4\}^n$. Since $f$ is $\Gamma$-invariant it is constant on each profile class $O_P$; write $f_P$. Let $\mathcal P_n$ be the set of profiles with largest entry at least $2$. Then
+\begin{align}
+m&=1+\sum_{P\in\mathcal P_n}|O_P|\,f_P,\label{eq:mass}\\
+\hat f(q)&=1+\sum_{P\in\mathcal P_n}F_{q,P}\,f_P,\qquad F_{q,P}=\sum_{g\in O_P}\cos\frac{2\pi\,q\cdot g}{9}.\label{eq:fourier}
+\end{align}
+
+\emph{Line slices.} For $t\in\Z_9^{n-1}$ the box $\prod_{i<n}\{t_i,t_i+1\}\times\Z_9$ meets $\gamma S$ in a set that projects injectively to an independent set $M\subseteq\Z_9$ of $C_9$ (there are $76$ such sets, including the empty set). For such $M$ put $s(M)=|M|$ and $c_\delta(M)=|\{z:z,z+\delta\in M\}|$, $\delta=2,3,4$. Let $x_M\ge0$ be the number of pairs $(\gamma,t)$ for which the projection is $M\ne\emptyset$, divided by $m2^{n-1}|\Gamma|$.
+
+\emph{Planar slices.} With $k=n-2$, the box $\prod_{i\le k}\{t_i,t_i+1\}\times\Z_9^2$ meets $\gamma S$ in a set that projects injectively to an independent set $T$ of $C_9^{\sprod2}$ (Figure~\ref{fig:main}(a) shows one). Let $\mathcal P_2$ be the $12$ planar profiles with largest entry at least $2$, and for $\rho\in\mathcal P_2$ let $h_\rho(T)$ be the number of unordered pairs of $T$ whose difference has profile $\rho$; put $s(T)=|T|$. Let $y_T\ge0$ be the number of pairs $(\gamma,t)$ with projection $T\ne\emptyset$, divided by $m2^{k}|\Gamma|$. For a profile $\sigma$ of length $\ell$ and $0\le j\le r$ write $\sigma[r,j]$ for the profile of length $\ell+r$ obtained by adding $r-j$ zeros and $j$ ones.
+
+\begin{lemma}\label{lem:identities}
+$\sum_Ms(M)x_M=\sum_Ts(T)y_T=1$, and
+\begin{align*}
+\sum_M c_\delta(M)\,x_M&=\sum_{j=0}^{n-1}\binom{n-1}{j}f_{(\delta)[n-1,j]}\quad(\delta=2,3,4),\\
+\sum_T h_\rho(T)\,y_T&=\frac{|O_\rho|}2\sum_{j=0}^{k}\binom kjf_{\rho[k,j]}\quad(\rho\in\mathcal P_2).
+\end{align*}
+\end{lemma}
+
+\begin{proof}
+Each word lies in $2^{n-1}$ line boxes and in $2^k$ planar boxes, which gives the first identities. Two words of a box differ by at most one in each restricted coordinate, so their free part has profile in $\{(2),(3),(4)\}$, respectively in $\mathcal P_2$. Count ordered pairs $(w,w+g)$ of $\gamma S$ with $g_n=\delta$ and exactly $j$ nonzero restricted coordinates, each $\pm1$: there are $2^j\binom{n-1}j$ such $g$, all of profile $(\delta)[n-1,j]$, each pair lies in $2^{n-1-j}$ common boxes, and the average over $\gamma$ of the number of such pairs for a given $g$ is $mf(g)$. Dividing by $m2^{n-1}$ gives the line identity. The planar identity is the same count with $2^j\binom kj|O_\rho|$ displacements and a factor $\frac12$ for unordered pairs.
+\end{proof}
+
+\begin{proposition}\label{prop:dual}
+Suppose that $\lambda_q\ge0$ for $q$ in a set $\mathcal Q\subseteq\Z_9^n$, and real numbers $e_0,e_2,e_3,e_4$, $a_0$ and $a_\rho$ $(\rho\in\mathcal P_2)$ satisfy
+\begin{align*}
+&e_0\,s(M)-\textstyle\sum_\delta e_\delta c_\delta(M)\ge0\quad\text{for every independent }M\subseteq\Z_9,\\
+&a_0\,s(T)+\textstyle\sum_\rho a_\rho h_\rho(T)\ge0\quad\text{for every independent }T\text{ in }C_9^{\sprod2},\\
+&-\textstyle\sum_q\lambda_qF_{q,P}+\sum_\delta e_\delta L_{\delta,P}-\sum_\rho a_\rho H_{\rho,P}\ge|O_P|\quad\text{for all }P\in\mathcal P_n,
+\end{align*}
+where $L_{\delta,P}$ and $H_{\rho,P}$ are the coefficients of $f_P$ on the right-hand sides of Lemma~\ref{lem:identities}. Then $\alpha(C_9^{\sprod n})\le1+\sum_q\lambda_q+e_0+a_0$.
+\end{proposition}
+
+\begin{proof}
+Multiply the third family by $f_P\ge0$ and sum. By \eqref{eq:mass}, \eqref{eq:fourier} and Lemma~\ref{lem:identities},
+\[
+m-1\le\textstyle\sum_q\lambda_q\big(1-\hat f(q)\big)+\sum_M x_M\sum_\delta e_\delta c_\delta(M)-\sum_T y_T\sum_\rho a_\rho h_\rho(T)
+\le\sum_q\lambda_q+e_0+a_0,
+\]
+using $\hat f(q)\ge0$, the first two families with $x_M,y_T\ge0$, and $\sum_Ms(M)x_M=\sum_Ts(T)y_T=1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:c9}]
+For $n=4,5,6$ the archive file \texttt{verify/planar/c9\_power$n$\_dual.json} gives integer numerators over a common denominator for $\lambda_q$ on $51$, $100$ and $179$ character orbits, for $e_0,e_2,e_3,e_4$ and for the $13$ planar multipliers. They satisfy the three families of Proposition~\ref{prop:dual}, and the resulting bounds are
+\[
+\tfrac{882358762021}{2500000000}\approx352.944,\qquad
+\tfrac{15479790808149}{10^{10}}\approx1547.979,\qquad
+\tfrac{1356930740227}{2\cdot10^{8}}\approx6784.654 .
+\]
+The verification of the three families is described in Section~\ref{sec:verify}.
+\end{proof}
+
+Only nonnegativity of $\hat f$, the vanishing on $U_n$ and the slice identities are used, so the bound holds for every independent set; no symmetry of $S$ is assumed. With the Fourier inequalities and the line slices only, the optimum of the programme is $353.47$, $1550.63$ and $6798.61$ for $n=4,5,6$ in floating point (archive script \texttt{line\_only\_baseline.py}, illustrative and not part of the proof). With the Fourier inequalities alone (no slices) the optimum of the programme is $361.39$, $1575.71$ and $6870.25$ for $n=4,5,6$ in floating point, equal to $\vartheta(C_9)^n$ to the printed accuracy, so the improvement comes from the slice constraints (archive script \texttt{fourier\_only\_baseline.py}, illustrative and not part of the proof). The certificates were found with floating-point linear-programming solvers and rounded to rationals; only the rounded certificates enter the proof.
+
+\section{Codes with many translation symmetries}\label{sec:sym}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sym}]
+\emph{Equality.} Let $A=x_1+2x_2+4x_3$ and $B=x_4+2x_5$ in $\Z_9$ and let $S_0=\{x:A=0,\ B\in\{0,4\}\}$. A step $g\in U_5$ with $A(g)=0$ has $g_1=g_2=g_3=0$, and then $B(g)\in\{-3,\dots,3\}\setminus\{0\}$ cannot equal $0$ or $\pm4$. So $S_0$ is independent; it has $2\cdot9^3=1458$ words and is invariant under the $729$ translations with $A=B=0$. It is the product of the codes of sizes $81$ and $18$.
+
+\emph{Reduction.} Let $G$ be the translation group of $S\ne\emptyset$, $|G|\ge81$. As $\Z_9^5$ is a $3$-group, $G$ contains a subgroup $H$ of order $81$, and $S$ is a union of $H$-cosets. If $H\cap U_5\ne\emptyset$, two words of $S$ are confusable, which is impossible. Otherwise the set $\Lambda$ of cosets in $S$ is independent in the Cayley graph on $Q=\Z_9^5/H$ with connection set $(U_5+H)/H$, and $|S|=81|\Lambda|$. It suffices to show $|\Lambda|\le18$, that is, that no such $\Lambda$ has $19$ elements. If $H$ contains a coordinate shift $3e_i$, then on each line parallel to $e_i$ the set $S$ is empty or one coset of $\{0,3,6\}$, since two cosets contain values at distance at most one; and occupied lines whose projections deleting $x_i$ are confusable would contain confusable words. Hence $|S|\le3\,\alpha(C_9^{\sprod4})\le3\cdot352=1056$ by Theorem~\ref{thm:c9} (Theorem~\ref{thm:family} gives $1080$).
+
+\emph{Census.} The census below and its partition into classes are computed by the archive programs and recomputed by an independent implementation; they are not derived by hand. A subgroup of order $81$ of $\Z_9^5$ is isomorphic to $\Z_9^2$, $\Z_9\times\Z_3^2$ or $\Z_3^4$, and there are $882\,090$, $141\,570$ and $121$ of them. Under signed coordinate permutations (which preserve $U_5$) the first type splits into $747$ classes, of which $199$ classes ($125\,090$ subgroups) meet $U_5$ and $548$ ($757\,000$ subgroups) do not. In the second type, $62\,010$ subgroups contain a shift $3e_i$, $8\,840$ meet $U_5$, and the other $70\,720$ form $96$ classes. In the third type every subgroup is a hyperplane of the $3$-torsion $3\Z_9^5\cong\mathbb F_3^5$; $105$ contain a shift $3e_i$ and the $16$ with full-support normal are equivalent under coordinate sign changes.
+
+\emph{Fixed-size inequalities.} Suppose $\Lambda\subseteq Q$ is independent with $|\Lambda|=19$ and let $a(z)=|\Lambda\cap(\Lambda+z)|/19$. Then $a(0)=1$, $a(z)=a(-z)\ge0$, $a=0$ on the nonzero images of $U_5$, and $\sum_za(z)=19$. For a character $\chi$ of $Q$, $\hat a(\chi)=|F(\chi)|^2/19$ with $F(\chi)=\sum_{s\in\Lambda}\chi(s)$. If $\chi$ has order $3$, $F(\chi)$ is a nonzero Eisenstein integer, as the three residue counts sum to $19\not\equiv0\pmod 3$, so $\hat a(\chi)\ge1/19$. If $\chi$ has order $9$, write $F(\chi)=h(\zeta)$ with $h\in\Z[x]$ of degree at most $8$ and $h(1)=19$; since the cyclotomic polynomial $\Phi_9$ is monic with $\Phi_9(1)=3\nmid19$, $F(\chi)\ne0$, and the norm $|F(\chi)|^2|F(\chi^2)|^2|F(\chi^4)|^2$ is a positive integer, so $\hat a(\chi)+\hat a(\chi^2)+\hat a(\chi^4)\ge3/19$ by the inequality of arithmetic and geometric means. If $B$ is the image of $\{0,1\}^5$, then $B-B$ consists of images of $U_5\cup\{0\}$, so for every $z_0$ at most one $s'\in\Lambda$ lies in $s+B+z_0$ for each $s\in\Lambda$, and $\sum_{z\in B+z_0}a(z)\le1$. Finally, for a character $\chi$ of order $9$ with residue counts $m_0,\dots,m_8$, the numbers $r_j=\sum_im_im_{i+j}$ $(1\le j\le4)$ are linear in $a$, and every linear inequality valid for all integer vectors $(m_i)\ge0$ with $\sum m_i=19$ is valid for $(r_j)$.
+
+\emph{Certificates.} For each of the $548+96+1$ classes, a dual certificate with integer data combines these inequalities into an upper bound on $\sum_za(z)$ below $19$, a contradiction. The largest bounds are $36099271527/1900000000\approx18.9996$ over $545$ free classes using Fourier and box inequalities, $180499296133/9500000000\approx18.99993$ over the remaining $3$ free classes, which also use $75$ histogram inequalities, $899196203/47500000\approx18.930$ in the mixed type and $2116534851/118750000\approx17.823$ in the elementary type.
+\end{proof}
+
+\section{Verification}\label{sec:verify}
+
+The archive contains the certificates, the verifiers, a script \texttt{verify/run\_all.sh} that reruns all of them, and a stress file \texttt{verify/stress.py}. Requirements: Python~3 with NumPy and a C++17 compiler; \texttt{run\_all.sh} writes a temporary table of 1.18~GB and deletes it. From the root of the unpacked archive:
+{\footnotesize
+\begin{verbatim}
+shasum -a 256 -c SHA256SUMS
+cd verify
+bash run_all.sh       # uses $PYTHON if set, otherwise python3
+python3 stress.py
+\end{verbatim}}
+\noindent On an Apple M5 Max with Python 3.9.6, NumPy 2.0.2 and Apple clang 21.0.0, \texttt{run\_all.sh} took 67 s and \texttt{stress.py} 48 s (one thread each). Their last lines, printed only after every assertion holds, are
+{\footnotesize
+\begin{verbatim}
+All checks completed without assertion failures.
+stress: all assertions held: 5 codes, 26238048 slices, 4 boundary checks, 39 mutants rejected
+\end{verbatim}}
+\noindent All checks are assertions in exact integer or rational arithmetic unless stated otherwise, and every Python script refuses to run under \texttt{python3 -O}.
+
+\emph{Theorem~\ref{thm:family}.} \texttt{family\_check.py} evaluates Table~\ref{tab:family} for $3\le d\le8$ with rigorous rational intervals for $\pi$ and for the cosine, asserting that each integer part is determined, and performs the template check for $d=3,4$ described after the proof. \texttt{theta\_floors\_check.py} recomputes $\lfloor\vartheta(C_9)^n\rfloor=361,1575,6870$ $(n=4,5,6)$ from the cubic $8c^3-6c-1=0$ satisfied by $\cos(\pi/9)$.
+
+\emph{Theorem~\ref{thm:c9}.} The first verifier evaluates $F_{q,P}$ from integer counts of the phases $q\cdot g$ over each orbit $O_P$, obtained by a recurrence over coordinates, and from rational upper bounds on $\cos(2\pi j/9)$ isolated by sign changes of their minimal cubic. It checks the line inequalities on all $76$ independent subsets of $C_9$ and the planar inequality on a table of $73\,913\,875$ rows produced by a C++ enumeration of the independent sets of $C_9^{\sprod2}$ up to cyclic shifts and reflections of rows and columns (the planar functional depends only on profiles, so it is invariant under these maps). The second verifier enumerates all $9^n$ displacements, writes the third family in the basis $1,\tau,\tau^2$ of $\mathbb Q(\tau)$, $\tau=2\cos(2\pi/9)$, $\tau^3=3\tau-1$, and checks its sign at an isolating interval for $\tau$. Its planar check enumerates row-size sequences up to rotation and reflection, tests $411\,346\,408$ representatives and asserts that the reconstructed number of labelled independent sets of $C_9^{\sprod2}$, $22\,909\,432\,780$ including the empty set, equals the trace of the ninth power of the $76\times76$ row-compatibility matrix, which the program computes in exact integer arithmetic. Both verifiers agree on the three rational bounds and on the minimum slacks $15\,983$, $16\,011$ and $13\,994$ (in units of the common denominator) of the planar inequality over nonempty planar slices, and both reject the certificates when the Fourier weights are removed or the line constant is lowered.
+
+\emph{Theorem~\ref{thm:sym}.} The primary replays recount the subgroups of each type and the class masses, and check all $645$ dual certificates. Independent replays recompute the census and the duals of the free type in the real cubic field, enumerate all $2\,220\,075$ residue histograms to test the $968$ stored histogram inequalities, and recheck the mixed and elementary cases.
+
+\emph{Stress tests.} \texttt{stress.py} does not import the verifiers. (i) For five independent sets (two product codes and two random greedy codes in $C_9^{\sprod4}$, and the $1458$-word product code in $C_9^{\sprod5}$) it computes $f$ literally as an average over all signed permutations, reads the line and planar slices off every box of every image, and asserts the identities of Lemma~\ref{lem:identities} and \eqref{eq:mass} in exact integers; it asserts that the line and planar inequalities of the certificates for $n=4$ and $n=5$ hold on all 26238048 slices that occur, and evaluates the chain of inequalities in the proof of Proposition~\ref{prop:dual} for these sets in floating point (a sanity check). (ii) Boundary cases: the equality code of Theorem~\ref{thm:sym} ($1458$ words, independent, exactly $729$ translation symmetries); the $k=2$ coset above, which has maximum windows on all four coordinates; Proposition~\ref{prop:lovasz} for $4\le d\le8$ and its failure at $d=3$ (60-digit decimal arithmetic); the arithmetic of Corollary~\ref{cor:sym}. (iii) Mutations, each of which must be rejected: for each $n=4,5,6$, four corrupted certificates (largest Fourier weight dropped, planar multipliers set to zero, line multipliers negated, denominator doubled), each given to both verifiers; one corrupted certificate for each of the free, histogram, mixed and elementary cases of Theorem~\ref{thm:sym} (the free one given to both of its verifiers); and two mutations of the stress test itself for each of the five sets. In all, 39 mutants are rejected.
+
+\emph{Not checked by machine.} The classification \cite{bhn2009} and the general-$d$ argument of Theorem~\ref{thm:family}; Lemma~\ref{lem:identities} in general (it is checked on five codes), Proposition~\ref{prop:dual} and the reductions in the proof of Theorem~\ref{thm:sym}, which are proved above. The solvers that found the certificates are not part of the proofs.
+
+\section{Scope and limits}\label{sec:scope}
+
+\begin{itemize}
+\item The results are upper bounds. None determines $\alpha(C_9^{\sprod n})$ for $n\ge4$ or the Shannon capacity $\Theta(C_9)$. For $n=4$ the announced unpublished bound $350$ \cite{bhn2009,bhn2013} is stronger than $352$; we have not seen its proof. We could not consult the two places where it may appear: the longer version of \cite{bhn2013} on the first author's home page (the page did not respond on 23 December 2026) and Natarajan's thesis \cite{natarajan}, cited in \cite[p.~3]{bhn2013} (we found no online copy); an Oberwolfach abstract of Bohman on the same work \cite{bohman2008} states a classification of the independent sets of $C_{4m+1}^{\sprod2}$ with one word fewer than the maximum, which covers $C_9^{\sprod2}$, but says nothing about $C_9^{\sprod4}$ or the bound $350$.
+\item Theorem~\ref{thm:family} rests on the classification of Bohman, Holzman and Natarajan \cite[Thm.~2]{bhn2009}, which we use as published and do not re-prove. Its general-$d$ argument is checked by hand; the archive checks $d=3,4$.
+\item Theorems~\ref{thm:c9} and~\ref{thm:sym} are computer-assisted: the proofs consist of the inequalities derived above and the exact certificates checked by the archived programs. The subgroup census of Theorem~\ref{thm:sym} is computed, not derived by hand.
+\item Hales \cite{hales1973} is credited as stated in \cite[p.~3]{bhn2013}; Schrijver \cite{schrijver1979}, Gaar \cite{gaar2020}, Hu--Tamo--Shayevitz \cite{hu2018}, Polak--Schrijver \cite{polak2019}, de Boer--Buys--Zuiddam \cite{deboer2024}, Buys--Polak--Zuiddam \cite{buys2026}, Shannon \cite{shannon1956} and Lov\'asz \cite{lovasz1979} are cited for their main results only, without theorem numbers. Of the records \cite{borovikov2026,anon2026} we read the descriptions and searched the texts for statements about $C_9$; we did not check their arguments. The table of Mathew and \"Osterg\aa rd was read in arXiv version~1.
+\item The paper was read by AI referees and has been submitted to a journal; it has not been peer reviewed. If the paper is accepted, a new Zenodo version will point to the IEEE publication. Nothing is formalised in a proof assistant.
+\end{itemize}
+
+\section{Concluding remarks}
+
+Theorem~\ref{thm:family} uses only the rigidity of maximum slices, so it saves one word per window. The bound $350$ for $C_9^{\sprod4}$ announced in \cite{bhn2009,bhn2013}, obtained from stability of near-maximum sets, is below both $360$ and $352$ and indicates that more is possible; extending such stability inductively to all $d$ is suggested in \cite[p.~4]{bhn2013}. For $C_9^{\sprod5}$ the range $1458$--$1547$ remains, and an improving code needs at most $27$ translation symmetries by Corollary~\ref{cor:sym}. Coupling the planar configurations of neighbouring boxes, or adding three-point constraints, are possible ways to strengthen the programme of Section~\ref{sec:lp}.
+
+\section*{AI disclosure}
+
+Text and code were produced with substantial help from AI systems (Gemini, Claude and ChatGPT); the author directed the work. The systems were used to draft and edit the text, to search for the constructions and dual certificates, to write the verification code and to check the proofs and the cited sources. The correctness of the computer-assisted parts rests on the exact certificates and the independent verifiers in the archive.
+
+\begin{thebibliography}{99}
+
+\bibitem{shannon1956}
+C.~E. Shannon, The zero error capacity of a noisy channel, \emph{IRE Trans. Inf. Theory} \textbf{2} (1956), no.~3, 8--19. doi:10.1109/TIT.1956.1056798.
+
+\bibitem{baumert1971}
+L.~D. Baumert, R.~J. McEliece, E.~Rodemich, H.~C. Rumsey, Jr., R.~Stanley and H.~Taylor, A combinatorial packing problem, in \emph{Computers in Algebra and Number Theory} (SIAM-AMS Proc., vol.~4), Amer. Math. Soc., Providence, RI, 1971, pp.~97--108. \url{https://math.mit.edu/~rstan/pubs/pubfiles/17.pdf}.
+
+\bibitem{hales1973}
+R.~S. Hales, Numerical invariants and the strong product of graphs, \emph{J. Combin. Theory Ser. B} \textbf{15} (1973), no.~2, 146--155. doi:10.1016/0095-8956(73)90014-2.
+
+\bibitem{lovasz1979}
+L.~Lov\'asz, On the Shannon capacity of a graph, \emph{IEEE Trans. Inf. Theory} \textbf{25} (1979), no.~1, 1--7. doi:10.1109/TIT.1979.1055985.
+
+\bibitem{schrijver1979}
+A.~Schrijver, A comparison of the Delsarte and Lov\'asz bounds, \emph{IEEE Trans. Inf. Theory} \textbf{25} (1979), no.~4, 425--429. doi:10.1109/TIT.1979.1056072.
+
+\bibitem{bhn2009}
+T.~Bohman, R.~Holzman and V.~Natarajan, Maximum independent sets in certain powers of odd cycles, \emph{Electron. J. Combin.} \textbf{16} (2009), no.~1, N26. doi:10.37236/264.
+
+\bibitem{bhn2013}
+T.~Bohman, R.~Holzman and V.~Natarajan, On the independence numbers of the cubes of odd cycles, \emph{Electron. J. Combin.} \textbf{20} (2013), no.~3, P10. doi:10.37236/2598.
+
+\bibitem{mathew2017}
+K.~A. Mathew and P.~R.~J. \"Osterg\aa rd, New lower bounds for the Shannon capacity of odd cycles, \emph{Des. Codes Cryptogr.} \textbf{84} (2017), 13--22. doi:10.1007/s10623-016-0194-7; arXiv:1504.01472v1.
+
+\bibitem{polak2019}
+S.~Polak and A.~Schrijver, New lower bound on the Shannon capacity of $C_7$ from circular graphs, \emph{Inf. Process. Lett.} \textbf{143} (2019), 37--40. doi:10.1016/j.ipl.2018.11.006; arXiv:1808.07438v2.
+
+\bibitem{deboer2024}
+D.~de~Boer, P.~Buys and J.~Zuiddam, The asymptotic spectrum distance, graph limits, and the Shannon capacity, arXiv:2404.16763v2, 2026.
+
+\bibitem{buys2026}
+P.~Buys, S.~Polak and J.~Zuiddam, Lean-verified lower bounds for the Shannon capacity of odd cycles, arXiv:2607.29681v1, 2026.
+
+\bibitem{gaar2020}
+E.~Gaar, On different versions of the exact subgraph hierarchy for the stable set problem, \emph{Discrete Appl. Math.} \textbf{356} (2024), 52--70. doi:10.1016/j.dam.2024.04.016; arXiv:2003.13605v6.
+
+\bibitem{hu2018}
+S.~Hu, I.~Tamo and O.~Shayevitz, A bound on the Shannon capacity via a linear programming variation, \emph{SIAM J. Discrete Math.} \textbf{32} (2018), no.~3, 2229--2241. doi:10.1137/17M115565X; arXiv:1804.05529v1.
+
+\bibitem{itty2026}
+N.~Itty, C.~D. Rosin, C.~Carstensen and D.~Reichman, Improved lower bounds for the Shannon capacity of odd cycles, arXiv:2607.21517v2, 2026.
+
+\bibitem{romeraparedes2024}
+B.~Romera-Paredes \emph{et al.}, Mathematical discoveries from program search with large language models, \emph{Nature} \textbf{625} (2024), no.~7995, 468--475. doi:10.1038/s41586-023-06924-6.
+
+\bibitem{natarajan}
+V.~Natarajan, \emph{Independent sets in powers of odd cycles and the global min-cut problem}, Ph.D. thesis, Carnegie Mellon University; as cited in \cite[ref.~17]{bhn2013} (not consulted).
+
+\bibitem{bohman2008}
+T.~Bohman, Packing cubes in a torus (joint work with R.~Holzman and V.~Natarajan), in \emph{Combinatorics}, Oberwolfach Rep. 5 (2008), no.~1, Report No.~1/2008, pp.~13--15. doi:10.4171/OWR/2008/01.
+
+\bibitem{anon2026}
+Anonymous, An upper bound of 112 for the fourth strong power of the seven-cycle, Zenodo, 2026. doi:10.5281/zenodo.23160075.
+
+\bibitem{borovikov2026}
+A.~Borovikov, A Shannon capacity conjecture for odd cycles of length $2^d+1$, Zenodo, 2026. doi:10.5281/zenodo.24484885.
+
+\end{thebibliography}
+
+\end{document}

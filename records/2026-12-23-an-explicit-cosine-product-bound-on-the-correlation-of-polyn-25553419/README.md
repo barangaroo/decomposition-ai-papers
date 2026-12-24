@@ -1,0 +1,46 @@
+# An explicit cosine-product bound on the correlation of polynomials over any finite field with non-uniform phases and coprime modular counting
+
+**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-23 · version v1 · CC-BY-4.0
+
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25553419.svg)](https://doi.org/10.5281/zenodo.25553419)
+
+- **Read:** [fp-modular-counting-correlation.pdf](fp-modular-counting-correlation.pdf) · [web page](https://decomposition.ai/papers/fp-modular-counting-correlation/) · [Zenodo record](https://zenodo.org/records/25553419)
+- **Cite:** [doi:10.5281/zenodo.25553419](https://doi.org/10.5281/zenodo.25553419) (the Zenodo record is the version of record)
+- [Unpacked archive contents](contents/)
+- **Field:** Combinatorics · Additive Combinatorics
+- **Keywords:** correlation bounds, low-degree polynomials, finite fields, modular counting, AC0[p] circuits, inclusion matrices, Boolean circuit complexity
+
+## Abstract
+
+Hosseini and Viola (arXiv:2612.35411v1, Theorem 1) bounded the correlation of degree-$d$ polynomials over $\mathbb{F}_2$ with the phase $e^{i\theta|x|}$ by $\cos^n(\delta/2)$. A section commented out of the arXiv source of Hosseini and Viola (file main.tex of arXiv:2612.35411v1, section "Parity against polynomials over odd prime fields"; not in the compiled PDF) treats odd primes for the uniform phase: it proves $|\mathbb{E}\, e^{2\pi i k(|x|+qP(x))/M}| \le \cos^n(\pi/M)$ with $M = pq$, $q$ the least power of $p$ above $d$, and the Parity bound $(\cos(\pi/M)/\cos(\pi/(2M)))^n$. We extend these bounds to non-uniform phases $e^{i \sum_j \theta_j x_j}$ on $\{0, 1\}^n$, to polynomials over every finite field $\mathbb{F}_{p^s}$, and to every coprime $\mathrm{MOD}_r$ indicator. Letting $m = p^k$ be the least power of $p$ strictly greater than $p d$, $L = m/p$, and $\delta_j = \min_{a \in \mathbb{Z}} |\theta_j - 2\pi a/L|$, every degree-$d$ polynomial $P : \{0, 1\}^n \to \mathbb{F}_p$ satisfies $|\mathbb{E}_x[\omega_p^{P(x)} e^{i \theta \cdot x}]| \le \prod_{j=1}^n \rho_m(\theta_j) \le \exp(-\frac{1}{8}\sum_{j=1}^n \min(\delta_j^2, 3\pi^2/m^2))$, an explicit product of cosine factors (Theorem 2); at $\theta_j = \pi$ for all $j$ it is the Parity bound of the Hosseini–Viola source. Against a fixed coprime $\mathrm{MOD}_r$ the bound decays like $\exp(-cn/(p^4d^2))$, so it stays small for degrees up to a small multiple of $\sqrt n/p^2$; exponentially small correlation for $d < c\log n$ is classical. In the near-grid regime ($\delta_j \le 2\pi/m$), base-$p$ binomial shifting gives a matching lower bound within $\frac{p\sin(\pi/p)}{\pi} \in [\frac{2}{\pi}, 1)$ (exact equality for $1 \le d < p$), so symmetric polynomials are optimal up to this factor for uniform near-grid angles, including the character $e^{2\pi i|x|/(p+1)}$ for every prime $p$ and every $d \ge 1$. Extension fields, bounded output maps and coprime $\mathrm{MOD}_r$ indicators follow in Corollary 3, and Corollary 4 gives explicit correlation bounds $\frac{2(r-1)}{r}\exp(-c_0 n^{1/(2\Delta+1)})$ for depth-$\Delta$ $\mathrm{AC}^0[p^s]$ circuits of size at most $\exp(c_0 n^{1/(2\Delta+1)})$ against every coprime $\mathrm{MOD}_r$ for all $n \ge (\ln p)/A$. Preprint, not peer reviewed.
+
+**Background.** Hosseini and Viola (arXiv:2612.35411v1, Theorem 1) proved the $p = 2$, uniform-$\theta$ case $\frac{2}{\pi}\cos^n(\delta/2) \le M_d^{(2)}(n, \theta) \le \cos^n(\delta/2)$. The commented-out sections of its source contain, for odd $p$, the uniform-weight case of our Theorem 1, the Parity case of our Theorem 2 with a matching $\exp(-\Theta_p(n/d^2))$ lower bound, and a support lemma over any field; they do not treat non-uniform phases, the rest of the envelope, the near-grid lower bound for odd $p$, $\mathrm{MOD}_r$ with $r \ge 3$, extension fields or $\mathrm{AC}^0[p^s]$ circuits against $\mathrm{MOD}_r$; they do contain a lower bound $\exp(\Omega_p(n/d^2))$ on the top fan-in of $\mathrm{MAJ}\circ\mathrm{MOD}_p\circ\mathrm{AND}_d$ circuits computing Parity. Chattopadhyay, Hatami, Lee, Lovett, Tal, and Viola (arXiv:2609.28839v2, Corollary 3.4(3)) proved exponential bounds for $\mathbb{F}_p$ ($p$ odd) against Parity, using versatile functions (due to Kopparty, doi:10.1145/1993636.1993702); their continuous-$\ell$ rate at $p = 3, d = 2$ is $0.001129$ against our $0.046894$, but for Parity with $p \ge 17$ and some degrees (those just at or above a power of $p$) their rate is the larger one. Green (2004, doi:10.1016/j.jcss.2004.01.003) determined the exact maximum correlation of quadratic polynomials modulo 3 with Parity (our exhaustive maxima for $n \le 5$ are $(\sqrt3/2)^{\lceil n/2\rceil}$, per-bit base $0.930605$), and Green, Kreymer, and Viola (2017, doi:10.1007/s00037-017-0153-3) showed that symmetric polynomials are exponentially worse against Parity for every odd $p$ and degrees $d \in [0.995p^t-1, p^t)$. Earlier small-degree ($d \ll \log n$) bounds were proved by Bourgain (2005, doi:10.1016/j.crma.2005.03.008), Green, Roy, and Straubing (2005, doi:10.1016/j.crma.2005.07.011), and Chattopadhyay (2007, doi:10.1109/focs.2007.30). Apart from the Hosseini–Viola source sections, we found no earlier proof of odd-prime $\mathrm{MOD}_r$ ($r \ge 3$) exponential bounds for degrees beyond $\log n$, of the non-uniform bound $\prod_j \rho_m(\theta_j)$, or of the near-grid lower bound for odd $p$. Our searches on 23 December 2026 covered arXiv (including the source files of arXiv:2612.35411v1 and arXiv:2609.28839v2), OpenAlex, TheoremSearch, zbMATH Open, Zenodo, GitHub and the web; rate-limited automated arXiv and OpenAlex queries were repeated by web search. This is not a claim of priority.
+
+**Method.** Adapting the power-of-two support-bound strategy of Hosseini and Viola (arXiv:2612.35411v1), and the odd-prime version in its source, to every prime $p \ge 2$, we extract the exact top-degree part of weighted base-$p$ digit indicators $\binom{W(x)}{r} \bmod p$ for arbitrary coprime integer weights $w_j \in (\mathbb{Z}/m\mathbb{Z})^\times$, conjugate the resulting weighted inclusion matrices by invertible diagonal matrices over $\mathbb{F}_p$ to invoke the mod-$p$ rank formula of Frankl (1990, doi:10.1016/0097-3165(90)90007-J) and Wilson (1990, doi:10.1016/s0195-6698(13)80046-7) (Theorem 1.6 of Chowdhury, arXiv:1511.03623v3), apply tensor powering, and replace the complex noise operator with an elementary $2 \times 2$ complex vector interpolation between consecutive coprime grid angles. Figure 1 displays both the $\mathbb{F}_3$ ($d = 2, m = 9$) two-regime dichotomy against exhaustive enumeration of all 59,049 polynomials and the universal rescaled decay rates across $p = 2, 3, 5$.
+
+**Verification.** After extracting the archive, run `shasum -a 256 -c SHA256SUMS`, `python3 verify/micro_test.py` (with `--base` and `--mutate`), `python3 verify/independent_check.py` (stdlib only, zero shared code), and `python3 verify/stress.py` using Python 3.9 or later with NumPy (tested with Python 3.9.6 and NumPy 2.0.2). Each script runs in under 1 second on an Apple M5 Max, refuses `python3 -O`, and rejects 7 independent mutations (4 in `micro_test.py --mutate` plus 3 embedded in `stress.py`). Exact modular linear algebra, exact rational-interval (`fractions.Fraction`) bounds, 50-digit `Decimal` checks, exhaustive finite enumerations, non-vacuous $\mathbb{F}_9$ checks ($n = 18, 72$), 800 randomized trials and an exhaustive check over all 59,049 quadratic polynomials over $\mathbb{F}_3$ on Parity confirm finite cases; the general theorems for all $n$ and $p$ are proved on paper.
+
+**Scope and limits.** General theorems are proved on paper; they have been checked by AI referees and the author, not by peer review, and are not formalized. Hosseini and Viola (arXiv:2612.35411v1, including the commented-out sections of its source), Chattopadhyay et al. (arXiv:2609.28839v2) and Chowdhury (arXiv:1511.03623v3) were read in full; Green (2004) and several other journal and conference articles were not, and are cited via bibliographic records and the sources named in the paper. The away-grid bound for odd $p \ge 3$ is not sharp (at $p = 3$, $d = 2$ the exact quadratic Parity maxima have a smaller per-bit base), and for Parity with $p \ge 17$ the rate of arXiv:2609.28839v2 is larger for some degrees. The circuit test in the stress file is a smoke test, not a test of Corollary 4. Original verification code is MIT licensed; text and figures are CC BY 4.0.
+
+## Files
+
+Byte-identical to Zenodo (MD5 checked).
+
+| File | Bytes | MD5 |
+|---|---|---|
+| [fp-modular-counting-correlation.pdf](fp-modular-counting-correlation.pdf) | 273,355 | `cdb85772d9266f4c2816e27f04490b35` |
+| [fp-modular-counting-correlation.zip](fp-modular-counting-correlation.zip) | 715,122 | `dea9f51aaff1ffde27394c1ce2f2bc4c` |
+
+## How to cite
+
+```bibtex
+@misc{pullagurla_fp_modular_counting_correlation,
+  author       = {Pullagurla, Aditya Reddy},
+  title        = {An explicit cosine-product bound on the correlation of polynomials over any finite field with non-uniform phases and coprime modular counting},
+  year         = {2026},
+  publisher    = {Zenodo},
+  version      = {v1},
+  doi          = {10.5281/zenodo.25553419},
+  url          = {https://doi.org/10.5281/zenodo.25553419}
+}
+```

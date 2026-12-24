@@ -1,0 +1,27 @@
+# cd ../. && python3 -B verify/stress.py  (fresh unzip, 2026-12-24T04:23Z, arm64)
+A. five-vertex classes by edge count 0..4 with |Aut| = [120, 24, 12, 12, 24]; flag counts [2, 23, 1024, 960, 904, 854, 809]
+B. six vertices (Burnside over S_6): 27449 labelled K_5^(4)-free 4-graphs, 122 classes
+C. certificate: 162 integer vectors, block lengths match A, max |u| = 2448337; a priori every |Phi^Z| < 2^55; comparison bound_den*Phi^Z <= 2520 S^2 bound_num: left side < 2^74, right side = 1761177600000000000000 < 2^71 (2^127 is the __int128 limit)
+D. maximum = 880588589950229/1260000000000000 (about 0.6988798333) <= 2184/3125; t(5,4) >= 941/3125
+E. 11/16 < 69159/100000 < 1 - b* (0.6915987...) < 79844220976433/115448720916480 (0.691600) < this bound < 0.70702648 < 0.7183554 < 751/1020 < 1753/2380; gap to the certified 0.691600: 0.007280
+F. edge-density averaging identity exact on random 4-graphs with n = 8, 9
+F. Lemma 1, block (1,4), n = 8: ordering average = disjoint-pair average = 3.71964; independent pairs 4.57633 >= 0; |difference| <= 2 p max|Q| with p = 31/35
+F. Lemma 1, block (3,5), n = 8: ordering average = disjoint-pair average = 0.362698; independent pairs 1.66179 >= 0; |difference| <= 2 p max|Q| with p = 7/10
+F. Lemma 1, block (5,6) t=2, n = 8: ordering average = disjoint-pair average = -0.0046131; independent pairs 0.146131 >= 0; |difference| <= 2 p max|Q| with p = 1/3
+G. mutation rejected: flag count of (5,6)_2 changed to 905
+G. mutation rejected: automorphism order of the (3,5) type changed to 3
+G. mutation rejected: six-vertex class count changed to 121
+G. mutation rejected: certificate bound lowered to 698879/10^6
+G. mutation rejected: float literal in the certificate
+G. mutation rejected: verifier maximum changed by 2,000,000
+G. mutation rejected: Merola Correa's bound printed rounded down
+G. mutation rejected: this bound placed below Merola Correa's
+G. mutation rejected: edge density divided by 34 instead of 35
+G. mutation rejected: overlap probability p set to 0
+G. mutation rejected: overlapping flag pairs kept in the disjoint average
+G. mutation rejected: expected maximum of the two programs changed by 1
+H. both C++ programs (rebuilt here, brute-force count skipped, 12 threads): max_phi_int = 1761177179900458 in both; bound = exact maximum passes in both; bound = (1761177179900458 - 1)/(2520*10^12) fails in both (n_violators = 1 and 1)
+stress checks done: 12 mutations rejected
+real 27.70
+user 175.63
+sys 0.85

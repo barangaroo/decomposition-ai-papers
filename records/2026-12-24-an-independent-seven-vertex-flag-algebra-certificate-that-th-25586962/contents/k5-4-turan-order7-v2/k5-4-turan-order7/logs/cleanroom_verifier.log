@@ -1,0 +1,21 @@
+# cd ../. && set -o pipefail; mkdir -p build_tmp && clang++ -O3 -std=c++17 -Wall -Wextra -Werror -pthread verify/cleanroom_verify_k54.cpp -o build_tmp/cleanroom_verify_k54 && ./build_tmp/cleanroom_verify_k54 data/K54_turan_order7_certificate.json --threads 12 | sed -E '/^ms:/s/=[0-9]+/=<ms>/g'  (fresh unzip, 2026-12-24T04:22Z, arm64)
+block_dims=2,23,1024,960,904,854,809
+aut_sizes=1,6,120,24,12,12,24
+CLEANROOM_K54_REPORT
+bound=698880/1000000 factor_scale=1000000 n_factors=162
+bruteforce_raw7=19199206747
+canon6=122 raw6=27449 orbit6=27449
+canon7=3908438 ext_raw7=19199206747 orbit7=19199206747
+aut_bf_checked=400 literal5040_checked=120
+n_violators=0
+max_phi_int=1761177179900458
+min_phi_int=1108152284776344
+worst_mask=31909139272
+max_slack_int=420099542000000
+parity_half_sum_128=127202856649918560
+giraud_density_exact_11_16=yes giraud_weight=524288 giraud_slack=159605720057672663040
+ms: bruteforce=<ms> enum=<ms> scan=<ms> checks=<ms>
+STATUS=PASS
+real 12.47
+user 118.70
+sys 0.42

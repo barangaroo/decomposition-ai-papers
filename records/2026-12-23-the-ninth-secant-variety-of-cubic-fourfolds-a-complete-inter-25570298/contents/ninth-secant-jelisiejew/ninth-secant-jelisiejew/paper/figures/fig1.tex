@@ -1,0 +1,25 @@
+% Figure 1 (hand-written TikZ source; schematic). Body of the tikzpicture [x=1.2cm,y=1cm,font=\footnotesize]
+% in paper/ninth-secant-jelisiejew.tex.
+  \draw[black!50] (0,0) rectangle (12.6,4.6);
+  \node[anchor=north west] at (0.1,4.55) {$\mathbb{P}(S^3\mathbb{C}^6)\cong\mathbb{P}^{55}$ (schematic)};
+  % D: smooth curve through X = (3.5,2.2) and Z = (9.0,1.6)
+  \draw[very thick] plot[smooth] coordinates {(0.6,1.85) (3.5,2.2) (6.2,1.75) (9.0,1.6) (12.0,1.95)};
+  \node[anchor=south] at (11.6,2.0) {$D$};
+  % {C = 0}: meets D only at X
+  \draw[thick,dashed] (3.15,4.0) -- (3.85,0.4);
+  \node[anchor=west] at (3.9,0.55) {$\{C=0\}$};
+  % A: four branches through X, and a sheet from X through Z
+  \foreach \a in {35,65,130,160} { \draw[thick,dotted] ($(3.5,2.2)+(\a:-0.75)$) -- ($(3.5,2.2)+(\a:0.75)$); }
+  \draw[thick,dotted] (4.11,2.63) .. controls (5.6,3.7) and (8.2,3.2) .. (9.0,1.6) .. controls (9.3,1.0) and (9.8,0.6) .. (10.6,0.35);
+  \node[anchor=south] at (6.9,3.45) {$A$};
+  % the two components of D cap A that the paper identifies
+  \fill (3.5,2.2) circle (2.4pt);
+  \draw[black!70] (3.5,2.2) -- (1.75,3.2) node[anchor=south east,inner sep=1pt,black] {$X=\sigma_9$};
+  \fill (9.0,1.6) circle (2.4pt);
+  \draw[black!70] (9.0,1.6) -- (10.4,2.9) node[anchor=south west,inner sep=1pt,black] {$Z=\overline{\mathrm{GL}_6\cdot\mathbb{P}(W)}$};
+  % legend below the box
+  \node[anchor=north west,align=left,text width=15cm] at (0,-0.15) {%
+    \tikz[baseline=-0.6ex]\draw[very thick] (0,0)--(0.6,0); \ $D=\{P=0\}$, the Iliev--Ranestad divisor, degree $10$.\\
+    \tikz[baseline=-0.6ex]\draw[thick,dashed] (0,0)--(0.6,0); \ $\{C=0\}$, degree $28$; $X=D\cap\{C=0\}$ has dimension $53$ and degree $280$ (Theorem~\ref{thm:A}).\\
+    \tikz[baseline=-0.6ex]\draw[thick,dotted] (0,0)--(0.6,0); \ $A$, the Veronese-apolar divisor: degree $\ge114$, multiplicity $\ge4$ along $X$.\\
+    \tikz[baseline=-0.6ex]\fill (0.3,0) circle (2.4pt); \ $Z\subset D\cap A$ has dimension $53$ and $Z\neq X$; its general member has border rank $10$ (Theorem~\ref{thm:B}).};

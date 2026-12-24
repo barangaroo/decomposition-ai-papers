@@ -1,0 +1,34 @@
+# PY=$PY bash verify/run_all.sh (fresh unzip)
+=== verify_projected_ranks
+quartic-cone witness: projected rank over Q = 55 (mod 101: 55, mod 103: 55)
+quartic-cone witness: lifted map V*(x)L^2 C^6 -> V(x)L^4 C^6 has rank 55 over Q
+pencil t=0: coordinate projections [49, 49, 54, 49, 54, 54]; special projection 55
+pencil t=1: coordinate projections [49, 49, 54, 53, 54, 54]; special projection 55
+ALL ASSERTIONS HOLD (0.1 s)
+--- verify_projected_ranks exit 0 (0 s)
+=== verify_smooth_and_component
+Jacobian ideal in degree 7 has rank 792 = dim S^7 modulo 101
+Jacobian ideal in degree 7 has rank 792 = dim S^7 modulo 103
+differential of the action map has rank 54 over Q (and 54 modulo 101)
+second code path (tensor coordinates, Fraction elimination): rank 54
+ALL ASSERTIONS HOLD (4.1 s)
+--- verify_smooth_and_component exit 0 (4 s)
+=== verify_nonic_plane
+F0 (entries T_abc for a <= b <= c, lexicographic): [4, -5, -9, 3, 3, 1, -1, -4, 7, 6, -9, 6, -4, -5, 9, 6, -6, -9, -5, 7, -5, -4, 1, -6, -4, -2, 9, -2, 5, -8, -1, 1, -9, 1, -4, 7, 1, 2, 3, 3, 1, 0, -4, 2, 8, 6, -1, 5, -7, 6, -1, -4, -4, 0, 6, -1]
+plane Pi spanned by p = [-4, -4, 1, 1, 5, 0]  q = [2, 2, -2, 2, -2, 0]  r = [-4, 4, 2, 1, 3, 1]
+plane section of N(F0,-): degree 9; Jacobian ideal has rank 276 = dim S^22 modulo 1000003: smooth plane nonic
+plane section of N(F0,-): degree 9; Jacobian ideal has rank 276 = dim S^22 modulo 998244353: smooth plane nonic
+ALL ASSERTIONS HOLD (1.8 s)
+--- verify_nonic_plane exit 0 (2 s)
+=== verify_veronese_incidence
+incidence differential has rank 54 = 9 * 6 over Q (and 54 modulo 101): nine general points lie on a smooth Veronese surface
+ALL ASSERTIONS HOLD
+--- verify_veronese_incidence exit 0 (0 s)
+=== mutation_tests
+REJECTED (exit 1): nonic: F0 replaced by the quartic-cone witness (which lies in D, so N = c*h^3)  [AssertionError: 153]
+REJECTED (exit 1): projected ranks: witness replaced by the cube of (1,...,1)  [AssertionError: (6, 6, 6)]
+REJECTED (exit 1): smooth/component: witness replaced by the cube of (1,...,1)  [AssertionError: (101, 252)]
+REJECTED (exit 1): veronese incidence: the nine points all equal  [AssertionError: 30]
+ALL 4 MUTATIONS REJECTED
+--- mutation_tests exit 0 (1 s)
+ALL STEPS EXITED 0

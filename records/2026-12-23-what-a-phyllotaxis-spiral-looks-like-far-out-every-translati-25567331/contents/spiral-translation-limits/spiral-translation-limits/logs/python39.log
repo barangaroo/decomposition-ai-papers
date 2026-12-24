@@ -1,0 +1,21 @@
+# /usr/bin/python3 -B -I formulas.py (Python 3.9.6)
+[1] shifted-product lemma and accessible-region inequalities exact for 4 <= D <= 200 (gap ratio < 1, < 0.95 at D=4; w > 1/2; overlaps; necessity constants); M_D increasing, l_D decreasing
+[2] one-turn threshold: least-ceiling formula equals direct search for 400 rational values of delta^4; 4/(D^2+4D-1) = 1/5 at D=3
+[3] small ceilings: D=1 products 5/4-j^2; D=2 identities, t(g(x)) = rho t(x), t(c)-2 rho t(M) = (235 sqrt3 - 407)/26 > 0; D=3 example 41/8 strictly between the two cylinder bounds
+[4] product test: Gram and determinant identities exact on 2000 random rational inputs
+[5] continued fractions (d): q||q alpha|| >= 1/(4(D+1)) for q <= 3000, D = 2..5, 12 turns (exact rationals)
+ALL FORMULA CHECKS SUCCEEDED
+real 0.52
+user 0.49
+sys 0.01
+# /usr/bin/python3 -B stress.py (Python 3.9.6)
+[1] necessity of (2) recomputed by exact lattice reduction at 1080 times (30 random turns x 12 times for D = 3, 4, 5); smallest slack D=3: 0.1534, D=4: 0.3643, D=5: 0.2084
+[2] splice of the product test: 60 random targets with D=4 reproduced, largest shape error 8.9e-16 (< 1e-09)
+[3] linear model for s != 1/2 (floating point): brute force over |k| <= 200000 equals the convergent formula in 18 cases; closed-form minimum confirmed in 200 cases
+[4] boundaries: shifted-product lemma fails at D=3; 41/8 excluded at depth 2; D=4 threshold lattice on the boundary; 25 random D=4 targets survive a depth-3 cylinder search
+[5] mutations: 8/8 rejected: M1 threshold 4/(D^2+4D-1) replaced by 5/(D^2+4D-1); M2 example height 41/8 replaced by 51/10; M3 sign constant 235 sqrt3 replaced by 234 sqrt3; M4 sign of h' flipped in the product test; M5 continued-fraction constant 1/(4(D+1)) replaced by 1/(D+1); M6 gap ratio bound 0.95 replaced by 0.94 at D=4; M7 splice digit k replaced by k+1 (shape error 3.22); M8 small-ceiling gap (D=2) with endpoints exchanged
+[6] python -O refused by formulas.py and stress.py
+ALL STRESS CHECKS SUCCEEDED
+real 3.11
+user 3.04
+sys 0.04

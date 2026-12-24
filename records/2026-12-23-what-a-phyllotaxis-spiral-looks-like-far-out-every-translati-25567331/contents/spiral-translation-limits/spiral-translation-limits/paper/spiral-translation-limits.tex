@@ -1,0 +1,557 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,tabularx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\raggedbottom
+\hbadness=10000
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\nint}[1]{\Vert #1\Vert}
+\renewcommand{\epsilon}{\varepsilon}
+
+\input{figures/fig1.tex}
+
+\title[Far out in a phyllotaxis spiral]{What a phyllotaxis spiral looks like far out: every translation limit of $n^s\e^{2\pi i n\alpha}$, and the digits needed to realize lattices (computer-assisted)}
+\author{Aditya Reddy Pullagurla}
+\address{decomposition.ai}
+\date{2026-12-23. doi: 10.5281/zenodo.25567331. Preprint, not peer reviewed.}
+
+\begin{document}
+
+\begin{abstract}
+For $s>0$ and real $\alpha$ let $X_s(\alpha)=\{n^s\e^{2\pi i n\alpha}:n\ge1\}$; Vogel's model of a sunflower head is $s=1/2$ with the golden turn. A translation limit is a limit, in the Chabauty--Fell topology on closed sets, of translates $X_s(\alpha)-z_j$ with $|z_j|\to\infty$. We list all translation limits for every $s>0$ and every $\alpha$. At $s=1/2$ and irrational $\alpha$ they are the translates of rotations of lattices of covolume $\pi$ from an explicit family read off the continued fraction of $\alpha$, together with every line and the empty set exactly when $\alpha$ is not badly approximable. In particular a union of parallel lines with positive finite spacing never occurs; Tevet's computations had suggested that it does. For $s\ne1/2$ the limits are planes, line stacks, lines, arithmetic progressions, points or the empty set, and which stack spacings and progression steps occur is decided by the constant $L=\liminf_{q}q^\tau\nint{q\alpha}$, with $\tau$ fixed by $s$. We then ask how small the continued-fraction digits of one turn $\alpha$ can be if its spiral at $s=1/2$ is to contain, among its limits, every lattice of area $\pi$ with shortest vector at least $\sqrt\pi\,\delta$. For every integer $D\ge3$ one turn with all digits at most $D$ suffices if and only if $\delta^4\ge4/(D^2+4D-1)$; for $D\le2$ no such family beyond the triangular lattice can be served. For $D\ge4$ we give the exact accessible region lattice by lattice. The case $D=3$ rests on two finite interval covers checked by computer, with independent readers. The lattice description for badly approximable turns is Tevet's, in other coordinates, and the exclusion of line stacks follows quickly from Bacher's linearization once the area is fixed. The proofs were read by AI referees and have not been peer reviewed.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}
+Write $\e(x)=\e^{2\pi i x}$, identify $\R^2$ with $\C$, and let $\nint{x}$ be the distance from $x$ to the nearest integer. For $s>0$ and $\alpha\in\R$ put
+\[
+X_s(\alpha)=\{x_n=n^s\e(n\alpha):n\ge1\}.
+\]
+For $s=1/2$ the disc of radius $R$ contains about $R^2$ points; this is Vogel's model of the florets of a sunflower when $\alpha$ is the golden turn \cite{Vogel}. Closed subsets of $\R^2$ carry the Chabauty--Fell topology: closed sets $Y_j$ converge to $Y$ when, for every $\epsilon>0$, eventually every point of $Y_j$ in the ball of radius $1/\epsilon$ about $0$ is within $\epsilon$ of $Y$ and every point of $Y$ in that ball is within $\epsilon$ of $Y_j$ \cite[p.~2]{Tevet}. The space of closed sets is compact, and the empty set is allowed. A \emph{translation limit} of a closed set $X$ is a limit of $X-z_j$ with $|z_j|\to\infty$; Tevet calls these the Chabauty limits of $X$ \cite[p.~2]{Tevet}. They record every pattern that $X$ shows arbitrarily far from the origin, at the original scale and orientation.
+
+Akiyama proved that $X_{1/2}(\alpha)$ is a Delone set if and only if $\alpha$ is badly approximable \cite[Thm.~2]{Akiyama}. Bacher showed that near each of its points $X_{1/2}(\alpha)$ is close to an affine lattice whose shape is a point on a geodesic of the modular surface \cite[Thm.~1.1]{Bacher}. Tevet proved that every nonempty translation limit of $X_{1/2}(\alpha)$ is a translate of a closed subgroup of $\R^2$ \cite[Thm.~1]{Tevet}, described the lattice limits for badly approximable $\alpha$ \cite[Thm.~2]{Tevet}, and posed further questions \cite[Further Questions, p.~12]{Tevet}, among them which limits occur when $\alpha$ is irrational but not badly approximable (Tevet conjectures that they are among the empty set, lines, lattices and unions of parallel lines, and reports computational evidence that all occur), whether those lattices also have covolume $\pi$, and whether every lattice of covolume $\pi$ is a limit for some badly approximable $\alpha$.
+
+We answer the first two of these questions for every growth rate $s$, and we make the third quantitative: we determine how large the continued-fraction digits of a single turn must be for its spiral to contain a prescribed family of lattices. Figure~\ref{fig:one} shows the two mechanisms.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{scope}
+\draw[gray!60] (-2.34,-2.34) rectangle (2.34,2.34);
+\figwindowmodel
+\figwindowspiral
+\draw[-{Latex[length=1.6mm]}] (0,0) -- (0.78,0) node[below,font=\scriptsize] {1};
+\node[font=\small] at (0,-3.18) {(a) $s=\tfrac12$: window at $n=10^6$};
+\end{scope}
+\begin{scope}[xshift=3.9cm,yshift=-2.232cm]
+\draw[->] (0,0) -- (6.4,0);
+\node[font=\scriptsize] at (3.1,-0.58) {$\log_{10}t$};
+\draw[->] (0,0) -- (0,4.5) node[left,font=\scriptsize] {$\log_{10}$ length};
+\foreach \x/\l in {0/2,1.24/4,2.48/6,3.72/8,4.96/10,6.2/12} {\draw (\x,0) -- (\x,-0.08) node[below,font=\scriptsize] {\l};}
+\foreach \y/\l in {0.372/-3,0.992/-2,1.612/-1,2.232/0,2.852/1,3.472/2,4.092/3} {\draw (0,\y) -- (-0.08,\y) node[left,font=\scriptsize] {\l};}
+\begin{scope}[yshift=2.232cm]
+\draw[thick] \figlamhalf;
+\draw[thick,dashed] \figHhalf;
+\draw[thin] \figlamthird;
+\draw[thin,dashed] \figHthird;
+\draw[very thick,gray] \figlamtwothirds;
+\draw[very thick,gray,dashed] \figHtwothirds;
+\node[font=\scriptsize,anchor=west] at (6.25,-1.95) {$H$, $s=\tfrac13$};
+\node[font=\scriptsize,anchor=west] at (6.25,1.7) {$\lambda$, $s=\tfrac23$};
+\node[font=\scriptsize,anchor=west] at (6.25,0.15) {$s=\tfrac12$};
+\end{scope}
+\node[font=\small] at (3.1,-0.95) {(b) shortest length $\lambda$ (solid), row spacing $H$ (dashed)};
+\end{scope}
+\end{tikzpicture}
+\caption{Two views of the spirals with the golden turn $\alpha=(\sqrt5-1)/2$. (a) The 13 points of $X_{1/2}(\alpha)$ in the square of half-width 3 about $x_{1000000}$, after rotating by the angle of $x_{1000000}$ (dots), and the lattice $\sqrt\pi\,\Lambda(2\sqrt{\pi n})$ of Lemma~\ref{lem:chart} (circles); the largest distance between corresponding points is 0.010. (b) For the linear model of Section~\ref{sec:other} at growth rates $s=1/3$ (thin black), $1/2$ (thick black) and $2/3$ (thick grey): the shortest length $\lambda(t)$ (solid) and the spacing $H(t)$ of the rows parallel to a shortest vector (dashed), clipped to $[10^{-3.6},10^{3.6}]$. At $s=1/2$ both stay bounded (Theorem~\ref{thm:half}); at $s=1/3$ the rows merge ($H\to0$, the plane), at $s=2/3$ the points separate ($\lambda\to\infty$, single points), as in Theorem~\ref{thm:other} for this turn; for the golden turn $\lambda$ and $H$ nearly coincide at each $s$, so each pair of curves overlaps. Sampled in 60-digit decimal arithmetic by \texttt{make\_figs.py} in the folder \texttt{paper/figures} of the archive; an illustration, not part of a proof.}
+\label{fig:one}
+\end{figure}
+
+\subsection{Results in brief}
+At $s=1/2$ and irrational $\alpha$ (Theorem~\ref{thm:half}) every translation limit is either a translate of a rotation of $\sqrt\pi\Lambda$ with $\Lambda$ in an explicit set $\Omega(\alpha)$ of unimodular lattices, all of which occur, or an affine line, or empty; lines (all of them) and the empty set occur exactly when $\alpha$ is not badly approximable. The reason a union of parallel lines with finite spacing cannot occur is the fixed area: a lattice of area $\pi$ whose rows are filled densely has rows infinitely far apart. Rational turns are treated in Proposition~\ref{prop:rational}. For $s\ne1/2$ (Theorem~\ref{thm:other}) the area of the local lattice tends to $0$ or $\infty$, and the limits are planes, stacks of lines, lines, progressions, points or empty; the stack spacings and progression steps that occur form an interval whose end is an explicit function of $\liminf q^\tau\nint{q\alpha}$, $\tau=\max(s,1-s)/\min(s,1-s)$ (Table~\ref{tab:other}). One turn can have stacks of every spacing at every $s<1/2$ and none at $s=1/2$ (Corollary~\ref{cor:control}).
+
+For the third question, call a unimodular lattice \emph{accessible with ceiling $D$} if $\sqrt\pi$ times it is a translation limit of $X_{1/2}(\alpha)$ for some $\alpha$ whose continued-fraction digits $a_1,a_2,\dots$ are all at most $D$. Lemma~\ref{lem:product} turns accessibility into a product equation for two continued fractions with digits at most $D$. For $D\ge4$ an interval lemma in the style of Hall's method gives the exact accessible region (Theorem~\ref{thm:pointwise}). For a whole family (Theorem~\ref{thm:threshold}): one turn with digits at most $D\ge3$ has every area-$\pi$ lattice with shortest vector $\ge\sqrt\pi\,\delta$ among its limits if and only if $\delta^4\ge4/(D^2+4D-1)$. The case $D=3$ needs two finite interval covers that we check by computer (Lemmas~\ref{lem:core} and~\ref{lem:heights}). Ceilings $1$ and $2$ fail (Proposition~\ref{prop:small}). Corollary~\ref{cor:collections} answers the containment question for arbitrary collections.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Source & Statement (setting)\\
+\midrule
+Akiyama \cite[Thm.~2]{Akiyama} & $X_{1/2}(\alpha)$ is Delone iff $\alpha$ is badly approximable\\
+Bacher \cite[Thm.~1.1, Prop.~4.1, Cor.~4.2, Rem.~4.3]{Bacher} & near $x_n$, $X_{1/2}(\alpha)$ is close to an affine lattice (up to similarity) given by a modular geodesic; explicit linearization and area $\pi$\\
+Yamagishi \cite[Thm.~4]{Yamagishi} & for $X_s(\alpha)$ in a relative (rescaled) metric: Delone properties iff $\alpha$ badly approximable\\
+Tevet \cite[Thms.~1--2]{Tevet} & limits of $X_{1/2}(\alpha)$ are translates of closed subgroups; for badly approximable $\alpha$, an explicit list of the lattice limits; for rational $\alpha$, empty set and lines (stated without proof); further open questions\\
+Kleinbock--Rao \cite[Thm.~1.3]{KR} & a lattice with bounded two-sided diagonal orbit lies in the forward orbit closure of $\Lambda_\alpha$ for a set of badly approximable $\alpha$ of dimension one\\
+Hall, as described in \cite[p.~2]{Astels}; Astels \cite[Thms.~1.0.8, 1.0.11]{Astels} & $\Z+K_4+K_4=\R$ (Hall); products of numbers with digits $\le m$ and $\le n$ form two rays for $m\ge3$, $n\ge4$; a complete description of $\Z+K_3+K_3$\\
+\midrule
+Theorem~\ref{thm:half}, Prop.~\ref{prop:rational} & all limits of $X_{1/2}(\alpha)$ for every $\alpha$; covolume $\pi$; no stack of lines\\
+Theorem~\ref{thm:other}, Cor.~\ref{cor:control} & all limits of $X_s(\alpha)$, $s\ne1/2$, with the exact interval of spacings\\
+Theorems~\ref{thm:pointwise}--\ref{thm:threshold}, Prop.~\ref{prop:small} & exact digit ceiling for families of lattices; accessible region for $D\ge4$\\
+\bottomrule
+\end{tabularx}
+\caption{Results compared in this paper. Rows for other sources restate the cited statement as read in the arXiv version or scan listed in the references; we have not reproduced their proofs. $K_D$ denotes the continued fractions $[0;a_1,a_2,\dots]$ with all $a_i\le D$.}
+\label{tab:compare}
+\end{table}
+
+\subsection{Prior work and what is new}\label{sec:prior}
+Table~\ref{tab:compare} lists the closest results. Parts of our statements are known. For badly approximable $\alpha$, the lattice limits in Theorem~\ref{thm:half} are those of Tevet's Theorem~2, here in other coordinates that also cover unbounded digits. The rational case at $s=1/2$ is stated by Tevet \cite[p.~2]{Tevet}. The local linearization (Lemma~\ref{lem:chart}) and the area $\pi$ are in Bacher \cite[Prop.~4.1, Cor.~4.2, Rem.~4.3]{Bacher}; once these are known, excluding stacks of lines takes a few lines (Lemma~\ref{lem:alternatives}), and we record it because Tevet's computational evidence suggested the opposite. That every single lattice of area $\pi$ is a limit for some badly approximable $\alpha$ can be deduced from Kleinbock and Rao \cite[Thm.~1.3, Prop.~2.4]{KR} together with the linearization; Einsiedler, Kleinbock and Rao \cite[Thm.~1.4]{EKR} construct bounded orbits whose closure contains a given compact invariant set; the standard stable-leaf argument carries this to the one-parameter family $\Lambda(t)$, for a fixed compact invariant set (we have not written this deduction out). Applied to our collections it needs, for each lattice, a rotation whose diagonal orbit stays in one fixed compact set; that uniform choice of rotations is what Theorem~\ref{thm:threshold} supplies in Corollary~\ref{cor:collections}. Lemma~\ref{lem:hall}, an exact product of two shifted continued-fraction Cantor sets, belongs to the circle of Hall's method; Astels \cite{Astels} proved general criteria of this kind for sums and products, for example that products of numbers with digits at most $m$ and at most $n$ fill two rays when $m\ge3$, $n\ge4$ \cite[Thm.~1.0.8]{Astels}, and we give a self-contained proof of the form we need. The same interval method, applied to sums, reproduces Astels's complete description of $\Z+K_3+K_3$ \cite[Thm.~1.0.11]{Astels}; we do not include it here. Sushida and Yamagishi \cite{SY} study grain boundaries of Voronoi tessellations of the spirals $X_s(\alpha)$. Their \S7, Theorem~12, states that for badly approximable $\alpha$ the limit set of shape parameters of the Delaunay quadrilaterals is a bounded subset of $i\R$, and gives it explicitly for quadratic irrationals. Its proof writes the shape parameters, up to a factor $i$ and $1+O(1/m)$, as square roots of the products $[k;a_i,\dots,a_1]\cdot[a_{i+1}-k;a_{i+2},\dots]$ (or their reciprocals), the same shifted continued-fraction products that appear in Lemma~\ref{lem:product} and in the description of $\Omega(\alpha)$ in Theorem~\ref{thm:half}(ii). They do not treat translation limits, turns that are not badly approximable, or digit ceilings. Dettmann and Georgiou \cite{DG} describe the local structure of the golden sunflower far from the origin as close to lattices whose shape varies log-periodically, and study hard-disk graphs on it. Sadoc, Rivier and Charvolin \cite{SRC} study the phyllotactic packing physically.
+
+We searched for earlier statements of Theorems~\ref{thm:half}--\ref{thm:threshold} on 2026-12-23: arXiv; OpenAlex, Crossref and Semantic Scholar, including the works citing \cite{Tevet} (journal and arXiv versions), \cite{Bacher}, \cite{SY}, \cite{Akiyama} and \cite{KR}; zbMATH; Zenodo; GitHub repositories, code, issues and pull requests; and the web. Queries included Chabauty limits, local or translation limits of Fermat, Vogel and Archimedean spirals, spiral Delone sets, phyllotaxis with lattices, diffraction and quasicrystals, radial exponents, realization of lattices by badly approximable or bounded-digit numbers, and sums of continued-fraction Cantor sets with digits at most three, by label and in words. We found no earlier statement of the classification for irrational $\alpha$ that is not badly approximable (at $s=1/2$) or for any $s\ne1/2$, or of the digit thresholds; this is not a claim of priority. The search log is in the archive.
+
+\section{Results}\label{sec:results}
+
+\subsection{Square-root growth}
+For irrational $\alpha=[a_0;a_1,a_2,\dots]$ let $p_j/q_j$ be its convergents and $e_j=q_j\alpha-p_j$ (Section~\ref{sec:cf} recalls the facts used). For $t>0$ let
+\[
+\Lambda(t)=\{(k/t,\ t(k\alpha-m)):k,m\in\Z\},
+\]
+a lattice of covolume one, and let $\Omega(\alpha)$ be the set of rank-two lattices that are Chabauty limits of $\Lambda(t_j)$ for some sequence $t_j\to\infty$.
+
+\begin{theorem}[square-root growth]\label{thm:half}
+Let $\alpha$ be irrational and $X=X_{1/2}(\alpha)$.
+\begin{enumerate}
+\item[(i)] $\Omega(\alpha)$ is nonempty. For every $\Lambda\in\Omega(\alpha)$, every rotation $\rho$ and every $z\in\R^2$, the lattice $z+\rho\sqrt\pi\,\Lambda$ (of covolume $\pi$) is a translation limit of $X$, and every translation limit that is a translate of a rank-two lattice is of this form.
+\item[(ii)] $\Omega(\alpha)$ consists of the lattices with basis columns
+\[
+\Bigl(a,\ \frac{-\sigma\gamma}{a(1+\beta\gamma)}\Bigr),\qquad \Bigl(a\beta,\ \frac{\sigma}{a(1+\beta\gamma)}\Bigr),\qquad a>0,
+\]
+where $(\beta,\gamma,\sigma)\in[0,1]^2\times\{\pm1\}$ is any subsequential limit, as $j\to\infty$, of
+\[
+\bigl(q_{j-1}/q_j,\ -e_j/e_{j-1},\ \operatorname{sign}e_{j-1}\bigr).
+\]
+\item[(iii)] If $\inf_{q\ge1}q\nint{q\alpha}>0$ ($\alpha$ badly approximable), the limits in (i) are all the translation limits. Otherwise the remaining translation limits are exactly all affine lines and the empty set.
+\end{enumerate}
+In particular no translation limit of $X$ is a union of two or more parallel lines (a stack), a single point or the whole plane.
+\end{theorem}
+
+\begin{proposition}[rational turns]\label{prop:rational}
+Let $\alpha=p/q$ in lowest terms, $q\ge1$, and $s>0$. The translation limits of $X_s(\alpha)$ are the empty set together with: for $s<1$, all lines parallel to one of the directions $\e(j/q)$, $0\le j<q$; for $s=1$, all progressions $\{c+kq\,\e(j/q):k\in\Z\}$, $c\in\R^2$, $0\le j<q$; for $s>1$, all single points.
+\end{proposition}
+
+At $s=1/2$, Tevet states the empty set and lines \cite[p.~2]{Tevet}.
+
+\subsection{Other growth rates}
+A \emph{stack of pitch $h>0$} is the set of all lines parallel to a fixed direction at signed distances in $h\Z$ from a fixed line; a \emph{progression of pitch $h>0$} is $\{c+kv:k\in\Z\}$ with $|v|=h$. In Theorem~\ref{thm:other} each listed set stands for all its rotations and translates. For $0<s<1$, $s\ne1/2$, put $a=\min(s,1-s)$, $\tau=(1-a)/a>1$,
+\[
+L=\liminf_{q\to\infty}q^\tau\nint{q\alpha}\in[0,\infty],\qquad D_s=\frac{A^{1-a}B^aL^a}{a^{a/2}(1-a)^{(1-a)/2}}\in[0,\infty],
+\]
+with $(A,B)=(1/(2\pi),1/s)$ for $s<1/2$ and $(A,B)=(s,2\pi)$ for $s>1/2$, and the conventions $0^a=0$, $\infty^a=\infty$.
+
+\begin{theorem}[other growth rates]\label{thm:other}
+Let $\alpha$ be irrational. The translation limits of $X_s(\alpha)$ are given in Table~\ref{tab:other}. Every value $D_s\in[0,\infty]$ occurs for some $\alpha$, at each $s\in(0,1)\setminus\{1/2\}$.
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}p{2.3cm}X@{}}
+\toprule
+Growth rate & All translation limits of $X_s(\alpha)$, $\alpha$ irrational\\
+\midrule
+$0<s<1/2$ & the plane; every stack of pitch $h\in(0,\infty)$ with $1/h\ge D_s$; and, exactly when $D_s=0$, every line and the empty set\\
+$s=1/2$ & Theorem~\ref{thm:half}\\
+$1/2<s<1$ & single points; the empty set; every progression of pitch $h\in[D_s,\infty)$, $h>0$; and, exactly when $D_s=0$, every line\\
+$s\ge1$ & single points and the empty set\\
+\bottomrule
+\end{tabularx}
+\caption{Translation limits of $X_s(\alpha)$ for irrational $\alpha$ (Theorem~\ref{thm:other}). Each set listed stands for all its rotations and translates.}
+\label{tab:other}
+\end{table}
+
+\begin{corollary}[a control]\label{cor:control}
+Let $\alpha=[0;a_1,a_2,\dots]$ with $a_{j+1}\ge q_j^{\,j}$ for all large $j$. For every $s\in(0,1/2)$ and every $h>0$, some stack of pitch $h$ is a translation limit of $X_s(\alpha)$; no stack is a translation limit of $X_{1/2}(\alpha)$.
+\end{corollary}
+
+\subsection{Digit ceilings}
+For an integer $D\ge1$ let $K_D=\{[0;d_1,d_2,\dots]:1\le d_i\le D\}$ (irrational numbers only); its least and largest elements are
+\[
+l_D=[0;\overline{D,1}]=\frac{M_D}{D},\qquad M_D=[0;\overline{1,D}]=\frac{\sqrt{D^2+4D}-D}{2},
+\]
+since $M_D=1/(1+l_D)$ and $l_D=1/(D+M_D)$; thus $M_D^2+DM_D=D$. A turn $\alpha$ has \emph{ceiling $D$} if $1\le a_i\le D$ for all $i\ge1$. A unimodular lattice $\Lambda$ is \emph{accessible with ceiling $D$} if some turn with ceiling $D$ has a rotation of $\sqrt\pi\Lambda$ among the translation limits of $X_{1/2}(\alpha)$; by Theorem~\ref{thm:half} this means that a rotation of $\Lambda$ lies in $\Omega(\alpha)$. For a unimodular $\Lambda$ choose a shortest vector $e$, of length $s_\Lambda$, and $f$ with $\det(e,f)=1$, and write
+\[
+f=h\,e+\frac{Je}{s_\Lambda^2},\qquad R=\frac1{s_\Lambda^2},\qquad |h|\le\tfrac12,
+\]
+where $J$ is rotation by $+\pi/2$; $h$ is the \emph{shear}, defined up to sign and integers, and $R^2\ge1-h^2\ge3/4$ because $|f|\ge s_\Lambda$.
+
+\begin{lemma}[product test]\label{lem:product}
+Let $D\ge1$. A unimodular lattice with $R$ and $h$ as above is accessible with ceiling $D$ if and only if there are $k\in\{1,\dots,D\}$, $j\in\Z$ and $a,b\in K_D$ with both factors positive in
+\begin{equation}\label{eq:product}
+R^2=(j+h+a)(k-j-h+b).
+\end{equation}
+One turn with ceiling $D$ has every lattice accessible with ceiling $D$ among the lattices of $\Omega(\alpha)$.
+\end{lemma}
+
+\begin{theorem}[accessible region, $D\ge4$]\label{thm:pointwise}
+For every integer $D\ge4$, a unimodular lattice is accessible with ceiling $D$ if and only if
+\begin{equation}\label{eq:pointwise}
+R^2\le\frac{D^2+4D}{4}-\Bigl\Vert\frac D2-h\Bigr\Vert^2 .
+\end{equation}
+For every $D\ge1$, condition \eqref{eq:pointwise} is necessary.
+\end{theorem}
+
+\begin{theorem}[one turn for all lattices above a spacing]\label{thm:threshold}
+Let $D\ge3$ be an integer and $\delta>0$. There is one turn $\alpha$ with all digits $a_i\le D$ ($i\ge1$) such that every lattice of covolume $\pi$ with shortest nonzero vector of length at least $\sqrt\pi\,\delta$ is, up to translation, a translation limit of $X_{1/2}(\alpha)$, if and only if
+\begin{equation}\label{eq:threshold}
+\delta^4\ge\frac{4}{D^2+4D-1}.
+\end{equation}
+Consequently the least ceiling $D$ for which such a turn exists is: $1$ if $\delta>(4/3)^{1/4}$ (no such lattice); $2$ if $\delta=(4/3)^{1/4}$ (the triangular lattice only); $3$ if $(1/5)^{1/4}\le\delta<(4/3)^{1/4}$; and $\lceil\sqrt{5+4/\delta^4}-2\,\rceil$ if $0<\delta<(1/5)^{1/4}$.
+\end{theorem}
+
+\begin{proposition}[small ceilings]\label{prop:small}
+(i) The triangular lattice is not accessible with ceiling $1$. (ii) It is accessible with ceiling $2$, but for every $\delta<(4/3)^{1/4}$ some unimodular lattice with shortest length at least $\delta$ is not. (iii) With ceiling $3$, the lattice with $h=1/2$ and $R^2=41/8$ is not accessible although it satisfies \eqref{eq:pointwise}; so Theorem~\ref{thm:pointwise} fails for $D=3$.
+\end{proposition}
+
+\begin{corollary}[collections]\label{cor:collections}
+A collection of lattices of covolume $\pi$ consists of translation limits of $X_{1/2}(\alpha)$ for one badly approximable $\alpha$ if and only if their shortest nonzero lengths have a common positive lower bound. In particular every single lattice of covolume $\pi$ is a translation limit of $X_{1/2}(\alpha)$ for some badly approximable $\alpha$.
+\end{corollary}
+
+The second sentence answers Tevet's realization question; as said in Section~\ref{sec:prior}, it can also be deduced from \cite{KR}. The first is a statement about containment: the spiral may have further limits.
+
+\section{The local chart and square-root growth}\label{sec:half}
+
+\begin{lemma}[two-way chart]\label{lem:chart}
+Let $\alpha\in\R$, $n\ge1$, $r=\sqrt n$, and let $Y_n=\e(-n\alpha)(X_{1/2}(\alpha)-x_n)$ be the spiral recentred at $x_n$ and rotated back. Let $P_n=\{(k/(2r),\,2\pi r(k\alpha-m)):k,m\in\Z\}=\sqrt\pi\,\Lambda(2\sqrt\pi r)$. For each $\rho>0$ there are $C_\rho$ and $n_\rho$ such that for $n\ge n_\rho$ every point of $Y_n$ in the disc $B_\rho$ is within $C_\rho/r$ of $P_n$, and every point of $P_n\cap B_\rho$ is within $C_\rho/r$ of $Y_n$.
+\end{lemma}
+
+\begin{proof}
+The point of index $n+k$ becomes $y_k=\sqrt{r^2+k}\,\e(u)-r$ with $u=k\alpha-m$, for any $m$; take $m$ nearest to $k\alpha$, so $|u|=\nint{k\alpha}$. If $|y_k|\le\rho$ then $|\sqrt{r^2+k}-r|\le\rho$, so $|k|\le2\rho r+\rho^2$, and with $p=y_k+r$ we get $|r\e(u)-r|\le|r\e(u)-p|+|p-r|\le2\rho$; since $|\e(u)-1|=2|\sin\pi u|\ge4|u|$ for $|u|\le1/2$, $\nint{k\alpha}\le\rho/(2r)$. Conversely if $|(k/(2r),2\pi ru)|\le\rho$ then $|k|\le2\rho r$ and $|u|\le\rho/(2\pi r)$; then $m$ is the nearest integer for large $r$, and $n+k\ge1$. In both cases $|k|\le C r$ and $|u|\le C/r$ with $C$ depending on $\rho$. For such $k,u$, Taylor's theorem with remainder gives $\sqrt{r^2+k}=r+k/(2r)+O(k^2/r^3)$ and $\e(u)=1+2\pi iu+O(u^2)$, so
+\[
+y_k=\frac{k}{2r}+2\pi i\,ru+O_C\Bigl(\frac{k^2}{r^3}+ru^2+\frac{|k||u|}{r}\Bigr)=\frac{k}{2r}+2\pi i\,ru+O_\rho\Bigl(\frac1r\Bigr).
+\]
+Thus $y_k$ and the point $(k/(2r),2\pi ru)$ of $P_n$ are within $O_\rho(1/r)$ of each other whenever either lies in $B_\rho$. The identity $P_n=\sqrt\pi\Lambda(2\sqrt\pi r)$ is the substitution $t=2\sqrt\pi r$.
+\end{proof}
+
+No separation of the points is assumed, so the lemma holds for every $\alpha$; it is Bacher's linearization \cite[Prop.~4.1]{Bacher} written in our coordinates.
+
+\begin{lemma}[two alternatives]\label{lem:alternatives}
+Let $\Gamma_j$ be unimodular lattices in $\R^2$ and $\lambda_j$ their shortest lengths. If $\lambda_j\ge c>0$ for all $j$, a subsequence has bases converging to a basis of a unimodular lattice $\Gamma$, and $\Gamma_j\to\Gamma$ along it. If $\lambda_j\to0$ and shortest vectors $v_j$ have directions converging to $u$, then $\Gamma_j\to\R u$.
+\end{lemma}
+
+\begin{proof}
+A shortest vector $v$ of a unimodular lattice is primitive; complete it to a basis $v,w$ and subtract a multiple of $v$ so that the projection of $w$ on $v$ has length at most $|v|/2$. The rows parallel to $v$ are $1/|v|$ apart, and $|w|^2\le|v|^2/4+1/|v|^2$; also $|w|\ge|v|$ gives $|v|^4\le4/3$. If $\lambda_j\ge c$, both basis vectors are bounded, a subsequence converges to a basis of determinant $\pm1$, and since the inverse matrices stay bounded the points of $\Gamma_j$ in a fixed ball have bounded integer coordinates, which gives convergence of the lattices. If $\lambda_j\to0$, a fixed ball meets only the row through $0$ once $1/\lambda_j$ exceeds its diameter, and that row is $\Z v_j$ with spacing $\lambda_j\to0$ and direction tending to $u$; so the limit is $\R u$.
+\end{proof}
+
+A lattice of covolume one cannot approach a stack of pitch $h\in(0,\infty)$: a stack needs rows at spacing $h$, filled densely, but dense rows have spacing $1/\lambda_j\to\infty$.
+
+\begin{lemma}[sampling]\label{lem:sampling}
+Let $\alpha$ be irrational, $t_j\to\infty$, and $\theta\in\R$. There are integers $n_j$ with $2\sqrt{\pi n_j}/t_j\to1$ and $n_j\alpha-\theta\to0$ modulo $1$. If $\Lambda(t_j)\to Z$ in the Chabauty--Fell topology then $\Lambda(2\sqrt{\pi n_j})\to Z$.
+\end{lemma}
+
+\begin{proof}
+Among the $N_j=\lfloor t_j\rfloor$ consecutive integers after $\lceil t_j^2/(4\pi)\rceil$, the values $n\alpha$ modulo $1$ form a translate of $\{i\alpha:0\le i<N_j\}$, which is a $\eta_j$-net of the circle with $\eta_j\to0$ because the orbit of an irrational rotation is dense. Choose $n_j$ there with $n_j\alpha$ closest to $\theta$. Then $t'_j=2\sqrt{\pi n_j}$ satisfies $t'_j/t_j\to1$. The diagonal map $\operatorname{diag}(t_j/t'_j,t'_j/t_j)$ takes $\Lambda(t_j)$ to $\Lambda(t'_j)$ and tends to the identity; it moves points of a fixed ball by $o(1)$ and preimages of bounded sets are bounded, so the Chabauty--Fell limit is unchanged (also when $Z$ is a line).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:half}]
+\emph{Reduction to pointed limits.} Let $Y$ be a nonempty translation limit, $X-z_j\to Y$, and $y\in Y$. There are $x_{n_j}$ with $x_{n_j}-z_j\to y$; since $|z_j|\to\infty$, $n_j\to\infty$. Then $X-x_{n_j}\to Y-y$. Passing to a subsequence, $n_j\alpha\to\theta$ modulo $1$, so $Y_{n_j}\to\e(-\theta)(Y-y)$, and by Lemma~\ref{lem:chart} also $P_{n_j}\to\e(-\theta)(Y-y)$, i.e.\ $\Lambda(2\sqrt{\pi n_j})\to\e(-\theta)(Y-y)/\sqrt\pi$. By Lemma~\ref{lem:alternatives}, after a further subsequence the limit $\Gamma$ of $\Lambda(2\sqrt{\pi n_j})$ is either a unimodular lattice, which then lies in $\Omega(\alpha)$, or a line through $0$. So $Y=y+\e(\theta)\sqrt\pi\Gamma$ is a translate of a rotation of $\sqrt\pi\Lambda$ with $\Lambda\in\Omega(\alpha)$, or an affine line. No other nonempty set occurs; this proves the last sentence of the theorem.
+
+\emph{Attainment.} Let $\Lambda(t_j)\to Z$, where $Z\in\Omega(\alpha)$ or $Z$ is a line through $0$, and let $\theta$ and $z$ be given. Take $n_j$ from Lemma~\ref{lem:sampling}. By Lemma~\ref{lem:chart}, $Y_{n_j}\to\sqrt\pi Z$, hence $X-x_{n_j}\to\e(\theta)\sqrt\pi Z$ and $X-(x_{n_j}-z)\to z+\e(\theta)\sqrt\pi Z$. So every translate of every rotation of $\sqrt\pi\Lambda$, $\Lambda\in\Omega(\alpha)$, occurs, and every affine line occurs as soon as some $\Lambda(t_j)$ converges to a line.
+
+\emph{Nondegenerate times exist.} By the pigeonhole principle (the first $N+1$ multiples of $\alpha$ in $N$ intervals of length $1/N$) there are infinitely many reduced fractions $p/q$ with $|\alpha-p/q|<1/q^2$, and $q\to\infty$ along them. Take $t=q$. For $0<|k|<q/2$, $\nint{k\alpha}\ge\nint{kp/q}-|k|/q^2\ge1/q-|k|/q^2>1/(2q)$, so the vector $(k/q,q(k\alpha-m))$ has length $>1/2$; for $|k|\ge q/2$ its first coordinate is at least $1/2$; for $k=0$ it is $(0,qm)$. So the shortest length of $\Lambda(q)$ is at least $1/2$, and Lemma~\ref{lem:alternatives} gives a lattice limit. Hence $\Omega(\alpha)\ne\emptyset$. This proves (i).
+
+\emph{Badly approximable turns.} If $q\nint{q\alpha}\ge c>0$ for all $q\ge1$, every vector of $\Lambda(t)$ with $k\ne0$ has $|k/t|\cdot|t(k\alpha-m)|\ge c$, hence squared length at least $2c$; vectors with $k=0$ have length at least $t$. So no subsequence degenerates and no line occurs. For the empty set: the reduced bases of all $\Lambda(t)$, $t\ge1$, are bounded, so the covering radius of every $P_n$ is at most a constant $D_0$. Suppose an empty limit, with centres $z_j$, $|z_j|\to\infty$, whose distances $h_j$ to $X$ tend to infinity, and let $x_{n_j}$ be nearest points. If $n_j$ stayed bounded on a subsequence, pass to $z_j/|z_j|\to u$; since every tail of the rotation $n\alpha$ is dense and $\sqrt n\to\infty$, some $x_m$ has $\langle x_m,u\rangle>\max_{i}|x_{n_i}|+1$, and comparing $|z_j-x|^2=|z_j|^2-2\langle z_j,x\rangle+|x|^2$ shows that $x_m$ is nearer to $z_j$ than every $x_{n_i}$ for large $j$, a contradiction. So $n_j\to\infty$. Let $w_j$ be the point at distance $2D_0+3$ from $x_{n_j}$ towards $z_j$ (for $h_j>2D_0+3$). By Lemma~\ref{lem:chart} and the covering bound, for large $j$ some point of $X$ lies within $D_0+1$ of $w_j$, hence within $h_j-D_0-2<h_j$ of $z_j$, a contradiction. So the limits in (i) are all the limits.
+
+\emph{Other turns.} If $\inf_q q\nint{q\alpha}=0$, take $q\to\infty$ with $q\nint{q\alpha}\to0$ and $t=\sqrt{q/\nint{q\alpha}}$; the vector $(q/t,t\nint{q\alpha})$ has length $\sqrt{2q\nint{q\alpha}}\to0$, so a subsequence of $\Lambda(t)$ tends to a line and every affine line occurs. A line limit yields the empty limit: for each integer $j$ choose, by the line case, a centre $x_n$ with $|x_n|>10j$ for which $X-x_n$ is within distance one of a line $\ell$ throughout the disc of radius $5j$; moving the centre by $3j$ along the normal of $\ell$ gives a disc of radius $j$ free of points. By the reduction above nothing else occurs. This proves (iii).
+
+\emph{The description (ii).} Section~\ref{sec:cf} recalls $q_je_{j-1}-q_{j-1}e_j=\pm1$, alternating, and $\gamma_j:=-e_j/e_{j-1}\in(0,1)$. Write $\beta_j=q_{j-1}/q_j\in(0,1]$. Then $q_j|e_{j-1}|=1/(1+\beta_j\gamma_j)$. For $a>0$ and $t=q_j/a$ the vectors $(q_j/t,te_j)$ and $(q_{j-1}/t,te_{j-1})$ of $\Lambda(t)$ equal
+\[
+\Bigl(a,\ \frac{-\sigma_j\gamma_j}{a(1+\beta_j\gamma_j)}\Bigr),\qquad\Bigl(a\beta_j,\ \frac{\sigma_j}{a(1+\beta_j\gamma_j)}\Bigr),\qquad \sigma_j=\operatorname{sign}e_{j-1},
+\]
+and form a basis (determinant $\pm1$). Along a subsequence with $(\beta_j,\gamma_j,\sigma_j)\to(\beta,\gamma,\sigma)$ they converge to the displayed basis, whose determinant is $\sigma$; by Lemma~\ref{lem:alternatives} the lattice belongs to $\Omega(\alpha)$. Conversely let $\Lambda(t_i)\to\Lambda$ be a lattice limit. The shortest lengths of $\Lambda(t_i)$ are at least some $c>0$ for large $i$: otherwise, by Lemma~\ref{lem:alternatives}, a subsequence would converge to a line, not to $\Lambda$. Take $k$ with $q_k\le t_i<q_{k+1}$ (for large $i$). The vector $(q_k/t_i,t_ie_k)$ has length at least $c$. If $q_k/t_i\ge c/2$ take $j=k$; otherwise $t_i|e_k|\ge c/2$, and $|e_k|<1/q_{k+1}$ gives $q_{k+1}/t_i<2/c$, so take $j=k+1$. In both cases $c/2\le q_j/t_i\le 2/c$. Pass to a subsequence along which $q_j/t_i\to a\in[c/2,2/c]$ and $(\beta_j,\gamma_j,\sigma_j)$ converges. The two convergent vectors above (with $a$ replaced by $q_j/t_i$) form bases of $\Lambda(t_i)$ that converge to the displayed basis; by uniqueness of limits, $\Lambda$ is the displayed lattice.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:rational}]
+The points $x_n$ with $n\equiv i\pmod q$ lie on the ray from $0$ in direction $\e(ip/q)$, and as $i$ runs over residues these directions are the $\e(j/q)$. On one ray, consecutive points have radii $n^s$ and $(n+q)^s$, whose difference tends to $0$ if $s<1$, equals $q$ if $s=1$, and tends to $\infty$ if $s>1$. Distinct directions differ by an angle of at least $2\pi/q$, so a point $x$ of one ray is at distance at least $c_q|x|$ from every other ray, for a constant $c_q>0$; this tends to infinity. Hence a disc of fixed radius about a far point meets at most one ray, and near a far point on a ray the set is: the whole line through that point along the ray if $s<1$ (the ray is locally a line and the gaps tend to $0$); a progression of step $q$ along it if $s=1$; the point alone if $s>1$. Shifting the centre gives every translate, and centres in a far sector strictly between rays give the empty set. Every nonempty limit is pointed at points of $X$ as in the proof of Theorem~\ref{thm:half}, hence of the listed form.
+\end{proof}
+
+\section{Other growth rates}\label{sec:other}
+
+\begin{proof}[Proof of Theorem~\ref{thm:other}]
+\emph{The chart.} Recentre at $x_n$ and rotate back by $\e(-n\alpha)$. The point of index $n+k$ becomes $(n+k)^s\e(u)-n^s$ with $u=k\alpha-m$. As in Lemma~\ref{lem:chart}, a point of this set or of the linear set
+\[
+P^{(s)}_n=\{(s n^{s-1}k,\ 2\pi n^s(k\alpha-m)):k,m\in\Z\}
+\]
+in a disc $B_\rho$ has $|k|=O_{\rho,s}(n^{1-s})$ (inverting the radial power) and $\nint{k\alpha}=O_\rho(n^{-s})$ (the chord bound), and then the Taylor errors $n^{s-2}k^2$, $n^{s-1}|k||u|$ and $n^su^2$ are $O_{\rho,s}(n^{-s})$. So the two sets are within $O_{\rho,s}(n^{-s})$ of each other in $B_\rho$, for every $\alpha$. Nonempty limits reduce to limits of $P^{(s)}_{n_j}$ with rotations, as in the proof of Theorem~\ref{thm:half}; and for attainment we may replace $n$ by a real parameter $t\to\infty$ and then sample integers $n$ with $n/t\to1$ and prescribed angle as in Lemma~\ref{lem:sampling}, using the $\lfloor\sqrt t\rfloor$ integers after $\lceil t\rceil$ (the induced diagonal map tends to the identity).
+
+\emph{$s\ge1$.} A point in a fixed disc has $|k|=O(n^{1-s})$ bounded, and every fixed $k\ne0$ has $\nint{k\alpha}>0$, contradicting $\nint{k\alpha}=O(n^{-s})$ for large $n$. Only $k=0$ remains, so every nonempty limit is a single point, and all points occur. If a fixed disc of radius $\rho$ about $x_n$ eventually contains only $x_n$, the disc of radius $\rho/3$ about $x_n+2\rho/3$ is eventually empty; so the empty set occurs.
+
+\emph{Two lengths.} For $0<s<1$ let $L(t)$ be the lattice with basis columns $(st^{s-1},2\pi t^s\alpha)$ and $(0,2\pi t^s)$, of covolume $\Delta(t)=2\pi s t^{2s-1}$; let $\lambda(t)$ be its shortest length and $H(t)=\Delta(t)/\lambda(t)$ the spacing of the rows parallel to a shortest vector. The reduction in Lemma~\ref{lem:alternatives} gives $\lambda^2\le2\Delta/\sqrt3$. For $s<1/2$, $\Delta\to0$, so $\lambda\to0$: along a subsequence on which $H\to h$ and the direction converges, the rows fill with points and the limit is a stack of pitch $h$ if $0<h<\infty$, a single line if $h=\infty$, and the plane if $h=0$ (the covering radius is at most $(\lambda+H)/2$: take the nearest row, then the nearest point on it). Relative shifts of the rows play no role. For $s>1/2$, $H\ge\Delta/\sqrt{2\Delta/\sqrt3}\to\infty$, and a vanishing, finite positive or infinite limit of $\lambda$ gives a line, a progression of pitch $\lim\lambda$, or a single point.
+
+\emph{One scalar.} For $s<1/2$ put $F=1/H=\lambda/\Delta$; for $s>1/2$ put $F=\lambda$. Dividing coordinates by $\Delta$ in the first case,
+\[
+F(t)=\min_{(k,m)\ne(0,0)}\sqrt{(Akt^{-a})^2+(B(k\alpha-m)t^{1-a})^2},
+\]
+with $a,A,B$ as in Section~\ref{sec:results}. $F$ is continuous on $(0,\infty)$, since on a compact interval of $t$ only finitely many pairs compete. For $k\ge1$ and $m$ nearest to $k\alpha$, $u=\nint{k\alpha}$, the function $t\mapsto(Akt^{-a})^2+(But^{1-a})^2$ has its unique minimum at $t_k=(Ak/(Bu))\sqrt{a/(1-a)}$, with minimal value of the square root
+\[
+\frac{(Ak)^{1-a}(Bu)^a}{a^{a/2}(1-a)^{(1-a)/2}}=\frac{A^{1-a}B^a\,(k^\tau\nint{k\alpha})^a}{a^{a/2}(1-a)^{(1-a)/2}}.
+\]
+Since $t_k\ge Ak\sqrt{a/(1-a)}/(B/2)\to\infty$, $\liminf_{t\to\infty}F(t)\le D_s$. Conversely, along times $t\to\infty$ with $F(t)$ bounded the minimizing $|k|$ must tend to infinity (each fixed $k\ne0$ has $u>0$, and the terms with $k=0$ are at least $Bt^{1-a}$), so $F(t)$ is at least the minimum over $t$ of the term of an index $k\to\infty$, and $\liminf F\ge D_s$. So $\liminf_{t\to\infty}F=D_s$, including the values $0$ and $\infty$.
+
+Next, $\limsup F=\infty$: along denominators $q\to\infty$ with $|\alpha-p/q|<1/q^2$ take $t=q^2$. For $|k|\ge q/2$ the first coordinate is at least $(A/2)q^{1-2a}$; for $0<|k|<q/2$ we have $\nint{k\alpha}>1/(2q)$ (proof of Theorem~\ref{thm:half}) and the second coordinate is at least $(B/2)q^{1-2a}$; for $k=0$ it is at least $Bq^{2-2a}$. Since $a<1/2$ all tend to infinity. By continuity, the cluster set of $F(t)$ as $t\to\infty$ is exactly $[D_s,\infty]$.
+
+\emph{Conclusion for $s<1/2$.} $H=1/F$ has cluster set $[0,1/D_s]$. So the plane always occurs, a stack of pitch $h\in(0,\infty)$ occurs iff $1/h\in[D_s,\infty)$, and a line occurs iff $H$ has cluster value $\infty$, i.e.\ $D_s=0$. If $D_s=0$ a line limit yields the empty set by moving the window off the line, as in the proof of Theorem~\ref{thm:half}. If $D_s>0$, $H$ is bounded for large $t$, the covering radii of the linear sets are uniformly bounded, and the nearest-point argument of Theorem~\ref{thm:half} (which used only that tails of the rotation are dense and $n^s\to\infty$) excludes the empty set. Every rotation and translate is attained by the sampling step.
+
+\emph{Conclusion for $1/2<s<1$.} $\lambda=F$ has cluster set $[D_s,\infty]$: single points always occur, progressions of every pitch $h\in[D_s,\infty)$, $h>0$, occur, and a line occurs iff $D_s=0$. Since $H\to\infty$, moving the window away from the limiting line, progression or point gives the empty set.
+
+\emph{All values of $D_s$ occur.} For $q_j\le q<q_{j+1}$ one has $\nint{q\alpha}\ge|e_j|$ (Lemma~\ref{lem:cf}(c)), so $L=\liminf_jq_j^\tau|e_j|$. By Lemma~\ref{lem:cf}(b), $q_j|e_j|=1/(x_{j+1}+q_{j-1}/q_j)$ with $x_{j+1}\in(a_{j+1},a_{j+1}+1)$, so $q_j^\tau|e_j|=q_j^{\tau-1}/(a_{j+1}+\vartheta_j)$ with $\vartheta_j\in(0,2)$. Given $0<L<\infty$, choose $a_{j+1}=\max(1,\lfloor q_j^{\tau-1}/L\rfloor)$ recursively; since $\tau>1$, $q_j^{\tau-1}\to\infty$ and the ratio tends to $L$. Digits with $a_{j+1}/q_j^{\tau-1}\to\infty$ give $L=0$, and bounded digits give $L=\infty$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:control}]
+For each $s\in(0,1/2)$, $\tau=(1-s)/s>1$ is fixed and $q_j^{\tau-1}/a_{j+1}\le q_j^{\tau-1-j}\to0$, so $L=0$ and $D_s=0$; by Theorem~\ref{thm:other} every stack of pitch $h$ with $1/h\ge0$ occurs. At $s=1/2$ Theorem~\ref{thm:half} excludes stacks.
+\end{proof}
+
+At $s=1/2$ neither argument for $\limsup F=\infty$ applies, which is why that case is separate: the covolume of the local lattice is constant.
+
+\section{Continued fractions, the product test and ceilings \texorpdfstring{$D\ge4$}{D>=4}}\label{sec:cf}
+
+\begin{lemma}[continued fractions]\label{lem:cf}
+Let $\alpha=[a_0;a_1,a_2,\dots]$ be irrational, $p_j=a_jp_{j-1}+p_{j-2}$, $q_j=a_jq_{j-1}+q_{j-2}$ with $p_{-1}/q_{-1}=1/0$, $p_0/q_0=a_0/1$, and $e_j=q_j\alpha-p_j$.
+\begin{enumerate}
+\item[(a)] $q_jp_{j-1}-p_jq_{j-1}=(-1)^j$, and $q_je_{j-1}-q_{j-1}e_j=(-1)^{j}$.
+\item[(b)] With $x_{j+1}=[a_{j+1};a_{j+2},\dots]>1$,
+\begin{gather*}
+\alpha=\frac{x_{j+1}p_j+p_{j-1}}{x_{j+1}q_j+q_{j-1}},\qquad e_j=\frac{(-1)^j}{x_{j+1}q_j+q_{j-1}},\\
+-\frac{e_j}{e_{j-1}}=\frac1{x_{j+1}}=[0;a_{j+1},a_{j+2},\dots],\qquad \frac{q_{j-1}}{q_j}=[0;a_j,\dots,a_1].
+\end{gather*}
+\item[(c)] If $q_j\le q<q_{j+1}$ and $p\in\Z$, then $|q\alpha-p|\ge|e_j|$, with equality only for $(q,p)=(q_j,p_j)$ when $j\ge1$.
+\item[(d)] $\alpha$ is badly approximable iff its digits $a_i$, $i\ge1$, are bounded; if all are at most $D$ then $q\nint{q\alpha}\ge1/(4(D+1))$ for all $q\ge1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) and (b) follow from the recursions by induction; the second identity in (a) is $q_j(q_{j-1}\alpha-p_{j-1})-q_{j-1}(q_j\alpha-p_j)=q_{j-1}p_j-q_jp_{j-1}$. The last formula in (b) follows from $q_j/q_{j-1}=a_j+q_{j-2}/q_{j-1}$. (c) Write $(q,p)=x(q_j,p_j)+y(q_{j+1},p_{j+1})$ with integers $x,y$ (the matrix has determinant $\pm1$). If $y=0$ then $|x|\ge1$ and the claim is clear. If $y\ne0$, then $x\ne0$ and $x,y$ have opposite signs, because $0\le q<q_{j+1}$; since $e_j,e_{j+1}$ have opposite signs, $|q\alpha-p|=|xe_j+ye_{j+1}|=|x||e_j|+|y||e_{j+1}|\ge|e_j|$, with equality impossible. (d) By (b), $q_j|e_j|\in(1/(a_{j+1}+2),1/a_{j+1})$, which gives one direction. If all digits are at most $D$, given $q$ take the least $j$ with $q_j>2q$; then $q_j\le(D+1)q_{j-1}\le2(D+1)q$, and $|q\alpha-qp_j/q_j|\le q|e_j|/q_j<q/q_j^2\le1/(2q_j)$, while $qp_j/q_j$ is at distance at least $1/q_j$ from integers unless $q_j\mid qp_j$, impossible as $q<q_j$ and $\gcd(p_j,q_j)=1$; so $\nint{q\alpha}\ge1/(2q_j)\ge1/(4(D+1)q)$.
+\end{proof}
+
+\begin{lemma}[splicing]\label{lem:splice}
+Let $\beta,\gamma\in(0,1)$ be irrational with continued fractions $[0;b_1,b_2,\dots]$ and $[0;g_1,g_2,\dots]$ whose digits are all at most $D$, and let $\sigma\in\{\pm1\}$. There is $\alpha$ with all digits at most $D$ and indices $j_i\to\infty$ along which $q_{j-1}/q_j\to\beta$, $-e_j/e_{j-1}\to\gamma$ and $\operatorname{sign}e_{j-1}=\sigma$. One $\alpha$ serves all such $(\beta,\gamma,\sigma)$ simultaneously if its digit string contains every finite word over $\{1,\dots,D\}$ infinitely often, starting at positions of both parities.
+\end{lemma}
+
+\begin{proof}
+For $k\ge1$ place the word $b_k,\dots,b_1,g_1,\dots,g_k$ so that $b_1=a_j$ for a break index $j$ of the required parity ($\operatorname{sign}e_{j-1}=(-1)^{j-1}$ by Lemma~\ref{lem:cf}(b)), inserting a digit $1$ before the block if needed. By Lemma~\ref{lem:cf}(b), $q_{j-1}/q_j$ and $-e_j/e_{j-1}$ share their first $k$ digits with $\beta$ and $\gamma$, and continued fractions sharing $k$ initial digits differ by at most $1/q_k^2\le2^{2-k}$ (both lie in the same cylinder of the $k$-th convergent). Letting $k\to\infty$ along infinitely many blocks gives the limits. A string containing every word infinitely often at both parities contains all these blocks.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:product}]
+\emph{Necessity.} Let $\alpha$ have ceiling $D$ and let a rotation of the unimodular lattice $\Lambda$ be the limit of $\Lambda(t_i)$. By Lemma~\ref{lem:cf}(d) and Theorem~\ref{thm:half} the $\Lambda(t_i)$ lie in a compact set of lattices, and after a subsequence their shortest vectors converge to a shortest vector of the limit (a convergent sequence of bases identifies the vectors in a bounded ball through bounded integer coefficients). Take a shortest vector of $\Lambda(t_i)$ with positive first coordinate; vertical vectors have length at least $t_i$. By Lemma~\ref{lem:cf}(c) it is $(q/t_i,t_i(q\alpha-p))$ with $(q,p)=(q_{n},p_{n})$ a convergent pair (any other pair is beaten coordinatewise by the convergent with $q_n\le q<q_{n+1}$), and $n=n_i\to\infty$, because for a fixed $q$ the second coordinate $t_i|q\alpha-p|\ge t_i\nint{q\alpha}$ tends to infinity. The vectors of indices $n$ and $n-1$ are, by Lemma~\ref{lem:cf}(b),
+\[
+v=(X,Y),\qquad w=(aX,\,-(k+b)Y),\qquad X=q_n/t_i,\ Y=t_ie_n,
+\]
+with $a=q_{n-1}/q_n=[0;a_n,\dots,a_1]$, $k=a_{n+1}$ and $b=[0;a_{n+2},\dots]$, and $|\det(v,w)|=(k+a+b)|XY|=1$. Along a subsequence $a$, $k$, $b$ converge, to $a,b\in K_D$ and $k\in\{1,\dots,D\}$ ($q_n/t_i$ stays bounded away from $0$ and $\infty$ because the determinant is one and the ratios are bounded). In the limit, with $s^2=|v|^2$ and $h'=v\cdot w/s^2$,
+\[
+a-h'=\frac{(k+a+b)Y^2}{s^2},\qquad k+b+h'=\frac{(k+a+b)X^2}{s^2},
+\]
+so that
+\[
+(a-h')(k+b+h')=\frac{(k+a+b)^2X^2Y^2}{s^4}=R^2,
+\]
+both factors positive. Since $v$ is shortest and $|\det(v,w)|=1$, $h'$ agrees with the shear $h$ up to sign and an integer, when the shortest vector is unique up to sign; if $h'=-j-h$ this is \eqref{eq:product}, and if $h'=j+h$ then $(k+j+h+b)(a-j-h)$ is \eqref{eq:product} with $a,b$ interchanged and $j$ replaced by $k+j$. If there are two independent shortest vectors, they form a basis (their determinant is a nonzero integer of absolute value at most $s^2\le2/\sqrt3<2$), every choice gives $h^2=1-R^2$, and the same congruence holds up to sign.
+
+\emph{Sufficiency.} Given \eqref{eq:product}, put $h'=-j-h$ and choose $X,Y>0$ with $X^2/s^2=(k+b+h')/(k+a+b)$ and $Y^2/s^2=(a-h')/(k+a+b)$, where $s^2=1/R$. Then $v=(X,Y)$, $w=(aX,-(k+b)Y)$ satisfy $|v|=s$, $\det(v,w)=-(k+a+b)XY=-1$ by \eqref{eq:product}, and $v\cdot w=s^2h'$. So $(v,-w)$ has the Gram matrix and orientation of $(e,f+je)$, and a rotation carries the lattice to the one spanned by $v,w$. Apply Lemma~\ref{lem:splice} with $\beta=a$, $\gamma=1/(k+b)$ (digits $k$ followed by those of $b$) and $\sigma=-\operatorname{sign}Y$ chosen so that $\operatorname{sign}e_n=\operatorname{sign}Y$: along the break indices, with $t=q_n/X$, the bases $(q_n/t,te_n)$, $(q_{n-1}/t,te_{n-1})$ have first coordinates tending to $X$ and $aX$, ratio of second coordinates tending to $-(k+b)$, and determinant $\pm1$; so they converge to $v,w$. One turn whose digits contain every finite word over $\{1,\dots,D\}$ infinitely often at both parities serves every accessible lattice at once.
+\end{proof}
+
+\begin{lemma}[gap cutting]\label{lem:cantor}
+Let $P,Q\subset\R$ be compact, each containing no interval of positive length; call the bounded components of the complement of each set its gaps (there are countably many, and only finitely many longer than any $\epsilon>0$). Suppose: (G1) two gaps of the same set are at distance at least the length of the shorter, and each gap is at distance at least its length from both ends of its hull; (G2) each gap of $P$ is no longer than the hull of $Q$, and each gap of $Q$ no longer than the hull of $P$. Then $P+Q=\operatorname{hull}P+\operatorname{hull}Q$.
+\end{lemma}
+
+\begin{proof}
+Let $z\in\operatorname{hull}P+\operatorname{hull}Q$. List all gaps of $P$ and $Q$ in nonincreasing order of length. We keep closed intervals $I\subseteq\operatorname{hull}P$, $J\subseteq\operatorname{hull}Q$ with endpoints in $P$ and $Q$ and $z\in I+J$, starting from the hulls. Process the next gap $G$, say of $P$. Since the endpoints of $I$ lie in $P$, either $G\cap I=\emptyset$ (do nothing) or $G\subset I$. In the second case $I=I_L\cup G\cup I_R$ and $I_L+J$, $I_R+J$ cover $I+J$ as soon as $|G|\le|J|$. That holds: either $J$ is the hull of $Q$ and (G2) applies, or $J$ was last cut by a gap $G'$ of $Q$ with $|G'|\ge|G|$, and its other end is an earlier gap $G''$ of $Q$ (with $|G''|\ge|G'|$) or an end of the hull of $Q$, so $|J|\ge|G'|$ by (G1). Replace $I$ by $I_L$ or $I_R$, keeping $z\in I+J$. Every gap is processed after finitely many steps. The nested intervals $I$ shrink to a point: a limit interval of positive length has endpoints in $P$ and contains a point outside $P$, hence a whole gap of $P$, which would have been processed and would have cut it. So $I$ and $J$ shrink to $p\in P$ and $q\in Q$ with $z=p+q$.
+\end{proof}
+
+\begin{lemma}[shifted products, $D\ge4$]\label{lem:hall}
+Let $D\ge4$, $K=K_D$, $l=l_D$, $M=M_D$, and let $A,B\ge0$ with $|A-B|\le1$. Then
+\[
+(A+K)(B+K)=[(A+l)(B+l),\ (A+M)(B+M)].
+\]
+\end{lemma}
+
+\begin{proof}
+Work with $P=\log(A+K)$ and $Q=\log(B+K)$; then $\log((A+K)(B+K))=P+Q$. Put $w=M-l$ and $g=1-w$. At a prefix $\varphi$ (a composition of maps $x\mapsto1/(a_i+x)$, possibly empty) the next digit $d\in\{1,\dots,D\}$ gives, in the variable $y=d+x$, child hulls $[d+l,d+M]$ of length $w$ separated by gaps of length $g$. Their images under $y\mapsto\log(A+\varphi(1/y))$ are the children of the corresponding interval of $P$. Write $\varphi(1/y)=(py+p')/(qy+q')$ with nonnegative integers, $q\ge1$, $p+p'\ge1$ and $|pq'-p'q|=1$. The absolute derivative is
+\[
+F(y)=\frac1{((Aq+p)y+Aq'+p')(qy+q')}.
+\]
+It decreases in $y$, and $y^2F(y)$ increases. Hence a gap following child $d$ has length at most $g\,F(d+M)\le(g/w)$ times that child's length, and, comparing with the density $1/y^2$, at most
+\[
+\frac gw\cdot\frac{d+1+M}{d+M}
+\]
+times the following child's length. This is less than $1$: it is largest at $d=1$, and $g/w$ and $(2+M)/(1+M)$ decrease as $D$ grows ($M_D$ increases and $l_D$ decreases), while at $D=4$, $M=2\sqrt2-2$ and $l=M/4$ give $(g/w)(2+M)/(1+M)<0.95$ (checked in exact arithmetic in \texttt{formulas.py}). So every gap is shorter than both adjacent children. Two gaps of $P$ are separated by a child adjacent to one of them (the deeper one if they are nested, the one between them otherwise), and a gap is separated from an end of the hull by an adjacent child; so (G1) holds. For (G2): the hull of $Q$ has length $\log\frac{B+M}{B+l}\ge w/(B+M)\ge w/(A+1+M)$. Every gap of $P$ lies where $y\ge1+M$, and $F(y)\le1/((A+1)y)$ there (from $q\ge1$ and $p y+p'\ge p+p'\ge1$), so its length is at most $g/((A+1)(1+M))<w/(A+1+M)$, using $g<w$ and $(A+1)(1+M)\ge A+1+M$. Interchange $A$ and $B$ for the other half. Lemma~\ref{lem:cantor} now applies ($K$ contains no interval because cylinder lengths shrink to zero and every cylinder contains a gap), and exponentiation gives the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:pointwise}]
+\emph{Necessity, every $D\ge1$.} Let $x=j+h-k/2$. In \eqref{eq:product} the factors are $k/2+x+a$ and $k/2-x+b$. For $k=D$ and $a,b\le M$, when both are positive, the product is at most $(D/2+M+x)(D/2+M-x)=(D/2+M)^2-x^2$, and $|x|\ge\nint{D/2-h}$; since $M^2+DM=D$, $(D/2+M)^2=(D^2+4D)/4$. For $k\le D-1$ the product is at most $((D-1)/2+M)^2$, and $(D/2+M)^2-((D-1)/2+M)^2=(2D-1+4M)/4>1/4$, so it is below the right side of \eqref{eq:pointwise} too.
+
+\emph{Sufficiency, $D\ge4$.} For each $k\in\{1,\dots,D\}$ choose $j$ with $|x_k|=\nint{k/2-h}\le1/2$, $x_k=j+h-k/2$, and put $A=k/2+x_k$, $B=k/2-x_k$. Then $A,B\ge0$ and $|A-B|\le1$, so by Lemma~\ref{lem:hall} the products in \eqref{eq:product} fill $I_k=[(k/2+l)^2-x_k^2,\ (k/2+M)^2-x_k^2]$. The least endpoint is at most $(1/2+l)^2<3/4\le R^2$ (as $l\le l_4<0.21$), every other lower endpoint is at least $(1+l)^2-1/4$, and consecutive intervals overlap because
+\[
+(k/2+M)^2-\tfrac14\ \ge\ ((k+1)/2+l)^2 .
+\]
+The difference of the two sides increases with $k$ (its increment has the sign of $w-1/2>0$) and with $D$, and at $k=1$, $D=4$ it is positive (checked in \texttt{formulas.py}). So $\bigcup_kI_k$ contains $[3/4,\ (D/2+M)^2-x_D^2]$, whose upper end is the right side of \eqref{eq:pointwise}, attained.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:threshold} for $D\ge4$, and of the consequences]
+The family consists of the lattices with $R^2\le\delta^{-4}$ and any admissible shear. If \eqref{eq:threshold} holds, then $\delta^{-4}\le(D^2+4D-1)/4=(D^2+4D)/4-1/4$, which is at most the right side of \eqref{eq:pointwise} for every $h$; by Theorem~\ref{thm:pointwise} every member is accessible, and by Lemma~\ref{lem:product} one turn serves them all. If \eqref{eq:threshold} fails (then $\delta<1$), take $h=0$ for odd $D$ and $h=1/2$ for even $D$, so that $\nint{D/2-h}=1/2$, and the lattice with basis $e=(\delta,0)$, $f=(h\delta,1/\delta)$: $e$ is shortest (any vector off $\Z e$ has second coordinate at least $1/\delta>\delta$), so $s_\Lambda=\delta$ and $R^2=\delta^{-4}>(D^2+4D-1)/4$, violating the necessary condition \eqref{eq:pointwise}. The case $D=3$ is completed in Section~\ref{sec:three}. For the least ceiling: no unimodular lattice has shortest length above $(4/3)^{1/4}$, with equality only for the triangular lattice ($R^2\ge1-h^2\ge3/4$); ceilings $1$ and $2$ are treated in Proposition~\ref{prop:small}; ceiling $3$ works exactly for $\delta^4\ge1/5$; and for $\delta^4<1/5$ the least $D\ge4$ with $D^2+4D-1\ge4/\delta^4$, i.e.\ $(D+2)^2\ge5+4/\delta^4$, is $\lceil\sqrt{5+4/\delta^4}-2\rceil\ge4$, while every smaller ceiling fails by the necessity of \eqref{eq:pointwise} (and by Proposition~\ref{prop:small} for $D\le2$).
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:small}]
+Throughout use \eqref{eq:product}. (i) For $D=1$, $K_1=\{(\sqrt5-1)/2\}$ and $k=1$; at $h=1/2$ the product is $(j+1/2+a)(1/2-j+a)=5/4-j^2\ne3/4$, so the triangular lattice ($h=1/2$, $R^2=3/4$) is not accessible.
+
+(ii) For $D=2$ write $l=(\sqrt3-1)/2$, $M=\sqrt3-1$. With $h=1/2$, $k=1$, $j=0$, $a=b=l$ the product is $(1/2+l)^2=3/4$: the triangular lattice is accessible. Now keep $h=1/2$ and take $R^2$ slightly above $3/4$; the lattice with $e=(s,0)$, $f=(s/2,1/s)$, $s=R^{-1/2}$, has $e$ shortest (vectors with coefficient $\pm1$ on $f$ have squared length $s^2(1/4+R^2)$, those with larger coefficient at least $4s^2R^2$). For $k=2$ the two balanced choices give products at least $(1+l)^2-1/4>3/4$, and the others at most $(1+M)^2-9/4=3/4$; for $k=1$ the unbalanced choices give at most $(1/2+M)^2-1<3/4$. So for $R^2$ close enough to $3/4$ only $(1/2+a)(1/2+b)$ with $a,b\in K_2$ can work. Let $g(x)=(1+x)/(3+2x)$ (prefix $2,1$) and $c=1/(2+1/(2+l))$. The leftmost two-digit piece of $K_2$ is $g(K_2)$ and all other pieces start at $c$ or later; $g$ increases and fixes $l$. Hence for every $i\ge0$ each element of $K_2$ is either $\le g^{i+1}(M)$ or $\ge g^i(c)$, and the interval
+\[
+\bigl((1/2+g^{i+1}(M))^2,\ (1/2+l)(1/2+g^i(c))\bigr)
+\]
+contains no product. It is nonempty: with $t(x)=(x-l)/(x+1+l)$ and $\rho=(2-\sqrt3)^2$ one has $t(g(x))=\rho\,t(x)$, $(1/2+x)/(1/2+l)=(1+t(x))/(1-t(x))$ and $t(c)-2\rho\,t(M)=(235\sqrt3-407)/26>0$; so with $u=\rho^{i+1}t(M)$, $v=\rho^it(c)$ we have $v>2u\ge2u/(1+u^2)$, which is the required inequality after clearing positive denominators. These intervals accumulate at $3/4$ from above, so for every $\delta<(4/3)^{1/4}$ some lattice with $h=1/2$ in one of them has shortest length $R^{-1/2}\ge\delta$ and is not accessible.
+
+(iii) For $D=3$, $h=1/2$, $R^2=41/8$: the right side of \eqref{eq:pointwise} is $21/4>41/8$. Decreasing $k$ or changing $j$ lowers the upper end of the attainable range to at most $17/4$, so only $k=3$, $j=1$ can work, with product $(3/2+a)(3/2+b)$. The largest two-digit cylinder of $K_3$ has prefix $(1,3)$ and the next has prefix $(1,2)$, so each element of $K_3$ is either $\ge(3+l)/(4+l)$ or $\le(2+M)/(3+M)$. But
+\[
+(3/2+M)\Bigl(3/2+\frac{2+M}{3+M}\Bigr)<\frac{41}8<\Bigl(3/2+\frac{3+l}{4+l}\Bigr)^2,
+\]
+both checked in exact arithmetic in \texttt{formulas.py} (from $458257/10^5<\sqrt{21}<458258/10^5$).
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:collections}]
+If $\alpha$ is badly approximable, all $\Lambda(t)$, $t\ge1$, have shortest length at least a fixed $c>0$ (proof of Theorem~\ref{thm:half}), and so do their limits. Conversely, if the shortest lengths are at least $\sqrt\pi\,\delta>0$, choose $D\ge3$ with \eqref{eq:threshold}; Theorem~\ref{thm:threshold} gives one turn with bounded digits (badly approximable by Lemma~\ref{lem:cf}(d)) whose spiral has all of them as limits, up to translation; translates follow from Theorem~\ref{thm:half}(i).
+\end{proof}
+
+\section{Three digits}\label{sec:three}
+
+In this section $K=K_3$, $l=(\sqrt{21}-3)/6$, $M=3l$, $w=M-l=2l$, and lattices are unimodular. Write $V=R^2$. Reflecting the shear interchanges the two tails in \eqref{eq:product} and $j$ with $k-j$, so we may take $0\le h\le1/2$. By the necessity in Theorem~\ref{thm:pointwise} (odd $D=3$, $h=0$), lattices with $V>5$ at $h=0$ are inaccessible; so Theorem~\ref{thm:threshold} for $D=3$ amounts to: for every $0\le h\le1/2$ and $1-h^2\le V\le5$ there are $k\in\{1,2,3\}$, $0\le j<k$ and $x,y\in K$ with
+\begin{equation}\label{eq:three}
+V=(A+x)(B+y),\qquad A=j+h,\quad B=k-j-h .
+\end{equation}
+Lemma~\ref{lem:product} then gives one turn for all of them. This does not give pointwise sufficiency up to \eqref{eq:pointwise} (Proposition~\ref{prop:small}(iii)).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw,rounded corners=2pt,align=center,font=\small,inner sep=4pt,minimum height=0.85cm},
+  arr/.style={-{Latex[length=2mm]},thick}]
+\node[box] (norm) at (0,0) {\S6.1\\ normalized cylinders};
+\node[box] (core) at (3.6,0.9) {Lem.~\ref{lem:core}\\ central interval\\ (computer-assisted)};
+\node[box] (corner) at (3.6,-0.9) {\S6.2\\ top corner};
+\node[box] (heights) at (7.2,0.9) {Lem.~\ref{lem:heights}\\ heights\\ (computer-assisted)};
+\node[box] (eq) at (7.2,-0.9) {\eqref{eq:three} for $0\le h\le\frac12$,\\ $1-h^2\le V\le5$};
+\node[box] (prod) at (10.6,0.9) {Lem.~\ref{lem:product}\\ product test};
+\node[box,fill=black!8] (thm) at (10.6,-0.9) {Thm.~\ref{thm:threshold}, $D=3$};
+\node[box] (nec) at (10.6,-2.4) {Thm.~\ref{thm:pointwise}\\ necessity};
+\draw[arr] (norm) -- (core);
+\draw[arr] (norm) -- (corner);
+\draw[arr] (core) -- (heights);
+\draw[arr] (core) -- (corner);
+\draw[arr] (heights) -- (eq);
+\draw[arr] (corner) -- (eq);
+\draw[arr] (eq) -- (thm);
+\draw[arr] (prod) -- (thm);
+\draw[arr] (nec) -- (thm);
+\end{tikzpicture}
+\caption{How the case $D=3$ of Theorem~\ref{thm:threshold} is proved. The two computer-assisted lemmas and the top-corner descent give \eqref{eq:three} in the required range; Lemma~\ref{lem:product} turns this into one turn for all such lattices; the necessity part of Theorem~\ref{thm:pointwise} gives the converse. Schematic.}
+\label{fig:three}
+\end{figure}
+
+Figure~\ref{fig:three} shows the structure of the argument.
+
+\subsection{Normalized cylinders}
+Equation \eqref{eq:three} says $0\in F(K)+G(K)$ with $F(x)=A+x$, $G(y)=-V/(B+y)$, both increasing on $[l,M]$. A word in the digits denotes the composition of the branches $\varphi_i(x)=1/(i+x)$ in written order; a cylinder is the image of $K$ under a word, and its hull is the interval between the images of $l$ and $M$, which lie in $K$. On a cylinder, $F$ and $G$ are fractional linear with denominator proportional to $1+cx$, $c\ge0$: initially $c=0$ for $F$ and $c=1/B$ for $G$, and appending a digit $i$ on the right replaces $c$ by $1/(i+c)$. With input $x=l+wt$, $t\in[0,1]$, and output measured from its smaller end and divided by the hull length, the restricted map is
+\[
+T_r(t)=\frac{(1+r)t}{1+rt}\quad\text{or}\quad1-T_r(t),\qquad r=\frac{wc}{1+lc}.
+\]
+Let $E=(K-l)/w$ and $E_r=T_r(E)$. The interval $r\in[1/8,3/8]$ is invariant under the three branches: $c=r/(w-lr)$ and the next parameter is $w/(i+l+c)$, so checking $i=3$, $r=3/8$ and $i=1$, $r=1/8$ suffices (done in exact arithmetic in \texttt{verify/three/stress.py}). Each $T_r$ is monotone with $|T_r'|\in[1/(1+r),1+r]$.
+
+\begin{lemma}[central interval; computer-assisted]\label{lem:core}
+For all $r,r'\in[1/8,3/8]$, $\lambda\in[1/4,1/2]$ and $Y=E_{r'}$ or $Y=1-E_{r'}$,
+\begin{equation}\label{eq:core}
+[1/8,7/8]\subseteq(1-\lambda)E_r+\lambda Y .
+\end{equation}
+\end{lemma}
+
+By interchanging the two sets, or reflecting the whole sum, \eqref{eq:core} also holds with either orientation on each set and $\lambda\in[1/4,3/4]$. Before normalization it says: two such cylinder images whose lengths have ratio in $[1/3,3]$ have a sum containing the central three quarters of the sum of their hulls.
+
+\begin{proof}
+\emph{The finite test.} For a pair of words, one for each set, take the normalized hulls $[a_1,b_1]$, $[a_2,b_2]$ after any reflection, and put $X_1=(1-\lambda)(b_1-a_1)$, $X_2=\lambda(b_2-a_2)$. Call the pair eligible if the two words are not both empty and $X_1\le3X_2$, $X_2\le3X_1$; it contributes the closed interval $(1-\lambda)a_1+\lambda a_2+[(X_1+X_2)/8,\,7(X_1+X_2)/8]$. The program \texttt{core.cpp} subdivides the box of parameters $(r,r',\lambda)$ and the two relative orientations, and for each cell lists eligible pairs (words of length at most four) whose contributed intervals cover $[1/8,7/8]$ for every parameter in the cell. The independent reader \texttt{verify\_core.cpp} recomputes every endpoint from the continued-fraction matrices with outward rounding over the whole cell, checks eligibility and the cover, and checks that the cells tile the box (Section~\ref{sec:verify}).
+
+\emph{From the finite test to the inclusion.} Given a target number in $[1/8,7/8]$, restrict both sets to an eligible pair whose contributed interval contains it. On the restricted cylinders the new parameters lie in $[1/8,3/8]$ by invariance, the new lengths are comparable, and the target lies in the central three quarters of the new sum; after renormalization (and a reflection or interchange if needed) the same finite test applies. At each step at least one of the two hulls shrinks by a factor bounded away from $1$: a nonempty word puts its hull inside one first-level child, whose complement in the parent has length bounded below by the derivative bounds; and the longer of the two lengths is at most three times the shorter, so the sum of the two lengths contracts by a fixed factor. The nested compact cylinders give points of $K$ with the required sum. No interval of a finite approximation is assumed to survive in the limit.
+\end{proof}
+
+\begin{lemma}[finite range of heights; computer-assisted]\label{lem:heights}
+For $z=V+h^2$, the program \texttt{bulk.cpp} lists, for subintervals of $h$, pairs $(k,j)$ and word pairs (words of length at most six) such that the conditions below hold throughout the subinterval, and the independent reader \texttt{verify\_bulk.py} checks in exact rational arithmetic that the resulting $z$-intervals cover $[1,\,4999/1000+h^2]$ for $0\le h\le1/1000$ and $[1,\,5+h^2]$ for $1/1000\le h\le1/2$.
+\end{lemma}
+
+\begin{proof}[The conditions]
+For a word pair let $[x_0,x_1]$ and $[y_0,y_1]$ be the input hulls in $[l,M]$, $\Delta x=x_1-x_0$, $\Delta y=y_1-y_0$ and $b_i=B+y_i$. The two normalized parameters must lie in $[1/8,3/8]$ (checked through their fractional linear denominators). The output lengths are $\Delta x$ and $V\Delta y/(b_0b_1)$. Applying \eqref{eq:core} in the unnormalized form, the ratio conditions and the condition that $0$ lie in the central three quarters of the sum are exactly
+\[
+\frac{\Delta x\,b_0b_1}{3\Delta y}\le V\le\frac{3\Delta x\,b_0b_1}{\Delta y},\qquad
+\frac{8(A+x_0+\Delta x/8)}{7/b_0+1/b_1}\le V\le\frac{8(A+x_1-\Delta x/8)}{1/b_0+7/b_1}.
+\]
+Every $V$ satisfying these four inequalities satisfies \eqref{eq:three} for some $x,y\in K$. The reader replaces the harmonic means by safe bounds (the lower end by the arithmetic mean, which is larger; the upper end exactly, using concavity in $h$ of the shifted expression) and extremizes the quadratic ratio bounds on each closed $h$-interval. The concavity: with $u=b_0=B+y_0$, $v=b_1=B+y_1$ (affine in $h$ with slope $-1$, since $B=k-j-h$) and $H=1/(\tfrac18u^{-1}+\tfrac78v^{-1})$ (so the upper end is $f(h)=h^2+(h+c)H$ with $c=j+x_1-\Delta x/8\ge0$), one has $H'=-H^2(\tfrac18u^{-2}+\tfrac78v^{-2})\le-1$ by the Cauchy--Schwarz inequality $(\tfrac18u^{-1}+\tfrac78v^{-1})^2\le\tfrac18u^{-2}+\tfrac78v^{-2}$, and $H''\le0$ because a weighted harmonic mean is concave and $u,v$ are affine in $h$; hence $f''=2+2H'+(h+c)H''\le0$.
+\end{proof}
+
+\subsection{The top corner}
+It remains to cover $0\le h\le1/1000$, $4999/1000\le V\le5$; a compact family of trimmed intervals cannot reach $V=5$ at $h=0$, which is the product of two extreme points of $K$. Use $k=3$, $j=1$ and restrict both inputs to the prefix $(1,3)$ repeatedly: with $g=\varphi_1\circ\varphi_3$, $g(x)=(3+x)/(4+x)$ and $g(M)=M$. After $d\ge2$ such pairs both inputs have hull $[m,M]$, $m=g^d(l)$, both normalized outputs are increasing, and their parameters and the share $\lambda$ of the combined length belonging to $G$ satisfy
+\begin{equation}\label{eq:corner}
+\tfrac{129}{1000}\le r,r'\le\tfrac{131}{1000},\qquad\tfrac{390}{1000}\le\lambda\le\tfrac{392}{1000}.
+\end{equation}
+Indeed the update of $c$ along the pair is $c\mapsto(1+c)/(4+3c)$; the initial values lie in $[0,1000/1999]$, which this increasing map takes into itself, and after two steps the endpoint values give the bounds on $r$; and $\lambda=V/(V+(B+m)(B+M))$ with $g^2(l)\le m\le M$, $1999/1000\le B\le2$. All comparisons are rational, using $2637626/10^7<l<2637627/10^7$, and are asserted in \texttt{verify/three/stress.py}.
+
+At $d=2$ the target $0$ is at normalized position at most one in the sum interval, since $(A+M)(B+M)=5+h-h^2\ge V$. Its normalized distance from the upper end is $((A+M)(B+M)-V)/((M-m)(B+M+V/(B+m)))<7/8$, because the numerator is at most $2/1000$, $M-g^2(l)>11/10000$ and $B+M>2.7$. So the target lies at or above $1/8$.
+
+For parameters in \eqref{eq:corner} with both inputs increasing, a second finite test (the extra cell of \texttt{core.cpp}, read by \texttt{verify\_core.cpp}) covers $[7/8,\,99/100]$ by eligible pairs; since \eqref{eq:core} holds for every child, no further recursion is assumed for these pairs. Together with \eqref{eq:core} this covers $[1/8,99/100]$. The child obtained by appending $g$ to both inputs keeps a share $\rho\in[3/100,6/100]$ of the total length: the unnormalized ratio $(M-g(l))/w$ lies between $1/(4+M)^2$ and $1/(4+l)^2$, and a top interval of fractional length $a'$ has normalized image of length $a'/(1+r(1-a'))$. The point $99/100$ of the parent lies in the child's central three quarters because $\rho/8<1/100<7\rho/8$, so the covered intervals overlap as $d$ increases. Their upper ends tend to the maximum, which is attained at $x=y=M$. This proves \eqref{eq:three} at every required height, and with Section~\ref{sec:cf} completes Theorem~\ref{thm:threshold}.
+
+\section{Verification}\label{sec:verify}
+
+The archive contains three replays; all assert, refuse \texttt{python -O}, and print their summary lines only after their assertions pass. Times are on Apple M5 Max (18 CPU cores, arm64), Python 3.15.3, Apple clang 21.
+\begin{itemize}
+\item \texttt{verify/formulas.py} (0.2 s): exact checks, in rational arithmetic and in the quadratic fields $\mathbb{Q}(\sqrt{D^2+4D})$, $\mathbb{Q}(\sqrt3)$ and $\mathbb{Q}(\sqrt5)$ with exact sign tests, of the closed-form inequalities used on paper: the gap and overlap inequalities of Lemma~\ref{lem:hall} and Theorem~\ref{thm:pointwise} for $4\le D\le200$, and the monotonicity of $M_D$ and $l_D$; the least-ceiling formula of Theorem~\ref{thm:threshold} against a direct search for 400 rational values of $\delta^4$; the identities and the sign $(235\sqrt3-407)/26>0$ of Proposition~\ref{prop:small} and the $41/8$ example; the Gram and determinant identities of Lemma~\ref{lem:product} on 2000 random rational inputs; and the bound of Lemma~\ref{lem:cf}(d) for $q\le3000$ on 12 turns.
+\item \texttt{verify/stress.py} (1.4 s): independent recomputation and mutations, described below.
+\item \texttt{verify/three/run.sh} (about 6 s, 16 threads): compiles the searches and the readers, regenerates the covers of Lemmas~\ref{lem:core} and~\ref{lem:heights}, and checks them; its expected output is given in the archive's README.
+\end{itemize}
+
+\emph{Lemmas~\ref{lem:core} and~\ref{lem:heights}.} The searches \texttt{core.cpp} and \texttt{bulk.cpp} output only lists of word pairs and subdivision markers; the readers do not use the search code. \texttt{verify\_core.cpp} builds the continued-fraction matrices, brackets the positive root of $3l^2+3l-1=0$, encloses each normalized endpoint with denominator $2^{46}$ over the whole parameter cell (using that $T_r(t)$ is nondecreasing in $t$ and $r$ and a derivative bound for lengths that differs from the search's), rechecks eligibility and the nonempty-word condition for every pair, tests the union of guaranteed intervals at every leaf, and checks that the cells tile the box exactly. \texttt{verify\_bulk.py} recomputes the denominators of the words in exact rationals, bracketing $l$ within $10^{-24}$, and checks the four inequalities of Lemma~\ref{lem:heights} on each closed $h$-interval and that consecutive pieces abut. The cover of Lemma~\ref{lem:core} uses 566863 cells and 1446092 word pairs; that of Lemma~\ref{lem:heights} 2027 cells and 51247 pairs. \texttt{verify/three/stress.py} feeds the readers 14 corrupted proofs (missing, truncated and surplus data, identity recursion, a digit $4$, an ineligible ratio, bad shifts) and requires each to be rejected, and asserts the rational inequalities of the top corner.
+
+\emph{Stress file.} \texttt{verify/stress.py} (i) recomputes the necessity direction of Theorem~\ref{thm:pointwise} without the product formula: for 30 random turns with digits at most $D$, for each $D\in\{3,4,5\}$, it reduces $\Lambda(t)$ exactly at 12 times $t$ and asserts \eqref{eq:pointwise} for the reduced shape $(R^2,h)$, up to $10^{-6}$ for the finite part of the past; (ii) checks the sufficiency construction of Lemma~\ref{lem:product}: for 60 random targets with $D=4$ built from random elements of $K_4$, it splices the digits as in Lemma~\ref{lem:splice} and asserts that the reduced shape of $\Lambda(t)$ at the break equals the target within $10^{-9}$; (iii) in floating point, checks that the shortest length of the linear model of Section~\ref{sec:other}, computed over all $|k|\le200000$, agrees with the convergent formula, and confirms the closed-form minimum of one term; (iv) checks boundary cases: the gap inequality of Lemma~\ref{lem:hall} fails at $D=3$, the $41/8$ lattice of Proposition~\ref{prop:small}(iii) is excluded by cylinder pairs of depth two with outward-rounded hulls, the threshold lattice for $D=4$ lies exactly on the boundary, and 25 random accessible targets for $D=4$ survive a depth-three cylinder search; (v) applies 8 mutations (a perturbed threshold, a wrong example height, a wrong sign constant, a flipped Gram sign, a weakened constant in Lemma~\ref{lem:cf}(d), a tightened gap ratio, a wrong splice digit, and exchanged gap endpoints) and requires each to be rejected; (vi) confirms that \texttt{formulas.py} and \texttt{stress.py} refuse \texttt{python -O}.
+
+The scripts do not check the proofs on paper; they check the finite covers, the closed-form inequalities and the identities that the proofs cite.
+
+\section{Scope and limits}\label{sec:scope}
+\begin{itemize}
+\item All proofs are on paper. They were read by AI referees, not by human experts, and have not been peer reviewed. Lemmas~\ref{lem:core} and~\ref{lem:heights} are computer-assisted; their finite covers are produced by search programs and checked by separate readers that do not use the search code.
+\item Known parts, credited in Section~\ref{sec:prior}: the lattice list for badly approximable $\alpha$ (Tevet), the rational case at $s=1/2$ (stated by Tevet), the linearization and area $\pi$ (Bacher), and the realization of single lattices (derivable from Kleinbock--Rao). The exclusion of stacks at $s=1/2$ is a short consequence of the known linearization with fixed area.
+\item Theorem~\ref{thm:threshold} concerns families defined by a spacing bound; for $D=3$ the exact accessible region lattice by lattice is not determined (Proposition~\ref{prop:small}(iii) shows that \eqref{eq:pointwise} is not the answer). Corollary~\ref{cor:collections} is a containment statement: the realizing spiral has other limits, which we do not determine for the constructed turns.
+\item Sources: the arXiv versions listed and Astels's thesis were read; the journal versions of \cite{Tevet}, \cite{Akiyama}, \cite{Bacher}, \cite{DG} and \cite{KR} were not compared with the versions read, and theorem numbers refer to the versions read. Hall's 1947 paper was not read; Hall's theorem is cited as described by Astels.
+\item Figure~\ref{fig:one} is a floating-point illustration and is not used in any proof.
+\end{itemize}
+
+\section{AI disclosure}
+Text and code were produced with substantial help from AI systems; the author directed the work.
+
+\begin{thebibliography}{99}
+\bibitem{Astels} S.~Astels, \emph{Cantor sets and numbers with restricted partial quotients}, Ph.D. thesis, University of Waterloo, 1999; \url{http://hdl.handle.net/10012/351}.
+\bibitem{Akiyama} S.~Akiyama, \emph{Spiral Delone sets and three distance theorem}, Nonlinearity \textbf{33} (2020), 2533--2540; doi:10.1088/1361-6544/ab74ad; arXiv:1904.10815v2.
+\bibitem{Bacher} R.~Bacher, \emph{On geodesics of phyllotaxis}, arXiv:1301.7568v2 (2013); Confluentes Math. \textbf{6} (2014), 3--30; doi:10.5802/cml.10.
+\bibitem{DG} C.~P.~Dettmann and O.~Georgiou, \emph{Sunflower hard disk graphs}, preprint dated 16 May 2023, \url{https://people.maths.bris.ac.uk/~macpd/georgiou/Sunflower.pdf}; Physica A \textbf{629} (2023), 129180; doi:10.1016/j.physa.2023.129180.
+\bibitem{EKR} M.~Einsiedler, D.~Kleinbock and A.~Rao, \emph{Constructing bounded orbits of special types on homogeneous spaces}, arXiv:2511.16095v2.
+\bibitem{KR} D.~Kleinbock and A.~Rao, \emph{A dichotomy phenomenon for bad minus normed Dirichlet}, arXiv:2210.09299v2 (2023); Mathematika \textbf{69} (2023), 1145--1164; doi:10.1112/mtk.12221.
+\bibitem{SRC} J.-F.~Sadoc, N.~Rivier and J.~Charvolin, \emph{Phyllotaxis: a non-conventional crystalline solution to packing efficiency in situations with radial symmetry}, Acta Cryst. A \textbf{68} (2012), 470--483; doi:10.1107/S0108767312018910; arXiv:1201.1432v2.
+\bibitem{SY} T.~Sushida and Y.~Yamagishi, \emph{Grain boundaries in parabolic spiral lattices}, arXiv:2612.03388v1 (2026).
+\bibitem{Tevet} Y.~A.~Tevet, \emph{Chabauty limits of Fermat spirals}, arXiv:2506.22863v2 (2025); Combinatorics and Number Theory \textbf{14} (2025), 239--249; doi:10.2140/cnt.2025.14.239.
+\bibitem{Vogel} H.~Vogel, \emph{A better way to construct the sunflower head}, Math. Biosci. \textbf{44} (1979), 179--189; doi:10.1016/0025-5564(79)90080-4.
+\bibitem{Yamagishi} Y.~Yamagishi, \emph{Spiral Delone sets in relative metric}, arXiv:2012.07282v1 (2020).
+\end{thebibliography}
+
+\end{document}
