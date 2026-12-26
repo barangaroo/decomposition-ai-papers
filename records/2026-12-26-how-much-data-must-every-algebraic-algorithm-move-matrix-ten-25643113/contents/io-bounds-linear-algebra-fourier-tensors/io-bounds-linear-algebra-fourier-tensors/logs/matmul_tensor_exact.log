@@ -1,0 +1,22 @@
+# /usr/bin/python3 matmul_tensor_exact.py && /usr/bin/python3 matmul_tensor_exact.py --base && /usr/bin/python3 matmul_tensor_exact.py --audit-mutations  (fresh unzip, 2026-12-25T23:28Z, arm64, Python 3.9.6)
+  [ok] Lemma 10 identities (I1)-(I4) exact at 60 random rational active-cone points
+CANDIDATE: OK (all 8 exact verification suites verified, zero floats)
+BASE_CASE: OK (5/5 base cases verified exactly)
+  [KILLED] M1_drop_unmixed_initial: MUTANT_KILLED: mixed messages give rU+rV=4 > L=2
+  [KILLED] M2_false_p_thresh_lt_1: MUTANT_KILLED: P_thresh = 32768/19683 > 1
+  [KILLED] M3_wrong_sign_active_bdry: Active-cone quadratic identity failed!
+  [KILLED] M4_impossible_3d_strassen_comm: 3D Strassen comm 144 exceeded 4
+  [KILLED] M5_wrong_nilpotent_order_uk: MUTANT_KILLED: u^k != 0 in char 17!
+  [KILLED] M6_direct_sub_hits_pole: Division by zero in F_4
+  [KILLED] M7_false_kappa_one_rational: MUTANT_KILLED: single word in R_2[eps] spans dim 2 in U_tilde!
+  [KILLED] M8_border_q0_vanish_mod_p: MUTANT_KILLED: q_tilde(0) vanished mod p!
+  [KILLED] M9_false_km_exponent: K_4 optimal tripod match failed: N_m=16
+  [KILLED] M10_unrounded_segment_budget: MUTANT_KILLED: Lambda exceeded real optimum!
+  [KILLED] M11_sum_map_drops_block: sum map mismatch at (0, 0, 1)
+  [KILLED] M12_wrong_wire_legs_for_MM: three-wire model does not give T_{2,3,4}
+  [KILLED] M13_wrong_mttkrp_threshold: MTTKRP sequential threshold 15764.180053710938
+  [KILLED] M14_wrong_lemma10_weight_order: MUTANT_KILLED: dU/dY1 != alpha0 + alpha2
+MUTATION_AUDIT: OK (14/14 mutants killed)
+real 0.26
+user 0.19
+sys 0.04

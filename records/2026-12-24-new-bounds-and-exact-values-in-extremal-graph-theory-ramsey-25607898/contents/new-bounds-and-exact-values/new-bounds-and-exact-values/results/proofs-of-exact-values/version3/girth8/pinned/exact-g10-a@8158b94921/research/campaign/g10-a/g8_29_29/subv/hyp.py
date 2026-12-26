@@ -1,0 +1,6 @@
+import sys,os; X=sys.argv[7:]; sys.argv=sys.argv[:7]+['x']; exec(open('livegen_s.py').read().split("\nif __name__ == '__main__':")[0])
+b=json.load(open(FJ))['steps']; old=json.load(open('../subv/live_29_29_101_7.json'))['steps']; print('steps',len(b),'extends the 51-step file',b[:len(old)]==old)
+for q in b: L.discard((q[0],q[1]))
+print('live now',len(L),'F gone',('row','3:4.4 4:3.4.4 4:3.4.4') not in L)
+for f in X: assert ('row',f) in L; L.discard(('row',f))
+st=[]; lp(L,st,[]); print('after',X,'LP steps',len(st),show(L),'FINISHED' if finished(L) else 'OPEN')

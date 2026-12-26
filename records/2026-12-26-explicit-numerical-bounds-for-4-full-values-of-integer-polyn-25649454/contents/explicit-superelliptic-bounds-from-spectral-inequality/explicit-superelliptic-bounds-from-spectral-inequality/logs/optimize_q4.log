@@ -1,0 +1,173 @@
+# /usr/bin/python3 optimize_q4.py && shasum -a 256 q4_optimization_data.json  (fresh unzip, 2026-12-26T06:43Z, arm64, Python 3.9.6)
+==============================================================================
+1. EXACT CALIBRATION AGAINST LEAN 4 (openai/math@25d68c07)
+==============================================================================
+  Fiber.four (q=21/8, M=4): j=0.5463897426 >= 0.54638, exp(1)=2.0196886 <= 2.020 [OK]
+  Fiber.six  (q=31/8, M=3): j=0.4002619425 >= 0.40026, exp(1)=3.0018889 <= 3.002 [OK]
+  Fiber.three(q=15/8, M=7): j=0.7026106260 >= 0.70260, exp(1)=1.5855418 <= 1.586 [OK]
+  TwoCubes   (q=21/8, M=5): j=0.5675892077 >= 0.56758, 2^177 check [OK]
+
+==============================================================================
+2. THEOREM 1 (Q4, r_0>=4) & THEOREM 2 (H6, r_0>=6) — ZERO rad(disc(F))!
+   Translation-invariant D_root, lambda=1000 cutoff, c>=2 activation lemma
+==============================================================================
+  Archimedean extra (lambda=1000): Q4=0.031617509, H6=0.095613064
+
+  --- THEOREM 1 (Q4 Cover, r_0 >= 4, ALL k >= 2) ---
+
+  Thm 1 (Q4) r_0=4 (q=133/50): rate>=0.273214498, margin>=0.0232144989, h(2)>=0.3533211 > 0
+    Symbolic in k: |d~|^10.7692 * rad_<4(d~)^16.1537 * |disc(F)|^{23.5383 + 21.5383*k}  [rad(disc(F)) exp = 0!]
+    k= 2: log|Y| <= 180.766 + 10.770 log|d~| + 16.154 log rad_<4(d~) + 66.6148 log|disc(F)|
+    k= 3: log|Y| <= 325.820 + 10.770 log|d~| + 16.154 log rad_<4(d~) + 88.1531 log|disc(F)|
+    k= 4: log|Y| <= 483.267 + 10.770 log|d~| + 16.154 log rad_<4(d~) + 109.692 log|disc(F)|
+    k= 5: log|Y| <= 650.937 + 10.770 log|d~| + 16.154 log rad_<4(d~) + 131.230 log|disc(F)|
+    k= 6: log|Y| <= 826.996 + 10.770 log|d~| + 16.154 log rad_<4(d~) + 152.768 log|disc(F)|
+    k=10: log|Y| <= 1593.20 + 10.770 log|d~| + 16.154 log rad_<4(d~) + 238.921 log|disc(F)|
+
+  Thm 1 (Q4) r_0=5 (q=63/25): rate>=0.283976762, margin>=0.0339767620, h(2)>=0.2609722 > 0
+    Symbolic in k: |d~|^7.35798 * rad_<4(d~)^11.0370 * |disc(F)|^{16.7160 + 14.7160*k}  [rad(disc(F)) exp = 0!]
+    k= 2: log|Y| <= 124.309 + 7.3580 log|d~| + 11.037 log rad_<4(d~) + 46.1479 log|disc(F)|
+    k= 3: log|Y| <= 223.378 + 7.3580 log|d~| + 11.037 log rad_<4(d~) + 60.8638 log|disc(F)|
+    k= 4: log|Y| <= 330.914 + 7.3580 log|d~| + 11.037 log rad_<4(d~) + 75.5798 log|disc(F)|
+    k= 5: log|Y| <= 445.435 + 7.3580 log|d~| + 11.037 log rad_<4(d~) + 90.2957 log|disc(F)|
+    k= 6: log|Y| <= 565.688 + 7.3580 log|d~| + 11.037 log rad_<4(d~) + 105.012 log|disc(F)|
+    k=10: log|Y| <= 1089.04 + 7.3580 log|d~| + 11.037 log rad_<4(d~) + 163.876 log|disc(F)|
+
+  Thm 1 (Q4) r_0=6 (q=49/20): rate>=0.290053986, margin>=0.0400539864, h(2)>=0.2064500 > 0
+    Symbolic in k: |d~|^6.24158 * rad_<4(d~)^9.36237 * |disc(F)|^{14.4832 + 12.4832*k}  [rad(disc(F)) exp = 0!]
+    k= 2: log|Y| <= 105.905 + 6.2416 log|d~| + 9.3624 log rad_<4(d~) + 39.4495 log|disc(F)|
+    k= 3: log|Y| <= 189.961 + 6.2416 log|d~| + 9.3624 log rad_<4(d~) + 51.9327 log|disc(F)|
+    k= 4: log|Y| <= 281.199 + 6.2416 log|d~| + 9.3624 log rad_<4(d~) + 64.4158 log|disc(F)|
+    k= 5: log|Y| <= 378.363 + 6.2416 log|d~| + 9.3624 log rad_<4(d~) + 76.8990 log|disc(F)|
+    k= 6: log|Y| <= 480.389 + 6.2416 log|d~| + 9.3624 log rad_<4(d~) + 89.3821 log|disc(F)|
+    k=10: log|Y| <= 924.404 + 6.2416 log|d~| + 9.3624 log rad_<4(d~) + 139.315 log|disc(F)|
+
+  Thm 1 (Q4) r_0=7 (q=12/5): rate>=0.293804781, margin>=0.0438047813, h(2)>=0.1671286 > 0
+    Symbolic in k: |d~|^5.70714 * rad_<4(d~)^8.56071 * |disc(F)|^{13.4143 + 11.4143*k}  [rad(disc(F)) exp = 0!]
+    k= 2: log|Y| <= 97.1287 + 5.7072 log|d~| + 8.5608 log rad_<4(d~) + 36.2429 log|disc(F)|
+    k= 3: log|Y| <= 174.015 + 5.7072 log|d~| + 8.5608 log rad_<4(d~) + 47.6572 log|disc(F)|
+    k= 4: log|Y| <= 257.468 + 5.7072 log|d~| + 8.5608 log rad_<4(d~) + 59.0714 log|disc(F)|
+    k= 5: log|Y| <= 346.340 + 5.7072 log|d~| + 8.5608 log rad_<4(d~) + 70.4857 log|disc(F)|
+    k= 6: log|Y| <= 439.657 + 5.7072 log|d~| + 8.5608 log rad_<4(d~) + 81.9000 log|disc(F)|
+    k=10: log|Y| <= 845.762 + 5.7072 log|d~| + 8.5608 log rad_<4(d~) + 127.558 log|disc(F)|
+
+  Thm 1 (Q4) r_0=10 (q=117/50): rate>=0.299221826, margin>=0.0492218267, h(2)>=0.1128247 > 0
+    Symbolic in k: |d~|^5.07905 * rad_<4(d~)^7.61858 * |disc(F)|^{12.1581 + 10.1581*k}  [rad(disc(F)) exp = 0!]
+    k= 2: log|Y| <= 86.8369 + 5.0791 log|d~| + 7.6186 log rad_<4(d~) + 32.4743 log|disc(F)|
+    k= 3: log|Y| <= 155.308 + 5.0791 log|d~| + 7.6186 log rad_<4(d~) + 42.6324 log|disc(F)|
+    k= 4: log|Y| <= 229.623 + 5.0791 log|d~| + 7.6186 log rad_<4(d~) + 52.7905 log|disc(F)|
+    k= 5: log|Y| <= 308.760 + 5.0791 log|d~| + 7.6186 log rad_<4(d~) + 62.9486 log|disc(F)|
+    k= 6: log|Y| <= 391.853 + 5.0791 log|d~| + 7.6186 log rad_<4(d~) + 73.1067 log|disc(F)|
+    k=10: log|Y| <= 753.450 + 5.0791 log|d~| + 7.6186 log rad_<4(d~) + 113.740 log|disc(F)|
+
+  --- THEOREM 2 (H6 Cover, r_0 >= 6, ALL k >= 2) ---
+
+  Thm 2 (H6) r_0=6 (q=171/50): rate>=0.226372126, margin>=0.0597054595, h(2)>=0.2828300 > 0
+    Symbolic in k: |d~|^2.79149 * rad_<6(d~)^6.97871 * |disc(F)|^{7.58297 + 8.37445*k}  [rad(disc(F)) exp = 0!]
+    k= 2: log|Y| <= 109.893 + 2.7915 log|d~| + 6.9788 log rad_<6(d~) + 24.3319 log|disc(F)|
+    k= 3: log|Y| <= 183.564 + 2.7915 log|d~| + 6.9788 log rad_<6(d~) + 32.7063 log|disc(F)|
+    k= 4: log|Y| <= 262.054 + 2.7915 log|d~| + 6.9788 log rad_<6(d~) + 41.0808 log|disc(F)|
+    k= 5: log|Y| <= 344.519 + 2.7915 log|d~| + 6.9788 log rad_<6(d~) + 49.4552 log|disc(F)|
+    k= 6: log|Y| <= 430.245 + 2.7915 log|d~| + 6.9788 log rad_<6(d~) + 57.8297 log|disc(F)|
+    k=10: log|Y| <= 797.243 + 2.7915 log|d~| + 6.9788 log rad_<6(d~) + 91.3274 log|disc(F)|
+
+  Thm 2 (H6) r_0=7 (q=337/100): rate>=0.228808754, margin>=0.0621420882, h(2)>=0.2644853 > 0
+    Symbolic in k: |d~|^2.68203 * rad_<6(d~)^6.70507 * |disc(F)|^{7.36406 + 8.04608*k}  [rad(disc(F)) exp = 0!]
+    k= 2: log|Y| <= 105.637 + 2.6821 log|d~| + 6.7051 log rad_<6(d~) + 23.4563 log|disc(F)|
+    k= 3: log|Y| <= 176.354 + 2.6821 log|d~| + 6.7051 log rad_<6(d~) + 31.5023 log|disc(F)|
+    k= 4: log|Y| <= 251.700 + 2.6821 log|d~| + 6.7051 log rad_<6(d~) + 39.5484 log|disc(F)|
+    k= 5: log|Y| <= 330.866 + 2.6821 log|d~| + 6.7051 log rad_<6(d~) + 47.5945 log|disc(F)|
+    k= 6: log|Y| <= 413.165 + 2.6821 log|d~| + 6.7051 log rad_<6(d~) + 55.6406 log|disc(F)|
+    k=10: log|Y| <= 765.510 + 2.6821 log|d~| + 6.7051 log rad_<6(d~) + 87.8249 log|disc(F)|
+
+  Thm 2 (H6) r_0=8 (q=167/50): rate>=0.230401979, margin>=0.0637353129, h(2)>=0.2526556 > 0
+    Symbolic in k: |d~|^2.61499 * rad_<6(d~)^6.53746 * |disc(F)|^{7.22997 + 7.84495*k}  [rad(disc(F)) exp = 0!]
+    k= 2: log|Y| <= 103.038 + 2.6150 log|d~| + 6.5375 log rad_<6(d~) + 22.9199 log|disc(F)|
+    k= 3: log|Y| <= 171.950 + 2.6150 log|d~| + 6.5375 log rad_<6(d~) + 30.7648 log|disc(F)|
+    k= 4: log|Y| <= 245.375 + 2.6150 log|d~| + 6.5375 log rad_<6(d~) + 38.6098 log|disc(F)|
+    k= 5: log|Y| <= 322.524 + 2.6150 log|d~| + 6.5375 log rad_<6(d~) + 46.4547 log|disc(F)|
+    k= 6: log|Y| <= 402.729 + 2.6150 log|d~| + 6.5375 log rad_<6(d~) + 54.2997 log|disc(F)|
+    k=10: log|Y| <= 746.116 + 2.6150 log|d~| + 6.5375 log rad_<6(d~) + 85.6795 log|disc(F)|
+
+  Thm 2 (H6) r_0=10 (q=331/100): rate>=0.232287552, margin>=0.0656208860, h(2)>=0.2394209 > 0
+    Symbolic in k: |d~|^2.53985 * rad_<6(d~)^6.34961 * |disc(F)|^{7.07969 + 7.61953*k}  [rad(disc(F)) exp = 0!]
+    k= 2: log|Y| <= 100.140 + 2.5399 log|d~| + 6.3497 log rad_<6(d~) + 22.3188 log|disc(F)|
+    k= 3: log|Y| <= 167.036 + 2.5399 log|d~| + 6.3497 log rad_<6(d~) + 29.9383 log|disc(F)|
+    k= 4: log|Y| <= 238.315 + 2.5399 log|d~| + 6.3497 log rad_<6(d~) + 37.5578 log|disc(F)|
+    k= 5: log|Y| <= 313.212 + 2.5399 log|d~| + 6.3497 log rad_<6(d~) + 45.1774 log|disc(F)|
+    k= 6: log|Y| <= 391.076 + 2.5399 log|d~| + 6.3497 log rad_<6(d~) + 52.7969 log|disc(F)|
+    k=10: log|Y| <= 724.453 + 2.5399 log|d~| + 6.3497 log rad_<6(d~) + 83.2750 log|disc(F)|
+
+  Thm 2 (H6) r_0=13 (q=82/25): rate>=0.233664862, margin>=0.0669981958, h(2)>=0.2279731 > 0
+    Symbolic in k: |d~|^2.48763 * rad_<6(d~)^6.21908 * |disc(F)|^{6.97526 + 7.46289*k}  [rad(disc(F)) exp = 0!]
+    k= 2: log|Y| <= 98.1083 + 2.4877 log|d~| + 6.2191 log rad_<6(d~) + 21.9011 log|disc(F)|
+    k= 3: log|Y| <= 163.595 + 2.4877 log|d~| + 6.2191 log rad_<6(d~) + 29.3640 log|disc(F)|
+    k= 4: log|Y| <= 233.374 + 2.4877 log|d~| + 6.2191 log rad_<6(d~) + 36.8269 log|disc(F)|
+    k= 5: log|Y| <= 306.697 + 2.4877 log|d~| + 6.2191 log rad_<6(d~) + 44.2897 log|disc(F)|
+    k= 6: log|Y| <= 382.926 + 2.4877 log|d~| + 6.2191 log rad_<6(d~) + 51.7526 log|disc(F)|
+    k=10: log|Y| <= 709.311 + 2.4877 log|d~| + 6.2191 log rad_<6(d~) + 81.6042 log|disc(F)|
+
+==============================================================================
+3. THEOREM 3: SHARP COPRIME LEBESGUE-NAGELL x^2 + D = Y (gcd(x, D) = 1)
+   ZERO log|D| for D > 0; max(|D|, ...) for D < 0!
+==============================================================================
+
+  [Theorem 3A — Q4 Cover (r_0 >= 4)]
+  Q4 r_0= 4 (q=133/50): margin>=0.023214498, h(2)>=0.3533211>0, def2<=3.63929 | D>0: log Y <= 233.686 + 37.6920 log rad_odd(D) | |Y|>|D|: C<=242.582
+  Q4 r_0= 5 (q= 63/25): margin>=0.033976762, h(2)>=0.2609722>0, def2<=3.70387 | D>0: log Y <= 160.905 + 25.7529 log rad_odd(D) | |Y|>|D|: C<=166.983
+  Q4 r_0= 6 (q= 49/20): margin>=0.040053986, h(2)>=0.2064500>0, def2<=3.74033 | D>0: log Y <= 137.160 + 21.8456 log rad_odd(D) | |Y|>|D|: C<=142.315
+  Q4 r_0= 7 (q=  12/5): margin>=0.043804781, h(2)>=0.1671286>0, def2<=2.75 | D>0: log Y <= 109.799 + 19.9750 log rad_odd(D) | |Y|>|D|: C<=114.514
+  Q4 r_0= 8 (q=119/50): margin>=0.046276029, h(2)>=0.1468067>0, def2<=2.75 | D>0: log Y <= 103.964 + 18.9083 log rad_odd(D) | |Y|>|D|: C<=108.427
+  Q4 r_0=10 (q=117/50): margin>=0.049221826, h(2)>=0.1128247>0, def2<=2.75 | D>0: log Y <= 97.8075 + 17.7767 log rad_odd(D) | |Y|>|D|: C<=102.004
+  Q4 r_0=13 (q= 58/25): margin>=0.051387047, h(2)>=0.09235832>0, def2<=2.75 | D>0: log Y <= 93.7245 + 17.0277 log rad_odd(D) | |Y|>|D|: C<=97.7433
+
+  [Theorem 3B — H6 Cover (r_0 >= 6)]
+  H6 r_0= 6 (q=171/50): margin>=0.059705459, h(2)>=0.2828300>0, def2<=2.83334, def3<=0.5 | D>0: log Y <= 95.4691 + 15.3532 log rad_odd(D) [rad_>3 C<=112.337]
+  H6 r_0= 7 (q=337/100): margin>=0.062142088, h(2)>=0.2644853>0, def2<=2.83334, def3<=0.5 | D>0: log Y <= 91.5946 + 14.7512 log rad_odd(D) [rad_>3 C<=107.801]
+  H6 r_0= 8 (q=167/50): margin>=0.063735312, h(2)>=0.2526556>0, def2<=2.83334, def3<=0.5 | D>0: log Y <= 89.2299 + 14.3824 log rad_odd(D) [rad_>3 C<=105.031]
+  H6 r_0=10 (q=331/100): margin>=0.065620886, h(2)>=0.2394209>0, def2<=2.83334, def3<=0.5 | D>0: log Y <= 86.5942 + 13.9692 log rad_odd(D) [rad_>3 C<=101.941]
+  H6 r_0=13 (q= 82/25): margin>=0.066998195, h(2)>=0.2279731>0, def2<=2.83334, def3<=0.5 | D>0: log Y <= 84.7450 + 13.6820 log rad_odd(D) [rad_>3 C<=99.7761]
+
+==============================================================================
+4. PROPOSITION 4 (CALIBRATION BENCHMARK): x^2 - 2 = y^p (Q4 & H6)
+   [Priority: Lombardo arXiv:2609.23899v2 & Pham hexagon:2612.02660v1]
+==============================================================================
+  Q4 p=5: y <= 6481525782.16 | p=7: y <= 275761.403395 | p>=37: p <= 36.525168 < 37 [OK]
+  H6 p=5: y <= 56021233365.4 | p=7: y <= 63268.2944077 | p>=37: p <= 35.811371 < 37 [OK]
+
+==============================================================================
+5. CRITICAL SANITY CHECKS ON 25 REAL SOLUTIONS (k=2, 3, 4 & A > 9)
+==============================================================================
+  [OK Q4-Thm3 ] Ramanujan-Nagell 3^2+7=2^4 [r0=4]      | log|Y|=  2.77 <  307.03 (slack=+304.26)
+  [OK Q4-Thm3 ] Ramanujan-Nagell 5^2+7=2^5 [r0=5]      | log|Y|=  3.47 <  211.02 (slack=+207.55)
+  [OK H6-Thm3 ] Ramanujan-Nagell 11^2+7=2^7 [r0=7]     | log|Y|=  4.85 <  120.30 (slack=+115.45)
+  [OK H6-Thm3 ] Ramanujan-Nagell 181^2+7=2^15 [r0=13]  | log|Y|= 10.40 <  111.37 (slack=+100.97)
+  [OK Q4-Thm3 ] Extremal LN 22434^2+19=55^5 [r0=5]     | log|Y|= 20.04 <  236.73 (slack=+216.70)
+  [OK Q4-Thm3 ] LN 13^2+74=3^5 [r0=5]                  | log|Y|=  5.49 <  253.90 (slack=+248.40)
+  [OK H6-Thm3 ] LN 1^2+2186=3^7 [r0=7]                 | log|Y|=  7.69 <  194.80 (slack=+187.11)
+  [OK Q4-Thm3 ] LN 1573^2+1770=19^5 [r0=5]             | log|Y|= 14.72 <  335.65 (slack=+320.93)
+  [OK H6-Thm3 ] D<0 coprime 17^2-33=2^8 [r0=8]         | log|Y|=  5.55 <  141.73 (slack=+136.18)
+  [OK Q4-Thm3 ] 4-full non-power 61^2+167=2^4*3^5      | log|Y|=  8.27 <  426.59 (slack=+418.33)
+  [OK H6-Thm3 ] 6-full non-power 215^2+431=2^6*3^6     | log|Y|= 10.75 <  188.60 (slack=+177.85)
+  [OK Q4-Thm12] Ljunggren 239^2+1=2*13^4 [k=2,r0=4]    | log|Y|= 10.26 <  291.78 (slack=+281.52)
+  [OK Q4-Thm12] 7^2-1=3*2^4 [k=2,r0=4]                 | log|Y|=  2.77 <  302.69 (slack=+299.92)
+  [OK Q4-Thm12] Cubic irred x^3+17=3^4 at x=4          | log|Y|=  4.39 < 1115.87 (slack=+1111.48)
+  [OK Q4-Thm12] Cubic irred x^3+5=2^5 at x=3           | log|Y|=  3.47 <  619.89 (slack=+616.42)
+  [OK H6-Thm12] Cubic irred x^3+24=2^10 [k=3,H6]       | log|Y|=  6.93 <  456.00 (slack=+449.07)
+  [OK Q4-Thm12] Cubic irred x^3-104=5^4 [k=3,Q4]       | log|Y|=  6.44 < 1435.19 (slack=+1428.75)
+  [OK Q4-Thm12] Cubic irred x^3+118=3^5 [k=3,Q4]       | log|Y|=  5.49 < 1004.70 (slack=+999.20)
+  [OK Q4-Thm12] Cubic irred x^3+x^2+4=2^4 at x=2       | log|Y|=  2.77 <  863.98 (slack=+861.20)
+  [OK Q4-Thm12] Cubic red x(x-1)(x-2)=255*2^4          | log|Y|=  2.77 <  597.21 (slack=+594.44)
+  [OK H6-Thm12] Cubic red x(x-1)(x-2)=4095*2^6 [H6]    | log|Y|=  4.16 <  302.50 (slack=+298.34)
+  [OK Q4-Thm12] Quartic x^4-1=5*2^4 at x=3 [k=4]       | log|Y|=  2.77 < 1134.85 (slack=+1132.08)
+  [OK Q4-Thm12] Quartic x^4-65=2^4 at x=3 [k=4]        | log|Y|=  2.77 < 2465.21 (slack=+2462.43)
+  [OK Q4-Thm12] Non-monic 2x^2+14=2^4 [k=2,a0=2]       | log|Y|=  2.77 <  513.75 (slack=+510.98)
+  [OK H6-Thm3 ] HUGE A>9: x^2+D51=3^51 [r0=10,H6]      | log|Y|= 56.03 <  494.69 (slack=+438.66)
+  [OK H6-Thm12] HUGE A>9: x^2+D51=3^51 [Thm2-H6]       | log|Y|= 56.03 <  783.10 (slack=+727.07)
+ALL 26 SANITY CHECKS VERIFIED WITH POSITIVE SLACK
+
+Wrote complete certified 50-digit data to q4_optimization_data.json
+76e00f041f77af855c460878e5bad2890b4a629c91d6dae042512ec9ef263d9a  q4_optimization_data.json
+real 0.87
+user 0.85
+sys 0.01

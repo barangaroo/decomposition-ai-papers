@@ -1,0 +1,15 @@
+$ python3 witness/check_lower.py witness/circ21.txt   (run 2026-12-22T20:58Z, Python 3.13.18)
+file: witness/circ21.txt
+n = 21, red edges = 126, blue edges = 84
+file equals circulant C_21(S), S = [1, 3, 4, 5, 6, 9, 12, 15, 16, 17, 18, 20]: True
+red degrees: [12], blue degrees: [8]
+max red codegree  = 7 (attained at (0, 2)), allowed <= 7
+max blue codegree = 4 (attained at (0, 3)), allowed <= 4
+VALID: K_21 coloured with no red K_{2,8} and no blue K_{2,5}  =>  R(K_{2,5},K_{2,8}) >= 22
+exit status: 0
+
+sha256 of witness/circ21.txt: f2c4775dbff49e022a0d8dced23ae4879da2139716ac1db0a7b0537dae329317
+
+Negative controls (the checker must reject these):
+  circ21.txt with red edge 0-1 recoloured blue -> INVALID
+  all-red K_21 -> INVALID

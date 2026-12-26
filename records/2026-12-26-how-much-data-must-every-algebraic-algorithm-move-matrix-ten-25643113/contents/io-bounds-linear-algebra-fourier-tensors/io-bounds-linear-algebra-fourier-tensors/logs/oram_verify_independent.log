@@ -1,0 +1,45 @@
+# /usr/bin/python3 oram_verify_independent.py && /usr/bin/python3 oram_verify_independent.py --base && /usr/bin/python3 oram_verify_independent.py --audit-mutations  (fresh unzip, 2026-12-25T23:28Z, arm64, Python 3.9.6)
+  Lemma 19 (W = 4, Klein group): (9.1) on all of Sigma_4, first deviation, |F_a| <= 1 on all 256 read-address arrays (232 with a repeated address), 0 <= e <= z, averaging; p_succ = 1, 1, 7/8.
+  Lemma 20 (Sigma_4): least pointwise exponent (8/5)^8 in (2^W, 2^2W]; eta <= W/d iff eps <= ln2/(2d).
+  Theorem 6 constants: d^4 - 2, d^4 - 4; upstream a = 744859602277541, delta < 1/a < 1e-14.
+  SKIPPED upstream audit: set CRYPTO_NOTES_DIR to a checkout of anthropics/crypto-notes at a9d52cd52f439085d5bcb306a8c318cd258878e9. Expected 6 files and 20 cited lines:
+    notes/000139-p-needs-superlinear-circuits/tex/statements.tex sha256 8da9e24b43fcee690de03a3ad7275d6eb5632c3edc9418a690de201736773b2b
+    notes/000139-p-needs-superlinear-circuits/tex/oracles.tex sha256 1205a59e380d352475d73f9a96e10f8987ff90fce97eb92d406d696bae1dcb96
+    notes/000139-p-needs-superlinear-circuits/tex/context.tex sha256 f98fdafa640704338640e304cc229f51a0ffa77277a70e954566e943066c007a
+    notes/000139-p-needs-superlinear-circuits/tex/removal.tex sha256 da3f8751a38ad14c0e166d55723057635c9fd042cc77012ebd070c6248740749
+    notes/000139-p-needs-superlinear-circuits/tex/refs.tex sha256 f2f38979a9e7dcef531ca63ed9834ed57af173df9ebf98ec64f9cb81a85efdc0
+    notes/000139-p-needs-superlinear-circuits/lean/Superlinear/Main.lean sha256 1390dbf3f41e78df9cd87c04511fc3d729fa4075c8332c9e5060170d5a414f14
+    notes/000139-p-needs-superlinear-circuits/tex/statements.tex:5 contains 'A real function is \\emph{bounded} if it takes values in $[-1,1]$.'
+    notes/000139-p-needs-superlinear-circuits/tex/statements.tex:8 contains 'A \\emph{Boolean circuit} is a sequence of gates.'
+    notes/000139-p-needs-superlinear-circuits/tex/statements.tex:11 contains 'We do not add to the size by copying bits, fixing them or reordering them'
+    notes/000139-p-needs-superlinear-circuits/tex/statements.tex:48 contains '\\begin{definition}[signed circuits and signed sums]'
+    notes/000139-p-needs-superlinear-circuits/tex/statements.tex:51 contains 'where $\\sigma$ is a signed circuit of size at most $s$ and $e\\le z\\le s$.'
+    notes/000139-p-needs-superlinear-circuits/tex/oracles.tex:4 contains '\\begin{definition}[permutation predictors, full form]'
+    notes/000139-p-needs-superlinear-circuits/tex/oracles.tex:13 contains 'A \\emph{signed} $(t,w,r)$-permutation predictor is defined in the same way'
+    notes/000139-p-needs-superlinear-circuits/tex/oracles.tex:18 contains '\\begin{theorem}[signed predictors]\\label{thm:signed}'
+    notes/000139-p-needs-superlinear-circuits/tex/oracles.tex:19 contains 'every signed $(t,w,r)$-permutation predictor of size at most $d^4tw2^w$ has mean correlation less than $2^{-2t2^w/d}$.'
+    notes/000139-p-needs-superlinear-circuits/tex/oracles.tex:37 contains 'These numbers determine $L=2^l$'
+    notes/000139-p-needs-superlinear-circuits/tex/removal.tex:65 contains 'let $l$ be at least $d_0$'
+    notes/000139-p-needs-superlinear-circuits/tex/removal.tex:92 contains 'Then $d=L^a/2$ and $w=L^{a+j}$ have the required property'
+    notes/000139-p-needs-superlinear-circuits/tex/removal.tex:96 contains 'we have $a=5c_1+5409c_2+33\\approx7.4\\cdot10^{14}$'
+    notes/000139-p-needs-superlinear-circuits/tex/removal.tex:96 contains 'needs $l\\ge c_4>10^a$'
+    notes/000139-p-needs-superlinear-circuits/tex/removal.tex:96 contains 'that proof applies only if $\\log\\log n>10^{10^{14}}$'
+    notes/000139-p-needs-superlinear-circuits/tex/context.tex:12 contains 'Boyle and Naor~\\cite{BN16} proved that circuits that outperform sorting networks would give offline oblivious RAM with less than logarithmic overhead'
+    notes/000139-p-needs-superlinear-circuits/tex/context.tex:12 contains 'and Tal has built them~\\cite{Tal26}'
+    notes/000139-p-needs-superlinear-circuits/tex/context.tex:18 contains 'Tal sorts and permutes with $o(\\log M)$ gates per bit'
+    notes/000139-p-needs-superlinear-circuits/tex/refs.tex:82 contains '\\bibitem[Tal26]{Tal26} Y.~Tal. Sorting with $o(N\\log N)$ tape steps and Boolean gates. ECCC TR26-331'
+    notes/000139-p-needs-superlinear-circuits/lean/Superlinear/Main.lean:24 contains 'theorem signed_predictor_bound'
+oram_verify_independent: all independent checks hold (Lemmas 19, 20; Theorem 6 constants; upstream audit SKIPPED).
+oram_verify_independent: base cases hold (3/3).
+  [KILLED] bad_eta_cap: skew: |F_a| = 3/2 > 1
+  [KILLED] skip_last_check: skew: first deviation fails at (4, 5, 0, 1, 2, 3, 6, 7, 8, 9, 6, 7, 8, 9, 7, 6, 9, 6)
+  [KILLED] first_writer: skew: wired output differs on the true trace
+  [KILLED] W_factor: (8/5)^8 > 2^4
+  [KILLED] ln2_over_d: condition fails at d=1, theta=31/60
+  [KILLED] d4_minus_1: (d^4 - 1) W w + 2 W w exceeds d^4 W w: no contradiction with (U3)
+  [SKIPPED] wrong_file_sha: needs CRYPTO_NOTES_DIR
+  [SKIPPED] missing_anchor: needs CRYPTO_NOTES_DIR
+oram_verify_independent: MUTATION_AUDIT OK (6/6 false variants rejected; 2 skipped without CRYPTO_NOTES_DIR)
+real 7.48
+user 7.38
+sys 0.06

@@ -1,0 +1,44 @@
+# PATH="$PATH:$HOME/.local/bin" /usr/bin/python3 eliminate_finite.py && shasum -a 256 finite_elimination_data.json  (fresh unzip, 2026-12-26T06:43Z, arm64, Python 3.9.6)
+==============================================================================
+METHOD 1: DIRECT EXACT EXHAUSTIVE INTEGER CHECK FOR 7 <= p <= 31 (Q4 bounds)
+==============================================================================
+  p= 7: checked ALL  34470 integers y = 7 (mod 8) in [7, 275762] -> 0 solutions [OK]
+  p=11: checked ALL    133 integers y = 7 (mod 8) in [7,   1069] -> 0 solutions [OK]
+  p=13: checked ALL     39 integers y = 7 (mod 8) in [7,    318] -> 0 solutions [OK]
+  p=17: checked ALL      9 integers y = 7 (mod 8) in [7,     74] -> 0 solutions [OK]
+  p=19: checked ALL      5 integers y = 7 (mod 8) in [7,     46] -> 0 solutions [OK]
+  p=23: checked ALL      3 integers y = 7 (mod 8) in [7,     23] -> 0 solutions [OK]
+  p=29: checked ALL      1 integers y = 7 (mod 8) in [7,     12] -> 0 solutions [OK]
+  p=31: checked ALL      1 integers y = 7 (mod 8) in [7,     10] -> 0 solutions [OK]
+  Method 1 total time: 0.0131s
+
+==============================================================================
+METHOD 2: ELEMENTARY LEGENDRE CONTINUED FRACTIONS IN Z[sqrt(2)] (5 <= p <= 31)
+==============================================================================
+  p= 5 ( 2 unit classes): B_max<= 60503, b_0<= 1, checked   0 small (a,b) +  46 CF convergents -> 0 nontrivial solutions [OK]
+  p= 7 ( 3 unit classes): B_max<=   399, b_0<= 1, checked   0 small (a,b) +  38 CF convergents -> 0 nontrivial solutions [OK]
+  p=11 ( 5 unit classes): B_max<=    25, b_0<= 1, checked   0 small (a,b) +  34 CF convergents -> 0 nontrivial solutions [OK]
+  p=13 ( 6 unit classes): B_max<=    14, b_0<= 1, checked   0 small (a,b) +  44 CF convergents -> 0 nontrivial solutions [OK]
+  p=17 ( 8 unit classes): B_max<=     7, b_0<= 1, checked   0 small (a,b) +  44 CF convergents -> 0 nontrivial solutions [OK]
+  p=19 ( 9 unit classes): B_max<=     6, b_0<= 1, checked   0 small (a,b) +  46 CF convergents -> 0 nontrivial solutions [OK]
+  p=23 (11 unit classes): B_max<=     4, b_0<= 1, checked   0 small (a,b) +  60 CF convergents -> 0 nontrivial solutions [OK]
+  p=29 (14 unit classes): B_max<=     3, b_0<= 1, checked   0 small (a,b) +  60 CF convergents -> 0 nontrivial solutions [OK]
+  p=31 (15 unit classes): B_max<=     3, b_0<= 1, checked   0 small (a,b) +  76 CF convergents -> 0 nontrivial solutions [OK]
+  Method 2 total time (ALL 9 primes 5 <= p <= 31!): 0.0547s
+
+==============================================================================
+METHOD 3: UNCONDITIONAL PARI/GP THUE CROSS-CHECK (p = 3, 5, 7)
+==============================================================================
+  GP p=3,r=1: [[1, 0]]
+  GP p=5,r=1: [[1, 0]]
+  GP p=5,r=2: []
+  GP p=7,r=1: [[1, 0]]
+  GP p=7,r=2: []
+  GP p=7,r=3: []
+  ALL PARI/GP THUE CHECKS (flag 1) VERIFIED
+
+Wrote exact finite elimination certificate data to finite_elimination_data.json
+c6c3aab8f3c4f533e3a93f3662619abcccc80eb0cbdb2d5137d177ce884e7c18  finite_elimination_data.json
+real 0.19
+user 0.16
+sys 0.04

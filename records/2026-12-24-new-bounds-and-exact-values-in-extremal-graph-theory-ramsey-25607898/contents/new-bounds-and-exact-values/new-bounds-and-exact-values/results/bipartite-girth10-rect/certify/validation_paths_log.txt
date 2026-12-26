@@ -1,0 +1,45 @@
+== 1. triple_rule exactness ==
+  76288 assignments in 60 random instances, mismatches=0 OK
+== 1b. sum_rule exactness (4 vectors, with lower bounds) ==
+  130304 assignments in 40 random instances, mismatches=0 OK
+== 2. model counts with --rcr / --crc (no symmetry breaking, no edge bound) ==
+  (3,4) --rcr=5 rowmin=0 colmin=0: cnf=1760 brute=1760 OK
+  (3,4) --crc=5 rowmin=0 colmin=0: cnf=1604 brute=1604 OK
+  (4,4) --rcr=6 rowmin=0 colmin=0: cnf=6357 brute=6357 OK
+  (4,4) --crc=5 rowmin=0 colmin=0: cnf=14885 brute=14885 OK
+  (3,5) --rcr=6 rowmin=0 colmin=0: cnf=7654 brute=7654 OK
+  (3,5) --crc=4 rowmin=0 colmin=0: cnf=9984 brute=9984 OK
+  (4,4) --rcr=4 rowmin=0 colmin=0: cnf=16145 brute=16145 OK
+  (3,4) --p4=8 rowmin=0 colmin=0: cnf=560 brute=560 OK
+  (4,4) --p4=9 rowmin=0 colmin=0: cnf=1553 brute=1553 OK
+  (4,4) --p4=7 rowmin=0 colmin=0: cnf=14273 brute=14273 OK
+  (3,4) --star31=7 rowmin=0 colmin=0: cnf=1852 brute=1852 OK
+  (4,4) --star31=8 rowmin=0 colmin=0: cnf=14749 brute=14749 OK
+  (3,4) --star13=7 rowmin=0 colmin=0: cnf=1808 brute=1808 OK
+  (3,5) --star13=8 rowmin=0 colmin=0: cnf=6204 brute=6204 OK
+  (4,4) --p4=7 rowmin=1 colmin=1: cnf=6152 brute=6152 OK
+  (4,4) --star31=6 rowmin=1 colmin=1: cnf=6728 brute=6728 OK
+  (4,4) --p5r=11 rowmin=0 colmin=0: cnf=7601 brute=7601 OK
+  (4,4) --p5r=10 rowmin=0 colmin=0: cnf=11585 brute=11585 OK
+  (4,4) --p5c=11 rowmin=0 colmin=0: cnf=7601 brute=7601 OK
+  (3,5) --p5r=10 rowmin=0 colmin=0: cnf=9384 brute=9384 OK
+  (5,3) --p5r=11 rowmin=0 colmin=0: cnf=4254 brute=4254 OK
+  (4,4) --chairr=11 rowmin=0 colmin=0: cnf=10193 brute=10193 OK
+  (4,4) --chairc=10 rowmin=0 colmin=0: cnf=12065 brute=12065 OK
+  (3,5) --chairr=11 rowmin=0 colmin=0: cnf=4104 brute=4104 OK
+  (5,3) --chairc=11 rowmin=0 colmin=0: cnf=4104 brute=4104 OK
+  (3,5) --star14=10 rowmin=0 colmin=0: cnf=9396 brute=9396 OK
+  (5,3) --star41=10 rowmin=0 colmin=0: cnf=9396 brute=9396 OK
+  (4,4) --p5r=9 rowmin=1 colmin=1: cnf=6584 brute=6584 OK
+  (4,4) --chairr=9 rowmin=1 colmin=1: cnf=6584 brute=6584 OK
+== 3. small cells with all bounds from exhaustive values ==
+  (5,6) ex=11 E=11 rowmin=2 colmin=1 edgesum=4 rowpair=3 colpair=3 rcr=6 crc=6 p4=8 star31=8 star13=8 p5r=10 p5c=10 chairr=10 chairc=10 star14=10 star41=10: SAT OK
+  (5,6) ex=11 E=12 rowmin=3 colmin=2 edgesum=5 rowpair=4 colpair=4 rcr=7 crc=7 p4=9 star31=9 star13=9 p5r=11 p5c=11 chairr=11 chairc=11 star14=11 star41=11: UNSAT OK
+  (6,6) ex=12 E=12 rowmin=1 colmin=1 edgesum=3 rowpair=3 colpair=3 rcr=6 crc=6 p4=8 star31=8 star13=8 p5r=10 p5c=10 chairr=10 chairc=10 star14=10 star41=10: SAT OK
+  (6,6) ex=12 E=13 rowmin=2 colmin=2 edgesum=4 rowpair=4 colpair=4 rcr=7 crc=7 p4=9 star31=9 star13=9 p5r=11 p5c=11 chairr=11 chairc=11 star14=11 star41=11: UNSAT OK
+  (5,7) ex=12 E=12 rowmin=2 colmin=1 edgesum=4 rowpair=3 colpair=2 rcr=6 crc=6 p4=8 star31=8 star13=8 p5r=10 p5c=10 chairr=10 chairc=10 star14=10 star41=10: SAT OK
+  (5,7) ex=12 E=13 rowmin=3 colmin=2 edgesum=5 rowpair=4 colpair=3 rcr=7 crc=7 p4=9 star31=9 star13=9 p5r=11 p5c=11 chairr=11 chairc=11 star14=11 star41=11: UNSAT OK
+  (6,7) ex=13 E=13 rowmin=1 colmin=1 edgesum=3 rowpair=3 colpair=2 rcr=6 crc=5 p4=8 star31=8 star13=8 p5r=10 p5c=10 chairr=10 chairc=10 star14=10 star41=10: SAT OK
+  (6,7) ex=13 E=14 rowmin=2 colmin=2 edgesum=4 rowpair=4 colpair=3 rcr=7 crc=6 p4=9 star31=9 star13=9 p5r=11 p5c=11 chairr=11 chairc=11 star14=11 star41=11: UNSAT OK
+== 4. table cells at E = ex with all bounds: SAT, girth >= 10 ==
+ALL OK

@@ -1,0 +1,15 @@
+# CRYPTO_NOTES_DIR=<clone of anthropics/crypto-notes at the pinned commit> python3 oram_verify_independent.py && ... --audit-mutations (2026-12-25T23:28Z)
+  Lemma 19 (W = 4, Klein group): (9.1) on all of Sigma_4, first deviation, |F_a| <= 1 on all 256 read-address arrays (232 with a repeated address), 0 <= e <= z, averaging; p_succ = 1, 1, 7/8.
+  Lemma 20 (Sigma_4): least pointwise exponent (8/5)^8 in (2^W, 2^2W]; eta <= W/d iff eps <= ln2/(2d).
+  Theorem 6 constants: d^4 - 2, d^4 - 4; upstream a = 744859602277541, delta < 1/a < 1e-14.
+  Upstream audit: 6 file hashes and 20 cited lines match the pinned commit a9d52cd52f439085d5bcb306a8c318cd258878e9.
+oram_verify_independent: all independent checks hold (Lemmas 19, 20; Theorem 6 constants; 26 upstream checks).
+  [KILLED] bad_eta_cap: skew: |F_a| = 3/2 > 1
+  [KILLED] skip_last_check: skew: first deviation fails at (4, 5, 0, 1, 2, 3, 6, 7, 8, 9, 6, 7, 8, 9, 7, 6, 9, 6)
+  [KILLED] first_writer: skew: wired output differs on the true trace
+  [KILLED] W_factor: (8/5)^8 > 2^4
+  [KILLED] ln2_over_d: condition fails at d=1, theta=31/60
+  [KILLED] d4_minus_1: (d^4 - 1) W w + 2 W w exceeds d^4 W w: no contradiction with (U3)
+  [KILLED] wrong_file_sha: SHA-256 mismatch for tex/oracles.tex: 1205a59e380d352475d73f9a96e10f8987ff90fce97eb92d406d696bae1dcb96
+  [KILLED] missing_anchor: tex/oracles.tex:19 does not contain 'size at most $d^3tw2^w$'
+oram_verify_independent: MUTATION_AUDIT OK (8/8 false variants rejected)

@@ -1,0 +1,1 @@
+CNF files of the three step-R CNFs of pair 3, exactly as livegen.py's cnfR builds them at the states in live_29_29_101_3.csv; file name = first 16 hex digits of the sha256 of the unpacked text. For a second run without rebuilding the replay.

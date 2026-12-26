@@ -1,0 +1,6 @@
+# Second runs done for other threads
+- `g10_27_28_LOG_0.csv`: third 0 of the second run of girth 10 (27,28)@77. Input: claude/exact-g10-b 227365f, w27_28 (27_28.part, skip_0_of_3.txt); code: claude/exact-g10-theory c29d631, reprove.py --tl=6000 --procs=4.
+- `second_run_27_31.jsonl`: second run of girth 10 (27,31)@82 with g10-e's scan/rerun2731.py (claude/exact-g10-e 2ee7665; plan code claude/exact-g8-a 5ed4875). **Complete, 23 Dec 19:46 UTC:** 1311 of 1311 CNFs (list at 81d38de) verified a second time, every proof byte-equal to the first (sha256), counted by CNF hash over three ledgers:
+  this file (1196 rows: all of lines 1 to 1163 and 33 later ones that zar-sweep also did), zar-sweep b431a80 (lines 1234-1311), g10-e 655a634 (lines 1164-1233). The file also holds one failed attempt, row 995, whose checker ran out of memory; its repeat is verified.
+- `g10_26_29_LOG_front.csv`, `g10_26_29_LOG_back.csv`: second run of girth 10 (26,29)@77. **Complete, 23 Dec 21:50 UTC:** 465 of 465 refutations verified a second time, every CNF hash and proof hash equal. 1-400 here, 401-465 g8-e (972477fb, copy here). Cell file `cells/26_29.json` and
+  `reprove.py` of claude/exact-g10-theory fbaaeb5f; `skip_26_29_front_400.txt`: the list used for the split. Only the SAT steps were repeated, not the rest of the cell's proof.

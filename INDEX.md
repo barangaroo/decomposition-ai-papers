@@ -1,15 +1,15 @@
-# All 224 papers by field
+# All 227 papers by field
 
 Grouped by field, then by topic, newest first. Every row links to the files here, the DOI and the web page.
 
-- [Tensor Rank and Algebraic Complexity](#tensor-rank-and-algebraic-complexity) (58)
+- [Tensor Rank and Algebraic Complexity](#tensor-rank-and-algebraic-complexity) (59)
 - [Geometry, Lattices and Coverings](#geometry-lattices-and-coverings) (52)
 - [Combinatorics](#combinatorics) (29)
-- [Algebra and Representation Theory](#algebra-and-representation-theory) (22)
+- [Algebra and Representation Theory](#algebra-and-representation-theory) (23)
 - [Quantum Information and Physics](#quantum-information-and-physics) (22)
 - [Analysis and Spectral Geometry](#analysis-and-spectral-geometry) (12)
 - [Formal Verification](#formal-verification) (9)
-- [Number Theory](#number-theory) (8)
+- [Number Theory](#number-theory) (9)
 - [Optimization and Machine Learning](#optimization-and-machine-learning) (6)
 - [Probability and Stochastic Geometry](#probability-and-stochastic-geometry) (5)
 - [Algorithms and Data Structures](#algorithms-and-data-structures) (1)
@@ -70,10 +70,11 @@ Grouped by field, then by topic, newest first. Every row links to the files here
 | 2026-11-25 | [Tensor rank of the algebras 𝔽[x₁, …, xₙ]/(x₁ᵈ, …, xₙᵈ) and of Kronecker powers of the W-state](records/2026-11-25-tensor-rank-of-the-algebras-x-x-x-x-and-of-kronecker-powers-24530819) | [10.5281/zenodo.24530819](https://doi.org/10.5281/zenodo.24530819) | [page](https://decomposition.ai/papers/zuiddam-w-state-ranks/) |
 | 2026-11-25 | [Lower bounds for the tensor rank of multiplication in GF(2⁸), GF(3⁶) and GF(4⁶)](records/2026-11-25-lower-bounds-for-the-tensor-rank-of-multiplication-in-gf-2-g-24528655) | [10.5281/zenodo.24528655](https://doi.org/10.5281/zenodo.24528655) | [page](https://decomposition.ai/papers/finite-field-rank-lower-bounds/) |
 
-### Rigidity & Complexity (8)
+### Rigidity & Complexity (9)
 
 | Published | Title | DOI | Web |
 |---|---|---|---|
+| 2026-12-26 | [How Much Data Must Every Algebraic Algorithm Move? Matrix, Tensor and Polynomial Lower Bounds Assuming the 9/4 Exponent, plus Oblivious-RAM Client Work](records/2026-12-26-how-much-data-must-every-algebraic-algorithm-move-matrix-ten-25643113) | [10.5281/zenodo.25643113](https://doi.org/10.5281/zenodo.25643113) | [page](https://decomposition.ai/papers/io-bounds-linear-algebra-fourier-tensors/) |
 | 2026-12-21 | [Over infinite fields of characteristic ≠ 2, every determinantal representation of the n×n permanent has size ≥ 4n+1 for 5≤n≤7](records/2026-12-21-over-infinite-fields-of-characteristic-2-every-determinantal-25496604) | [10.5281/zenodo.25496604](https://doi.org/10.5281/zenodo.25496604) | [page](https://decomposition.ai/papers/perm-regular-dc-4n-plus-1/) |
 | 2026-12-21 | [Lower bounds for determinantal representations of the hafnian, and for regular representations of undirected Hamiltonian cycle polynomials on 5–7 vertices](records/2026-12-21-lower-bounds-for-determinantal-representations-of-the-hafnia-25494316) | [10.5281/zenodo.25494316](https://doi.org/10.5281/zenodo.25494316) | [page](https://decomposition.ai/papers/hafnian-hc-determinantal-lower-bounds/) |
 | 2026-12-06 | [Non-uniqueness of the circulant C₂ₖ for every even n ≥ 8, and the 213 maximal basic {0,1} matrices of real rank 5 (computer-assisted)](records/2026-12-06-non-uniqueness-of-the-circulant-c-for-every-even-n-8-and-the-24889045) | [10.5281/zenodo.24889045](https://doi.org/10.5281/zenodo.24889045) | [page](https://decomposition.ai/papers/parnas-shraibman-real-rank-5/) |
@@ -193,9 +194,9 @@ Grouped by field, then by topic, newest first. Every row links to the files here
 
 | Published | Title | DOI | Web |
 |---|---|---|---|
+| 2026-12-24 | [New bounds and exact values in extremal graph theory, Ramsey theory and combinatorial design (computer-assisted)](records/2026-12-24-new-bounds-and-exact-values-in-extremal-graph-theory-ramsey-25607898) | [10.5281/zenodo.25607898](https://doi.org/10.5281/zenodo.25607898) | [page](https://decomposition.ai/papers/new-bounds-and-exact-values/) |
 | 2026-12-24 | [Proof data: maximum edges of bipartite graphs of girth at least 8 and 10 on 63 and 64 vertices (computer-assisted)](records/2026-12-24-proof-data-maximum-edges-of-bipartite-graphs-of-girth-at-lea-25589844) | [10.5281/zenodo.25589844](https://doi.org/10.5281/zenodo.25589844) | [page](https://decomposition.ai/papers/proof-data-maximum-edges-of-bipartite-graphs-of-girth-at-lea/) |
 | 2026-12-24 | [An independent seven-vertex flag-algebra certificate that the Turán density of the complete 4-graph on five vertices is below 0.69888 (computer-assisted)](records/2026-12-24-an-independent-seven-vertex-flag-algebra-certificate-that-th-25586962) | [10.5281/zenodo.25586962](https://doi.org/10.5281/zenodo.25586962) | [page](https://decomposition.ai/papers/k5-4-turan-order7/) |
-| 2026-12-24 | [New bounds and exact values in extremal graph theory, Ramsey theory and combinatorial design (computer-assisted)](records/2026-12-24-new-bounds-and-exact-values-in-extremal-graph-theory-ramsey-25586944) | [10.5281/zenodo.25586944](https://doi.org/10.5281/zenodo.25586944) | [page](https://decomposition.ai/papers/new-bounds-and-exact-values/) |
 | 2026-12-14 | [Disproof of Ryser's Conjecture for Linear Intersecting r-Partite Hypergraphs in Every Prime Characteristic and Dual P₃-Free Cluster-Colored Complete Graphs with Clique-Cover Number r (Lean 4 Verified)](records/2026-12-14-disproof-of-ryser-s-conjecture-for-linear-intersecting-r-par-25184607) | [10.5281/zenodo.25184607](https://doi.org/10.5281/zenodo.25184607) | [page](https://decomposition.ai/papers/linear-ryser-all-primes-lean4/) |
 | 2026-12-06 | [Suho Oh fibre systems and pure O-sequences for corank-3 matroids: weighted classes and bounded-line cosimple duals (computer-assisted)](records/2026-12-06-suho-oh-fibre-systems-and-pure-o-sequences-for-corank-3-matr-24908685) | [10.5281/zenodo.24908685](https://doi.org/10.5281/zenodo.24908685) | [page](https://decomposition.ai/papers/corank3-fibre-systems/) |
 | 2026-12-06 | [All-m log-concavity of Möbius multichain counts for matroids of rank ≤ 8, with a sharp rank-9 barrier for convex-hull methods](records/2026-12-06-all-m-log-concavity-of-m-bius-multichain-counts-for-matroids-24889224) | [10.5281/zenodo.24889224](https://doi.org/10.5281/zenodo.24889224) | [page](https://decomposition.ai/papers/matroid-dual-chow-logconcavity/) |
@@ -243,6 +244,18 @@ Grouped by field, then by topic, newest first. Every row links to the files here
 | 2026-12-06 | [Kleppe's degenerate-splitting question for complex cubics in five and eight variables (computer-assisted)](records/2026-12-06-kleppe-s-degenerate-splitting-question-for-complex-cubics-in-24883849) | [10.5281/zenodo.24883849](https://doi.org/10.5281/zenodo.24883849) | [page](https://decomposition.ai/papers/kleppe-additive-splitting-six-cases/) |
 | 2026-12-06 | [Polystability of rank-two tensor products and slope bounds for low-rank subbundles of exterior powers of Hermitian vector bundles](records/2026-12-06-polystability-of-rank-two-tensor-products-and-slope-bounds-f-24883810) | [10.5281/zenodo.24883810](https://doi.org/10.5281/zenodo.24883810) | [page](https://decomposition.ai/papers/bost-polystability-rank-two/) |
 
+### Representation Theory (7)
+
+| Published | Title | DOI | Web |
+|---|---|---|---|
+| 2026-12-26 | [Twenty-four translates of any subspace of at least 31999/32000 of the full dimension span each irreducible SL₃(ℂ) representation](records/2026-12-26-twenty-four-translates-of-any-subspace-of-at-least-31999-320-25650977) | [10.5281/zenodo.25650977](https://doi.org/10.5281/zenodo.25650977) | [page](https://decomposition.ai/papers/question-7-8-sl3-covering-complexity/) |
+| 2026-12-23 | [A second proof that principal series of general linear groups over finite local principal ideal rings have exactly one regular constituent](records/2026-12-23-a-second-proof-that-principal-series-of-general-linear-group-25571821) | [10.5281/zenodo.25571821](https://doi.org/10.5281/zenodo.25571821) | [page](https://decomposition.ai/papers/parashar-regular-principal-series/) |
+| 2026-12-22 | [Irreducible characters whose tensor square contains every irreducible character, for the Weyl group D₂₉ and for D₃₀/{±I} (computer-assisted)](records/2026-12-22-irreducible-characters-whose-tensor-square-contains-every-ir-25510520) | [10.5281/zenodo.25510520](https://doi.org/10.5281/zenodo.25510520) | [page](https://decomposition.ai/papers/weyl-d29-pd30-universal-squares/) |
+| 2026-12-14 | [Universal Tensor Squares over ℝ and ℚ for Non-Abelian Finite Simple Groups (Unconditional Outside Aₙ), and Sharp Rational Realizability (ℚ(χ) = ℚ, m_ℚ(χ) = 1) Outside Exceptional PSUₘ(q) (computer-assisted)](records/2026-12-14-universal-tensor-squares-over-and-for-non-abelian-finite-sim-25162603) | [10.5281/zenodo.25162603](https://doi.org/10.5281/zenodo.25162603) | [page](https://decomposition.ai/papers/real-rational-universal-tensor-squares/) |
+| 2026-12-14 | [Universal Tensor Squares for Projective Weyl Groups and Wreath Quotients: Exact Classifications for PB₂ₘ, PB₂ₘ⁺, PD₄ₖ, and Infinite Families of Cᵣ ≀ Sᵣₘ → (Cᵣ ≀ Sᵣₘ)/Z (computer-assisted)](records/2026-12-14-universal-tensor-squares-for-projective-weyl-groups-and-wrea-25162507) | [10.5281/zenodo.25162507](https://doi.org/10.5281/zenodo.25162507) | [page](https://decomposition.ai/papers/weyl-wreath-universal-tensor-squares/) |
+| 2026-12-14 | [Split-Class Reduction, Infinite Families, and Parseval-Checked Verification (3 ≤ m ≤ 13) for Conjecture 9.1 of Slonim (2026) on Alternating Groups Aₙ (computer-assisted)](records/2026-12-14-split-class-reduction-infinite-families-and-parseval-checked-25162474) | [10.5281/zenodo.25162474](https://doi.org/10.5281/zenodo.25162474) | [page](https://decomposition.ai/papers/slonim-conj91-split-reduction/) |
+| 2026-12-13 | [Universal Tensor Squares for All Alternating Groups Aₙ (n ≥ 5), with a Re-Verification of the Sporadic Simple Groups (computer-assisted)](records/2026-12-13-universal-tensor-squares-for-all-alternating-groups-a-n-5-wi-25149199) | [10.5281/zenodo.25149199](https://doi.org/10.5281/zenodo.25149199) | [page](https://decomposition.ai/papers/alternating-universal-tensor-squares/) |
+
 ### Polynomial Interpolation & Codes (6)
 
 | Published | Title | DOI | Web |
@@ -253,17 +266,6 @@ Grouped by field, then by topic, newest first. Every row links to the files here
 | 2026-12-21 | [Gluing low-degree polynomials along coordinate cylinders and disjoint affine flats: a sharp bound for cylinders, an explicit bound for flats](records/2026-12-21-gluing-low-degree-polynomials-along-coordinate-cylinders-and-25461804) | [10.5281/zenodo.25461804](https://doi.org/10.5281/zenodo.25461804) | [page](https://decomposition.ai/papers/cylinder-gluing-all-m/) |
 | 2026-12-21 | [Gluing functions along coordinate cylinders: a sufficient criterion for linear codes, with degree bounds for curve products and symmetric polynomials](records/2026-12-21-gluing-functions-along-coordinate-cylinders-a-sufficient-cri-25461803) | [10.5281/zenodo.25461803](https://doi.org/10.5281/zenodo.25461803) | [page](https://decomposition.ai/papers/cylinder-gluing-curve-products/) |
 | 2026-12-21 | [Gluing polynomials with prescribed derivatives on coordinate slices: a degree bound over fields, sharp for constant multiplicities, and what changes over rings](records/2026-12-21-gluing-polynomials-with-prescribed-derivatives-on-coordinate-25461801) | [10.5281/zenodo.25461801](https://doi.org/10.5281/zenodo.25461801) | [page](https://decomposition.ai/papers/cylinder-gluing-multiplicity-rings/) |
-
-### Representation Theory (6)
-
-| Published | Title | DOI | Web |
-|---|---|---|---|
-| 2026-12-23 | [A second proof that principal series of general linear groups over finite local principal ideal rings have exactly one regular constituent](records/2026-12-23-a-second-proof-that-principal-series-of-general-linear-group-25571821) | [10.5281/zenodo.25571821](https://doi.org/10.5281/zenodo.25571821) | [page](https://decomposition.ai/papers/parashar-regular-principal-series/) |
-| 2026-12-22 | [Irreducible characters whose tensor square contains every irreducible character, for the Weyl group D₂₉ and for D₃₀/{±I} (computer-assisted)](records/2026-12-22-irreducible-characters-whose-tensor-square-contains-every-ir-25510520) | [10.5281/zenodo.25510520](https://doi.org/10.5281/zenodo.25510520) | [page](https://decomposition.ai/papers/weyl-d29-pd30-universal-squares/) |
-| 2026-12-14 | [Universal Tensor Squares over ℝ and ℚ for Non-Abelian Finite Simple Groups (Unconditional Outside Aₙ), and Sharp Rational Realizability (ℚ(χ) = ℚ, m_ℚ(χ) = 1) Outside Exceptional PSUₘ(q) (computer-assisted)](records/2026-12-14-universal-tensor-squares-over-and-for-non-abelian-finite-sim-25162603) | [10.5281/zenodo.25162603](https://doi.org/10.5281/zenodo.25162603) | [page](https://decomposition.ai/papers/real-rational-universal-tensor-squares/) |
-| 2026-12-14 | [Universal Tensor Squares for Projective Weyl Groups and Wreath Quotients: Exact Classifications for PB₂ₘ, PB₂ₘ⁺, PD₄ₖ, and Infinite Families of Cᵣ ≀ Sᵣₘ → (Cᵣ ≀ Sᵣₘ)/Z (computer-assisted)](records/2026-12-14-universal-tensor-squares-for-projective-weyl-groups-and-wrea-25162507) | [10.5281/zenodo.25162507](https://doi.org/10.5281/zenodo.25162507) | [page](https://decomposition.ai/papers/weyl-wreath-universal-tensor-squares/) |
-| 2026-12-14 | [Split-Class Reduction, Infinite Families, and Parseval-Checked Verification (3 ≤ m ≤ 13) for Conjecture 9.1 of Slonim (2026) on Alternating Groups Aₙ (computer-assisted)](records/2026-12-14-split-class-reduction-infinite-families-and-parseval-checked-25162474) | [10.5281/zenodo.25162474](https://doi.org/10.5281/zenodo.25162474) | [page](https://decomposition.ai/papers/slonim-conj91-split-reduction/) |
-| 2026-12-13 | [Universal Tensor Squares for All Alternating Groups Aₙ (n ≥ 5), with a Re-Verification of the Sporadic Simple Groups (computer-assisted)](records/2026-12-13-universal-tensor-squares-for-all-alternating-groups-a-n-5-wi-25149199) | [10.5281/zenodo.25149199](https://doi.org/10.5281/zenodo.25149199) | [page](https://decomposition.ai/papers/alternating-universal-tensor-squares/) |
 
 ### Operator Algebras (1)
 
@@ -374,10 +376,11 @@ Grouped by field, then by topic, newest first. Every row links to the files here
 
 ## Number Theory
 
-### Diophantine Equations (6)
+### Diophantine Equations (7)
 
 | Published | Title | DOI | Web |
 |---|---|---|---|
+| 2026-12-26 | [Explicit numerical bounds for 4-full values of integer polynomials, assuming OpenAI's Lean-checked spectral inequality](records/2026-12-26-explicit-numerical-bounds-for-4-full-values-of-integer-polyn-25649454) | [10.5281/zenodo.25649454](https://doi.org/10.5281/zenodo.25649454) | [page](https://decomposition.ai/papers/explicit-superelliptic-bounds-from-spectral-inequality/) |
 | 2026-12-23 | [Three squarefull numbers close together: the least common difference is 24 and the least spread is 5, assuming two unrefereed OpenAI preprints](records/2026-12-23-three-squarefull-numbers-close-together-the-least-common-dif-25557892) | [10.5281/zenodo.25557892](https://doi.org/10.5281/zenodo.25557892) | [page](https://decomposition.ai/papers/powerful-triples-least-step-and-spread/) |
 | 2026-12-23 | [In every primitive solution of x² + y⁵ = w³ in nonzero integers, some prime divides w exactly once (Lean 4 verified)](records/2026-12-23-in-every-primitive-solution-of-x-y-w-in-nonzero-integers-som-25557885) | [10.5281/zenodo.25557885](https://doi.org/10.5281/zenodo.25557885) | [page](https://decomposition.ai/papers/square-fifth-cube-simple-prime/) |
 | 2026-12-16 | [Fermat's equation has no nonzero solutions in ℚ(i) for n ≥ 3, conditional on two unrefereed OpenAI preprints and their consequences (computer-assisted)](records/2026-12-16-fermat-s-equation-has-no-nonzero-solutions-in-i-for-n-3-cond-25253511) | [10.5281/zenodo.25253511](https://doi.org/10.5281/zenodo.25253511) | [page](https://decomposition.ai/papers/fermat-imaginary-quadratic/) |

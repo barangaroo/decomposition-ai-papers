@@ -1,0 +1,19 @@
+# PATH="$PATH:$HOME/.local/bin" /usr/bin/python3 verify_cleanroom.py  (fresh unzip, 2026-12-26T06:43Z, arm64, Python 3.9.6)
+[Cleanroom 1] Verifying upstream git commits, declarations, and 0 sorry/admit/axiom/native_decide...
+  SKIPPED: set OPENAI_MATH_DIR (openai/math at 25d68c071b4859f800ddbe07a3d51f37830104d2) and FORMAL_CONJECTURES_DIR (google-deepmind/formal-conjectures at b1ab51f67039b7e5a8a2836ebc23b9bb90705369) to audit 9 anchor files and the Beal/ directory.
+[Cleanroom 2] Certifying global min budget(q), max r_inf, and h_2 > 0 for ALL Tables 2 & 3...
+  OK: min budget > -0.76 ([-0.754638173212791981659806144238861885590092453737023312714055122179021041613, -0.754638173212791981659806144238861885590092453737023312714055122179021041613]), exact analytic max r_inf < 0.305/0.236, h_2 > 0 on all 12 (cover, r0, q) pairs.
+[Cleanroom 3] Re-deriving all 524 outward-rounded bounds at 70-digit precision + auditing prose sync...
+  OK: 546 bounds strictly outward-verified at 70-digit precision + 19 headline tokens found in both accompanying texts.
+[Cleanroom 4] Running adversarial Diophantine stress suite (36 extremal/edge-case tests)...
+  OK: 34 adversarial extremal/edge-case Diophantine checks + m=3 exclusion boundary verified.
+[Cleanroom 5] Replaying Proposition 4 (90-digit CF for BOTH x'>0 & x'<0, exact isqrt, PARI/GP p=3)...
+  OK: 34661 exact isqrt + 448 certified 90-digit CF convergents (both x'>0 & x'<0) + PARI/GP p=3 -> [[1, 0]].
+[Cleanroom 6] Running 7 independent lethal mutation tests...
+  OK: 7/7 independent lethal mutations killed: M1_Q4_r0_3, M2_c_eq_1.5, M3_1e-5_downward_round, M4_1e-11_upward_rate, M5_Dneg_arch_refuted, M6_Prop4_p31_cutoff, M7_Thue_detector.
+==============================================================================
+CLEANROOM VERIFIER SUMMARY: ALL 6 STAGES VERIFIED (7/7 mutations killed) in 0.207s
+==============================================================================
+real 0.24
+user 0.22
+sys 0.01

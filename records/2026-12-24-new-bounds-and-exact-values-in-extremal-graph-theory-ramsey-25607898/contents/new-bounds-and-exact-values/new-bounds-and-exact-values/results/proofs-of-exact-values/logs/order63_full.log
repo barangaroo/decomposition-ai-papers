@@ -1,0 +1,94 @@
+graph with 63 vertices, 112 edges: bipartite, sides 31 and 32, girth 8
+graph with 64 vertices, 115 edges: bipartite, sides 32 and 32, girth 8
+graph with 63 vertices, 90 edges: bipartite, sides 31 and 32, girth 10
+graph with 64 vertices, 92 edges: bipartite, sides 32 and 32, girth 10
+girth 8: 531 lines computed again, 119 lines with certificates; splits of 63: [62, 62, 62, 63, 64, 66, 68, 71, 74, 78, 82, 87, 92, 98, 102, 106, 107, 107, 107, 108, 108, 109, 109, 110, 112, 112, 112, 112, 112, 112, 112]
+girth 8: every split of 63 has at most 112 edges; 116 edges on 64 vertices would leave at least 113 on 63
+   (28,32) at 86 edges: 0 refutations; inputs available
+   (28,35) at 91 edges: 0 refutations; inputs available
+   (27,36) at 91 edges: 0 refutations; inputs available
+   (26,37) at 91 edges: 0 refutations; inputs available
+   (25,38) at 91 edges: 0 refutations; inputs available
+   (24,39) at 91 edges: 0 refutations; inputs available
+   (29,34) at 91 edges: 5 refutations; inputs available
+   (30,33) at 91 edges: 100 refutations; inputs available
+   (31,32) at 91 edges: 724 refutations; inputs available
+girth 10: splits of 63: [62, 62, 62, 62, 63, 63, 64, 65, 66, 68, 68, 69, 71, 72, 74, 75, 77, 79, 82, 84, 86, 88, 90, 90, 90, 90, 90, 90, 90, 90, 90]
+girth 10: every split of 63 has at most 90 edges; 93 edges on 64 vertices would leave at least 91 on 63
+(31,32): 724 verdicts and 1018 verdicts of the case split of the last root
+== order63/check31.py order63/out/31_32_e91.json PASS
+   assumed [[27, 28, 76], [27, 31, 81], [27, 32, 83], [29, 30, 83], [23, 32, 75], [23, 33, 77]]
+   31x32: 219648 configurations, own list = theirs
+   32x31: 461178 configurations, own list = theirs
+   stage 1: 720 refutations, order and live sets right , hashes equal
+   stage 2: 210661 live before [13, 15] direct
+   stage 2: 208401 live before [13, 15] direct
+   stage 2: 202139 live before [11, 15] direct
+   stage 2: 208147 live before [11, 15] direct
+   certificate exact: max [0, 0] value 2354
+   OK
+== order63/check.py cell order63/out/30_33_e91.json PASS
+   order63/out/30_33_e91.json assumed [[27, 28, 76], [27, 31, 81], [27, 32, 83], [29, 30, 83], [23, 32, 75], [23, 33, 77]]
+   30,33 as 30x33 e=91: own types 43 (theirs 46), own configs 65315 (theirs 65315), missing from theirs 0, extra in theirs 0
+      refuted 100, live theirs [14] mine [14]; Farkas ok: max row 0, max col 0, value 1
+      OK 26.3s
+== order63/check.py sha order63/out/30_33_e91.json PASS
+   order63/out/30_33_e91.json assumed [[27, 28, 76], [27, 31, 81], [27, 32, 83], [29, 30, 83], [23, 32, 75], [23, 33, 77]]
+   30,33: 100 CNF hashes reproduced with freshly compiled enc.cpp
+== order63/check.py cell order63/out/29_34_e91.json PASS
+   order63/out/29_34_e91.json assumed [[27, 28, 76], [27, 31, 81], [27, 32, 83], [29, 30, 83], [23, 32, 75], [23, 33, 77]]
+   29,34 as 29x34 e=91: own types 39 (theirs 39), own configs 8695 (theirs 8695), missing from theirs 0, extra in theirs 0
+      refuted 5, live theirs [14] mine [14]; Farkas ok: max row 0, max col 0, value 26
+      OK 3.1s
+== order63/check.py sha order63/out/29_34_e91.json PASS
+   order63/out/29_34_e91.json assumed [[27, 28, 76], [27, 31, 81], [27, 32, 83], [29, 30, 83], [23, 32, 75], [23, 33, 77]]
+   29,34: 5 CNF hashes reproduced with freshly compiled enc.cpp
+== order63/check.py cell order63/out/28_35_e91.json PASS
+   order63/out/28_35_e91.json assumed [[27, 28, 76], [27, 31, 81], [27, 32, 83], [29, 30, 83], [23, 32, 75], [23, 33, 77]]
+   28,35 as 28x35 e=91: own types 32 (theirs 35), own configs 2112 (theirs 2112), missing from theirs 0, extra in theirs 0
+      refuted 0, live theirs [2] mine [2]; Farkas ok: max row 0, max col 0, value 14
+      OK 1.1s
+== order63/check.py sha order63/out/28_35_e91.json PASS
+   order63/out/28_35_e91.json assumed [[27, 28, 76], [27, 31, 81], [27, 32, 83], [29, 30, 83], [23, 32, 75], [23, 33, 77]]
+   28,35: 0 CNF hashes reproduced with freshly compiled enc.cpp
+== order63/check.py cell order63/out/28_32_e86.json PASS
+   order63/out/28_32_e86.json assumed [[27, 28, 76], [27, 31, 81], [27, 32, 83], [29, 30, 83], [23, 32, 75], [23, 33, 77]]
+   28,32 as 28x32 e=86: own types 0 (theirs 0), own configs 0 (theirs 0), missing from theirs 0, extra in theirs 0
+      refuted 0 ; no live configuration
+      OK 0.0s
+== order63/check.py sha order63/out/28_32_e86.json PASS
+   order63/out/28_32_e86.json assumed [[27, 28, 76], [27, 31, 81], [27, 32, 83], [29, 30, 83], [23, 32, 75], [23, 33, 77]]
+   28,32: 0 CNF hashes reproduced with freshly compiled enc.cpp
+== order63/check.py cell order63/out/27_36_e91.json PASS
+   order63/out/27_36_e91.json assumed [[27, 28, 76], [27, 31, 81], [27, 32, 83], [29, 30, 83], [23, 32, 75], [23, 33, 77]]
+   27,36 as 27x36 e=91: own types 24 (theirs 26), own configs 393 (theirs 393), missing from theirs 0, extra in theirs 0
+      refuted 0 ; no live configuration
+      OK 0.3s
+== order63/check.py sha order63/out/27_36_e91.json PASS
+   order63/out/27_36_e91.json assumed [[27, 28, 76], [27, 31, 81], [27, 32, 83], [29, 30, 83], [23, 32, 75], [23, 33, 77]]
+   27,36: 0 CNF hashes reproduced with freshly compiled enc.cpp
+== order63/check.py cell order63/out/26_37_e91.json PASS
+   order63/out/26_37_e91.json assumed [[27, 28, 76], [27, 31, 81], [27, 32, 83], [29, 30, 83], [23, 32, 75], [23, 33, 77]]
+   26,37 as 26x37 e=91: own types 21 (theirs 22), own configs 143 (theirs 143), missing from theirs 0, extra in theirs 0
+      refuted 0 ; no live configuration
+      OK 0.1s
+== order63/check.py sha order63/out/26_37_e91.json PASS
+   order63/out/26_37_e91.json assumed [[27, 28, 76], [27, 31, 81], [27, 32, 83], [29, 30, 83], [23, 32, 75], [23, 33, 77]]
+   26,37: 0 CNF hashes reproduced with freshly compiled enc.cpp
+== order63/check.py cell order63/out/25_38_e91.json PASS
+   order63/out/25_38_e91.json assumed [[27, 28, 76], [27, 31, 81], [27, 32, 83], [29, 30, 83], [23, 32, 75], [23, 33, 77]]
+   25,38 as 25x38 e=91: own types 20 (theirs 21), own configs 47 (theirs 47), missing from theirs 0, extra in theirs 0
+      refuted 0 ; no live configuration
+      OK 0.1s
+== order63/check.py sha order63/out/25_38_e91.json PASS
+   order63/out/25_38_e91.json assumed [[27, 28, 76], [27, 31, 81], [27, 32, 83], [29, 30, 83], [23, 32, 75], [23, 33, 77]]
+   25,38: 0 CNF hashes reproduced with freshly compiled enc.cpp
+== order63/check.py cell order63/out/24_39_e91.json PASS
+   order63/out/24_39_e91.json assumed [[27, 28, 76], [27, 31, 81], [27, 32, 83], [29, 30, 83], [23, 32, 75], [23, 33, 77]]
+   24,39 as 24x39 e=91: own types 14 (theirs 14), own configs 0 (theirs 0), missing from theirs 0, extra in theirs 0
+      refuted 0 ; no live configuration
+      OK 0.0s
+== order63/check.py sha order63/out/24_39_e91.json PASS
+   order63/out/24_39_e91.json assumed [[27, 28, 76], [27, 31, 81], [27, 32, 83], [29, 30, 83], [23, 32, 75], [23, 33, 77]]
+   24,39: 0 CNF hashes reproduced with freshly compiled enc.cpp
+ORDER 63 AND 64 CHECKED
