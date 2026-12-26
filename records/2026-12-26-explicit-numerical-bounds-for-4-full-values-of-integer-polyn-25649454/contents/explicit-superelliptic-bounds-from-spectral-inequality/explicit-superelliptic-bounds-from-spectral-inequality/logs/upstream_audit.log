@@ -1,0 +1,45 @@
+# OPENAI_MATH_DIR=<clone of openai/math at the pinned commit> FORMAL_CONJECTURES_DIR=<clone of formal-conjectures at the pinned commit> python3 verifier_exact.py && python3 verify_cleanroom.py (2026-12-26T06:43Z)
+==============================================================================
+INDEPENDENT EXACT VERIFIER (60/80-digit mpmath.iv + exact Fraction/integer)
+==============================================================================
+[Stage 1] Upstream disk provenance audit (openai/math@25d68c07)...
+  OK: commit=25d68c071b48, 655 Lean files scanned, 0 sorry/admit/axiom, all 6 anchor files verified.
+[Stage 2] Independent 60-digit calibration of budget(q), FiberNumbers & TwoCubes...
+  OK: exact_budget < lean_budget at all 23 distinct rational q values; FiberNumbers & TwoCubes verified.
+[Stage 3] Independent verification of c >= 2 activation lemma (Theorems 1, 2, 3A & 3B)...
+  OK: 132 interval evaluations across 22 table entries (12 distinct (cover, r_0, q) pairs, incl. Q4 r_0=8,13) + analytic monotonicity verified.
+[Stage 4] Independent 60-digit recomputation of Theorems 1, 2, 3 & Prop 4...
+  OK: 524 certified upper bounds independently recomputed & verified against q4_optimization_data.json.
+[Stage 5] Checking 28 real Diophantine solutions + negative boundary controls...
+  OK: 28 real Diophantine solutions verified + r0=3 negative boundary controls confirmed.
+[Stage 6] Independent 80-digit CF + exact integer isqrt replay for x^2 - 2 = y^p (5 <= p <= 31)...
+  OK: 34661 exact integer isqrt checks (7<=p<=31) + 448 certified 80-digit CF convergents (5<=p<=31, b_0=1) -> 0 nontrivial solutions.
+[Stage 7] Running 9 lethal mutation tests (each MUST fail and be caught)...
+  [KILLED] M1_Q4_r0_eq_3: Q4 net margin at r0=3 is negative (-0.0401)
+  [KILLED] M2_c_ge_2_at_c_eq_1: h(1) <= 0 for Q4 r0=4 q=133/50
+  [KILLED] M3_budget_const_4.84: -2*gamma-2*log(2*pi) > -4.84
+  [KILLED] M4_Thm1_const_downward: UNSAFE DOWNWARD ROUNDING in Mutant4_Thm1_k2_const: recorded=180.71580999999998 < iv_hi=180.765800721613389
+  [KILLED] M5_Thm2_disc_downward: UNSAFE DOWNWARD ROUNDING in Mutant5_Thm2_k3_disc: recorded=32.656293000000005 < iv_hi=32.7062929872936495
+  [KILLED] M6_Dneg_archimedean_drop: D>0 archimedean bound fails on 3^2-25=-2^4
+  [KILLED] M7_Prop4_cutoff_31: H6 single-q bound at p=31 is 35.8683 >= 31
+  [KILLED] M8_isqrt_real_solution_catch: Detected real solution 5^2 + 2 = 3^3
+  [KILLED] M9_Thue_exact_solution_catch: Detected exact Thue witness F_{5,1}(2,1)=396
+  OK: 9/9 lethal mutations killed.
+==============================================================================
+VERIFIER SUMMARY: ALL 7 STAGES VERIFIED (9/9 lethal mutations killed) in 0.314s
+==============================================================================
+[Cleanroom 1] Verifying upstream git commits, declarations, and 0 sorry/admit/axiom/native_decide...
+  OK: OAI@25d68c071b48 (655 files, 0 sorry/admit/axiom/native_decide), FC@b1ab51f67039, 9 anchor files.
+[Cleanroom 2] Certifying global min budget(q), max r_inf, and h_2 > 0 for ALL Tables 2 & 3...
+  OK: min budget > -0.76 ([-0.754638173212791981659806144238861885590092453737023312714055122179021041613, -0.754638173212791981659806144238861885590092453737023312714055122179021041613]), exact analytic max r_inf < 0.305/0.236, h_2 > 0 on all 12 (cover, r0, q) pairs.
+[Cleanroom 3] Re-deriving all 524 outward-rounded bounds at 70-digit precision + auditing prose sync...
+  OK: 546 bounds strictly outward-verified at 70-digit precision + 19 headline tokens found in both accompanying texts.
+[Cleanroom 4] Running adversarial Diophantine stress suite (36 extremal/edge-case tests)...
+  OK: 34 adversarial extremal/edge-case Diophantine checks + m=3 exclusion boundary verified.
+[Cleanroom 5] Replaying Proposition 4 (90-digit CF for BOTH x'>0 & x'<0, exact isqrt, PARI/GP p=3)...
+  OK: 34661 exact isqrt + 448 certified 90-digit CF convergents (both x'>0 & x'<0) + PARI/GP p=3 -> [[1, 0]].
+[Cleanroom 6] Running 7 independent lethal mutation tests...
+  OK: 7/7 independent lethal mutations killed: M1_Q4_r0_3, M2_c_eq_1.5, M3_1e-5_downward_round, M4_1e-11_upward_rate, M5_Dneg_arch_refuted, M6_Prop4_p31_cutoff, M7_Thue_detector.
+==============================================================================
+CLEANROOM VERIFIER SUMMARY: ALL 6 STAGES VERIFIED (7/7 mutations killed) in 0.358s
+==============================================================================

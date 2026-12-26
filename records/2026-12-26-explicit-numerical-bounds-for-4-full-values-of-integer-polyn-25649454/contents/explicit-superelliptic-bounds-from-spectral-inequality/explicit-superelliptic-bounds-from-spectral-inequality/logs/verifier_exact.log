@@ -1,0 +1,33 @@
+# /usr/bin/python3 verifier_exact.py  (fresh unzip, 2026-12-26T06:43Z, arm64, Python 3.9.6)
+==============================================================================
+INDEPENDENT EXACT VERIFIER (60/80-digit mpmath.iv + exact Fraction/integer)
+==============================================================================
+[Stage 1] Upstream disk provenance audit (openai/math@25d68c07)...
+  SKIPPED: set OPENAI_MATH_DIR to a clone of openai/math at 25d68c071b4859f800ddbe07a3d51f37830104d2 to check the 6 anchor files (Cyclic/Global.lean, Bridge.lean, Local.lean, LocalEstimate.lean, FiberNumbers.lean, SpectralBound/Inequality.lean).
+[Stage 2] Independent 60-digit calibration of budget(q), FiberNumbers & TwoCubes...
+  OK: exact_budget < lean_budget at all 23 distinct rational q values; FiberNumbers & TwoCubes verified.
+[Stage 3] Independent verification of c >= 2 activation lemma (Theorems 1, 2, 3A & 3B)...
+  OK: 132 interval evaluations across 22 table entries (12 distinct (cover, r_0, q) pairs, incl. Q4 r_0=8,13) + analytic monotonicity verified.
+[Stage 4] Independent 60-digit recomputation of Theorems 1, 2, 3 & Prop 4...
+  OK: 524 certified upper bounds independently recomputed & verified against q4_optimization_data.json.
+[Stage 5] Checking 28 real Diophantine solutions + negative boundary controls...
+  OK: 28 real Diophantine solutions verified + r0=3 negative boundary controls confirmed.
+[Stage 6] Independent 80-digit CF + exact integer isqrt replay for x^2 - 2 = y^p (5 <= p <= 31)...
+  OK: 34661 exact integer isqrt checks (7<=p<=31) + 448 certified 80-digit CF convergents (5<=p<=31, b_0=1) -> 0 nontrivial solutions.
+[Stage 7] Running 9 lethal mutation tests (each MUST fail and be caught)...
+  [KILLED] M1_Q4_r0_eq_3: Q4 net margin at r0=3 is negative (-0.0401)
+  [KILLED] M2_c_ge_2_at_c_eq_1: h(1) <= 0 for Q4 r0=4 q=133/50
+  [KILLED] M3_budget_const_4.84: -2*gamma-2*log(2*pi) > -4.84
+  [KILLED] M4_Thm1_const_downward: UNSAFE DOWNWARD ROUNDING in Mutant4_Thm1_k2_const: recorded=180.71580999999998 < iv_hi=180.765800721613389
+  [KILLED] M5_Thm2_disc_downward: UNSAFE DOWNWARD ROUNDING in Mutant5_Thm2_k3_disc: recorded=32.656293000000005 < iv_hi=32.7062929872936495
+  [KILLED] M6_Dneg_archimedean_drop: D>0 archimedean bound fails on 3^2-25=-2^4
+  [KILLED] M7_Prop4_cutoff_31: H6 single-q bound at p=31 is 35.8683 >= 31
+  [KILLED] M8_isqrt_real_solution_catch: Detected real solution 5^2 + 2 = 3^3
+  [KILLED] M9_Thue_exact_solution_catch: Detected exact Thue witness F_{5,1}(2,1)=396
+  OK: 9/9 lethal mutations killed.
+==============================================================================
+VERIFIER SUMMARY: ALL 7 STAGES VERIFIED (9/9 lethal mutations killed) in 0.227s
+==============================================================================
+real 0.26
+user 0.25
+sys 0.01

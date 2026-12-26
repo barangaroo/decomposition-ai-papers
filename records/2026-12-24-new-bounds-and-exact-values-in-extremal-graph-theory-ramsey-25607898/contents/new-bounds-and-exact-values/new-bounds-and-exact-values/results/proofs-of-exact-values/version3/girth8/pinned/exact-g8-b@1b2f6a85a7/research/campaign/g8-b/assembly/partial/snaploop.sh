@@ -1,0 +1,1 @@
+while pgrep -f "passB.py run_U_26_29_b" >/dev/null; do sleep 840; bash /tmp/claude-0/s/078015901243/scratchpad/w3/snap.sh; date; done; bash /tmp/claude-0/s/078015901243/scratchpad/w3/snap.sh; echo LOOP END

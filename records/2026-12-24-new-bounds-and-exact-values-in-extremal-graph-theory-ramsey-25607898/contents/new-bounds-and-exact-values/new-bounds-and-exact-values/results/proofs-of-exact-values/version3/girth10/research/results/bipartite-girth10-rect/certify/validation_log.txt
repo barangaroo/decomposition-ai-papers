@@ -1,0 +1,41 @@
+== 1. model-count equivalence (no symmetry breaking) ==
+  2x3 brute=54 sat=54 OK
+  3x3 brute=328 sat=328 OK
+  3x4 brute=1856 sat=1856 OK
+  4x4 brute=16145 sat=16145 OK
+  3x5 brute=9984 sat=9984 OK
+== 2. small cells: exhaustive ex vs SAT(ex) / UNSAT(ex+1), full symmetry breaking ==
+  (4,6) ex=9 sym=both: SAT@ex=True girth=inf UNSAT@ex+1=True OK
+  (4,6) ex=9 sym=row: SAT@ex=True girth=inf UNSAT@ex+1=True OK
+  (4,6) ex=9 sym=none: SAT@ex=True girth=inf UNSAT@ex+1=True OK
+  (5,5) ex=10 sym=both: SAT@ex=True girth=10 UNSAT@ex+1=True OK
+  (5,5) ex=10 sym=row: SAT@ex=True girth=10 UNSAT@ex+1=True OK
+  (5,5) ex=10 sym=none: SAT@ex=True girth=10 UNSAT@ex+1=True OK
+  (5,6) ex=11 sym=both: SAT@ex=True girth=10 UNSAT@ex+1=True OK
+  (5,6) ex=11 sym=row: SAT@ex=True girth=10 UNSAT@ex+1=True OK
+  (5,6) ex=11 sym=none: SAT@ex=True girth=10 UNSAT@ex+1=True OK
+  (6,6) ex=12 sym=both: SAT@ex=True girth=10 UNSAT@ex+1=True OK
+  (6,6) ex=12 sym=row: SAT@ex=True girth=10 UNSAT@ex+1=True OK
+  (6,6) ex=12 sym=none: SAT@ex=True girth=10 UNSAT@ex+1=True OK
+== 3. table cells: SAT at ex, model girth >= 10 ==
+  (7,11) ex=19: SAT edges=19 girth_bfs=10 girth_nx=10 OK
+  (7,12) ex=20: SAT edges=20 girth_bfs=10 girth_nx=10 OK
+  (8,12) ex=22: SAT edges=22 girth_bfs=10 girth_nx=10 OK
+  (9,11) ex=22: SAT edges=22 girth_bfs=10 girth_nx=10 OK
+  (8,13) ex=23: SAT edges=23 girth_bfs=10 girth_nx=10 OK
+  (10,13) ex=26: SAT edges=26 girth_bfs=10 girth_nx=10 OK
+== 4. degree-bound option (rowmin/colmin = E - ex of the cell with one vertex less) ==
+  (5,6) E=11 rowmin=2 colmin=1: SAT OK
+  (5,6) E=12 rowmin=3 colmin=2: UNSAT OK
+  (6,6) E=12 rowmin=1 colmin=1: SAT OK
+  (6,6) E=13 rowmin=2 colmin=2: UNSAT OK
+  (12,17) E=ex=35 rowmin=2 colmin=0: SAT edges=35 girth_bfs=10 girth_nx=10 OK
+== 5. pair bounds (edgesum/rowpair/colpair) and exact unary counters ==
+  unary counters: 300 random checks, mismatches=0 OK
+  (5,6) E=11 edgesum=4 rowpair=3 colpair=3: SAT OK
+  (5,6) E=12 edgesum=5 rowpair=4 colpair=4: UNSAT OK
+  (6,6) E=12 edgesum=3 rowpair=3 colpair=3: SAT OK
+  (6,6) E=13 edgesum=4 rowpair=4 colpair=4: UNSAT OK
+  (14,16) E=ex=37 rowmin=1 colmin=1 edgesum=4 rowpair=3 colpair=3: SAT girth_bfs=10 girth_nx=10 OK
+  (13,19) E=ex=39 rowmin=2 colmin=0 edgesum=0 rowpair=0 colpair=0: SAT girth_bfs=10 girth_nx=10 OK
+ALL OK

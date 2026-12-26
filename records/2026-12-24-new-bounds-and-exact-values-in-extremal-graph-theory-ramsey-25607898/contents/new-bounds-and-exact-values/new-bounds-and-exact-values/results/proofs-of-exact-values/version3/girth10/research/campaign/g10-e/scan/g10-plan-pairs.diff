@@ -1,0 +1,26 @@
+diff --git a/research/campaign/g10-plan/pairs.py b/research/campaign/g10-plan/pairs.py
+index 015cba0..a8c1cee 100644
+--- a/research/campaign/g10-plan/pairs.py
++++ b/research/campaign/g10-plan/pairs.py
+@@ -135,6 +135,8 @@ def prove(a, P=None, jobs=0, tl=0, maxsec=0, work=''):
+ 
+     inball = {}                                              # row types met within distance 2 of the root, per configuration
+ 
++    lvs = lambda: set(lv)
++
+     def greedy():
+         """order only (no effect on soundness): the row type whose complete refutation kills most other configurations per one still to refute"""
+         own, hit = {}, {}
+@@ -143,6 +145,12 @@ def prove(a, P=None, jobs=0, tl=0, maxsec=0, work=''):
+             if i not in inball: inball[i] = {u for q in c.cf[i][1] for u in s_members(q)}
+             for t in inball[i]: hit[t] = hit.get(t, 0) + 1
+         best = None
++        first = [t for x in filter(None, os.environ.get('FIRST', '').split(';')) for t in own if c.ty[t][1] == tuple(map(int, x.split(',')))]
++        L_ = [i for i in map(int, filter(None, os.environ.get('FIRST_IDX', '').split(','))) if i in lvs() and done.get(i, 0) < tl and i not in run]
++        if L_: return sorted(L_, key=lambda i: done.get(i, 0))   # roots named in FIRST_IDX go before everything (order only)
++        for t in first:                                      # types named in FIRST="3,3,3;2,3,4" go first (order only)
++            L_ = [i for i in own[t] if done.get(i, 0) < tl and i not in run]
++            if L_: return sorted(L_, key=lambda i: (done.get(i, 0), f(i)))
+         for t, L_ in own.items():
+             if any(done.get(i, 0) >= tl for i in L_): continue
+             y = (hit.get(t, 0) - len(L_)) / len(L_)

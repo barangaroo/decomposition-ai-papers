@@ -1,0 +1,13 @@
+baseline: defects 0 strict proved 84
+A1 all CNF hashes of (15,18) replaced by one other hash            NOT DETECTED; strict proved 84
+A2 all hashes of (15,18) replaced by random hex                    NOT DETECTED; strict proved 84
+A3 proof hash = sha256 of the empty file                           NOT DETECTED; strict proved 84
+A4 forged type file for the open cell (18,23)<=63 dropped into g8-b NOT DETECTED; strict proved 89
+A5 the same for a FALSE bound (18,23)<=62                          DETECTED ('below graph', (18, 23))
+A6 (17,18) types: rows copied under a wrong rowmin (file says nothing) DETECTED ('g8-d/types_17_18_53.csv', 17, 18, 'types: 294 of 295 verified')
+C1 same-order input             refused: (19,22) is an input of (18,23)
+C2 larger input                 refused: (18,24) is an input of (18,23)
+C3 unproved input               ignored
+strict without g8-e [(19, 22)] : 81 cells; lost [(19, 22), (19, 23), (19, 24)]
+strict without g8-e [(19, 22), (17, 25)] : 80 cells; lost [(19, 22), (17, 25), (19, 23), (19, 24)]
+implications in 'all' that are not refereed: {'g8-d types': 5, 'g8-theory': 64}

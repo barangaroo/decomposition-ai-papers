@@ -1,0 +1,21 @@
+# assemble.py 26 29 94 ... --jobs 2 --runs at g8-b 8ef4da39, g8-hard 516ea7f, g8-e 059a30e5, ledgers: coordinator 8c95bd96, zar 05f279c7, c4star f1b4971d; 23 Dec 2026
+# 11 root types of pairs 4, 5, 6 (not counted by --runs): second run by g10-c, 4cd746f, reported by the coordinator
+   4x16,3x10 | 4x8,3x20,2x1 no row of degree 3 on the size-2 column: 94 - 4 > 89 >= ex(25,28)
+   5x1,4x14,3x11 | 4x8,3x20,2x1 no row of degree 3 on the size-2 column: 94 - 4 > 89 >= ex(25,28)
+   5x2,4x12,3x12 | 4x8,3x20,2x1 no row of degree 3 on the size-2 column: 94 - 4 > 89 >= ex(25,28)
+   5x3,4x10,3x13 | 4x8,3x20,2x1 no row of degree 3 on the size-2 column: 94 - 4 > 89 >= ex(25,28)
+  score >= 5 route: 4 of 14 patterns closed, 61/195 cases verified, hashes 61, SAT rows 0
+  largest score route: 6 cases void by Lemma D8; 13 of 14 patterns closed, 174/189 other cases verified, hashes 174, SAT rows 0
+  largest score route: 6 cases void by Lemma D8; 14 of 14 patterns closed, 189/189 other cases verified, hashes 189, SAT rows 0
+  machines per case, equal CNF hash: {1: 43, 2: 3013, 3: 1736, 4: 136} ; with only one: 43 listed in $WORK/runs_26_8_92_3_1.txt
+  label W
+  machines per case, equal CNF hash: {1: 61} ; with only one: 61 listed in $WORK/runs_26_8_92_3_1w.txt
+  label V
+  machines per case, equal CNF hash: {1: 15, 2: 178} ; with only one: 15 listed in $WORK/runs_26_8_92_3_1v.txt
+route U 26,8,92,3,1: 26,8,92,3,1 21897 cases, 14 patterns closed by Lemma D6/D7, 4818 cases needed, 4818 verified, hashes 4818 ALL OK; cases with two runs: 6014 [PROOF5: sound (g8-b REFEREE_U.md and g8-e referee/REPORT_U.md); Lemmas D0 (no degree 2) D6 and D7 (slow patterns): checked by g8-b, REFEREE_U.md, addendum]
+  machines per case, equal CNF hash: {2: 2272} ; with only one: 0 listed in $WORK/runs_4x16_3x10_7.txt
+route C 4x16,3x10@7: 4x16,3x10@7 2272/2272 arrangements verified, hashes 2272 ALL OK | SAT rows 0; cases with two runs: 2272 [PROOF4: no error found (g8-e referee/REPORT_C.md)]
+(26,29) e=94: 8547 degree pairs; 8539 LP certificates, 3 with SAT root types, 5 by case splits, 0 OPEN; 0 bad certificates; 55 input bounds
+ASSEMBLY PASS
+# Reading the machine counts: the 43 label-U cases with one machine all belong to the 13 slow patterns that label V closes on two machines (g8-e, coordinator); they are not needed.
+# The 15 label-V cases with one machine belong to pattern 02 03 14 15 26 37 46 57 67, whose 4 label-U cases are verified on two or more machines. So every pattern is closed on two machines.

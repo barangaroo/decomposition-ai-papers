@@ -1,0 +1,230 @@
+INDEPENDENT REFEREE CHECK -- zarankiewicz-rect/exact_table.csv  (z(m,n;2,2))
+Date (UTC): 2026-12-22
+All code written from scratch (verification/independent_check.py): own graph6 and
+sparse6 decoders, own C4 / bipartition / Reiman checks. Nothing reused from the repo
+or the scratchpad. Decoders were additionally cross-checked against networkx on all
+401 graphs (61 b4 files + 79 certs): 0 mismatches (test not part of the script).
+
+Inputs
+  table   : research/results/zarankiewicz-rect/exact_table.csv (79 rows)
+  b4 data : fresh download https://users.cecs.anu.edu.au/~bdm/data/extremal/b4_all.tar.gz
+            (2026-12-22) compared byte-for-byte (sha256) with the local copy
+  page    : fresh download https://users.cecs.anu.edu.au/~bdm/data/extremal.html; its
+            H={C_odd,C4} table (nv, ne, ng, ">=" markers) is compared with every file.
+  Page rule: a file is a COMPLETE list of extremal graphs unless its name contains
+  "some" (E exact, list maybe incomplete) or "maybe" (E not proven). In b4 only
+  N=64 is marked ("b4_n64e189.some.s6"); no N used by a case-(b) row is marked.
+
+Command
+  python3 -I -B independent_check.py exact_table.csv <b4_dir> extremal.html \
+          <fresh b4_all.tar.gz> <local b4_all.tar.gz>
+
+Per-row checks
+  cert: graph6 decodes; vertex count = m+n; #edges = ex; every edge joins a row
+        (0..m-1) to a column (m..m+n-1); no two rows share two columns (and, as a
+        cross-check, no two columns share two rows); ex <= Reiman bound.
+  ub  : N=m+n; E(N) from file name, every listed graph decoded and confirmed to have
+        N vertices, E(N) edges, bipartite, C4-free; every bipartition of every listed
+        graph enumerated (all 2^c flips of its c components, isolated vertices
+        included) -> case (a) iff some listed graph has a side of size m, then
+        require ex = E(N); case (b) otherwise, then require file unmarked and
+        ex = E(N)-1; require new="yes" <=> case (b); require the N and E cited in
+        upper_bound_from to match.
+
+================================ SCRIPT OUTPUT ================================
+sha256 5f86647c3ffae0a2b3c0992d4b56a3cd8a63f70e74a3d37378dbe98a75cf2b76  dl/b4_all.tar.gz (4717 bytes)
+sha256 5f86647c3ffae0a2b3c0992d4b56a3cd8a63f70e74a3d37378dbe98a75cf2b76  /tmp/claude-0/s/929936469962/scratchpad/lit2/dl/b4_all.tar.gz (4717 bytes)
+tarballs identical: yes
+b4 files found: 61 (N=4..64)
+all listed b4 graphs decoded: correct order, edge count = E(N), bipartite, C4-free (unless FAIL above)
+page table (H={Codd,C4}) vs files: 61 orders compared, 0 mismatches
+table rows: 79
+PASS z(8,9)=26  N=17 file=b4_n17e26.s6 E=26 mark=none graphs=4 with-(m,n)-side=4 case=a Reiman<=27 smaller-sides-realised=8
+PASS z(8,10)=28  N=18 file=b4_n18e29.s6 E=29 mark=none graphs=1 with-(m,n)-side=0 case=b Reiman<=29 smaller-sides-realised=9
+PASS z(9,9)=29  N=18 file=b4_n18e29.s6 E=29 mark=none graphs=1 with-(m,n)-side=1 case=a Reiman<=30 smaller-sides-realised=9
+PASS z(8,11)=30  N=19 file=b4_n19e31.s6 E=31 mark=none graphs=1 with-(m,n)-side=0 case=b Reiman<=30 smaller-sides-realised=9
+PASS z(9,10)=31  N=19 file=b4_n19e31.s6 E=31 mark=none graphs=1 with-(m,n)-side=1 case=a Reiman<=32 smaller-sides-realised=9
+PASS z(9,11)=33  N=20 file=b4_n20e34.s6 E=34 mark=none graphs=1 with-(m,n)-side=0 case=b Reiman<=34 smaller-sides-realised=10
+PASS z(10,10)=34  N=20 file=b4_n20e34.s6 E=34 mark=none graphs=1 with-(m,n)-side=1 case=a Reiman<=35 smaller-sides-realised=10
+PASS z(9,12)=36  N=21 file=b4_n21e36.s6 E=36 mark=none graphs=3 with-(m,n)-side=1 case=a Reiman<=36 smaller-sides-realised=9,10
+PASS z(10,11)=36  N=21 file=b4_n21e36.s6 E=36 mark=none graphs=3 with-(m,n)-side=2 case=a Reiman<=37 smaller-sides-realised=9,10
+PASS z(10,12)=39  N=22 file=b4_n22e39.s6 E=39 mark=none graphs=2 with-(m,n)-side=1 case=a Reiman<=39 smaller-sides-realised=10,11
+PASS z(11,11)=39  N=22 file=b4_n22e39.s6 E=39 mark=none graphs=2 with-(m,n)-side=1 case=a Reiman<=40 smaller-sides-realised=10,11
+PASS z(11,12)=42  N=23 file=b4_n23e42.s6 E=42 mark=none graphs=1 with-(m,n)-side=1 case=a Reiman<=42 smaller-sides-realised=11
+PASS z(11,13)=44  N=24 file=b4_n24e45.s6 E=45 mark=none graphs=1 with-(m,n)-side=0 case=b Reiman<=44 smaller-sides-realised=12
+PASS z(12,12)=45  N=24 file=b4_n24e45.s6 E=45 mark=none graphs=1 with-(m,n)-side=1 case=a Reiman<=46 smaller-sides-realised=12
+PASS z(12,13)=48  N=25 file=b4_n25e48.s6 E=48 mark=none graphs=1 with-(m,n)-side=1 case=a Reiman<=48 smaller-sides-realised=12
+PASS z(13,13)=52  N=26 file=b4_n26e52.s6 E=52 mark=none graphs=1 with-(m,n)-side=1 case=a Reiman<=52 smaller-sides-realised=13
+PASS z(13,14)=53  N=27 file=b4_n27e53.s6 E=53 mark=none graphs=2 with-(m,n)-side=2 case=a Reiman<=54 smaller-sides-realised=13
+PASS z(13,15)=55  N=28 file=b4_n28e56.s6 E=56 mark=none graphs=1 with-(m,n)-side=0 case=b Reiman<=56 smaller-sides-realised=14
+PASS z(14,14)=56  N=28 file=b4_n28e56.s6 E=56 mark=none graphs=1 with-(m,n)-side=1 case=a Reiman<=57 smaller-sides-realised=14
+PASS z(13,16)=57  N=29 file=b4_n29e58.s6 E=58 mark=none graphs=1 with-(m,n)-side=0 case=b Reiman<=58 smaller-sides-realised=14
+PASS z(14,15)=58  N=29 file=b4_n29e58.s6 E=58 mark=none graphs=1 with-(m,n)-side=1 case=a Reiman<=60 smaller-sides-realised=14
+PASS z(14,16)=60  N=30 file=b4_n30e61.s6 E=61 mark=none graphs=1 with-(m,n)-side=0 case=b Reiman<=62 smaller-sides-realised=15
+PASS z(15,15)=61  N=30 file=b4_n30e61.s6 E=61 mark=none graphs=1 with-(m,n)-side=1 case=a Reiman<=64 smaller-sides-realised=15
+PASS z(14,17)=63  N=31 file=b4_n31e64.s6 E=64 mark=none graphs=1 with-(m,n)-side=0 case=b Reiman<=64 smaller-sides-realised=15
+PASS z(15,16)=64  N=31 file=b4_n31e64.s6 E=64 mark=none graphs=1 with-(m,n)-side=1 case=a Reiman<=66 smaller-sides-realised=15
+PASS z(15,17)=67  N=32 file=b4_n32e67.s6 E=67 mark=none graphs=5 with-(m,n)-side=1 case=a Reiman<=68 smaller-sides-realised=15,16
+PASS z(16,16)=67  N=32 file=b4_n32e67.s6 E=67 mark=none graphs=5 with-(m,n)-side=4 case=a Reiman<=70 smaller-sides-realised=15,16
+PASS z(15,18)=69  N=33 file=b4_n33e70.s6 E=70 mark=none graphs=3 with-(m,n)-side=0 case=b Reiman<=71 smaller-sides-realised=16
+PASS z(16,17)=70  N=33 file=b4_n33e70.s6 E=70 mark=none graphs=3 with-(m,n)-side=3 case=a Reiman<=72 smaller-sides-realised=16
+PASS z(16,18)=73  N=34 file=b4_n34e74.s6 E=74 mark=none graphs=1 with-(m,n)-side=0 case=b Reiman<=75 smaller-sides-realised=17
+PASS z(17,17)=74  N=34 file=b4_n34e74.s6 E=74 mark=none graphs=1 with-(m,n)-side=1 case=a Reiman<=77 smaller-sides-realised=17
+PASS z(16,19)=76  N=35 file=b4_n35e77.s6 E=77 mark=none graphs=1 with-(m,n)-side=0 case=b Reiman<=77 smaller-sides-realised=17
+PASS z(17,18)=77  N=35 file=b4_n35e77.s6 E=77 mark=none graphs=1 with-(m,n)-side=1 case=a Reiman<=79 smaller-sides-realised=17
+PASS z(17,19)=80  N=36 file=b4_n36e81.s6 E=81 mark=none graphs=1 with-(m,n)-side=0 case=b Reiman<=82 smaller-sides-realised=18
+PASS z(18,18)=81  N=36 file=b4_n36e81.s6 E=81 mark=none graphs=1 with-(m,n)-side=1 case=a Reiman<=83 smaller-sides-realised=18
+PASS z(17,20)=84  N=37 file=b4_n37e84.s6 E=84 mark=none graphs=3 with-(m,n)-side=1 case=a Reiman<=84 smaller-sides-realised=17,18
+PASS z(18,19)=84  N=37 file=b4_n37e84.s6 E=84 mark=none graphs=3 with-(m,n)-side=2 case=a Reiman<=86 smaller-sides-realised=17,18
+PASS z(18,20)=88  N=38 file=b4_n38e88.s6 E=88 mark=none graphs=2 with-(m,n)-side=1 case=a Reiman<=88 smaller-sides-realised=18,19
+PASS z(19,19)=88  N=38 file=b4_n38e88.s6 E=88 mark=none graphs=2 with-(m,n)-side=1 case=a Reiman<=90 smaller-sides-realised=18,19
+PASS z(19,20)=92  N=39 file=b4_n39e92.s6 E=92 mark=none graphs=1 with-(m,n)-side=1 case=a Reiman<=93 smaller-sides-realised=19
+PASS z(19,21)=95  N=40 file=b4_n40e96.s6 E=96 mark=none graphs=1 with-(m,n)-side=0 case=b Reiman<=95 smaller-sides-realised=20
+PASS z(20,20)=96  N=40 file=b4_n40e96.s6 E=96 mark=none graphs=1 with-(m,n)-side=1 case=a Reiman<=97 smaller-sides-realised=20
+PASS z(20,21)=100  N=41 file=b4_n41e100.s6 E=100 mark=none graphs=1 with-(m,n)-side=1 case=a Reiman<=100 smaller-sides-realised=20
+PASS z(21,21)=105  N=42 file=b4_n42e105.s6 E=105 mark=none graphs=1 with-(m,n)-side=1 case=a Reiman<=105 smaller-sides-realised=21
+PASS z(21,22)=106  N=43 file=b4_n43e106.s6 E=106 mark=none graphs=3 with-(m,n)-side=3 case=a Reiman<=107 smaller-sides-realised=21
+PASS z(21,23)=108  N=44 file=b4_n44e108.s6 E=108 mark=none graphs=12 with-(m,n)-side=2 case=a Reiman<=110 smaller-sides-realised=21,22
+PASS z(22,22)=108  N=44 file=b4_n44e108.s6 E=108 mark=none graphs=12 with-(m,n)-side=10 case=a Reiman<=112 smaller-sides-realised=21,22
+PASS z(21,24)=110  N=45 file=b4_n45e110.s6 E=110 mark=none graphs=183 with-(m,n)-side=3 case=a Reiman<=113 smaller-sides-realised=21,22
+PASS z(22,23)=110  N=45 file=b4_n45e110.s6 E=110 mark=none graphs=183 with-(m,n)-side=180 case=a Reiman<=115 smaller-sides-realised=21,22
+PASS z(22,24)=114  N=46 file=b4_n46e115.s6 E=115 mark=none graphs=1 with-(m,n)-side=0 case=b Reiman<=117 smaller-sides-realised=23
+PASS z(23,23)=115  N=46 file=b4_n46e115.s6 E=115 mark=none graphs=1 with-(m,n)-side=1 case=a Reiman<=119 smaller-sides-realised=23
+PASS z(23,24)=118  N=47 file=b4_n47e118.s6 E=118 mark=none graphs=1 with-(m,n)-side=1 case=a Reiman<=122 smaller-sides-realised=23
+PASS z(23,25)=121  N=48 file=b4_n48e122.s6 E=122 mark=none graphs=1 with-(m,n)-side=0 case=b Reiman<=125 smaller-sides-realised=24
+PASS z(24,24)=122  N=48 file=b4_n48e122.s6 E=122 mark=none graphs=1 with-(m,n)-side=1 case=a Reiman<=127 smaller-sides-realised=24
+PASS z(24,25)=126  N=49 file=b4_n49e126.s6 E=126 mark=none graphs=1 with-(m,n)-side=1 case=a Reiman<=130 smaller-sides-realised=24
+PASS z(24,26)=129  N=50 file=b4_n50e130.s6 E=130 mark=none graphs=1 with-(m,n)-side=0 case=b Reiman<=133 smaller-sides-realised=25
+PASS z(25,25)=130  N=50 file=b4_n50e130.s6 E=130 mark=none graphs=1 with-(m,n)-side=1 case=a Reiman<=135 smaller-sides-realised=25
+PASS z(25,26)=134  N=51 file=b4_n51e134.s6 E=134 mark=none graphs=1 with-(m,n)-side=1 case=a Reiman<=138 smaller-sides-realised=25
+PASS z(25,27)=138  N=52 file=b4_n52e138.s6 E=138 mark=none graphs=3 with-(m,n)-side=1 case=a Reiman<=141 smaller-sides-realised=25,26
+PASS z(26,26)=138  N=52 file=b4_n52e138.s6 E=138 mark=none graphs=3 with-(m,n)-side=2 case=a Reiman<=143 smaller-sides-realised=25,26
+PASS z(25,28)=141  N=53 file=b4_n53e142.s6 E=142 mark=none graphs=3 with-(m,n)-side=0 case=b Reiman<=144 smaller-sides-realised=26
+PASS z(26,27)=142  N=53 file=b4_n53e142.s6 E=142 mark=none graphs=3 with-(m,n)-side=3 case=a Reiman<=146 smaller-sides-realised=26
+PASS z(26,28)=146  N=54 file=b4_n54e147.s6 E=147 mark=none graphs=1 with-(m,n)-side=0 case=b Reiman<=149 smaller-sides-realised=27
+PASS z(27,27)=147  N=54 file=b4_n54e147.s6 E=147 mark=none graphs=1 with-(m,n)-side=1 case=a Reiman<=151 smaller-sides-realised=27
+PASS z(27,28)=151  N=55 file=b4_n55e151.s6 E=151 mark=none graphs=1 with-(m,n)-side=1 case=a Reiman<=154 smaller-sides-realised=27
+PASS z(27,29)=155  N=56 file=b4_n56e156.s6 E=156 mark=none graphs=1 with-(m,n)-side=0 case=b Reiman<=157 smaller-sides-realised=28
+PASS z(28,28)=156  N=56 file=b4_n56e156.s6 E=156 mark=none graphs=1 with-(m,n)-side=1 case=a Reiman<=160 smaller-sides-realised=28
+PASS z(27,30)=160  N=57 file=b4_n57e160.s6 E=160 mark=none graphs=3 with-(m,n)-side=1 case=a Reiman<=160 smaller-sides-realised=27,28
+PASS z(28,29)=160  N=57 file=b4_n57e160.s6 E=160 mark=none graphs=3 with-(m,n)-side=2 case=a Reiman<=163 smaller-sides-realised=27,28
+PASS z(28,30)=165  N=58 file=b4_n58e165.s6 E=165 mark=none graphs=2 with-(m,n)-side=1 case=a Reiman<=166 smaller-sides-realised=28,29
+PASS z(29,29)=165  N=58 file=b4_n58e165.s6 E=165 mark=none graphs=2 with-(m,n)-side=1 case=a Reiman<=168 smaller-sides-realised=28,29
+PASS z(29,30)=170  N=59 file=b4_n59e170.s6 E=170 mark=none graphs=1 with-(m,n)-side=1 case=a Reiman<=171 smaller-sides-realised=29
+PASS z(29,31)=174  N=60 file=b4_n60e175.s6 E=175 mark=none graphs=1 with-(m,n)-side=0 case=b Reiman<=174 smaller-sides-realised=30
+PASS z(30,30)=175  N=60 file=b4_n60e175.s6 E=175 mark=none graphs=1 with-(m,n)-side=1 case=a Reiman<=177 smaller-sides-realised=30
+PASS z(30,31)=180  N=61 file=b4_n61e180.s6 E=180 mark=none graphs=1 with-(m,n)-side=1 case=a Reiman<=180 smaller-sides-realised=30
+PASS z(31,31)=186  N=62 file=b4_n62e186.s6 E=186 mark=none graphs=1 with-(m,n)-side=1 case=a Reiman<=186 smaller-sides-realised=31
+PASS z(31,32)=187  N=63 file=b4_n63e187.s6 E=187 mark=none graphs=3 with-(m,n)-side=3 case=a Reiman<=189 smaller-sides-realised=31
+PASS z(31,33)=189  N=64 file=b4_n64e189.some.s6 E=189 mark=some graphs=31 with-(m,n)-side=7 case=a Reiman<=192 smaller-sides-realised=31,32
+PASS z(32,32)=189  N=64 file=b4_n64e189.some.s6 E=189 mark=some graphs=31 with-(m,n)-side=24 case=a Reiman<=194 smaller-sides-realised=31,32
+
+rows passed: 79 / 79   (case a: 59, case b: 20)
+new-marked cells: 20  (8,10)=28 (8,11)=30 (9,11)=33 (11,13)=44 (13,15)=55 (13,16)=57 (14,16)=60 (14,17)=63 (15,18)=69 (16,18)=73 (16,19)=76 (17,19)=80 (19,21)=95 (22,24)=114 (23,25)=121 (24,26)=129 (25,28)=141 (26,28)=146 (27,29)=155 (29,31)=174
+total FAIL lines: 0
+
+Note (from the Reiman column above): for 4 of the 20 new cells the classical Reiman
+(1958) bound z(m,n) <= (n+sqrt(n^2+4nm(m-1)))/2 already equals ex, so the upper bound
+needs no b4 data there: (8,11)=30, (11,13)=44, (19,21)=95, (29,31)=174.
+
+RESULT (tasks 1-2): 79/79 rows PASS, 0 FAIL. 59 case (a), 20 case (b); the 20
+case-(b) rows are exactly the 20 rows marked new="yes".
+
+========================= PRIOR ART FOR THE 20 "NEW" CELLS =====================
+Sources examined (S#):
+ S1 Guy, "A problem of Zarankiewicz", Univ. Calgary Research Paper No. 12 (Jan 1967),
+    scan at https://oeis.org/A001197/a001197.pdf, p.16 Table 2 gives k2(m,n)=z+1 for
+    m<=15 (n<=28) plus k2(16,20). Read directly from the scan.
+ S2 Guy, "A many-facetted problem of Zarankiewicz", LNM 110 (1969) -- not accessible
+    here (paywalled); its content is described by S3/S5/S6 (DHS mark which exact
+    values Guy reported).
+ S3 Damasdi-Heger-Szonyi 2013 (dhs2013.pdf/txt). Table 1 (m 7..23, n 7..31) parsed
+    from the PDF with font names: CMBX10 (bold) = exact, CMBXTI10 (bold italic) =
+    exact and NOT reported by Guy, CMR10 = upper bound only. Table 2 (8<=m<=16).
+    Theorem 3.11 / Remark 3.14: z(q^2+q+1-c, q^2+q+1) = (q^2+q+1-c)(q+1) when a plane
+    of order q exists and c(c-1) < 2q (via Roman's bound).
+ S4 Collins-Riasanovsky-Wallace-Radziszowski 2016, arXiv:1604.01257 (PDF + TeX
+    source): for s=2 tabulates only the diagonal z(n;2) (Table 3); rectangular tables
+    only for s=3..6. Covers none of the 20 cells.
+ S5 Kay 2016, "Efficient algorithms for the Zarankiewicz problem" (Birmingham City
+    Univ. preprint), Table A.1 "Exact values of z(m,n;2,2)", columns m<=23, rows n<=38,
+    blanks where unknown; parsed by position from the PDF.
+ S6 J. Tan, "An attack on Zarankiewicz's problem through SAT solving",
+    arXiv:2203.02283v2 (2022), Table 2 z2(m,n), 2<=m<=24, n<=35, bold (CMBX10) = exact;
+    raw data github.com/Parcly-Taxel/kyoto kyoto/data/2x2 (commit 3acbc61) has
+    "z(2,2,m,n) >= e" + witness + "z(2,2,m,n) < e+1" lines.
+ S7 Dybizbanski-Dzido-Radziszowski (ddr2013.txt): diagonal z(n) only, n<=21. None.
+ S8 OEIS: A001197, A072567 (diagonal); A006620 (n x (n+1), 2x2); A400558 / A376167
+    (full z(m,n;2,2) array, Sep/Oct 2026) but b-files only reach antidiagonal
+    m+n<=15; A006617/18/19/23/25/26 are 2x3/2x4/3x3 variants. No OEIS entry covers
+    n x (n+2) or n x (n+3) for 2x2 at these sizes. None of the 20 cells.
+ S9 Leaps in Bounds (github.com/daniel-munro/leaps-in-bounds @674e89c, 2026-12-22):
+    family "zarankiewicz" tracks square z(n;t) only. None of the 20 cells.
+ S10 Zenodo (q=Zarankiewicz, all 103 hits + 5 other queries): 2026 items on z(n;2)
+    (Yan: z(32;2)=189, z(33;2)=195, z(44;2)=302; Shmalo: z(q^2+q-3), 50-row matrices),
+    many (3,3)/(3,4)/(4,4) items. No item gives any of the 20 rectangular 2x2 cells.
+ S11 arXiv API (all:Zarankiewicz, 200 newest) + PDFs of 2608.08154, 2605.01120,
+    2411.18842, 2310.12685, 2202.05507, 2608.07607, 2608.08549, 2609.11093,
+    2307.08694: none tabulates these 2x2 cells.
+ S12 GitHub: all 61 repos from `gh search repos zarankiewicz`; cloned and grepped the
+    plausible ones. Relevant hits:
+     - balazsborsik/Zarankiewicz (last commit 2025-12-23): BSc thesis of B. Borsik
+       (BME, supervisor T. Heger, dated 2025-12-21), "Zarankiewicz-szamok also
+       becslese szemi-random algoritmusokkal", Table 10 "Z_{2,2}(m,n) also
+       becslesek" (lower bounds, m,n<=40; bold = equals known upper bound, boxed =
+       newly matched upper bound). Inspected as a rendered image.
+     - gutbrot/zarankiewicz-onlab-2026-szit (2026): z_matrix.csv runs for s=t=2;
+       has values for some small cells (e.g. 8x10=28, 16x18=73, 19x21=95), none for
+       m>=22.
+
+Status per cell (ex = value in exact_table.csv):
+ cell     ex  | status
+ (8,10)   28  | PUBLISHED, SAME. Guy 1967 Table 2 k2(8,10)=29 (S1); DHS 2013 Table 1 bold
+              |  + Table 2 (S3); Kay 2016 A.1 (S5); Tan 2022 bold, data file (S6).
+ (8,11)   30  | PUBLISHED, SAME. Guy 1967 k2(8,11)=31; DHS T1 bold; Kay; Tan bold.
+              |  (Also immediate from Reiman's bound.)
+ (9,11)   33  | PUBLISHED, SAME. Guy 1967 k2(9,11)=34; DHS T1 bold + T2; Kay; Tan bold+data.
+ (11,13)  44  | PUBLISHED, SAME. Guy 1967 k2(11,13)=45; DHS T1 bold + T2; Kay; Tan.
+ (13,15)  55  | PUBLISHED, SAME. Guy 1967 k2(13,15)=56; DHS T1 bold + T2; Kay; Tan.
+ (13,16)  57  | PUBLISHED, SAME. Guy 1967 k2(13,16)=58; DHS T1 bold + T2; Kay; Tan.
+ (14,16)  60  | PUBLISHED, SAME. Guy 1967 k2(14,16)=61; DHS T1 bold + T2; Kay; Tan.
+ (14,17)  63  | PUBLISHED, SAME. Guy 1967 k2(14,17)=64; DHS T1 bold + T2; Kay; Tan.
+ (15,18)  69  | PUBLISHED, SAME. Guy 1967 k2(15,18)=70; DHS T1 bold + T2; Kay; Tan.
+ (16,18)  73  | PUBLISHED, SAME. DHS 2013 T1 bold-italic (exact, first in DHS); Kay; Tan.
+ (16,19)  76  | PUBLISHED, SAME. DHS 2013 T1 bold-italic; Kay; Tan bold + data.
+ (17,19)  80  | PUBLISHED, SAME. DHS 2013 T1 bold-italic; Kay; Tan bold + data.
+ (19,21)  95  | PUBLISHED, SAME. DHS 2013 T1 bold-italic; Kay; Tan bold + data.
+              |  (Also immediate from Reiman's bound.)
+ (22,24) 114  | PUBLISHED, SAME. Tan 2022 Table 2 bold 114 and data file
+              |  "z(2,2,22,24) >= 114 ... < 115" (S6). (DHS T1: upper bound 117 only;
+              |  Kay: blank.) Borsik 2025 also lists 114 as exact.
+ (23,25) 121  | NOT FOUND as exact. Tan 2022: upper bound 125 (not bold); DHS T1: 125
+              |  (upper bound); Kay: blank. Lower bound 121 appears in Borsik 2025
+              |  Table 10 (not marked exact). No conflict.
+ (24,26) 129  | NOT FOUND as exact. Tan: upper bound 133 (not bold); outside DHS/Kay
+              |  ranges. Lower bound 129 in Borsik 2025 (not exact). No conflict.
+ (25,28) 141  | NOT FOUND as exact. Outside Guy/DHS/Kay/Tan ranges. Lower bound 141 in
+              |  Borsik 2025 (not exact). No conflict.
+ (26,28) 146  | NOT FOUND as exact. Lower bound 146 in Borsik 2025 (not exact).
+ (27,29) 155  | NOT FOUND as exact. Lower bound 155 in Borsik 2025 (not exact).
+ (29,31) 174  | PUBLISHED, SAME (classical). PG(2,5) minus 2 lines gives 174, and
+              |  Reiman 1958 / DHS 2013 Thm 3.11 + Remark 3.14 (q=5, c=2, c(c-1)=2<10)
+              |  give z(29,31) <= 174. Borsik 2025 Table 10 shows 174 bold+boxed (exact).
+
+No conflicting published value was found for any of the 20 cells. Every published
+upper bound seen (DHS T1, Tan T2) is >= the table value and every published lower
+bound seen (Borsik T10, gutbrot) is <= it.
+
+SUMMARY
+  Certificates + upper bounds: 79/79 PASS, 0 FAIL.
+  Prior art for the 20 "new" cells:
+    15 already published with the same value: the 14 cells (8,10)...(22,24), plus
+       (29,31), which follows from classical results (and is marked exact in Borsik 2025).
+    5 not found as exact anywhere: (23,25)=121, (24,26)=129, (25,28)=141,
+      (26,28)=146, (27,29)=155. Their lower bounds already appear in Borsik's 2025 BSc
+      thesis (GitHub balazsborsik/Zarankiewicz), so only the matching upper bounds
+      (from the complete Afzaly-McKay lists) are new.
+    0 conflicts.
+  Not accessed: Guy 1969 (LNM 110) full text; Knuth TAOCP 4B Table 5 (p.291); the full
+  text of Heger's PhD thesis. GitHub code search (API) was unavailable, so GitHub was
+  covered by repository search plus cloning and grepping.

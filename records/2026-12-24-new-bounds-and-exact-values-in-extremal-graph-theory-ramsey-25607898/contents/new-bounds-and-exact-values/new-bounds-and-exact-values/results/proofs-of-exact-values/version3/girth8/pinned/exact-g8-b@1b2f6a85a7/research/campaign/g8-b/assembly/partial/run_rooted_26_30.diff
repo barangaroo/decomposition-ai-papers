@@ -1,0 +1,6 @@
+33c33
+<     ck = subprocess.Popen([BIN + '/cake_lpr', '--CML_HEAP_SIZE=1500', '--CML_STACK_SIZE=300', cnf, f2], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+---
+>     ck = subprocess.Popen([BIN + '/cake_lpr', '--CML_HEAP_SIZE=' + os.environ.get('CAKEHEAP', '1500'), '--CML_STACK_SIZE=300', cnf, f2], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+45a46
+>     if not ok: print('   cake said:', o[-2:], 'cake rc', ck.returncode, file=sys.stderr, flush=True)

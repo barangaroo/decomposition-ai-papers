@@ -1,0 +1,34 @@
+# Round 3
+All items: see the hand-back. Code: one.py (one-sided records under weaker bounds), cov.py (coverage), clo.py/mst.py (master list), comp4/rnd4/own4 (real graphs).
+20 of 24 column profiles of (26,29) have valid records; missing at the end: 2^13 3^13 4^3 (timed out), 2^12 3^15 4^2 (running), 2^11 3^17 4^1, 2^10 3^19.
+Gap: g10-e's (27,31) records read (27,27)<=75, which needs (26,26)<=71; MISSING.md does not say so.
+0d903650dfaa55317f4cdafe6c0e840ada9027e48ec883333a0a63d270d0b336  MISSING.md
+245de675fe81b5e32801de05b912489772d2bfa9cc898efbfd62c36aacea08fd  README.md
+c55822ec95593b4a2cfb378fdcd1e9fcf4d2f33f756448ebf0f199bab584b7da  cases.jsonl
+0293b3bc302b64faa8e632f8639a432118aa35abf95d5d7a1a215a46fccec81a  certify.py
+2c294d8c20e56bbf4f3aa3a51dc6bd2ae39dd8a1694590991b567d54467c1c6e  complete.py
+3410677240de93960e9b7f4da548e5cb5478bc0797d4186881f069c9086b62c3  enc10.py
+2806ccd5a56032171688c89c185bce7a4590ad129095924d591ac0a680f44123  encode_col.py
+bffe8fe8dd94c500a2c6fb8b1c5ae08e8b2e0409329424e5078fa916101be680  encode_multi.py
+f74b3add2bd12064a9952418c7aa63b2b9d39539b8065b1ff12c686c0d098a26  hybrid.jsonl
+d882011c31f10a63afb552e2fc71390cf0588a290bcb6d901de44e2b5c8df7d2  hybrid.py
+05befdff182ea180f7a621585ddd59913e6231797a5f182b93f9eea4387b6e96  implications.csv
+1e032702b86cb98af5bbcd7f03ea8a0e8e957e0668715b8ce97c9671e9c446c3  master.py
+7be1b6ce88b39ad2f9236b33b15a416adfbbcbaea0d62caa5ee52a968315778a  missing.py
+d527d31aefdbef30d26859f26ef0918617e1e6a5e150ca16be1d4a8082b825bf  pair_enc.cpp
+1a66a0b095deea367da06b1bedb4001e8cbc551b177f40c9a4ec5717423ba8e6  pairs.jsonl
+8abc961a0352bfe628266bef1b6f440eac0e769eaac6453ea4967b5f23493931  pairs.py
+d18bf3552934ef1e17d6d027e6c526795a871c7d172978c6849294bd3ec93a06  plan.csv
+1973253ab79352bc6276457f4cdee89932aaee165c9bbfda3236bcbd6b8f9d8c  plan.py
+cfe3741fe95d154f20b89c90e86ee3ee57bc334c441e64bf7d8850285929e462  plan_summary.txt
+5718b65f3493ca1f5c71884e8b40c89fc6f0258fc9b85f68c236a6b826a0e674  profiles.py
+b484c64ff503c503c134484eb74e788304126245b68f06e5252160e1a2bd7dc6  referee_report_1.md
+1b3d0d79db9c1b769eec5bb94eee9d968e70d8c3634c80e0254a0121bb1b11f9  referee_report_2.md
+0096ca27dba1f67df1f0f2c0e350fd3aa16cfcc7c26a182fc3599063611aa8ec  run.py
+6be80e4c6d006a6ccb4bc0d1cbadda2ea6959ab03dc20573acd79140b507d766  still.py
+4fae3259eccf597af8577174539aacf0b3eb02e3afc6fd9a0df41eb45ec2a7dc  th_enc.cpp
+af999d492917a829204519e79bceeb3bc07bb2cc027df6b6370b270a54ed9c19  th_local.py
+0372c81ad0fe608e0615826dcbbfec1c8df2165baf35e82cc0b3ab291f42dcbf  validate10.py
+c17365832ae4baa0f3c22b2c437e2e2e44c73cd94a4bc56c6bace1189d7d2db8  validate_g10c.py
+35dcf6330600433974da42b8f67e4c4d89714439feb04c56e0c616195893e8a4  validate_multi_g10c.py
+71d859e985e8fe82424951142be54b2536ffb94a703001be3b84da1de7a3b313  validate_pairs.py

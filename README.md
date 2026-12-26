@@ -1,34 +1,47 @@
 # Mathematics papers by Aditya Reddy Pullagurla: proofs, certificates and verifiers
 
-[![ORCID](https://img.shields.io/badge/ORCID-0009--0005--2870--4637-a6ce39)](https://orcid.org/0009-0005-2870-4637) ![Papers](https://img.shields.io/badge/papers-224-blue) [![Website](https://img.shields.io/badge/web-decomposition.ai%2Fpapers-black)](https://decomposition.ai/papers/)
+[![ORCID](https://img.shields.io/badge/ORCID-0009--0005--2870--4637-a6ce39)](https://orcid.org/0009-0005-2870-4637) ![Papers](https://img.shields.io/badge/papers-227-blue) [![Website](https://img.shields.io/badge/web-decomposition.ai%2Fpapers-black)](https://decomposition.ai/papers/)
 
-224 research papers by Aditya Reddy Pullagurla, each with its full verification package: exact certificates, independent verifier programs (Python, C++) and Lean 4 proofs. Every paper has a permanent DOI on Zenodo and a page at [decomposition.ai/papers](https://decomposition.ai/papers/).
+227 research papers by Aditya Reddy Pullagurla, each with its full verification package: exact certificates, independent verifier programs (Python, C++) and Lean 4 proofs. Every paper has a permanent DOI on Zenodo and a page at [decomposition.ai/papers](https://decomposition.ai/papers/).
 
-Topics include: computer-assisted proof, lean 4, tensor rank, formal verification, bilinear complexity, border rank, finite fields, interval arithmetic, hadwiger covering problem, exact arithmetic, tensor decomposition, exact certificates, illumination, comon's conjecture, waring rank, voronoi cell, exact rational arithmetic, cubic forms, symmetric border rank, secant varieties, hadwiger-nelson problem, lattice coloring, e8 lattice, chromatic number of euclidean space, mathlib, convex bodies, bodies of constant width, polynomial interpolation, conditional result, chromatic number, lattice covering, packing-covering constant, polynomial multiplication, independent verification, illumination problem, discrete geometry, sat, homothetic covering, convex geometry, teichmüller space.
+Topics include: computer-assisted proof, lean 4, tensor rank, formal verification, bilinear complexity, border rank, finite fields, interval arithmetic, hadwiger covering problem, exact arithmetic, tensor decomposition, exact certificates, illumination, comon's conjecture, waring rank, voronoi cell, exact rational arithmetic, cubic forms, symmetric border rank, secant varieties, hadwiger-nelson problem, lattice coloring, e8 lattice, chromatic number of euclidean space, polynomial multiplication, mathlib, convex bodies, bodies of constant width, polynomial interpolation, conditional result, chromatic number, lattice covering, packing-covering constant, independent verification, illumination problem, discrete geometry, sat, homothetic covering, convex geometry, teichmüller space.
+
+## Flagship: The chromatic numbers of ℝ⁵, ℝ⁶ and ℝ⁷ are at most 124, 320 and 832
+
+Lattice colourings of Euclidean space with no two points at distance 1 in the same colour, lowering the previous bounds 132, 343 and 1029. All three proofs are checked in the Lean 4 kernel (decide +kernel, no native_decide).
+
+- [The chromatic number of ℝ⁵ is at most 124](records/2026-11-25-the-chromatic-number-of-is-at-most-124-24521413) (2026-11-25, [doi:10.5281/zenodo.24521413](https://doi.org/10.5281/zenodo.24521413))
+- [The chromatic number of ℝ⁶ is at most 320](records/2026-11-25-the-chromatic-number-of-is-at-most-320-24521608) (2026-11-25, [doi:10.5281/zenodo.24521608](https://doi.org/10.5281/zenodo.24521608))
+- [The chromatic number of ℝ⁷ is at most 832](records/2026-11-25-the-chromatic-number-of-is-at-most-832-24523816) (2026-11-25, [doi:10.5281/zenodo.24523816](https://doi.org/10.5281/zenodo.24523816))
+- [Kernel-checked Lean 4 proofs that the chromatic numbers of ℝ⁵, ℝ⁶ and ℝ⁷ are at most 124, 320 and 832](records/2026-12-24-kernel-checked-lean-4-proofs-that-the-chromatic-numbers-of-a-25601808) (2026-12-24, [doi:10.5281/zenodo.25601808](https://doi.org/10.5281/zenodo.25601808))
 
 ## Browse by field
 
 | Field | Papers | Topics |
 |---|---|---|
-| [Tensor Rank and Algebraic Complexity](INDEX.md#tensor-rank-and-algebraic-complexity) | 58 | Tensor Rank, Rigidity & Complexity, SO(3) Kernels |
+| [Tensor Rank and Algebraic Complexity](INDEX.md#tensor-rank-and-algebraic-complexity) | 59 | Tensor Rank, Rigidity & Complexity, SO(3) Kernels |
 | [Geometry, Lattices and Coverings](INDEX.md#geometry-lattices-and-coverings) | 52 | Lattice Coverings, Hadwiger & Illumination, Discrete Geometry, Chromatic Number, Forbidden Intervals, Convex Geometry |
 | [Combinatorics](INDEX.md#combinatorics) | 29 | Additive Combinatorics, Extremal Combinatorics, Graphs and Networks, Symbolic Combinatorics, Ramsey Theory |
-| [Algebra and Representation Theory](INDEX.md#algebra-and-representation-theory) | 22 | Algebra & Geometry, Polynomial Interpolation & Codes, Representation Theory, Operator Algebras, Quantum Categories, Universal Algebra |
+| [Algebra and Representation Theory](INDEX.md#algebra-and-representation-theory) | 23 | Algebra & Geometry, Representation Theory, Polynomial Interpolation & Codes, Operator Algebras, Quantum Categories, Universal Algebra |
 | [Quantum Information and Physics](INDEX.md#quantum-information-and-physics) | 22 | Quantum Control & Optics, Quantum Information, Mathematical Physics, Quantum Algorithms |
 | [Analysis and Spectral Geometry](INDEX.md#analysis-and-spectral-geometry) | 12 | Spectral Geometry, Harmonic Analysis & Fuglede, Dynamical Systems |
 | [Formal Verification](INDEX.md#formal-verification) | 9 | Formal Audits & Bridges |
-| [Number Theory](INDEX.md#number-theory) | 8 | Diophantine Equations, Analytic Number Theory, Diophantine Geometry |
+| [Number Theory](INDEX.md#number-theory) | 9 | Diophantine Equations, Analytic Number Theory, Diophantine Geometry |
 | [Optimization and Machine Learning](INDEX.md#optimization-and-machine-learning) | 6 | Optimization & Dynamics, Machine Learning & Formal |
 | [Probability and Stochastic Geometry](INDEX.md#probability-and-stochastic-geometry) | 5 | Random Topology |
 | [Algorithms and Data Structures](INDEX.md#algorithms-and-data-structures) | 1 | Data Structure Lower Bounds |
 
 ## Find a paper
 
-- **[INDEX.md](INDEX.md)**: all 224 papers grouped by field and topic, with DOIs.
+- **[INDEX.md](INDEX.md)**: all 227 papers grouped by field and topic, with DOIs.
 - **records/**: one folder per paper. Each has the files exactly as on Zenodo (MD5 checked), a README with the abstract, BibTeX and links, and any zip archive unpacked under `contents/` so code and proofs can be read here. Unpacked files over 5 MB stay in the zip and are listed in `OMITTED_LARGE_FILES.txt`.
 
 ## Latest papers
 
+- [Twenty-four translates of any subspace of at least 31999/32000 of the full dimension span each irreducible SL₃(ℂ) representation](records/2026-12-26-twenty-four-translates-of-any-subspace-of-at-least-31999-320-25650977) (2026-12-26, [doi:10.5281/zenodo.25650977](https://doi.org/10.5281/zenodo.25650977))
+- [Explicit numerical bounds for 4-full values of integer polynomials, assuming OpenAI's Lean-checked spectral inequality](records/2026-12-26-explicit-numerical-bounds-for-4-full-values-of-integer-polyn-25649454) (2026-12-26, [doi:10.5281/zenodo.25649454](https://doi.org/10.5281/zenodo.25649454))
+- [How Much Data Must Every Algebraic Algorithm Move? Matrix, Tensor and Polynomial Lower Bounds Assuming the 9/4 Exponent, plus Oblivious-RAM Client Work](records/2026-12-26-how-much-data-must-every-algebraic-algorithm-move-matrix-ten-25643113) (2026-12-26, [doi:10.5281/zenodo.25643113](https://doi.org/10.5281/zenodo.25643113))
+- [New bounds and exact values in extremal graph theory, Ramsey theory and combinatorial design (computer-assisted)](records/2026-12-24-new-bounds-and-exact-values-in-extremal-graph-theory-ramsey-25607898) (2026-12-24, [doi:10.5281/zenodo.25607898](https://doi.org/10.5281/zenodo.25607898))
 - [The chromatic number of ℝ²⁸ is at most 529·7¹²](records/2026-12-24-the-chromatic-number-of-is-at-most-529-7-25601811) (2026-12-24, [doi:10.5281/zenodo.25601811](https://doi.org/10.5281/zenodo.25601811))
 - [Zero-error codes for odd-cycle channels: smaller upper bounds for cycles of length 2ᵈ+1 and for powers of the nine-cycle](records/2026-12-24-zero-error-codes-for-odd-cycle-channels-smaller-upper-bounds-25601809) (2026-12-24, [doi:10.5281/zenodo.25601809](https://doi.org/10.5281/zenodo.25601809))
 - [Kernel-checked Lean 4 proofs that the chromatic numbers of ℝ⁵, ℝ⁶ and ℝ⁷ are at most 124, 320 and 832](records/2026-12-24-kernel-checked-lean-4-proofs-that-the-chromatic-numbers-of-a-25601808) (2026-12-24, [doi:10.5281/zenodo.25601808](https://doi.org/10.5281/zenodo.25601808))
@@ -50,12 +63,8 @@ Topics include: computer-assisted proof, lean 4, tensor rank, formal verificatio
 - [Stars minimize total pairwise resistance on six or more nodes for cost exponents up to log(6/5)/log(10/7), a sharp uniform bound](records/2026-12-24-stars-minimize-total-pairwise-resistance-on-six-or-more-node-25593502) (2026-12-24, [doi:10.5281/zenodo.25593502](https://doi.org/10.5281/zenodo.25593502))
 - [Four-step gradient descent on smooth convex functions: the two Grimmer–Shu–Wang schedules are the only worst-case optimal nonnegative step sizes (computer-assisted)](records/2026-12-24-four-step-gradient-descent-on-smooth-convex-functions-the-tw-25593072) (2026-12-24, [doi:10.5281/zenodo.25593072](https://doi.org/10.5281/zenodo.25593072))
 - [A complex Hadamard matrix of order 15 with defect 16 is isolated: an exact computer-assisted proof](records/2026-12-24-a-complex-hadamard-matrix-of-order-15-with-defect-16-is-isol-25592971) (2026-12-24, [doi:10.5281/zenodo.25592971](https://doi.org/10.5281/zenodo.25592971))
-- [An 11-colouring of the plane with no two points of the same colour at distance between 1 and 1.73724](records/2026-12-24-an-11-colouring-of-the-plane-with-no-two-points-of-the-same-25592511) (2026-12-24, [doi:10.5281/zenodo.25592511](https://doi.org/10.5281/zenodo.25592511))
-- [An independent set of size 325 in the fourth strong power of the 9-cycle, one more than the product construction](records/2026-12-24-an-independent-set-of-size-325-in-the-fourth-strong-power-of-25592477) (2026-12-24, [doi:10.5281/zenodo.25592477](https://doi.org/10.5281/zenodo.25592477))
-- [Bodies of constant width in ℝ⁵ have X-ray number at most 12 and illumination number at most 21 (computer-assisted)](records/2026-12-24-bodies-of-constant-width-in-have-x-ray-number-at-most-12-and-25592447) (2026-12-24, [doi:10.5281/zenodo.25592447](https://doi.org/10.5281/zenodo.25592447))
-- [Ordinary and symmetric border rank agree for every complex cubic form in at most six variables (computer-assisted)](records/2026-12-24-ordinary-and-symmetric-border-rank-agree-for-every-complex-c-25591833) (2026-12-24, [doi:10.5281/zenodo.25591833](https://doi.org/10.5281/zenodo.25591833))
 
-[All 224 papers →](INDEX.md)
+[All 227 papers →](INDEX.md)
 
 ## Citing
 
