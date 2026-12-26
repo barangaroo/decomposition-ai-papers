@@ -27,7 +27,7 @@ Byte-identical to Zenodo (MD5 checked).
 | File | Bytes | MD5 |
 |---|---|---|
 | [new-bounds-and-exact-values.pdf](new-bounds-and-exact-values.pdf) | 465,517 | `51e915c94d68a2ae652d17bd0f93fee4` |
-| [new-bounds-and-exact-values.zip](https://zenodo.org/records/25607898/files/new-bounds-and-exact-values.zip?download=1) (on Zenodo only: over GitHub's 100 MB file limit; unpacked below) | 139,815,316 | `cad26c62f841e6069b7c595686abb134` |
+| [new-bounds-and-exact-values.zip](https://github.com/barangaroo/decomposition-ai-papers/releases/download/zenodo-25607898/new-bounds-and-exact-values.zip) (GitHub release asset, as the file is over GitHub's 100 MB limit for repository files; also on [Zenodo](https://zenodo.org/records/25607898/files/new-bounds-and-exact-values.zip?download=1); unpacked below) | 139,815,316 | `cad26c62f841e6069b7c595686abb134` |
 
 ## How to cite
 
