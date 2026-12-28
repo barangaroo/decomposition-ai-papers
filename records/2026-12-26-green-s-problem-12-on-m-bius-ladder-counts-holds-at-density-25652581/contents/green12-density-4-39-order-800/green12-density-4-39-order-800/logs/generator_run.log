@@ -1,0 +1,27 @@
+# python3 generator/generate_cert.py, run once on 2026-12-26 with Python 3.12.13, numpy 2.5.5, scipy 1.18.1 (1 core); not part of the replay
+[PART 1] Small-x (0, 11/100]: EXACT PASS! tc=0.1291, C2=9.016, C3=394.27, min_bern=+0.39847
+[PART 2] Section-2 x_max <= 27/125 (0.2160): EXACT PASS! m+n*x_max = 1.006694 >= 1
+
+[PART 3] Building exact 3D rational Bernstein cover across 13 x-intervals [11/100, 27/125]...
+  [0.1100, 0.1300]: EXACT PASS! (est=+0.02399, dg=1.00, tau=0.00, tc=0.114, xi=2.60, boxes A=24, B=1, 1.1s)
+  [0.1300, 0.1440]: EXACT PASS! (est=+0.01151, dg=1.15, tau=0.00, tc=0.100, xi=3.14, boxes A=24, B=1, 0.8s)
+  [0.1440, 0.1510]: EXACT PASS! (est=+0.00370, dg=1.25, tau=0.00, tc=0.110, xi=3.42, boxes A=24, B=1, 1.1s)
+  [0.1510, 0.1550]: EXACT PASS! (est=+0.00251, dg=1.25, tau=0.65, tc=0.108, xi=3.48, boxes A=26, B=1, 9.4s)
+  [0.1550, 0.1580]: EXACT PASS! (est=+0.00096, dg=1.40, tau=0.65, tc=0.110, xi=3.66, boxes A=37, B=1, 10.1s)
+  [0.1580, 0.1610]: EXACT PASS! (est=+0.00079, dg=1.40, tau=0.65, tc=0.106, xi=3.72, boxes A=41, B=1, 9.4s)
+  [0.1610, 0.1640]: EXACT PASS! (est=+0.00088, dg=1.55, tau=0.65, tc=0.110, xi=3.86, boxes A=41, B=1, 9.9s)
+  [0.1640, 0.1680]: EXACT PASS! (est=+0.00070, dg=1.65, tau=0.65, tc=0.108, xi=3.99, boxes A=45, B=1, 18.9s)
+  [SPLIT] [0.1680, 0.1720] -> bisecting at 0.1700 (Quadtree failed on [0.1680,0.1720] z=[0.3312,0.3375] v=[0.3438,0.3594])
+  [0.1680, 0.1700]: EXACT PASS! (est=+0.00131, dg=1.85, tau=0.65, tc=0.110, xi=4.13, boxes A=39, B=1, 19.0s)
+  [0.1700, 0.1720]: EXACT PASS! (est=+0.00151, dg=1.85, tau=0.65, tc=0.108, xi=4.20, boxes A=32, B=1, 19.5s)
+  [0.1720, 0.1770]: EXACT PASS! (est=+0.00431, dg=2.05, tau=0.45, tc=0.112, xi=4.21, boxes A=35, B=1, 17.9s)
+  [0.1770, 0.1860]: EXACT PASS! (est=+0.01525, dg=2.20, tau=0.40, tc=0.112, xi=4.34, boxes A=24, B=1, 9.2s)
+  [0.1860, 0.1990]: EXACT PASS! (est=+0.03952, dg=3.00, tau=0.50, tc=0.114, xi=4.08, boxes A=29, B=1, 10.0s)
+  [0.1990, 0.2160]: EXACT PASS! (est=+0.08905, dg=4.00, tau=0.45, tc=0.116, xi=3.13, boxes A=39, B=1, 10.7s)
+
+=== ALL PARTS EXACTLY CERTIFIED! ===
+  Written: cert_green12_4of39.json (60.8 KB)
+  Intervals: 14, Region-A boxes: 460, Region-B boxes: 14
+  Total generation time: 165.9s
+# shasum -a 256 cert_green12_4of39.json (output of this run)
+e8451a3961d9d014cb6aea7ee7bb373e52707de94ea843c2978eab6addf2bdaf  cert_green12_4of39.json

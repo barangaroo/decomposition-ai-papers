@@ -1,0 +1,142 @@
+# /usr/bin/python3 checks/recheck_parts34.py  (fresh unzip, 2026-12-27T11:14Z, arm64)
+{
+  "script": "recheck_parts34",
+  "part3": {
+    "thm3_1_check": {
+      "varshamov_w1_2000": true,
+      "bc_dual_ratios": [
+        {
+          "N": 1024,
+          "S": 32,
+          "t_lb": "3187.50",
+          "r5": "0.06",
+          "r2_K_only": "0.16"
+        },
+        {
+          "N": 65536,
+          "S": 256,
+          "t_lb": "1733867.50",
+          "r5": "0.33",
+          "r2_K_only": "0.83"
+        },
+        {
+          "N": 1048576,
+          "S": 1024,
+          "t_lb": "111629227.50",
+          "r5": "1.06",
+          "r2_K_only": "2.66"
+        }
+      ]
+    },
+    "thm3_2_check": {
+      "rounding_sign_magnitude_all_representable_values_checked": {
+        "I=1": 64,
+        "I=2": 128,
+        "I=3": 256,
+        "integer_only_I=1..12": 16380
+      },
+      "rounding_clamped_unsigned_checked": 16,
+      "batcher_90_numeric_M_1_to_500": true,
+      "batcher_90_all_M_by_factorization_M(M-1)(77M+38)": true
+    },
+    "thm3_4a3_explicit_vectors": {
+      "n=2": {
+        "max_err": "3.05903e-7",
+        "bound": "3.05903e-7",
+        "max_entry": "4.048",
+        "entry_limit": "4.048"
+      },
+      "n=4": {
+        "max_err": "2.03935e-7",
+        "bound": "3.05903e-7",
+        "max_entry": "4.09777",
+        "entry_limit": "4.09777"
+      }
+    },
+    "thm3_1a_margin": {
+      "16^-1.539": "0.014024",
+      "bound": "0.0141"
+    },
+    "thm3_6_gpu_table": [
+      {
+        "b": 9,
+        "q": 8,
+        "lb": "468.824370",
+        "ceil": 469
+      },
+      {
+        "b": 4,
+        "q": 16,
+        "lb": "804.004701",
+        "ceil": 805
+      },
+      {
+        "b": 4,
+        "q": 32,
+        "lb": "897.229264",
+        "ceil": 898
+      },
+      {
+        "b": 0,
+        "q": 1,
+        "lb": "641.894157",
+        "ceil": 642
+      }
+    ]
+  },
+  "part4": {
+    "thm4_1_check": {
+      "dummy_zero_token_cov_identity_exact": true,
+      "scale_65_64_factor": "45.96194",
+      "truncation_slack_ok": true
+    },
+    "thm4_2_check": {
+      "regime_A_m_plus_J_le_n_ok": true,
+      "regime_B_edge_eps010": {
+        "u": "1.000000",
+        "20_eps": "2.00",
+        "u_in_20eps_to_1_fails_when_eps_gt_0p05": true,
+        "actual_gap_tanh_u_over_2": "0.462117",
+        "min_gap_over_eps_all_grid": "4.6212",
+        "always_gt_2eps": true
+      }
+    },
+    "thm4_4_check": {
+      "degree_table_65digit": [
+        {
+          "R": 1,
+          "p_tay_exact": 7,
+          "p_tay_first_term_ub": 7,
+          "p_cheb": 6,
+          "extremal_lb": 0
+        },
+        {
+          "R": 4,
+          "p_tay_exact": 19,
+          "p_tay_first_term_ub": 19,
+          "p_cheb": 13,
+          "extremal_lb": 0
+        },
+        {
+          "R": 16,
+          "p_tay_exact": 62,
+          "p_tay_first_term_ub": 62,
+          "p_cheb": 40,
+          "extremal_lb": 7
+        },
+        {
+          "R": 40,
+          "p_tay_exact": 147,
+          "p_tay_first_term_ub": 148,
+          "p_cheb": 93,
+          "extremal_lb": 21
+        }
+      ],
+      "c_low_theta1268_floor8": "0.58258285"
+    }
+  }
+}
+RECHECK_PARTS_3_4: COMPLETE (independent recomputation and boundary checks passed).
+real 1.07
+user 0.93
+sys 0.10

@@ -1,0 +1,31 @@
+Projective Arrangement Graphs (n = 11): Exhaustive 3-Colourability Results
+====================================================================================
+Method:
+  - Enumerate all 312,356 canonical simple projective arrangements of n = 10
+    pseudolines (OEIS A006248 exact match).
+  - Reconstruct each parent's S^2 cell complex and generate ALL antipodal
+    geodesic half-cycles (every single-element extension to n = 11; no
+    canonical deduplication needed since duplicates are harmless).
+  - Decide 3-colourability of every 55-vertex, 4-regular n = 11 arrangement
+    graph using K = 512 independently verified parent colourings (bit-parallel
+    direct extension) + exact 55-bit backtracking solver on all remaining cases.
+  - Independently verify EVERY 3-colouring found (parent 90 edges + 30 new edges
+    for direct extensions; full 110 edges on `locs11` for all backtracking hits).
+  - Re-confirm any uncolourable extension from scratch using both reference
+    `solve_3_colouring` and `brute_force_is_3_colourable`.
+====================================================================================
+n = 10 canonical parents processed: 312,356
+n = 11 extensions tested:           462,112,413
+  Average extensions per parent:    1479.44
+  3-colourable (independently ver): 462,112,413
+    - via direct parent extension:  375,976,429 (81.36%)
+    - via exact backtracking:       86,135,984 (18.64%)
+  NOT 3-colourable (confirmed):     0
+====================================================================================
+Worker processes used:              3
+n=10 generation time (this run):    0.00s
+n=11 sweep CPU time (sum batches):  16470.02s (274.50 min)
+n=11 sweep wall time (this run):    884.26s (14.74 min)
+Total wall time (this run):         884.52s (14.74 min)
+====================================================================================
+VERDICT: ALL simple projective arrangements of n = 11 pseudolines are properly 3-colourable (0 counterexamples across all single-element extensions of all 312,356 n = 10 classes).
