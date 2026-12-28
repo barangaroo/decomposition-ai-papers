@@ -1,8 +1,8 @@
 # Mathematics papers by Aditya Reddy Pullagurla: proofs, certificates and verifiers
 
-[![ORCID](https://img.shields.io/badge/ORCID-0009--0005--2870--4637-a6ce39)](https://orcid.org/0009-0005-2870-4637) ![Papers](https://img.shields.io/badge/papers-245-blue) [![Website](https://img.shields.io/badge/web-decomposition.ai%2Fpapers-black)](https://decomposition.ai/papers/)
+[![ORCID](https://img.shields.io/badge/ORCID-0009--0005--2870--4637-a6ce39)](https://orcid.org/0009-0005-2870-4637) ![Papers](https://img.shields.io/badge/papers-246-blue) [![Website](https://img.shields.io/badge/web-decomposition.ai%2Fpapers-black)](https://decomposition.ai/papers/)
 
-245 research papers by Aditya Reddy Pullagurla, each with its full verification package: exact certificates, independent verifier programs (Python, C++) and Lean 4 proofs. Every paper has a permanent DOI on Zenodo and a page at [decomposition.ai/papers](https://decomposition.ai/papers/).
+246 research papers by Aditya Reddy Pullagurla, each with its full verification package: exact certificates, independent verifier programs (Python, C++) and Lean 4 proofs. Every paper has a permanent DOI on Zenodo and a page at [decomposition.ai/papers](https://decomposition.ai/papers/).
 
 Topics include: computer-assisted proof, lean 4, tensor rank, formal verification, bilinear complexity, border rank, finite fields, interval arithmetic, discrete geometry, hadwiger covering problem, exact certificates, exact arithmetic, tensor decomposition, illumination, comon's conjecture, waring rank, voronoi cell, exact rational arithmetic, bodies of constant width, cubic forms, symmetric border rank, secant varieties, conditional result, hadwiger-nelson problem, lattice coloring, e8 lattice, chromatic number of euclidean space, polynomial multiplication, mathlib, convex bodies, homothetic covering, convex geometry, polynomial interpolation, chromatic number, lattice covering, packing-covering constant, independent verification, illumination problem, x-ray number, sat.
 
@@ -27,18 +27,19 @@ Lattice colourings of Euclidean space with no two points at distance 1 in the sa
 | [Analysis and Spectral Geometry](INDEX.md#analysis-and-spectral-geometry) | 12 | Spectral Geometry, Harmonic Analysis & Fuglede, Dynamical Systems |
 | [Formal Verification](INDEX.md#formal-verification) | 9 | Formal Audits & Bridges |
 | [Number Theory](INDEX.md#number-theory) | 9 | Diophantine Equations, Analytic Number Theory, Diophantine Geometry |
+| [Probability and Stochastic Geometry](INDEX.md#probability-and-stochastic-geometry) | 7 | Random Topology, Comparison of Experiments |
 | [Optimization and Machine Learning](INDEX.md#optimization-and-machine-learning) | 6 | Optimization & Dynamics, Machine Learning & Formal |
-| [Probability and Stochastic Geometry](INDEX.md#probability-and-stochastic-geometry) | 6 | Random Topology, Comparison of Experiments |
 | [Algorithms and Data Structures](INDEX.md#algorithms-and-data-structures) | 1 | Data Structure Lower Bounds |
 | [Other](INDEX.md#other) | 16 | Other |
 
 ## Find a paper
 
-- **[INDEX.md](INDEX.md)**: all 245 papers grouped by field and topic, with DOIs.
+- **[INDEX.md](INDEX.md)**: all 246 papers grouped by field and topic, with DOIs.
 - **records/**: one folder per paper. Each has the files exactly as on Zenodo (MD5 checked), a README with the abstract, BibTeX and links, and any zip archive unpacked under `contents/` so code and proofs can be read here. Unpacked files over 5 MB stay in the zip and are listed in `OMITTED_LARGE_FILES.txt`.
 
 ## Latest papers
 
+- [Which numbers of independent draws make one sum's expected shortfall dominate another's? Any addition-closed set, for every power at once](records/2026-12-28-which-numbers-of-independent-draws-make-one-sum-s-expected-s-25712125) (2026-12-28, [doi:10.5281/zenodo.25712125](https://doi.org/10.5281/zenodo.25712125))
 - [Near-minimizers of the even functional Mahler inequality are linearly L¹-close to extremizers, with sharp exponent](records/2026-12-28-near-minimizers-of-the-even-functional-mahler-inequality-are-25707626) (2026-12-28, [doi:10.5281/zenodo.25707626](https://doi.org/10.5281/zenodo.25707626))
 - [At which sample sizes can one two-state statistical experiment be more informative than another? All possible patterns for finite and bounded observations](records/2026-12-28-at-which-sample-sizes-can-one-two-state-statistical-experime-25707161) (2026-12-28, [doi:10.5281/zenodo.25707161](https://doi.org/10.5281/zenodo.25707161))
 - [Discrete convexity of logistic matroid indirect utility and rank bounds for rounded matrices with modular errors](records/2026-12-28-discrete-convexity-of-logistic-matroid-indirect-utility-and-25701269) (2026-12-28, [doi:10.5281/zenodo.25701269](https://doi.org/10.5281/zenodo.25701269))
@@ -63,9 +64,8 @@ Lattice colourings of Euclidean space with no two points at distance 1 in the sa
 - [New bounds and exact values in extremal graph theory, Ramsey theory and combinatorial design (computer-assisted)](records/2026-12-24-new-bounds-and-exact-values-in-extremal-graph-theory-ramsey-25607898) (2026-12-24, [doi:10.5281/zenodo.25607898](https://doi.org/10.5281/zenodo.25607898))
 - [The chromatic number of ℝ²⁸ is at most 529·7¹²](records/2026-12-24-the-chromatic-number-of-is-at-most-529-7-25601811) (2026-12-24, [doi:10.5281/zenodo.25601811](https://doi.org/10.5281/zenodo.25601811))
 - [Zero-error codes for odd-cycle channels: smaller upper bounds for cycles of length 2ᵈ+1 and for powers of the nine-cycle](records/2026-12-24-zero-error-codes-for-odd-cycle-channels-smaller-upper-bounds-25601809) (2026-12-24, [doi:10.5281/zenodo.25601809](https://doi.org/10.5281/zenodo.25601809))
-- [Kernel-checked Lean 4 proofs that the chromatic numbers of ℝ⁵, ℝ⁶ and ℝ⁷ are at most 124, 320 and 832](records/2026-12-24-kernel-checked-lean-4-proofs-that-the-chromatic-numbers-of-a-25601808) (2026-12-24, [doi:10.5281/zenodo.25601808](https://doi.org/10.5281/zenodo.25601808))
 
-[All 245 papers →](INDEX.md)
+[All 246 papers →](INDEX.md)
 
 ## Citing
 
