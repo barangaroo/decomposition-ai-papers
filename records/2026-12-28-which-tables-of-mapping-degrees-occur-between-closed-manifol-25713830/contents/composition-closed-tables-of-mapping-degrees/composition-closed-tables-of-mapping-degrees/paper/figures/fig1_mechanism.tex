@@ -1,0 +1,30 @@
+\documentclass[border=4pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth]
+\node[font=\small] at (0.6,4.95) {(a) Schematic: a prescribed table on two manifolds};
+\node[draw,circle,minimum size=9mm] (A) at (0,2) {$A$};
+\node[draw,circle,minimum size=9mm] (B) at (4.2,2) {$B$};
+\draw[->,thick] (A) to[bend left=18] node[above,font=\small] {$S_{AB}=3H_1=\{0,3,12,24,48,\dots\}$} (B);
+\draw[->,dashed] (B) to[bend left=18] node[below,font=\small] {$S_{BA}=\{0\}$} (A);
+\draw[->] (A) to[out=200,in=160,looseness=7] node[left,font=\small] {$H_0=\{0,1\}$} (A);
+\draw[->] (B) to[out=20,in=-20,looseness=7] node[right,font=\small,align=left] {$H_1=\{0,1,4,8,16,\dots\}$} (B);
+\node[font=\footnotesize,align=center] at (2.1,0.35) {degree $3$ occurs from $A$ to $B$; degree $6$ does not,\\ although $4,8\in H_1$ and $3\cdot 4\in S_{AB}$};
+\begin{scope}[xshift=9.6cm,yshift=0.6cm]
+\node[font=\small,align=center] at (2.5,4.35) {(b) Exact: least power $5^e$ with $5^e(1,1)P$ integral};
+\draw[->] (-0.1,0) -- (5.7,0) node[right,font=\scriptsize] {$r$};
+\fill[gray!55] (0.00,0) rectangle (0.40,0.456);\draw (0.00,0) rectangle (0.40,0.456);\node[font=\scriptsize,rotate=90,anchor=west] at (0.20,0.506) {1,023};\node[font=\scriptsize] at (0.20,-0.25) {0};
+\fill[gray!55] (0.55,0) rectangle (0.95,1.142);\draw (0.55,0) rectangle (0.95,1.142);\node[font=\scriptsize,rotate=90,anchor=west] at (0.75,1.192) {2,560};\node[font=\scriptsize] at (0.75,-0.25) {1};
+\fill[gray!55] (1.10,0) rectangle (1.50,2.027);\draw (1.10,0) rectangle (1.50,2.027);\node[font=\scriptsize,rotate=90,anchor=west] at (1.30,2.077) {4,544};\node[font=\scriptsize] at (1.30,-0.25) {2};
+\fill[gray!55] (1.65,0) rectangle (2.05,2.813);\draw (1.65,0) rectangle (2.05,2.813);\node[font=\scriptsize,rotate=90,anchor=west] at (1.85,2.863) {6,304};\node[font=\scriptsize] at (1.85,-0.25) {3};
+\fill[gray!55] (2.20,0) rectangle (2.60,3.200);\draw (2.20,0) rectangle (2.60,3.200);\node[font=\scriptsize,rotate=90,anchor=west] at (2.40,3.250) {7,172};\node[font=\scriptsize] at (2.40,-0.25) {4};
+\fill[gray!55] (2.75,0) rectangle (3.15,3.035);\draw (2.75,0) rectangle (3.15,3.035);\node[font=\scriptsize,rotate=90,anchor=west] at (2.95,3.085) {6,802};\node[font=\scriptsize] at (2.95,-0.25) {5};
+\fill[gray!55] (3.30,0) rectangle (3.70,2.392);\draw (3.30,0) rectangle (3.70,2.392);\node[font=\scriptsize,rotate=90,anchor=west] at (3.50,2.442) {5,360};\node[font=\scriptsize] at (3.50,-0.25) {6};
+\fill[gray!55] (3.85,0) rectangle (4.25,1.528);\draw (3.85,0) rectangle (4.25,1.528);\node[font=\scriptsize,rotate=90,anchor=west] at (4.05,1.578) {3,424};\node[font=\scriptsize] at (4.05,-0.25) {7};
+\fill[gray!55] (4.40,0) rectangle (4.80,0.742);\draw (4.40,0) rectangle (4.80,0.742);\node[font=\scriptsize,rotate=90,anchor=west] at (4.60,0.792) {1,664};\node[font=\scriptsize] at (4.60,-0.25) {8};
+\fill[gray!55] (4.95,0) rectangle (5.35,0.228);\draw (4.95,0) rectangle (5.35,0.228);\node[font=\scriptsize,rotate=90,anchor=west] at (5.15,0.278) {512};\node[font=\scriptsize] at (5.15,-0.25) {9};
+\node[font=\scriptsize,align=center] at (2.6,-0.7) {number $r$ of inverse letters; in all 39,365 reduced words\\ of length $\le 9$ the exponent is $e=r$ (bar height: number of words)};
+\end{scope}
+\end{tikzpicture}
+\end{document}

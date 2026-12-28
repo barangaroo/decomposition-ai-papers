@@ -1,4 +1,4 @@
-# All 246 papers by field
+# All 247 papers by field
 
 Grouped by field, then by topic, newest first. Every row links to the files here, the DOI and the web page.
 
@@ -13,7 +13,7 @@ Grouped by field, then by topic, newest first. Every row links to the files here
 - [Probability and Stochastic Geometry](#probability-and-stochastic-geometry) (7)
 - [Optimization and Machine Learning](#optimization-and-machine-learning) (6)
 - [Algorithms and Data Structures](#algorithms-and-data-structures) (1)
-- [Other](#other) (16)
+- [Other](#other) (17)
 
 ## Tensor Rank and Algebraic Complexity
 
@@ -449,10 +449,11 @@ Grouped by field, then by topic, newest first. Every row links to the files here
 
 ## Other
 
-### Other (16)
+### Other (17)
 
 | Published | Title | DOI | Web |
 |---|---|---|---|
+| 2026-12-28 | [Which tables of mapping degrees occur between closed manifolds? Program-listed tables occur exactly when they obey the constant-map, identity and composition conditions](records/2026-12-28-which-tables-of-mapping-degrees-occur-between-closed-manifol-25713830) | [10.5281/zenodo.25713830](https://doi.org/10.5281/zenodo.25713830) | [page](https://decomposition.ai/papers/composition-closed-tables-of-mapping-degrees/) |
 | 2026-12-28 | [Discrete convexity of logistic matroid indirect utility and rank bounds for rounded matrices with modular errors](records/2026-12-28-discrete-convexity-of-logistic-matroid-indirect-utility-and-25701269) | [10.5281/zenodo.25701269](https://doi.org/10.5281/zenodo.25701269) | [page](https://decomposition.ai/papers/atg-economics/) |
 | 2026-12-28 | [When can many copies replace a catalyst in transforming bipartite pure entangled states? An exact criterion for every finite-dimensional target](records/2026-12-28-when-can-many-copies-replace-a-catalyst-in-transforming-bipa-25700254) | [10.5281/zenodo.25700254](https://doi.org/10.5281/zenodo.25700254) | [page](https://decomposition.ai/papers/many-copies-versus-entanglement-catalysts/) |
 | 2026-12-28 | [Projective Pseudoline Arrangements Whose Projective Arrangement Graphs Need Four Colours: Infinitely Many, and None With 7 to 11 Pseudolines](records/2026-12-28-projective-pseudoline-arrangements-whose-projective-arrangem-25699696) | [10.5281/zenodo.25699696](https://doi.org/10.5281/zenodo.25699696) | [page](https://decomposition.ai/papers/projective-arrangement-graphs-need-four-colours/) |
