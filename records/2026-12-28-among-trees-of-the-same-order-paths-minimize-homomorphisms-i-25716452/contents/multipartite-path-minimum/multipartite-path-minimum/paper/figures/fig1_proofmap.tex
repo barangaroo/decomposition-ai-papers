@@ -1,0 +1,34 @@
+\documentclass[border=3pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\large,
+  box/.style={draw,line width=0.8pt,align=center,rounded corners=2pt,inner sep=4pt,text width=4.3cm,fill=white},
+  comp/.style={box,double,double distance=1.6pt},
+  arr/.style={-{Stealth[length=2.6mm]},line width=0.7pt}]
+\node[comp] (t3) at (0.00,0.00) {\textbf{Theorem 3}\\three colours\\137 tests};
+\node[box] (t5) at (5.00,0.00) {\textbf{Theorem 5}\\spectral condition\\$\max a_i\le\lambda/2$, any $r$};
+\node[box] (lem) at (10.00,0.00) {\textbf{Lemmas 10--16}\\lightest colour, profiles,\\merge identity,\\smallest failure};
+\node[box] (l17) at (15.00,0.00) {\textbf{Lemma 17}\\variance bound, $r\ge5$};
+\node[comp] (t4) at (2.50,-3.00) {\textbf{Theorem 4}\\four colours\\2,910 tests};
+\node[box] (t6) at (12.50,-3.00) {\textbf{Theorem 6}\\finite test for a\\given list, $r\ge5$};
+\node[box] (l18) at (17.50,-3.00) {\textbf{Lemma 18}\\grouping equal weights};
+\node[comp] (t2) at (5.00,-6.00) {\textbf{Theorem 2}\\five or six colours\\764 + 1,625 tests};
+\node[comp] (t1) at (12.50,-6.00) {\textbf{Theorem 1}\\at most four distinct\\weights, any $r\ge3$\\2,254 tests};
+\node[box,text width=6.4cm] (c7) at (8.75,-9.00) {\textbf{Corollary 7}\\the complete multipartite graphs\\of Theorems 1--5 are Hoffman--London};
+\draw[arr] (t3) -- (t4);
+\draw[arr] (t5) -- (t4);
+\draw[arr] (lem) -- (t4);
+\draw[arr] (t5) -- (t6);
+\draw[arr] (lem) -- (t6);
+\draw[arr] (l17) -- (t6);
+\draw[arr] (t4) -- (t2);
+\draw[arr] (t6) -- (t2);
+\draw[arr] (t4) -- (t1);
+\draw[arr] (t6) -- (t1);
+\draw[arr] (l18) -- (t1);
+\draw[arr] (t2) -- (c7);
+\draw[arr] (t1) -- (c7);
+\draw[arr] (t5.south east) -- (8.6,-4.6) -- (c7.north);
+\end{tikzpicture}
+\end{document}
