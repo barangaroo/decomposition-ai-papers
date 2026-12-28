@@ -1,8 +1,8 @@
 # Mathematics papers by Aditya Reddy Pullagurla: proofs, certificates and verifiers
 
-[![ORCID](https://img.shields.io/badge/ORCID-0009--0005--2870--4637-a6ce39)](https://orcid.org/0009-0005-2870-4637) ![Papers](https://img.shields.io/badge/papers-247-blue) [![Website](https://img.shields.io/badge/web-decomposition.ai%2Fpapers-black)](https://decomposition.ai/papers/)
+[![ORCID](https://img.shields.io/badge/ORCID-0009--0005--2870--4637-a6ce39)](https://orcid.org/0009-0005-2870-4637) ![Papers](https://img.shields.io/badge/papers-248-blue) [![Website](https://img.shields.io/badge/web-decomposition.ai%2Fpapers-black)](https://decomposition.ai/papers/)
 
-247 research papers by Aditya Reddy Pullagurla, each with its full verification package: exact certificates, independent verifier programs (Python, C++) and Lean 4 proofs. Every paper has a permanent DOI on Zenodo and a page at [decomposition.ai/papers](https://decomposition.ai/papers/).
+248 research papers by Aditya Reddy Pullagurla, each with its full verification package: exact certificates, independent verifier programs (Python, C++) and Lean 4 proofs. Every paper has a permanent DOI on Zenodo and a page at [decomposition.ai/papers](https://decomposition.ai/papers/).
 
 Topics include: computer-assisted proof, lean 4, tensor rank, formal verification, bilinear complexity, border rank, finite fields, interval arithmetic, discrete geometry, hadwiger covering problem, exact certificates, exact arithmetic, tensor decomposition, illumination, comon's conjecture, waring rank, voronoi cell, exact rational arithmetic, bodies of constant width, cubic forms, symmetric border rank, secant varieties, conditional result, hadwiger-nelson problem, lattice coloring, e8 lattice, chromatic number of euclidean space, polynomial multiplication, mathlib, convex bodies, homothetic covering, convex geometry, polynomial interpolation, chromatic number, lattice covering, packing-covering constant, independent verification, illumination problem, x-ray number, sat.
 
@@ -30,15 +30,16 @@ Lattice colourings of Euclidean space with no two points at distance 1 in the sa
 | [Probability and Stochastic Geometry](INDEX.md#probability-and-stochastic-geometry) | 7 | Random Topology, Comparison of Experiments |
 | [Optimization and Machine Learning](INDEX.md#optimization-and-machine-learning) | 6 | Optimization & Dynamics, Machine Learning & Formal |
 | [Algorithms and Data Structures](INDEX.md#algorithms-and-data-structures) | 1 | Data Structure Lower Bounds |
-| [Other](INDEX.md#other) | 17 | Other |
+| [Other](INDEX.md#other) | 18 | Other |
 
 ## Find a paper
 
-- **[INDEX.md](INDEX.md)**: all 247 papers grouped by field and topic, with DOIs.
+- **[INDEX.md](INDEX.md)**: all 248 papers grouped by field and topic, with DOIs.
 - **records/**: one folder per paper. Each has the files exactly as on Zenodo (MD5 checked), a README with the abstract, BibTeX and links, and any zip archive unpacked under `contents/` so code and proofs can be read here. Unpacked files over 5 MB stay in the zip and are listed in `OMITTED_LARGE_FILES.txt`.
 
 ## Latest papers
 
+- [Among trees of the same order, paths minimize homomorphisms into complete multipartite graphs with at most four distinct part sizes](records/2026-12-28-among-trees-of-the-same-order-paths-minimize-homomorphisms-i-25716452) (2026-12-28, [doi:10.5281/zenodo.25716452](https://doi.org/10.5281/zenodo.25716452))
 - [Which tables of mapping degrees occur between closed manifolds? Program-listed tables occur exactly when they obey the constant-map, identity and composition conditions](records/2026-12-28-which-tables-of-mapping-degrees-occur-between-closed-manifol-25713830) (2026-12-28, [doi:10.5281/zenodo.25713830](https://doi.org/10.5281/zenodo.25713830))
 - [Which numbers of independent draws make one sum's expected shortfall dominate another's? Any addition-closed set, for every power at once](records/2026-12-28-which-numbers-of-independent-draws-make-one-sum-s-expected-s-25712125) (2026-12-28, [doi:10.5281/zenodo.25712125](https://doi.org/10.5281/zenodo.25712125))
 - [Near-minimizers of the even functional Mahler inequality are linearly L¹-close to extremizers, with sharp exponent](records/2026-12-28-near-minimizers-of-the-even-functional-mahler-inequality-are-25707626) (2026-12-28, [doi:10.5281/zenodo.25707626](https://doi.org/10.5281/zenodo.25707626))
@@ -63,9 +64,8 @@ Lattice colourings of Euclidean space with no two points at distance 1 in the sa
 - [Twenty-four translates of any subspace of at least 31999/32000 of the full dimension span each irreducible SL₃(ℂ) representation](records/2026-12-26-twenty-four-translates-of-any-subspace-of-at-least-31999-320-25650977) (2026-12-26, [doi:10.5281/zenodo.25650977](https://doi.org/10.5281/zenodo.25650977))
 - [Explicit numerical bounds for 4-full values of integer polynomials, assuming OpenAI's Lean-checked spectral inequality](records/2026-12-26-explicit-numerical-bounds-for-4-full-values-of-integer-polyn-25649454) (2026-12-26, [doi:10.5281/zenodo.25649454](https://doi.org/10.5281/zenodo.25649454))
 - [New bounds and exact values in extremal graph theory, Ramsey theory and combinatorial design (computer-assisted)](records/2026-12-24-new-bounds-and-exact-values-in-extremal-graph-theory-ramsey-25607898) (2026-12-24, [doi:10.5281/zenodo.25607898](https://doi.org/10.5281/zenodo.25607898))
-- [The chromatic number of ℝ²⁸ is at most 529·7¹²](records/2026-12-24-the-chromatic-number-of-is-at-most-529-7-25601811) (2026-12-24, [doi:10.5281/zenodo.25601811](https://doi.org/10.5281/zenodo.25601811))
 
-[All 247 papers →](INDEX.md)
+[All 248 papers →](INDEX.md)
 
 ## Citing
 
