@@ -1,9 +1,9 @@
-# All 244 papers by field
+# All 245 papers by field
 
 Grouped by field, then by topic, newest first. Every row links to the files here, the DOI and the web page.
 
 - [Tensor Rank and Algebraic Complexity](#tensor-rank-and-algebraic-complexity) (59)
-- [Geometry, Lattices and Coverings](#geometry-lattices-and-coverings) (52)
+- [Geometry, Lattices and Coverings](#geometry-lattices-and-coverings) (53)
 - [Combinatorics](#combinatorics) (29)
 - [Algebra and Representation Theory](#algebra-and-representation-theory) (23)
 - [Quantum Information and Physics](#quantum-information-and-physics) (22)
@@ -162,18 +162,19 @@ Grouped by field, then by topic, newest first. Every row links to the files here
 | 2026-11-25 | [The chromatic number of ℝ⁶ is at most 320](records/2026-11-25-the-chromatic-number-of-is-at-most-320-24521608) | [10.5281/zenodo.24521608](https://doi.org/10.5281/zenodo.24521608) | [page](https://decomposition.ai/papers/chi-r6-320/) |
 | 2026-11-25 | [The chromatic number of ℝ⁵ is at most 124](records/2026-11-25-the-chromatic-number-of-is-at-most-124-24521413) | [10.5281/zenodo.24521413](https://doi.org/10.5281/zenodo.24521413) | [page](https://decomposition.ai/papers/chi-r5-124/) |
 
+### Convex Geometry (2)
+
+| Published | Title | DOI | Web |
+|---|---|---|---|
+| 2026-12-28 | [Near-minimizers of the even functional Mahler inequality are linearly L¹-close to extremizers, with sharp exponent](records/2026-12-28-near-minimizers-of-the-even-functional-mahler-inequality-are-25707626) | [10.5281/zenodo.25707626](https://doi.org/10.5281/zenodo.25707626) | [page](https://decomposition.ai/papers/even-functional-mahler-linear-stability/) |
+| 2026-12-14 | [Fixed-Dimension Perspective-Cone Reduction and Equality Cases of the General Functional Mahler Inequality](records/2026-12-14-fixed-dimension-perspective-cone-reduction-and-equality-case-25183924) | [10.5281/zenodo.25183924](https://doi.org/10.5281/zenodo.25183924) | [page](https://decomposition.ai/papers/functional-mahler-equality/) |
+
 ### Forbidden Intervals (2)
 
 | Published | Title | DOI | Web |
 |---|---|---|---|
 | 2026-12-24 | [An 11-colouring of the plane with no two points of the same colour at distance between 1 and 1.73724](records/2026-12-24-an-11-colouring-of-the-plane-with-no-two-points-of-the-same-25592511) | [10.5281/zenodo.25592511](https://doi.org/10.5281/zenodo.25592511) | [page](https://decomposition.ai/papers/plane-11-colouring-interval/) |
 | 2026-11-25 | [Colorings of ℝᵈ, d = 4, …, 7, avoiding a forbidden interval of distances](records/2026-11-25-colorings-of-d-4-7-avoiding-a-forbidden-interval-of-distance-24526911) | [10.5281/zenodo.24526911](https://doi.org/10.5281/zenodo.24526911) | [page](https://decomposition.ai/papers/forbidden-interval-colorings-4-7/) |
-
-### Convex Geometry (1)
-
-| Published | Title | DOI | Web |
-|---|---|---|---|
-| 2026-12-14 | [Fixed-Dimension Perspective-Cone Reduction and Equality Cases of the General Functional Mahler Inequality](records/2026-12-14-fixed-dimension-perspective-cone-reduction-and-equality-case-25183924) | [10.5281/zenodo.25183924](https://doi.org/10.5281/zenodo.25183924) | [page](https://decomposition.ai/papers/functional-mahler-equality/) |
 
 ## Combinatorics
 

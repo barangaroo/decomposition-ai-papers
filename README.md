@@ -1,10 +1,10 @@
 # Mathematics papers by Aditya Reddy Pullagurla: proofs, certificates and verifiers
 
-[![ORCID](https://img.shields.io/badge/ORCID-0009--0005--2870--4637-a6ce39)](https://orcid.org/0009-0005-2870-4637) ![Papers](https://img.shields.io/badge/papers-244-blue) [![Website](https://img.shields.io/badge/web-decomposition.ai%2Fpapers-black)](https://decomposition.ai/papers/)
+[![ORCID](https://img.shields.io/badge/ORCID-0009--0005--2870--4637-a6ce39)](https://orcid.org/0009-0005-2870-4637) ![Papers](https://img.shields.io/badge/papers-245-blue) [![Website](https://img.shields.io/badge/web-decomposition.ai%2Fpapers-black)](https://decomposition.ai/papers/)
 
-244 research papers by Aditya Reddy Pullagurla, each with its full verification package: exact certificates, independent verifier programs (Python, C++) and Lean 4 proofs. Every paper has a permanent DOI on Zenodo and a page at [decomposition.ai/papers](https://decomposition.ai/papers/).
+245 research papers by Aditya Reddy Pullagurla, each with its full verification package: exact certificates, independent verifier programs (Python, C++) and Lean 4 proofs. Every paper has a permanent DOI on Zenodo and a page at [decomposition.ai/papers](https://decomposition.ai/papers/).
 
-Topics include: computer-assisted proof, lean 4, tensor rank, formal verification, bilinear complexity, border rank, finite fields, interval arithmetic, discrete geometry, hadwiger covering problem, exact certificates, exact arithmetic, tensor decomposition, illumination, comon's conjecture, waring rank, voronoi cell, exact rational arithmetic, bodies of constant width, cubic forms, symmetric border rank, secant varieties, conditional result, hadwiger-nelson problem, lattice coloring, e8 lattice, chromatic number of euclidean space, polynomial multiplication, mathlib, convex bodies, homothetic covering, polynomial interpolation, chromatic number, lattice covering, packing-covering constant, independent verification, illumination problem, x-ray number, sat, convex geometry.
+Topics include: computer-assisted proof, lean 4, tensor rank, formal verification, bilinear complexity, border rank, finite fields, interval arithmetic, discrete geometry, hadwiger covering problem, exact certificates, exact arithmetic, tensor decomposition, illumination, comon's conjecture, waring rank, voronoi cell, exact rational arithmetic, bodies of constant width, cubic forms, symmetric border rank, secant varieties, conditional result, hadwiger-nelson problem, lattice coloring, e8 lattice, chromatic number of euclidean space, polynomial multiplication, mathlib, convex bodies, homothetic covering, convex geometry, polynomial interpolation, chromatic number, lattice covering, packing-covering constant, independent verification, illumination problem, x-ray number, sat.
 
 ## Flagship: The chromatic numbers of ℝ⁵, ℝ⁶ and ℝ⁷ are at most 124, 320 and 832
 
@@ -20,7 +20,7 @@ Lattice colourings of Euclidean space with no two points at distance 1 in the sa
 | Field | Papers | Topics |
 |---|---|---|
 | [Tensor Rank and Algebraic Complexity](INDEX.md#tensor-rank-and-algebraic-complexity) | 59 | Tensor Rank, Rigidity & Complexity, SO(3) Kernels |
-| [Geometry, Lattices and Coverings](INDEX.md#geometry-lattices-and-coverings) | 52 | Lattice Coverings, Hadwiger & Illumination, Discrete Geometry, Chromatic Number, Forbidden Intervals, Convex Geometry |
+| [Geometry, Lattices and Coverings](INDEX.md#geometry-lattices-and-coverings) | 53 | Lattice Coverings, Hadwiger & Illumination, Discrete Geometry, Chromatic Number, Convex Geometry, Forbidden Intervals |
 | [Combinatorics](INDEX.md#combinatorics) | 29 | Additive Combinatorics, Extremal Combinatorics, Graphs and Networks, Symbolic Combinatorics, Ramsey Theory |
 | [Algebra and Representation Theory](INDEX.md#algebra-and-representation-theory) | 23 | Algebra & Geometry, Representation Theory, Polynomial Interpolation & Codes, Operator Algebras, Quantum Categories, Universal Algebra |
 | [Quantum Information and Physics](INDEX.md#quantum-information-and-physics) | 22 | Quantum Control & Optics, Quantum Information, Mathematical Physics, Quantum Algorithms |
@@ -34,11 +34,12 @@ Lattice colourings of Euclidean space with no two points at distance 1 in the sa
 
 ## Find a paper
 
-- **[INDEX.md](INDEX.md)**: all 244 papers grouped by field and topic, with DOIs.
+- **[INDEX.md](INDEX.md)**: all 245 papers grouped by field and topic, with DOIs.
 - **records/**: one folder per paper. Each has the files exactly as on Zenodo (MD5 checked), a README with the abstract, BibTeX and links, and any zip archive unpacked under `contents/` so code and proofs can be read here. Unpacked files over 5 MB stay in the zip and are listed in `OMITTED_LARGE_FILES.txt`.
 
 ## Latest papers
 
+- [Near-minimizers of the even functional Mahler inequality are linearly L¹-close to extremizers, with sharp exponent](records/2026-12-28-near-minimizers-of-the-even-functional-mahler-inequality-are-25707626) (2026-12-28, [doi:10.5281/zenodo.25707626](https://doi.org/10.5281/zenodo.25707626))
 - [At which sample sizes can one two-state statistical experiment be more informative than another? All possible patterns for finite and bounded observations](records/2026-12-28-at-which-sample-sizes-can-one-two-state-statistical-experime-25707161) (2026-12-28, [doi:10.5281/zenodo.25707161](https://doi.org/10.5281/zenodo.25707161))
 - [Discrete convexity of logistic matroid indirect utility and rank bounds for rounded matrices with modular errors](records/2026-12-28-discrete-convexity-of-logistic-matroid-indirect-utility-and-25701269) (2026-12-28, [doi:10.5281/zenodo.25701269](https://doi.org/10.5281/zenodo.25701269))
 - [When can many copies replace a catalyst in transforming bipartite pure entangled states? An exact criterion for every finite-dimensional target](records/2026-12-28-when-can-many-copies-replace-a-catalyst-in-transforming-bipa-25700254) (2026-12-28, [doi:10.5281/zenodo.25700254](https://doi.org/10.5281/zenodo.25700254))
@@ -63,9 +64,8 @@ Lattice colourings of Euclidean space with no two points at distance 1 in the sa
 - [The chromatic number of ℝ²⁸ is at most 529·7¹²](records/2026-12-24-the-chromatic-number-of-is-at-most-529-7-25601811) (2026-12-24, [doi:10.5281/zenodo.25601811](https://doi.org/10.5281/zenodo.25601811))
 - [Zero-error codes for odd-cycle channels: smaller upper bounds for cycles of length 2ᵈ+1 and for powers of the nine-cycle](records/2026-12-24-zero-error-codes-for-odd-cycle-channels-smaller-upper-bounds-25601809) (2026-12-24, [doi:10.5281/zenodo.25601809](https://doi.org/10.5281/zenodo.25601809))
 - [Kernel-checked Lean 4 proofs that the chromatic numbers of ℝ⁵, ℝ⁶ and ℝ⁷ are at most 124, 320 and 832](records/2026-12-24-kernel-checked-lean-4-proofs-that-the-chromatic-numbers-of-a-25601808) (2026-12-24, [doi:10.5281/zenodo.25601808](https://doi.org/10.5281/zenodo.25601808))
-- [Eight least-squares updates from a structured start with prescribed ties fit perturbed rank-r tensors exactly at the least exact width 2r−1, r≥16](records/2026-12-24-eight-least-squares-updates-from-a-structured-start-with-pre-25598124) (2026-12-24, [doi:10.5281/zenodo.25598124](https://doi.org/10.5281/zenodo.25598124))
 
-[All 244 papers →](INDEX.md)
+[All 245 papers →](INDEX.md)
 
 ## Citing
 
