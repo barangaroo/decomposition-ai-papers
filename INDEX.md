@@ -1,4 +1,4 @@
-# All 248 papers by field
+# All 249 papers by field
 
 Grouped by field, then by topic, newest first. Every row links to the files here, the DOI and the web page.
 
@@ -13,7 +13,7 @@ Grouped by field, then by topic, newest first. Every row links to the files here
 - [Probability and Stochastic Geometry](#probability-and-stochastic-geometry) (7)
 - [Optimization and Machine Learning](#optimization-and-machine-learning) (6)
 - [Algorithms and Data Structures](#algorithms-and-data-structures) (1)
-- [Other](#other) (18)
+- [Other](#other) (19)
 
 ## Tensor Rank and Algebraic Complexity
 
@@ -449,10 +449,11 @@ Grouped by field, then by topic, newest first. Every row links to the files here
 
 ## Other
 
-### Other (18)
+### Other (19)
 
 | Published | Title | DOI | Web |
 |---|---|---|---|
+| 2026-12-29 | [The Hikami and Ahlgren–Kim–Lovejoy q-series have strictly positive integer coefficients under the substitutions 1−q, 1/(1+q) and (1−q)/(1+q)](records/2026-12-29-the-hikami-and-ahlgren-kim-lovejoy-q-series-have-strictly-po-25725718) | [10.5281/zenodo.25725718](https://doi.org/10.5281/zenodo.25725718) | [page](https://decomposition.ai/papers/hikami-akl-positivity/) |
 | 2026-12-28 | [Among trees of the same order, paths minimize homomorphisms into complete multipartite graphs with at most four distinct part sizes](records/2026-12-28-among-trees-of-the-same-order-paths-minimize-homomorphisms-i-25716452) | [10.5281/zenodo.25716452](https://doi.org/10.5281/zenodo.25716452) | [page](https://decomposition.ai/papers/multipartite-path-minimum/) |
 | 2026-12-28 | [Which tables of mapping degrees occur between closed manifolds? Program-listed tables occur exactly when they obey the constant-map, identity and composition conditions](records/2026-12-28-which-tables-of-mapping-degrees-occur-between-closed-manifol-25713830) | [10.5281/zenodo.25713830](https://doi.org/10.5281/zenodo.25713830) | [page](https://decomposition.ai/papers/composition-closed-tables-of-mapping-degrees/) |
 | 2026-12-28 | [Discrete convexity of logistic matroid indirect utility and rank bounds for rounded matrices with modular errors](records/2026-12-28-discrete-convexity-of-logistic-matroid-indirect-utility-and-25701269) | [10.5281/zenodo.25701269](https://doi.org/10.5281/zenodo.25701269) | [page](https://decomposition.ai/papers/atg-economics/) |
