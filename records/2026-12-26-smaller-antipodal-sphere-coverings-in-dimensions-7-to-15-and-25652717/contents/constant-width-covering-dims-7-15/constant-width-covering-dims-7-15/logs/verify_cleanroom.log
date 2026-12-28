@@ -1,0 +1,41 @@
+# python3 verify_cleanroom.py  (fresh unzip, 2026-12-26T09:10Z, arm64, Python 3.15.3)
+=== SECOND EXACT VERIFIER (Bareiss + lrs + explicit points) ===
+
+1. Baseline:
+  [BASELINE] Bondarenko-Prymak-Radchenko Thm. 1, w_7..w_15 = [112, 240, 470, 692, 2024, 3832, 7074, 11132, 16442]
+
+2. Young-subgroup example with r = 2:
+  [COUNTEREXAMPLE VERIFIED] G = S_2 x S_2 (d=4): A_H^T lam^+ = e_1 & A_H^T lam^- = -e_4 hold, yet t*(0,0,1,1) in P_Q for all t>=0 and A subset u^perp (0 not in int(conv(A))).
+
+3. Verification of the new bounds d = 7..15 (Explicit Orbits + Bareiss + Lemma 5 + LRS + Brute-Force Probes):
+  d= 7 (d7_w98    ): |A|=   98 < BPR   112 | m=13 | V=  76 (excess1= 0) | E_dir=  532 (sym+conn OK) | s0_Q=0.436368 > 0.42857 | LRS=MATCH | probes=25+worst OK (0.03s)
+  d= 8 (d8_w200   ): |A|=  200 < BPR   240 | m=16 | V= 139 (excess1= 0) | E_dir= 1112 (sym+conn OK) | s0_Q=0.438509 > 0.43750 | LRS=MATCH | probes=25+worst OK (0.06s)
+  d= 9 (d9_w330   ): |A|=  330 < BPR   470 | m=16 | V= 168 (excess1= 0) | E_dir= 1512 (sym+conn OK) | s0_Q=0.448768 > 0.44444 | LRS=MATCH | probes=25+worst OK (0.09s)
+  d=10 (d10_w524  ): |A|=  524 < BPR   692 | m=18 | V= 221 (excess1=12) | E_dir= 2234 (sym+conn OK) | s0_Q=0.453941 > 0.45000 | LRS=MATCH | probes=25+worst OK (0.14s)
+  d=11 (d11_w990  ): |A|=  990 < BPR  2024 | m=18 | V= 416 (excess1= 0) | E_dir= 4576 (sym+conn OK) | s0_Q=0.456501 > 0.45455 | LRS=MATCH | probes=25+worst OK (0.31s)
+  d=12 (d12_w2094 ): |A|= 2094 < BPR  3832 | m=24 | V=1237 (excess1=12) | E_dir=14904 (sym+conn OK) | s0_Q=0.467630 > 0.45833 | LRS=MATCH | probes=25+worst OK (1.08s)
+  d=13 (d13_w3510 ): |A|= 3510 < BPR  7074 | m=24 | V=1972 (excess1= 0) | E_dir=25636 (sym+conn OK) | s0_Q=0.465768 > 0.46154 | LRS=MATCH | probes=25+worst OK (2.14s)
+  d=14 (d14_w8556 ): |A|= 8556 < BPR 11132 | m=25 | V=2876 (excess1= 0) | E_dir=40264 (sym+conn OK) | s0_Q=0.465223 > 0.46429 | LRS=MATCH | probes=25+worst OK (3.81s)
+  d=15 (d15_w14620): |A|=14620 < BPR 16442 | m=27 | V=3600 (excess1= 0) | E_dir=54000 (sym+conn OK) | s0_Q=0.479552 > 0.46667 | LRS=MATCH | probes=25+worst OK (5.70s)
+  TOTALS (d=7..15): 30922 explicit sphere points, 10705 vertices, 144770 symmetric directed edges.
+
+4. Verification of the BPR base cases (d = 7, 8):
+  BASE bpr_d7_w112     (d=7): |A|=112 | m=15 | V= 97 (excess1= 1) | E_dir= 688 | s0_Q=0.438668 > 0.42857 | LRS=MATCH (0.03s)
+  BASE bpr_d8_w240_E8  (d=8): |A|=240 | m=16 | V=103 (excess1=13) | E_dir= 882 | s0_Q=0.499977 > 0.43750 | LRS=MATCH (0.05s)
+
+5. Mutation tests (10 required):
+  [MUTANT KILLED] M1_drop_vertex_d7 -> Incomplete 1-skeleton at d=7: neighbor missing from V!
+  [MUTANT KILLED] M2_infeasible_vertex_d7 -> Infeasible vertex at d=7, constraint 0: D*slack=-1
+  [MUTANT KILLED] M2b_interior_nonvertex_rank_fail_d7 -> Active rank 0 < d=7: not an extreme point!
+  [MUTANT KILLED] M3_valid_polytope_threshold_breach -> COVERING THRESHOLD BREACHED at d=7: max ||v||^2 = 1930993945/303038464 >= 7/3
+  [MUTANT KILLED] M4_weakened_norm_ceiling -> UNSOUND norm ceiling: R^2=11274192400 < S^2 ||v||^2=11274289152
+  [MUTANT KILLED] M5_corrupt_farkas_identity -> A^T lam^+ != e_1 at coord 0: 0
+  [MUTANT KILLED] M6_signed_exact_farkas_negative -> Negative multiplier in lam^-: -49152000/7
+  [MUTANT KILLED] M7_scaled_negated_permuted_dup_orbit -> Duplicate normalized unit vector detected across orbits at d=7: (-6, -1, -1, -1, -1, -1, -1)
+  [MUTANT KILLED] M8_drop_excess1_vertex_d10 -> Incomplete 1-skeleton at d=10: neighbor missing from V!
+  [MUTANT KILLED] M9_python_minus_O_refusal -> rc=1
+
+SECOND VERIFIER COMPLETE: 9 dims + 2 bases + 10/10 mutants + r=2 example verified in 13.58s.
+real 13.61
+user 13.42
+sys 0.14

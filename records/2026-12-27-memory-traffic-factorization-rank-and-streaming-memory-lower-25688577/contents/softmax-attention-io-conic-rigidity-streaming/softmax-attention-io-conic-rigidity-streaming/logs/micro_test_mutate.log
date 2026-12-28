@@ -1,0 +1,27 @@
+# python3 micro_test.py --mutate; rc=$?; test $rc -eq 1  (fresh unzip, 2026-12-27T11:13Z, arm64)
+[KILLED] p1_lemma_a_drop_hess: 
+[KILLED] p1_hessian_column_truncation: Lemma I.1 composition with m = 3 does not reproduce the product a*c
+[KILLED] p1_split3a_nonzero_sum: Split 3A (rem=0) mismatch at (0,0)
+[KILLED] p1_thm2_noninjective_exp: 
+[KILLED] p1_amgm_bad_const: 
+[KILLED] p2_rho1_false_lb: MUTATION KILLED: A_6(1) has exact nonnegative rank <= 15 = C(6,2)!
+[KILLED] p2_hypercontractivity_bad_p: MUTATION KILLED: p=1+rho/2 fails ((7/5)^5 > 2^(5/3))
+[KILLED] p2_psd_k1_bad_err: MUTATION KILLED: k=1 PSD L1 error = 1.0487 >> 0.01
+[KILLED] p2_signed_drop_eps_half_guard: MUTATION KILLED: at eps = 1 the zero matrix (rank 0) is admissible, so Theorem II.2C(2) cannot hold with eps <= 1; it is proved when eps <= 1 - c for a constant c > 0 not depending on d (uniform separation from 1, a sufficient condition)
+[KILLED] p2_crossover_undirected_rounding: MUTATION KILLED: the certified lower bound 120.2448... is below the claimed 120.25 and the certified upper bound 111.4621... exceeds the claimed 111.46; directed rounding gives 120.24 and 111.47
+[KILLED] p2_butterfly_two_adds: butterfly count: 768 additions != N log2 N = 384
+[KILLED] p3_hypercube_missing_w: MUTATION KILLED: 1 - p > exp(-2 alpha^2) (factor w missing)
+[KILLED] p2_sink_wrong_denominator: MUTATION KILLED: the sink changes the denominator to A 1_{N2} + e^s 1_{N1}
+[KILLED] p3_hypergeom_drop_plus1: 
+[KILLED] p3_schwarz_bad_delta: MUTATION KILLED: Schwarz base 2.473531 >= 1 at delta=0.00010
+[KILLED] p3_drop_q_plus_b: MUTATION KILLED: dropping /(q+b) gives 1.7410 > 1 on [[1,8],[1/8,1]]
+[KILLED] p3_e4m3_lattice_b3: MUTATION KILLED: FP8 E4M3 values (subnormals down to 2^-9) do not lie in 2^-3 Z
+[KILLED] p4_singular_T: MUTATION KILLED: Wishart sigma_min=0.000e+00 < 0.25 at T=2
+[KILLED] p4_n1_attn_false_lb: MUTATION KILLED: n=1 Attention uses only 8 bits << 2000!
+[KILLED] p4_index_bad_snr: MUTATION KILLED: mutate_bad_snr acc_kde=0.000
+[KILLED] p4_cheb_bad_const: MUTATION KILLED: c_Cheb=1.8 gives rel_err >= 1.38e+9
+[KILLED] p4_clow_upward_rounding: MUTATION KILLED: c(1.268) = 0.5825828593 < 0.58258286
+MUTATIONS_KILLED: 22/22 deliberately false variants rejected.
+real 9.42
+user 9.09
+sys 0.13

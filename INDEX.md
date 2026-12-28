@@ -1,4 +1,4 @@
-# All 227 papers by field
+# All 244 papers by field
 
 Grouped by field, then by topic, newest first. Every row links to the files here, the DOI and the web page.
 
@@ -11,8 +11,9 @@ Grouped by field, then by topic, newest first. Every row links to the files here
 - [Formal Verification](#formal-verification) (9)
 - [Number Theory](#number-theory) (9)
 - [Optimization and Machine Learning](#optimization-and-machine-learning) (6)
-- [Probability and Stochastic Geometry](#probability-and-stochastic-geometry) (5)
+- [Probability and Stochastic Geometry](#probability-and-stochastic-geometry) (6)
 - [Algorithms and Data Structures](#algorithms-and-data-structures) (1)
+- [Other](#other) (16)
 
 ## Tensor Rank and Algebraic Complexity
 
@@ -74,7 +75,7 @@ Grouped by field, then by topic, newest first. Every row links to the files here
 
 | Published | Title | DOI | Web |
 |---|---|---|---|
-| 2026-12-26 | [How Much Data Must Every Algebraic Algorithm Move? Matrix, Tensor and Polynomial Lower Bounds Assuming the 9/4 Exponent, plus Oblivious-RAM Client Work](records/2026-12-26-how-much-data-must-every-algebraic-algorithm-move-matrix-ten-25643113) | [10.5281/zenodo.25643113](https://doi.org/10.5281/zenodo.25643113) | [page](https://decomposition.ai/papers/io-bounds-linear-algebra-fourier-tensors/) |
+| 2026-12-26 | [How Much Data Must Every Algebraic Algorithm Move? Matrix, Tensor and Polynomial Lower Bounds Assuming the 9/4 Exponent, plus Oblivious-RAM Client Work](records/2026-12-26-how-much-data-must-every-algebraic-algorithm-move-matrix-ten-25655419) | [10.5281/zenodo.25655419](https://doi.org/10.5281/zenodo.25655419) | [page](https://decomposition.ai/papers/io-bounds-linear-algebra-fourier-tensors/) |
 | 2026-12-21 | [Over infinite fields of characteristic ≠ 2, every determinantal representation of the n×n permanent has size ≥ 4n+1 for 5≤n≤7](records/2026-12-21-over-infinite-fields-of-characteristic-2-every-determinantal-25496604) | [10.5281/zenodo.25496604](https://doi.org/10.5281/zenodo.25496604) | [page](https://decomposition.ai/papers/perm-regular-dc-4n-plus-1/) |
 | 2026-12-21 | [Lower bounds for determinantal representations of the hafnian, and for regular representations of undirected Hamiltonian cycle polynomials on 5–7 vertices](records/2026-12-21-lower-bounds-for-determinantal-representations-of-the-hafnia-25494316) | [10.5281/zenodo.25494316](https://doi.org/10.5281/zenodo.25494316) | [page](https://decomposition.ai/papers/hafnian-hc-determinantal-lower-bounds/) |
 | 2026-12-06 | [Non-uniqueness of the circulant C₂ₖ for every even n ≥ 8, and the 213 maximal basic {0,1} matrices of real rank 5 (computer-assisted)](records/2026-12-06-non-uniqueness-of-the-circulant-c-for-every-even-n-8-and-the-24889045) | [10.5281/zenodo.24889045](https://doi.org/10.5281/zenodo.24889045) | [page](https://decomposition.ai/papers/parnas-shraibman-real-rank-5/) |
@@ -430,6 +431,12 @@ Grouped by field, then by topic, newest first. Every row links to the files here
 | 2026-12-16 | [How often do holes in random point clouds persist across scales?](records/2026-12-16-how-often-do-holes-in-random-point-clouds-persist-across-sca-25262995) | [10.5281/zenodo.25262995](https://doi.org/10.5281/zenodo.25262995) | [page](https://decomposition.ai/papers/persistence-tails/) |
 | 2026-12-16 | [A phase transition in the dimension of holes formed by growing Poisson balls](records/2026-12-16-a-phase-transition-in-the-dimension-of-holes-formed-by-growi-25262976) | [10.5281/zenodo.25262976](https://doi.org/10.5281/zenodo.25262976) | [page](https://decomposition.ai/papers/growth-transition/) |
 
+### Comparison of Experiments (1)
+
+| Published | Title | DOI | Web |
+|---|---|---|---|
+| 2026-12-28 | [At which sample sizes can one two-state statistical experiment be more informative than another? All possible patterns for finite and bounded observations](records/2026-12-28-at-which-sample-sizes-can-one-two-state-statistical-experime-25707161) | [10.5281/zenodo.25707161](https://doi.org/10.5281/zenodo.25707161) | [page](https://decomposition.ai/papers/sample-sizes-for-blackwell-dominance/) |
+
 ## Algorithms and Data Structures
 
 ### Data Structure Lower Bounds (1)
@@ -437,3 +444,26 @@ Grouped by field, then by topic, newest first. Every row links to the files here
 | Published | Title | DOI | Web |
 |---|---|---|---|
 | 2026-12-16 | [Deterministic dictionaries in polynomial space have constant amortized time only for short or very long keys (cell-probe lower bounds verified in Lean)](records/2026-12-16-deterministic-dictionaries-in-polynomial-space-have-constant-25279391) | [10.5281/zenodo.25279391](https://doi.org/10.5281/zenodo.25279391) | [page](https://decomposition.ai/papers/deterministic-dictionaries-polynomial-space/) |
+
+## Other
+
+### Other (16)
+
+| Published | Title | DOI | Web |
+|---|---|---|---|
+| 2026-12-28 | [Discrete convexity of logistic matroid indirect utility and rank bounds for rounded matrices with modular errors](records/2026-12-28-discrete-convexity-of-logistic-matroid-indirect-utility-and-25701269) | [10.5281/zenodo.25701269](https://doi.org/10.5281/zenodo.25701269) | [page](https://decomposition.ai/papers/atg-economics/) |
+| 2026-12-28 | [When can many copies replace a catalyst in transforming bipartite pure entangled states? An exact criterion for every finite-dimensional target](records/2026-12-28-when-can-many-copies-replace-a-catalyst-in-transforming-bipa-25700254) | [10.5281/zenodo.25700254](https://doi.org/10.5281/zenodo.25700254) | [page](https://decomposition.ai/papers/many-copies-versus-entanglement-catalysts/) |
+| 2026-12-28 | [Projective Pseudoline Arrangements Whose Projective Arrangement Graphs Need Four Colours: Infinitely Many, and None With 7 to 11 Pseudolines](records/2026-12-28-projective-pseudoline-arrangements-whose-projective-arrangem-25699696) | [10.5281/zenodo.25699696](https://doi.org/10.5281/zenodo.25699696) | [page](https://decomposition.ai/papers/projective-arrangement-graphs-need-four-colours/) |
+| 2026-12-28 | [Which Tree Has the Fewest Homomorphisms into a Fixed Looped Tree of Depth Three? An Exact Answer at Every Order](records/2026-12-28-which-tree-has-the-fewest-homomorphisms-into-a-fixed-looped-25699339) | [10.5281/zenodo.25699339](https://doi.org/10.5281/zenodo.25699339) | [page](https://decomposition.ai/papers/fewest-colorings-of-trees-by-a-looped-tree/) |
+| 2026-12-28 | [Tate–Shafarevich groups of abelian varieties over number fields are computable, assuming OpenAI's finiteness preprint, its inputs and an audit of its constants](records/2026-12-28-tate-shafarevich-groups-of-abelian-varieties-over-number-fie-25698406) | [10.5281/zenodo.25698406](https://doi.org/10.5281/zenodo.25698406) | [page](https://decomposition.ai/papers/computable-tate-shafarevich-groups/) |
+| 2026-12-28 | [Infinitely many line arrangements whose arrangement graphs have odd chromatic number three](records/2026-12-28-infinitely-many-line-arrangements-whose-arrangement-graphs-h-25692736) | [10.5281/zenodo.25692736](https://doi.org/10.5281/zenodo.25692736) | [page](https://decomposition.ai/papers/line-arrangements-with-odd-chromatic-number-three/) |
+| 2026-12-27 | [Memory-Traffic, Factorization-Rank and Streaming-Memory Lower Bounds for Softmax Attention (Small-Cache Bound Assumes an Unrefereed ω ≥ 9/4 Claim)](records/2026-12-27-memory-traffic-factorization-rank-and-streaming-memory-lower-25688577) | [10.5281/zenodo.25688577](https://doi.org/10.5281/zenodo.25688577) | [page](https://decomposition.ai/papers/softmax-attention-io-conic-rigidity-streaming/) |
+| 2026-12-27 | [For q < −1, the one-parameter Böttcher–Wenzel commutator bound needs only the two largest singular values of either matrix](records/2026-12-27-for-q-1-the-one-parameter-b-ttcher-wenzel-commutator-bound-n-25684595) | [10.5281/zenodo.25684595](https://doi.org/10.5281/zenodo.25684595) | [page](https://decomposition.ai/papers/sharp-ky-fan-bound-for-the-boettcher-wenzel-functional-below/) |
+| 2026-12-27 | [Every set of five cells in a 7 × 7 grid tiles the plane, with rotations and reflections allowed](records/2026-12-27-every-set-of-five-cells-in-a-7-7-grid-tiles-the-plane-with-r-25683891) | [10.5281/zenodo.25683891](https://doi.org/10.5281/zenodo.25683891) | [page](https://decomposition.ai/papers/every-five-cell-set-in-a-7x7-grid-tiles-the-plane/) |
+| 2026-12-27 | [The largest total area of four congruent squares carried rigidly around a corner is (3+2√2)/4](records/2026-12-27-the-largest-total-area-of-four-congruent-squares-carried-rig-25679848) | [10.5281/zenodo.25679848](https://doi.org/10.5281/zenodo.25679848) | [page](https://decomposition.ai/papers/four-squares-around-a-corner-maximum-area/) |
+| 2026-12-27 | [All 6×6 standardized Laplacians with eigenvalue (1+2i/√3)/6, a boundary point of their eigenvalue region](records/2026-12-27-all-6-6-standardized-laplacians-with-eigenvalue-1-2i-3-6-a-b-25679590) | [10.5281/zenodo.25679590](https://doi.org/10.5281/zenodo.25679590) | [page](https://decomposition.ai/papers/order-six-standardized-laplacians-at-a-threshold-point/) |
+| 2026-12-26 | [Every polyomino with at least three cells can be singled out by packing exactly two copies](records/2026-12-26-every-polyomino-with-at-least-three-cells-can-be-singled-out-25656794) | [10.5281/zenodo.25656794](https://doi.org/10.5281/zenodo.25656794) | [page](https://decomposition.ai/papers/every-polyomino-identified-by-two-copies/) |
+| 2026-12-26 | [How much stabilizer Rényi entropy can one controlled-Clifford gate create? A sharp bound at integer orders, none at other orders](records/2026-12-26-how-much-stabilizer-r-nyi-entropy-can-one-controlled-cliffor-25652871) | [10.5281/zenodo.25652871](https://doi.org/10.5281/zenodo.25652871) | [page](https://decomposition.ai/papers/controlled-clifford-magic-capacity/) |
+| 2026-12-26 | [Smaller antipodal sphere coverings in dimensions 7 to 15, and fewer fixed lines that X-ray every body of constant width (computer-assisted)](records/2026-12-26-smaller-antipodal-sphere-coverings-in-dimensions-7-to-15-and-25652717) | [10.5281/zenodo.25652717](https://doi.org/10.5281/zenodo.25652717) | [page](https://decomposition.ai/papers/constant-width-covering-dims-7-15/) |
+| 2026-12-26 | [Green's Problem 12 on Möbius-ladder counts holds at density at least 4/39 and in all abelian groups of order ≤ 800 (computer-assisted)](records/2026-12-26-green-s-problem-12-on-m-bius-ladder-counts-holds-at-density-25652581) | [10.5281/zenodo.25652581](https://doi.org/10.5281/zenodo.25652581) | [page](https://decomposition.ai/papers/green12-density-4-39-order-800/) |
+| 2026-12-26 | [Data-movement lower bounds for the permanent, hafnian, Hamiltonian cycle polynomials and immanants, conditional on unrefereed openai/math results and an earlier preprint](records/2026-12-26-data-movement-lower-bounds-for-the-permanent-hafnian-hamilto-25652520) | [10.5281/zenodo.25652520](https://doi.org/10.5281/zenodo.25652520) | [page](https://decomposition.ai/papers/permanent-immanant-io-lower-bounds/) |

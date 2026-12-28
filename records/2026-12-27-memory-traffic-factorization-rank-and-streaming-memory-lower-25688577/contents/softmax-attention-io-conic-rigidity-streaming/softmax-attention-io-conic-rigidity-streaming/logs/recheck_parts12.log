@@ -1,0 +1,212 @@
+# /usr/bin/python3 checks/recheck_parts12.py  (fresh unzip, 2026-12-27T11:14Z, arm64)
+
+=== PART I: BOUNDARY CASES ===
+[BOUNDARY B-1a] Thm I.1(1) at N=d=100, M=1: d/sqrt(M)=100.0 > 99.365194, yet LB=39762.99 < 4Nd=40000 (ratio=0.994075)
+[BOUNDARY B-1b] Thm I.1(1) as N/d -> inf with fixed d=100, M=1: d/sqrt(M)=100 > 99.204335, yet lim LB/(4Nd)=0.994475 < 1
+[BOUNDARY B-1c] Thm I.1(1) at N=19999, d=10000, M=10000: d/sqrt(M)=100 > 99.365194, yet floor(N/d)=1 => LB=400609585.61 < 4Nd=799960000 (ratio=0.5008)
+[BOUNDARY B-1d] Thm I.1(2) at d=56010, M=3054800: d/sqrt(M)=32.0460260733 > 32.046026, yet LB - 3d^2 = -25.766117 < 0; root u0 = 32.0460264085, so the sufficient cutoff is 32.046027.
+[BOUNDARY B-1e] necessary condition for exceeding 4Nd: M < (C_gen/4)^8 d^2 = d^2/9841.5 exactly; B-1c shows it is not sufficient.
+  -> True minimum d for N=d, M=1 to beat 4d^2 is d = 103 (not d = 100).
+[BOUNDARY B-2] Prop I.3(2) contrast at order (2,1): for the sampled polynomials (three of w1, three of (w1, w2)) the (2,1)-parts stay in the proper span (1-gen dim=4/18, 2-gen dim=16/18); a finite sample, not a closure proof.
+[CHECK B-3] Prop I.3(1), split (K, V) with Q fixed, N=6, d=2: the jet tensor equals the sum of the 6 same-index slices (rank <= d^2 each) and 6 output-row terms (rank <= d each) of the proof (max entry difference 1.94e-62 at 60 digits), so its tensor rank is <= Nd^2 + Nd = 36 <= 2Nd^2 = 48.
+[BOUNDARY B-4] Thm I.1(3) with r=1 leftover token & smooth kappa(u)=e^u - c0*e^(-10u^2): all kappa(t_c t_c')>0, kappa'>0, det!=0, yet c0 is chosen so that Z_0 = 0 exactly (|computed Z_0| < 1e-50 at 60 digits, rounding only): the base-point denominator vanishes and the normalized attention is undefined there, so the condition Z_c != 0 cannot be dropped (this example concerns nonvanishing only, not the sign of Z_c).
+  -> Sanity: all 6 named kernels give nonsingular 4x4 kappa'(t_c t_c') (dets: exp=0.00525, gauss_dot_e_neg_u2=0.00555, cauchy_1_over_1_plus_u2=0.00172, softplus=-5.42e-7, sigmoid=5.97e-8, gelu=-0.000196) [the paper's Cauchy-Binet argument covers every m; m = 1..5 is checked below].
+  -> Tables 2 and 3 of the paper independently confirmed digit-for-digit (every column recomputed from fixed parameters).
+
+=== PART II: BOUNDARY CASES ===
+[BOUNDARY B-5] withdrawn Thm II.2C(2): beta=ln3, delta=1.799998, eps=0.01, d=1e5: degree-0.42d squared Walsh approximation (error <= 9.08e-5) has log2 rank <= 98145.39 < claimed 99995.725.
+[CHECK B-6] Thm II.4A(2) at B=2, M=1, ln R_* from its definition: bound (N/20) sqrt(R_*) exp(-(1/2) B^2 sqrt(2 ln R_*)):
+    d=  10000: ln(R_*)=  67.52, exponent lost (1/2)B^2 sqrt(2 ln R_*) = 23.24 = 2.3242 d^(1/4)  [proxy ln R_* = 0.72 sqrt(d): 24.00]
+    d= 100000: ln(R_*)= 225.28, exponent lost (1/2)B^2 sqrt(2 ln R_*) = 42.45 = 2.3873 d^(1/4)  [proxy ln R_* = 0.72 sqrt(d): 42.68]
+    d=1000000: ln(R_*)= 723.96, exponent lost (1/2)B^2 sqrt(2 ln R_*) = 76.10 = 2.4066 d^(1/4)  [proxy ln R_* = 0.72 sqrt(d): 75.89]
+  -> Thm II.2A(2) at t=0.5: grid max of g(lam) - t/2 over lam in [0.005, 25] is -4.17185e-6 < 0 (a sample, not a supremum); G'(lam) = (1-x)^2/(1+x) checked symbolically, which proves sup = t/2 for t <= 1/2.
+  -> Crossover B2_d30000 confirmed (interval, directed rounding): ln rank_+ >= 120.24 (120.24 at lam*=0.0075714171966) > 111.47 >= ln rank_psd (k=13)
+  -> Crossover B25_d10000 confirmed (interval, directed rounding): ln rank_+ >= 181.17 (181.22 at lam*=0.0135098179645) > 160.21 >= ln rank_psd (k=23)
+  -> Table 4 of the paper (all 7 rows x 11 columns) independently confirmed digit-for-digit (fixed temperatures; each listed q is > 1 and a local maximizer of eta on its 1e-4 grid).
+  -> [check] Thm II.2A(3): C''(t) closed form verified symbolically, C(0)=0, C(1)=1, ln(1+x) >= x ln2 on [0,1]; spot checks alpha_hyp <= tanh(beta) < C_W at t = 0.01, 0.2, 0.5, 0.8, 0.99 (60-digit, numerical).
+  -> [check] Thm II.2B: k = min(d, j-1), j = ceil(max(2e mu, log2(4/eps^2))) gives row error <= eps on a 27-point grid of (B, d, eps) (binomial tails summed in 90-digit mpmath, numerical); k <= e B^4/2 + 2 log2(2/eps) and r <= (d+1)^k there; at B = 2, eps = 4096 the exponent is negative (unrestricted eps fails; 0 < eps < 1 is sufficient).
+  -> Theorem II.1B perturbation rescaling (eps_M < 1/8, 3/(4(1+eps_M)) > 1/2) verified.
+  -> Finite [7,3] code (2-wise uniform, d=1, beta=0.1), 60-digit numerical: signed(M) = -0.092489614 (f_le1 = -0.090979741, main = -0.081848165) < 0; both tail bounds strictly hold.
+  -> Independent Lemma I.3(2) k=3 Lagrange interpolation over F_101^* (8x8x8 W^{otimes 3}) EXACT MATCH.
+
+=== SECOND-ROUND CHECKS OF THE STATED PROOF STEPS ===
+  -> [check] Thm I.1(1) exact finite-(N,d,M) crossover (d_min=103) verified.
+  -> [check] Thm I.1(3) Cauchy-Binet + Descartes generalized Vandermonde verified for all 6 kernels (m=1..5).
+  -> [check] Prop I.4 affine symmetric S^{1/2} jet & I_{m-3n} padding (m=7, n=2) verified symbolically.
+  -> [check] Thm II.4A(2) Split-K contradiction verified across 4 regimes: [{'B': '2.0', 'd': 1000000, 'M': 1, 'ln_Rstar': '723.96', 'ln_h0': '282.88', 'proxy_ln_h0_kappa_sqrt_d': '280.98'}, {'B': '2.0', 'd': 1000000, 'M': 1024, 'ln_Rstar': '723.96', 'ln_h0': '279.78', 'proxy_ln_h0_kappa_sqrt_d': '277.88'}, {'B': '2.5', 'd': 500000, 'M': 65536, 'ln_Rstar': '1305.81', 'ln_h0': '485.34', 'proxy_ln_h0_kappa_sqrt_d': '484.73'}, {'B': '3.0', 'd': 250000, 'M': 1000000, 'ln_Rstar': '1609.09', 'ln_h0': '540.46', 'proxy_ln_h0_kappa_sqrt_d': '540.78'}]
+  -> [check] Thm II.4B(2) K_0<1 symbolic identity, alpha_hyp(beta)<1, and finite q* verified.
+  -> [check] Thm I.1(3) general C^2 kernel (Cauchy & GELU) backward-pass (dQ_{1,1}) -D_i cancellation verified to 1e-45 at 60 digits (r=1).
+  -> [check] Optional upstream clone check skipped (set ZENODO_V2_ZIP and ZIB_LEMMATA_DIR to run).
+
+RECHECK_PARTS_1_2: COMPLETE (independent recomputation and boundary checks passed).
+{
+  "part1": {
+    "ce1_thm1_crossovers": {
+      "N100_d100_M1_lb": 39762.99,
+      "N100_d100_M1_4Nd": 40000,
+      "asymp_ratio_d100_M1": 0.994475,
+      "N19999_d10000_M10000_ratio": 0.5008,
+      "d_min_at_M1": 103
+    },
+    "ce2_order21_closed": {
+      "dim_1gen": 4,
+      "dim_2gen": 16,
+      "ambient_dim": 18
+    },
+    "ce3_propI3_KV_split_decomposition": {
+      "N": 6,
+      "d": 2,
+      "rank_bound": 36,
+      "two_N_d2": 48
+    },
+    "ce4_thm1_3_zero_denom": {
+      "c0": "21.212750",
+      "abs_Z0_below": "1e-50",
+      "kap1": "2.7173"
+    },
+    "thm1_3_kernel_dets_m4": {
+      "exp": "0.005251",
+      "gauss_dot_e_neg_u2": "0.005548",
+      "cauchy_1_over_1_plus_u2": "0.001718",
+      "softplus": "-5.425e-7",
+      "sigmoid": "5.975e-8",
+      "gelu": "-0.0001961"
+    }
+  },
+  "part2": {
+    "ce5_old_thm2_2c2_counterexample": {
+      "log2_rank_ub": "98145.39",
+      "log2_claimed": "99995.73",
+      "err_ub": "9.08e-5"
+    },
+    "ce6_thm2_4a2_splitk_loss": {
+      "10000": {
+        "ln_Rstar": 67.52,
+        "ln_loss_on_H": 23.24,
+        "ln_loss_over_d_quarter": 2.3242,
+        "proxy_ln_Rstar_0.72_sqrt_d": 72.0,
+        "proxy_ln_loss_on_H": 24.0
+      },
+      "100000": {
+        "ln_Rstar": 225.28,
+        "ln_loss_on_H": 42.45,
+        "ln_loss_over_d_quarter": 2.3873,
+        "proxy_ln_Rstar_0.72_sqrt_d": 227.68,
+        "proxy_ln_loss_on_H": 42.68
+      },
+      "1000000": {
+        "ln_Rstar": 723.96,
+        "ln_loss_on_H": 76.1,
+        "ln_loss_over_d_quarter": 2.4066,
+        "proxy_ln_Rstar_0.72_sqrt_d": 720.0,
+        "proxy_ln_loss_on_H": 75.89
+      }
+    },
+    "thm2_2A3_wyner_comparison": "C'' closed form exact; alpha_hyp <= t < C_W (spot checks)",
+    "thm2_2B_k_choice_grid": 27,
+    "part2_direct_signed_check": -0.09248961373713127,
+    "lemma_i3_f101_k3_exact": true
+  },
+  "second_round": {
+    "thm1_3_cauchy_binet": {
+      "exp": {
+        "ks5": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "rel_err_s1e4": 0.002503135959987846
+      },
+      "gauss_dot": {
+        "ks5": [
+          1,
+          3,
+          5,
+          7,
+          9
+        ],
+        "rel_err_s1e4": 2.2499974132820237e-06
+      },
+      "cauchy": {
+        "ks5": [
+          1,
+          3,
+          5,
+          7,
+          9
+        ],
+        "rel_err_s1e4": 1.1249928609489342e-05
+      },
+      "softplus": {
+        "ks5": [
+          0,
+          1,
+          3,
+          5,
+          7
+        ],
+        "rel_err_s1e4": 9.599328072018852e-07
+      },
+      "sigmoid": {
+        "ks5": [
+          0,
+          2,
+          4,
+          6,
+          8
+        ],
+        "rel_err_s1e4": 1.1722681359310198e-06
+      },
+      "gelu": {
+        "ks5": [
+          0,
+          1,
+          3,
+          5,
+          7
+        ],
+        "rel_err_s1e4": 1.5057766366859989e-06
+      }
+    },
+    "thm2_4a2_splitk": [
+      {
+        "B": "2.0",
+        "d": 1000000,
+        "M": 1,
+        "ln_Rstar": "723.96",
+        "ln_h0": "282.88",
+        "proxy_ln_h0_kappa_sqrt_d": "280.98"
+      },
+      {
+        "B": "2.0",
+        "d": 1000000,
+        "M": 1024,
+        "ln_Rstar": "723.96",
+        "ln_h0": "279.78",
+        "proxy_ln_h0_kappa_sqrt_d": "277.88"
+      },
+      {
+        "B": "2.5",
+        "d": 500000,
+        "M": 65536,
+        "ln_Rstar": "1305.81",
+        "ln_h0": "485.34",
+        "proxy_ln_h0_kappa_sqrt_d": "484.73"
+      },
+      {
+        "B": "3.0",
+        "d": 250000,
+        "M": 1000000,
+        "ln_Rstar": "1609.09",
+        "ln_h0": "540.46",
+        "proxy_ln_h0_kappa_sqrt_d": "540.78"
+      }
+    ],
+    "upstream_anchors_verified": "skipped"
+  }
+}
+real 8.07
+user 7.70
+sys 0.19

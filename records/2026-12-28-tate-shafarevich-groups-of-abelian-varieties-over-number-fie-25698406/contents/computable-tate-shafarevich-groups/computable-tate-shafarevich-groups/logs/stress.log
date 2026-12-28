@@ -1,0 +1,74 @@
+# SAGE_PYTHON="$SAGE_PYTHON" python3 -B stress.py --elliptic  (fresh unzip, 2026-12-27T22:47Z, arm64, Python 3.15.3, Sage 10.10)
+1 local sizes [4, 64] Sel 16 rational 16 Sha[psi] 1
+1513 local sizes [4, 64, 16, 16] Sel 256 rational 64 Sha[psi] 4
+110057 local sizes [4, 64, 16, 16] Sel 256 rational 64 Sha[psi] 4
+split.py 0.038 s
+1 local sizes [4, 64] Sel 16 rational 16 Sha[psi] 1
+split.py --base 0.038 s
+split.py --mutate rejected 0.066 s
+split.py rejected -O 0.038 s
+(3, 4, 5) degree 18 normalized different {2: Fraction(2, 3), 5: Fraction(2, 3), 3: Fraction(11, 6)} abs disc 5559060566555523000000000000
+ramification.py 0.04 s
+(1, 1, 1) degree 2 normalized different {2: Fraction(0, 1), 5: Fraction(0, 1), 3: Fraction(1, 2)} abs disc 3
+ramification.py --base 0.037 s
+ramification.py --mutate rejected 0.056 s
+ramification.py rejected -O 0.036 s
+Terminal inequalities (1, 1) outer exponent bits 14000408
+Uniform exponent checks passed.
+Terminal inequalities (2, 24) outer exponent bits 14000408
+Terminal inequalities (101, 60) outer exponent bits 14000408
+endpoint.py 0.072 s
+Terminal inequalities (1, 1) outer exponent bits 14000408
+endpoint.py --base 0.056 s
+endpoint.py --mutate rejected 0.07 s
+endpoint.py rejected -O 0.037 s
+n = 1 rank of local 2-adic image = 6, global quotient dimension = 0
+n = 1513 rank of local 2-adic image = 6, global quotient dimension = 2
+n = 110057 rank of local 2-adic image = 6, global quotient dimension = 2
+check_split.py 7.267 s
+check_split.py rejected -O 7.249 s
+2 -1 * 3
+18 -1 * 2^12 * 3^33 * 5^12
+check_ramification.py 2.676 s
+check_ramification.py rejected -O 4.087 s
+arithmetic and transfer exponents proved
+coarse budget proved
+corrupted mesh counterexample
+finite packing proved
+signal proved
+weighted step budget proved
+terminal slack proved
+incompatible increments proved
+check_endpoint.py 0.143 s
+check_endpoint.py rejected -O 0.103 s
+check_split.py rejected 3.04 s
+check_ramification.py rejected 3.012 s
+check_endpoint.py rejected 0.129 s
+SCHEDULE OK: bound.py matches the formulas of Appendices D and E in 30 schedules and 4 exponent cases
+test_schedule.py 0.279 s
+test_schedule.py rejected -O 0.026 s
+test_schedule.py rejected 0.054 s
+d=1513, index indivisible by 2, reductions at [3, 5]
+d=1513, index indivisible by 3, reductions at [11, 23]
+d=1513, classes becoming doubles 2/16, norm index 2
+d=1513, locally soluble triples [(17, 1, 17), (1, 17, 17), (17, 17, 1)], soluble over Q [], over K [(17, 17, 1)]
+E1513 quotient in [3.99938, 4.00044], integer 4
+d=110057, index indivisible by 2, reductions at [3, 7, 13]
+d=110057, index indivisible by 3, reductions at [11, 37]
+d=110057, index indivisible by 5, reductions at [19, 29]
+d=110057, classes becoming doubles 2/16, norm index 2
+E110057 quotient in [24.99506, 25.00508], integer 25
+check_twists.py 1.825 s
+E1        rank 0  index 1  L*/(BSD factors) [1.0000000000 +/- 7.33e-11]  integer 1
+pilot.py --curve E1 2.928 s
+Q(sqrt(1513))  lattice index 2  BSD quotient [4.00 +/- 3.13e-3]  integer 4
+E1513     rank 2  index 1  L*/(BSD factors) [4.00 +/- 3.13e-3]  integer 4
+pilot.py --curve E1513 3.997 s
+Q(sqrt(110057))  lattice index 2  BSD quotient [25.0 +/- 0.0185]  integer 25
+E110057   rank 2  index 1  L*/(BSD factors) [25.0 +/- 0.0185]  integer 25
+pilot.py --curve E110057 4.982 s
+pilot.py --mutate rejected 3.953 s
+STRESS OK: all direct and independent checks passed, every mutation was rejected, elliptic inputs reproduced
+real 46.39
+user 33.42
+sys 6.73

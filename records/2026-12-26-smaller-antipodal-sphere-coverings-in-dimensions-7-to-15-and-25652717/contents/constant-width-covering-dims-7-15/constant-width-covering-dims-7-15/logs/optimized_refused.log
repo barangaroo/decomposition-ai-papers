@@ -1,0 +1,9 @@
+# python3 -O <each script> (each must refuse)
+verifier_exact.py: RuntimeError: Verification requires assertions. Disable Python optimization (-O).
+verifier_independent.py: RuntimeError: Verification requires assertions. Disable Python optimization (-O).
+verify_cleanroom.py: RuntimeError: Verification requires assertions. Disable Python optimization (-O).
+micro_test.py: RuntimeError: Verification requires assertions. Disable Python optimization (-O).
+stress.py: RuntimeError: Verification requires assertions. Disable Python optimization (-O).
+build_certificates.py: RuntimeError: Verification requires assertions. Disable Python optimization (-O).
+# python3 micro_test.py --mutate (must stop with an AssertionError)
+AssertionError: Covering bound FAILED at d=7: max ||v||^2 = 7 >= 7/3
