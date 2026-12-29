@@ -1,8 +1,8 @@
 # Mathematics papers by Aditya Reddy Pullagurla: proofs, certificates and verifiers
 
-[![ORCID](https://img.shields.io/badge/ORCID-0009--0005--2870--4637-a6ce39)](https://orcid.org/0009-0005-2870-4637) ![Papers](https://img.shields.io/badge/papers-252-blue) [![Website](https://img.shields.io/badge/web-decomposition.ai%2Fpapers-black)](https://decomposition.ai/papers/)
+[![ORCID](https://img.shields.io/badge/ORCID-0009--0005--2870--4637-a6ce39)](https://orcid.org/0009-0005-2870-4637) ![Papers](https://img.shields.io/badge/papers-254-blue) [![Website](https://img.shields.io/badge/web-decomposition.ai%2Fpapers-black)](https://decomposition.ai/papers/)
 
-252 research papers by Aditya Reddy Pullagurla, each with its full verification package: exact certificates, independent verifier programs (Python, C++) and Lean 4 proofs. Every paper has a permanent DOI on Zenodo and a page at [decomposition.ai/papers](https://decomposition.ai/papers/).
+254 research papers by Aditya Reddy Pullagurla, each with its full verification package: exact certificates, independent verifier programs (Python, C++) and Lean 4 proofs. Every paper has a permanent DOI on Zenodo and a page at [decomposition.ai/papers](https://decomposition.ai/papers/).
 
 Topics include: computer-assisted proof, lean 4, tensor rank, formal verification, bilinear complexity, border rank, finite fields, interval arithmetic, discrete geometry, hadwiger covering problem, exact certificates, exact arithmetic, tensor decomposition, illumination, comon's conjecture, waring rank, voronoi cell, exact rational arithmetic, bodies of constant width, cubic forms, symmetric border rank, secant varieties, conditional result, hadwiger-nelson problem, lattice coloring, e8 lattice, chromatic number of euclidean space, polynomial multiplication, mathlib, convex bodies, homothetic covering, convex geometry, polynomial interpolation, chromatic number, lattice covering, packing-covering constant, independent verification, illumination problem, x-ray number, sat.
 
@@ -22,23 +22,25 @@ Lattice colourings of Euclidean space with no two points at distance 1 in the sa
 | [Tensor Rank and Algebraic Complexity](INDEX.md#tensor-rank-and-algebraic-complexity) | 59 | Tensor Rank, Rigidity & Complexity, SO(3) Kernels |
 | [Geometry, Lattices and Coverings](INDEX.md#geometry-lattices-and-coverings) | 53 | Lattice Coverings, Hadwiger & Illumination, Discrete Geometry, Chromatic Number, Convex Geometry, Forbidden Intervals |
 | [Combinatorics](INDEX.md#combinatorics) | 29 | Additive Combinatorics, Extremal Combinatorics, Graphs and Networks, Symbolic Combinatorics, Ramsey Theory |
+| [Quantum Information and Physics](INDEX.md#quantum-information-and-physics) | 24 | Quantum Control & Optics, Quantum Information, Mathematical Physics, Quantum Algorithms |
 | [Algebra and Representation Theory](INDEX.md#algebra-and-representation-theory) | 23 | Algebra & Geometry, Representation Theory, Polynomial Interpolation & Codes, Operator Algebras, Quantum Categories, Universal Algebra |
-| [Quantum Information and Physics](INDEX.md#quantum-information-and-physics) | 23 | Quantum Control & Optics, Quantum Information, Mathematical Physics, Quantum Algorithms |
 | [Analysis and Spectral Geometry](INDEX.md#analysis-and-spectral-geometry) | 12 | Spectral Geometry, Harmonic Analysis & Fuglede, Dynamical Systems |
 | [Formal Verification](INDEX.md#formal-verification) | 9 | Formal Audits & Bridges |
 | [Number Theory](INDEX.md#number-theory) | 9 | Diophantine Equations, Analytic Number Theory, Diophantine Geometry |
 | [Probability and Stochastic Geometry](INDEX.md#probability-and-stochastic-geometry) | 7 | Random Topology, Comparison of Experiments |
 | [Optimization and Machine Learning](INDEX.md#optimization-and-machine-learning) | 6 | Optimization & Dynamics, Machine Learning & Formal |
 | [Algorithms and Data Structures](INDEX.md#algorithms-and-data-structures) | 1 | Data Structure Lower Bounds |
-| [Other](INDEX.md#other) | 21 | Other |
+| [Other](INDEX.md#other) | 22 | Other |
 
 ## Find a paper
 
-- **[INDEX.md](INDEX.md)**: all 252 papers grouped by field and topic, with DOIs.
+- **[INDEX.md](INDEX.md)**: all 254 papers grouped by field and topic, with DOIs.
 - **records/**: one folder per paper. Each has the files exactly as on Zenodo (MD5 checked), a README with the abstract, BibTeX and links, and any zip archive unpacked under `contents/` so code and proofs can be read here. Unpacked files over 5 MB stay in the zip and are listed in `OMITTED_LARGE_FILES.txt`.
 
 ## Latest papers
 
+- [Five-step gradient descent on smooth convex functions has exactly one worst-case optimal choice of step sizes, the Grimmer–Shu–Wang schedule (computer-assisted)](records/2026-12-29-five-step-gradient-descent-on-smooth-convex-functions-has-ex-25751327) (2026-12-29, [doi:10.5281/zenodo.25751327](https://doi.org/10.5281/zenodo.25751327))
+- [The minimum over local unitaries of the second stabilizer Rényi entropy of bipartite qubit states with equal Schmidt coefficients](records/2026-12-29-the-minimum-over-local-unitaries-of-the-second-stabilizer-r-25747806) (2026-12-29, [doi:10.5281/zenodo.25747806](https://doi.org/10.5281/zenodo.25747806))
 - [One Schmidt ordering minimizes the second stabiliser Rényi entropy for two five-level systems](records/2026-12-29-one-schmidt-ordering-minimizes-the-second-stabiliser-r-nyi-e-25745021) (2026-12-29, [doi:10.5281/zenodo.25745021](https://doi.org/10.5281/zenodo.25745021))
 - [Algebraic cables of positive torus knots satisfy strange identities at all roots of unity, and positively twisted cables have positive Fishburn expansions](records/2026-12-29-algebraic-cables-of-positive-torus-knots-satisfy-strange-ide-25730660) (2026-12-29, [doi:10.5281/zenodo.25730660](https://doi.org/10.5281/zenodo.25730660))
 - [Leake–Ryder conjectures on finite free convolutions: Horn triples are necessary exactly up to degree three, multiaffine inclusion exactly up to two variables](records/2026-12-29-leake-ryder-conjectures-on-finite-free-convolutions-horn-tri-25729995) (2026-12-29, [doi:10.5281/zenodo.25729995](https://doi.org/10.5281/zenodo.25729995))
@@ -62,10 +64,8 @@ Lattice colourings of Euclidean space with no two points at distance 1 in the sa
 - [Every polyomino with at least three cells can be singled out by packing exactly two copies](records/2026-12-26-every-polyomino-with-at-least-three-cells-can-be-singled-out-25656794) (2026-12-26, [doi:10.5281/zenodo.25656794](https://doi.org/10.5281/zenodo.25656794))
 - [How Much Data Must Every Algebraic Algorithm Move? Matrix, Tensor and Polynomial Lower Bounds Assuming the 9/4 Exponent, plus Oblivious-RAM Client Work](records/2026-12-26-how-much-data-must-every-algebraic-algorithm-move-matrix-ten-25655419) (2026-12-26, [doi:10.5281/zenodo.25655419](https://doi.org/10.5281/zenodo.25655419))
 - [How much stabilizer Rényi entropy can one controlled-Clifford gate create? A sharp bound at integer orders, none at other orders](records/2026-12-26-how-much-stabilizer-r-nyi-entropy-can-one-controlled-cliffor-25652871) (2026-12-26, [doi:10.5281/zenodo.25652871](https://doi.org/10.5281/zenodo.25652871))
-- [Smaller antipodal sphere coverings in dimensions 7 to 15, and fewer fixed lines that X-ray every body of constant width (computer-assisted)](records/2026-12-26-smaller-antipodal-sphere-coverings-in-dimensions-7-to-15-and-25652717) (2026-12-26, [doi:10.5281/zenodo.25652717](https://doi.org/10.5281/zenodo.25652717))
-- [Green's Problem 12 on Möbius-ladder counts holds at density at least 4/39 and in all abelian groups of order ≤ 800 (computer-assisted)](records/2026-12-26-green-s-problem-12-on-m-bius-ladder-counts-holds-at-density-25652581) (2026-12-26, [doi:10.5281/zenodo.25652581](https://doi.org/10.5281/zenodo.25652581))
 
-[All 252 papers →](INDEX.md)
+[All 254 papers →](INDEX.md)
 
 ## Citing
 

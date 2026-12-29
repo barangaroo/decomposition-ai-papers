@@ -1,0 +1,150 @@
+{
+  "replay": [
+    {
+      "log": "cover",
+      "cmd": "python3 -B cover.py",
+      "cwd": ".",
+      "timeout": 60
+    },
+    {
+      "log": "incidence",
+      "cmd": "python3 -B incidence.py",
+      "cwd": ".",
+      "timeout": 60
+    },
+    {
+      "log": "plateau",
+      "cmd": "python3 -B plateau.py",
+      "cwd": ".",
+      "timeout": 60
+    },
+    {
+      "log": "polynomial",
+      "cmd": "python3 -B polynomial.py",
+      "cwd": ".",
+      "timeout": 60
+    },
+    {
+      "log": "frames",
+      "cmd": "python3 -B frames.py",
+      "cwd": ".",
+      "timeout": 60
+    },
+    {
+      "log": "cubes",
+      "cmd": "python3 -B cubes.py",
+      "cwd": ".",
+      "timeout": 60
+    },
+    {
+      "log": "stress",
+      "cmd": "python3 -B stress.py",
+      "cwd": ".",
+      "timeout": 60
+    }
+  ],
+  "claims": [
+    {
+      "id": "Theorem 1",
+      "summary": "The fourth moment identity, the eighth moment upper bound, simultaneous transfer and the description of all minimizing states under the stated equality hypothesis.",
+      "proof": "Sections 2–7 including Lemmas 1–3.",
+      "evidence": [
+        "paper",
+        "code"
+      ],
+      "check": "frames",
+      "expect": "Complex and real rotations checked by Pauli sums 120",
+      "replays": [
+        "cover",
+        "incidence",
+        "plateau",
+        "polynomial",
+        "frames",
+        "cubes",
+        "stress"
+      ]
+    },
+    {
+      "id": "Lemma 1",
+      "summary": "Localization of the largest Pauli coefficient and any check with small loss.",
+      "proof": "Section 2, (6)–(9) and the two Bernstein expansions.",
+      "evidence": [
+        "paper",
+        "code"
+      ],
+      "check": "plateau",
+      "expect": "Both halves checked by 60 evaluations of the block certificate",
+      "replays": [
+        "plateau",
+        "polynomial",
+        "stress"
+      ]
+    },
+    {
+      "id": "Lemma 2",
+      "summary": "A rank a stabilizer code with loss at most a/64.",
+      "proof": "Section 5, high Pauli purity and overlap with a stabilizer.",
+      "evidence": [
+        "paper",
+        "code"
+      ],
+      "check": "incidence",
+      "expect": "Inverse and near-full-register transfer constants checked",
+      "replays": [
+        "cover",
+        "incidence",
+        "stress"
+      ]
+    },
+    {
+      "id": "Lemma 3",
+      "summary": "Plane cover, quantitative block comparison (14) and equality for a saturated code.",
+      "proof": "Section 6, (14)–(17).",
+      "evidence": [
+        "paper",
+        "code"
+      ],
+      "check": "cover",
+      "expect": "52 flats, 64 unordered neighbors, 2524 ordered pairs at distance at least two",
+      "replays": [
+        "cover",
+        "incidence",
+        "frames",
+        "stress"
+      ]
+    },
+    {
+      "id": "Proposition 1",
+      "summary": "The two starting inequalities for dyadic drops and their iteration at small tail mass.",
+      "proof": "Section 8, nested code bases and greedy selection.",
+      "evidence": [
+        "paper",
+        "code"
+      ],
+      "check": "cubes",
+      "expect": "Independent square counts through 64 and at ranks 129, 257 and 529",
+      "replays": [
+        "cubes",
+        "frames",
+        "stress"
+      ]
+    },
+    {
+      "id": "Corollary 1",
+      "summary": "Added or attenuated repeated entries, including both displacements from sufficiently large powers of two.",
+      "proof": "Section 9 with the included companion manuscript.",
+      "evidence": [
+        "paper",
+        "code"
+      ],
+      "check": "stress",
+      "expect": "256 syndrome tests, 129 prefix supports and 1024 two-sided thresholds checked",
+      "replays": [
+        "stress",
+        "incidence",
+        "frames",
+        "cubes"
+      ]
+    }
+  ]
+}
