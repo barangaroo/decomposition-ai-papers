@@ -1,4 +1,4 @@
-# All 254 papers by field
+# All 263 papers by field
 
 Grouped by field, then by topic, newest first. Every row links to the files here, the DOI and the web page.
 
@@ -13,7 +13,7 @@ Grouped by field, then by topic, newest first. Every row links to the files here
 - [Probability and Stochastic Geometry](#probability-and-stochastic-geometry) (7)
 - [Optimization and Machine Learning](#optimization-and-machine-learning) (6)
 - [Algorithms and Data Structures](#algorithms-and-data-structures) (1)
-- [Other](#other) (22)
+- [Other](#other) (31)
 
 ## Tensor Rank and Algebraic Complexity
 
@@ -209,7 +209,7 @@ Grouped by field, then by topic, newest first. Every row links to the files here
 
 | Published | Title | DOI | Web |
 |---|---|---|---|
-| 2026-12-24 | [Zero-error codes for odd-cycle channels: smaller upper bounds for cycles of length 2ᵈ+1 and for powers of the nine-cycle](records/2026-12-24-zero-error-codes-for-odd-cycle-channels-smaller-upper-bounds-25601809) | [10.5281/zenodo.25601809](https://doi.org/10.5281/zenodo.25601809) | [page](https://decomposition.ai/papers/odd-cycles-2d1-strong-power-bounds/) |
+| 2026-12-30 | [Zero-error codes for odd-cycle channels: smaller upper bounds for cycles of length 2ᵈ+1 and for powers of the nine-cycle](records/2026-12-30-zero-error-codes-for-odd-cycle-channels-smaller-upper-bounds-25768079) | [10.5281/zenodo.25768079](https://doi.org/10.5281/zenodo.25768079) | [page](https://decomposition.ai/papers/odd-cycles-2d1-strong-power-bounds/) |
 | 2026-12-24 | [Stars minimize total pairwise resistance on six or more nodes for cost exponents up to log(6/5)/log(10/7), a sharp uniform bound](records/2026-12-24-stars-minimize-total-pairwise-resistance-on-six-or-more-node-25593502) | [10.5281/zenodo.25593502](https://doi.org/10.5281/zenodo.25593502) | [page](https://decomposition.ai/papers/resistance-optimal-stars/) |
 | 2026-12-24 | [An independent set of size 325 in the fourth strong power of the 9-cycle, one more than the product construction](records/2026-12-24-an-independent-set-of-size-325-in-the-fourth-strong-power-of-25592477) | [10.5281/zenodo.25592477](https://doi.org/10.5281/zenodo.25592477) | [page](https://decomposition.ai/papers/c9-fourth-power-325/) |
 | 2026-12-23 | [Smaller upper bounds on independent sets in the (d+1)-th strong power of the cycle of length k·2ᵈ+1, k odd](records/2026-12-23-smaller-upper-bounds-on-independent-sets-in-the-d-1-th-stron-25566622) | [10.5281/zenodo.25566622](https://doi.org/10.5281/zenodo.25566622) | [page](https://decomposition.ai/papers/odd-cycle-strong-powers-algebraic/) |
@@ -451,10 +451,19 @@ Grouped by field, then by topic, newest first. Every row links to the files here
 
 ## Other
 
-### Other (22)
+### Other (31)
 
 | Published | Title | DOI | Web |
 |---|---|---|---|
+| 2026-12-30 | [Lee-metric linear covering codes over odd prime fields: for fixed radius R ≥ 2, asymptotic density at most 2ᴿ⁻¹ in every codimension](records/2026-12-30-lee-metric-linear-covering-codes-over-odd-prime-fields-for-f-25771278) | [10.5281/zenodo.25771278](https://doi.org/10.5281/zenodo.25771278) | [page](https://decomposition.ai/papers/lee-qary-linear-covering-density/) |
+| 2026-12-30 | [Smallest additive bases in powers of abelian groups of squarefree exponent attain the counting bound asymptotically, under a size condition](records/2026-12-30-smallest-additive-bases-in-powers-of-abelian-groups-of-squar-25770678) | [10.5281/zenodo.25770678](https://doi.org/10.5281/zenodo.25770678) | [page](https://decomposition.ai/papers/abelian-additive-bases-cartesian-powers/) |
+| 2026-12-30 | [Patarin's mirror inequality for distinct solutions of group equations: where it fails in cyclic and abelian groups, and many forbidden values](records/2026-12-30-patarin-s-mirror-inequality-for-distinct-solutions-of-group-25769629) | [10.5281/zenodo.25769629](https://doi.org/10.5281/zenodo.25769629) | [page](https://decomposition.ai/papers/patarin-mirror-cyclic-abelian/) |
+| 2026-12-30 | [Exactly k+2 translates are needed for a zero intersection: subspaces built from k-planes inside (k+1)-planes in representations of GL, Sp and SO](records/2026-12-30-exactly-k-2-translates-are-needed-for-a-zero-intersection-su-25768917) | [10.5281/zenodo.25768917](https://doi.org/10.5281/zenodo.25768917) | [page](https://decomposition.ai/papers/adjacent-flag-translates/) |
+| 2026-12-30 | [Gradient descent with up to 25 steps: no small change improves the best Grimmer–Shu–Wang step sizes for the final gradient (computer-assisted)](records/2026-12-30-gradient-descent-with-up-to-25-steps-no-small-change-improve-25767043) | [10.5281/zenodo.25767043](https://doi.org/10.5281/zenodo.25767043) | [page](https://decomposition.ai/papers/gsw-local-minimizers-25/) |
+| 2026-12-30 | [A pseudorandom function from one public permutation and three keys over any finite group, with advantage O((q_π²q_c/α+q_c²)/N²)](records/2026-12-30-a-pseudorandom-function-from-one-public-permutation-and-thre-25766835) | [10.5281/zenodo.25766835](https://doi.org/10.5281/zenodo.25766835) | [page](https://decomposition.ai/papers/public-permutation-prf-three-keys/) |
+| 2026-12-30 | [Exactly three translates are needed for a zero intersection: two infinite families of subspaces in irreducible representations of Sp₄(ℂ)](records/2026-12-30-exactly-three-translates-are-needed-for-a-zero-intersection-25762119) | [10.5281/zenodo.25762119](https://doi.org/10.5281/zenodo.25762119) | [page](https://decomposition.ai/papers/sp4-three-translates/) |
+| 2026-12-29 | [Acyclic products P₁⋯P_t=λ of values of t≥3 independent permutations: distinct-value solutions number at least (1−o(1)) times the average when Σⱼnⱼ²=o(N)](records/2026-12-29-acyclic-products-p-p-t-of-values-of-t-3-independent-permutat-25762218) | [10.5281/zenodo.25762218](https://doi.org/10.5281/zenodo.25762218) | [page](https://decomposition.ai/papers/mirror-equations-three-unknowns/) |
+| 2026-12-29 | [Gradient descent on smooth convex functions: all worst-case optimal step sizes for a small final gradient, up to five steps (computer-assisted)](records/2026-12-29-gradient-descent-on-smooth-convex-functions-all-worst-case-o-25759359) | [10.5281/zenodo.25759359](https://doi.org/10.5281/zenodo.25759359) | [page](https://decomposition.ai/papers/gsw-gradient-norm-five-steps/) |
 | 2026-12-29 | [Five-step gradient descent on smooth convex functions has exactly one worst-case optimal choice of step sizes, the Grimmer–Shu–Wang schedule (computer-assisted)](records/2026-12-29-five-step-gradient-descent-on-smooth-convex-functions-has-ex-25751327) | [10.5281/zenodo.25751327](https://doi.org/10.5281/zenodo.25751327) | [page](https://decomposition.ai/papers/gsw-five-step-global-optimality/) |
 | 2026-12-29 | [Algebraic cables of positive torus knots satisfy strange identities at all roots of unity, and positively twisted cables have positive Fishburn expansions](records/2026-12-29-algebraic-cables-of-positive-torus-knots-satisfy-strange-ide-25730660) | [10.5281/zenodo.25730660](https://doi.org/10.5281/zenodo.25730660) | [page](https://decomposition.ai/papers/cabled-torus-habiro/) |
 | 2026-12-29 | [Leake–Ryder conjectures on finite free convolutions: Horn triples are necessary exactly up to degree three, multiaffine inclusion exactly up to two variables](records/2026-12-29-leake-ryder-conjectures-on-finite-free-convolutions-horn-tri-25729995) | [10.5281/zenodo.25729995](https://doi.org/10.5281/zenodo.25729995) | [page](https://decomposition.ai/papers/leake-ryder-thresholds/) |

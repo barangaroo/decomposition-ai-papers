@@ -1,0 +1,47 @@
+# python3 -B tables.py  (fresh unzip, Python 3.15.3, Apple M5 Max)
+seeds: G11 and G23 are exact +-1 seeds of radius 2 (125/125 and 625/625 sums), both minimal; A = 242/125 and 1058/625; G24 = G23 plus one column (A = 1152/625); 8x575 replication of G23 covers 390625/390625, density 662401/390625
+direct sum of two Theorem 2 codes, R = 4: density 8954912/1171875 = 7.6415 < 8
+seed mutations rejected: 35
+Lemma 2: Lee ball volumes agree with the dynamic program in 225 cases
+Proposition 5: direct sums of Golomb-Welch codes reach (R+g(p-1))^R/(R! p^g) (exact ratios at t = 3..6 approach it); this exceeds 2^(R-1) unless g = 0 and R = 2 (checked p <= 101, R <= 30)
+ternary direct sums (least asymptotic density over decompositions):
+   R   worst residue      at   best residue     2^(R-1)
+   2           1.389  s== 0         1.042           2
+   3           3.160  s== 0         2.198           4
+   4           5.144  s== 0         2.894           8
+   5          13.130  s== 4         6.661          16
+   6          21.803  s== 5         9.155          32
+   7          51.545  s== 6        21.819          64
+   8          99.755  s== 7        30.619         128
+   9         237.535  s== 8        74.344         256
+  10         465.555  s== 9       105.616         512
+  11        1114.932  s==10       259.436        1024
+  12        2204.558  s==11       371.561        2048
+  13        5302.831  s==12       919.993        4096
+  14       10553.157  s==13      1325.182        8192
+ternary: 2^(R-1) is smaller than the worst-residue direct-sum density exactly for R >= 11 in 2 <= R <= 14, and for every R >= 12 by the residue-0 bound
+Lee direct sums of Golomb-Welch codes and difference bases, largest density over residues:
+  p=  5: R=2:3.600  R=3:11.433  R=4:34.560  R=5:123.764  R=6:418.308  R=7:1418.844  R=8:5079.365  R=9:17510.583  R=10:62242.988
+  p=  7: R=2:4.571  R=3:17.357  R=4:59.524  R=5:241.472  R=6:964.065  R=7:3619.500  R=8:15099.833  R=9:61265.605  R=10:237970.520
+  p= 11: R=2:6.545  R=3:33.288  R=4:145.515  R=5:672.564  R=6:3545.865  R=7:17152.619  R=8:81015.888  R=9:432155.829  R=10:2170995.008
+  p= 13: R=2:7.538  R=3:43.269  R=4:210.051  R=5:1011.398  R=6:5991.124  R=7:32300.899  R=8:161358.779  R=9:949116.523  R=10:5320901.594
+  p= 29: R=2:10.667  R=3:99.539  R=4:749.301  R=5:4834.373  R=6:31705.405  R=7:267979.410  R=8:2053307.817  R=9:14474849.348  R=10:101934200.126
+Lee: 2^(R-1) is below the worst-residue density of every such direct sum for p in [5, 7, 11, 13, 29] and 2 <= R <= 10
+Lee direct sums of Golomb-Welch codes, largest density over residues (p = 5, 7), and R^R/R! (residue 0):
+  R= 2  p=5:          3.600  p=7:            4.571  R^R/R!:      2.000  2^(R-1): 2
+  R= 3  p=5:         11.433  p=7:           17.357  R^R/R!:      4.500  2^(R-1): 4
+  R= 4  p=5:         34.560  p=7:           59.524  R^R/R!:     10.667  2^(R-1): 8
+  R= 5  p=5:        123.764  p=7:          241.472  R^R/R!:     26.042  2^(R-1): 16
+  R= 6  p=5:        418.308  p=7:          964.065  R^R/R!:     64.800  2^(R-1): 32
+  R= 7  p=5:       1418.844  p=7:         3619.500  R^R/R!:    163.401  2^(R-1): 64
+  R= 8  p=5:       5079.365  p=7:        15099.833  R^R/R!:    416.102  2^(R-1): 128
+  R= 9  p=5:      17510.583  p=7:        61265.605  R^R/R!:   1067.627  2^(R-1): 256
+  R=10  p=5:      62242.988  p=7:       237970.520  R^R/R!:   2755.732  2^(R-1): 512
+  R=11  p=5:     222825.901  p=7:      1007396.899  R^R/R!:   7147.659  2^(R-1): 1024
+  R=12  p=5:     775674.286  p=7:      4120034.807  R^R/R!:  18613.926  2^(R-1): 2048
+  R=13  p=5:    2828465.464  p=7:     16417968.046  R^R/R!:  48638.846  2^(R-1): 4096
+  R=14  p=5:   10126199.162  p=7:     69572709.731  R^R/R!: 127463.003  2^(R-1): 8192
+TABLES: all checks passed (35 corrupted seeds rejected)
+real 4.65
+user 4.40
+sys 0.09

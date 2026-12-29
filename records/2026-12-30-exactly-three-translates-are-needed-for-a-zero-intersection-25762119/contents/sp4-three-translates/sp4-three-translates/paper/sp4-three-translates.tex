@@ -1,0 +1,503 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{fontspec}
+\usepackage{xcolor}
+\usepackage{booktabs,longtable,array,calc}
+\usepackage{tikz}
+\usepackage{caption}
+\usepackage{graphicx}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Exactly three translates are needed for a zero intersection: two infinite families of subspaces in irreducible representations of Sp₄(ℂ)},pdfauthor={Aditya Reddy Pullagurla}}
+\setlength\parindent{0pt}
+\setlength\parskip{4pt plus 1pt minus 1pt}
+\setlength\emergencystretch{3em}
+\sloppy
+\newcommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{2pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\setcounter{secnumdepth}{2}
+\raggedbottom
+\newcounter{none}
+\usepackage{needspace}
+\usepackage{fvextra}
+\begin{document}
+\begin{center}
+{\Large\bfseries Exactly three translates are needed for a zero intersection: two infinite families of subspaces in irreducible representations of Sp$_4(\mathbb{C})$\par}
+\vspace{4mm}
+{\large Aditya Reddy Pullagurla\par}
+{decomposition.ai\quad ORCID 0009-0005-2870-4637\par}
+\vspace{2mm}
+{30 December 2026\quad$\cdot$\quad DOI 10.5281/zenodo.25762119\quad$\cdot$\quad Preprint, not peer reviewed\par}
+\end{center}
+\vspace{3mm}
+\textbf{Abstract.} Let \(V\) be an irreducible complex representation of \(\mathrm{Sp}_4(\mathbb{C})\) and \(S\le V\) a subspace. How many group translates \(h_1S,\dots,h_kS\) are needed before their intersection is zero? Equivalently, how many translates of the annihilator \(S^\circ\) span the dual \(V^*\), the group-additive diameter studied by Jezernik and Špenko. We answer this for two infinite families. For integers \(M\ge B\ge1\), with \(B\) even in the second family, take the irreducible module of highest weight \(M\omega_1+B\omega_2\) or \(B\omega_1+M\omega_2\). The subspace \(S\) is generated, under the opposite unipotent radical of a maximal parabolic, by an explicit vector \(v_F\) fixed by the derived Levi subgroup (Section 2.1; other generators fixed by the derived Levi subgroup can behave differently). We prove that a finite list of translates has zero intersection if and only if the corresponding translates of one fixed vector \(a\), in the standard representation or in the five-dimensional representation, span at least three dimensions. Any two translates share at least \(M+1\) dimensions. The signed cyclic map \(g:e_1\mapsto e_2\mapsto f_1\mapsto f_2\mapsto-e_1\) gives \(S\cap gS\cap g^2S=0\), so exactly three translates are needed. A repeated step \(h\) succeeds at the third copy or never. Three consequences follow. Four fixed elements of \(\mathrm{Sp}_4(\mathbb{C})\) suffice for every starting translate at once, and four is the smallest number. Every nonzero subspace of codimension \(r\) in \(S\) still needs three translates when \(2r<M+1\). The covering ratio of \(S^\circ\) in the sense of Jezernik and Špenko is \(3/2\) for \(B\ge2\) and \(1\) for \(B=1\). The proof gives a dimension formula for intersections of spaces of polar derivatives along isotropic flags, for symplectic spaces of every even dimension at least four and orthogonal spaces of dimension at least five. The proofs are on paper, except that the statement on four fixed elements also uses an exact computation of two integer determinants. Seven programs check the formulas in exact arithmetic, through several different constructions. This does not answer the general question of Jezernik and Špenko, which asks for a bound on the covering complexity over all nonzero subspaces of all irreducible rational representations of a fixed connected reductive group. Preprint, not peer reviewed.
+
+\section{Introduction and prior work}\label{sec-intro}
+
+Let a group \(G\) act linearly on a finite-dimensional complex vector space \(V\). Jezernik and Špenko define the group-additive diameter of a nonzero subspace \(U\le V\) as the least number of translates of \(U\) whose sum is \(V\) {[}JŠ26, p.~1{]}. Counting dimensions, it is at least \(\lceil\dim V/\dim U\rceil\). For a group acting irreducibly on \(V\) they call the quotient of these two numbers the covering ratio \(R(V,U)\), and its maximum over nonzero \(U\) the covering complexity \(C(V)\) {[}JŠ26, Definition 3.6{]}. For a connected reductive group with Borel subgroup \(B_G\) and \(\dim G/B_G>0\), and a regular dominant weight \(\lambda\), they prove \(\liminf_{k\to\infty}C(V(k\lambda))\ge\dim G/B_G\) {[}JŠ26, Corollary 5.4{]}. They ask whether \(C(V)\) is bounded over all irreducible rational representations of a fixed connected reductive group over \(\mathbb{C}\), and if so whether \(\max(1,\dim G/B_G)\) is a bound {[}JŠ26, Question 7.9{]}. For \(\mathrm{Sp}_4(\mathbb{C})\) that number is \(4\). Earlier, Jezernik and Špenko showed that every irreducible representation of \(\mathrm{SL}_2(\mathbb{C})\) has optimal additive diameters {[}JŠ25{]}. Ingrosso corrected a proposition of the first version of {[}JŠ25{]} and compared the diameters for a group and for its Lie algebra {[}Ing26{]}. An earlier preprint of the author proves \(C(V)<273\) for every irreducible representation \(V\) of \(\mathrm{SL}_3(\mathbb{C})\) {[}Pul26{]}.
+
+The sum of translates \(h_1U+\dots+h_kU\) is \(V\) exactly when \(h_1U^\circ\cap\dots\cap h_kU^\circ=0\) in the dual. This note works on the intersection side. We fix two infinite families of subspaces \(S\) in irreducible representations of \(\mathrm{Sp}_4(\mathbb{C})\) and determine every intersection \(h_1S\cap\dots\cap h_kS\). The families are defined in Section \hyperref[sec-results]{2}. Each subspace is generated by one vector under a unipotent group, and whether an intersection of \(k\) translates is zero is decided by the span of \(k\) vectors in a space of dimension four or five.
+
+Figure 1 shows why the choice of translates matters. Write \(t\) for a repeated step and record the intersection of \(S,tS,\dots,t^{j-1}S\) on every interval of consecutive copies. With \(t=g^2\) the pair intersection is smaller than for \(t=g\), but a seven-dimensional space survives in every copy. With \(t=g\) no nonzero vector is common to three consecutive copies.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{figure1.pdf}
+\caption{Exact barcodes of the intersections of five consecutive translates $S,tS,\dots,t^4S$ in the first family with $(M,B)=(6,3)$, where $\dim S=210$. A bar over copies $i$ through $j$ with label $n$ means that a complement of dimension $n$ of $(I_{i-1,j}+I_{i,j+1})$ in $I_{ij}$ is chosen, in the notation of Proposition 1; since $g^4S=S$, directions on a bar may recur in later copies outside the run. Bars covering a single copy are not drawn. Left, $t=g$: common dimensions $210, 15, 0, 0, 0$. Right, $t=g^2$: common dimensions $210, 7, 7, 7, 7$. Computed exactly by \texttt{verify/barcode.py} from Theorem 1 and drawn by \texttt{paper/make\_figure1.py}.}
+\end{figure}
+
+Table 1 places the result among the known results on covering complexity.
+
+\begingroup\small\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2812}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2812}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4375}}@{}}
+\caption{Results on group-additive diameters and covering complexity. The last row covers particular subspaces only. It gives no upper bound for \(C(V)\).}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Source
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Group and subspaces
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Statement
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Source
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Group and subspaces
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Statement
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Jezernik--Špenko {[}JŠ26, Theorem 5.2, Corollary 5.4{]} & connected reductive \(G\) with \(\dim G/B_G>0\), rays \(V(k\lambda)\) with \(\lambda\) regular dominant, particular subspaces \(U_{\ell,k}\) & \(\liminf_k C(V(k\lambda))\ge\dim G/B_G\), which is \(4\) for \(\mathrm{Sp}_4\) \\
+Jezernik--Špenko {[}JŠ26, Question 7.9{]} & all irreducible rational \(V\) of a fixed connected reductive \(G\) over \(\mathbb{C}\), all nonzero subspaces & asks whether \(C(V)\) is bounded, and whether by \(\max(1,\dim G/B_G)\) \\
+Pullagurla {[}Pul26{]} & \(\mathrm{SL}_3(\mathbb{C})\), all irreducible \(V\), all nonzero subspaces & \(C(V)<273\) (preprint, not refereed) \\
+This note, Theorems 2 and 4 & \(\mathrm{Sp}_4(\mathbb{C})\), the two families of Section \hyperref[sec-results]{2}, annihilators of \(S\) and of nonzero subspaces of \(S\) & diameter of \(S^\circ\) exactly \(3\); \(R(V^*,S^\circ)=3/2\) for \(B\ge2\) and \(1\) for \(B=1\) \\
+\end{longtable}\endgroup
+
+The proofs use polar derivatives along isotropic flags and a comparison of directional derivatives of binary forms. The bar count in Proposition 1 for a run of consecutive subspaces is the dimension of a complement, inside the intersection over the run, of the sum of the intersections over the run extended by one neighbouring subspace on either side; for each run, the chosen complement bases of all runs containing it together form a basis of the intersection over that run. Decompositions into bars of this kind are familiar from persistence theory, for example zigzag persistence {[}CdS10{]}. Families of vectors that span every interval intersection in this way appear in the definition \texttt{IsBars} of a public Lean development (repository \texttt{constantterm/gln}, commit 9924a353, file \texttt{Results/Clauses/Shtukas/Defs.lean}); this suggested tracking common directions through the third copy. No result from it is used here.
+
+We found no earlier statement of Theorems 1--4. We searched arXiv, OpenAlex and works citing {[}JŠ26{]}, TheoremSearch, zbMATH Open, Zenodo, DataCite, GitHub and the web on 29 and 30 December 2026, last on 30 December 2026. The full list of works citing {[}JŠ26{]} could not be retrieved (the citation index limited the request, and the fallback returned keyword matches only). The search log is in the archive. Absence of a match is provisional, and this is not a claim of priority.
+
+\section{Results}\label{sec-results}
+
+\subsection{The two families}\label{the-two-families}
+
+Let \(E=\mathbb{C}^4\) with ordered basis \(e_1,e_2,f_1,f_2\) and alternating form \(\langle e_i,f_j\rangle=\delta_{ij}\), \(\langle e_i,e_j\rangle=\langle f_i,f_j\rangle=0\). Let \(\mathrm{Sp}(E)\) act, with diagonal torus of weights \(\epsilon_1,\epsilon_2,-\epsilon_1,-\epsilon_2\) on the basis, and fundamental weights \(\omega_1=\epsilon_1\), \(\omega_2=\epsilon_1+\epsilon_2\). With matrix units \(E_{ij}\) in this basis put \[X=E_{21}-E_{34},\qquad T=E_{42},\qquad Y=E_{41}+E_{32},\qquad Z=E_{31}.\] These span the negative nilpotent subalgebra. \(X\) and \(T\) are the negative simple root vectors, with root losses \((1,0)\) and \((0,1)\) in simple coordinates. The root losses of \(Y\) and \(Z\) are \((1,1)\) and \((2,1)\).
+
+Fix integers \(M\ge B\ge1\), with \(B\) even at node 2. Let \(V\) be the irreducible module of the highest weight in Table 2, with highest weight vector \(v_+\). Grade means the coefficient at the selected node of the root loss from the highest weight.
+
+\begingroup\small\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\caption{The two families. Node \(i\) is the node whose parabolic has negative radical \(\mathfrak u\).}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Node
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Highest weight
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Negative radical \(\mathfrak u\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Basis \(u,v\) of the Levi plane
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Element \(F\)
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Node
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Highest weight
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Negative radical \(\mathfrak u\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Basis \(u,v\) of the Levi plane
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Element \(F\)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & \(M\omega_1+B\omega_2\) & \(X,Y,Z\) & \(e_2,f_2\) & \((Xv-Yu)^B\) \\
+2 & \(B\omega_1+M\omega_2\) & \(Z,Y,T\) & \(e_1,e_2\) & \((Zu^2+Yuv+Tv^2)^{B/2}\) \\
+\end{longtable}\endgroup
+
+The products defining \(F\) are taken in \(\mathcal U(\mathfrak u)\otimes\mathrm{Sym}(\mathbb{C}u\oplus\mathbb{C}v)\). They lie in \(\mathcal U(\mathfrak u)\otimes\mathrm{Sym}^B\). The derived Levi subgroup is \(\mathrm{SL}_2\) acting on the plane \(\mathbb{C}u\oplus\mathbb{C}v\) with highest weight vector \(u\), and the vectors of grade zero in \(V\) form an irreducible module for it of dimension \(B+1\) with highest weight vector \(v_+\). Identify \(\mathrm{Sym}^B\) with this module by the unique isomorphism of \(\mathrm{SL}_2\)-modules taking \(u^B\) to \(v_+\). Apply the enveloping-algebra coefficients to the corresponding vectors. This defines a vector \(v_F\in V\). Put \[S=\mathcal U(\mathfrak u)\,v_F\ \le\ V.\] Lemma 6 shows that \(v_F\ne0\), that \(v_F\) is fixed by the derived Levi subgroup, and that \(S\) has the following description.
+
+\subsection{Polar spaces on isotropic flags}\label{polar-spaces-on-isotropic-flags}
+
+Let \(W\) be a complex vector space of dimension \(N\) with a nondegenerate alternating form (\(N\ge4\)) or a nondegenerate symmetric form (\(N\ge5\)), and give \(W^*\) the induced form. A nonzero vector is admissible if it is isotropic; in the alternating case every nonzero vector is admissible. Fix integers \(m,d\ge1\) and put \(D=m+d\). An input is a pair of independent covectors \(x,y\) spanning a totally isotropic plane. For \(a,b\in W\) put \[[a,b]=x(a)y(b)-x(b)y(a),\qquad z_a=x(a)y-y(a)x.\] Let \(\mathcal V\) be the space of functions on inputs spanned by products of \(m\) evaluations of \(x\) and \(d\) brackets. For admissible \(a\in W\) and a homogeneous polynomial \(F\) of degree \(D\) on \(W^*\) define \[\Pi_aF=[t^d]\,F(x+tz_a),\qquad S_a=\{\Pi_aF\}\le\mathcal V .\] A product of linear forms gives terms in which \(d\) factors \(x(w)\) are replaced by \([a,w]\), so \(\Pi_aF\in\mathcal V\). In the symmetric case \(F\) may be taken modulo the quadratic equation of the null cone, since \(x+tz_a\) lies on that cone. \(S_a\) depends only on the line of \(a\), and an isometry \(h\) satisfies \(hS_a=S_{ha}\). Write \[H_k=\binom{k+N-1}{N-1}-\begin{cases}0&\text{alternating},\\ \binom{k+N-3}{N-1}&\text{symmetric},\end{cases}\] with binomial coefficients zero when the top entry is smaller than the bottom one. For independent admissible \(a,b\) put \[K_{\langle a,b\rangle}=\{[a,b]^d\,f(x(a),x(b)) : f\ \text{homogeneous of degree}\ m\}.\tag{1}\] It has dimension \(m+1\) and depends only on the plane \(\langle a,b\rangle\) (Section \hyperref[sec-norm]{3.1}). Let \[E(m,d)=\begin{cases} m+1+\lfloor (m+2)^2/4\rfloor & d=1,\\ 2(m+1)+\mathbf 1_{2\mid m} & d\ge2.\end{cases}\]
+
+\textbf{Theorem 1 (intersection formula).} For a nonempty finite list of admissible labels let \(L\) be their linear span and \(s\) the number of distinct projective lines among them. The intersection of the spaces \(S_c\) over the list has dimension
+
+{\def\LTcaptype{none} % do not increment counter
+\begingroup\small\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.8929}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.1071}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Condition
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Dimension
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(\dim L=1\) & \(H_D-H_{d-1}\) \\
+\(\dim L=2\), not the case below & \(m+1\) \\
+\(N=4\), alternating, \(\dim L=2\), \(L\) totally isotropic, \(s=2\) & \(E(m,d)\) \\
+\(\dim L\ge3\) & \(0\) \\
+\end{longtable}\endgroup
+}
+
+In the second row the intersection is \(K_L\).
+
+\subsection{The two families}\label{the-two-families-1}
+
+The model spaces of Theorem 1 for the two families are given in Table 3. At node 2, \(W\) is the kernel of contraction \(\bigwedge^2E\to\mathbb{C}\) with the symplectic form, with the symmetric form given by exterior multiplication into \(\bigwedge^4E\).
+
+\begingroup\small\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\caption{The model space for each family.}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Node
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(W\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\((m,d)\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+label \(a\) of \(S\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+form
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Node
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(W\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\((m,d)\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+label \(a\) of \(S\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+form
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & \(E\) & \((M,B)\) & \(f_1\) & alternating, \(N=4\) \\
+2 & \(\ker(\bigwedge^2E\to\mathbb{C})\) & \((M,B/2)\) & \(f_1\wedge f_2\) & symmetric, \(N=5\) \\
+\end{longtable}\endgroup
+
+\textbf{Theorem 2 (three translates).} In both families, for every nonempty finite list \(h_1,\dots,h_k\in\mathrm{Sp}_4(\mathbb{C})\), \[h_1S\cap\dots\cap h_kS=0\quad\Longleftrightarrow\quad \operatorname{rank}[\,h_1a\ \cdots\ h_ka\,]\ge3,\] with \(a\) and the action on \(W\) from Table 3. Every two translates intersect in at least \(M+1\) dimensions. The symplectic map \[g(e_1)=e_2,\quad g(e_2)=f_1,\quad g(f_1)=f_2,\quad g(f_2)=-e_1\] satisfies \(S\cap gS\cap g^2S=0\). Hence the least number of translates of \(S\) with zero intersection is \(3\), and the least number of translates of \(S^\circ\le V^*\) whose sum is \(V^*\) is \(3\). For every \(h\in\mathrm{Sp}_4(\mathbb{C})\), either \(S\cap hS\cap h^2S=0\) or \(S\cap hS\cap\dots\cap h^jS\ne0\) for every \(j\ge1\). The second case holds for \(h=g^2\), where every intersection of two or more consecutive copies has dimension \(M+1\).
+
+The intersection dimensions of \(S,gS,g^2S\) are \(H_D-H_{d-1}\), then \(E(M,B)\) at node 1 and \(M+1\) at node 2, then \(0\). Theorem 1 gives the dimension on every interval of an arbitrary list. Proposition 1 turns these dimensions into a barcode.
+
+\textbf{Proposition 1 (bars).} Let \(U_1,\dots,U_k\) be subspaces of a finite-dimensional vector space. For \(i\le j\) let \(I_{ij}=U_i\cap\dots\cap U_j\), \(r_{ij}=\dim I_{ij}\), and \(r_{ij}=0\) when \(i<1\) or \(j>k\). For each \(i\le j\) choose a basis \(\mathcal B_{ij}\) of a complement of \(I_{i-1,j}+I_{i,j+1}\) in \(I_{ij}\), where \(I_{0,j}=I_{i,k+1}=0\). Then \[|\mathcal B_{ij}|=r_{ij}-r_{i-1,j}-r_{i,j+1}+r_{i-1,j+1},\] and for each \(i\le j\) the indexed family of all \(\mathcal B_{i'j'}\) with \(i'\le i\le j\le j'\) is a basis of \(I_{ij}\). If \(U_{i-1}=U_i\) then no bar starts at \(i\), and if \(U_j=U_{j+1}\) then no bar ends at \(j\).
+
+\textbf{Theorem 3 (fixed lists of maps).} In both families let the starting subspace be \(S_x=tS\) for an arbitrary \(t\in\mathrm{Sp}_4(\mathbb{C})\), with label \(x=ta\). All maps below are elements of \(\mathrm{Sp}_4(\mathbb{C})\).
+
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\item
+  For every list \(A_1,A_2,A_3\in\mathrm{Sp}_4(\mathbb{C})\) there is a start \(x\) with \(A_1S_x\cap A_2S_x\cap A_3S_x\ne0\). In particular no single repeated step works for every start.
+\item
+  With \(h\) as below, for every start \(x\) one of the lists \(I,g,g^2\) and \(I,h,h^2\) gives zero intersection.
+\item
+  The single list \(I,g,h,k\) with \(k=(hg)^{-1}\) gives \(\bigcap_A AS_x=0\) for every start \(x\). Four is the least length of a list with this property.
+\item
+  If \(x\) has rational coordinates in \(e_1,e_2,f_1,f_2\) at node 1, or real coordinates in the basis \(A,C,Z_0,D_0,B_0\) of Section \hyperref[sec-moves]{3.8} at node 2, then \(I,g,g^2\) gives zero intersection. No list of two elements of \(\mathrm{Sp}_4(\mathbb{C})\) gives zero intersection for any start.
+\end{enumerate}
+
+In the basis \(e_1,e_2,f_1,f_2\), with columns giving images, \[g=\begin{pmatrix}0&0&0&-1\\1&0&0&0\\0&1&0&0\\0&0&1&0\end{pmatrix},\quad h=\begin{pmatrix}1&1&0&1\\0&1&0&1\\0&0&1&0\\0&0&-1&1\end{pmatrix},\quad k=\begin{pmatrix}0&1&-1&-1\\0&0&1&0\\0&0&1&1\\-1&1&0&0\end{pmatrix}.\]
+
+\textbf{Theorem 4 (removing dimensions and the covering ratio).} Let \(s=\dim S\), \(n=\dim V\) and, for a nonzero \(W'\le S\), put \(r=s-\dim W'\) and let \(d(W')\) be the least number of translates of \(W'^\circ\) whose sum is \(V^*\).
+
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\item
+  \(R(V^*,S^\circ)=3/\lceil n/(n-s)\rceil\), which equals \(3/2\) for \(B\ge2\) and \(1\) for \(B=1\). Since \(V\cong V^*\), \(C(V)\ge3/2\) for \(B\ge2\).
+\item
+  \(d(W')\le3\) always. If \(2r<M+1\) then \(d(W')=3\) for every such \(W'\). If \(2r\ge M+1\) then \(d(W')=2\) for \(W'\) in a nonempty Zariski open dense subset of the Grassmannian of codimension-\(r\) subspaces of \(S\).
+\item
+  Let \(p=\dim(S\cap gS)\). For generic \(W'\) of codimension \(r\), \(0\le r<s\), both \(\dim(W'\cap gW')=\max(0,p-2r)\) and \(\dim(W'\cap g^2W')=\max(0,M+1-2r)\) hold.
+\end{enumerate}
+
+For example, at node 1 with \((M,B)=(6,3)\) one has \(s=210\), \(n=770\) and \(p=15\). Every subspace of codimension at most \(3\) in \(S\) still needs three translates. At codimension \(4\) a generic subspace \(W'\) has \(W'\cap g^2W'=0\), while \(W'\cap gW'\) has dimension \(7\).
+
+\section{Proofs}\label{sec-proofs}
+
+Table 4 shows how the statements depend on each other.
+
+\begingroup\small\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\caption{Proof map.}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Statement
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Uses
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Section
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Statement
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Uses
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Section
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Lemma 1 (normal form and density) & --- & \hyperref[sec-norm]{3.1} \\
+Lemma 2 (one label, nonorthogonal pair) & Lemma 1 & \hyperref[sec-opp]{3.2} \\
+Lemma 3 (orthogonal pair, \(N>4\)) & Lemma 1 & \hyperref[sec-orth]{3.3} \\
+Lemma 4 (two lines in a Lagrangian plane) & Lemma 1 & \hyperref[sec-lag]{3.4} \\
+Lemma 5 (three lines in a Lagrangian plane) & Lemma 1, equation (7) of Section 3.4 & \hyperref[sec-lag]{3.4} \\
+Theorem 1 & Lemmas 1--5 & \hyperref[sec-lists]{3.5} \\
+Lemma 6 (identification \(S=S_a\)) & Lemma 1, {[}Eti, Theorems 11.1--11.2, 16.4, 27.14, Proposition 24.7, Section 27.9{]} & \hyperref[sec-ident]{3.6} \\
+Theorem 2 & Theorem 1, Lemma 6 & \hyperref[sec-thm2]{3.7} \\
+Proposition 1 & --- & \hyperref[sec-thm2]{3.7} \\
+Lemma 7 (two integer determinants) & exact computation & \hyperref[sec-moves]{3.8} \\
+Theorem 3 & Theorem 2, Lemma 7 & \hyperref[sec-moves]{3.8} \\
+Theorem 4 & Theorems 1 and 2, {[}Eti, Proposition 28.1{]} & \hyperref[sec-cover]{3.9} \\
+\end{longtable}\endgroup
+
+All vector spaces and groups are over \(\mathbb{C}\).
+
+\subsection{Normalizing a pair of labels}\label{sec-norm}
+
+\textbf{Lemma 1 (normal form and density).} Let \(a,b\) be independent admissible vectors. The inputs with \([a,b]\ne0\) form a nonempty dense open subset of the irreducible variety of inputs. On it there is a basis \(\alpha,\beta\) of the plane \(\langle x,y\rangle\) with \((\alpha(a),\alpha(b))=(1,0)\) and \((\beta(a),\beta(b))=(0,1)\). With \(X=x(a)\), \(Y=x(b)\) one has \(x=X\alpha+Y\beta\), \(z_a=[a,b]\beta\) and \(z_b=-[a,b]\alpha\).
+
+\emph{Proof.} If \(a,b\) pair nontrivially, split off their nondegenerate plane; transverse components with the opposite pairing, null in the symmetric case, give a normalized pair of rows. If the pair is orthogonal, complete \(a,b\) to a hyperbolic basis of a four-space: choose two dual partners by nondegeneracy and add multiples of \(a,b\) to cancel their Gram matrix (half the negative Gram matrix in the dual coordinates suffices). This gives dual rows spanning an isotropic plane, so the chart is nonempty.
+
+For density: the possible \(x\) form punctured affine space or a punctured nondegenerate null cone, which is irreducible because a quadratic of rank at least three does not factor. Cover the base by the open sets \(x(a)\ne0\) for admissible \(a\); these vectors span \(W\). Split off a hyperbolic plane and write \(x=(X,Y,z)\) with \(X=x(a)\ne0\), in coordinates in which the dual form pairs the first two coordinates with coefficient \(1\). All possible \(y\) are \(y=rx+(0,-\langle z,w\rangle/X,w)\) with \(r\) free and \(w\) nonzero transverse, null in the symmetric case. Over each such open set this parameter space is irreducible, since in the symmetric case the transverse dimension is at least three. The open sets overlap over the intersecting base charts, so the variety of inputs is irreducible and the nonempty chart is dense. The formulas for \(x,z_a,z_b\) follow by evaluating on \(a,b\). \(\square\)
+
+Hence polynomial identities on the chart determine elements of \(\mathcal V\). Divide functions by \([a,b]^d\) on the chart. Expanding \(F(x+tz_a)=F(X\alpha+(Y+t[a,b])\beta)\), membership of a function in \(S_a\) and in \(S_b\) means that the quotient \(h\) can be written as \[h=\frac{\partial_Y^d}{d!}F(X\alpha+Y\beta),\qquad h=\frac{\partial_X^d}{d!}G(X\alpha+Y\beta)\tag{2}\] for homogeneous \(F,G\) of degree \(D\) (a sign is absorbed into \(G\)). For any other label \(c=ua+vb\) the derivative is in the direction \((-v,u)\). Every function in (1) belongs to every \(S_c\) with \(0\ne c\in\langle a,b\rangle\) admissible: a binary form of degree \(m\) has a homogeneous primitive of degree \(D\) for each nonzero directional derivative of order \(d\), obtained by taking that direction as a coordinate axis, and its pullback to \(W^*\) gives (2). The same normalization shows \(\dim K_L=m+1\) and that \(K_L\) depends only on \(L\).
+
+\subsection{One label and nonorthogonal pairs}\label{sec-opp}
+
+\textbf{Lemma 2.} (a) \(\dim S_a=H_D-H_{d-1}\). (b) If \(\langle a,b\rangle\ne0\) then \(S_a\cap S_b=K_{\langle a,b\rangle}\).
+
+\emph{Proof.} The functions (1) lie in \(S_a\cap S_b\) by Section \hyperref[sec-norm]{3.1}. Use the splitting of Lemma 1. The transverse parts \(u,v\) of \(\alpha,\beta\) have a prescribed nonzero pairing \(\kappa\), and are null in the symmetric case. Write \(F\) as a sum of terms \(X^iY^{D-n-i}F_{n,i}(z)\) with \(F_{n,i}\) homogeneous of degree \(n\) in the transverse coordinates. In the symmetric case choose in each degree a linear complement to the multiples of the transverse quadratic, and reduce into it from the highest transverse degree down, replacing the transverse quadratic by a constant times \(XY\) on the null cone. This gives unique representatives: the highest transverse term of a nonzero multiple of the full equation is divisible by the transverse quadratic. Do the same for \(G\). In \(F\) erase the terms with \(i>m\), which do not contribute to (2). In \(G\) erase the terms with \(Y\)-exponent larger than \(m\).
+
+We show that in an equality (2) no positive transverse degree remains. Take the largest remaining transverse degree \(n>0\). For each nonzero transverse \(\zeta\) (null when symmetric) and each scalar \(c\) use a frame with \(u=t\zeta\) and \(v=ct\zeta+O(1)\) as \(t\to\infty\). In the alternating case take \(v=ct\zeta+t^{-1}\eta\) with \(\langle\zeta,\eta\rangle=\kappa\). In the symmetric case choose a null \(\eta\) with this pairing and take \(v=ct\zeta+w+t^{-1}\eta\), with \(w\) orthogonal to \(\zeta,\eta\) and \(\langle w,w\rangle=-2c\kappa\); such \(w\) exists since the complement is nondegenerate of dimension at least one. All expressions are Laurent polynomials in \(t\ne0\), and the coefficient of \(t^n\) in (2) gives \[\partial_Y^d\big((X+cY)^nf(X,Y)\big)=\partial_X^d\big((X+cY)^ng(X,Y)\big),\tag{3}\] where \(f,g\) are the binary coefficients of degree \(D-n\) evaluated at \(\zeta\).
+
+Fix a term \(X^iY^j\) of \(f\), so \(i\le m\). In the coefficient of \(c^\rho\) the only possible matching term of \(g\) has exponents \((i+d,j-d)\). If \(j<d\), the coefficient of \(c^n\) shows that the coefficient in \(f\) is zero, since \(j+n=D-i\ge d\); the unmatched terms of \(g\) vanish by the comparison at \(c^0\). For matched terms with coefficients \(A\) in \(f\) and \(B'\) in \(g\), \[\binom{j+\rho}{d}A=\binom{i+d+n-\rho}{d}B'\qquad(0\le\rho\le n).\tag{4}\] The coefficients on the left increase strictly in \(\rho\) and those on the right decrease strictly, all positive, so the equations at \(\rho=0\) and \(\rho=n\) force \(A=B'=0\). As \(\zeta\) varies, every coefficient of highest transverse degree vanishes; in the symmetric case vanishing on the null cone means divisibility by its irreducible quadratic, which the complement excludes. This contradiction shows that only transverse degree \(0\) remains, and these binary terms give exactly (1). This proves (b).
+
+Taking \(G=0\), the same argument at \(n=0\) shows that the kernel of \(\Pi_a\) consists of the multiples of \(X^{m+1}\) in the coordinate ring of \(W^*\) (modulo the quadratic in the symmetric case): the visible monomials have distinct nonzero derivative images. Multiplication by \(X^{m+1}\) is injective in this integral domain, so \(\dim S_a=H_D-H_{d-1}\), which is (a). \(\square\)
+
+\subsection{Orthogonal pairs with a transverse complement}\label{sec-orth}
+
+\textbf{Lemma 3.} If \(a,b\) span a totally isotropic plane and \(N>4\) then \(S_a\cap S_b=K_{\langle a,b\rangle}\).
+
+\emph{Proof.} Complete as in Lemma 1. The dual form in coordinates \((X,Y,Z,T,z)\) is \(XZ'+YT'+\varepsilon(ZX'+TY')+\langle z,z'\rangle\) with \(\varepsilon=1\) in the symmetric case and \(\varepsilon=-1\) in the alternating case. On normalized frames write \(\alpha=(1,0,P,Q,u)\) and \(\beta=(0,1,R,S',v)\). The frame space is affine with free coordinates \(u,v,Q\), and also \(P,S'\) in the alternating case; indeed \(R=-\varepsilon Q-\langle u,v\rangle\), and in the symmetric case \(2P=-\langle u,u\rangle\), \(2S'=-\langle v,v\rangle\).
+
+For a transverse vector \(w\) put \(\tau_w=(0,0,-\langle u,w\rangle,-\langle v,w\rangle,w)\), which is perpendicular to both rows. Let \(A_w,B_w\) be the vector fields on the frame space that move only \(\alpha\), respectively only \(\beta\), by \(\tau_w\); they are tangent by perpendicularity. The operator \(YA_w-XB_w\) kills every polynomial pulled back from \(X\alpha+Y\beta\). Write \(h=\sum_{i=0}^m h_iX^iY^{m-i}\) in (2) and put \(a_i=\binom{D-i}{d}^{-1}\), \(b_i=\binom{i+d}{d}^{-1}\). The coefficients at \(X\)-degree \(i\) of the pullback of \(F\), and at \(X\)-degree \(i+d\) of the pullback of \(G\), are \(a_ih_i\) and \(b_ih_i\). Applying the killing operator before differentiating gives, with missing terms zero, \[a_iA_wh_i=a_{i-1}B_wh_{i-1}\ (0\le i\le m),\qquad b_iA_wh_i=b_{i-1}B_wh_{i-1}\ (1\le i\le m+1).\] The \(a_i\) increase strictly and the \(b_i\) decrease strictly, so both fields kill every \(h_i\). The commutator \([A_w,B_{w'}]\) changes \(Q\) by \(\langle w',w\rangle\) and no other free coordinate. In the alternating case \([A_w,A_{w'}]\) changes \(P\) by \(-2\langle w,w'\rangle\) and \([B_w,B_{w'}]\) changes \(S'\) by the same amount. Nondegeneracy and positive transverse dimension give nonzero pairings, so the fields and their brackets span the tangent space in the free coordinates. Each \(h_i\) is therefore constant, which is (1). \(\square\)
+
+\subsection{Lines in a Lagrangian plane of a symplectic four-space}\label{sec-lag}
+
+Let \(N=4\), alternating, and let \(a,b\) span a Lagrangian plane. In a hyperbolic basis the normalized rows have the form \(\alpha=(1,0,p,q)\), \(\beta=(0,1,q,r)\), so \(x=(X,Y,pX+qY,qX+rY)\). A polynomial pulled back from \(x\) is killed by \(\mathcal L=Y^2P-XYQ+X^2R\) with \(P=\partial_p\), \(Q=\partial_q\), \(R=\partial_r\). Write \(e_j=X^jY^{m-j}\) and \(h=\sum_{j=0}^mh_j(p,q,r)e_j\) for a common function divided by \([a,b]^d\). With \(a_i,b_i\) as above, the known coefficients of \(F\) at \(X\)-degrees \(0,\dots,m\) are \(a_ih_i\), and those of \(G\) at \(X\)-degrees \(d,\dots,d+m\) are \(b_ih_i\). Applying \(\mathcal L\) before differentiating gives \[a_iPh_i-a_{i-1}Qh_{i-1}+a_{i-2}Rh_{i-2}=0\ (0\le i\le m),\tag{5}\] \[b_iPh_i-b_{i-1}Qh_{i-1}+b_{i-2}Rh_{i-2}=0\ (2\le i\le m+2).\tag{6}\] Put \(L_j=2j(m-j)+(d+1)(m+d)\), \(u_j=(m-j)(j+d+1)/L_j\), \(v_j=j(m-j+d+1)/L_j\), and define \(Ue_j=u_je_{j+1}\), \(Ve_j=v_je_{j-1}\), zero beyond the ends. Then (5) and (6) are equivalent to \[Ph=UQh,\qquad Rh=VQh.\tag{7}\] Indeed, at \(i=j+1\) with \(1\le j\le m-1\), divide by \(a_j\) and \(b_j\); with \(s=m-j\) the coefficient matrix of \((Ph_{j+1},Rh_{j-1})\) is \[\begin{pmatrix}(s+d)/s&(s+1)/(s+d+1)\\(j+1)/(j+d+1)&(j+d)/j\end{pmatrix},\] which has positive determinant and maps \((u_j,v_j)^t\) to \((1,1)^t\). At the ends one gets \(Ph_0=Rh_m=0\) and \(u_0=v_m=m/(m+d)\) from the one-sided equations; this also covers \(m=1\).
+
+\textbf{Lemma 4.} \(\dim(S_a\cap S_b)=E(m,d)\).
+
+\emph{Proof.} The equations (7) split by total degree \(n\) in \(p,q,r\). For a homogeneous solution put \(w=Q^nh\) at the origin; all derivatives of order \(n\) are determined by \(w\), since in (7) each \(P\) contributes \(U\), each \(R\) contributes \(V\) and \(Q\) the identity. As mixed derivatives commute, the condition on \(w\) is \[[U,V]\,\mathcal Tw=0\quad\text{for every word }\mathcal T\text{ in }U,V\text{ of length at most }n-2.\tag{8}\] Necessity follows by commuting a pair of derivatives and filling the other positions with \(Q\). Conversely (8) permits every adjacent interchange in a product of length at most \(n\), so the coefficient of \(p^\ell q^\sigma r^\tau\) (\(\ell+\sigma+\tau=n\)) may be defined as \(U^\ell V^\tau w/(\ell!\,\sigma!\,\tau!)\), and differentiation gives (7). For \(n=0,1\), (8) is empty.
+
+The commutator \([U,V]\) is diagonal, with entries \(-u_0v_1\) and \(v_mu_{m-1}\) at \(0\) and \(m\), both nonzero, and in the interior \[v_ju_{j-1}-u_jv_{j+1}=\frac{(d-1)(d+1)(m+d)(m+d+2)(2j-m)}{L_{j-1}L_jL_{j+1}}.\tag{9}\] Every step inside the index range has a positive coefficient, and a fixed word sends distinct basis vectors to distinct indices unless it kills them, so (8) may be checked for each initial index \(j\) separately. For \(d=1\) the forbidden indices are the two endpoints; for \(n\ge2\) an endpoint is reached within \(n-2\) steps from \(j\) exactly when \(\min(j,m-j)\le n-2\), so for \(n\ge1\) the allowed indices are \(n-1\le j\le m-n+1\). For \(d\ge2\) and \(n=2\) only \(j=m/2\) is allowed, and only for even \(m\); for \(n\ge3\) none is, since both neighbours of \(m/2\) have nonzero commutator entry.
+
+It remains to show that (5) and (6) suffice, that is, that each solution comes from polynomials \(F,G\). For every allowed index \(j\) at degree \(n\), \[j\le D-n,\qquad m-j\le D-n,\tag{10}\] by the list above, including all indices at \(n=0,1\). By linearity take \(w=e_j\). The coefficient of \(p^\ell q^\sigma r^\tau\) in \(h\) occurs only at index \(j+\ell-\tau\). In the chart \(Y=1\), \(X=z\) form \(\Phi=\sum_{i=0}^ma_ih_iz^i \pmod{z^{m+1}}\). By (5), \((P-zQ+z^2R)\Phi=0\) in this truncated ring. With \(Z=pz+q\) and \(T=qz+r\), in the coordinates \(p,Z,T\) this derivation is differentiation in \(p\), whose kernel consists of expressions independent of \(p\). So \(\sum_{i=0}^ma_iz^ih_i(0,Z,T-Zz)\) agrees with \(\Phi\) modulo \(z^{m+1}\). Each surviving term is a scalar times \(z^{j-\tau}Z^\sigma(T-Zz)^\tau\) with \(\sigma+\tau=n\), of degree at most \(j\) in \(z\), so by (10) it homogenizes with \(Y\) to degree \(D\) in \(X,Y,Z,T\). This gives \(F\) with all prescribed coefficients; terms of \(X\)-degree above \(m\) disappear under \(\partial_Y^d\). For \(G\) exchange \(X,Y\), \(p,r\) and \(Z,T\); this replaces \(j\) by \(m-j\) and (5) by (6), with \(b_{m-i}=a_i\), and the other inequality in (10) gives the lift.
+
+Degree zero contributes \(m+1\). For \(d=1\) the positive degrees contribute \(\sum_{n\ge1}\max(0,m-2n+3)=\lfloor(m+2)^2/4\rfloor\). For \(d\ge2\) they contribute \(m+1+\mathbf 1_{2\mid m}\). \(\square\)
+
+\textbf{Lemma 5.} If \(c_1,c_2,c_3\) are three distinct lines in a Lagrangian plane \(L\) of a symplectic four-space, then \(S_{c_1}\cap S_{c_2}\cap S_{c_3}=K_L\).
+
+\emph{Proof.} Write \(\ell(X,Y)=(Y^2,-XY,X^2)\), \(\nabla=(P,Q,R)^t\), and \(D_t\) for the derivative in \((X,Y)\) in a direction \(t\). If a line gives the direction \(t\) as in (2), then \(h=D_t^d\widehat F/d!\) for a pullback \(\widehat F\) with \(\ell\nabla\widehat F=0\). Applying \(D_t^{d+2}\) to this equation and dividing by \(d!\) gives, since \(\ell\) is quadratic, \[\ell\nabla D_t^2h+(d+2)(D_t\ell)\nabla D_th+\tbinom{d+2}{2}(D_t^2\ell)\nabla h=0 .\] This is a homogeneous quadratic in \(t\) vanishing at three distinct directions, so it vanishes identically. Evaluating at \(t=(X,Y)\) after differentiating and using homogeneity gives \((m+d+2)(m+d+1)\mathcal Lh=0\). By (7) the coefficient of \(X^{j+1}Y^{m+1-j}\) in \(\mathcal Lh\) is \((u_j+v_j-1)Qh_j\), and \(u_j+v_j-1=-d(d+1)/L_j\ne0\). Hence \(Qh=0\), and (7) gives \(Ph=Rh=0\), so each \(h_j\) is constant in the frame variables \(p,q,r\), \(h\) is a binary form in \(X,Y\), and \([a,b]^dh\) lies in (1). Conversely \(K_L\) lies in every \(S_c\) with \(0\ne c\in L\). \(\square\)
+
+\subsection{Proof of Theorem 1}\label{sec-lists}
+
+One label is Lemma 2(a). Two distinct lines are Lemma 2(b), Lemma 3 or Lemma 4, according to whether they pair nontrivially, are orthogonal with \(N>4\), or span a Lagrangian plane in a symplectic four-space. In a symmetric space every two orthogonal admissible lines span a totally isotropic plane and \(N\ge5\), so Lemma 3 applies. If the labels span two dimensions with at least three distinct lines, the intersection lies in \(K_L\) by the two-line cases (or Lemma 5 in the exceptional plane) and contains \(K_L\) by Section \hyperref[sec-norm]{3.1}. This gives the second row.
+
+Take three linearly independent labels \(a,b,c\). Suppose first that both pairs \((a,b)\) and \((a,c)\) have the binary answer (1). For generic admissible \(x\) with \(x(a)\ne0\), the linear forms \([a,b]\) and \([a,c]\) in \(y\) are independent on \(x^\perp/\mathbb{C}x\): the vectors \(x(a)b-x(b)a\) and \(x(a)c-x(c)a\) are independent, and the vector corresponding to \(x\) under the form lies outside \(\langle a,b,c\rangle\) for generic \(x\), which exists since admissible covectors span \(W^*\) and form an irreducible variety. In the symmetric case the allowed nonzero null classes in this quotient form an irreducible spanning set, since the quotient has dimension at least three. The two \(d\)-th powers are not proportional on the allowed classes, since otherwise factoring a difference of powers would give proportional linear forms there. Thus a common function of both binary types vanishes for generic \(x\) and all allowed \(y\), hence everywhere.
+
+By Lemmas 2(b) and 3, every pair has the binary answer unless \(W\) is a symplectic four-space and the pair is orthogonal. So the remaining case is a symplectic four-space in which no label of the triple pairs nontrivially with both others. A totally isotropic subspace has dimension at most two, so some pair, say \(a,b\), pairs nontrivially, and then \(c\) is orthogonal to both. Put \(L=\langle a,b\rangle\), so \(c\in L^\perp\). The group \(\mathrm{Sp}(L^\perp)\) fixing \(L\) pointwise fixes each function in \(K_L\). Hence any vector in \(K_L\cap S_c\) also lies in \(S_{c'}\) for a partner \(c'\) of \(c\) in \(L^\perp\), and by Lemma 2(b) it lies in \(K_{L^\perp}\), which is fixed by \(\mathrm{Sp}(L)\). On \(K_L\) this group acts as on binary forms of degree \(m>0\) and fixes no nonzero vector, as it is transitive on nonzero covectors. This gives zero. Every list spanning at least three dimensions contains an independent triple, which proves the last row. \(\square\)
+
+\subsection{Identification with the two families}\label{sec-ident}
+
+\textbf{Lemma 6.} In both families \(v_F\ne0\), \(v_F\) is fixed by the derived Levi subgroup, \(V\) is isomorphic to the space \(\mathcal V\) of Table 3, and under this isomorphism \(S=S_a\).
+
+\emph{Proof.} We use the Poincaré--Birkhoff--Witt theorem {[}Eti, Theorems 11.1--11.2{]}, the freeness of Verma modules {[}Eti, Proposition 24.7{]} and the presentation of finite-dimensional irreducible modules {[}Eti, Theorem 27.14{]}. Order the negative radical generators before the negative Levi generator. The relation \(f_{\mathrm{Levi}}^{B+1}v_+=0\) leaves a free action of \(\mathcal U(\mathfrak u)\) on the length \(B+1\) Levi string: this relation vector is killed by both positive simple root vectors, by the rank-one string identity and the relation \([e_i,f_j]=0\) between the positive and negative simple root vectors at distinct nodes \(i\ne j\), so its submodule is generated by negative words. The other defining relation, at the selected node, is likewise killed by the positive simple root vectors and has grade \(M+1\), and negative words do not decrease grade. Hence \(\mathcal U(\mathfrak u)\otimes\mathrm{Sym}^B\to V\) is injective through grade \(M\). The two elements \(F\) have grades \(B\) and \(B/2\), with coefficients \(X^B\) at \(v^B\) and \(Z^{B/2}\) at \(u^B\), both nonzero, so \(v_F\ne0\). At node 1 the simple Levi acts on \(X,Y\) as on \(u,v\), so \(Xv-Yu\) is invariant. At node 2 the lowering \(X\) acts on \((Z,Y,T)\) by \((0,-2Z,-Y)\) and on \((u,v)\) by \((v,0)\), and the raising \(X^t\) by \((-Y,-2T,0)\) and \((0,u)\); both derivations kill \(Zu^2+Yuv+Tv^2\). So the derived Levi fixes \(v_F\), which has weight \(M\epsilon_1\) at node 1 and \(M(\epsilon_1+\epsilon_2)\) at node 2.
+
+At node 2, exterior multiplication gives \(W\) a nondegenerate symmetric form, since the wedge pairing on \(\bigwedge^2E\) is nondegenerate and the removed line is spanned by \(e_1\wedge f_1+e_2\wedge f_2\), of nonzero square. The action of \(\mathrm{Sp}(E)\) on \(W\) has kernel \(\pm I\) (an element in the kernel preserves every line of \(\bigwedge^2E\), hence every two-plane and every line of \(E\), so it is scalar), the two Lie algebras have dimension ten, and \(\mathrm{Sp}(E)\) is connected, so the image is \(\mathrm{SO}(W)\).
+
+In each model the dual of \(\mathcal V\) is spanned by the tensors \(x^m\otimes(x\wedge y)^d\) in symmetric powers, over isotropic covector pairs; these form one orbit by completion to a hyperbolic basis (for the orthogonal group adjust the determinant on an unused line). Identify covectors with vectors by the forms. At node 1 take the pair \(e_1,e_2\), at node 2 the pair \(e_1\wedge e_2,\ e_1\wedge f_2\). The leading vector and the exterior product are killed by \(X^t\) and \(T^t\), with weights \(\omega_1,\omega_2\) at node 1 and \(\omega_2,2\omega_1\) at node 2, so the displayed tensor is a highest weight vector of the weight in Table 2. By complete reducibility {[}Eti, Theorem 16.4{]} and the classification of finite-dimensional irreducible modules by highest weight {[}Eti, Section 27.9{]}, its cyclic span is irreducible: in a direct sum of irreducibles its nonzero projections are highest weight vectors of one weight and generate a diagonal copy. The dual has the same highest weight, because \(e_i\mapsto f_i\), \(f_i\mapsto-e_i\) inverts the torus. So \(\mathcal V\cong V\).
+
+With \(b=e_1\) at node 1 and \(b=e_1\wedge e_2\) at node 2, the derived Levi acts transitively on the transverse frames of the chart of Lemma 1 for \(b,a\). At node 1 it is \(\mathrm{Sp}(\langle e_2,f_2\rangle)\). At node 2 the transverse three-space is the trace-zero part of \(\langle e_1,e_2\rangle\otimes\langle f_1,f_2\rangle\), on which \(\mathrm{SL}_2\) acts by conjugation with scalar kernel; by the same dimension count its image is \(\mathrm{SO}_3\), which is transitive on null pairs with fixed nonzero pairing. Hence a vector fixed by the derived Levi, divided by \([b,a]^d\), is a binary form in \(x(b),x(a)\), and the torus weight of \(v_F\) found above (\(M\epsilon_1\) at node 1, \(M(\epsilon_1+\epsilon_2)\) at node 2) singles out the monomial \(x(b)^M\) among such forms. As \(v_F\ne0\), it corresponds to a nonzero multiple of \(x(b)^M[b,a]^d\).
+
+The radical subgroup fixes \(a\). At node 1 it moves \(b\) to every \(e_1+se_2+tf_2+uf_1\), by exponentiating \(sX+tY+uZ\). At node 2 the images of \(b\) are \((e_1+sf_1+tf_2)\wedge(e_2+tf_1+uf_2)\), by exponentiating \(sZ+tY+uT\); these are all null vectors of \(W\) with coefficient one on \(b\), since a nonzero bivector of square zero in four dimensions is decomposable and zero contraction makes its plane Lagrangian. In both models the scalar multiples of this orbit are dense in the cone of admissible vectors. The exponentials are finite sums and coefficients of products of exponentials recover every ordered word by polynomial interpolation, so the orbit span equals the enveloping-algebra span. Hence \(S\) is spanned by the functions \(x(w)^M[a,w]^d\) with \(w\) admissible, and each equals \(\Pi_a(x(w)^D)/\binom Dd\).
+
+These admissible powers give all of \(S_a\). In the alternating case all powers are available and span by polarization. In the symmetric case choose coordinates with quadratic \(\sum z_i^2\) and use the coefficient pairing in which monomials of multi-index \(\nu\) are orthogonal with square norm \(\nu!\). It pairs \((w\cdot z)^D\) with \(D!\) times evaluation at \(w\), so the annihilator of the null powers is the degree \(D\) part of the ideal of the null cone. This ideal is defined over \(\mathbb R\), where the pairing is positive definite, so the pairing is nondegenerate on it and the null powers span a complement to it. \(\Pi_a\) kills the ideal. So \(S=S_a\). \(\square\)
+
+\subsection{Proof of Theorem 2 and Proposition 1}\label{sec-thm2}
+
+\emph{Proof of Theorem 2.} By Lemma 6 and \(hS_a=S_{ha}\), the intersection \(\bigcap_ih_iS\) is the intersection of the spaces \(S_{h_ia}\). Theorem 1 gives zero exactly when the labels \(h_ia\) span at least three dimensions, and otherwise dimension at least \(m+1=M+1\), since \(H_D-H_{d-1}\ge m+1\) and \(E(m,d)>m+1\). The map \(g\) preserves the form. Up to sign the labels of \(S,gS,g^2S\) are \(f_1,f_2,e_1\) at node 1 and \(f_1\wedge f_2,\ e_1\wedge f_2,\ e_1\wedge e_2\) at node 2, independent in both cases. So three translates suffice and two never do. By duality, \(\sum_ih_iS^\circ=(\bigcap_ih_iS)^\circ\), so the same holds for sums of translates of \(S^\circ\).
+
+For a step \(h\), if \(a,ha,h^2a\) are independent then \(S\cap hS\cap h^2S=0\). Otherwise \(h^2a\in\langle a,ha\rangle\), so \(\langle a,ha\rangle\) is \(h\)-stable and all labels \(h^ja\) lie in it; by Theorem 1 every intersection of consecutive copies has dimension at least \(m+1\). For \(h=g^2\) one has \(g^4=-I\), so \(g^2\) exchanges the lines of \(a\) and \(g^2a\) and all labels \(h^ja\) lie on these two lines. At node 1 these are \(f_1\) and \(e_1\), which pair nontrivially; at node 2 the space \(W\) has dimension five. In both cases Theorem 1 gives \(K_L\) for every intersection of two or more consecutive copies, of dimension \(M+1\). The listed dimensions for \(S,gS,g^2S\) follow from Theorem 1, as \(f_1,f_2\) span a Lagrangian plane at node 1. \(\square\)
+
+\emph{Proof of Proposition 1.} The intersection of the two summands \(I_{i-1,j}\) and \(I_{i,j+1}\) is \(I_{i-1,j+1}\), which gives the size of \(\mathcal B_{ij}\). By descending induction on \(j-i\), the bases assigned to intervals containing \([i,j]\) span \(I_{ij}\): \(\mathcal B_{ij}\) spans a complement of \(I_{i-1,j}+I_{i,j+1}\), and these two spaces are spanned by the bases of intervals containing \([i-1,j]\) and \([i,j+1]\), by induction (they are zero beyond the ends). Summing the sizes over all \(i'\le i\) and \(j'\ge j\), the alternating sum telescopes in both indices to \(r_{ij}\). A spanning family of \(r_{ij}\) vectors in a space of dimension \(r_{ij}\) is a basis. If \(U_{i-1}=U_i\) then \(I_{i-1,j}=I_{ij}\) for all \(j\ge i\), so \(\mathcal B_{ij}=\emptyset\); the case \(U_j=U_{j+1}\) is symmetric. \(\square\)
+
+\subsection{Fixed lists of maps}\label{sec-moves}
+
+By Theorem 2 applied to \(A_it\), the intersection \(\bigcap_iA_iS_x\) is zero exactly when the columns \(A_ix\) have rank at least three, where at node 2 each map acts by its exterior square on \(W\). At node 2 use the basis \[A=e_1\wedge e_2,\quad C=e_1\wedge f_2,\quad Z_0=e_1\wedge f_1-e_2\wedge f_2,\quad D_0=e_2\wedge f_1,\quad B_0=f_1\wedge f_2,\] in which the null equation is \(q=AB_0+CD_0+Z_0^2=0\) (writing coordinates by the same letters). The admissible labels are the nonzero vectors at node 1 and the nonzero null vectors at node 2; all of them occur as \(x=ta\), since symplectic bases can be completed from any line or Lagrangian plane.
+
+\textbf{Lemma 7 (two integer determinants).} Order the monomials of a given degree by lexicographic order of their weakly increasing tuples of variable indices, in the order \(e_1,e_2,f_1,f_2\) at node 1 and \(A,B_0,C,D_0,Z_0\) at node 2. (a) At node 1 the \(16\) minors of order three of \([x\ gx\ hx\ kx]\), each multiplied by every quadratic monomial, give a \(160\times56\) coefficient matrix in degree \(5\). The \(56\times56\) submatrix on the rows listed in the archive has determinant \(20951\). (b) At node 2 the five products of \(q\) with the variables and the \(40\) minors of order three give a \(45\times35\) coefficient matrix in degree \(3\). The \(35\times35\) submatrix on the listed rows has determinant \(9366465\). Rows are ordered as follows: at node 2 the five multiples of \(q\) first, in variable order; then the increasing triples of matrix columns in lexicographic order, then the increasing triples of matrix rows in lexicographic order, then (at node 1) the quadratic multipliers in monomial order. The listed row indices are zero-based, and the selected rows are taken in increasing order.
+
+\emph{Proof.} Exact integer computation (Section \hyperref[sec-verif]{4}). \(\square\)
+
+\emph{Proof of Theorem 3.} (a) Every symplectic matrix fixes a projective point among the labels at each node. At node 1 take an eigenline \(\ell\). At node 2 the induced map on \(\ell^\perp/\ell\) has an eigenline, whose inverse image is an invariant Lagrangian plane, and its exterior line is a label. Given \(A_1,A_2,A_3\), choose \(x\) fixed projectively by \(A_1^{-1}A_2\). Then \(A_1x\) and \(A_2x\) are proportional and the three columns have rank at most two. For a repeated step \(A_i=t^{i-1}\) this is a start where three copies fail, and more copies fail by Theorem 2.
+
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\setcounter{enumi}{1}
+\item
+  Use \(g\) if \(x,gx,g^2x\) have rank three and \(h\) otherwise. Put \(N_0=h-I\) on the label space. At node 1, in the order \((e_1,e_2,f_2,f_1)\), the nonzero images under \(N_0\) are \(e_1\), \(e_1+e_2\), \(-f_2\) for \(e_2,f_2,f_1\). At node 2, in the order \((A,C,Z_0,D_0,B_0)\), the nonzero images under \(\bigwedge^2h-I\) are \(A\), \(-2C\), \(Z_0-C\), \(-D_0-Z_0+C\) for \(C,Z_0,D_0,B_0\). In both cases \(N_0\) kills the first basis vector and lowers each other basis vector by at least one place, with a nonzero coefficient at the preceding place. Replacing the columns \(x,hx,h^2x\) by \(x,N_0x,N_0^2x\) shows that their rank is below three exactly when \(x\) lies in the span of the first two basis vectors. On these planes \(g\) succeeds: its consecutive chains are \(e_1,e_2,f_1,f_2\) (up to sign) and \(C,A,D_0,B_0\) (up to sign), and a nonzero combination of the first two vectors of a chain together with its next two shifts are independent by their successive leading coordinates.
+\item
+  Suppose all minors of order three of \([x\ gx\ hx\ kx]\) vanish at an admissible \(x\). Then every row of the matrix in Lemma 7 is the coefficient vector of a form vanishing at \(x\) (at node 2 the multiples of \(q\) vanish because \(x\) is null). The selected rows have nonzero determinant, so they span all forms of degree \(5\), respectively \(3\), and every such form vanishes at \(x\); in particular every pure power does, so \(x=0\). Hence the four columns have rank at least three at every admissible label. Part (a) shows that three maps do not suffice.
+\item
+  At node 1 the characteristic polynomial of \(g\) is \(t^4+1\), irreducible over \(\mathbb Q\) by Eisenstein's criterion at \(2\) after replacing \(t\) by \(t+1\). A nonzero rational vector therefore has minimal polynomial of degree four under \(g\), so \(x,gx,g^2x\) are independent. At node 2, \(x,gx,g^2x\) are independent for every real label (the minimal polynomial need not have degree four there: the real null label \(A+C\) satisfies \(x-gx+g^2x-g^3x=0\), with cyclic polynomial \((t-1)(t^2+1)\)). The action of \(g\) on \(W\) has fourth power the identity. If three successive labels were dependent, the minimal polynomial on the real cyclic span would have degree at most two and divide \(t^4-1\), giving \(g^2x=\pm x\). Then the real Lagrangian plane \(P_x\) defined by \(x\) (the plane of \(v\) with \(v\wedge x=0\)) would be stable under \(g^2\), which is impossible since \(\langle v,g^2v\rangle=\sum_iv_i^2>0\) for nonzero real \(v\) in it. Two maps never suffice by Theorem 2. \(\square\)
+\end{enumerate}
+
+At node 1 the matrices \([x\ gx\ hx\ kx]\), \(x\in E\), form a four-dimensional space of \(4\times4\) matrices whose nonzero members have rank at least three. Four is the largest dimension of such a space, by {[}CMW08, Lemma 1 and Theorem 11{]} with \(d_A=d_B=4\) and \(r=3\), which gives \((4-3+1)^2=4\). Theorem 3(c) concerns the specified symplectic matrices acting simultaneously on both label spaces.
+
+\subsection{Removing dimensions and the covering ratio}\label{sec-cover}
+
+\emph{Proof of Theorem 4.} (a) By the Weyl dimension formula {[}Eti, Proposition 28.1{]}, the irreducible module of highest weight \(\alpha\omega_1+\beta\omega_2\) has dimension \((\alpha+1)(\beta+1)(\alpha+\beta+2)(\alpha+2\beta+3)/6\): here \(\lambda+\rho\) has coordinates \((\alpha+\beta+2,\beta+1)\) in \(\epsilon_1,\epsilon_2\) and the positive roots are \(\epsilon_1-\epsilon_2,\,2\epsilon_2,\,2\epsilon_1,\,\epsilon_1+\epsilon_2\). Take \((\alpha,\beta)=(M,B)\) at node 1 and \((B,M)\) at node 2, and \(s=H_D-H_{d-1}\) from Lemma 2(a). Expanding gives \[\frac{6(n-2s)}{M+1}=\begin{cases}(B-1)\big(M^2+(3B+5)M+B(2B+5)\big)-6 & \text{node 1},\\ (B-1)\big(2M^2+(3B+7)M+(B+1)(B+3)\big)-3&\text{node 2}.\end{cases}\] Both are positive for \(B\ge2\), so \(0<s<n/2\) and \(\lceil n/(n-s)\rceil=2\). For \(B=1\) only node 1 occurs and \(2s-n=M+1>0\), so the ceiling exceeds two; it is at most three because three translates of \(S^\circ\) span. The numerator is \(3\) by Theorem 2.
+
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\setcounter{enumi}{1}
+\item
+  Since \(W'\cap gW'\cap g^2W'\subseteq S\cap gS\cap g^2S=0\), \(d(W')\le3\), and \(W'\ne0\) excludes \(d(W')=1\). For a symplectic \(t\) put \(P=S\cap tS\). Inside \(P\), each of the conditions \(v\in W'\) and \(t^{-1}v\in W'\) imposes at most \(r\) linear equations, so \[\dim(W'\cap tW')\ge\max(0,\dim P-2r)\ge\max(0,M+1-2r).\] For a pair \(h_1W',h_2W'\) apply \(h_1^{-1}\) and take \(t=h_1^{-1}h_2\). When \(2r<M+1\) no pair has zero intersection, so \(d(W')=3\). The generic statement for \(2r\ge M+1\) follows from (c) with \(\max(0,M+1-2r)=0\).
+\item
+  For \(t=g\), both \(P\) and \(g^{-1}P\) lie in \(S\), and \(P\cap g^{-1}P=0\) because \(g(P\cap g^{-1}P)\subseteq S\cap gS\cap g^2S=0\). Write \(W'=\ker F_0\) for a surjection \(F_0:S\to\mathbb{C}^r\). Then \(W'\cap gW'\) is the kernel on \(P\) of \(v\mapsto(F_0v,F_0g^{-1}v)\). Since \(P\cap g^{-1}P=0\), a linear map on \(S\) may be prescribed on \(P\) and on \(g^{-1}P\) separately. For \(r\le p\), fix a basis of \(P\) and let \(F_0\) send a vector of \(P\) to its coordinates \(1,\dots,r\) and a vector \(g^{-1}v\), \(v\in P\), to the coordinates \(p-r+1,\dots,p\) of \(v\); extend \(F_0\) linearly to \(S\) in any way. Its restriction to \(P\) already has rank \(r\), so \(F_0\) is surjective, and the joint kernel on \(P\) has dimension \(p-\min(p,2r)=\max(0,p-2r)\). For \(r>p\) take \(W'\) inside a complement of \(P\) in \(S\). For \(t=g^2\), \(P=K_L\) with \(L=\langle a,g^2a\rangle\), and \(g^2\) exchanges the two lines, so on the basis \([a,g^2a]^dx(a)^jx(g^2a)^{M-j}\), \(0\le j\le M\), it reverses the order up to nonzero factors. For \(r\le M+1\) let \(W'\) be a complement of \(P\) in \(S\) plus the span of the basis vectors with \(j<M+1-r\). As \(W'\cap g^2W'\subseteq P\) is the overlap of an initial and a final segment, its dimension is \(\max(0,M+1-2r)\); for larger \(r\) take \(W'\) in the complement. For each of the two maps, attaining the lower bound means that the matrix formed by bases of \(W'\) and \(tW'\) has rank \(2(s-r)-\max(0,\dim P-2r)\), that is, some minor of this order is nonzero. These are open conditions on the irreducible open set of full-rank matrices parametrizing \(W'\), both nonempty, so they hold simultaneously on a dense open set. \(\square\)
+\end{enumerate}
+
+\section{Verification}\label{sec-verif}
+
+The archive contains seven verification programs in \texttt{verify/}, a calculator, and shared helper modules (\texttt{flags.py}, \texttt{opposite.py}, \texttt{opposite\_blocks.py}, \texttt{sp4\_tensor.py}, \texttt{sp4\_audit.py}) used by \texttt{tensors.py} and \texttt{covering.py}. Run them from \texttt{verify/} with Python 3.10 or later and \texttt{python-flint}; do not pass \texttt{-O}.
+
+\begingroup\small\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.6667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.0833}}@{}}
+\caption{Verification programs. Times are from the fresh-unzip run in \protect\texttt{logs/} on Apple M5 Max, Python 3.12.13, python-flint 0.9.0, one thread each.}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Command
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+What it checks
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Time (s)
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Command
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+What it checks
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Time (s)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{python3\ pencil.py} & the matrices of (3) for the top transverse degree, \(1\le m\le12\), \(1\le d\le8\), \(0\le n\le m+d\); an order-zero control with larger kernel & 1.09 \\
+\texttt{python3\ charts.py} & full derivative spaces in chart coefficients with integer elimination: one label, pairs, three dependent and three independent labels, symmetric forms in dimensions five to seven and the alternating form in dimensions four and six & 2.22 \\
+\texttt{python3\ tensors.py} & Theorem 2 in \(20\) cases against two constructions of \(S\) in tensor models, by root words and by a raising kernel; neither uses the formulas of Section \hyperref[sec-proofs]{3} & 16.16 \\
+\texttt{python3\ stress.py} & all ten intervals on four bands for \(15\) rational symplectic moves at three inputs, against explicit coefficient spaces; bar counts recover the ranks; invalid inputs are rejected & 3.22 \\
+\texttt{python3\ moves.py} & full rank modulo \(2\) of the selected rows, by a separate expansion of the minors, compared with the stored row lists; this shows that both determinants of Lemma 7 are odd & 0.03 \\
+\texttt{python3\ moves\_check.py} & Lemma 7 over \(\mathbb Z\): the two signed determinants, with \(g\) built from matrix units, \(h\) as a product of two unipotent matrices, \(k=(hg)^{-1}\), and the action on the five-dimensional space by congruence of skew matrices & 0.08 \\
+\texttt{python3\ covering.py} & Theorem 4 for six small cases: dimension of \(V\), the gap formula, the ceiling, and both pair ranks for all nonzero subspaces of a nested sequence & 10.51 \\
+\texttt{bash\ controls.sh} & one deliberate error per program, each rejected by an assertion; every Python file refuses \texttt{-O} & 0.91 \\
+\end{longtable}\endgroup
+
+Each program prints its last line only after all its assertions hold. The last lines in the fresh-unzip run are:
+
+\begin{Verbatim}[fontsize=\small,breaklines=true,breakanywhere=true]
+1152 pencils passed, including both boundary degrees. Order-zero controls passed.
+56 distinct charts and degrees checked. Single and adjacent dimensions at the base cases: [(9, 4), (29, 3), (31, 7)]
+2 6 4 | 280 7 0 7 7
+450 intervals checked against exact matrices. Sample sizes and rejected inputs agree.
+Full coefficient ranks modulo two: [160, 56] [45, 35]
+Odd signed determinants: 20951 9366465
+176 subspaces checked at both steps. Full dimensions: [9, 19, 31, 29, 34, 54]
+controls: all 7 mutations rejected by assertions
+\end{Verbatim}
+
+Lemma 7 is proved by computation: \texttt{moves\_check.py} computes the two signed determinants over \(\mathbb Z\) and asserts their values. The proof of Theorem 3(c) needs only that they are nonzero; \texttt{moves.py} checks independently that the selected rows have full rank modulo \(2\), which implies that both determinants are odd, hence nonzero. The calculator \texttt{barcode.py\ node\ M\ B\ {[}-\/-step\ MATRIX{]}} prints the three intersection dimensions and the bars for consecutive powers of a rational symplectic step; for example \texttt{python3\ barcode.py\ 1\ 6\ 3} prints the common dimensions \((210,15,0)\). All arithmetic is exact (integers, rationals, or integers modulo \(2\) where stated). The programs check the formulas of Theorems 1, 2 and 4 in finitely many cases. They do not check the paper proofs. Lemma 7 is the only statement proved by computation.
+
+\section{Scope and limits}\label{sec-scope}
+
+\begin{itemize}
+\tightlist
+\item
+  Theorems 2--4 concern the two families of Table 2 and subspaces of them; Theorem 1 holds in the general setting of Section 2.2. They give no upper bound for \(C(V)\) over all subspaces, and do not answer Question 7.9 of {[}JŠ26{]}.
+\item
+  The proofs of Theorems 1, 2 and 4 and of Theorem 3(a), (b), (d) are on paper. Theorem 3(c) also uses the exact computation of Lemma 7. Nothing is formalized in a proof assistant. The proofs were checked by AI referees, not by human peer review.
+\item
+  All statements are over \(\mathbb{C}\). Theorem 1 holds for symplectic spaces of even dimension \(N\ge4\) and orthogonal spaces of dimension \(N\ge5\); the exceptional row occurs only for \(N=4\).
+\item
+  The background results on Lie algebras are cited from the 223-page edition of Etingof's notes {[}Eti{]}, read in that edition.
+\end{itemize}
+
+\section{AI disclosure}\label{ai-disclosure}
+
+Text and code were produced with substantial help from AI systems; the author directed the work.
+
+\section{References}\label{references}
+
+{[}CdS10{]} G. Carlsson and V. de Silva, Zigzag persistence, Foundations of Computational Mathematics 10, 367--405 (2010), doi:10.1007/s10208-010-9066-0; arXiv:0812.0197v1.
+
+{[}CMW08{]} T. S. Cubitt, A. Montanaro and A. Winter, On the dimension of subspaces with bounded Schmidt rank, Journal of Mathematical Physics 49, 022107 (2008), doi:10.1063/1.2862998; arXiv:0706.0705v1. Lemma and theorem numbers refer to arXiv version 1.
+
+{[}Eti{]} P. Etingof, 18.745: Lie groups and Lie algebras, I, lecture notes, MIT, 223-page edition, \url{https://math.mit.edu/~etingof/lnlg.pdf} (accessed 30 December 2026).
+
+{[}Ing26{]} E. Ingrosso, A note on additive diameter, arXiv:2609.06023v1 (2026). Not refereed.
+
+{[}JŠ25{]} U. Jezernik and Š. Špenko, Additive diameters of group representations, arXiv:2504.07573v2 (first version 10 April 2025, version 2 of 3 September 2026).
+
+{[}JŠ26{]} U. Jezernik and Š. Špenko, Additive diameters and covering complexity of irreducible representations, arXiv:2609.03882v1 (3 September 2026). Not refereed. Definition, theorem, corollary, question and page numbers refer to this version.
+
+{[}Pul26{]} A. R. Pullagurla, Twenty-four translates of any subspace of at least 31999/32000 of the full dimension span each irreducible \(\mathrm{SL}_3(\mathbb{C})\) representation, Zenodo preprint (26 December 2026), doi:10.5281/zenodo.25650977. Not refereed.
+
+\end{document}
