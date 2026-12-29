@@ -1,4 +1,4 @@
-# All 251 papers by field
+# All 252 papers by field
 
 Grouped by field, then by topic, newest first. Every row links to the files here, the DOI and the web page.
 
@@ -6,7 +6,7 @@ Grouped by field, then by topic, newest first. Every row links to the files here
 - [Geometry, Lattices and Coverings](#geometry-lattices-and-coverings) (53)
 - [Combinatorics](#combinatorics) (29)
 - [Algebra and Representation Theory](#algebra-and-representation-theory) (23)
-- [Quantum Information and Physics](#quantum-information-and-physics) (22)
+- [Quantum Information and Physics](#quantum-information-and-physics) (23)
 - [Analysis and Spectral Geometry](#analysis-and-spectral-geometry) (12)
 - [Formal Verification](#formal-verification) (9)
 - [Number Theory](#number-theory) (9)
@@ -303,10 +303,11 @@ Grouped by field, then by topic, newest first. Every row links to the files here
 | 2026-11-28 | [Faisal's one-copy certificate for NPT bound entanglement: an exact check, a further Werner state in dimension 8, and no covariant certificate in dimensions 3 to 7](records/2026-11-28-faisal-s-one-copy-certificate-for-npt-bound-entanglement-an-24610109) | [10.5281/zenodo.24610109](https://doi.org/10.5281/zenodo.24610109) | [page](https://decomposition.ai/papers/npt-werner-certificate-d8/) |
 | 2026-11-27 | [A computer-assisted existence proof for a Pontryagin extremal of the global Rydberg-blockade CZ gate, with Ω₀T* ∈ [7.611389105, 7.611389110]](records/2026-11-27-a-computer-assisted-existence-proof-for-a-pontryagin-extrema-24587059) | [10.5281/zenodo.24587059](https://doi.org/10.5281/zenodo.24587059) | [page](https://decomposition.ai/papers/rydberg-cz-pontryagin-extremal/) |
 
-### Quantum Information (7)
+### Quantum Information (8)
 
 | Published | Title | DOI | Web |
 |---|---|---|---|
+| 2026-12-29 | [One Schmidt ordering minimizes the second stabiliser Rényi entropy for two five-level systems](records/2026-12-29-one-schmidt-ordering-minimizes-the-second-stabiliser-r-nyi-e-25745021) | [10.5281/zenodo.25745021](https://doi.org/10.5281/zenodo.25745021) | [page](https://decomposition.ai/papers/ququint-schmidt-attainment/) |
 | 2026-12-23 | [Quantum LDPC codes on qudits of every prime dimension with near-linear distance and addressable transversal multi-controlled-Z gates, assuming unrefereed Tan–Zhu work](records/2026-12-23-quantum-ldpc-codes-on-qudits-of-every-prime-dimension-with-n-25571074) | [10.5281/zenodo.25571074](https://doi.org/10.5281/zenodo.25571074) | [page](https://decomposition.ai/papers/qudit-ldpc-multicontrolled-z-all-primes/) |
 | 2026-12-23 | [A Barnes–Wall-type norm for odd-prime qudits from Wall's 1962 lattices, with exact values and a controlled-Clifford gate lower bound](records/2026-12-23-a-barnes-wall-type-norm-for-odd-prime-qudits-from-wall-s-196-25570648) | [10.5281/zenodo.25570648](https://doi.org/10.5281/zenodo.25570648) | [page](https://decomposition.ai/papers/qudit-wall-lattice-magic-norm/) |
 | 2026-12-23 | [Eight stabilizer states are necessary and sufficient to match the remaining flattening ranks of Diao's sixteen-party tensor after every merger](records/2026-12-23-eight-stabilizer-states-are-necessary-and-sufficient-to-matc-25566280) | [10.5281/zenodo.25566280](https://doi.org/10.5281/zenodo.25566280) | [page](https://decomposition.ai/papers/stabilizer-states-after-mergers/) |
