@@ -1,0 +1,41 @@
+# python3 -B stress.py  (fresh unzip, Python 3.12.13, Apple clang version 21.0.0 (clang-2100.5.3.3), Apple M5 Max)
+A. closed forms of h*, C, 2C = prod (h_m - 1)^2 and the joins hold in Q(theta); q_4 > C_4
+B. gradient descent run exactly on test functions at 3000 schedules, half of them allowing negative steps: all values >= q* (Huber 376, overshoot 1152, quadratic 1461, two-threshold 11; smallest margin 3.7e-07)
+C. 900 points in 300 Gram boxes: the 42 inequalities hold and the value is >= q* (smallest margin 5.4e-07)
+D. 120 points in 40 cones: the 42 inequalities hold and the value is > C, in exact arithmetic over Q(theta)
+1000 stored boxes accepted
+57/57 corruptions rejected by program 1
+original accepted: boxes: 40 Gram boxes at 32 corners each, 11 boxes inside the ball OK
+original accepted: cones: mut.json: 16 cones OK, face filled, largest half-width 32/64
+original accepted: upper: dual certificate with 16 multipliers OK
+rejected boxes - value entry of f lowered | REJECTED: value below q* [f[V-1]*QSTAR.get_den() >= QSTAR.get_num()*den*(2*SC)]
+rejected boxes - Q diagonal negative | REJECTED: Q not positive definite [posdef<Q>(qq, sq, iq)]
+rejected boxes - Q00 changed | REJECTED: Q00 [q[0][0] == den]
+rejected boxes - box enlarged | REJECTED: interpolation inequality [t >= 0]
+rejected boxes - kernel vector | REJECTED: interpolation inequality [t >= 0]
+rejected boxes - slope | REJECTED: value below q* [f[V-1]*QSTAR.get_den() >= QSTAR.get_num()*den*(2*SC)]
+rejected boxes - pivot 0 | REJECTED: ranges [1 <= piv && piv <= N+1 && vd > 0 && den > 0]
+rejected boxes - threshold q | REJECTED: header [d["N"].l() == N && d["scale"].l() == SC && Q(d["q"][0].n, d["q"][1].n) == QSTAR]
+rejected boxes - false ball box | REJECTED: ball box outside the ball [in_ball(B.c)]
+rejected cones - one cone missing | REJECTED: cubes do not fill the face [vol == Z(128)*128*128*128]
+rejected cones - cone twice | REJECTED: cubes overlap [sep]
+rejected cones - value | REJECTED: tau = 1 [sgn_(s1[k]) >= 0]
+rejected cones - beta | REJECTED: Q0 or Q1 not positive definite [posdef<K>(q0, sgn_, inv) && posdef<K>(q1, sgn_, inv)]
+rejected cones - Q1 diagonal | REJECTED: Q0 or Q1 not positive definite [posdef<K>(q0, sgn_, inv) && posdef<K>(q1, sgn_, inv)]
+rejected cones - phi | REJECTED: middle coefficient [sgn_(sh[k]*Q(4)-s0[k]-s1[k]) >= 0]
+rejected cones - slope | REJECTED: tau = 1 [sgn_(s1[k]) >= 0]
+rejected cones - sign of face | REJECTED: face [c["u"][r].l() == 64*sg]
+rejected cones - rho | REJECTED: header [d["key"].s == "N5" && r >= 0 && r < N && abs(sg) == 1 && d["scale"].l() == 64 && Q(d["rho"][
+rejected cones - extra free index | REJECTED: free set [f2.size() == 10]
+rejected cones - huge free index | REJECTED: free set [f2[k] >= 0 && f2[k] < nv && (k == 0 || f2[k-1] < f2[k])]
+rejected cones - u = -2^63 | REJECTED: cube in face [cb[k] >= -64 && cb[k] <= 64 && cb[k]-al >= -64 && cb[k]+al <= 64]
+rejected cones - alpha | REJECTED: cube in face [cb[k] >= -64 && cb[k] <= 64 && cb[k]-al >= -64 && cb[k]+al <= 64]
+rejected upper - multiplier | REJECTED: flow [zero(flow[v]-K(v == 0 ? 1 : v == V-1 ? -1 : 0))]
+rejected upper - pair | REJECTED: flow [zero(flow[v]-K(v == 0 ? 1 : v == V-1 ? -1 : 0))]
+rejected upper - w | REJECTED: Gram identity [zero(t)]
+25/25 corruptions rejected
+F. 40 stored boxes removed: the Python and the C++ cover checks both reject
+stress: all checks passed
+real 68.47
+user 89.68
+sys 0.83

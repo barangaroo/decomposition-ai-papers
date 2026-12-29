@@ -30,8 +30,8 @@ Byte-identical to Zenodo (MD5 checked).
 
 | File | Bytes | MD5 |
 |---|---|---|
-| [ququint-schmidt-attainment.zip](ququint-schmidt-attainment.zip) | 5,222,853 | `c1be74cb529f3cb51d17862a1ab91397` |
 | [ququint-schmidt-attainment.pdf](ququint-schmidt-attainment.pdf) | 178,211 | `960503f0d9f454e3977a056d0bc1f3d0` |
+| [ququint-schmidt-attainment.zip](ququint-schmidt-attainment.zip) | 5,222,853 | `c1be74cb529f3cb51d17862a1ab91397` |
 
 ## How to cite
 

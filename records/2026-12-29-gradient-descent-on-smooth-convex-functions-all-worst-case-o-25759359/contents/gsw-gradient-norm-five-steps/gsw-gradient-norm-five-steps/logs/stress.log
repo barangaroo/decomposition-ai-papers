@@ -1,0 +1,20 @@
+# python3 -B stress.py  (fresh unzip, Python 3.12.13, Apple clang version 21.0.0 (clang-2100.5.3.3), Apple M5 Max)
+A. closed forms, decimals, q_N > D_N, prod (1-h_m)^2 = D_N at h*, long-step numbers and the one-step identity hold
+mutate N=5: 38/38 corruptions rejected by both programs
+mutate N=4: 38/38 corruptions rejected by both programs
+mutate N=3: 38/38 corruptions rejected by both programs
+mutate N=2: 22/22 corruptions rejected by both programs
+replay N=5: 400 boxes exactly, 400 cones numerically, all inequalities with x* hold; smallest (value - D)/tau 3.79e-06
+replay N=4: 400 boxes exactly, 400 cones numerically, all inequalities with x* hold; smallest (value - D)/tau 7.85e-06
+replay N=3: 57 boxes exactly, 33 cones numerically, all inequalities with x* hold; smallest (value - D)/tau 1.75e-05
+replay N=2: 0 boxes exactly, 8 cones numerically, all inequalities with x* hold; smallest (value - D)/tau 3.10e-04
+oned N=5: 1500 schedules, value >= q by exact runs: Huber 192, overshoot 580, quadratic 721, two-threshold 7; 0 nonnegative ones left to boxes; smallest margin 1.92e-04
+oned N=4: 1500 schedules, value >= q by exact runs: Huber 177, overshoot 612, quadratic 704, two-threshold 7; 0 nonnegative ones left to boxes; smallest margin 1.35e-04
+oned N=3: 1500 schedules, value >= q by exact runs: Huber 167, overshoot 671, quadratic 659, two-threshold 3; 0 nonnegative ones left to boxes; smallest margin 1.04e-04
+oned N=2: 1500 schedules, value >= q by exact runs: Huber 155, overshoot 760, quadratic 585, two-threshold 0; 0 nonnegative ones left to boxes; smallest margin 3.20e-05
+B, C. random points and corrupted data: all parts passed; 136 corruptions rejected by both programs
+D. 40 stored boxes of the four-step case removed: the Python and the C++ cover checks both reject
+stress: all checks passed
+real 28.06
+user 54.82
+sys 1.23

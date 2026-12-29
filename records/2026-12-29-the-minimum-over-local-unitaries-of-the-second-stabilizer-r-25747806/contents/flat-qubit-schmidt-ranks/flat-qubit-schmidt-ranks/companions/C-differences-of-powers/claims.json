@@ -1,0 +1,90 @@
+{
+  "replay": [
+    {
+      "log": "margins",
+      "cmd": "python3 -B margins.py",
+      "cwd": ".",
+      "timeout": 60
+    },
+    {
+      "log": "split",
+      "cmd": "python3 -B split.py",
+      "cwd": ".",
+      "timeout": 60
+    },
+    {
+      "log": "recover",
+      "cmd": "python3 -B recover.py",
+      "cwd": ".",
+      "timeout": 60
+    },
+    {
+      "log": "bell",
+      "cmd": "python3 -B bell.py",
+      "cwd": ".",
+      "timeout": 60
+    },
+    {
+      "log": "stress",
+      "cmd": "python3 -B stress.py",
+      "cwd": ".",
+      "timeout": 60
+    }
+  ],
+  "claims": [
+    {
+      "id": "Theorem 1",
+      "summary": "All qubit cuts at flat rank equal to a difference of powers of two, including all minimizing states.",
+      "proof": "Sections 2–9, especially (17)–(19).",
+      "evidence": [
+        "paper",
+        "code"
+      ],
+      "check": "bell",
+      "expect": "sharp flat values checked through rank 24",
+      "replays": [
+        "margins",
+        "split",
+        "recover",
+        "bell",
+        "stress"
+      ]
+    },
+    {
+      "id": "Theorem 2",
+      "summary": "A sharp quadratic bound on positive contractions and the transfer condition for arbitrary Schmidt lists.",
+      "proof": "Sections 2–7 and the positive reduction in Section 9.",
+      "evidence": [
+        "paper",
+        "code"
+      ],
+      "check": "split",
+      "expect": "positive covers 8 rectangles 53 maximum depth 13",
+      "replays": [
+        "margins",
+        "split",
+        "recover",
+        "bell",
+        "stress"
+      ]
+    },
+    {
+      "id": "Corollary 1",
+      "summary": "Mixed dyadic and complementary steps under the transfer criterion.",
+      "proof": "Section 9 and the included companion, Theorems 1 and 6.",
+      "evidence": [
+        "paper",
+        "code"
+      ],
+      "check": "recover",
+      "expect": "orthant covers 8 rectangles 86",
+      "replays": [
+        "margins",
+        "split",
+        "recover",
+        "bell",
+        "stress"
+      ]
+    }
+  ]
+}

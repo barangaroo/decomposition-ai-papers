@@ -1,0 +1,30 @@
+# python3 -B verify_py.py  (fresh unzip, 2026-12-29T20:02+0800, Python 3.12.13, Apple clang version 21.0.0 (clang-2100.5.3.3), Apple M5 Max)
+$ python3 check_all.py boxes 0 1
+{"part": 0, "parts": 1, "boxes_ok": 27952, "collar_boxes_ok": 108}
+$ python3 check_all.py cones 6
+{"face": 6, "cones_ok": 781, "partition": true}
+$ python3 check_all.py cones 2 0 9
+{"face": 2, "cones_ok": 526, "partition": true}
+{"face": 0, "cones_ok": 106, "partition": true}
+{"face": 9, "cones_ok": 16, "partition": true}
+$ python3 check_all.py cones 1 3 4 5 7 8
+{"face": 1, "cones_ok": 211, "partition": true}
+{"face": 3, "cones_ok": 46, "partition": true}
+{"face": 4, "cones_ok": 61, "partition": true}
+{"face": 5, "cones_ok": 91, "partition": true}
+{"face": 7, "cones_ok": 136, "partition": true}
+{"face": 8, "cones_ok": 121, "partition": true}
+$ python3 cover_exact.py 5 exact
+exterior max h >= 4096: worst case >= 0.0598 > q* = 0.02407109
+{"N": 5, "mode": "exact", "stored": 28060, "stored_used": 22287, "leaves": {"overshoot": 93271, "quadratic": 62833, "two-threshold": 11824, "Huber": 5135, "stored gram": 22197, "stored collar": 90}, "volume_exact": true}
+$ python3 cover_exact.py 5 signed
+exterior max |h| >= 4096: worst case >= 0.0598 > q* = 0.02407109
+{"N": 5, "mode": "signed", "leaves": {"quadratic": 30739, "two-threshold": 21384}, "volume_exact": true}
+$ python3 cover_exact.py 4 signed
+exterior max |h| >= 4096: worst case >= 4.4413 > q* = 0.0311702
+{"N": 4, "mode": "signed", "leaves": {"quadratic": 1878, "two-threshold": 1152}, "volume_exact": true}
+all ten faces complete
+PYTHON VERIFIER: ALL CHECKS PASSED
+real 39.01
+user 120.73
+sys 1.56

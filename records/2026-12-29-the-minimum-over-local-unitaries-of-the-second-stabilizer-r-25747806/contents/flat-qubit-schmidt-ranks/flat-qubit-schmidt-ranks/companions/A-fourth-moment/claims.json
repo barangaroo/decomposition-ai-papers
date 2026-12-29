@@ -1,0 +1,130 @@
+{
+  "replay": [
+    {
+      "log": "split",
+      "cmd": "python3 -B split.py",
+      "cwd": ".",
+      "timeout": 60
+    },
+    {
+      "log": "algebra",
+      "cmd": "python3 -B algebra.py",
+      "cwd": ".",
+      "timeout": 60
+    },
+    {
+      "log": "blocks",
+      "cmd": "python3 -B blocks.py",
+      "cwd": ".",
+      "timeout": 60
+    },
+    {
+      "log": "operators",
+      "cmd": "python3 -B operators.py",
+      "cwd": ".",
+      "timeout": 60
+    },
+    {
+      "log": "stability",
+      "cmd": "python3 -B stability.py",
+      "cwd": ".",
+      "timeout": 60
+    },
+    {
+      "log": "contrast",
+      "cmd": "python3 -B contrast.py",
+      "cwd": ".",
+      "timeout": 60
+    },
+    {
+      "log": "stress",
+      "cmd": "python3 -B stress.py",
+      "cwd": ".",
+      "timeout": 60
+    }
+  ],
+  "claims": [
+    {
+      "id": "Theorem 1",
+      "summary": "Sharp fourth moment for a complex contraction of prescribed trace norm, with all equality cases.",
+      "proof": "Sections 2–5, including the split and its scalar lemma. The operator test checks both the bound and the equality restrictions.",
+      "evidence": [
+        "paper",
+        "code"
+      ],
+      "check": "operators",
+      "expect": "Four-dimensional partial monomials 1972 equalities 44",
+      "replays": [
+        "operators",
+        "blocks",
+        "split",
+        "algebra",
+        "stress"
+      ]
+    },
+    {
+      "id": "Theorem 2",
+      "summary": "Projection stability at fixed rank, including the near-equality estimate.",
+      "proof": "Section 6 with the quantitative consequence of Lemma 1.",
+      "evidence": [
+        "paper",
+        "code"
+      ],
+      "check": "stability",
+      "expect": "Stability checked in 120 nearby projections and 4096 descent chains",
+      "replays": [
+        "stability",
+        "blocks",
+        "stress"
+      ]
+    },
+    {
+      "id": "Lemma 1",
+      "summary": "Two-variable polynomial lower bound (10).",
+      "proof": "Section 4 by explicit coefficients and separate row estimates.",
+      "evidence": [
+        "paper",
+        "code"
+      ],
+      "check": "algebra",
+      "expect": "Integer expansion recovered all 20 entries and the quantitative bound",
+      "replays": [
+        "algebra",
+        "split",
+        "stress"
+      ]
+    },
+    {
+      "id": "Theorem 3",
+      "summary": "Two-level qubit entropy minimum and all minimizers under condition (15).",
+      "proof": "Section 7 with Theorems 1 and 2. The opposite-frame criterion is included in the proof.",
+      "evidence": [
+        "paper",
+        "code"
+      ],
+      "check": "contrast",
+      "expect": "Contrast polynomials for all 25 nontrivial ranks in dimensions 4, 8 and 16",
+      "replays": [
+        "contrast",
+        "stability",
+        "stress"
+      ]
+    },
+    {
+      "id": "Proposition 1",
+      "summary": "The sum of the separate compression bounds can exceed the prefix value.",
+      "proof": "Section 8 by block decomposition, also checked by Gram matrices.",
+      "evidence": [
+        "paper",
+        "code"
+      ],
+      "check": "stability",
+      "expect": "All 64 compressions give 199559/625 against the prefix count 313",
+      "replays": [
+        "stability",
+        "contrast",
+        "stress"
+      ]
+    }
+  ]
+}

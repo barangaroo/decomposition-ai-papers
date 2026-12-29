@@ -1,0 +1,35 @@
+% Figure 1 (schematic). Compile: tectonic figure1.tex  -> figure1.pdf
+\documentclass[border=3pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\begin{document}
+\begin{tikzpicture}[
+  font=\small,
+  box/.style={draw, thick, rounded corners=2pt, align=left, inner sep=4pt, text width=10.2cm, font=\small\raggedright},
+  arr/.style={-{Stealth[length=2.6mm]}, thick}]
+\node[box] (a) {\textbf{Step 1 (Lemma 7). Random prefix list.}\\
+  $y_1,\dots,y_L\in Y=\mathbb{F}_{p_1}^{d_1}\times H_0$; every $y\in Y$ is the sum of $Q+1$ pairwise disjoint $h$-subsets; $L^h/(h!\,|Y|\,Q)\to 1$.};
+\node[box, below=5mm of a] (b) {\textbf{Step 2 (Lemma 8). Hyperplane lift, $K=\mathbb{F}_Q\subset E=\mathbb{F}_{Q^{\ell}}$.}\\
+  The $Q+1$ subsets of each $y$ are matched with the $Q+1$ lines $\ker(s-\lambda t)$, $\lambda\in K\cup\{\infty\}$, of a plane $E^2$ reserved for $y$ (right). Result: a list of length $N$ in which every element is a sum of $h$ entries with distinct indices, and $N^h/(h!\,|\text{group}|)=L^h/(h!\,|Y|\,Q)$.};
+\node[box, below=5mm of b] (c) {\textbf{Step 3 (Lemma 9). Vandermonde stages $k=1,\dots,s$.}\\
+  Entry $u_j$ becomes the block $\bigl(u_j,\,x,\,x\beta_j,\dots,x\beta_j^{h-1}\bigr)$, $x\in F_k=\mathbb{F}_{p_k^{e_k}}$. Distinct $\beta_j$ need $|F_k|\ge$ list length, which holds for large $n$ because $q_k>q_1\cdots q_{k-1}$. At the first odd prime, repeated entries are replaced by distinct nonzero $x$ with sum $0$ inside one block, so the output is a set.};
+\node[box, below=5mm of c] (d) {\textbf{Output (Theorem 1).} A set $A\subseteq G^n$ with $hA=G^n$, and $h^{\wedge}A=G^n$ unless $(G,h)=(\mathbb{F}_2^r,2)$, of size $|A|\le(1+\varepsilon)(h!\,|G|^n)^{1/h}$.};
+\draw[arr] (a) -- (b);
+\draw[arr] (b) -- (c);
+\draw[arr] (c) -- (d);
+% inset: Q+1 = 4 lines through 0 for Q = 3 (drawn over the reals, schematic)
+\begin{scope}[shift={($(b.east)+(2.0,0)$)}]
+  \draw[densely dotted] (-1.5,-1.5) rectangle (1.5,1.5);
+  \foreach \ang/\lab/\sty in {0/{\lambda=\infty}/solid, 90/{\lambda=0}/dashed, 45/{\lambda=1}/dashdotted, 135/{\lambda=2}/densely dotted} {
+    \draw[thick, \sty] (\ang:-1.4) -- (\ang:1.4);
+  }
+  \node[font=\scriptsize] at (1.45,0.18) [anchor=east] {$\lambda{=}\infty$};
+  \node[font=\scriptsize] at (0.12,1.32) [anchor=west] {$\lambda{=}0$};
+  \node[font=\scriptsize] at (1.0,1.18) [anchor=west] {$\lambda{=}1$};
+  \node[font=\scriptsize] at (-1.0,1.18) [anchor=east] {$\lambda{=}2$};
+  \fill (0,0) circle (1.3pt);
+  \node[font=\scriptsize, align=center] at (0,-1.95) {plane $E^2$ with coordinates $(s,t)$:\\ $Q+1=4$ lines for $Q=3$};
+\end{scope}
+\end{tikzpicture}
+\end{document}

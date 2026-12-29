@@ -1,19 +1,19 @@
-# All 252 papers by field
+# All 263 papers by field
 
 Grouped by field, then by topic, newest first. Every row links to the files here, the DOI and the web page.
 
 - [Tensor Rank and Algebraic Complexity](#tensor-rank-and-algebraic-complexity) (59)
 - [Geometry, Lattices and Coverings](#geometry-lattices-and-coverings) (53)
 - [Combinatorics](#combinatorics) (29)
+- [Quantum Information and Physics](#quantum-information-and-physics) (24)
 - [Algebra and Representation Theory](#algebra-and-representation-theory) (23)
-- [Quantum Information and Physics](#quantum-information-and-physics) (23)
 - [Analysis and Spectral Geometry](#analysis-and-spectral-geometry) (12)
 - [Formal Verification](#formal-verification) (9)
 - [Number Theory](#number-theory) (9)
 - [Probability and Stochastic Geometry](#probability-and-stochastic-geometry) (7)
 - [Optimization and Machine Learning](#optimization-and-machine-learning) (6)
 - [Algorithms and Data Structures](#algorithms-and-data-structures) (1)
-- [Other](#other) (21)
+- [Other](#other) (31)
 
 ## Tensor Rank and Algebraic Complexity
 
@@ -209,7 +209,7 @@ Grouped by field, then by topic, newest first. Every row links to the files here
 
 | Published | Title | DOI | Web |
 |---|---|---|---|
-| 2026-12-24 | [Zero-error codes for odd-cycle channels: smaller upper bounds for cycles of length 2ᵈ+1 and for powers of the nine-cycle](records/2026-12-24-zero-error-codes-for-odd-cycle-channels-smaller-upper-bounds-25601809) | [10.5281/zenodo.25601809](https://doi.org/10.5281/zenodo.25601809) | [page](https://decomposition.ai/papers/odd-cycles-2d1-strong-power-bounds/) |
+| 2026-12-30 | [Zero-error codes for odd-cycle channels: smaller upper bounds for cycles of length 2ᵈ+1 and for powers of the nine-cycle](records/2026-12-30-zero-error-codes-for-odd-cycle-channels-smaller-upper-bounds-25768079) | [10.5281/zenodo.25768079](https://doi.org/10.5281/zenodo.25768079) | [page](https://decomposition.ai/papers/odd-cycles-2d1-strong-power-bounds/) |
 | 2026-12-24 | [Stars minimize total pairwise resistance on six or more nodes for cost exponents up to log(6/5)/log(10/7), a sharp uniform bound](records/2026-12-24-stars-minimize-total-pairwise-resistance-on-six-or-more-node-25593502) | [10.5281/zenodo.25593502](https://doi.org/10.5281/zenodo.25593502) | [page](https://decomposition.ai/papers/resistance-optimal-stars/) |
 | 2026-12-24 | [An independent set of size 325 in the fourth strong power of the 9-cycle, one more than the product construction](records/2026-12-24-an-independent-set-of-size-325-in-the-fourth-strong-power-of-25592477) | [10.5281/zenodo.25592477](https://doi.org/10.5281/zenodo.25592477) | [page](https://decomposition.ai/papers/c9-fourth-power-325/) |
 | 2026-12-23 | [Smaller upper bounds on independent sets in the (d+1)-th strong power of the cycle of length k·2ᵈ+1, k odd](records/2026-12-23-smaller-upper-bounds-on-independent-sets-in-the-d-1-th-stron-25566622) | [10.5281/zenodo.25566622](https://doi.org/10.5281/zenodo.25566622) | [page](https://decomposition.ai/papers/odd-cycle-strong-powers-algebraic/) |
@@ -231,6 +231,52 @@ Grouped by field, then by topic, newest first. Every row links to the files here
 |---|---|---|---|
 | 2026-12-02 | [A re-weighted bent-function step graphon for the Ramsey multiplicity of K₇: C_89d ≤ 0.6614789615 · 2⁻²⁰](records/2026-12-02-a-re-weighted-bent-function-step-graphon-for-the-ramsey-mult-24734106) | [10.5281/zenodo.24734106](https://doi.org/10.5281/zenodo.24734106) | [page](https://decomposition.ai/papers/k7-ramsey-multiplicity/) |
 | 2026-11-26 | [Certified S₄ × S₄ × S₂ Cayley step graphon for the Ramsey multiplicity of K₆: c₆ < 0.7411769017 · 2⁻¹⁴](records/2026-11-26-certified-s-s-s-cayley-step-graphon-for-the-ramsey-multiplic-24571557) | [10.5281/zenodo.24571557](https://doi.org/10.5281/zenodo.24571557) | [page](https://decomposition.ai/papers/ramsey-k6-cayley-graphon/) |
+
+## Quantum Information and Physics
+
+### Quantum Control & Optics (9)
+
+| Published | Title | DOI | Web |
+|---|---|---|---|
+| 2026-12-07 | [Quantum Wielandt Bounds, Multiplicative-Index Sharpness, and Exact Primitivity Indices in Low Dimensions (Lean 4 and Computer-Assisted)](records/2026-12-07-quantum-wielandt-bounds-multiplicative-index-sharpness-and-e-24914421) | [10.5281/zenodo.24914421](https://doi.org/10.5281/zenodo.24914421) | [page](https://decomposition.ai/papers/quantum-wielandt-primitivity-indices/) |
+| 2026-12-06 | [An upper bound K_G(4) ≤ 1.538396970814 for the order-four real Grothendieck constant via H₄-symmetric polytopes (computer-assisted)](records/2026-12-06-an-upper-bound-k-g-4-1-538396970814-for-the-order-four-real-24889147) | [10.5281/zenodo.24889147](https://doi.org/10.5281/zenodo.24889147) | [page](https://decomposition.ai/papers/grothendieck-kg4-h4/) |
+| 2026-12-06 | [Local hidden-variable models for two-qubit Werner states under all nonsequential POVMs above v = 1/2, a bound K_G(3) ≤ 1.453435412225, and a strict GHZ₃–W₃ gap (computer-assisted)](records/2026-12-06-local-hidden-variable-models-for-two-qubit-werner-states-und-24885517) | [10.5281/zenodo.24885517](https://doi.org/10.5281/zenodo.24885517) | [page](https://decomposition.ai/papers/quantum-nonlocality-werner-povm/) |
+| 2026-12-04 | [A 36-term product stabilizer decomposition of eight copies of the qutrit Norrell state, and γ_N ≤ (1 + log₃ 2)/4](records/2026-12-04-a-36-term-product-stabilizer-decomposition-of-eight-copies-o-24829791) | [10.5281/zenodo.24829791](https://doi.org/10.5281/zenodo.24829791) | [page](https://decomposition.ai/papers/qutrit-norrell-stabilizer-rank/) |
+| 2026-11-28 | [An exact rational lower bound e₀/J ≥ −0.545990 for the spin-½ pyrochlore Heisenberg antiferromagnet from an 18-site cluster with four-spin counterterms](records/2026-11-28-an-exact-rational-lower-bound-e-j-0-545990-for-the-spin-pyro-24618645) | [10.5281/zenodo.24618645](https://doi.org/10.5281/zenodo.24618645) | [page](https://decomposition.ai/papers/pyrochlore-kagome-lower-bounds/) |
+| 2026-11-28 | [Ancilla-free photonic pair sources cannot produce ∣AME(4,3)⟩, and complex weights do not raise the three-photon GHZ ceilings](records/2026-11-28-ancilla-free-photonic-pair-sources-cannot-produce-ame-4-3-an-24612507) | [10.5281/zenodo.24612507](https://doi.org/10.5281/zenodo.24612507) | [page](https://decomposition.ai/papers/x46-photonic-ame43-hypergraph-ghz/) |
+| 2026-11-28 | [Trace-preserving PPT channels in dimensions 17 and 16 from the dimension-ten pair of OpenAI, with squares that are not entanglement breaking if OpenAI's Theorem 1.2 holds](records/2026-11-28-trace-preserving-ppt-channels-in-dimensions-17-and-16-from-t-24610879) | [10.5281/zenodo.24610879](https://doi.org/10.5281/zenodo.24610879) | [page](https://decomposition.ai/papers/ppt2-channel-d17-d16/) |
+| 2026-11-28 | [Faisal's one-copy certificate for NPT bound entanglement: an exact check, a further Werner state in dimension 8, and no covariant certificate in dimensions 3 to 7](records/2026-11-28-faisal-s-one-copy-certificate-for-npt-bound-entanglement-an-24610109) | [10.5281/zenodo.24610109](https://doi.org/10.5281/zenodo.24610109) | [page](https://decomposition.ai/papers/npt-werner-certificate-d8/) |
+| 2026-11-27 | [A computer-assisted existence proof for a Pontryagin extremal of the global Rydberg-blockade CZ gate, with Ω₀T* ∈ [7.611389105, 7.611389110]](records/2026-11-27-a-computer-assisted-existence-proof-for-a-pontryagin-extrema-24587059) | [10.5281/zenodo.24587059](https://doi.org/10.5281/zenodo.24587059) | [page](https://decomposition.ai/papers/rydberg-cz-pontryagin-extremal/) |
+
+### Quantum Information (9)
+
+| Published | Title | DOI | Web |
+|---|---|---|---|
+| 2026-12-29 | [The minimum over local unitaries of the second stabilizer Rényi entropy of bipartite qubit states with equal Schmidt coefficients](records/2026-12-29-the-minimum-over-local-unitaries-of-the-second-stabilizer-r-25747806) | [10.5281/zenodo.25747806](https://doi.org/10.5281/zenodo.25747806) | [page](https://decomposition.ai/papers/flat-qubit-schmidt-ranks/) |
+| 2026-12-29 | [One Schmidt ordering minimizes the second stabiliser Rényi entropy for two five-level systems](records/2026-12-29-one-schmidt-ordering-minimizes-the-second-stabiliser-r-nyi-e-25745021) | [10.5281/zenodo.25745021](https://doi.org/10.5281/zenodo.25745021) | [page](https://decomposition.ai/papers/ququint-schmidt-attainment/) |
+| 2026-12-23 | [Quantum LDPC codes on qudits of every prime dimension with near-linear distance and addressable transversal multi-controlled-Z gates, assuming unrefereed Tan–Zhu work](records/2026-12-23-quantum-ldpc-codes-on-qudits-of-every-prime-dimension-with-n-25571074) | [10.5281/zenodo.25571074](https://doi.org/10.5281/zenodo.25571074) | [page](https://decomposition.ai/papers/qudit-ldpc-multicontrolled-z-all-primes/) |
+| 2026-12-23 | [A Barnes–Wall-type norm for odd-prime qudits from Wall's 1962 lattices, with exact values and a controlled-Clifford gate lower bound](records/2026-12-23-a-barnes-wall-type-norm-for-odd-prime-qudits-from-wall-s-196-25570648) | [10.5281/zenodo.25570648](https://doi.org/10.5281/zenodo.25570648) | [page](https://decomposition.ai/papers/qudit-wall-lattice-magic-norm/) |
+| 2026-12-23 | [Eight stabilizer states are necessary and sufficient to match the remaining flattening ranks of Diao's sixteen-party tensor after every merger](records/2026-12-23-eight-stabilizer-states-are-necessary-and-sufficient-to-matc-25566280) | [10.5281/zenodo.25566280](https://doi.org/10.5281/zenodo.25566280) | [page](https://decomposition.ai/papers/stabilizer-states-after-mergers/) |
+| 2026-12-23 | [Undistillable entangled states whose partial transpose has a fraction of negative eigenvalues tending to one, conditional on Faisal's two-qutrit theorem](records/2026-12-23-undistillable-entangled-states-whose-partial-transpose-has-a-25557879) | [10.5281/zenodo.25557879](https://doi.org/10.5281/zenodo.25557879) | [page](https://decomposition.ai/papers/undistillable-npt-negative-eigenvalues/) |
+| 2026-12-21 | [Every Kochen–Specker set of rays in dimension d has at least 3d+1 rays](records/2026-12-21-every-kochen-specker-set-of-rays-in-dimension-d-has-at-least-25501010) | [10.5281/zenodo.25501010](https://doi.org/10.5281/zenodo.25501010) | [page](https://decomposition.ai/papers/kochen-specker-ray-lower-bounds/) |
+| 2026-12-14 | [Sandwiched Norm Multiplicativity, ℤ₂-Covariant Rényi Capacities, and Strong-Converse Exponents for Rank-One-Reset Channels, with Schur-Weighted Schatten Compression and a Scalar 3×3 Support-Graph Classification (computer-assisted)](records/2026-12-14-sandwiched-norm-multiplicativity-covariant-r-nyi-capacities-25184702) | [10.5281/zenodo.25184702](https://doi.org/10.5281/zenodo.25184702) | [page](https://decomposition.ai/papers/rank-one-reset-block-compression/) |
+| 2026-12-14 | [Catalytic Stabilizer-to-Code Spectral Reductions and Gaussian Cut Formulas Beyond Abelian Codes: Stabilizer States, Modular Group-Algebra Families, and Non-Abelian Subgroup-Code Families (computer-assisted)](records/2026-12-14-catalytic-stabilizer-to-code-spectral-reductions-and-gaussia-25179605) | [10.5281/zenodo.25179605](https://doi.org/10.5281/zenodo.25179605) | [page](https://decomposition.ai/papers/gaussian-cut-stabilizers-groups/) |
+
+### Mathematical Physics (5)
+
+| Published | Title | DOI | Web |
+|---|---|---|---|
+| 2026-12-24 | [Only finitely many Stokes-wave instability bands have vanishing leading-order size at each finite depth: unconditional for algebraic e²ʰ, otherwise assuming Schanuel's conjecture](records/2026-12-24-only-finitely-many-stokes-wave-instability-bands-have-vanish-25589909) | [10.5281/zenodo.25589909](https://doi.org/10.5281/zenodo.25589909) | [page](https://decomposition.ai/papers/water-waves-finite-depth-exceptions/) |
+| 2026-12-23 | [Sharp disk thresholds for unbounded four-wave resonance closure in a square periodic tank, with conditional finite-depth and mixed-dispersion results](records/2026-12-23-sharp-disk-thresholds-for-unbounded-four-wave-resonance-clos-25570138) | [10.5281/zenodo.25570138](https://doi.org/10.5281/zenodo.25570138) | [page](https://decomposition.ai/papers/four-wave-resonance-disk-thresholds/) |
+| 2026-12-21 | [Coulomb-interacting counterexamples to the total-current Hohenberg–Kohn conjecture for N ≥ 2 spinless and even N ≥ 4 spin-½ electrons without Zeeman term](records/2026-12-21-coulomb-interacting-counterexamples-to-the-total-current-hoh-25497362) | [10.5281/zenodo.25497362](https://doi.org/10.5281/zenodo.25497362) | [page](https://decomposition.ai/papers/cdft-hk-coulomb-all-n/) |
+| 2026-12-21 | [Same density, zero current, different magnetic fields: total-current Hohenberg–Kohn counterexamples for noninteracting spinless fermions, N divisible by 2, 3, 5 or 7](records/2026-12-21-same-density-zero-current-different-magnetic-fields-total-cu-25495722) | [10.5281/zenodo.25495722](https://doi.org/10.5281/zenodo.25495722) | [page](https://decomposition.ai/papers/cdft-hohenberg-kohn-counterexamples/) |
+| 2026-12-13 | [Strong Graded-Locality and Graded-Local Conformal Nets for Simple CFT-Type C₂-Cofinite Unitary Vertex Operator Superalgebras](records/2026-12-13-strong-graded-locality-and-graded-local-conformal-nets-for-s-25152800) | [10.5281/zenodo.25152800](https://doi.org/10.5281/zenodo.25152800) | [page](https://decomposition.ai/papers/unitary-vosa-conformal-nets/) |
+
+### Quantum Algorithms (1)
+
+| Published | Title | DOI | Web |
+|---|---|---|---|
+| 2026-12-13 | [Exact Quantum Order Finding in Unknown-Order Unique-Encoding Finite Black-Box Groups over a Fixed Finite Gate Set with O(n²) Queries](records/2026-12-13-exact-quantum-order-finding-in-unknown-order-unique-encoding-25152802) | [10.5281/zenodo.25152802](https://doi.org/10.5281/zenodo.25152802) | [page](https://decomposition.ai/papers/exact-quantum-order-finding/) |
 
 ## Algebra and Representation Theory
 
@@ -286,51 +332,6 @@ Grouped by field, then by topic, newest first. Every row links to the files here
 | Published | Title | DOI | Web |
 |---|---|---|---|
 | 2026-12-14 | [Finite Congruence Lattice Representations for 205 of the 222 Eight-Element Lattices and All 46 Connected Non-Classical Cases (computer-assisted)](records/2026-12-14-finite-congruence-lattice-representations-for-205-of-the-222-25184800) | [10.5281/zenodo.25184800](https://doi.org/10.5281/zenodo.25184800) | [page](https://decomposition.ai/papers/congruence-lattices-8elem-222/) |
-
-## Quantum Information and Physics
-
-### Quantum Control & Optics (9)
-
-| Published | Title | DOI | Web |
-|---|---|---|---|
-| 2026-12-07 | [Quantum Wielandt Bounds, Multiplicative-Index Sharpness, and Exact Primitivity Indices in Low Dimensions (Lean 4 and Computer-Assisted)](records/2026-12-07-quantum-wielandt-bounds-multiplicative-index-sharpness-and-e-24914421) | [10.5281/zenodo.24914421](https://doi.org/10.5281/zenodo.24914421) | [page](https://decomposition.ai/papers/quantum-wielandt-primitivity-indices/) |
-| 2026-12-06 | [An upper bound K_G(4) ≤ 1.538396970814 for the order-four real Grothendieck constant via H₄-symmetric polytopes (computer-assisted)](records/2026-12-06-an-upper-bound-k-g-4-1-538396970814-for-the-order-four-real-24889147) | [10.5281/zenodo.24889147](https://doi.org/10.5281/zenodo.24889147) | [page](https://decomposition.ai/papers/grothendieck-kg4-h4/) |
-| 2026-12-06 | [Local hidden-variable models for two-qubit Werner states under all nonsequential POVMs above v = 1/2, a bound K_G(3) ≤ 1.453435412225, and a strict GHZ₃–W₃ gap (computer-assisted)](records/2026-12-06-local-hidden-variable-models-for-two-qubit-werner-states-und-24885517) | [10.5281/zenodo.24885517](https://doi.org/10.5281/zenodo.24885517) | [page](https://decomposition.ai/papers/quantum-nonlocality-werner-povm/) |
-| 2026-12-04 | [A 36-term product stabilizer decomposition of eight copies of the qutrit Norrell state, and γ_N ≤ (1 + log₃ 2)/4](records/2026-12-04-a-36-term-product-stabilizer-decomposition-of-eight-copies-o-24829791) | [10.5281/zenodo.24829791](https://doi.org/10.5281/zenodo.24829791) | [page](https://decomposition.ai/papers/qutrit-norrell-stabilizer-rank/) |
-| 2026-11-28 | [An exact rational lower bound e₀/J ≥ −0.545990 for the spin-½ pyrochlore Heisenberg antiferromagnet from an 18-site cluster with four-spin counterterms](records/2026-11-28-an-exact-rational-lower-bound-e-j-0-545990-for-the-spin-pyro-24618645) | [10.5281/zenodo.24618645](https://doi.org/10.5281/zenodo.24618645) | [page](https://decomposition.ai/papers/pyrochlore-kagome-lower-bounds/) |
-| 2026-11-28 | [Ancilla-free photonic pair sources cannot produce ∣AME(4,3)⟩, and complex weights do not raise the three-photon GHZ ceilings](records/2026-11-28-ancilla-free-photonic-pair-sources-cannot-produce-ame-4-3-an-24612507) | [10.5281/zenodo.24612507](https://doi.org/10.5281/zenodo.24612507) | [page](https://decomposition.ai/papers/x46-photonic-ame43-hypergraph-ghz/) |
-| 2026-11-28 | [Trace-preserving PPT channels in dimensions 17 and 16 from the dimension-ten pair of OpenAI, with squares that are not entanglement breaking if OpenAI's Theorem 1.2 holds](records/2026-11-28-trace-preserving-ppt-channels-in-dimensions-17-and-16-from-t-24610879) | [10.5281/zenodo.24610879](https://doi.org/10.5281/zenodo.24610879) | [page](https://decomposition.ai/papers/ppt2-channel-d17-d16/) |
-| 2026-11-28 | [Faisal's one-copy certificate for NPT bound entanglement: an exact check, a further Werner state in dimension 8, and no covariant certificate in dimensions 3 to 7](records/2026-11-28-faisal-s-one-copy-certificate-for-npt-bound-entanglement-an-24610109) | [10.5281/zenodo.24610109](https://doi.org/10.5281/zenodo.24610109) | [page](https://decomposition.ai/papers/npt-werner-certificate-d8/) |
-| 2026-11-27 | [A computer-assisted existence proof for a Pontryagin extremal of the global Rydberg-blockade CZ gate, with Ω₀T* ∈ [7.611389105, 7.611389110]](records/2026-11-27-a-computer-assisted-existence-proof-for-a-pontryagin-extrema-24587059) | [10.5281/zenodo.24587059](https://doi.org/10.5281/zenodo.24587059) | [page](https://decomposition.ai/papers/rydberg-cz-pontryagin-extremal/) |
-
-### Quantum Information (8)
-
-| Published | Title | DOI | Web |
-|---|---|---|---|
-| 2026-12-29 | [One Schmidt ordering minimizes the second stabiliser Rényi entropy for two five-level systems](records/2026-12-29-one-schmidt-ordering-minimizes-the-second-stabiliser-r-nyi-e-25745021) | [10.5281/zenodo.25745021](https://doi.org/10.5281/zenodo.25745021) | [page](https://decomposition.ai/papers/ququint-schmidt-attainment/) |
-| 2026-12-23 | [Quantum LDPC codes on qudits of every prime dimension with near-linear distance and addressable transversal multi-controlled-Z gates, assuming unrefereed Tan–Zhu work](records/2026-12-23-quantum-ldpc-codes-on-qudits-of-every-prime-dimension-with-n-25571074) | [10.5281/zenodo.25571074](https://doi.org/10.5281/zenodo.25571074) | [page](https://decomposition.ai/papers/qudit-ldpc-multicontrolled-z-all-primes/) |
-| 2026-12-23 | [A Barnes–Wall-type norm for odd-prime qudits from Wall's 1962 lattices, with exact values and a controlled-Clifford gate lower bound](records/2026-12-23-a-barnes-wall-type-norm-for-odd-prime-qudits-from-wall-s-196-25570648) | [10.5281/zenodo.25570648](https://doi.org/10.5281/zenodo.25570648) | [page](https://decomposition.ai/papers/qudit-wall-lattice-magic-norm/) |
-| 2026-12-23 | [Eight stabilizer states are necessary and sufficient to match the remaining flattening ranks of Diao's sixteen-party tensor after every merger](records/2026-12-23-eight-stabilizer-states-are-necessary-and-sufficient-to-matc-25566280) | [10.5281/zenodo.25566280](https://doi.org/10.5281/zenodo.25566280) | [page](https://decomposition.ai/papers/stabilizer-states-after-mergers/) |
-| 2026-12-23 | [Undistillable entangled states whose partial transpose has a fraction of negative eigenvalues tending to one, conditional on Faisal's two-qutrit theorem](records/2026-12-23-undistillable-entangled-states-whose-partial-transpose-has-a-25557879) | [10.5281/zenodo.25557879](https://doi.org/10.5281/zenodo.25557879) | [page](https://decomposition.ai/papers/undistillable-npt-negative-eigenvalues/) |
-| 2026-12-21 | [Every Kochen–Specker set of rays in dimension d has at least 3d+1 rays](records/2026-12-21-every-kochen-specker-set-of-rays-in-dimension-d-has-at-least-25501010) | [10.5281/zenodo.25501010](https://doi.org/10.5281/zenodo.25501010) | [page](https://decomposition.ai/papers/kochen-specker-ray-lower-bounds/) |
-| 2026-12-14 | [Sandwiched Norm Multiplicativity, ℤ₂-Covariant Rényi Capacities, and Strong-Converse Exponents for Rank-One-Reset Channels, with Schur-Weighted Schatten Compression and a Scalar 3×3 Support-Graph Classification (computer-assisted)](records/2026-12-14-sandwiched-norm-multiplicativity-covariant-r-nyi-capacities-25184702) | [10.5281/zenodo.25184702](https://doi.org/10.5281/zenodo.25184702) | [page](https://decomposition.ai/papers/rank-one-reset-block-compression/) |
-| 2026-12-14 | [Catalytic Stabilizer-to-Code Spectral Reductions and Gaussian Cut Formulas Beyond Abelian Codes: Stabilizer States, Modular Group-Algebra Families, and Non-Abelian Subgroup-Code Families (computer-assisted)](records/2026-12-14-catalytic-stabilizer-to-code-spectral-reductions-and-gaussia-25179605) | [10.5281/zenodo.25179605](https://doi.org/10.5281/zenodo.25179605) | [page](https://decomposition.ai/papers/gaussian-cut-stabilizers-groups/) |
-
-### Mathematical Physics (5)
-
-| Published | Title | DOI | Web |
-|---|---|---|---|
-| 2026-12-24 | [Only finitely many Stokes-wave instability bands have vanishing leading-order size at each finite depth: unconditional for algebraic e²ʰ, otherwise assuming Schanuel's conjecture](records/2026-12-24-only-finitely-many-stokes-wave-instability-bands-have-vanish-25589909) | [10.5281/zenodo.25589909](https://doi.org/10.5281/zenodo.25589909) | [page](https://decomposition.ai/papers/water-waves-finite-depth-exceptions/) |
-| 2026-12-23 | [Sharp disk thresholds for unbounded four-wave resonance closure in a square periodic tank, with conditional finite-depth and mixed-dispersion results](records/2026-12-23-sharp-disk-thresholds-for-unbounded-four-wave-resonance-clos-25570138) | [10.5281/zenodo.25570138](https://doi.org/10.5281/zenodo.25570138) | [page](https://decomposition.ai/papers/four-wave-resonance-disk-thresholds/) |
-| 2026-12-21 | [Coulomb-interacting counterexamples to the total-current Hohenberg–Kohn conjecture for N ≥ 2 spinless and even N ≥ 4 spin-½ electrons without Zeeman term](records/2026-12-21-coulomb-interacting-counterexamples-to-the-total-current-hoh-25497362) | [10.5281/zenodo.25497362](https://doi.org/10.5281/zenodo.25497362) | [page](https://decomposition.ai/papers/cdft-hk-coulomb-all-n/) |
-| 2026-12-21 | [Same density, zero current, different magnetic fields: total-current Hohenberg–Kohn counterexamples for noninteracting spinless fermions, N divisible by 2, 3, 5 or 7](records/2026-12-21-same-density-zero-current-different-magnetic-fields-total-cu-25495722) | [10.5281/zenodo.25495722](https://doi.org/10.5281/zenodo.25495722) | [page](https://decomposition.ai/papers/cdft-hohenberg-kohn-counterexamples/) |
-| 2026-12-13 | [Strong Graded-Locality and Graded-Local Conformal Nets for Simple CFT-Type C₂-Cofinite Unitary Vertex Operator Superalgebras](records/2026-12-13-strong-graded-locality-and-graded-local-conformal-nets-for-s-25152800) | [10.5281/zenodo.25152800](https://doi.org/10.5281/zenodo.25152800) | [page](https://decomposition.ai/papers/unitary-vosa-conformal-nets/) |
-
-### Quantum Algorithms (1)
-
-| Published | Title | DOI | Web |
-|---|---|---|---|
-| 2026-12-13 | [Exact Quantum Order Finding in Unknown-Order Unique-Encoding Finite Black-Box Groups over a Fixed Finite Gate Set with O(n²) Queries](records/2026-12-13-exact-quantum-order-finding-in-unknown-order-unique-encoding-25152802) | [10.5281/zenodo.25152802](https://doi.org/10.5281/zenodo.25152802) | [page](https://decomposition.ai/papers/exact-quantum-order-finding/) |
 
 ## Analysis and Spectral Geometry
 
@@ -450,10 +451,20 @@ Grouped by field, then by topic, newest first. Every row links to the files here
 
 ## Other
 
-### Other (21)
+### Other (31)
 
 | Published | Title | DOI | Web |
 |---|---|---|---|
+| 2026-12-30 | [Lee-metric linear covering codes over odd prime fields: for fixed radius R ≥ 2, asymptotic density at most 2ᴿ⁻¹ in every codimension](records/2026-12-30-lee-metric-linear-covering-codes-over-odd-prime-fields-for-f-25771278) | [10.5281/zenodo.25771278](https://doi.org/10.5281/zenodo.25771278) | [page](https://decomposition.ai/papers/lee-qary-linear-covering-density/) |
+| 2026-12-30 | [Smallest additive bases in powers of abelian groups of squarefree exponent attain the counting bound asymptotically, under a size condition](records/2026-12-30-smallest-additive-bases-in-powers-of-abelian-groups-of-squar-25770678) | [10.5281/zenodo.25770678](https://doi.org/10.5281/zenodo.25770678) | [page](https://decomposition.ai/papers/abelian-additive-bases-cartesian-powers/) |
+| 2026-12-30 | [Patarin's mirror inequality for distinct solutions of group equations: where it fails in cyclic and abelian groups, and many forbidden values](records/2026-12-30-patarin-s-mirror-inequality-for-distinct-solutions-of-group-25769629) | [10.5281/zenodo.25769629](https://doi.org/10.5281/zenodo.25769629) | [page](https://decomposition.ai/papers/patarin-mirror-cyclic-abelian/) |
+| 2026-12-30 | [Exactly k+2 translates are needed for a zero intersection: subspaces built from k-planes inside (k+1)-planes in representations of GL, Sp and SO](records/2026-12-30-exactly-k-2-translates-are-needed-for-a-zero-intersection-su-25768917) | [10.5281/zenodo.25768917](https://doi.org/10.5281/zenodo.25768917) | [page](https://decomposition.ai/papers/adjacent-flag-translates/) |
+| 2026-12-30 | [Gradient descent with up to 25 steps: no small change improves the best Grimmer–Shu–Wang step sizes for the final gradient (computer-assisted)](records/2026-12-30-gradient-descent-with-up-to-25-steps-no-small-change-improve-25767043) | [10.5281/zenodo.25767043](https://doi.org/10.5281/zenodo.25767043) | [page](https://decomposition.ai/papers/gsw-local-minimizers-25/) |
+| 2026-12-30 | [A pseudorandom function from one public permutation and three keys over any finite group, with advantage O((q_π²q_c/α+q_c²)/N²)](records/2026-12-30-a-pseudorandom-function-from-one-public-permutation-and-thre-25766835) | [10.5281/zenodo.25766835](https://doi.org/10.5281/zenodo.25766835) | [page](https://decomposition.ai/papers/public-permutation-prf-three-keys/) |
+| 2026-12-30 | [Exactly three translates are needed for a zero intersection: two infinite families of subspaces in irreducible representations of Sp₄(ℂ)](records/2026-12-30-exactly-three-translates-are-needed-for-a-zero-intersection-25762119) | [10.5281/zenodo.25762119](https://doi.org/10.5281/zenodo.25762119) | [page](https://decomposition.ai/papers/sp4-three-translates/) |
+| 2026-12-29 | [Acyclic products P₁⋯P_t=λ of values of t≥3 independent permutations: distinct-value solutions number at least (1−o(1)) times the average when Σⱼnⱼ²=o(N)](records/2026-12-29-acyclic-products-p-p-t-of-values-of-t-3-independent-permutat-25762218) | [10.5281/zenodo.25762218](https://doi.org/10.5281/zenodo.25762218) | [page](https://decomposition.ai/papers/mirror-equations-three-unknowns/) |
+| 2026-12-29 | [Gradient descent on smooth convex functions: all worst-case optimal step sizes for a small final gradient, up to five steps (computer-assisted)](records/2026-12-29-gradient-descent-on-smooth-convex-functions-all-worst-case-o-25759359) | [10.5281/zenodo.25759359](https://doi.org/10.5281/zenodo.25759359) | [page](https://decomposition.ai/papers/gsw-gradient-norm-five-steps/) |
+| 2026-12-29 | [Five-step gradient descent on smooth convex functions has exactly one worst-case optimal choice of step sizes, the Grimmer–Shu–Wang schedule (computer-assisted)](records/2026-12-29-five-step-gradient-descent-on-smooth-convex-functions-has-ex-25751327) | [10.5281/zenodo.25751327](https://doi.org/10.5281/zenodo.25751327) | [page](https://decomposition.ai/papers/gsw-five-step-global-optimality/) |
 | 2026-12-29 | [Algebraic cables of positive torus knots satisfy strange identities at all roots of unity, and positively twisted cables have positive Fishburn expansions](records/2026-12-29-algebraic-cables-of-positive-torus-knots-satisfy-strange-ide-25730660) | [10.5281/zenodo.25730660](https://doi.org/10.5281/zenodo.25730660) | [page](https://decomposition.ai/papers/cabled-torus-habiro/) |
 | 2026-12-29 | [Leake–Ryder conjectures on finite free convolutions: Horn triples are necessary exactly up to degree three, multiaffine inclusion exactly up to two variables](records/2026-12-29-leake-ryder-conjectures-on-finite-free-convolutions-horn-tri-25729995) | [10.5281/zenodo.25729995](https://doi.org/10.5281/zenodo.25729995) | [page](https://decomposition.ai/papers/leake-ryder-thresholds/) |
 | 2026-12-29 | [The Hikami and Ahlgren–Kim–Lovejoy q-series have strictly positive integer coefficients under the substitutions 1−q, 1/(1+q) and (1−q)/(1+q)](records/2026-12-29-the-hikami-and-ahlgren-kim-lovejoy-q-series-have-strictly-po-25725718) | [10.5281/zenodo.25725718](https://doi.org/10.5281/zenodo.25725718) | [page](https://decomposition.ai/papers/hikami-akl-positivity/) |
