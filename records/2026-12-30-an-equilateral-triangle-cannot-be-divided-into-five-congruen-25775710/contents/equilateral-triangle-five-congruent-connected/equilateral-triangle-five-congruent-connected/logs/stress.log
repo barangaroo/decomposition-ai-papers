@@ -1,0 +1,28 @@
+# python3 -B stress.py  (fresh unzip, Python 3.15.3, Apple clang version 21.0.0 (clang-2100.5.3.3), Apple M5 Max)
+accepted  turn/verify.py --base: Half-triangle and cyclic three-piece controls passed
+accepted  turn/verify.py --stress: recheck single turn roots 1 leaves 25334 vertex_tests 1172426 cuts 24637 restrictions 1791 angle_splits 696
+accepted  cover/verify.py --stress: recheck single swap roots 1 leaves 4621 vertex_tests 259499 cuts 4598 restrictions 366 angle_splits 22
+accepted  tangent/verify.py --stress: audit one tangent roots 1 leaves 4440 vertex_tests 844996 cuts 4439 empty 0 depth 63
+accepted  coupled/verify.py --stress: audit prefix 1000 vertex_tests 256834
+accepted  mirror/replay.py --base: Angular, simplex and clipping controls passed
+accepted  solution/shifts.py --sample: Sample 383 23575 12234749
+rejected  solution/verify.py --mutate: AssertionError: turn-36
+rejected  turn/verify.py --mutate: AssertionError: Assertion failed: (cap.l > 0), function check, file verify.cpp, line 225.
+rejected  cover/verify.py --mutate: libc++abi: terminating due to uncaught exception of type std::runtime_error: unproved leaf
+rejected  tangent/verify.py --mutate: Assertion failed: (false), function verify, file check.cpp, line 368.
+rejected  coupled/verify.py --mutate: Assertion failed: (false), function verify, file check.cpp, line 403.
+rejected  mirror/replay.py --mutate: failed strict witness: Waaaaa
+rejected  solution/spot.py --mutate: AssertionError
+rejected  solution/direct.py --mutate: AssertionError
+rejected  solution/bernstein.py --mutate: AssertionError
+rejected  solution/extreme.py --mutate: AssertionError
+rejected  solution/arcs.py --mutate: subprocess.CalledProcessError: Command '[PosixPath('<tmp>
+rejected  solution/halves.py --mutate: AssertionError: b'Assertion failed: (eval(r.ends[0]) > 0 && eval(r.ends[1]) > 0), function
+rejected  solution/words.py --mutate: AssertionError: b'Assertion failed: (d > 0 && d * a.l <= target && target <= d * a.h), fun
+rejected  solution/shifts.py --sample --mutate: AssertionError: ((36, 23, 60), (35, 59, 35), -24649295457720853076058081808073872662176021
+rejected  solution/control.py --mutate: AssertionError: (((0, 0), (12, 3), (12, 6)), ((0, 5), (12, 5), (14, 7)))
+refused under -O: 23 of 23 Python files
+All 7 stress runs, 15 mutation controls and 23 -O refusals behaved as required
+real 62.74
+user 51.99
+sys 3.11

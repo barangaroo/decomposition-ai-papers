@@ -6,6 +6,7 @@ Aditya Reddy Pullagurla ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005
 
 - **Read:** [equilateral-triangle-five-congruent-connected.pdf](equilateral-triangle-five-congruent-connected.pdf) · [web page](https://decomposition.ai/papers/equilateral-triangle-five-congruent-connected/) · [Zenodo record](https://zenodo.org/records/25775710)
 - **Cite:** [doi:10.5281/zenodo.25775710](https://doi.org/10.5281/zenodo.25775710) (the Zenodo record is the version of record)
+- [Unpacked archive contents](contents/)
 - **Field:** Geometry, Lattices and Coverings · Discrete Geometry
 - **Keywords:** equilateral triangle, dissection, congruent pieces, connected open sets, monohedral tiling, Patrakeev's problem, computer-assisted proof, exact arithmetic, disk chain lemma
 
@@ -28,7 +29,7 @@ Byte-identical to Zenodo (MD5 checked).
 | File | Bytes | MD5 |
 |---|---|---|
 | [equilateral-triangle-five-congruent-connected.pdf](equilateral-triangle-five-congruent-connected.pdf) | 303,578 | `160b7d9619661a33c74a423f6a009220` |
-| [equilateral-triangle-five-congruent-connected.zip](https://zenodo.org/records/25775710/files/equilateral-triangle-five-congruent-connected.zip?download=1) (on Zenodo; over GitHub's 100 MB limit for repository files) | 1,889,464,646 | `bd974f3254e9a21ca54d3502b47dc65e` |
+| [equilateral-triangle-five-congruent-connected.zip](https://github.com/barangaroo/decomposition-ai-papers/releases/download/zenodo-25775710/equilateral-triangle-five-congruent-connected.zip) (GitHub release asset, as the file is over GitHub's 100 MB limit for repository files; also on [Zenodo](https://zenodo.org/records/25775710/files/equilateral-triangle-five-congruent-connected.zip?download=1); unpacked below) | 1,889,464,646 | `bd974f3254e9a21ca54d3502b47dc65e` |
 
 ## How to cite
 
