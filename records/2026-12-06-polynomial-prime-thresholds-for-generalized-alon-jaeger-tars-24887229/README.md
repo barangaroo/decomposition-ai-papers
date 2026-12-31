@@ -12,9 +12,9 @@ Aditya Reddy Pullagurla ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005
 
 ## Abstract
 
-Nagy and Pach (J. Eur. Math. Soc., DOI 10.4171/JEMS/1640, arXiv:2107.03956v1) prove $(p-k,p-k)$-choosability of every $M\in\mathrm{GL}_n(\mathbb{F}_p)$ for primes $p>k^{Kk}$ ($K\ge 32$), under the condition $N_k(p)S_k(p)
+Nagy and Pach (J. Eur. Math. Soc., DOI 10.4171/JEMS/1640, arXiv:2107.03956v1) prove $(p-k,p-k)$-choosability of every $M\in\mathrm{GL}_n(\mathbb{F}_p)$ for primes $p>k^{Kk}$ ($K\ge 32$), under the condition $N_k(p)S_k(p)<p-1$ on the minimum sizes of $N_k$-type and $S_k$-type subsets of $\mathbb{F}_p$. This preprint removes the factor $N_k(p)$ from that condition and then bounds $S_k(p)$ explicitly.
 
-- **Theorem 1.** For a prime $p$ and $k_1,k_2\ge 1$ with $p\ge 2\max(k_1,k_2)+1$ and $S_{k_1}(p)S_{k_2}(p)
+- **Theorem 1.** For a prime $p$ and $k_1,k_2\ge 1$ with $p\ge 2\max(k_1,k_2)+1$ and $S_{k_1}(p)S_{k_2}(p)<p$, every $M\in\mathrm{GL}_n(\mathbb{F}_p)$ is $(p-k_1,p-k_2)$-choosable.
 - **Theorem 2.** (a) Every $M$ is $(p-k,p-k)$-choosable for all primes $p\ge 85000\,k^7(k+1)^2$, an $O(k^9)$ threshold. (b) Every $M$ is $(p-1,p-k)$-choosable for all primes $p\ge\max(500,36k^2\lfloor\log_2 p\rfloor^2)$.
 - **Theorem 3.** $N_k(p)\ge\lceil\sqrt p\rceil$ for $k\ge 2$, $p\ge 2k+1$; and $S_k(p)\le\exp\big(3\sqrt{\log p\cdot\log(4(k+1))}\big)$ for $p\ge(4(k+1))^9$.
 - **Theorem 4.** For $k_1=k_2=1$: a minimal-dimension counterexample satisfies $d_{\min}(K^\perp)\ge p$ (sharp at $p=3$), any counterexample to $(p-1,p-1)$-choosability has $n\ge p-1$, and an exact MacWilliams identity for a unique-sum energy.
