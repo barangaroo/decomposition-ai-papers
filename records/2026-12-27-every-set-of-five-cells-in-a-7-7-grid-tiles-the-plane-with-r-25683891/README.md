@@ -7,7 +7,7 @@
 - **Read:** [every-five-cell-set-in-a-7x7-grid-tiles-the-plane.pdf](every-five-cell-set-in-a-7x7-grid-tiles-the-plane.pdf) · [web page](https://decomposition.ai/papers/every-five-cell-set-in-a-7x7-grid-tiles-the-plane/) · [Zenodo record](https://zenodo.org/records/25683891)
 - **Cite:** [doi:10.5281/zenodo.25683891](https://doi.org/10.5281/zenodo.25683891) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
-- **Field:** Other · Other
+- **Field:** Geometry, Lattices and Coverings · Discrete Geometry
 - **Keywords:** animals, polyominoes, tilings of the plane, periodic tilings, lattice tilings, discrete geometry, combinatorics, computer-assisted proof
 
 ## Abstract

@@ -1,0 +1,28 @@
+# python3 -B expansions_check.py  (fresh unzip, 2026-12-30T08:10Z, arm64, Python 3.12.13)
+PASS A1 Lemma 1.3(3), m=2, q=5: N_2(s1,s2)/(|GL|/2) = (+1,+1):19/48, (+1,-1):3/8, (-1,+1):3/8, (-1,-1):3/8 all >= 1/4, equal to (7)
+PASS A1 Lemma 1.3(3), m=2, q=9: N_2(s1,s2)/(|GL|/2) = (+1,+1):141/320, (+1,-1):7/16, (-1,+1):7/16, (-1,-1):7/16 all >= 1/4, equal to (7)
+PASS A1 Lemma 1.3(3), m=2, q=13: N_2(s1,s2)/(|GL|/2) = (+1,+1):463/1008, (+1,-1):11/24, (-1,+1):11/24, (-1,-1):11/24 all >= 1/4, equal to (7)
+PASS A2 q=5: Psi_W exactly 2-to-1 onto chi(det)=chi(det W), fibre dets {r,-r} (24 spread elements W); t^-1 T and t T^-1 uniform on the 2 transversals containing 1
+PASS A2 q=9: Psi_W exactly 2-to-1 onto chi(det)=chi(det W), fibre dets {r,-r} (7 spread elements W); t^-1 T and t T^-1 uniform on the 8 transversals containing 1
+PASS A2 q=13: Psi_W exactly 2-to-1 onto chi(det)=chi(det W), fibre dets {r,-r} (6 spread elements W); t^-1 T and t T^-1 uniform on the 32 transversals containing 1
+PASS A3 q=5: 552 ordered spread pairs (W1,W2); every conditional probability >= 1/2 and equal to the Step-6 case formula; Pr[M in GL^(det W2)] = N_2(s1,s2)/(|GL|/2); min density by (s1,s2): (-1, -1):11/48, (-1, 1):11/48, (1, -1):11/48, (1, 1):23/96; values occurring: 11/48, 23/96, 1/4 (all >= 1/8)
+PASS A3 q=9: 16 ordered spread pairs (W1,W2); every conditional probability >= 1/2 and equal to the Step-6 case formula; Pr[M in GL^(det W2)] = N_2(s1,s2)/(|GL|/2); min density by (s1,s2): (-1, -1):37/160, (-1, 1):37/160, (1, -1):37/160, (1, 1):15/64; values occurring: 37/160, 15/64 (all >= 1/8)
+PASS A3 q=13: 8 ordered spread pairs (W1,W2); every conditional probability >= 1/2 and equal to the Step-6 case formula; Pr[M in GL^(det W2)] = N_2(s1,s2)/(|GL|/2); min density by (s1,s2): (-1, -1):79/336, (-1, 1):79/336, (1, -1):79/336, (1, 1):17/72; values occurring: 79/336, 17/72 (all >= 1/8)
+PASS A3 q=5: reduced formula reproduces the package values 1/4, 11/48, 11/48 on its three triples
+PASS A4 q=5 definitional count, W1=(1, 0, 0, 1), W2=(2, 0, 0, 2), (s1,s2)=(1, 1): expected conditional probability = 1/4 = reduced formula; >= 1/8 (2 distinct h0^-1 A_0, 2 distinct A_2^-1 h2 per transversal)
+PASS A4 q=5 definitional count, W1=(1, 0, 0, 1), W2=(0, 2, 1, 0), (s1,s2)=(1, -1): expected conditional probability = 11/48 = reduced formula; >= 1/8 (2 distinct h0^-1 A_0, 2 distinct A_2^-1 h2 per transversal)
+PASS A4 q=5 definitional count, W1=(0, 2, 1, 0), W2=(1, 2, 1, 1), (s1,s2)=(-1, -1): expected conditional probability = 11/48 = reduced formula; >= 1/8 (2 distinct h0^-1 A_0, 2 distinct A_2^-1 h2 per transversal)
+PASS A4 q=5 definitional count, W1=(0, 2, 1, 0), W2=(2, 0, 0, 2), (s1,s2)=(1, -1): expected conditional probability = 11/48 = reduced formula; >= 1/8 (2 distinct h0^-1 A_0, 2 distinct A_2^-1 h2 per transversal)
+[A4 time 11.9 s]
+PASS A5 Lemma 1.2 side conditions at eta = 1/8: 512/eta^2 = 32768, 43/eta = 344, 128^2/eta^3 = 2^23 <= 4*32768^2
+PASS B0 rational enclosures: pi in (31415926e-7, ...), e in (2.71828, 2.71829) [Machin and Taylor series with remainder bounds]
+PASS B1 Stirling step: t^2/(3(1-t^2)) = 1/(12m) - 1/(12(m+1)) for t = 1/(2m+1), 1 <= m < 200 (identity)
+PASS B2 Lemma 4.3(1): recurrence constants 20/(3(N-4)) <= 5/12, 1/3 + 4/9 = 7/9; B_w <= B_4 checked exactly for 16 <= N <= 400, 4 <= w <= N/4; recurrence = EGF coefficients for N in {16,20,33,64}
+PASS B3 Lemma 4.3(2): 1/48+1/144 = 1/36; 2*pi*e^(1/18) < (26/10)^2; (5/4)(3/4)^3(5/3)^4 = 3125/768; T_7(141/100) > 3125/768 so f_B(1/2) < -19/100; series and closed form of f_B(1/2) agree (enclosures)
+PASS B4 Lemma 4.3(3): -psi'(2) >= 3/8, psi(2) <= psi(x+) - 1/32, 1600 < 288*pi*e (so 3 + 1/5 = 32/10), ln 2 > 842/1215, 2 - 3*842/1215 < -3/40; series and closed form of f_D(1/2) agree (enclosures)
+PASS B5 Lemma 4.3(4): (3.2*2.6^2)^2 < 162*pi, e^(109/200) < 7/4, 7/32 < 1/4, sum (m+5)^3 4^-m = 5744/27, 9*(7/4)^5*5744/27 = 6033713/192 < 32000
+PASS B6 sanity: B_w(N)^2 <= (26/10)^2 w (w/N)^w e^{-38w/100} and Delta_w(N)^2 <= (32/10)^2 (w/N)^w e^{-3w/20} for all 16 <= N <= 240, 4 <= w <= N/4 (largest ratio LHS/RHS below 1/59 and 1/37)
+CHECK_VERIFIED: 22 groups passed
+real 17.34
+user 14.79
+sys 0.21

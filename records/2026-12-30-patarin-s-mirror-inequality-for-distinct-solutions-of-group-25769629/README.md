@@ -7,7 +7,7 @@
 - **Read:** [patarin-mirror-cyclic-abelian.pdf](patarin-mirror-cyclic-abelian.pdf) · [web page](https://decomposition.ai/papers/patarin-mirror-cyclic-abelian/) · [Zenodo record](https://zenodo.org/records/25769629)
 - **Cite:** [doi:10.5281/zenodo.25769629](https://doi.org/10.5281/zenodo.25769629) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
-- **Field:** Other · Other
+- **Field:** Cryptography · Pseudorandomness & Mirror Theory
 - **Keywords:** mirror theory, Patarin, cyclic groups, finite abelian groups, forbidden values, pairwise disjoint translates, non-equations, homocyclic groups, beyond-birthday security, computer-assisted proof
 
 ## Abstract

@@ -32,8 +32,8 @@ Byte-identical to Zenodo (MD5 checked).
 
 | File | Bytes | MD5 |
 |---|---|---|
-| [odd-cycles-2d1-strong-power-bounds.zip](odd-cycles-2d1-strong-power-bounds.zip) | 935,305 | `41ef7b8fed1cacd4cd4531d9b1329643` |
 | [odd-cycles-2d1-strong-power-bounds.pdf](odd-cycles-2d1-strong-power-bounds.pdf) | 251,231 | `d19cfd22cf69d0d6238c7dc11fdf4105` |
+| [odd-cycles-2d1-strong-power-bounds.zip](odd-cycles-2d1-strong-power-bounds.zip) | 935,305 | `41ef7b8fed1cacd4cd4531d9b1329643` |
 
 ## How to cite
 

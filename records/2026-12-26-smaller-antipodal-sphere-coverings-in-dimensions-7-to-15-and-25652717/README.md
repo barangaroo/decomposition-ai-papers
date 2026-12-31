@@ -7,7 +7,7 @@
 - **Read:** [constant-width-covering-dims-7-15.pdf](constant-width-covering-dims-7-15.pdf) · [web page](https://decomposition.ai/papers/constant-width-covering-dims-7-15/) · [Zenodo record](https://zenodo.org/records/25652717)
 - **Cite:** [doi:10.5281/zenodo.25652717](https://doi.org/10.5281/zenodo.25652717) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
-- **Field:** Other · Other
+- **Field:** Geometry, Lattices and Coverings · Hadwiger & Illumination
 - **Keywords:** bodies of constant width, X-ray number, illumination number, homothetic covering, spherical covering, covering radius, polar polytope, exact rational certificate, computer-assisted proof
 
 ## Abstract

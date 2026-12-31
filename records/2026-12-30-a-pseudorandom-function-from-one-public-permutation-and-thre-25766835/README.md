@@ -7,7 +7,7 @@
 - **Read:** [public-permutation-prf-three-keys.pdf](public-permutation-prf-three-keys.pdf) · [web page](https://decomposition.ai/papers/public-permutation-prf-three-keys/) · [Zenodo record](https://zenodo.org/records/25766835)
 - **Cite:** [doi:10.5281/zenodo.25766835](https://doi.org/10.5281/zenodo.25766835) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
-- **Field:** Other · Other
+- **Field:** Cryptography · Pseudorandomness & Mirror Theory
 - **Keywords:** pseudorandom function, public permutation, beyond-birthday security, sum of permutations, Even-Mansour, coefficient-H technique, mirror theory, finite groups
 
 ## Abstract

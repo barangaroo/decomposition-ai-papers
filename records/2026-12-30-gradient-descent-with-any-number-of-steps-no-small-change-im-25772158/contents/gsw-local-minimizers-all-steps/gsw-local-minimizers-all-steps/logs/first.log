@@ -1,0 +1,28 @@
+# python3 -B first.py  (fresh unzip, Python 3.12.13, Apple clang version 21.0.0 (clang-2100.5.3.3), Apple M5 Max)
+  max 32 d 1.3574255036757548
+  extremes on [32,64]: {'lam': 0.2392, 'eps': 0.9569, 'u': 1.5372, 'Xi': 8.8306, '-ga': -0.0634, '-xi': -0.2549, 'ga': 1.0347}
+tree: all joins up to 64 leaves and the starting bounds hold
+  min A(L)/L^p for L < 2048 [0.99281934 +/- 2.56e-9]
+rate: starting values hold; the doubling step is proved in the paper (Lemma 4)
+  the numbers L_j are unique for n <= 8000
+  first blocks (leaves): [1, 2] {'lb': 0.5746, 'la': 0.4503, 'g': -0.2761, 'four': 1.094, 'five': 0.319, 'umin': 0.3632, '-umax': -0.5858}
+  N=1: worst case 0.25, blocks [1]
+  N=2: worst case 0.1318919529, blocks [2]
+  N=5: worst case 0.04814138432, blocks [1, 4]
+  N=10: worst case 0.02124450614, blocks [1, 2, 7]
+  N=25: worst case 0.006872188599, blocks [2, 7, 16]
+  N=50: worst case 0.002879660967, blocks [1, 4, 13, 32]
+  N=100: worst case 0.001200391815, blocks [1, 2, 8, 25, 64]
+  N=500: worst case 0.0001563124252, blocks [1, 4, 12, 32, 128, 323]
+  N=1000: worst case 6.478889294e-05, blocks [1, 2, 8, 24, 64, 256, 645]
+  N=8000: worst case 4.606981507e-06, blocks [2, 6, 16, 64, 189, 512, 2048, 5163]
+chain: all best schedules up to 8000 steps pass
+  (i) a block with u < [0.330 +/- 3e-8] is never best
+  (ii) boxes 18484 excluded by a better choice 11695
+region: for blocks l <= r with r >= 2000: u_{j+1} in (0.33, 0.68) and joining weight > 0.44
+  r > [2392.80 +/- 2.07e-3]  r/l < [10.28 +/- 4.32e-3]
+hand: all numerical inequalities of the proofs hold
+FIRST PROGRAM: tree, rate, chain, region and hand all hold
+real 11.06
+user 6.79
+sys 0.04

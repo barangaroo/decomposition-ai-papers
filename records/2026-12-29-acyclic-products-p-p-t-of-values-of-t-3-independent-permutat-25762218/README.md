@@ -7,7 +7,7 @@
 - **Read:** [mirror-equations-three-unknowns.pdf](mirror-equations-three-unknowns.pdf) · [web page](https://decomposition.ai/papers/mirror-equations-three-unknowns/) · [Zenodo record](https://zenodo.org/records/25762218)
 - **Cite:** [doi:10.5281/zenodo.25762218](https://doi.org/10.5281/zenodo.25762218) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
-- **Field:** Other · Other
+- **Field:** Cryptography · Pseudorandomness & Mirror Theory
 - **Keywords:** mirror theory, Patarin, sum of permutations, linear hypertrees, equations in more than two unknowns, beyond-birthday security, forbidden values, finite groups
 
 ## Abstract

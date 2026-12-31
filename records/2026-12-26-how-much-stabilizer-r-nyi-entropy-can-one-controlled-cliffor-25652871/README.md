@@ -7,7 +7,7 @@
 - **Read:** [controlled-clifford-magic-capacity.pdf](controlled-clifford-magic-capacity.pdf) · [web page](https://decomposition.ai/papers/controlled-clifford-magic-capacity/) · [Zenodo record](https://zenodo.org/records/25652871)
 - **Cite:** [doi:10.5281/zenodo.25652871](https://doi.org/10.5281/zenodo.25652871) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
-- **Field:** Other · Other
+- **Field:** Quantum Information and Physics · Quantum Information
 - **Keywords:** stabilizer Rényi entropy, nonstabilizerness, magic, controlled-Clifford gates, amortized stabilizer Rényi entropy, Heisenberg-Weyl operators, qudits, stabilizer protocols, Gowers norms, mutually unbiased bases, quantum resource theory
 
 ## Abstract

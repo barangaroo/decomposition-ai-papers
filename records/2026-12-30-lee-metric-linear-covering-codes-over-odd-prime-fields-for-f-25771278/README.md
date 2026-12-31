@@ -7,7 +7,7 @@
 - **Read:** [lee-qary-linear-covering-density.pdf](lee-qary-linear-covering-density.pdf) · [web page](https://decomposition.ai/papers/lee-qary-linear-covering-density/) · [Zenodo record](https://zenodo.org/records/25771278)
 - **Cite:** [doi:10.5281/zenodo.25771278](https://doi.org/10.5281/zenodo.25771278) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
-- **Field:** Other · Other
+- **Field:** Algebra and Representation Theory · Polynomial Interpolation & Codes
 - **Keywords:** covering codes, Lee metric, linear codes, covering density, covering radius, saturating sets, projective spaces, Golomb-Welch codes, finite fields
 
 ## Abstract

@@ -7,7 +7,7 @@
 - **Read:** [gsw-five-step-global-optimality.pdf](gsw-five-step-global-optimality.pdf) · [web page](https://decomposition.ai/papers/gsw-five-step-global-optimality/) · [Zenodo record](https://zenodo.org/records/25751327)
 - **Cite:** [doi:10.5281/zenodo.25751327](https://doi.org/10.5281/zenodo.25751327) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
-- **Field:** Other · Other
+- **Field:** Optimization and Machine Learning · Optimization & Dynamics
 - **Keywords:** gradient descent, step sizes, stepsize schedules, performance estimation, minimax optimality, smooth convex optimization, computer-assisted proof, semidefinite programming
 
 ## Abstract

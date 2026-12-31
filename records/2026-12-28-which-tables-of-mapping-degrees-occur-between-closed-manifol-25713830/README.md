@@ -7,7 +7,7 @@
 - **Read:** [composition-closed-tables-of-mapping-degrees.pdf](composition-closed-tables-of-mapping-degrees.pdf) · [web page](https://decomposition.ai/papers/composition-closed-tables-of-mapping-degrees/) · [Zenodo record](https://zenodo.org/records/25713830)
 - **Cite:** [doi:10.5281/zenodo.25713830](https://doi.org/10.5281/zenodo.25713830) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
-- **Field:** Other · Other
+- **Field:** Topology · Manifold Topology
 - **Keywords:** mapping degree, degree of a map, self-maps of manifolds, realization problem, computably enumerable sets, multiplicative monoids, regular languages, malnormal subgroups, group algebras, permutation modules
 
 ## Abstract

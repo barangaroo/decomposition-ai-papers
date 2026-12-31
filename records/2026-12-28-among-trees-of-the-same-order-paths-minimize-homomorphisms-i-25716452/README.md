@@ -7,7 +7,7 @@
 - **Read:** [multipartite-path-minimum.pdf](multipartite-path-minimum.pdf) · [web page](https://decomposition.ai/papers/multipartite-path-minimum/) · [Zenodo record](https://zenodo.org/records/25716452)
 - **Cite:** [doi:10.5281/zenodo.25716452](https://doi.org/10.5281/zenodo.25716452) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
-- **Field:** Other · Other
+- **Field:** Combinatorics · Graphs and Networks
 - **Keywords:** graph homomorphism, H-coloring, trees, Hoffman–London graphs, complete multipartite graph, weighted proper colorings, extremal graph theory, computer-assisted proof
 
 ## Abstract

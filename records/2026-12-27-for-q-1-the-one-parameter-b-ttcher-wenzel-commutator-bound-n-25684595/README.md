@@ -7,7 +7,7 @@
 - **Read:** [sharp-ky-fan-bound-for-the-boettcher-wenzel-functional-below-minus-one.pdf](sharp-ky-fan-bound-for-the-boettcher-wenzel-functional-below-minus-one.pdf) · [web page](https://decomposition.ai/papers/sharp-ky-fan-bound-for-the-boettcher-wenzel-functional-below/) · [Zenodo record](https://zenodo.org/records/25684595)
 - **Cite:** [doi:10.5281/zenodo.25684595](https://doi.org/10.5281/zenodo.25684595) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
-- **Field:** Other · Other
+- **Field:** Analysis and Spectral Geometry · Matrix & Polynomial Inequalities
 - **Keywords:** Böttcher–Wenzel inequality, commutator, Ky Fan norm, singular values, matrix inequality, Frobenius norm, computer-assisted proof
 
 ## Abstract

@@ -7,7 +7,7 @@
 - **Read:** [adjacent-flag-translates.pdf](adjacent-flag-translates.pdf) · [web page](https://decomposition.ai/papers/adjacent-flag-translates/) · [Zenodo record](https://zenodo.org/records/25768917)
 - **Cite:** [doi:10.5281/zenodo.25768917](https://doi.org/10.5281/zenodo.25768917) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
-- **Field:** Other · Other
+- **Field:** Algebra and Representation Theory · Representation Theory
 - **Keywords:** representation theory, general linear group, symplectic group, orthogonal group, group-additive diameter, covering complexity, translates of subspaces, partial flag varieties, isotropic Grassmannians
 
 ## Abstract

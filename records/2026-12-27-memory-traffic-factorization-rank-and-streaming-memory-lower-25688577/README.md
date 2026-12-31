@@ -7,7 +7,7 @@
 - **Read:** [softmax-attention-io-conic-rigidity-streaming.pdf](softmax-attention-io-conic-rigidity-streaming.pdf) · [web page](https://decomposition.ai/papers/softmax-attention-io-conic-rigidity-streaming/) · [Zenodo record](https://zenodo.org/records/25688577)
 - **Cite:** [doi:10.5281/zenodo.25688577](https://doi.org/10.5281/zenodo.25688577) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
-- **Field:** Other · Other
+- **Field:** Tensor Rank and Algebraic Complexity · Rigidity & Complexity
 - **Keywords:** softmax attention, I/O complexity, red-blue pebble game, FlashAttention, 2-simplicial attention, nonnegative rank, positive semidefinite rank, matrix rigidity, quantized attention, streaming KV-cache, Chebyshev-Bessel approximation, asymptotic spectrum of tensors
 
 ## Abstract

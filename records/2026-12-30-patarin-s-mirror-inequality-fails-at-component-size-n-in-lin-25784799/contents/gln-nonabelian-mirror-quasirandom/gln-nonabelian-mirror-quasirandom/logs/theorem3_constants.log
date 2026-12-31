@@ -1,0 +1,131 @@
+# python3 -B theorem3_constants.py  (fresh unzip, 2026-12-30T08:10Z, arm64, Python 3.12.13)
+=== t = 3 ===
+Theorem 3(1) term ledger (label, order, exact value):
+  A.1 Pr(B0)                                                   Q1          1
+  A.10 R3 Delta                                                Q1          46342144/26471025
+  A.11 R3 k=0                                                  Q1          196608/1715
+  A.12 R3 CaseI                                                Q1          134217728/84035
+  A.12 R3 CaseI                                                Q2          1828716544/588245
+  A.13 R3 CaseIIa                                              Q3[qc^2]    16384/1715
+  A.15 R3 IIb s=t ->Q3                                         Q3[qc^2]    442368/1715
+  A.16 R3 IIb Young                                            Q1          2654208/1715
+  A.16 R3 IIb Young                                            Q2          1327104/1715
+  A.2 2x bad-1out                                              Q1          6
+  A.3 2x bad-1coll                                             Q1          54
+  A.4 2x bad-2sq                                               Q3[qpi*qc]  48
+  A.5 R1 v^2                                                   Q1          392
+  A.6 R1 r2                                                    Q3[qpi*qc]  16
+  A.7-8 self+noninj (max of qpi*qc and qc^2 coefficients)      Q3[qc^2]    126327/1715
+  C1 = 98318645749/26471025  (ceil 3715)
+  C2 = 2283913216/588245  (ceil 3883)
+  C3 uncapped = 694839/1715  (ceil 406); 64 t^4 = 5184
+  C3 = 5184  (ceil 5184)
+Theorem 3(3) term ledger:
+  A'.1 Pr(B0)+2x(bad-1out)+2x(bad-1coll)                       Q1          43
+  A'.2 R1 v^2                                                  Q1          128
+  A'.4 R3 Delta                                                Q1          192000/117649
+  A'.5 R3 k=0                                                  Q1          36864/343
+  A'.6 R3 CaseI                                                Q1          41943040/117649
+  A'.6 R3 CaseI                                                Q2          38797312/117649
+  A'.7 R3 CaseIIa                                              Q3[qc^2]    512/343
+  A'.8 IIb Young                                               Q1          18432/343
+  A'.8 IIb Young                                               Q2          9216/343
+  A'.8 IIb s=t ->Q3                                            Q3[qc^2]    9216/343
+  C1' = 81219547/117649  (ceil 691)
+  C2' = 41958400/117649  (ceil 357)
+  C3' = 9728/343  (ceil 29)
+  exact equality with micro_test.theorem3_constants_method_a: OK
+  exact equality with verify_independent.constants_independent_b: OK
+  Table 5 row t=3: (3715, 3883, 5184, 691, 357, 29) == (3715, 3883, 5184, 691, 357, 29)  OK
+=== t = 4 ===
+Theorem 3(1) term ledger (label, order, exact value):
+  A.1 Pr(B0)                                                   Q1          1
+  A.10 R3 Delta                                                Q1          185368576/26471025
+  A.11 R3 k=0                                                  Q1          262144/343
+  A.12 R3 CaseI                                                Q1          394063249408/352947
+  A.13 R3 CaseIIa                                              Q3[qc^2]    16384/1715
+  A.17a R3 IIb s<t k<s                                         Q3[qpi*qc]  4194304/1715
+  A.17b R3 IIb s<t k=s notsub->Q1                              Q1          150994944/1715
+  A.17b R3 IIb s<t k=s sub->Q1                                 Q1          150994944/1715
+  A.2 2x bad-1out                                              Q1          8
+  A.3 2x bad-1coll                                             Q1          96
+  A.4 2x bad-2sq                                               Q3[qpi*qc]  96
+  A.5 R1 v^2                                                   Q1          1296
+  A.6 R1 r2                                                    Q3[qpi*qc]  32
+  A.7-8 self+noninj (max of qpi*qc and qc^2 coefficients)      Q3[qc^2]    2777296/12005
+  A.9 R2 even s=t                                              Q1          1048576/36015
+  A.9 R2 even s=t                                              Q2          268435456/36015
+  C1 = 34274230568041/26471025  (ceil 1294783)
+  C2 = 268435456/36015  (ceil 7454)
+  C3 uncapped = 33788752/12005  (ceil 2815); 64 t^4 = 16384
+  C3 = 16384  (ceil 16384)
+Theorem 3(3) term ledger:
+  A'.1 Pr(B0)+2x(bad-1out)+2x(bad-1coll)                       Q1          73
+  A'.2 R1 v^2                                                  Q1          400
+  A'.3 R2 even s=t                                             Q1          65536/2401
+  A'.3 R2 even s=t                                             Q2          65536/2401
+  A'.4 R3 Delta                                                Q1          768000/117649
+  A'.5 R3 k=0                                                  Q1          245760/343
+  A'.6 R3 CaseI                                                Q1          4613734400/117649
+  A'.7 R3 CaseIIa                                              Q3[qc^2]    512/343
+  A'.9 IIb s<t k<s                                             Q3[qpi*qc]  49152/343
+  A'.9 IIb s<t k=s notsub                                      Q1          442368/343
+  A'.9 IIb s<t k=s sub                                         Q1          442368/343
+  C1' = 5061121769/117649  (ceil 43019)
+  C2' = 65536/2401  (ceil 28)
+  C3' = 49664/343  (ceil 145)
+  exact equality with micro_test.theorem3_constants_method_a: OK
+  exact equality with verify_independent.constants_independent_b: OK
+  [info] single-charge (A.17b) would lower C_1 by 150994944/1715, C_3 by 0
+  [info] single-charge (A.17b) would lower C'_1 by 442368/343, C'_3 by 0
+  Table 5 row t=4: (1294783, 7454, 16384, 43019, 28, 145) == (1294783, 7454, 16384, 43019, 28, 145)  OK
+=== t = 5 ===
+Theorem 3(1) term ledger (label, order, exact value):
+  A.1 Pr(B0)                                                   Q1          1
+  A.10 R3 Delta                                                Q1          1245118939136/63556931025
+  A.11 R3 k=0                                                  Q1          401571840/16807
+  A.12 R3 CaseI                                                Q1          11581185939472384/847425747
+  A.12 R3 CaseI                                                Q2          1123426005680128/121060821
+  A.13 R3 CaseIIa                                              Q3[qc^2]    21774336/84035
+  A.14 R3 IIb s=t ->Q1                                         Q1          86342893568000/50421
+  A.15 R3 IIb s=t ->Q3                                         Q3[qc^2]    2794455040000/7203
+  A.17a R3 IIb s<t k<s                                         Q3[qpi*qc]  4096000/343
+  A.17b R3 IIb s<t k=s notsub->Q1                              Q1          409600000/343
+  A.17b R3 IIb s<t k=s sub->Q1                                 Q1          409600000/343
+  A.2 2x bad-1out                                              Q1          10
+  A.3 2x bad-1coll                                             Q1          150
+  A.4 2x bad-2sq                                               Q3[qpi*qc]  160
+  A.5 R1 v^2                                                   Q1          9680/3
+  A.6 R1 r2                                                    Q3[qpi*qc]  160/3
+  A.7-8 self+noninj (max of qpi*qc and qc^2 coefficients)      Q3[qc^2]    28133110/50421
+  A.9 R2 even s<t                                              Q1          51200000000/7203
+  C1 = 110311267594870084961/63556931025  (ceil 1735629236)
+  C2 = 1123426005680128/121060821  (ceil 9279848)
+  C3 uncapped = 32603065576986/84035  (ceil 387970079); 64 t^4 = 40000
+  C3 = 32603065576986/84035  (ceil 387970079)
+Theorem 3(3) term ledger:
+  A'.1 Pr(B0)+2x(bad-1out)+2x(bad-1coll)                       Q1          111
+  A'.2 R1 v^2                                                  Q1          960
+  A'.3 R2 even s<t                                             Q1          16000000000/2401
+  A'.4 R3 Delta                                                Q1          5161700352/282475249
+  A'.5 R3 k=0                                                  Q1          376473600/16807
+  A'.6 R3 CaseI                                                Q1          88865668857856/282475249
+  A'.6 R3 CaseI                                                Q2          19396072308736/282475249
+  A'.7 R3 CaseIIa                                              Q3[qc^2]    57856/16807
+  A'.8 IIb s=t ->Q1                                            Q1          11573657600/16807
+  A'.8 IIb s=t ->Q3                                            Q3[qc^2]    2405171200/16807
+  A'.9 IIb s<t k<s                                             Q3[qpi*qc]  153600/343
+  A'.9 IIb s<t k=s notsub                                      Q1          3072000/343
+  A'.9 IIb s<t k=s sub                                         Q1          3072000/343
+  C1' = 2177463064820287/282475249  (ceil 7708510)
+  C2' = 19396072308736/282475249  (ceil 68665)
+  C3' = 2412755456/16807  (ceil 143557)
+  exact equality with micro_test.theorem3_constants_method_a: OK
+  exact equality with verify_independent.constants_independent_b: OK
+  [info] single-charge (A.17b) would lower C_1 by 409600000/343, C_3 by 0
+  [info] single-charge (A.17b) would lower C'_1 by 3072000/343, C'_3 by 0
+  Table 5 row t=5: (1735629236, 9279848, 387970079, 7708510, 68665, 143557) == (1735629236, 9279848, 387970079, 7708510, 68665, 143557)  OK
+RECOMPUTE_OK: all 18 Table 5 integers and all 18 exact values reproduced from Appendix A formulas
+real 0.09
+user 0.06
+sys 0.01

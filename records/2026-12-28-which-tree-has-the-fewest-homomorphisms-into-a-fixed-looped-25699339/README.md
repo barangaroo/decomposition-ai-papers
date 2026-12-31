@@ -7,7 +7,7 @@
 - **Read:** [fewest-colorings-of-trees-by-a-looped-tree.pdf](fewest-colorings-of-trees-by-a-looped-tree.pdf) · [web page](https://decomposition.ai/papers/fewest-colorings-of-trees-by-a-looped-tree/) · [Zenodo record](https://zenodo.org/records/25699339)
 - **Cite:** [doi:10.5281/zenodo.25699339](https://doi.org/10.5281/zenodo.25699339) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
-- **Field:** Other · Other
+- **Field:** Combinatorics · Graphs and Networks
 - **Keywords:** graph homomorphism, H-coloring, trees, Hoffman–London inequality, Leontovich graph, extremal graph theory, spectral method, computer-assisted proof
 
 ## Abstract

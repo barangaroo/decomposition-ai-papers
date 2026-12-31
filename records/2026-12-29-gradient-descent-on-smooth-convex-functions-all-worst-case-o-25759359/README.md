@@ -7,7 +7,7 @@
 - **Read:** [gsw-gradient-norm-five-steps.pdf](gsw-gradient-norm-five-steps.pdf) · [web page](https://decomposition.ai/papers/gsw-gradient-norm-five-steps/) · [Zenodo record](https://zenodo.org/records/25759359)
 - **Cite:** [doi:10.5281/zenodo.25759359](https://doi.org/10.5281/zenodo.25759359) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
-- **Field:** Other · Other
+- **Field:** Optimization and Machine Learning · Optimization & Dynamics
 - **Keywords:** gradient descent, step sizes, stepsize schedules, gradient norm, performance estimation, minimax optimality, smooth convex optimization, computer-assisted proof, semidefinite programming
 
 ## Abstract
