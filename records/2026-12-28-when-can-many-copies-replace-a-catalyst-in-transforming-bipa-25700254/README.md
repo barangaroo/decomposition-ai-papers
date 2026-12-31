@@ -7,7 +7,7 @@
 - **Read:** [many-copies-versus-entanglement-catalysts.pdf](many-copies-versus-entanglement-catalysts.pdf) · [web page](https://decomposition.ai/papers/many-copies-versus-entanglement-catalysts/) · [Zenodo record](https://zenodo.org/records/25700254)
 - **Cite:** [doi:10.5281/zenodo.25700254](https://doi.org/10.5281/zenodo.25700254) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
-- **Field:** Other · Other
+- **Field:** Quantum Information and Physics · Quantum Information
 - **Keywords:** entanglement catalysis, multiple-copy transformation, majorization, trumping, bipartite pure states, LOCC, quantum information theory, tensor powers
 
 ## Abstract

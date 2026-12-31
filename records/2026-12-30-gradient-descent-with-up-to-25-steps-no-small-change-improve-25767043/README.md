@@ -7,7 +7,7 @@
 - **Read:** [gsw-local-minimizers-25.pdf](gsw-local-minimizers-25.pdf) · [web page](https://decomposition.ai/papers/gsw-local-minimizers-25/) · [Zenodo record](https://zenodo.org/records/25767043)
 - **Cite:** [doi:10.5281/zenodo.25767043](https://doi.org/10.5281/zenodo.25767043) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
-- **Field:** Other · Other
+- **Field:** Optimization and Machine Learning · Optimization & Dynamics
 - **Keywords:** gradient descent, step sizes, stepsize schedules, gradient norm, performance estimation, local optimality, smooth convex optimization, computer-assisted proof, semidefinite programming
 
 ## Abstract

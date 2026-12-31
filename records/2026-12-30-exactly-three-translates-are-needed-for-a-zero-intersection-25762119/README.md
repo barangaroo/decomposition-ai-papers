@@ -7,7 +7,7 @@
 - **Read:** [sp4-three-translates.pdf](sp4-three-translates.pdf) · [web page](https://decomposition.ai/papers/sp4-three-translates/) · [Zenodo record](https://zenodo.org/records/25762119)
 - **Cite:** [doi:10.5281/zenodo.25762119](https://doi.org/10.5281/zenodo.25762119) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
-- **Field:** Other · Other
+- **Field:** Algebra and Representation Theory · Representation Theory
 - **Keywords:** symplectic group, Sp4, representation theory, group-additive diameter, covering complexity, translates of subspaces, intersections of subspaces, isotropic flags, polar derivatives
 
 ## Abstract

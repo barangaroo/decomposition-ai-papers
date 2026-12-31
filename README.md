@@ -1,10 +1,10 @@
 # Mathematics papers by Aditya Reddy Pullagurla: proofs, certificates and verifiers
 
-[![ORCID](https://img.shields.io/badge/ORCID-0009--0005--2870--4637-a6ce39)](https://orcid.org/0009-0005-2870-4637) ![Papers](https://img.shields.io/badge/papers-263-blue) [![Website](https://img.shields.io/badge/web-decomposition.ai%2Fpapers-black)](https://decomposition.ai/papers/)
+[![ORCID](https://img.shields.io/badge/ORCID-0009--0005--2870--4637-a6ce39)](https://orcid.org/0009-0005-2870-4637) ![Papers](https://img.shields.io/badge/papers-269-blue) [![Website](https://img.shields.io/badge/web-decomposition.ai%2Fpapers-black)](https://decomposition.ai/papers/)
 
-263 research papers by Aditya Reddy Pullagurla, each with its full verification package: exact certificates, independent verifier programs (Python, C++) and Lean 4 proofs. Every paper has a permanent DOI on Zenodo and a page at [decomposition.ai/papers](https://decomposition.ai/papers/).
+269 research papers by Aditya Reddy Pullagurla, each with its full verification package: exact certificates, independent verifier programs (Python, C++) and Lean 4 proofs. Every paper has a permanent DOI on Zenodo and a page at [decomposition.ai/papers](https://decomposition.ai/papers/).
 
-Topics include: computer-assisted proof, lean 4, tensor rank, formal verification, bilinear complexity, border rank, finite fields, interval arithmetic, discrete geometry, hadwiger covering problem, exact certificates, exact arithmetic, tensor decomposition, illumination, comon's conjecture, waring rank, voronoi cell, exact rational arithmetic, bodies of constant width, cubic forms, symmetric border rank, secant varieties, conditional result, hadwiger-nelson problem, lattice coloring, e8 lattice, chromatic number of euclidean space, polynomial multiplication, mathlib, semidefinite programming, convex bodies, homothetic covering, convex geometry, polynomial interpolation, chromatic number, lattice covering, covering density, packing-covering constant, linear codes, independent verification.
+Topics include: computer-assisted proof, lean 4, tensor rank, formal verification, bilinear complexity, border rank, finite fields, interval arithmetic, exact arithmetic, discrete geometry, hadwiger covering problem, exact certificates, tensor decomposition, illumination, comon's conjecture, waring rank, conditional result, voronoi cell, exact rational arithmetic, bodies of constant width, cubic forms, symmetric border rank, secant varieties, hadwiger-nelson problem, lattice coloring, e8 lattice, chromatic number of euclidean space, polynomial multiplication, gradient descent, stepsize schedules, smooth convex optimization, mathlib, semidefinite programming, convex bodies, homothetic covering, convex geometry, polynomial interpolation, chromatic number, lattice covering, covering density.
 
 ## Flagship: The chromatic numbers of ℝ⁵, ℝ⁶ and ℝ⁷ are at most 124, 320 and 832
 
@@ -19,27 +19,34 @@ Lattice colourings of Euclidean space with no two points at distance 1 in the sa
 
 | Field | Papers | Topics |
 |---|---|---|
-| [Tensor Rank and Algebraic Complexity](INDEX.md#tensor-rank-and-algebraic-complexity) | 59 | Tensor Rank, Rigidity & Complexity, SO(3) Kernels |
-| [Geometry, Lattices and Coverings](INDEX.md#geometry-lattices-and-coverings) | 53 | Lattice Coverings, Hadwiger & Illumination, Discrete Geometry, Chromatic Number, Convex Geometry, Forbidden Intervals |
-| [Combinatorics](INDEX.md#combinatorics) | 29 | Additive Combinatorics, Extremal Combinatorics, Graphs and Networks, Symbolic Combinatorics, Ramsey Theory |
-| [Quantum Information and Physics](INDEX.md#quantum-information-and-physics) | 24 | Quantum Control & Optics, Quantum Information, Mathematical Physics, Quantum Algorithms |
-| [Algebra and Representation Theory](INDEX.md#algebra-and-representation-theory) | 23 | Algebra & Geometry, Representation Theory, Polynomial Interpolation & Codes, Operator Algebras, Quantum Categories, Universal Algebra |
-| [Analysis and Spectral Geometry](INDEX.md#analysis-and-spectral-geometry) | 12 | Spectral Geometry, Harmonic Analysis & Fuglede, Dynamical Systems |
+| [Tensor Rank and Algebraic Complexity](INDEX.md#tensor-rank-and-algebraic-complexity) | 61 | Tensor Rank, Rigidity & Complexity, SO(3) Kernels |
+| [Geometry, Lattices and Coverings](INDEX.md#geometry-lattices-and-coverings) | 58 | Discrete Geometry, Hadwiger & Illumination, Lattice Coverings, Chromatic Number, Convex Geometry, Forbidden Intervals |
+| [Combinatorics](INDEX.md#combinatorics) | 37 | Graphs and Networks, Additive Combinatorics, Extremal Combinatorics, Symbolic Combinatorics, Ramsey Theory |
+| [Algebra and Representation Theory](INDEX.md#algebra-and-representation-theory) | 26 | Representation Theory, Algebra & Geometry, Polynomial Interpolation & Codes, Operator Algebras, Quantum Categories, Universal Algebra |
+| [Quantum Information and Physics](INDEX.md#quantum-information-and-physics) | 26 | Quantum Information, Quantum Control & Optics, Mathematical Physics, Quantum Algorithms |
+| [Analysis and Spectral Geometry](INDEX.md#analysis-and-spectral-geometry) | 14 | Spectral Geometry, Harmonic Analysis & Fuglede, Dynamical Systems, Matrix & Polynomial Inequalities |
+| [Number Theory](INDEX.md#number-theory) | 11 | Diophantine Equations, Diophantine Geometry, Analytic Number Theory, Automorphic Forms & Langlands |
+| [Optimization and Machine Learning](INDEX.md#optimization-and-machine-learning) | 11 | Optimization & Dynamics, Machine Learning & Formal |
 | [Formal Verification](INDEX.md#formal-verification) | 9 | Formal Audits & Bridges |
-| [Number Theory](INDEX.md#number-theory) | 9 | Diophantine Equations, Analytic Number Theory, Diophantine Geometry |
-| [Probability and Stochastic Geometry](INDEX.md#probability-and-stochastic-geometry) | 7 | Random Topology, Comparison of Experiments |
-| [Optimization and Machine Learning](INDEX.md#optimization-and-machine-learning) | 6 | Optimization & Dynamics, Machine Learning & Formal |
+| [Probability and Stochastic Geometry](INDEX.md#probability-and-stochastic-geometry) | 8 | Random Topology, Comparison of Experiments, Random Graphs |
+| [Cryptography](INDEX.md#cryptography) | 4 | Pseudorandomness & Mirror Theory |
+| [Topology](INDEX.md#topology) | 3 | Quantum Topology & q-Series, Manifold Topology |
 | [Algorithms and Data Structures](INDEX.md#algorithms-and-data-structures) | 1 | Data Structure Lower Bounds |
-| [Other](INDEX.md#other) | 31 | Other |
 
 ## Find a paper
 
-- **[INDEX.md](INDEX.md)**: all 263 papers grouped by field and topic, with DOIs.
+- **[INDEX.md](INDEX.md)**: all 269 papers grouped by field and topic, with DOIs.
 - **records/**: one folder per paper. Each has the files exactly as on Zenodo (MD5 checked), a README with the abstract, BibTeX and links, and any zip archive unpacked under `contents/` so code and proofs can be read here. Unpacked files over 5 MB stay in the zip and are listed in `OMITTED_LARGE_FILES.txt`.
 
 ## Latest papers
 
+- [When does a random graph contain a given graph? The second Kahn–Kalai bound with coefficient 51.4](records/2026-12-31-when-does-a-random-graph-contain-a-given-graph-the-second-ka-25807134) (2026-12-31, [doi:10.5281/zenodo.25807134](https://doi.org/10.5281/zenodo.25807134))
+- [Cases of Takanashi's Conjecture 5.11 and of weak transfer from G₂ to GL₇, assuming the Lean library constantterm/gln](records/2026-12-30-cases-of-takanashi-s-conjecture-5-11-and-of-weak-transfer-fr-25785926) (2026-12-30, [doi:10.5281/zenodo.25785926](https://doi.org/10.5281/zenodo.25785926))
+- [Patarin's mirror inequality fails at component size N¹ᐟ⁴ in linear groups; one public permutation gives Nᵗᐟ⁽ᵗ⁺¹⁾ PRF security given large cyclic quotients](records/2026-12-30-patarin-s-mirror-inequality-fails-at-component-size-n-in-lin-25784799) (2026-12-30, [doi:10.5281/zenodo.25784799](https://doi.org/10.5281/zenodo.25784799))
+- [An equilateral triangle cannot be divided into five congruent connected open sets (computer-assisted)](records/2026-12-30-an-equilateral-triangle-cannot-be-divided-into-five-congruen-25775710) (2026-12-30, [doi:10.5281/zenodo.25775710](https://doi.org/10.5281/zenodo.25775710))
+- [Gradient descent with any number of steps: no small change improves a best Grimmer–Shu–Wang schedule for the final gradient (computer-assisted)](records/2026-12-30-gradient-descent-with-any-number-of-steps-no-small-change-im-25772158) (2026-12-30, [doi:10.5281/zenodo.25772158](https://doi.org/10.5281/zenodo.25772158))
 - [Lee-metric linear covering codes over odd prime fields: for fixed radius R ≥ 2, asymptotic density at most 2ᴿ⁻¹ in every codimension](records/2026-12-30-lee-metric-linear-covering-codes-over-odd-prime-fields-for-f-25771278) (2026-12-30, [doi:10.5281/zenodo.25771278](https://doi.org/10.5281/zenodo.25771278))
+- [Every finite forest has a unimodal domination polynomial (computer-assisted proof)](records/2026-12-30-every-finite-forest-has-a-unimodal-domination-polynomial-com-25770740) (2026-12-30, [doi:10.5281/zenodo.25770740](https://doi.org/10.5281/zenodo.25770740))
 - [Smallest additive bases in powers of abelian groups of squarefree exponent attain the counting bound asymptotically, under a size condition](records/2026-12-30-smallest-additive-bases-in-powers-of-abelian-groups-of-squar-25770678) (2026-12-30, [doi:10.5281/zenodo.25770678](https://doi.org/10.5281/zenodo.25770678))
 - [Patarin's mirror inequality for distinct solutions of group equations: where it fails in cyclic and abelian groups, and many forbidden values](records/2026-12-30-patarin-s-mirror-inequality-for-distinct-solutions-of-group-25769629) (2026-12-30, [doi:10.5281/zenodo.25769629](https://doi.org/10.5281/zenodo.25769629))
 - [Exactly k+2 translates are needed for a zero intersection: subspaces built from k-planes inside (k+1)-planes in representations of GL, Sp and SO](records/2026-12-30-exactly-k-2-translates-are-needed-for-a-zero-intersection-su-25768917) (2026-12-30, [doi:10.5281/zenodo.25768917](https://doi.org/10.5281/zenodo.25768917))
@@ -58,14 +65,8 @@ Lattice colourings of Euclidean space with no two points at distance 1 in the sa
 - [Among trees of the same order, paths minimize homomorphisms into complete multipartite graphs with at most four distinct part sizes](records/2026-12-28-among-trees-of-the-same-order-paths-minimize-homomorphisms-i-25716452) (2026-12-28, [doi:10.5281/zenodo.25716452](https://doi.org/10.5281/zenodo.25716452))
 - [Which tables of mapping degrees occur between closed manifolds? Program-listed tables occur exactly when they obey the constant-map, identity and composition conditions](records/2026-12-28-which-tables-of-mapping-degrees-occur-between-closed-manifol-25713830) (2026-12-28, [doi:10.5281/zenodo.25713830](https://doi.org/10.5281/zenodo.25713830))
 - [Which numbers of independent draws make one sum's expected shortfall dominate another's? Any addition-closed set, for every power at once](records/2026-12-28-which-numbers-of-independent-draws-make-one-sum-s-expected-s-25712125) (2026-12-28, [doi:10.5281/zenodo.25712125](https://doi.org/10.5281/zenodo.25712125))
-- [Near-minimizers of the even functional Mahler inequality are linearly L¹-close to extremizers, with sharp exponent](records/2026-12-28-near-minimizers-of-the-even-functional-mahler-inequality-are-25707626) (2026-12-28, [doi:10.5281/zenodo.25707626](https://doi.org/10.5281/zenodo.25707626))
-- [At which sample sizes can one two-state statistical experiment be more informative than another? All possible patterns for finite and bounded observations](records/2026-12-28-at-which-sample-sizes-can-one-two-state-statistical-experime-25707161) (2026-12-28, [doi:10.5281/zenodo.25707161](https://doi.org/10.5281/zenodo.25707161))
-- [Discrete convexity of logistic matroid indirect utility and rank bounds for rounded matrices with modular errors](records/2026-12-28-discrete-convexity-of-logistic-matroid-indirect-utility-and-25701269) (2026-12-28, [doi:10.5281/zenodo.25701269](https://doi.org/10.5281/zenodo.25701269))
-- [When can many copies replace a catalyst in transforming bipartite pure entangled states? An exact criterion for every finite-dimensional target](records/2026-12-28-when-can-many-copies-replace-a-catalyst-in-transforming-bipa-25700254) (2026-12-28, [doi:10.5281/zenodo.25700254](https://doi.org/10.5281/zenodo.25700254))
-- [Projective Pseudoline Arrangements Whose Projective Arrangement Graphs Need Four Colours: Infinitely Many, and None With 7 to 11 Pseudolines](records/2026-12-28-projective-pseudoline-arrangements-whose-projective-arrangem-25699696) (2026-12-28, [doi:10.5281/zenodo.25699696](https://doi.org/10.5281/zenodo.25699696))
-- [Which Tree Has the Fewest Homomorphisms into a Fixed Looped Tree of Depth Three? An Exact Answer at Every Order](records/2026-12-28-which-tree-has-the-fewest-homomorphisms-into-a-fixed-looped-25699339) (2026-12-28, [doi:10.5281/zenodo.25699339](https://doi.org/10.5281/zenodo.25699339))
 
-[All 263 papers →](INDEX.md)
+[All 269 papers →](INDEX.md)
 
 ## Citing
 

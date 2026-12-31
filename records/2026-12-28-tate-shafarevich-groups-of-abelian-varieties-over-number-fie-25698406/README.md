@@ -7,7 +7,7 @@
 - **Read:** [computable-tate-shafarevich-groups.pdf](computable-tate-shafarevich-groups.pdf) · [web page](https://decomposition.ai/papers/computable-tate-shafarevich-groups/) · [Zenodo record](https://zenodo.org/records/25698406)
 - **Cite:** [doi:10.5281/zenodo.25698406](https://doi.org/10.5281/zenodo.25698406) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
-- **Field:** Other · Other
+- **Field:** Number Theory · Diophantine Geometry
 - **Keywords:** Tate–Shafarevich group, abelian varieties, number fields, Selmer groups, algorithm, effective bounds, genus-two Jacobians, conditional result
 
 ## Abstract

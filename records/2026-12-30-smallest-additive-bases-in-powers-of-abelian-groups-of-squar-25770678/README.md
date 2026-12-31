@@ -7,7 +7,7 @@
 - **Read:** [abelian-additive-bases-cartesian-powers.pdf](abelian-additive-bases-cartesian-powers.pdf) · [web page](https://decomposition.ai/papers/abelian-additive-bases-cartesian-powers/) · [Zenodo record](https://zenodo.org/records/25770678)
 - **Cite:** [doi:10.5281/zenodo.25770678](https://doi.org/10.5281/zenodo.25770678) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
-- **Field:** Other · Other
+- **Field:** Combinatorics · Additive Combinatorics
 - **Keywords:** additive basis, restricted additive basis, finite abelian groups, Cartesian powers, additive combinatorics, g-additive basis, Vandermonde lift, probabilistic method
 
 ## Abstract

@@ -7,7 +7,7 @@
 - **Read:** [green12-density-4-39-order-800.pdf](green12-density-4-39-order-800.pdf) · [web page](https://decomposition.ai/papers/green12-density-4-39-order-800/) · [Zenodo record](https://zenodo.org/records/25652581)
 - **Cite:** [doi:10.5281/zenodo.25652581](https://doi.org/10.5281/zenodo.25652581) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
-- **Field:** Other · Other
+- **Field:** Combinatorics · Extremal Combinatorics
 - **Keywords:** Green's open problems, Möbius ladder, Sidorenko's conjecture, Cayley graphs, additive combinatorics, regular bipartite graphs, computer-assisted proof, exact certificates, Bernstein polynomials
 
 ## Abstract

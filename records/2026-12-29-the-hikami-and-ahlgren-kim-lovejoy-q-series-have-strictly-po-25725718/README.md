@@ -7,7 +7,7 @@
 - **Read:** [hikami-akl-positivity.pdf](hikami-akl-positivity.pdf) · [web page](https://decomposition.ai/papers/hikami-akl-positivity/) · [Zenodo record](https://zenodo.org/records/25725718)
 - **Cite:** [doi:10.5281/zenodo.25725718](https://doi.org/10.5281/zenodo.25725718) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
-- **Field:** Other · Other
+- **Field:** Topology · Quantum Topology & q-Series
 - **Keywords:** q-series, Habiro ring, generalized Fishburn numbers, strange identities, coefficient positivity, Andrews–Gordon identities, Ramanujan's lost notebook, Euler product
 
 ## Abstract

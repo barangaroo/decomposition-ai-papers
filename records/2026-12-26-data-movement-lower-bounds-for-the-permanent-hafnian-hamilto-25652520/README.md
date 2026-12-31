@@ -7,7 +7,7 @@
 - **Read:** [permanent-immanant-io-lower-bounds.pdf](permanent-immanant-io-lower-bounds.pdf) · [web page](https://decomposition.ai/papers/permanent-immanant-io-lower-bounds/) · [Zenodo record](https://zenodo.org/records/25652520)
 - **Cite:** [doi:10.5281/zenodo.25652520](https://doi.org/10.5281/zenodo.25652520) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
-- **Field:** Other · Other
+- **Field:** Tensor Rank and Algebraic Complexity · Rigidity & Complexity
 - **Keywords:** I/O complexity, red-blue pebble game, communication lower bounds, permanent, hafnian, Hamiltonian cycle polynomial, immanants, characters of the symmetric group, class sums, algebraic complexity, border complexity, external memory
 
 ## Abstract

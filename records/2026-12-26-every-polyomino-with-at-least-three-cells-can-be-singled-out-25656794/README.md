@@ -7,7 +7,7 @@
 - **Read:** [every-polyomino-identified-by-two-copies.pdf](every-polyomino-identified-by-two-copies.pdf) · [web page](https://decomposition.ai/papers/every-polyomino-identified-by-two-copies/) · [Zenodo record](https://zenodo.org/records/25656794)
 - **Cite:** [doi:10.5281/zenodo.25656794](https://doi.org/10.5281/zenodo.25656794) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
-- **Field:** Other · Other
+- **Field:** Geometry, Lattices and Coverings · Discrete Geometry
 - **Keywords:** polyominoes, packing, distinguishing frames, Math Magic, discrete geometry, combinatorics, computer-assisted proof
 
 ## Abstract

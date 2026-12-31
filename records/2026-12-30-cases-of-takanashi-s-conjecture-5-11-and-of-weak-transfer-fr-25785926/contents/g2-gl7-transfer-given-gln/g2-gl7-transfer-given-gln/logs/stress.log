@@ -1,0 +1,24 @@
+# <local> -B stress.py  (fresh unzip, Python 3.12.13, Apple clang version 21.0.0 (clang-2100.5.3.3), Apple M5 Max)
+run      micro_test.py            exit 0   PASS [micro_test]: all exact G_2 / triality / X_Ad / Arthur-orbit / Satake-cut checks pass
+run      verifier_a.py            exit 0   PASS [verifier_a]: all independent octonion, triality, X_Ad, finite-subgroup, and Patrikis
+run      verifier_b.py            exit 0   VERIFIER B: ALL 10 INDEPENDENT CHECKS PASSED.
+run      audit_checks.py          exit 0   ALL EXACT AUDIT & COROLLARY CHECKS PASSED.
+-O       micro_test.py            refused (exit 1)
+-O       verifier_a.py            refused (exit 1)
+-O       verifier_b.py            refused (exit 1)
+-O       audit_checks.py          refused (exit 1)
+--mutate micro_test.py            rejected (exit 1)
+--mutate verifier_b.py            rejected (exit 1)
+--mutate audit_checks.py          rejected (exit 1)
+Theorem 1(1): the six equations hold identically on {1,1,u^{+-1},v^{+-1},(uv)^{+-1}} (independent expansion)
+Theorem 1(1): factorisation u^2v^2w^2(e3 - e1^2 + e1) = -(u-vw)(uv-w)(uw-v)(uvw-1) holds
+mutation rejected: e3 = e1^2 + e1
+mutation rejected: e4 = 2e3 - 2e2 + 2e1 - 1
+mutation rejected: e6 = e2 + 1
+mutation rejected: torus element with w = u v^2 is outside X_Ad
+census.g: orders with a degree-4 character: [ 60 ] | orders with a degree-8 character: [ 168, 360, 504, 181440 ] | census OK: 210 tables, 156 groups
+xad.g: F3^2:GL(2,3) |G|=432 degree-8 characters in X_Ad: [ false, false ] | in X_Ad: L2(7), A6 (2 chars), F3^2:Q8, F3^2:SL(2,3) (1 char) | xad OK
+stress.py: all checks passed
+real 14.86
+user 11.45
+sys 1.20

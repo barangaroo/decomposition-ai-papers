@@ -7,7 +7,7 @@
 - **Read:** [cabled-torus-habiro.pdf](cabled-torus-habiro.pdf) · [web page](https://decomposition.ai/papers/cabled-torus-habiro/) · [Zenodo record](https://zenodo.org/records/25730660)
 - **Cite:** [doi:10.5281/zenodo.25730660](https://doi.org/10.5281/zenodo.25730660) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
-- **Field:** Other · Other
+- **Field:** Topology · Quantum Topology & q-Series
 - **Keywords:** Habiro ring, colored Jones polynomial, cable knots, torus knots, strange identities, partial theta functions, generalized Fishburn numbers, computer-assisted proof
 
 ## Abstract

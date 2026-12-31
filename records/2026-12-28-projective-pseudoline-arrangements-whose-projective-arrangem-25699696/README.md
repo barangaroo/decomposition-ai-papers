@@ -7,7 +7,7 @@
 - **Read:** [projective-arrangement-graphs-need-four-colours.pdf](projective-arrangement-graphs-need-four-colours.pdf) · [web page](https://decomposition.ai/papers/projective-arrangement-graphs-need-four-colours/) · [Zenodo record](https://zenodo.org/records/25699696)
 - **Cite:** [doi:10.5281/zenodo.25699696](https://doi.org/10.5281/zenodo.25699696) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
-- **Field:** Other · Other
+- **Field:** Combinatorics · Graphs and Networks
 - **Keywords:** pseudoline arrangements, projective arrangements, great-pseudocircle arrangements, antipodal colouring, arrangement graphs, graph colouring, triangles in arrangements, discrete geometry
 
 ## Abstract

@@ -7,7 +7,7 @@
 - **Read:** [four-squares-around-a-corner-maximum-area.pdf](four-squares-around-a-corner-maximum-area.pdf) · [web page](https://decomposition.ai/papers/four-squares-around-a-corner-maximum-area/) · [Zenodo record](https://zenodo.org/records/25679848)
 - **Cite:** [doi:10.5281/zenodo.25679848](https://doi.org/10.5281/zenodo.25679848) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
-- **Field:** Other · Other
+- **Field:** Geometry, Lattices and Coverings · Discrete Geometry
 - **Keywords:** moving sofa problem, rigid motion, congruent squares, corridor, discrete geometry, computer-assisted proof
 
 ## Abstract

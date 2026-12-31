@@ -7,7 +7,7 @@
 - **Read:** [line-arrangements-with-odd-chromatic-number-three.pdf](line-arrangements-with-odd-chromatic-number-three.pdf) · [web page](https://decomposition.ai/papers/line-arrangements-with-odd-chromatic-number-three/) · [Zenodo record](https://zenodo.org/records/25692736)
 - **Cite:** [doi:10.5281/zenodo.25692736](https://doi.org/10.5281/zenodo.25692736) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
-- **Field:** Other · Other
+- **Field:** Combinatorics · Graphs and Networks
 - **Keywords:** pseudoline arrangements, line arrangements, arrangement graphs, odd colouring, odd chromatic number, graph colouring, discrete geometry, combinatorics
 
 ## Abstract

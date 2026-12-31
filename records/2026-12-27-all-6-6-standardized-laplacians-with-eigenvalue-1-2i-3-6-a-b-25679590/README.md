@@ -7,7 +7,7 @@
 - **Read:** [order-six-standardized-laplacians-at-a-threshold-point.pdf](order-six-standardized-laplacians-at-a-threshold-point.pdf) · [web page](https://decomposition.ai/papers/order-six-standardized-laplacians-at-a-threshold-point/) · [Zenodo record](https://zenodo.org/records/25679590)
 - **Cite:** [doi:10.5281/zenodo.25679590](https://doi.org/10.5281/zenodo.25679590) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
-- **Field:** Other · Other
+- **Field:** Combinatorics · Graphs and Networks
 - **Keywords:** standardized Laplacian, digraph Laplacian, eigenvalue region, inverse eigenvalue problem, stochastic matrices, spectral graph theory, computer-assisted proof
 
 ## Abstract

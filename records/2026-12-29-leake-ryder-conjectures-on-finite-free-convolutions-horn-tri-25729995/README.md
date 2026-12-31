@@ -7,7 +7,7 @@
 - **Read:** [leake-ryder-thresholds.pdf](leake-ryder-thresholds.pdf) · [web page](https://decomposition.ai/papers/leake-ryder-thresholds/) · [Zenodo record](https://zenodo.org/records/25729995)
 - **Cite:** [doi:10.5281/zenodo.25729995](https://doi.org/10.5281/zenodo.25729995) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
-- **Field:** Other · Other
+- **Field:** Analysis and Spectral Geometry · Matrix & Polynomial Inequalities
 - **Keywords:** finite free convolution, real-rooted polynomials, Horn inequalities, real stable polynomials, interlacing, counterexample, computer-assisted proof
 
 ## Abstract

@@ -7,7 +7,7 @@
 - **Read:** [atg-economics.pdf](atg-economics.pdf) · [web page](https://decomposition.ai/papers/atg-economics/) · [Zenodo record](https://zenodo.org/records/25701269)
 - **Cite:** [doi:10.5281/zenodo.25701269](https://doi.org/10.5281/zenodo.25701269) (the Zenodo record is the version of record)
 - [Unpacked archive contents](contents/)
-- **Field:** Other · Other
+- **Field:** Optimization and Machine Learning · Optimization & Dynamics
 - **Keywords:** matroid demand, random utility, gross substitutes, L-natural convexity, perturbed utility, tensor rank, two-error rank, red-blue pebbling, coarse correlated equilibrium, communication complexity
 
 ## Abstract
