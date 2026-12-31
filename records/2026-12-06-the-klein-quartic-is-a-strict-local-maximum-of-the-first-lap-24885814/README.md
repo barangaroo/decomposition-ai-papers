@@ -1,6 +1,6 @@
 # The Klein quartic is a strict local maximum of the first Laplace eigenvalue on genus-3 Teichmüller space (computer-assisted)
 
-**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-06 · version 2 · CC-BY-4.0
+Aditya Reddy Pullagurla ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-06 · version 2 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24885814.svg)](https://doi.org/10.5281/zenodo.24885814)
 

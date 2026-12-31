@@ -1,6 +1,6 @@
 # Every (q+1)-arc in PG(p, q) is a normal rational curve for primes p ≥ 5 and powers q of p with q ≥ 2p + 3, and Chowdhury's Conjecture 1.14 holds in characteristic 3
 
-**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-04 · version v1 · CC-BY-4.0
+Aditya Reddy Pullagurla ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-04 · version v1 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24834840.svg)](https://doi.org/10.5281/zenodo.24834840)
 

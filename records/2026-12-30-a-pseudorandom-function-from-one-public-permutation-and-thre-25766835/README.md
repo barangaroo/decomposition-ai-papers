@@ -1,6 +1,6 @@
 # A pseudorandom function from one public permutation and three keys over any finite group, with advantage O((q_π²q_c/α+q_c²)/N²)
 
-**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-30 · version v1 · CC-BY-4.0
+Aditya Reddy Pullagurla ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-30 · version v1 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25766835.svg)](https://doi.org/10.5281/zenodo.25766835)
 

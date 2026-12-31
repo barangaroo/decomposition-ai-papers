@@ -1,6 +1,6 @@
 # Exact Motzkin density for almost all sets of d+2 missing differences in ℤᵈ
 
-**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-12 · version v1 · CC-BY-4.0
+Aditya Reddy Pullagurla ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-12 · version v1 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25127751.svg)](https://doi.org/10.5281/zenodo.25127751)
 

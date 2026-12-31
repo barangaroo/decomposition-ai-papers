@@ -1,6 +1,6 @@
 # Every sequence of length 4k+8 in C₄³ has k disjoint nonempty zero-sum subsequences, sharp for all k ≥ 2 (Lean 4 verified)
 
-**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-23 · version v1 · CC-BY-4.0
+Aditya Reddy Pullagurla ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-23 · version v1 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25573870.svg)](https://doi.org/10.5281/zenodo.25573870)
 

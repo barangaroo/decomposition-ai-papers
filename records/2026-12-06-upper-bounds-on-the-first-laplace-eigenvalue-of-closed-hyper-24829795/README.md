@@ -1,6 +1,6 @@
 # Upper bounds on the first Laplace eigenvalue of closed hyperbolic 3-manifolds (λ₁ < 46.992) and 3-orbifolds (λ₁ < 325.2), and bounds in terms of the first Betti number (computer-assisted)
 
-**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-06 · version v1 · CC-BY-4.0
+Aditya Reddy Pullagurla ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-06 · version v1 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24829795.svg)](https://doi.org/10.5281/zenodo.24829795)
 

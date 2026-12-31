@@ -1,6 +1,6 @@
 # The packing–covering constant of D⁺ₙ for 8 ≤ n ≤ 12, with γ(D⁺₉) = √(17/8), and whole-cell colourings of E₈ need at least 2401 colours
 
-**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-06 · version v2 · CC-BY-4.0
+Aditya Reddy Pullagurla ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-06 · version v2 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24877826.svg)](https://doi.org/10.5281/zenodo.24877826)
 

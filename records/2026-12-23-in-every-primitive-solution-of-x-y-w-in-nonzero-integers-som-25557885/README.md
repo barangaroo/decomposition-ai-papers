@@ -1,6 +1,6 @@
 # In every primitive solution of x² + y⁵ = w³ in nonzero integers, some prime divides w exactly once (Lean 4 verified)
 
-**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-23 · version v1 · CC-BY-4.0
+Aditya Reddy Pullagurla ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-23 · version v1 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25557885.svg)](https://doi.org/10.5281/zenodo.25557885)
 

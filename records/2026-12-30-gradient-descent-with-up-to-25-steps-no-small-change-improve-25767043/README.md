@@ -1,6 +1,6 @@
 # Gradient descent with up to 25 steps: no small change improves the best Grimmer–Shu–Wang step sizes for the final gradient (computer-assisted)
 
-**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-30 · version v1 · CC-BY-4.0
+Aditya Reddy Pullagurla ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-30 · version v1 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25767043.svg)](https://doi.org/10.5281/zenodo.25767043)
 

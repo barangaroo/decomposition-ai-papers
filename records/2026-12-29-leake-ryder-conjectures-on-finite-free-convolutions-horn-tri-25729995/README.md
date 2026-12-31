@@ -1,6 +1,6 @@
 # Leake–Ryder conjectures on finite free convolutions: Horn triples are necessary exactly up to degree three, multiaffine inclusion exactly up to two variables
 
-**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-29 · version v1 · CC-BY-4.0
+Aditya Reddy Pullagurla ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-29 · version v1 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25729995.svg)](https://doi.org/10.5281/zenodo.25729995)
 

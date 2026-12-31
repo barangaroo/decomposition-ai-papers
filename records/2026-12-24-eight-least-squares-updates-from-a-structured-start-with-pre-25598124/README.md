@@ -1,6 +1,6 @@
 # Eight least-squares updates from a structured start with prescribed ties fit perturbed rank-r tensors exactly at the least exact width 2r−1, r≥16
 
-**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-24 · version v1 · CC-BY-4.0
+Aditya Reddy Pullagurla ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-24 · version v1 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25598124.svg)](https://doi.org/10.5281/zenodo.25598124)
 

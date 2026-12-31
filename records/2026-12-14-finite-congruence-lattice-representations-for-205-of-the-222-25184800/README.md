@@ -1,6 +1,6 @@
 # Finite Congruence Lattice Representations for 205 of the 222 Eight-Element Lattices and All 46 Connected Non-Classical Cases (computer-assisted)
 
-**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-14 · version v1 · CC-BY-4.0
+Aditya Reddy Pullagurla ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-14 · version v1 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25184800.svg)](https://doi.org/10.5281/zenodo.25184800)
 

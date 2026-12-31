@@ -1,6 +1,6 @@
 # AlphaEvolve's rank-32 ⟨2,4,5⟩ scheme has no 2-adically integral equivalent: an independent exact verification
 
-**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-11-26 · version v1 · CC-BY-4.0
+Aditya Reddy Pullagurla ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-11-26 · version v1 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24561737.svg)](https://doi.org/10.5281/zenodo.24561737)
 

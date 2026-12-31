@@ -1,6 +1,6 @@
 # Explicit numerical bounds for 4-full values of integer polynomials, assuming OpenAI's Lean-checked spectral inequality
 
-**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-26 · version v1 · CC-BY-4.0
+Aditya Reddy Pullagurla ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-26 · version v1 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25649454.svg)](https://doi.org/10.5281/zenodo.25649454)
 

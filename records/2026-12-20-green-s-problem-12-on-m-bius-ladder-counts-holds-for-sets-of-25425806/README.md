@@ -1,6 +1,6 @@
 # Green's Problem 12 on Möbius-ladder counts holds for sets of density below 2/19 in abelian groups of order at most 788 (computer-assisted)
 
-**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-20 · version v1 · CC-BY-4.0
+Aditya Reddy Pullagurla ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-20 · version v1 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25425806.svg)](https://doi.org/10.5281/zenodo.25425806)
 

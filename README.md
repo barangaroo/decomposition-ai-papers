@@ -1,8 +1,8 @@
-# Mathematics papers by Aditya Reddy Pullagurla: proofs, certificates and verifiers
+# decomposition.ai papers: proofs, certificates and verifiers
 
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0005--2870--4637-a6ce39)](https://orcid.org/0009-0005-2870-4637) ![Papers](https://img.shields.io/badge/papers-269-blue) [![Website](https://img.shields.io/badge/web-decomposition.ai%2Fpapers-black)](https://decomposition.ai/papers/)
 
-269 research papers by Aditya Reddy Pullagurla, each with its full verification package: exact certificates, independent verifier programs (Python, C++) and Lean 4 proofs. Every paper has a permanent DOI on Zenodo and a page at [decomposition.ai/papers](https://decomposition.ai/papers/).
+269 mathematics papers from the decomposition.ai lab, each with its full verification package: exact certificates, independent verifier programs (Python, C++) and Lean 4 proofs. Every paper has a permanent DOI on Zenodo and a page at [decomposition.ai/papers](https://decomposition.ai/papers/). Author: Aditya Reddy Pullagurla.
 
 Topics include: computer-assisted proof, lean 4, tensor rank, formal verification, bilinear complexity, border rank, finite fields, interval arithmetic, exact arithmetic, discrete geometry, hadwiger covering problem, exact certificates, tensor decomposition, illumination, comon's conjecture, waring rank, conditional result, voronoi cell, exact rational arithmetic, bodies of constant width, cubic forms, symmetric border rank, secant varieties, hadwiger-nelson problem, lattice coloring, e8 lattice, chromatic number of euclidean space, polynomial multiplication, gradient descent, stepsize schedules, smooth convex optimization, mathlib, semidefinite programming, convex bodies, homothetic covering, convex geometry, polynomial interpolation, chromatic number, lattice covering, covering density.
 

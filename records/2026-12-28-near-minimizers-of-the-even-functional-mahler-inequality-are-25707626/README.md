@@ -1,6 +1,6 @@
 # Near-minimizers of the even functional Mahler inequality are linearly L¹-close to extremizers, with sharp exponent
 
-**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-28 · version v1 · CC-BY-4.0
+Aditya Reddy Pullagurla ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-28 · version v1 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25707626.svg)](https://doi.org/10.5281/zenodo.25707626)
 

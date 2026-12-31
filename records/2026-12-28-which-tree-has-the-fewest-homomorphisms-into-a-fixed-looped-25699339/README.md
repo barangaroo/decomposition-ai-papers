@@ -1,6 +1,6 @@
 # Which Tree Has the Fewest Homomorphisms into a Fixed Looped Tree of Depth Three? An Exact Answer at Every Order
 
-**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-28 · version v1 · CC-BY-4.0
+Aditya Reddy Pullagurla ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-28 · version v1 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25699339.svg)](https://doi.org/10.5281/zenodo.25699339)
 

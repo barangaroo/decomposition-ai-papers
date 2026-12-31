@@ -1,6 +1,6 @@
 # Tensor rank of the algebras 𝔽[x₁, …, xₙ]/(x₁ᵈ, …, xₙᵈ) and of Kronecker powers of the W-state
 
-**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-11-25 · version v1.1 · CC-BY-4.0
+Aditya Reddy Pullagurla ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-11-25 · version v1.1 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24530819.svg)](https://doi.org/10.5281/zenodo.24530819)
 

@@ -1,6 +1,6 @@
 # Limits of two-layer semidefinite bounds for independent sets in strong powers of the 7-cycle, with exact tests for the 9-cycle (computer-assisted)
 
-**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-23 · version v1 · CC-BY-4.0
+Aditya Reddy Pullagurla ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-23 · version v1 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25557883.svg)](https://doi.org/10.5281/zenodo.25557883)
 

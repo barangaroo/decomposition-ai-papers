@@ -1,6 +1,6 @@
 # When does a random graph contain a given graph? The second Kahn–Kalai bound with coefficient 51.4
 
-**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-31 · version v2 · CC-BY-4.0
+Aditya Reddy Pullagurla ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-31 · version v2 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25807134.svg)](https://doi.org/10.5281/zenodo.25807134)
 

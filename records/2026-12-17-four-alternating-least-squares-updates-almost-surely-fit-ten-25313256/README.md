@@ -1,6 +1,6 @@
 # Four alternating least-squares updates almost surely fit tensors with Gaussian-perturbed factors. Linear width, prescribed ties (Lean 4 verifies minimization and exact fit)
 
-**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-17 · version v1 · CC-BY-4.0
+Aditya Reddy Pullagurla ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-17 · version v1 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25313256.svg)](https://doi.org/10.5281/zenodo.25313256)
 
