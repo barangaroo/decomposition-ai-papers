@@ -12,7 +12,7 @@ Aditya Reddy Pullagurla ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005
 
 ## Abstract
 
-For $R>1$ let $K_R \subset \mathbb{R}^3$ be the intersection of the six closed balls $B(\pm(R-1)e_i, R)$, $i=1,2,3$. We show that $c(K_R)=4$ for every $R>1$, where $c$ is the illumination number: the directions $(-1,0,-\tfrac12)$, $(1,0,-\tfrac12)$, $(0,-1,\tfrac12)$, $(0,1,\tfrac12)$ illuminate $K_R$, and $c(K) \ge 4$ holds for every convex body $K \subset \mathbb{R}^3$. The same argument applies to every intersection of the six balls $B(\pm m e_i, R)$ with $0
+For $R>1$ let $K_R \subset \mathbb{R}^3$ be the intersection of the six closed balls $B(\pm(R-1)e_i, R)$, $i=1,2,3$. We show that $c(K_R)=4$ for every $R>1$, where $c$ is the illumination number: the directions $(-1,0,-\tfrac12)$, $(1,0,-\tfrac12)$, $(0,-1,\tfrac12)$, $(0,1,\tfrac12)$ illuminate $K_R$, and $c(K) \ge 4$ holds for every convex body $K \subset \mathbb{R}^3$. The same argument applies to every intersection of the six balls $B(\pm m e_i, R)$ with $0<m<R$.
 
 - **Proof.** A short case analysis (Section 2 of the note): at a boundary point $x$ the active spheres are exactly those with $s\,x_i = \|x\|_\infty$, and one of the four directions makes a negative inner product with every active outer normal.
 - **Exact check.** `verify/verify.py` (Python standard library, rational arithmetic) checks the theorem without the case analysis: it reduces it to $846$ systems of linear inequalities over $26$ possible active sets and shows each infeasible by Fourier–Motzkin elimination over $\mathbb{Q}$, for all $0<m<R$ at once. Two negative controls are rejected.
