@@ -1,6 +1,6 @@
 # Exactly k+2 translates are needed for a zero intersection: subspaces built from k-planes inside (k+1)-planes in representations of GL, Sp and SO
 
-**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-30 · version v1 · CC-BY-4.0
+Aditya Reddy Pullagurla ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-30 · version v1 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25768917.svg)](https://doi.org/10.5281/zenodo.25768917)
 

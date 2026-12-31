@@ -1,6 +1,6 @@
 # Bodies of constant width in ℝ⁴ have X-ray number 4 and illumination number at most 8 (computer-assisted)
 
-**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-04 · version v1 · CC-BY-4.0
+Aditya Reddy Pullagurla ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-04 · version v1 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24805997.svg)](https://doi.org/10.5281/zenodo.24805997)
 

@@ -1,6 +1,6 @@
 # Sharp reverse Minkowski inequality for the Gaussian mass of weakly stable lattices in dimensions n ≤ 12 (computer-assisted)
 
-**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-06 · version v1 · CC-BY-4.0
+Aditya Reddy Pullagurla ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-06 · version v1 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24885570.svg)](https://doi.org/10.5281/zenodo.24885570)
 

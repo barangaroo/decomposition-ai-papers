@@ -1,6 +1,6 @@
 # Cases of Takanashi's Conjecture 5.11 and of weak transfer from G₂ to GL₇, assuming the Lean library constantterm/gln
 
-**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-30 · version v1 · CC-BY-4.0
+Aditya Reddy Pullagurla ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-30 · version v1 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25785926.svg)](https://doi.org/10.5281/zenodo.25785926)
 

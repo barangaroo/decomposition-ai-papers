@@ -1,6 +1,6 @@
 # Projective Pseudoline Arrangements Whose Projective Arrangement Graphs Need Four Colours: Infinitely Many, and None With 7 to 11 Pseudolines
 
-**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-28 · version v1 · CC-BY-4.0
+Aditya Reddy Pullagurla ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-28 · version v1 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25699696.svg)](https://doi.org/10.5281/zenodo.25699696)
 

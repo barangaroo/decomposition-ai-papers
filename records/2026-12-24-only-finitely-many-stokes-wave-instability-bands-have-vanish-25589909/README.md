@@ -1,6 +1,6 @@
 # Only finitely many Stokes-wave instability bands have vanishing leading-order size at each finite depth: unconditional for algebraic e²ʰ, otherwise assuming Schanuel's conjecture
 
-**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-24 · version v1 · CC-BY-4.0
+Aditya Reddy Pullagurla ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-24 · version v1 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25589909.svg)](https://doi.org/10.5281/zenodo.25589909)
 

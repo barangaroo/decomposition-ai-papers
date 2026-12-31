@@ -1,6 +1,6 @@
 # No spectral subset of 𝔽ₚ³ has (p − r)p elements when r ≥ 1 and 2r³ ≤ p² (p ≥ 7)
 
-**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-06 · version v1 · CC-BY-4.0
+Aditya Reddy Pullagurla ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-06 · version v1 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24829811.svg)](https://doi.org/10.5281/zenodo.24829811)
 

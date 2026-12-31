@@ -1,6 +1,6 @@
 # How much stabilizer Rényi entropy can one controlled-Clifford gate create? A sharp bound at integer orders, none at other orders
 
-**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-26 · version v1 · CC-BY-4.0
+Aditya Reddy Pullagurla ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-26 · version v1 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25652871.svg)](https://doi.org/10.5281/zenodo.25652871)
 

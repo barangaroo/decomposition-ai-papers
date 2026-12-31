@@ -1,6 +1,6 @@
 # How Much Data Must Every Algebraic Algorithm Move? Matrix, Tensor and Polynomial Lower Bounds Assuming the 9/4 Exponent, plus Oblivious-RAM Client Work
 
-**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-26 · version v2 · CC-BY-4.0
+Aditya Reddy Pullagurla ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-26 · version v2 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25655419.svg)](https://doi.org/10.5281/zenodo.25655419)
 

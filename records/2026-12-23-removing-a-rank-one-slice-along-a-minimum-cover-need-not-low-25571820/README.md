@@ -1,6 +1,6 @@
 # Removing a rank-one slice along a minimum cover need not lower the rank of a tensor direct sum; deletion-free bounds on savings
 
-**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-23 · version v2 · CC-BY-4.0
+Aditya Reddy Pullagurla ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-23 · version v2 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25571820.svg)](https://doi.org/10.5281/zenodo.25571820)
 

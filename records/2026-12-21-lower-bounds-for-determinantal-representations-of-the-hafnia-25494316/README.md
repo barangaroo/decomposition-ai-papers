@@ -1,6 +1,6 @@
 # Lower bounds for determinantal representations of the hafnian, and for regular representations of undirected Hamiltonian cycle polynomials on 5–7 vertices
 
-**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-21 · version v1 · CC-BY-4.0
+Aditya Reddy Pullagurla ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-21 · version v1 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25494316.svg)](https://doi.org/10.5281/zenodo.25494316)
 

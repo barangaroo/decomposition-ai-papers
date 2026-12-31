@@ -1,6 +1,6 @@
 # Memory-Traffic, Factorization-Rank and Streaming-Memory Lower Bounds for Softmax Attention (Small-Cache Bound Assumes an Unrefereed ω ≥ 9/4 Claim)
 
-**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-27 · version v1 · CC-BY-4.0
+Aditya Reddy Pullagurla ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-27 · version v1 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25688577.svg)](https://doi.org/10.5281/zenodo.25688577)
 

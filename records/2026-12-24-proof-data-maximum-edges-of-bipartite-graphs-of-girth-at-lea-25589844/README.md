@@ -1,6 +1,6 @@
 # Proof data: maximum edges of bipartite graphs of girth at least 8 and 10 on 63 and 64 vertices (computer-assisted)
 
-**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-24 · version v1 · CC-BY-4.0
+Aditya Reddy Pullagurla ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-24 · version v1 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25589844.svg)](https://doi.org/10.5281/zenodo.25589844)
 

@@ -1,6 +1,6 @@
 # An exact rational lower bound e₀/J ≥ −0.545990 for the spin-½ pyrochlore Heisenberg antiferromagnet from an 18-site cluster with four-spin counterterms
 
-**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-11-28 · version v1 · CC-BY-4.0
+Aditya Reddy Pullagurla ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-11-28 · version v1 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24618645.svg)](https://doi.org/10.5281/zenodo.24618645)
 

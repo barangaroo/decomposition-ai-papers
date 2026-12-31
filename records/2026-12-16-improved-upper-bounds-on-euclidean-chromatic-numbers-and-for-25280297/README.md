@@ -1,6 +1,6 @@
 # Improved upper bounds on Euclidean chromatic numbers and forbidden-interval colorings in dimensions 9, 10 and 12 (computer-assisted)
 
-**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-16 · version v1 · CC-BY-4.0
+Aditya Reddy Pullagurla ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-16 · version v1 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25280297.svg)](https://doi.org/10.5281/zenodo.25280297)
 

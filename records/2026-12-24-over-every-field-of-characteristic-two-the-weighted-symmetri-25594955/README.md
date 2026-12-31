@@ -1,6 +1,6 @@
 # Over every field of characteristic two, the weighted symmetric rank of an order-three symmetric tensor can exceed its rank by any amount
 
-**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-24 · version v1 · CC-BY-4.0
+Aditya Reddy Pullagurla ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-24 · version v1 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25594955.svg)](https://doi.org/10.5281/zenodo.25594955)
 

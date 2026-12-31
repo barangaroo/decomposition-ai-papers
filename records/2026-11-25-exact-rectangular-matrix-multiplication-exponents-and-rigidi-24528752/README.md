@@ -1,6 +1,6 @@
 # Exact Rectangular Matrix Multiplication Exponents and Rigidity Over Every Commutative Ring: An Exposition of the Strong Minimum Principle on Spectral Tripods, Nonscalar Gate Formalization, and Algorithmic Consequences
 
-**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-11-25 · version v1 · CC-BY-4.0
+Aditya Reddy Pullagurla ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-11-25 · version v1 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24528752.svg)](https://doi.org/10.5281/zenodo.24528752)
 

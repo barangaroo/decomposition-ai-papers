@@ -1,6 +1,6 @@
 # An explicit near-cube radius for Hadwiger's covering problem: c(K) ≤ 2ⁿ − 1 when (1 − 1/(8n))[−1,1]ⁿ ⊆ T(K) ⊆ [−1,1]ⁿ and K is not a parallelotope (Lean 4 verified)
 
-**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-02 · version v1 · CC-BY-4.0
+Aditya Reddy Pullagurla ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-02 · version v1 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24763703.svg)](https://doi.org/10.5281/zenodo.24763703)
 

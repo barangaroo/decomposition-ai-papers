@@ -1,6 +1,6 @@
 # Acyclic products P₁⋯P_t=λ of values of t≥3 independent permutations: distinct-value solutions number at least (1−o(1)) times the average when Σⱼnⱼ²=o(N)
 
-**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-29 · version v1 · CC-BY-4.0
+Aditya Reddy Pullagurla ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-29 · version v1 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25762218.svg)](https://doi.org/10.5281/zenodo.25762218)
 

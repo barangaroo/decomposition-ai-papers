@@ -1,6 +1,6 @@
 # Same density, zero current, different magnetic fields: total-current Hohenberg–Kohn counterexamples for noninteracting spinless fermions, N divisible by 2, 3, 5 or 7
 
-**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-21 · version v1 · CC-BY-4.0
+Aditya Reddy Pullagurla ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-21 · version v1 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25495722.svg)](https://doi.org/10.5281/zenodo.25495722)
 

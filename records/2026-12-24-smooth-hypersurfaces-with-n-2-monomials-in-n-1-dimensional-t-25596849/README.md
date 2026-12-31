@@ -1,6 +1,6 @@
 # Smooth hypersurfaces with n+2 monomials in (n+1)-dimensional toric varieties: Chow motives built from a Fermat-curve Jacobian, and conditional Hodge and Tate conjectures
 
-**Aditya Reddy Pullagurla** ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-24 · version v2 · CC-BY-4.0
+Aditya Reddy Pullagurla ([ORCID 0009-0005-2870-4637](https://orcid.org/0009-0005-2870-4637)) · 2026-12-24 · version v2 · CC-BY-4.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25596849.svg)](https://doi.org/10.5281/zenodo.25596849)
 
